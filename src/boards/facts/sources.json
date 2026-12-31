@@ -14354,5 +14354,164 @@
     "url": "https://www.law.cornell.edu/cfr/text/21/7.49",
     "kind": "html",
     "date": "2026"
+  },
+  "elf-acp-dentures-2011": {
+    "title": "Guidelines for the care and maintenance of complete dentures (summary of the ACP 2011 guideline)",
+    "org": "National Elf Service (The Dental Elf)",
+    "url": "https://www.nationalelfservice.net/publication-types/guideline/guidelines-for-the-care-and-maintenance-of-complete-dentures/",
+    "kind": "html",
+    "date": "2011"
+  },
+  "edentulous-oral-cancer-2025": {
+    "title": "Detecting oral cancer in edentulous patients during denture fabrication by Prosthodontists",
+    "org": "Bioinformation",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12357708/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12357708&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "denture-sleep-pneumonia-2015": {
+    "title": "Denture wearing during sleep doubles the risk of pneumonia in the very elderly",
+    "org": "Journal of Dental Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25294364/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25294364&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "cochrane-splints-bruxism-2007": {
+    "title": "Occlusal splints for treating sleep bruxism (tooth grinding)",
+    "org": "Cochrane Database of Systematic Reviews",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17943862/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17943862&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
+  "bdj-sleep-bruxism-2018": {
+    "title": "Sleep bruxism: an overview for clinicians",
+    "org": "British Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30237554/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30237554&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "supraeruption-implant-2020": {
+    "title": "Supraeruption as a consideration for implant restoration",
+    "org": "Journal of Periodontal & Implant Science",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7443384/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7443384&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "molar-intrusion-case-2023": {
+    "title": "Adjunctive controlled intrusion of the maxillary first molar using orthodontic miniscrews",
+    "org": "Journal of Surgical Case Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9928228/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9928228&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "molar-intrusion-space-2020": {
+    "title": "Miniscrew Implants for Intrusion of Supraerupted Molar: A Noninvasive Approach for Space Regaining",
+    "org": "Contemporary Clinical Dentistry",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6974985/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6974985&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "treatment-planning-phases-2012": {
+    "title": "Treatment planning in conservative dentistry",
+    "org": "Journal of Pharmacy & Bioallied Sciences",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3467905/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3467905&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "fdp-secondary-caries-2022": {
+    "title": "Secondary caries in fixed dental prostheses: Long-term clinical evaluation",
+    "org": "Clinical and Experimental Dental Research",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9932257/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9932257&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "lateral-implant-space-2010": {
+    "title": "Postorthodontic root approximation after opening space for maxillary lateral incisor implants",
+    "org": "American Journal of Orthodontics and Dentofacial Orthopedics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20152659/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20152659&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "anterior-implant-space-2019": {
+    "title": "Frequency of adequate mesiodistal space and faciolingual alveolar width for implant placement at anterior tooth positions",
+    "org": "Journal of the American Dental Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31439205/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31439205&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "lab-impression-quality-2017": {
+    "title": "The quality of fixed prosthodontic impressions: An assessment of crown and bridge impressions received at commercial laboratories",
+    "org": "Journal of the American Dental Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28601188/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28601188&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "ios-margin-factors-2017": {
+    "title": "Confounding factors affecting the marginal quality of an intra-oral scan",
+    "org": "Journal of Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28189718/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28189718&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "ios-rescan-holes-2022": {
+    "title": "Influence of rescanning mesh holes on the accuracy of an intraoral scanner: An in vivo study",
+    "org": "Journal of Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34656658/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34656658&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "zirconia-rmgi-sac-2023": {
+    "title": "Comparison of the clinical outcomes of resin-modified glass ionomer and self-adhesive resin cementations for full-coverage zirconia restorations",
+    "org": "Journal of Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37230241/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37230241&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "zirconia-gi-rct-2025": {
+    "title": "Influence of Glass Ionomer-based Luting Cements on the Clinical Success of Zirconia Crowns: Randomized Clinical Trial",
+    "org": "Operative Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39905803/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39905803&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "cadcam-crown-strength-2006": {
+    "title": "Strength and fracture pattern of monolithic CAD/CAM-generated posterior crowns",
+    "org": "Dental Materials",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16040113/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16040113&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "ld-occlusal-thickness-2024": {
+    "title": "Evaluating fatigue resistance in occlusal veneers: a comparative study of processing techniques and material thickness of lithium disilicate (IPS e.max Press vs. IPS e.max CAD)",
+    "org": "BMC Oral Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11665127/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11665127&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "thin-ceramic-crowns-2026": {
+    "title": "Mechanical behavior and laboratory survival of thin and ultrathin ceramic crowns: A systematic review and meta-analysis",
+    "org": "Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41084098/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41084098&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026"
   }
 }

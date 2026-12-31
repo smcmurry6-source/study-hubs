@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Prosthodontics, first batch (QB-16-01)
+
+Thirteen new prosthodontics questions, 2,195 in all: the yearly visit for someone with no teeth, sleeping in dentures and pneumonia, too little room for the ceramic, a deep margin that seeps, what a night splint can't do, cord with propranolol, a fold of gum under a denture, a "nickel-free" framework with nickel in it, a bridge before a wedding, a molar that dropped 4 mm, a gap too narrow for an implant, a surgical guide's average error, and a hole at the margin of a scan.
+No key was wrong and none was dropped. The check and the audit found five that could be guessed or argued and one whose source didn't back its cement, and all were fixed. 4 helpers. Next in this chain is QB-16-02. [Report](bank/reports/QB-16.md#qb-16-01).
+
 ### 2026-12-31 · Pharmacology, seventh and last batch (QB-08-07)
 
 Sixteen new pharmacology questions, 2,182 in all, which finishes pharmacology at 148 of the 149 planned: what a Class III recall means, thrush at 10 weeks pregnant, "ants on the wall" after a cold sore drug, a monitoring report that misses methadone, why a cancer drug causes a rash like acne, and when a normal phenytoin level isn't.
