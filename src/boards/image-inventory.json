@@ -79,7 +79,11 @@
 "b-medcx-0230": {"image":"img-medcx-0001","reads":"no","why":"Asks what a blood test can show; the text gives all of it","hidden":"2 of 2 right without the image, at most 90% sure"},
 "b-medcx-0231": {"image":"img-medcx-0001","reads":"decides","why":"That the gums have grown over the teeth is only in the photo","hidden":"2 of 2 right without the image, at most 58% sure, after one rewrite (67% before)"},
 "b-medcx-0232": {"image":"img-medcx-0001","reads":"no","why":"Asks what to write to the clinic","hidden":"2 of 2 right without the image, at most 93% sure, on the first draft"},
-"b-medcx-0233": {"image":"img-medcx-0001","reads":"no","why":"Asks whether to go ahead, from the lists, the INR and the clinic's reply","hidden":"2 of 2 right without the image, at most 92% sure, on the first draft"}
+"b-medcx-0233": {"image":"img-medcx-0001","reads":"no","why":"Asks whether to go ahead, from the lists, the INR and the clinic's reply","hidden":"2 of 2 right without the image, at most 92% sure, on the first draft"},
+"b-perio-0200": {"image":"img-perio-0001","reads":"decides","why":"Which surface has lost the most bone, and how much, is only on the radiograph","hidden":"0 of 2 right without the image, at most 32% sure, on the first draft"},
+"b-perio-0201": {"image":"img-perio-0001","reads":"no","why":"Asks how smoking and HbA1c count toward the grade","hidden":"2 of 2 right without the image, at most 89% sure, on the first draft"},
+"b-perio-0202": {"image":"img-perio-0001","reads":"no","why":"Asks what comes first at a deep pocket; the text gives its depth","hidden":"2 of 2 right without the image, at most 91% sure, on the first draft"},
+"b-perio-0203": {"image":"img-perio-0001","reads":"no","why":"Asks which site still needs treatment, from the pocket depths","hidden":"2 of 2 right without the image, at most 92% sure, on the first draft"}
 },
 "reserved": [
 {"id":"img-endo-0003","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 9 (FDI 21): infolding inside the root and an apical lucency toward tooth 10","limits":"Case A backup. No pain in the source, grainy. Tooth 10's test isn't reported. State the tests; don't offer fusion.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (80% sure)"},
@@ -106,7 +110,6 @@
 {"row":"t-opath-134","slots":1,"brief":"QB-23","kind":"photo","instead":"Case E. One photo has to carry both decisions; no oral cancer or red patch photo has passed yet, so a mixed red and white patch is the fallback"},
 {"row":"t-opath-135","slots":1,"brief":"QB-23","kind":"photo","instead":"Case E, the same photo"},
 {"row":"t-pros-155","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case C. A periapical of an abutment tooth with bone loss, and a chart written to match"},
-{"row":"t-perio-070","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case D. Bitewings or periapicals with the root ends in view and an age given"},
 {"row":"t-peds-064","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case F. A panoramic with one tooth late or blocked; img-rad-0020 and 0022 show missing ones"},
 {"row":"t-peds-065","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case F, the same film if several teeth are missing; otherwise text only"},
 {"row":"t-oms-065","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case G. A panoramic with one clear nerve sign, confirmed at surgery or on CBCT"},

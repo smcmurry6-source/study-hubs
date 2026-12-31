@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Complex patients, first batch (QB-12-01)
 
-Fourteen new questions on medically complex patients, 2,312 in all: adrenal crisis, thyroid storm, a very high blood pressure with blurred vision, weight gain in heart failure, a sleep test with an oral appliance in, an opioid on CPAP, what to do first before radiation and before chemotherapy, chewing aspirin, herpes at the white cell low point, HIV with a low CD4 count, jaw pain from the heart, giant cell arteritis and a broken tooth in irradiated bone. Complex patients is at 93 of 108.
+Fourteen new questions on medically complex patients, 2,316 in all: adrenal crisis, thyroid storm, a very high blood pressure with blurred vision, weight gain in heart failure, a sleep test with an oral appliance in, an opioid on CPAP, what to do first before radiation and before chemotherapy, chewing aspirin, herpes at the white cell low point, HIV with a low CD4 count, jaw pain from the heart, giant cell arteritis and a broken tooth in irradiated bone. Complex patients is at 93 of 108.
 No key was wrong and none was dropped. The check found five to fix and the audit six, mostly questions that could be guessed, and all were rewritten. `check-items.mjs` now runs on a unit whose question sits in another unit's case. 8 helpers. Next in the pharm chain is QB-12-02. [Report](bank/reports/QB-12.md#qb-12-01).
+
+### 2026-12-31 · Linked case D (QB-23-D)
+
+Four new questions about one patient, 2,302 in all: a 38-year-old with diabetes who has lost half the bone on one side of a molar. They ask for the worst surface and its grade from the radiograph, what light smoking and a good HbA1c do to that grade, what comes first for an 8 mm pocket, and which pocket still needs treatment.
+No key was wrong. The audit found two that gave their answers away and one explanation that disagreed with itself, and all three were fixed. Fact `MG-5`, whose quotes no longer matched their source, was repaired. 6 helpers. Next in this chain is case E. [Report](bank/reports/QB-23.md#qb-23-d).
 
 ### 2026-12-31 · Prosthodontics, fourth batch (QB-16-04)
 
