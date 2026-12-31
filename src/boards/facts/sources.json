@@ -13419,5 +13419,27 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11594661&rettype=xml",
     "kind": "xml",
     "date": "2024"
+  },
+  "aasld-hbv-2018": {
+    "title": "Update on Prevention, Diagnosis, and Treatment of Chronic Hepatitis B: AASLD 2018 Hepatitis B Guidance",
+    "org": "Hepatology (American Association for the Study of Liver Diseases)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5975958/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5975958&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "medlineplus-fbn1": {
+    "title": "FBN1 gene",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/gene/fbn1/",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "medlineplus-hiv-topic": {
+    "title": "HIV",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/hiv.html",
+    "kind": "html",
+    "date": "2026-12-31"
   }
 }

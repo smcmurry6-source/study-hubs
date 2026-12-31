@@ -4476,7 +4476,7 @@
   {
    "id": "GIM-22",
    "topic": "Core antibody alone, and rituximab",
-   "claim": "A positive total hepatitis B core antibody with a negative surface antigen and a negative surface antibody can be a false positive or can mean virus still hidden in the liver (occult infection). The usual steps are to repeat the test and then measure hepatitis B virus DNA. Rituximab can reactivate hepatitis B in people whose only marker is core antibody, sometimes with liver failure and death. Its label says to measure HBsAg and anti-HBc in everyone before the first dose, and to consult a physician who manages hepatitis B when either is positive.",
+   "claim": "A positive total hepatitis B core antibody with a negative surface antigen and a negative surface antibody can be a false positive or can mean virus still hidden in the liver (occult infection). The usual steps are to repeat the test and then measure hepatitis B virus DNA. Rituximab can reactivate hepatitis B in people whose only marker is core antibody, sometimes with liver failure and death. Its label says to measure HBsAg and anti-HBc in everyone before the first dose, and to consult a physician who manages hepatitis B when either is positive. The liver society's 2018 guidance recommends a preventive antiviral for people with core antibody who start a drug like rituximab, even when the surface antigen is negative.",
    "conditions": "An old infection whose surface antibody has faded gives the same pattern. The false-positive share varies widely with the assay.",
    "risk": "high",
    "cites": [
@@ -4504,6 +4504,11 @@
      "src": "isolated-antihbc-2020",
      "loc": "Management",
      "quote": "it is first recommended to rule out a false positive with a second assay"
+    },
+    {
+     "src": "aasld-hbv-2018",
+     "loc": "Immunosuppressive and cytotoxic therapy",
+     "quote": "we recommend that HBsAg-negative, anti-HBc–positive patients on drugs that target B lymphocytes such as rituximab be given prophylaxis"
     }
    ],
    "units": [
@@ -5125,7 +5130,7 @@
    "id": "GGD-29",
    "topic": "Turner syndrome",
    "claim": "In Turner syndrome one X chromosome is missing or altered. Girls are short, and most do not start puberty without hormones. A broad or webbed neck and a high, narrow palate are common. A chromosome count (karyotype) is the standard test, and unexplained short stature or delayed puberty in a girl is reason enough to order it. A third to a half are born with a heart defect, such as coarctation, a narrowed aorta that makes the blood pressure higher in the arms than in the legs.",
-   "conditions": "Noonan syndrome looks similar, with normal chromosomes and usually a different heart defect.",
+   "conditions": "Noonan syndrome looks similar, with normal chromosomes and usually a different heart defect. Marfan syndrome, from changes in the fibrillin-1 gene (FBN1), also affects the aorta and palate, but those patients are tall.",
    "risk": "high",
    "cites": [
     {
@@ -5157,6 +5162,11 @@
      "src": "medlineplus-coarctation",
      "loc": "Exams and Tests",
      "quote": "The blood pressure in the legs is usually less than in the arms"
+    },
+    {
+     "src": "medlineplus-fbn1",
+     "loc": "Health conditions",
+     "quote": "pathogenic variants in the FBN1 gene can cause Marfan syndrome"
     }
    ],
    "units": [
@@ -5202,7 +5212,7 @@
   {
    "id": "GGD-31",
    "topic": "Late congenital syphilis",
-   "claim": "Syphilis caught before birth can show itself after age 2. The classic three signs are notched upper central incisors (Hutchinson teeth), hearing loss from the inner ear and inflamed, cloudy corneas (interstitial keratitis). The first molars can have small, crowded cusps (mulberry molars). Blood tests for syphilis check for it. Other causes of hearing loss have their own eye signs: blue whites in osteogenesis imperfecta, and pale or two-colored irises in Waardenburg syndrome.",
+   "claim": "Syphilis caught before birth can show itself after age 2. The classic three signs are notched upper central incisors (Hutchinson teeth), hearing loss from the inner ear and inflamed, cloudy corneas (interstitial keratitis). The first molars can have small, crowded cusps (mulberry molars). Blood tests for syphilis check for it. Other causes of hearing loss have their own eye signs: blue whites in osteogenesis imperfecta, whose teeth can be discolored and weak, and pale or two-colored irises in Waardenburg syndrome.",
    "conditions": "The three signs rarely all appear in one person. Teeth alone do not prove it.",
    "risk": "medium",
    "cites": [
@@ -5230,6 +5240,11 @@
      "src": "medlineplus-oi",
      "loc": "Description",
      "quote": "typically have a blue or grey tint to the part of the eye that is usually white"
+    },
+    {
+     "src": "medlineplus-di",
+     "loc": "Description",
+     "quote": "This condition causes the teeth to be discolored (most often a blue-gray or yellow-brown color) and translucent"
     }
    ],
    "units": [
@@ -5241,7 +5256,7 @@
   {
    "id": "GGD-32",
    "topic": "Achondroplasia and the opening at the skull base",
-   "claim": "In achondroplasia the opening at the base of the skull (foramen magnum) is small and can squeeze the brainstem, most often in the first year. That can stop the signal to breathe, so the baby pauses in sleep without trying to breathe (central apnea). In obstructive apnea the airway is blocked instead. Keep the head and neck supported, avoid uncontrolled head movement, and get medical care quickly when a baby shows signs.",
+   "claim": "In achondroplasia the opening at the base of the skull (foramen magnum) is small and can squeeze the brainstem, most often in the first year. That can stop the signal to breathe, so the baby pauses in sleep without trying to breathe (central apnea). In obstructive apnea the airway is blocked instead. Keep the head and neck supported, avoid uncontrolled head movement, and get medical care quickly when a baby shows signs. The chest is often small, which can limit breathing, and a narrow canal in the lower back can later cause leg pain and weakness.",
    "conditions": "Obstructive apnea is also very common in achondroplasia, and one person can have both. A sleep study and an MRI sort them out.",
    "risk": "high",
    "cites": [
@@ -5269,6 +5284,16 @@
      "src": "medlineplus-central-apnea",
      "loc": "Causes",
      "quote": "breathing stops and starts because the airway is narrowed or blocked"
+    },
+    {
+     "src": "medlineplus-achondroplasia",
+     "loc": "Description",
+     "quote": "tingling, and weakness in the legs that can make walking difficult"
+    },
+    {
+     "src": "achondroplasia-review-2019",
+     "loc": "Small chest",
+     "quote": "In addition to the chest being often smaller than average"
     }
    ],
    "units": [
@@ -5280,8 +5305,8 @@
   {
    "id": "GIM-26",
    "topic": "Severe combined immunodeficiency and live vaccines",
-   "claim": "A baby with severe combined immunodeficiency (SCID) gets thrush that keeps coming back, chronic diarrhea, poor growth and life-threatening infections. Live vaccines can cause the disease they are meant to prevent. The rotavirus vaccine is a live virus given by mouth and must not be given: it has caused severe, lasting diarrhea in these babies. Newborn screening finds most cases in the United States.",
-   "conditions": "The other vaccines due at 4 months (diphtheria, tetanus and whooping cough; hepatitis B; pneumococcus) contain no live germ.",
+   "claim": "Severe combined immunodeficiency has several genetic causes, and the most common one, X-linked, affects boys. A baby with severe combined immunodeficiency (SCID) gets thrush that keeps coming back, chronic diarrhea, poor growth and life-threatening infections. Live vaccines can cause the disease they are meant to prevent. The rotavirus vaccine is a live virus given by mouth and must not be given: it has caused severe, lasting diarrhea in these babies. Newborn screening finds most cases in the United States.",
+   "conditions": "The other vaccines given in the first months (diphtheria, tetanus and whooping cough; hepatitis B; pneumococcus) contain no live germ.",
    "risk": "high",
    "cites": [
     {
@@ -5336,7 +5361,7 @@
     {
      "src": "src-update-2023",
      "loc": "Outcomes",
-     "quote": "Results from the ISRCS showed 36% mortality"
+     "quote": "Results from the ISRCS showed 36% mortality and 25% remain on dialysis at 1 year"
     },
     {
      "src": "ssc-french-2021",
@@ -5354,7 +5379,7 @@
    "id": "GIM-28",
    "topic": "Cystic fibrosis: keep patients apart from each other",
    "claim": "Thick, sticky mucus and lung infections from early life mark cystic fibrosis. People with cystic fibrosis can pass lung bacteria such as Pseudomonas aeruginosa and Burkholderia to one another, and some strains have caused more illness and death. The 2013 guideline has every patient wear a mask in a clinic and stay at least 6 feet from others with cystic fibrosis. Taking them straight to a room avoids the shared waiting area.",
-   "conditions": "The rule is about contact between people with cystic fibrosis who do not live together. Usual infection control still applies to everyone.",
+   "conditions": "The rule is about contact between people with cystic fibrosis who do not live together. Usual infection control still applies to everyone. HIV spreads through certain body fluids, not by sharing a room.",
    "risk": "medium",
    "cites": [
     {
@@ -5381,6 +5406,11 @@
      "src": "cf-ipc-debate-2020",
      "loc": "Discussion",
      "quote": "immediate rooming without a communal waiting area"
+    },
+    {
+     "src": "medlineplus-hiv-topic",
+     "loc": "How does HIV spread?",
+     "quote": "HIV is spread through certain body fluids from a person who has HIV"
     }
    ],
    "units": [
