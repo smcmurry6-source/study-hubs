@@ -1,0 +1,507 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0246",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Five options (A-E); the format is a single best answer with four. A (lunch the next day, about 15 hours) is the weakest distractor.",
+          "suggestion": "Drop A and keep Saturday, Sunday brunch, Monday and the next Thursday, so the key is not simply the latest choice. Update the letters and why lines."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Saturday dinner is about 46 hours after the last tablet, nearly six half-lives, not \"about five\"; and why B says two days \"have passed\" when that is not true until 9 pm.",
+          "suggestion": "Say \"nearly six half-lives later\" and \"not even two full days have passed\"."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The item has five options (A-E); the format is four. E does no work, since the stem asks for the first meal and D always comes before it.",
+          "suggestion": "Delete E and its why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The timing given for Saturday's dinner is off. Dinner at 6-7 pm is about 45-46 hours after the dose, so it is nearly six half-lives, not 'about five', and two full days have not yet passed (they end at 9 pm), though why B says 'only two have passed'. The item turns on counting full days, so this matters.",
+          "suggestion": "Explanation: 'nearly six half-lives later'. Why B: 'the label sets its wait in days, and not even two full days have passed'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "It calls Saturday's dinner the most tempting wrong answer, but Sunday brunch is at least as tempting to a student who knows the three-day rule and counts Thursday plus three.",
+          "suggestion": "Discuss Sunday brunch in the explanation as well, or as the main trap."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The first safe one' conflicts with the next lines, which say the CDC finds the wait unnecessary. 'It covers products with propylene glycol too' also has no clear subject.",
+          "suggestion": "Write 'the first one the label allows' and 'The label's rule covers products with propylene glycol too'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Across this batch, D is the key in 7 of 9 items (all but R04 and R06).",
+          "suggestion": "Rebalance key positions unless the site shuffles the choices."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0252",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and D each give a \"because\" reason; only the key C has none, so it stands out by form. C also reads awkwardly after \"What do these results show?\"",
+          "suggestion": "Reword C, e.g. \"Both drugs beat placebo, but which one is stronger is not known\", and drop a \"because\" from one or two distractors."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed quotes cover overlapping intervals and the need for a direct comparison; none supports the claim that a smaller P value does not mean a stronger drug (why A).",
+          "suggestion": "Add a quote on P values and effect size to EV-7."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0248",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says M1 would rise \"if the enzyme were sped up\". CYP2D6 is not meaningfully inducible by drugs, so this suggests an interaction that does not happen in practice.",
+          "suggestion": "End the line at \"someone born with an unusually fast CYP2D6\"."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation gives acetaminophen 1,000 mg, but the RX-2 quote printed covers only the NSAID starting doses.",
+          "suggestion": "Add the guideline quote for acetaminophen alone when NSAIDs are contraindicated."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D ends 'or if the enzyme were sped up'. CYP2D6 is not meaningfully induced by drugs, so this suggests an interaction that students won't meet, and no cited fact supports it.",
+          "suggestion": "Cut it: 'This is the picture in someone born with an unusually fast CYP2D6.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'A seizure or serotonin syndrome' is the only danger that appears twice (B and C), which hints that it is the right half.",
+          "suggestion": "Optional: give C a different danger, such as dangerously slow breathing, and adjust its why line."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0244",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"See or call him first\" is unclear about who contacts whom, after the key tells the mother to call.",
+          "suggestion": "Say \"If she calls, talk with them or see him before prescribing\"."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0250",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B: \"Its target has changed shape\" reads as the streptococcus's or clavulanate's target; it is amoxicillin's target.",
+          "suggestion": "Say \"Amoxicillin's target in the streptococcus has changed shape.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0243",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem states that all four \"had a reaction to a medicine\" and that each choice gives \"the likely cause\". That contradicts D, where the cause may be the shrimp, and it settles the very uncertainty the item tests.",
+          "suggestion": "Use \"Four patients had a bad reaction last month. Each choice gives the reaction, then the suspected cause.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"A night in the hospital\" could be an emergency room stay; the cited criterion is admission to the hospital.",
+          "suggestion": "Say \"admitted to the hospital overnight\" in D, and match A."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0249",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is hard to defend: nothing in it gives a reason to halve methadone when the antifungal is nystatin, so it mainly completes the 2 x 2 pattern.",
+          "suggestion": "Could be replaced with another plausible plan, such as clotrimazole troches with no contact with the clinic, only if a fact supports ruling it out; otherwise leave."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A is a weak distractor: a student who picks nystatin has little reason to also halve the methadone, so the item is mostly nystatin vs fluconazole.",
+          "suggestion": "Could become nystatin plus stopping the fluticasone inhaler, which tests a real error (RES-6)."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says the suspension has sugar in it, but no cited fact covers this.",
+          "suggestion": "Add a fact for the sucrose content, or drop the sentence."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0247",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A and C put local drugs in \"the deep pocket\", but no probing depths are given; the chip is labeled for pockets of 5 mm or more.",
+          "suggestion": "Add depths for teeth 3 and 14 (e.g. 6 mm) to the findings, so depth cannot be a reason to drop either."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A numbs 'the quadrant', but B, C and D treat teeth 3, 30 and 14, which are in three different quadrants.",
+          "suggestion": "Write 'to numb the areas being treated', or put the sites in one quadrant."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Two why lines have no cited fact: the microspheres hold minocycline (B), and true lidocaine allergy is rare (A). Both are correct.",
+          "suggestion": "Add the minocycline microsphere label and a local anesthetic allergy fact."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0251",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A gives 18% against 27% with no P value or interval, so a careful student can object that the difference may be chance. It is still the best of the four.",
+          "suggestion": "Add \"(P = 0.01)\" or similar to A, and to D so the key is not the only one with it."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not say what made the comparison fair.",
+          "suggestion": "Mention that chance decided who got which rinse."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0245",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why A says she needs another method \"while she takes it\". Enzyme induction outlasts rifampin; pill labeling advises backup contraception for 28 days after an enzyme inducer is stopped. As written, she could stop backup too early.",
+          "suggestion": "Say \"while she takes it and for about four weeks after the last dose\", with a cited fact, or say \"ask her prescriber when it is safe to stop the other method\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"Which antibiotic makes her pill less reliable\" is singular and assumes there is one, which argues against \"Neither\" and \"Both\".",
+          "suggestion": "Ask \"which of her antibiotics, if any, makes her pill less reliable?\""
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "\"Call the clinician who prescribes her pill today\" can be read as prescribing today.",
+          "suggestion": "Say \"call today the clinician who prescribes her pill\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks 'which antibiotic makes her pill less reliable?' The singular assumes exactly one does, so A (Both) and C (Neither) can be dropped without any knowledge.",
+          "suggestion": "Ask 'Which of her two antibiotics, if any, would make her pill less reliable?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why D says she needs another method 'while she takes it'. Enzyme induction outlasts rifampin, and pill labels advise backup for 28 days after an enzyme inducer is stopped, so this advice ends protection too early.",
+          "suggestion": "Say 'while she takes it and for 28 days after the last dose', and add a cited fact for that, or say 'her prescriber will tell her how long after it ends'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'call the clinician who prescribes her pill today' reads as if the pill is prescribed today.",
+          "suggestion": "Write 'and today she should call the clinician who prescribes her pill'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0256",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "current",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key is acetaminophen 1,000 mg, but the RX-2 quote printed supports only the NSAID starting doses; the acetaminophen dose rests on the claim alone.",
+          "suggestion": "Add the ADA guideline quote for full-dose acetaminophen when NSAIDs are contraindicated."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The explanation says \"the guideline\" without naming it, and the source is the 2013 bariatric guideline, which has a 2019 update with the same advice.",
+          "suggestion": "Name the bariatric surgery guideline and cite the 2019 update."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"Acetaminophen gives relief without the question\" is unclear.",
+          "suggestion": "Say \"acetaminophen relieves pain without that possible ulcer risk\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation and why B say 'the guideline' without naming it. In a dental pain item, students will assume the ADA guideline, but the advice is from the bariatric surgery guideline.",
+          "suggestion": "Name it at first use: 'The bariatric surgery guideline asks patients to avoid NSAIDs if possible'."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "RX-20 cites the 2013 bariatric guideline, which was updated in 2019. To my knowledge the update keeps the NSAID advice, so the key stands.",
+          "suggestion": "Check the 2019 update and cite it in place of the 2013 one."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0254",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says anaphylaxis to penicillin \"rules out a cephalosporin\". That is the ADA rule, but current allergy guidance allows cephalosporins with a different side chain; cephalexin shares one with ampicillin.",
+          "suggestion": "Say \"Under the ADA guideline, anaphylaxis to penicillin rules out cephalexin\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"A normal ECG last month\" is an odd detail in a dental history and hints at the QT drug as the key.",
+          "suggestion": "Fold it in naturally, e.g. \"High blood pressure; lisinopril. Heart checkup last month, ECG normal\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation omits the main drawback of azithromycin in AB-5: higher bacterial resistance.",
+          "suggestion": "Add that resistance is more common, so recheck her in a few days."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'A normal ECG last month' is there only to clear a QT-prolonging drug, so it points toward the macrolide (or C).",
+          "suggestion": "Acceptable, since the reasoning needs it; could be blended in as part of a routine check-up."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says anaphylaxis 'rules out a cephalosporin'. That is the ADA dental guideline's position; newer allergy guidance allows cephalosporins with a different side chain. Cephalexin's side chain matches ampicillin's, so B is still wrong.",
+          "suggestion": "Say 'Under the ADA guideline, anaphylaxis to penicillin rules out cephalexin'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0255",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says anaphylaxis to penicillin \"rules out a cephalosporin\", which is broader than current allergy guidance (side-chain based).",
+          "suggestion": "Say \"Under the ADA guideline, anaphylaxis to penicillin rules out cephalexin\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"His is already long\": in congenital long QT syndrome the resting QT can be normal, and no ECG value is given.",
+          "suggestion": "Say \"He was born with a tendency to it\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'No bowel problems' is there only to clear clindamycin, so it hints at D.",
+          "suggestion": "Replace with a neutral line such as 'No other medical problems'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says anaphylaxis 'rules out a cephalosporin' as a flat rule. This is the ADA guideline's position; newer allergy guidance depends on the side chain. Cephalexin is still wrong here.",
+          "suggestion": "Say 'Under the ADA guideline, anaphylaxis to penicillin rules out cephalexin'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0253",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The everyday meanings of \"strong\" and \"conditional\" point to A without knowing the grading system.",
+          "suggestion": "Acceptable for level 2; D already tests the competing pull of certainty."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem does not name the grading system, and other systems use these words differently.",
+          "suggestion": "Say \"A dental guideline that uses GRADE makes...\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"Strong means nearly every patient should get it\" does not fit the example given, a strong recommendation against a treatment. The cited table also says \"most\", not \"nearly every\".",
+          "suggestion": "Say \"Strong means follow it for most patients, whether it is for or against a treatment\", and use \"most\" in the options too."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

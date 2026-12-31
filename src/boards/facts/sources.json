@@ -12593,5 +12593,283 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18294328&rettype=xml",
     "kind": "xml",
     "date": "2008-05"
+  },
+  "dm-amox-clav": {
+    "title": "Amoxicillin and clavulanate potassium: prescribing information",
+    "org": "DailyMed (National Library of Medicine)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=36efc48d-f5cf-fdb4-e063-6294a90a720b",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/36efc48d-f5cf-fdb4-e063-6294a90a720b.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "dm-levofloxacin": {
+    "title": "Levofloxacin: prescribing information",
+    "org": "DailyMed (National Library of Medicine)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b1a4aabb-42af-4133-8e82-0c7ec8fa79c3",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b1a4aabb-42af-4133-8e82-0c7ec8fa79c3.xml",
+    "kind": "spl",
+    "date": "2026-11-02"
+  },
+  "sinusitis-abx-2004": {
+    "title": "Antimicrobial treatment guidelines for acute bacterial rhinosinusitis",
+    "org": "Otolaryngology–Head and Neck Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7118847/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7118847&rettype=xml",
+    "kind": "xml",
+    "date": "2004-01"
+  },
+  "beta-lactam-resistance-perio-2012": {
+    "title": "Mechanisms of action of systemic antibiotics used in periodontal treatment and mechanisms of bacterial resistance to these drugs",
+    "org": "Journal of Applied Oral Science",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3881775/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3881775&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "prevotella-beta-lactamase-1999": {
+    "title": "β-Lactamase Production in Prevotella intermedia, Prevotella nigrescens, and Prevotella pallens Genotypes and In Vitro Susceptibilities to Selected Antimicrobial Agents",
+    "org": "Antimicrobial Agents and Chemotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC89487/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=89487&rettype=xml",
+    "kind": "xml",
+    "date": "1999-09",
+    "note": "Quotes are from the abstract."
+  },
+  "cdi-abx-meta-2013": {
+    "title": "Meta-Analysis of Antibiotics and the Risk of Community-Associated Clostridium difficile infection",
+    "org": "Antimicrobial Agents and Chemotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3632900/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3632900&rettype=xml",
+    "kind": "xml",
+    "date": "2013-05",
+    "note": "Quotes are from the abstract."
+  },
+  "iodine-allergy-2022": {
+    "title": "\"Doctor I Have an Iodine Allergy\"",
+    "org": "Ophthalmology and Therapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9114274/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9114274&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "bariatric-guideline-2013": {
+    "title": "Clinical Practice Guidelines for the Perioperative Nutritional, Metabolic, and Nonsurgical Support of the Bariatric Surgery Patient, 2013 Update",
+    "org": "American Association of Clinical Endocrinologists, The Obesity Society and American Society for Metabolic & Bariatric Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4142593/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4142593&rettype=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "bariatric-meds-2020": {
+    "title": "Medication Management after Bariatric Surgery: Providing Optimal Patient Care",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7290848/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7290848&rettype=xml",
+    "kind": "xml",
+    "date": "2020-06"
+  },
+  "marginal-ulcer-meta-2024": {
+    "title": "Nonsurgical risk factors for marginal ulcer following Roux-en-Y gastric bypass for obesity: a systematic review and meta-analysis of 14 cohort studies",
+    "org": "International Journal of Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10942228/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10942228&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "cfr-21-202-1": {
+    "title": "21 CFR 202.1: Prescription-drug advertisements",
+    "org": "Cornell Legal Information Institute copy of the Code of Federal Regulations",
+    "url": "https://www.law.cornell.edu/cfr/text/21/202.1",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "fda-surrogate-endpoints": {
+    "title": "Surrogate Endpoint Resources for Drug and Biologic Development",
+    "org": "Food and Drug Administration",
+    "url": "https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "greenland-pvalues-2016": {
+    "title": "Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations",
+    "org": "European Journal of Epidemiology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4877414&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "dm-sprintec": {
+    "title": "Sprintec (norgestimate and ethinyl estradiol): prescribing information",
+    "org": "DailyMed (National Library of Medicine)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=90240210-0bca-4a55-99dc-19f2b40d8e3f",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/90240210-0bca-4a55-99dc-19f2b40d8e3f.xml",
+    "kind": "spl",
+    "date": "2026-08-31"
+  },
+  "scd-numb-chin-2022": {
+    "title": "Numb Chin Syndrome in Sickle Cell Disease: A Systematic Review and Recommendations for Investigation and Management",
+    "org": "Diagnostics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9776680/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9776680&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "ra-cervical-2023": {
+    "title": "Radiological assessment and surgical management of cervical spine involvement in patients with rheumatoid arthritis",
+    "org": "Rheumatology International",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9898347/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9898347&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "ra-aas-death-2023": {
+    "title": "Diagnosis and Prevalence (1975-2010) of Sudden Death due to Atlantoaxial Subluxation in Cervical Rheumatoid Arthritis: A Literature Review",
+    "org": "The Scientific World Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10569890/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10569890&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "ds-perio-2024": {
+    "title": "Periodontal disease in down syndrome: Predisposing factors and potential non-surgical therapeutic approaches",
+    "org": "Journal of Clinical Laboratory Analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10829694/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10829694&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "ds-perio-prevention-2016": {
+    "title": "Prevention and Periodontal Treatment in Down Syndrome Patients: A Systematic Review",
+    "org": "PLoS One",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4927059/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4927059&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "medlineplus-mg-ency": {
+    "title": "Myasthenia gravis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000712.htm",
+    "kind": "html"
+  },
+  "medlineplus-mg-genetics": {
+    "title": "Myasthenia gravis (Genetics)",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/myasthenia-gravis/",
+    "kind": "html"
+  },
+  "medlineplus-gca": {
+    "title": "Giant cell arteritis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000448.htm",
+    "kind": "html"
+  },
+  "medlineplus-als": {
+    "title": "Amyotrophic lateral sclerosis (ALS)",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000688.htm",
+    "kind": "html"
+  },
+  "wses-bloodless-2024": {
+    "title": "Strategies to prevent blood loss and reduce transfusion in emergency general surgery, WSES-AAST consensus paper",
+    "org": "World Journal of Emergency Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11251377/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11251377&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "dm-tisseel": {
+    "title": "Tisseel fibrin sealant, Baxter Healthcare",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b3f69e25-1b87-4507-81fa-582ea084673d",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b3f69e25-1b87-4507-81fa-582ea084673d.xml",
+    "kind": "spl",
+    "date": "2026-11-06"
+  },
+  "ama-4-1-1": {
+    "title": "Code of Medical Ethics Opinion 4.1.1: Genetic Testing & Counseling",
+    "org": "American Medical Association",
+    "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/genetic-testing-counseling",
+    "kind": "html"
+  },
+  "ama-3-2-1": {
+    "title": "Code of Medical Ethics Opinion 3.2.1: Confidentiality",
+    "org": "American Medical Association",
+    "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/confidentiality",
+    "kind": "html"
+  },
+  "cms-clia-certificate": {
+    "title": "Clinical Laboratory Improvement Amendments (CLIA): How to obtain a CLIA certificate",
+    "org": "Centers for Medicare & Medicaid Services",
+    "url": "https://www.cms.gov/regulations-and-guidance/legislation/clia/downloads/howobtaincertificateofwaiver.pdf",
+    "kind": "pdf"
+  },
+  "medlineplus-tcs": {
+    "title": "Treacher Collins syndrome",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/treacher-collins-syndrome/",
+    "kind": "html"
+  },
+  "merck-neutropenia": {
+    "title": "Neutropenia",
+    "org": "Merck Manual Professional",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/leukopenias/neutropenia",
+    "kind": "html"
+  },
+  "medlineplus-blood-diff": {
+    "title": "Blood differential test",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003657.htm",
+    "kind": "html"
+  },
+  "medlineplus-fh": {
+    "title": "Familial hypercholesterolemia",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/familial-hypercholesterolemia/",
+    "kind": "html"
+  },
+  "eas-fh-2013": {
+    "title": "Familial hypercholesterolaemia is underdiagnosed and undertreated in the general population: guidance for clinicians to prevent coronary heart disease",
+    "org": "European Heart Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3844152/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3844152&rettype=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "medlineplus-gout": {
+    "title": "Gout",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000422.htm",
+    "kind": "html"
+  },
+  "dm-erbitux": {
+    "title": "Erbitux (cetuximab) solution, ImClone",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8bc6397e-4bd8-4d37-a007-a327e4da34d9",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8bc6397e-4bd8-4d37-a007-a327e4da34d9.xml",
+    "kind": "spl",
+    "date": "2026-04-30"
+  },
+  "mono-return-play-2014": {
+    "title": "Return to play after infectious mononucleosis",
+    "org": "Sports Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4000473/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4000473&rettype=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "a1c-poct-2025": {
+    "title": "Clinical Need for Point-of-Care Testing for Diabetes in Clinical and Laboratory Improvement Amendments-Waived Settings",
+    "org": "Clinical Diabetes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12019004/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12019004&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "medlineplus-down-syndrome": {
+    "title": "Down syndrome",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/down-syndrome/",
+    "kind": "html"
   }
 }

@@ -1,0 +1,175 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'A normal ECG last month' is there only to clear a QT-prolonging drug, so it points toward the macrolide (or C).",
+    "suggestion": "Acceptable, since the reasoning needs it; could be blended in as part of a routine check-up."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says anaphylaxis 'rules out a cephalosporin'. That is the ADA dental guideline's position; newer allergy guidance allows cephalosporins with a different side chain. Cephalexin's side chain matches ampicillin's, so B is still wrong.",
+    "suggestion": "Say 'Under the ADA guideline, anaphylaxis to penicillin rules out cephalexin'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem asks 'which antibiotic makes her pill less reliable?' The singular assumes exactly one does, so A (Both) and C (Neither) can be dropped without any knowledge.",
+    "suggestion": "Ask 'Which of her two antibiotics, if any, would make her pill less reliable?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why D says she needs another method 'while she takes it'. Enzyme induction outlasts rifampin, and pill labels advise backup for 28 days after an enzyme inducer is stopped, so this advice ends protection too early.",
+    "suggestion": "Say 'while she takes it and for 28 days after the last dose', and add a cited fact for that, or say 'her prescriber will tell her how long after it ends'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'call the clinician who prescribes her pill today' reads as if the pill is prescribed today.",
+    "suggestion": "Write 'and today she should call the clinician who prescribes her pill'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is a weak distractor: a student who picks nystatin has little reason to also halve the methadone, so the item is mostly nystatin vs fluconazole.",
+    "suggestion": "Could become nystatin plus stopping the fluticasone inhaler, which tests a real error (RES-6)."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says the suspension has sugar in it, but no cited fact covers this.",
+    "suggestion": "Add a fact for the sucrose content, or drop the sentence."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D ends 'or if the enzyme were sped up'. CYP2D6 is not meaningfully induced by drugs, so this suggests an interaction that students won't meet, and no cited fact supports it.",
+    "suggestion": "Cut it: 'This is the picture in someone born with an unusually fast CYP2D6.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'A seizure or serotonin syndrome' is the only danger that appears twice (B and C), which hints that it is the right half.",
+    "suggestion": "Optional: give C a different danger, such as dangerously slow breathing, and adjust its why line."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A numbs 'the quadrant', but B, C and D treat teeth 3, 30 and 14, which are in three different quadrants.",
+    "suggestion": "Write 'to numb the areas being treated', or put the sites in one quadrant."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Two why lines have no cited fact: the microspheres hold minocycline (B), and true lidocaine allergy is rare (A). Both are correct.",
+    "suggestion": "Add the minocycline microsphere label and a local anesthetic allergy fact."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'No bowel problems' is there only to clear clindamycin, so it hints at D.",
+    "suggestion": "Replace with a neutral line such as 'No other medical problems'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A says anaphylaxis 'rules out a cephalosporin' as a flat rule. This is the ADA guideline's position; newer allergy guidance depends on the side chain. Cephalexin is still wrong here.",
+    "suggestion": "Say 'Under the ADA guideline, anaphylaxis to penicillin rules out cephalexin'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation and why B say 'the guideline' without naming it. In a dental pain item, students will assume the ADA guideline, but the advice is from the bariatric surgery guideline.",
+    "suggestion": "Name it at first use: 'The bariatric surgery guideline asks patients to avoid NSAIDs if possible'."
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "RX-20 cites the 2013 bariatric guideline, which was updated in 2019. To my knowledge the update keeps the NSAID advice, so the key stands.",
+    "suggestion": "Check the 2019 update and cite it in place of the 2013 one."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "The item has five options (A-E); the format is four. E does no work, since the stem asks for the first meal and D always comes before it.",
+    "suggestion": "Delete E and its why line."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The timing given for Saturday's dinner is off. Dinner at 6-7 pm is about 45-46 hours after the dose, so it is nearly six half-lives, not 'about five', and two full days have not yet passed (they end at 9 pm), though why B says 'only two have passed'. The item turns on counting full days, so this matters.",
+    "suggestion": "Explanation: 'nearly six half-lives later'. Why B: 'the label sets its wait in days, and not even two full days have passed'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "It calls Saturday's dinner the most tempting wrong answer, but Sunday brunch is at least as tempting to a student who knows the three-day rule and counts Thursday plus three.",
+    "suggestion": "Discuss Sunday brunch in the explanation as well, or as the main trap."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The first safe one' conflicts with the next lines, which say the CDC finds the wait unnecessary. 'It covers products with propylene glycol too' also has no clear subject.",
+    "suggestion": "Write 'the first one the label allows' and 'The label's rule covers products with propylene glycol too'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Across this batch, D is the key in 7 of 9 items (all but R04 and R06).",
+    "suggestion": "Rebalance key positions unless the site shuffles the choices."
+   }
+  ]
+ }
+]

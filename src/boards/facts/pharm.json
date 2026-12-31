@@ -385,6 +385,11 @@
      "src": "ada-pain-2024",
      "loc": "Recommendation 1.1 / 2.1",
      "quote": "the panel suggests initiating the pain management using an NSAID alone (eg, 400 mg of ibuprofen or 440 mg of naproxen sodium) or in combination with acetaminophen (eg, 500 mg)"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Recommendation 1.4",
+     "quote": "the panel suggests the postprocedural use of acetaminophen alone at full therapeutic dose (eg, 1,000 mg)"
     }
    ],
    "units": [
@@ -4517,6 +4522,16 @@
      "quote": "it is not necessary to be certain of a cause/effect relationship between the adverse event and the use of the medical product"
     },
     {
+     "src": "fda-form-3500",
+     "loc": "General instructions",
+     "quote": "Please limit your submissions to those events that are serious."
+    },
+    {
+     "src": "fda-form-3500",
+     "loc": "General instructions",
+     "quote": "Adverse events involving vaccines should be reported to the Vaccine Adverse Event Reporting System (VAERS)"
+    },
+    {
      "src": "fda-serious-event",
      "loc": "Hospitalization",
      "quote": "Report if admission to the hospital or prolongation of hospitalization was a result of the adverse event"
@@ -4800,6 +4815,443 @@
     "medcx"
    ],
    "topic": "medication-history",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RX-20",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After bariatric surgery such as Roux-en-Y gastric bypass, NSAIDs are avoided if possible, because they have been linked to ulcers and perforation where the stomach pouch joins the bowel (the anastomosis). The guideline says to have another pain medicine picked out before the surgery. For dental pain, acetaminophen at full dose is the choice.",
+   "conditions": "A 2013 guideline (grade C). The evidence is mixed: a 2024 meta-analysis found no significant link between NSAIDs and marginal ulcers (odds ratio 1.337, 95% CI 0.632 to 2.826). Key it as \"avoid, choose acetaminophen first\", never as an absolute contraindication.",
+   "cites": [
+    {
+     "src": "bariatric-guideline-2013",
+     "loc": "R64",
+     "quote": "should be completely avoided after bariatric surgery, if possible, because they have been implicated in the development of anastomotic ulcerations/ perforations"
+    },
+    {
+     "src": "bariatric-meds-2020",
+     "loc": "Drug-class-specific recommendations",
+     "quote": "NSAIDs and corticosteroids should be avoided due to risk of gastric damage"
+    },
+    {
+     "src": "marginal-ulcer-meta-2024",
+     "loc": "Results",
+     "quote": "NSAIDs (OR: 1.337; 95% CI: 0.632–2.826"
+    }
+   ],
+   "see": [
+    "RX-2"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "acute-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RX-21",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Opioids for teenagers after dental surgery: adolescents have an especially high risk of opioid use disorder, even after a single exposure, so the ADA guideline asks for extreme caution. It also says to avoid delayed (\"just-in-case\") opioid prescriptions, and to get consent from the parent or guardian of a minor.",
+   "conditions": "Not a ban: the guideline's rare opioid add-on covers adolescents too (RX-3).",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-pain-2024",
+     "loc": "Background, on adolescents",
+     "quote": "Adolescents are at an especially increased risk of developing an opioid use disorder, even after a single exposure"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Abstract",
+     "quote": "should exert extreme caution when prescribing opioids to adolescents and young adults"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Discussion, opioid stewardship",
+     "quote": "avoid delayed prescriptions (just-in-case approach)"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Good practice statements, when opioids are prescribed",
+     "quote": "obtain informed consent from the patient (or in the case of minors, the parent or guardian)"
+    }
+   ],
+   "see": [
+    "RX-1",
+    "RX-3"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "acute-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Tramadol with a CYP2D6 inhibitor (the label's examples include paroxetine, fluoxetine, bupropion and quinidine): tramadol goes up and M1, the stronger opioid, goes down. The higher tramadol raises the risk of seizures and serotonin syndrome, and the lower M1 can weaken pain relief.",
+   "conditions": "CYP3A4 inhibitors are different: they can raise both tramadol and M1.",
+   "cites": [
+    {
+     "src": "dm-tramadol",
+     "loc": "7 Drug Interactions, Inhibitors of CYP2D6",
+     "quote": "may result in an increase in the plasma concentration of tramadol and a decrease in the plasma concentration of M1"
+    },
+    {
+     "src": "dm-tramadol",
+     "loc": "5.7 Risks of Interactions with Drugs Affecting Cytochrome P450 Isoenzymes",
+     "quote": "increased risk for serious adverse events including seizures and serotonin syndrome"
+    },
+    {
+     "src": "dm-tramadol",
+     "loc": "7 Drug Interactions, Inhibitors of CYP2D6",
+     "quote": "decreased M1 exposure could result in decreased therapeutic effects"
+    },
+    {
+     "src": "dm-tramadol",
+     "loc": "7 Drug Interactions, Inhibitors of CYP2D6",
+     "quote": "Examples: Quinidine, fluoxetine, paroxetine and bupropion"
+    }
+   ],
+   "see": [
+    "OPI-20",
+    "OPI-21",
+    "OPI-22"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "cyp-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-14",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Antibiotics and birth control pills: CDC says most broad-spectrum antibiotics don't make combined oral contraceptives less effective, but rifampin does. Amoxicillin's own label still warns that it may lower estrogen reabsorption and the pill's effect. With an enzyme inducer such as rifampin, the pill's label calls for a backup method during treatment and for 28 days after it ends.",
+   "conditions": "CDC's category for rifampin or rifabutin with combined pills is 3. Name CDC when keying that amoxicillin doesn't matter, because the drug's label differs.",
+   "stem_names": [
+    "CDC"
+   ],
+   "cites": [
+    {
+     "src": "cdc-mec-2024",
+     "loc": "Combined hormonal contraceptives, Antimicrobial therapy",
+     "quote": "Most broad-spectrum antibiotics do not affect the contraceptive effectiveness of COCs"
+    },
+    {
+     "src": "cdc-mec-2024",
+     "loc": "Combined hormonal contraceptives, Antimicrobial therapy",
+     "quote": "The balance of the evidence suggests that rifampin reduces the effectiveness of COCs"
+    },
+    {
+     "src": "dm-amoxicillin",
+     "loc": "7.4 Oral Contraceptives",
+     "quote": "leading to lower estrogen reabsorption and reduced efficacy of combined oral estrogen/progesterone contraceptives"
+    },
+    {
+     "src": "dm-sprintec",
+     "loc": "7 Drug Interactions, enzyme inducers",
+     "quote": "to continue back-up contraception for 28 days after discontinuing the enzyme inducer"
+    }
+   ],
+   "see": [
+    "DI-7"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Metronidazole and alcohol: the label says none during treatment and for at least 3 days after (DI-1). CDC's 2021 STI guidelines disagree and call avoiding alcohol unnecessary. The drug's half-life is about 8 hours.",
+   "conditions": "Say whose rule it is. Follow the label in keys.",
+   "cites": [
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Metronidazole and alcohol",
+     "quote": "refraining from alcohol use while taking metronidazole (or tinidazole) is unnecessary"
+    },
+    {
+     "src": "dm-metronidazole",
+     "loc": "Clinical Pharmacology",
+     "quote": "The average elimination half-life of metronidazole in healthy subjects is eight hours"
+    },
+    {
+     "src": "dm-metronidazole",
+     "loc": "Contraindications",
+     "quote": "Discontinue consumption of alcohol or products containing propylene glycol during and for at least three days after therapy"
+    }
+   ],
+   "see": [
+    "DI-1"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AL-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Chlorhexidine allergy: anaphylaxis has been reported with dental products that contain chlorhexidine. Someone who reacted to a chlorhexidine rinse must not get it in any form, which includes the PerioChip (2.5 mg of chlorhexidine in a gelatin chip).",
+   "units": [
+    "pharm",
+    "perio"
+   ],
+   "cites": [
+    {
+     "src": "dm-chlorhexidine-rinse",
+     "loc": "Contraindications",
+     "quote": "should not be used by persons who are known to be hypersensitive to chlorhexidine gluconate"
+    },
+    {
+     "src": "dm-chlorhexidine-rinse",
+     "loc": "Warnings",
+     "quote": "Anaphylaxis, as well as serious allergic reactions, have been reported during postmarketing use with dental products containing chlorhexidine"
+    },
+    {
+     "src": "dm-periochip",
+     "loc": "Contraindications",
+     "quote": "should not be used in any patient who has a known sensitivity to chlorhexidine"
+    },
+    {
+     "src": "dm-periochip",
+     "loc": "Description",
+     "quote": "contains 2.5 mg of chlorhexidine gluconate in a biodegradable matrix of hydrolyzed gelatin"
+    }
+   ],
+   "see": [
+    "LD-2"
+   ],
+   "topic": "drug-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AL-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A shellfish allergy isn't an iodine allergy: it is a reaction to tropomyosin, a muscle protein, so it doesn't rule out povidone-iodine.",
+   "conditions": "A past reaction to povidone-iodine itself is a different matter.",
+   "cites": [
+    {
+     "src": "iodine-allergy-2022",
+     "loc": "Background, on claimed iodine allergy",
+     "quote": "shellfish allergy is due to tropomyosins in muscle tissue"
+    },
+    {
+     "src": "iodine-allergy-2022",
+     "loc": "Key Summary Points",
+     "quote": "Iodine allergy is a myth."
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AB-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Clavulanate blocks some beta-lactamases, so it restores amoxicillin against bacteria that resist by making one, such as many Prevotella. It does nothing for bacteria that resist by changing their penicillin-binding proteins, such as resistant streptococci.",
+   "conditions": "The \"adds nothing\" quote is about Streptococcus pneumoniae. Resistant viridans streptococci share the mechanism (altered penicillin-binding proteins), not a beta-lactamase.",
+   "cites": [
+    {
+     "src": "dm-amox-clav",
+     "loc": "11 Description",
+     "quote": "possesses the ability to inactivate some beta-lactamases by blocking the active sites of these enzymes"
+    },
+    {
+     "src": "dm-amoxicillin",
+     "loc": "12.4 Microbiology",
+     "quote": "mediated primarily through enzymes called beta-lactamases that cleave the beta-lactam ring of amoxicillin, rendering it inactive"
+    },
+    {
+     "src": "prevotella-beta-lactamase-1999",
+     "loc": "Abstract",
+     "quote": "All isolates were susceptible to amoxicillin-clavulanate"
+    },
+    {
+     "src": "beta-lactam-resistance-perio-2012",
+     "loc": "Mechanisms",
+     "quote": "alteration(s) of the penicillin-binding proteins"
+    },
+    {
+     "src": "sinusitis-abx-2004",
+     "loc": "Amoxicillin",
+     "quote": "the addition of clavulanate to amoxicillin does not affect the intrinsic activity against S pneumoniae"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "antibiotic-resistance",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AB-14",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Risk of community C. difficile infection by antibiotic (2013 meta-analysis, odds ratios against no antibiotic): clindamycin 16.80, fluoroquinolones 5.50, cephalosporins, monobactams and carbapenems 5.68, macrolides 2.65. In someone at risk, the lower-risk drug is preferred.",
+   "conditions": "Observational data. For a patient with recent C. difficile and a severe penicillin allergy who truly needs an antibiotic, azithromycin has the lowest risk of the usual alternatives. It still isn't zero.",
+   "cites": [
+    {
+     "src": "cdi-abx-meta-2013",
+     "loc": "Abstract",
+     "quote": "clindamycin (OR = 16.80"
+    },
+    {
+     "src": "cdi-abx-meta-2013",
+     "loc": "Abstract",
+     "quote": "macrolides (OR = 2.65"
+    },
+    {
+     "src": "cdi-abx-meta-2013",
+     "loc": "Abstract",
+     "quote": "fluoroquinolones (OR = 5.50"
+    },
+    {
+     "src": "cdi-abx-meta-2013",
+     "loc": "Abstract",
+     "quote": "Avoidance of high-risk antibiotics (such as clindamycin, CMCs, and fluoroquinolones) in favor of lower-risk antibiotics"
+    }
+   ],
+   "see": [
+    "AB-5"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "antibiotic-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AB-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Long QT syndrome: azithromycin and levofloxacin can prolong the QT interval and cause torsades de pointes. Azithromycin's label lists congenital long QT syndrome among the higher-risk groups, and levofloxacin's says to avoid it with a known long QT interval. Clindamycin's label has no QT warning.",
+   "conditions": "That clindamycin's label has no QT warning was checked by searching the whole label (dm-clindamycin) for \"QT\" on 2026-12-31: none.",
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "dm-azithromycin",
+     "loc": "5.4 QT Prolongation",
+     "quote": "congenital long QT syndrome"
+    },
+    {
+     "src": "dm-levofloxacin",
+     "loc": "5.11 Prolongation of the QT Interval",
+     "quote": "should be avoided in patients with known prolongation of the QT interval"
+    }
+   ],
+   "see": [
+    "AB-5",
+    "OPI-14"
+   ],
+   "topic": "antibiotic-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A lab result or a surrogate (a stand-in measure such as bacteria killed in a dish or counts in saliva) doesn't show that patients do better. FDA counts a prescription-drug ad as misleading if it suggests such data have clinical significance when none has been shown.",
+   "conditions": "The rule covers prescription-drug ads. The principle holds for any product.",
+   "units": [
+    "pharm",
+    "pubh"
+   ],
+   "cites": [
+    {
+     "src": "cfr-21-202-1",
+     "loc": "(e)(6)(vii)",
+     "quote": "in a way that suggests they have clinical significance when in fact no such clinical significance has been demonstrated"
+    },
+    {
+     "src": "fda-surrogate-endpoints",
+     "loc": "What is a surrogate endpoint",
+     "quote": "A surrogate endpoint does not measure the clinical benefit of primary interest in and of itself"
+    }
+   ],
+   "topic": "reading-evidence",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Two drugs each beating placebo doesn't show which is better. A smaller P value against placebo doesn't mean a stronger drug, and overlapping confidence intervals don't prove the drugs are equal. That takes a direct comparison of the two.",
+   "units": [
+    "pharm",
+    "pubh"
+   ],
+   "cites": [
+    {
+     "src": "greenland-pvalues-2016",
+     "loc": "Common misinterpretations of confidence intervals, no. 21",
+     "quote": "If two confidence intervals overlap, the difference between two estimates or studies is not significant . No!"
+    },
+    {
+     "src": "greenland-pvalues-2016",
+     "loc": "Common misinterpretations of confidence intervals, no. 21",
+     "quote": "comparison between groups requires statistics that directly test and estimate the differences across groups"
+    },
+    {
+     "src": "greenland-pvalues-2016",
+     "loc": "Common misinterpretations of single P values",
+     "quote": "when a study is large, very minor effects or small assumption violations can lead to statistically significant tests"
+    }
+   ],
+   "topic": "reading-evidence",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "GRADE's strength of a recommendation is separate from the certainty of its evidence. Strong: most patients should get it. Conditional: different choices suit different patients, so the clinician helps each one decide by their own values and preferences. A panel can make a strong recommendation on low-certainty evidence: the ADA's against antibiotics for symptomatic irreversible pulpitis is one.",
+   "conditions": "The words \"recommends\" and \"suggests\" don't always match the strength (the ADA's 2024 pain guideline \"recommends\" some conditional ones), so a stem gives the printed strength.",
+   "units": [
+    "pharm",
+    "pubh"
+   ],
+   "cites": [
+    {
+     "src": "ada-abx-2019",
+     "loc": "Table 3",
+     "quote": "Most individuals should receive the intervention"
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Table 3",
+     "quote": "Recognize that different choices will be appropriate for individual patients and that you must help each patient arrive at a management decision consistent with his or her values and preferences"
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Recommendation 1",
+     "quote": "(Strong recommendation, low certainty in the evidence)"
+    }
+   ],
+   "see": [
+    "NRT-1"
+   ],
+   "topic": "reading-evidence",
    "recorded": "2026-12-31"
   }
  ]

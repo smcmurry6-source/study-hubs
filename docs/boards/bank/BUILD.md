@@ -217,7 +217,8 @@ and move answers off the middle of its number scales.
   *December 30, 2026 (QB-08-01).* [Thirteen added](reports/QB-08.md): 65 of 149.
   *December 30, 2026 (QB-08-02).* [Fourteen added, two repeats retired](reports/QB-08.md#qb-08-02): 77 of 149.
   *December 30, 2026 (QB-08-03).* [Fourteen added](reports/QB-08.md#qb-08-03): 91 of 149.
-  *December 31, 2026 (QB-08-04).* [Thirteen added, one draft dropped](reports/QB-08.md#qb-08-04): 104 of 149. **Next: QB-08-05**, [from here](reports/QB-08.md#for-the-next-session-qb-08-05).
+  *December 31, 2026 (QB-08-04).* [Thirteen added, one draft dropped](reports/QB-08.md#qb-08-04): 104 of 149.
+  *December 31, 2026 (QB-08-05).* [Fourteen added](reports/QB-08.md#qb-08-05): 118 of 149. **Next: QB-08-06**, [from here](reports/QB-08.md#for-the-next-session-qb-08-06).
 - [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
 
@@ -232,7 +233,8 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-30 · [QB-10-02](reports/QB-10.md#qb-10-02). Thirteen added, one of them FK6. Now 65/129 standalones.
   - [x] 2026-12-31 · [QB-10-03](reports/QB-10.md#qb-10-03). Thirteen added, none of them FK6. Now 78/129 standalones.
   - [x] 2026-12-31 · [QB-10-04](reports/QB-10.md#qb-10-04). Thirteen added, none of them FK6. Now 91/129 standalones.
-    QB-10-05 starts at `b-gpath-0206`, [from here](reports/QB-10.md#for-the-next-session-qb-10-05).
+  - [x] 2026-12-31 · [QB-10-05](reports/QB-10.md#qb-10-05). Thirteen added, none of them FK6. Now 104/129 standalones.
+    QB-10-06 starts at `b-gpath-0219`, [from here](reports/QB-10.md#for-the-next-session-qb-10-06).
 - [ ] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
 - [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
