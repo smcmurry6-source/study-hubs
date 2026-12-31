@@ -13,6 +13,12 @@ arenas and the tunnels between them, and back up, with the next three on the nex
 Sam asked for a full redesign, since this hub is used for years. Home shows every unit with its picture and a bar for its sections, Crown Harbor has its own tab, notes are read a section at a time, and
 the bank opens on what to practice. How it's built: [the hub note](../../vault/hubs/boards.md). T-15's art (emblem, masthead, medals, tint) and Home's non-affiliation line came with it. The first version drew Home as a harbor town; Sam took the harbor look out of the regular hub, and the expected exam date out everywhere, before it merged.
 
+### 2026-12-31 · Operative and prevention, fourth and last batch (QB-17-04)
+
+Eight new operative questions, 2,466 in all: whose reason for replacing sound amalgams is unethical, palatal wear in a teen who came with her mother, when to remove a hopeless lower first molar, a crumbling new molar in a 6-year-old, crowns in a teen with amelogenesis imperfecta, severe wear that doesn't bother the patient, what a chlorhexidine rinse does for decay, and gum-line notches beside wear facets.
+
+No key was wrong and none was dropped. The check found two to fix, and the audit found three that could be guessed. Operative is at 126 of 125 standalones, so **QB-17 is done**. 3 helpers. Next in this chain is QB-18-01, oral surgery. [Report](bank/reports/QB-17.md#qb-17-04).
+
 ### 2026-12-31 · The last four cases that need their picture (QB-24-05)
 
 Two new questions, 2,458 in all. Three published patients got a radiograph that one of their questions needs: cement left at an implant, an ear piercing on a panoramic image, and a periapical image where the beam missed a corner. The fourth asks whether a surgeon can keep the lower border of a jaw with a large tumor. Seven more were made clearer or harder to guess.

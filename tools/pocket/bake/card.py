@@ -1,4 +1,4 @@
-"""The moving card on the boards hub's Home, packed from card.js's and cardhome.js's pictures: hubs/boards/game/card-<place>.webp, and where everything is in them in card.json.
+"""The moving card on the boards hub's Home, packed from card.js's and cardhome.js's pictures: hubs/boards/game/card-<place>.webp, and where everything is in them in hubs/boards/card.json.
      node card.js && node cardhome.js && python3 card.py"""
 import base64, io, json, os
 from concurrent.futures import ProcessPoolExecutor
@@ -61,4 +61,4 @@ if __name__ == '__main__':
     with ProcessPoolExecutor() as ex:
         jobs = [ex.submit(home), ex.submit(timmy), *[ex.submit(place, r) for r in PLACES]]; out = {}
         for j in jobs: n, d, size = j.result(); out[n] = d; print(n, size // 1024, 'KB')
-    json.dump(out, open(G + '/card.json', 'w'), separators=(',', ':')); print('card.json', os.path.getsize(G + '/card.json') // 1024, 'KB')
+    json.dump(out, open(G + '/../card.json', 'w'), separators=(',', ':')); print('card.json', os.path.getsize(G + '/../card.json') // 1024, 'KB')

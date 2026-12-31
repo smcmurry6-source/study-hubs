@@ -1,0 +1,20 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The stem gives no rinse schedule. The gum benefit comes from regular-use trials, while the decay result comes from a cycle of daily for one month, then weekly for five. The key holds either way, but the two halves of A rest on different regimens.","suggestion":"Optional: say in the explanation that the gum result comes from other trials of regular rinsing."},
+ {"check":"style","severity":"low","detail":"Option D reads awkwardly ('about the same gingivitis and as many cavities') and doesn't match A's 'about as many cavities'.","suggestion":"D: 'Less plaque, but about as much gingivitis and about as many cavities'."}]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"Option A is the strongest rival: the patient acts on a mercury fear, and nothing says the dentist corrected it (the stem says only that the patients were told the fillings are sound). One could argue the dentist let a false belief stand. B is still the only act the Code names as unethical, so the key holds.","suggestion":"Optional: have the stem say each patient was told that the fillings are sound and safe."},
+ {"check":"rationale","severity":"low","detail":"The explanation says that in A 'the dentist promised no health benefit', which option A doesn't state; it only implies it by giving the request as the reason.","suggestion":"Say 'the patient did the asking, so this advice doesn't apply', or 'nothing says the dentist promised a health benefit'."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'With composite on the molars' leaves it unclear whether the father is asking about crowns for the molars or for all the affected teeth.","suggestion":"Optional: 'whether ceramic crowns on them should wait until age 20'."},
+ {"check":"citation","severity":"low","detail":"DVC-35 (inheritance, both dentitions affected) supports nothing in the key, the explanation or a why line.","suggestion":"Drop DVC-35 from this item; RST-19 is enough."}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The stem says 'lower first molar' for children aged 7 and 9, who also have primary first molars. The third-molar line and the root stages show that the permanent tooth is meant, so the answer doesn't change, but the word is missing.","suggestion":"Write 'a lower first permanent molar' in the stem and in the memory cue."},
+ {"check":"rationale","severity":"low","detail":"The explanation says 'the premolar can drift'; the source names the second premolar.","suggestion":"Say 'the second premolar'."}]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"B is the strongest rival: with a third of the height gone and dentin exposed, some dentists would add composite now to protect the teeth. The box (no pain, chews well, not bothered, normal pulps, a treatable cause) and the cited consensus make A the better choice, and 'for now' helps.","suggestion":"No change needed."},
+ {"check":"giveaway","severity":"low","detail":"The key is the shortest option, though only by a few characters compared with D.","suggestion":"Optional: trim D, for example 'Cut back on the acid, scan the teeth, and crown them next year'; if so, update its why line."}]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation says what to do if an eating disorder still seems likely, but not what to do if it doesn't, although it raises silent reflux. CAR-17 says to refer unexplained palatal wear to a physician.","suggestion":"Add: 'If not, and nothing else explains the wear, refer her to a physician to check for reflux.'"},
+ {"check":"rationale","severity":"low","detail":"'Wait on permanent crowns until the vomiting has stopped' reads as if vomiting were established, against the item's own point that the wear is only a clue.","suggestion":"Say 'and if she is vomiting, wait on permanent crowns until it has stopped'."}]}
+]

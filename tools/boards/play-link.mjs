@@ -26,7 +26,7 @@ const put = (to, data) => { const f = path.join(out, to); fs.mkdirSync(path.dirn
 const copy = (from, to, keep = () => true) => { for (const e of fs.readdirSync(path.join(root, from), { withFileTypes: true })) { const f = `${from}/${e.name}`, t = `${to}/${e.name}`; if (e.isDirectory()) copy(f, t, keep); else if (keep(f)) put(t, fs.readFileSync(path.join(root, f))); } };
 
 for (const d of ['content', 'game', 'img']) copy('hubs/boards/' + d, d);
-for (const f of ['boards.css', 'pages.js', 'card.js']) put(f, fs.readFileSync(path.join(root, 'hubs/boards', f)));
+for (const f of ['boards.css', 'pages.js', 'card.js', 'card.json']) put(f, fs.readFileSync(path.join(root, 'hubs/boards', f)));
 copy('assets/fonts', 'assets/fonts');
 const { files } = JSON.parse(fs.readFileSync(path.join(root, 'src/boards/pocket/sound/list.json'), 'utf8')), packs = {}, song = n => n.replace(/-.*/, ''), heavy = {}; for (const k in files) heavy[song(k)] = (heavy[song(k)] || 0) + files[k][1];
 /* a small song is one file, a big one a file for its bed (each of them) and one for the rest */

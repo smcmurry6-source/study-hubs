@@ -4,7 +4,7 @@
    the germ that's in it) by the tunnels between them, then up in another lift to the practice, and down to the next three.
    It starts with the place this player is at. Fetched by pages.js once the card is on the screen, and it draws only while it is.
    With motion off, or paused with its own button, the card is a still picture and nothing here is fetched.
-   The pictures are game/card-*.webp and card.json, photographed from the built game: tools/pocket/bake/card.js. The rock is painted
+   The pictures are game/card-*.webp, with where everything is in them in card.json (beside this file: the build owns the JSON in game/), photographed from the built game: tools/pocket/bake/card.js. The rock is painted
    here, in the colors of the game's own rides (src/boards/pocket/trip.js).
    shHarborCard.put(card, { at, names, fail }): the card's element (it may be a new one: Home is drawn again now and then, and
    the scene goes on where it was). shHarborCard.stop() */
@@ -86,7 +86,7 @@ window.shHarborCard = (function(){
 
   /* ---------- the pictures ---------- */
   var DATA = null, IMG = {}, want = null, base = "game/";
-  function fetchJSON(){ return fetch(base + "card.json").then(function(r){ if (!r.ok) throw new Error("card.json " + r.status); return r.json(); }); }
+  function fetchJSON(){ return fetch("card.json").then(function(r){ if (!r.ok) throw new Error("card.json " + r.status); return r.json(); }); }
   function load(n){ if (IMG[n]) return IMG[n]; var i = new Image(), o = IMG[n] = { ok: false, i: i }; i.onload = function(){ var done = function(){ o.ok = true; }; if (i.decode) i.decode().then(done, done); else done(); }; i.onerror = function(){ o.bad = true; setTimeout(function(){ if (IMG[n] === o) delete IMG[n]; }, 8000); }; i.src = base + "card-" + n + ".webp"; return o; }
   function ready(n){ var o = load(n); return o.ok; }
 
