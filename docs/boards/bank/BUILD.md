@@ -195,7 +195,8 @@ and move answers off the middle of its number scales.
   *December 31, 2026 (QB-23-D).* Case D is done: [`c-perio-0013`](reports/QB-23.md#qb-23-d), four questions, one needing its radiograph. Five cases to go. C and H wait until the endo chain is done in `pros` and `oper`.
   *December 31, 2026 (QB-23-E).* Case E is done: [`c-opath-0011`](reports/QB-23.md#qb-23-e), four questions, two needing their photo. Four cases to go.
   *December 31, 2026 (QB-23-F).* Case F is done: [`c-peds-0007`](reports/QB-23.md#qb-23-f), four questions, one needing its radiograph. Three cases to go.
-  *December 31, 2026 (QB-23-G).* Case G is done: [`c-oms-0008`](reports/QB-23.md#qb-23-g), four questions, one needing its radiograph. Two cases to go, C (pros) and H (oper), each once the endo chain has no batch open on that unit, [from here](reports/QB-23.md#for-the-next-session-case-c-or-h).
+  *December 31, 2026 (QB-23-G).* Case G is done: [`c-oms-0008`](reports/QB-23.md#qb-23-g), four questions, one needing its radiograph. Two cases to go, C (pros) and H (oper), each once the endo chain has no batch open on that unit.
+  *December 31, 2026 (QB-23-H).* Case H is done: [`c-oper-0009`](reports/QB-23.md#qb-23-h), four questions, one needing its bitewing. Only case C (pros) is left, then QB-24, [from here](reports/QB-23.md#for-the-next-session-case-c-or-qb-24).
 - [ ] **QB-24 · Improve existing visual practice.** Start with the [image questions the text gives away](reports/QB-06.md#for-qb-24): rewording them is quicker than finding new images. Add images to existing text cases where reading one is the real task, until the
   [image goals](COVERAGE.md#cases-and-images) are met. The ten visual standalones outside rad and opath come from
   Part 4. Recheck altered cases as complete sets.

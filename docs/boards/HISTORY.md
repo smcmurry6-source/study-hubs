@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Linked case H (QB-23-H)
+
+Four new questions about one patient, 2,369 in all: a 34-year-old whose last dentist was watching two spots of early decay. They ask which spot the new bitewing can answer and which needs a retake, what decay in the outer third of dentin calls for, why a trial of open cavities doesn't settle the choice for an unbroken spot, and when bitewings are due once a drying medicine and lemon drops raise her risk.
+No key was wrong. The check found one question that gave another away and one wrong choice that could be defended, and the audit found one that caution alone could answer. All were fixed. 7 helpers. Next in this chain is case C, once pros is free, then QB-24. [Report](bank/reports/QB-23.md#qb-23-h).
+
 ### 2026-12-31 · Infection control (QB-14-01)
 
 Nine new questions on infection control, 2,365 in all: recapping between two injections, a power cut during a sterilizer cycle, pouches wet from a leak, the only sterilizer broken, proof of measles immunity, three needlesticks where the worker's hepatitis B record is incomplete, and one instrument needed while the wrapped cycle is down. Infection control is done at 56 of 55.

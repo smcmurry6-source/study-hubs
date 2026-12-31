@@ -1,0 +1,80 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Image checked at full size, enlarged and at phone width: the 30/29 overlap (a white band wider than half the enamel) and the open 29/28 contact both show as keyed. But the easiest dark notch to see at the open contact is on the mesial of tooth 29, about level with the contact, not on the distal of tooth 28, where the change is very faint. A student who follows the key and then looks at the open contact may take that notch for the transfer note's spot, or ask why no one mentions it. It doesn't change the key, which is only about which contact can be read.",
+    "suggestion": "Have a dentist look at the mesial of tooth 29. If it is a real shadow, add a sentence to the explanation, e.g. 'This question asks only which contact can be read, not what is on it.' Don't point to a lesion on tooth 28."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "R02 opens with 'Clear images now show both spots', which reads as if both spots needed a new image. That is option A here, and it sits badly with the key, which says tooth 28 could already be read.",
+    "suggestion": "Change R02's opening to 'You now have a clear view of both spots.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option without a filling. A student who knows only 'don't drill early decay' can pick it without reading the depth. B is also weak: it calls the spot a cavity and then plans to wait 3 months to fill it, which few students would defend.",
+    "suggestion": "Consider making B a non-drilling plan tied to the wrong reading, e.g. 'Probably a cavity: use varnish now, and check it again in 12 months', so the plan alone doesn't single out D."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation's last sentence says decay in the middle or inner third 'would be read as a cavity and filled', with no hedge. CDX-13 says 'most' such lesions can be assumed cavitated, and the why for C and the memory cue both keep the hedge.",
+    "suggestion": "Write 'Most decay in the middle or inner third of dentin is taken to be a cavity and filled.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem gives healthy gum and floss that passes without catching, but the explanation only says 'nothing does here' and never says what those findings are for.",
+    "suggestion": "Name them: 'Nothing does here: the gum is healthy and floss doesn't catch.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C ('The patients it enrolled') can be defended from the stem's own wording. 'Each had high decay risk and one open cavity in a back tooth' makes the open cavity an entry criterion of the patients, and this patient has no open cavity. In PICO terms the lesion is part of the population. The why for C answers only the risk half ('adults at high risk of decay, and she is one'), so it doesn't rebut this. B is still the more precise answer.",
+    "suggestion": "Separate the person from the lesion in the stem: 'a randomized trial of 240 adults at high risk of decay. In each, one open cavity in a back tooth was treated.' Or narrow C to 'The decay risk of its patients'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "'Both spots look the same on every set of bitewings' tells the student that tooth 30 was never filled. In R02, options A, B and C all place a filling in tooth 30, so this one line leaves only R02's key. It matters if students can see the whole set or go back before the feedback. R04's own key (A) is sound: at raised risk the adult interval is 6 to 18 months, she is at 14, and B, C and D all fall outside it.",
+    "suggestion": "Use a neutral opening: 'Four years later, no set of bitewings has shown new or growing decay.' Change the explanation's last sentence to match: 'Four years without new decay is good news, but it came before the lemon drops.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue gives 6 to 18 months with no age limit, but the cited row (RXS-31) is for adults. Recall intervals differ for children and teens.",
+    "suggestion": "Write 'In an adult, new dry mouth or new sugar: reset the bitewing interval to 6 to 18 months.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem credits the 2026 guidance to the ADA alone. The cited document is a joint one from the ADA and the American Academy of Oral and Maxillofacial Radiology.",
+    "suggestion": "Name both groups in the explanation, or in the stem if length allows."
+   }
+  ]
+ }
+]
