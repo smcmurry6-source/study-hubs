@@ -1,0 +1,382 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anat",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 16,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0224",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation says there is nothing to correct, but a cusp has just broken on a tooth that touches in this slide and the box never says why. A student could argue the pattern overloaded tooth 30 and defend keeping the crown clear (B or D). C is still best.",
+          "suggestion": "Add a cause to Findings, such as 'Large old filling in tooth 30, thin cusps', and mention it in the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quotes under MRP-16 and OCC-12 support group function being common and normal. None of them supports 'a new crown is made to fit the pattern the patient already has', which is what the key rests on.",
+          "suggestion": "Add a source for the conformative approach to a single crown, or note in the fact record that this step is usual practice, not quoted."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks how soon he 'should be seen', but the reasoning is about when the graft should be placed. A boy of 9 with no team visit for 4 years should be seen promptly whatever the root shows.",
+          "suggestion": "Ask 'Which detail most decides when the graft should be placed?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The item does not say how the weeks are counted. The cited source uses gestational weeks; many embryology texts count from conception, about 2 weeks less. The key holds either way, but the closing dates in the rationale shift.",
+          "suggestion": "Say 'week of pregnancy' in the stem or the box ('weeks counted from her last period') and keep the same count in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Most clefts have no single known cause, so tell her that plainly' holds for clefts overall, but this baby has an isolated cleft palate, and the cited EMB-10 says only about half of those are nonsyndromic. Applied to him, the reassurance is a little too strong.",
+          "suggestion": "Say 'Often no single cause is found. About half of clefts of the palate alone are part of a syndrome, so his team will also check for one.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The weeks are not defined as weeks of pregnancy (from the last period) or weeks after conception. The key survives either way, because week 8 is inside the cited range and week 16 is outside it, but the item should say which it means.",
+          "suggestion": "Use 'week 8 of pregnancy' in the options or stem, matching the gestational weeks in the source."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation starts the window at week 5 (growth) while the why line for B says 'closing between about weeks 6 and 12'. Growth, elevation and fusion are blurred, so the two starting weeks look inconsistent.",
+          "suggestion": "Use one wording in both places: 'forms and closes between about weeks 5 and 12, with weeks 6 to 9 the most critical'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the needle 'nicked a vein'. VAS-9 says a vessel, such as the pterygoid plexus; the posterior superior alveolar artery is also a recognized source, and fast swelling within minutes fits it.",
+          "suggestion": "Write 'nicked a blood vessel behind the upper jaw'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Temperature is given only in Celsius for a US exam audience.",
+          "suggestion": "Write '98.2 °F (36.8 °C)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0231",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Valacyclovir is the only antiviral, so once blisters are read as viral the '-vir' ending gives the answer without the diagnosis. The box line 'Healthy kidneys' also hints at a drug that needs kidney dosing.",
+          "suggestion": "Acceptable as is. To harden it, replace aspirin with an antifungal such as fluconazole, so the student must choose among anti-infectives."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ends 'Send him today', but the stem already has his doctor treating him, so the dentist's action is left unclear.",
+          "suggestion": "Write 'If you see this first, send him to a doctor the same day'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quotes printed for FAC-10 support 'antivirals' as a class; none of them names valacyclovir.",
+          "suggestion": "Add a quote that names the drug (valacyclovir, famciclovir or acyclovir) to the fact record."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The lower teeth sit outside the upper ones' could be read as the upper teeth lying completely inside the lower arch, where the upper buccal cusps would not seat in the lower fossae.",
+          "suggestion": "Write 'the lower buccal cusps sit outside the upper buccal cusps'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0232",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B (eyebrow stays flat) and C (eye will not close) are the same finding in effect: both mean upper-face weakness on the droop side, and their why lines give the same reason. If one were right the other would be too, so a test-wise student drops both. D is the expected effect of the block, so A is left without knowing that a stroke spares the forehead. A is also the direct opposite of B and C and the longest option.",
+          "suggestion": "Keep C, which the explanation names as most tempting, and replace B with a finding that fits either cause, such as 'The droop came on suddenly' (why: an anesthetic palsy is also sudden, so this does not separate them). Shorten A to 'Both eyebrows lift normally' and mention the eyelids in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Anesthetic that reaches only a lower branch of the facial nerve can also droop the mouth and spare the upper face (FAC-9 notes lower-lip weakness after a mental block). The explanation hedges with 'tends to', but the why line for A does not.",
+          "suggestion": "In A's why line, write 'fits a problem in the brain until proven otherwise, so call 911'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B are two signs of the same thing (weak upper face on the left), so neither can be the single best answer. D is also the only option that does not begin 'His left' and the only one that gives a pair of findings.",
+          "suggestion": "Merge A and B into one option ('His left eye will not close and his left eyebrow stays flat') and add a different distractor, such as a numb left side of the tongue."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says anesthetic weakness wears off with the block but leaves out the cited LA-40 limits: a new facial deficit still needs assessment for other causes, and the cornea needs protection until the lid closes. A student could take whole-side weakness as harmless.",
+          "suggestion": "Add 'If the eye will not close, protect it until it does, and send him for care if the weakness outlasts the block'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Anesthetic that reaches only a lower branch of the facial nerve can droop the mouth and spare the brow, so D is strong evidence for a stroke but not proof. The stem's 'most strongly' and the word 'tends' keep the key sound.",
+          "suggestion": "Optionally add 'Anesthetic can sometimes weaken only the lower face, but treat a spared brow as a stroke until proven otherwise'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0226",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem uses 'the spare room' without saying what it is. The box describes a shortage of room, so a student may not connect it with leeway space.",
+          "suggestion": "Write 'the spare room (leeway space)' in the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C's why line says tooth 29 looks normal, but the box never says tooth 29 is in. At 12 it may not have erupted, and 'the other teeth are smooth' would then not cover it.",
+          "suggestion": "Add 'Tooth 29 is in and looks normal' to Findings, or 'All other adult teeth through the second molars are in'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0229",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "PDL-12 supports uneven ridges and a pointed opposing cusp only. Nothing cited supports the claims that a wide, tight contact leaves less room for food (D, called the most tempting wrong answer) or that gum filling the space prevents packing (B).",
+          "suggestion": "Add a fact on contact width and open gum embrasures, or soften D's why line to 'A wide contact that is still tight is not the usual cause'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The options measure 'from the ridge', which clinically is the gum surface, while the 8 mm in the explanation is from the bone crest. The gum's thickness makes these different numbers.",
+          "suggestion": "In the explanation, say the 8 mm is from the bone, so the gum's thickness has to be added to what is measured in the mouth."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0230",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'A 5 mm sore under the tongue' can be read as the floor of the mouth. Riga-Fede disease is an ulcer on the underside (ventral surface) of the tongue itself.",
+          "suggestion": "Write 'A 5 mm sore on the underside of the tongue, where it rubs the tooth'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option D says only 'a numbing gel', but its why line and the explanation reject benzocaine gels alone. A student could think a lidocaine gel is acceptable; viscous lidocaine also carries a serious FDA warning for infants (teething pain).",
+          "suggestion": "Keep the benzocaine line and lead with the reason that covers any gel: it does not stop the rubbing, and numbing gels are not safe for a baby this young."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The key says 'correct her condition', while the legal test is correct or improve (ameliorate), as the explanation says. A student could take the key as needing a full correction.",
+          "suggestion": "Make D 'Does she need braces to correct or improve her condition?' and lengthen another option slightly to balance it."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The benefit being tested, EPSDT (Early and Periodic Screening, Diagnostic and Treatment), is never named in the explanation, the why lines or the memory cue, though students need to recognize the term.",
+          "suggestion": "Start the explanation 'Under Medicaid's benefit for people under 21 (EPSDT), the state must cover...'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key rests on the 'correct or improve a condition' test, but the quote printed from 42 USC 1396d(r)(5) is only 'whether or not such services are covered under the State plan'. The quoted text does not show the test itself.",
+          "suggestion": "Extend the FIN-15 quote to include the statute's 'to correct or ameliorate defects and physical and mental illnesses and conditions'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The key is the common-sense choice and the only option about her need as a whole, so many students will get it without knowing the rule. Difficulty 2 may be high.",
+          "suggestion": "Set difficulty to 1, or replace C with a more plausible wrong rule such as 'Are braces on the state's dental list?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

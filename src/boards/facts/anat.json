@@ -7193,7 +7193,7 @@
    "risk": "low",
    "id": "MRP-16",
    "claim": "In a sideways slide, several back teeth touching together on the working side (group function) is common in healthy natural teeth and gets more common with age. By itself it is not a reason to grind teeth. A new crown is made to fit the pattern the patient already has.",
-   "conditions": "One group of Chinese adults: group function rose from 61% (ages 18 to 29) to 86% (45 and older) and went with more tooth wear. The advice to leave it alone is the usual reading of a common pattern with no symptoms, not a trial result.",
+   "conditions": "One group of Chinese adults: group function rose from 61% (ages 18 to 29) to 86% (45 and older) and went with more tooth wear. Leaving it alone and fitting a new crown to it is usual practice for a common pattern with no symptoms; no quote here tests it.",
    "cites": [
     {
      "src": "anat-group-function-2025",
@@ -7399,6 +7399,11 @@
      "src": "merck-zoster-oticus",
      "loc": "Overview",
      "quote": "Treatment is with glucocorticoids, antivirals, and supportive medications for symptomatic relief."
+    },
+    {
+     "src": "merck-zoster-oticus",
+     "loc": "Treatment",
+     "quote": "Either oral acyclovir 5 times a day or valacyclovir 2 times a day for 10 days may shorten the clinical course"
     },
     {
      "src": "anat-ramsay-hunt-2018",
