@@ -11670,5 +11670,100 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9968391&rettype=xml",
     "kind": "xml",
     "date": "2019"
+  },
+  "dm-journavx": {
+    "title": "Journavx (suzetrigine) tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f0976da4-1d20-4517-945c-b60ed2f41c12",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f0976da4-1d20-4517-945c-b60ed2f41c12.xml",
+    "kind": "spl",
+    "date": "2026-10-09"
+  },
+  "dm-neffy": {
+    "title": "neffy (epinephrine nasal spray)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a1758142-a905-401d-8961-05829f51023a",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a1758142-a905-401d-8961-05829f51023a.xml",
+    "kind": "spl",
+    "date": "2026-12-04"
+  },
+  "dm-tegretol": {
+    "title": "Tegretol (carbamazepine) tablets, extended-release tablets and suspension",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8d409411-aa9f-4f3a-a52c-fbcb0c3ec053",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8d409411-aa9f-4f3a-a52c-fbcb0c3ec053.xml",
+    "kind": "spl",
+    "date": "2026-08-21"
+  },
+  "dm-neurontin": {
+    "title": "Neurontin (gabapentin) capsules, tablets and oral solution",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/97935fd9-1d4a-43b6-a5d9-de994591187b.xml",
+    "kind": "spl",
+    "date": "2026-11-23"
+  },
+  "cochrane-extraction-abx-2021": {
+    "title": "Antibiotics to prevent complications following tooth extractions",
+    "org": "Cochrane",
+    "citation": "Lodi G, et al. Cochrane Database Syst Rev 2021;2:CD003811",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33624847/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33624847&retmode=xml",
+    "kind": "xml",
+    "date": "2021-02-24",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "unil-repeated-administration": {
+    "title": "Repeated administration (Pharmacokinetics course)",
+    "org": "University of Lausanne",
+    "url": "https://sepia2.unil.ch/pharmacology/repeated-administration/",
+    "kind": "html",
+    "date": "2018"
+  },
+  "jdapm-vasoconstrictors-2023": {
+    "title": "A comparative review of epinephrine and phenylephrine as vasoconstrictors in dental anesthesia",
+    "org": "Journal of Dental Anesthesia and Pain Medicine",
+    "citation": "J Dent Anesth Pain Med 2023;23(6). PMC10703557",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703557/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10703557",
+    "kind": "xml",
+    "date": "2023-12"
+  },
+  "ada-dental-erosion": {
+    "title": "Dental Erosion (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion",
+    "kind": "html",
+    "date": "2025"
+  },
+  "dm-celebrex": {
+    "title": "Celebrex (celecoxib) capsules",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2d6675e4-5859-4be2-8037-a20ce9f707aa",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2d6675e4-5859-4be2-8037-a20ce9f707aa.xml",
+    "kind": "spl",
+    "date": "2025-12-18"
+  },
+  "dm-propranolol": {
+    "title": "Propranolol hydrochloride tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9852f558-2b40-4640-813e-9b69ca0dcec1",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9852f558-2b40-4640-813e-9b69ca0dcec1.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "niddk-diabetes-symptoms": {
+    "title": "Symptoms & Causes of Diabetes",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes",
+    "kind": "html",
+    "date": "2024"
+  },
+  "niddk-diabetes-mouth": {
+    "title": "Diabetes, Gum Disease, & Other Dental Problems",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/gum-disease-dental-problems",
+    "kind": "html",
+    "date": "2022"
   }
 }

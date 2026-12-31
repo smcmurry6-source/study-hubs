@@ -1,0 +1,235 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0218",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last line of the explanation allows an opioid later with 'close watching', but he goes home after the extraction. The facts cited (OPI-4 is not among them) and the text name no practical safeguard such as the lowest dose, naloxone, or a call to the gabapentin prescriber.",
+          "suggestion": "Add a short clause: '...he needs the lowest dose, naloxone at home and someone to watch for slow breathing.' If naloxone is named, cite OPI-4."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0228",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line D ends 'and her count is normal' as if that argued against G6PD testing. People with G6PD deficiency have a normal blood count between episodes, so the clause teaches a wrong reason. The first half of the line is enough.",
+          "suggestion": "Delete 'and her count is normal', or write: 'Carbamazepine's blood risk is low cell counts from the marrow, not red cells breaking down, so G6PD isn't the test.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue reads as the full CDC list but leaves out patients at risk of returning to a high dose after losing tolerance (in OPI-4's conditions).",
+          "suggestion": "Optional: add 'or lost tolerance' to the cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0216",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation recommends acetaminophen without a dose caution, although the box says he has eaten very little for 3 days; poor intake raises the risk of liver injury at high doses.",
+          "suggestion": "Optional: 'Acetaminophen, within the daily limit, is the better choice...'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line C says the NSAID can 'shut the kidneys down'. DI-9 describes acute kidney failure that is usually reversible, so the line sounds more final than the source.",
+          "suggestion": "Write 'make an NSAID able to cause acute kidney failure, which usually reverses if caught.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0226",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Close to its new plateau' is not defined. After 1 day she is 75% of the way through the rise, but the level itself is already 1.75 times the old one, about 88% of the new plateau, so a student who computes the level could argue for A. The four-to-five half-life convention still makes B the best answer.",
+          "suggestion": "Define it in the stem, e.g. 'when will it be within 5% of its new plateau?' (1 day: 88%; 2 days: 97%)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0215",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says antibiotics 'cut infections by about two-thirds' as settled fact; AB-11 says 'may', with low-certainty evidence. The explanation does say so, but only after the answer.",
+          "suggestion": "Change to 'antibiotics may cut infections by about two-thirds' or add '(low-certainty evidence)' in the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0223",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Realism: removal of two third molars on day 3 of treatment for a lung infection would normally be put off, and nothing in the box says why it wasn't. It doesn't affect the key.",
+          "suggestion": "Use a less acute reason for clarithromycin (for example sinusitis or H. pylori treatment, which also fits the ulcer), or say the surgery was urgent."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'She needs another plan' but names none, and she has pain of 7 out of 10 with NSAIDs, suzetrigine and an unadjusted hydrocodone dose all ruled out or cautioned.",
+          "suggestion": "Add one clause on what could be done, e.g. a long-acting local anesthetic now, and a short, low-dose opioid only after an interaction check."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Nearly every line of the box is a textbook sign of methamphetamine use and little competes with it, so the item is recognition more than reasoning. The tagged cognitive level of 3 looks high next to difficulty 1.",
+          "suggestion": "Tag cognitive level 2, or drop one sign (the 2 liters of cola or the limited opening)."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why line B (Sjögren disease causes dry mouth and decay but not clenching or a fast pulse) has no cited fact.",
+          "suggestion": "Add a Sjögren fact record."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The safety step a dentist needs next is missing: SU-3, cited here, says to be cautious with vasoconstrictors, sedatives, nitrous oxide and opioids.",
+          "suggestion": "Add: 'Until you know, be careful with epinephrine, sedatives and opioids.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0227",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem states both tests outright (honors 'no opioids', longest anesthetic), so the item needs only two recalled facts. That fits difficulty 1, but cognitive level 2 is generous.",
+          "suggestion": "Tag cognitive level 1, or ask 'Which plan is best for her?' and let the student find the two criteria."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0217",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option and the only one that recommends acetaminophen, the usual safe answer.",
+          "suggestion": "Trim A to 'No. After a recent heart attack the added risk begins in the first week of use. Take acetaminophen.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says to avoid NSAIDs flatly, while the label (RX-13) allows them when the benefit is expected to outweigh the risk. The explanation has the qualifier; the cue doesn't.",
+          "suggestion": "Optional: 'avoid NSAIDs, even for a few days, unless his cardiologist agrees.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Pharmacology, third batch (QB-08-03)
+
+Fourteen new pharmacology questions, 1,977 in all, which takes pharmacology to 91 of the 149 planned: what a number needed to treat means for one practice, ibuprofen for a dehydrated patient or after a heart attack, gabapentin with an opioid, epinephrine with propranolol, the epinephrine nasal spray, and how a drug level builds up.
+No key was wrong. The audit found three to fix, and the last read passed all ten it saw. 6 helpers. Next in the pharm chain is QB-08-04. [Report](bank/reports/QB-08.md#qb-08-03).
+
 ### 2026-12-30 · Endodontics, third batch (QB-15-03)
 
 Eleven new endodontics questions, 1,963 in all: a canal that doesn't show, a deep pit in a child's new tooth, bleach in an eye, diabetes and healing, single-use files, and paying for the crown.

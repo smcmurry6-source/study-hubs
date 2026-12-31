@@ -1,0 +1,22 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Choice A's why line says the variant 'predicts a life-threatening skin reaction'. The cited label (AS-1) says it raises the risk; most carriers never have the reaction, so 'predicts' reads as too certain.", "suggestion": "Say 'and it raises the risk of a life-threatening skin reaction'."},
+    {"check": "rationale", "severity": "low", "detail": "The cue says 'Asian ancestry' without limit. AS-1 notes the variant is rare in Japan and Korea (under 1%), and the label asks for the test in ancestries where the variant may be present.", "suggestion": "Cue: 'Carbamazepine and ancestry where HLA-B*15:02 is found (much of Asia): test first. Positive: usually choose another drug.'"},
+    {"check": "distractor", "severity": "low", "detail": "Choice D (Factor V Leiden, clots) has no link to carbamazepine, to nerve pain or to this patient, so it is easy to drop. The other wrong choices are plausible enough that this doesn't give the answer away.", "suggestion": "If edited, use a gene test tied to a drug reaction, such as TPMT for low blood counts, with a cited fact."},
+    {"check": "citation", "severity": "low", "detail": "The why lines for B (G6PD deficiency and anemia with some drugs) and D (Factor V Leiden and clots) are true, but none of the cited facts covers them.", "suggestion": "Add a supporting fact for each, or trim the lines to what AS-1 supports about carbamazepine."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation says the most tempting wrong answer 'says 1 day', but both B and C say 1 day.", "suggestion": "Say 'The most tempting wrong answer has the right level but says 1 day'."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation never says that after a week (14 half-lives) she is already at her first plateau, which is why the doubling is measured from a steady level.", "suggestion": "Add 'After a week she is already at a plateau.' before the sentence about halving the interval."},
+    {"check": "tags", "severity": "low", "detail": "FK10 (research methods and informatics) is the main foundation tag, but the item tests pharmacokinetics.", "suggestion": "Make FK8 primary and FK10 secondary, unless the site's own tag guide puts dose math under FK10."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "'Honoring her request costs her nothing' is a little overstated. RX-1 keeps opioids for when first-line drugs aren't enough, and the explanation itself plans for pain that breaks through.", "suggestion": "Say 'so honoring her request still gives her the recommended first choice'."},
+    {"check": "rationale", "severity": "low", "detail": "'The most tempting wrong answer uses tramadol' fits both B and D.", "suggestion": "Say 'The most tempting wrong answer pairs bupivacaine with tramadol'."},
+    {"check": "citation", "severity": "low", "detail": "That 3% mepivacaine wears off sooner than bupivacaine decides between A and C. It is true, but the cited facts only imply it (RX-5 calls bupivacaine long-acting; LA-10 says plain mepivacaine has no vasoconstrictor); no quote gives or compares durations.", "suggestion": "Cite a fact with the labeled or textbook durations of the two solutions."},
+    {"check": "tags", "severity": "low", "detail": "FK9 (behavioral science and ethics) is primary, but what separates the choices is drug knowledge: tramadol is an opioid and bupivacaine lasts longer.", "suggestion": "Make FK8 primary and FK9 secondary."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "FK10 (research methods and informatics) is the main foundation tag, but the item tests drug accumulation.", "suggestion": "Make FK8 primary and FK10 secondary, unless the site's own tag guide puts dose math under FK10."}
+  ]}
+]
