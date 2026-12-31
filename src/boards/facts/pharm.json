@@ -5497,7 +5497,7 @@
    "id": "OPI-33",
    "status": "verified",
    "risk": "medium",
-   "claim": "FDA's warning about dental problems belongs to buprenorphine that dissolves in the mouth (film or tablet). The current labels for monthly buprenorphine injection (Sublocade), methadone oral concentrate and monthly naltrexone injection (Vivitrol) carry no warning about tooth decay.",
+   "claim": "FDA's warning about dental problems belongs to buprenorphine that dissolves in the mouth (film or tablet). The current labels for monthly buprenorphine injection (Sublocade), methadone oral concentrate (which contains sucrose) and monthly naltrexone injection (Vivitrol) carry no warning about tooth decay.",
    "conditions": "Absence checked over each full label on 2026-12-31 (no \"dental\", \"caries\" or \"tooth decay\"). Vivitrol's label lists toothache and tooth abscess among reported events, and methadone's lists dry mouth, so ask about a warning on tooth decay, not about any tooth problem.",
    "units": [
     "pharm"
@@ -5517,6 +5517,11 @@
      "src": "dm-methadone-liquid",
      "loc": "Indications and usage",
      "quote": "Methadone hydrochloride oral concentrate contains methadone, an opioid agonist"
+    },
+    {
+     "src": "dm-methadone-liquid",
+     "loc": "11 Description",
+     "quote": "sodium benzoate, sorbitol solution and sucrose"
     },
     {
      "src": "dm-vivitrol",
