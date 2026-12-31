@@ -1,0 +1,119 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0295",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is right and readable on the image even at 300 px. But without the image, the box's mobile bridge and 5 to 7 mm pockets already rule out A, and a student who knows that a premolar has less root than a molar would lean to B over D.",
+          "suggestion": "Acceptable because the stem asks for the radiographic finding. If edited, make A a radiographic misreading, for example \"Neither end can be judged: the metal hides the bone beside both roots\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0296",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for B says \"A bridge needs a tooth at both ends of the gap.\" As a flat rule this is false: cantilever bridges are supported at one end only, and the cited fact PDX-12 itself describes cantilever designs that lasted 15 years on average. B is still wrong here, but for a narrower reason: three molars are missing with nothing behind them, and the right-side end teeth are weak.",
+          "suggestion": "Change B's why to: \"On the left, no tooth is left behind the gap, so a bridge would have to hang three molars off the front teeth. On the right, the end teeth are weak.\""
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is ruled out by one line of the box (\"Can't pay for implants or bone grafts\") with no dental knowledge, so it does little work as a distractor.",
+          "suggestion": "Replace A with an option she can afford, for example a partial denture on the left only, keeping the old bridge on the right because it is still in place."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C all give their reason with \"since ...\"; only D has a design feature instead (\"designed so that a tooth can be added if she loses another\"). The key is the odd one out in form and reads as the most careful choice.",
+          "suggestion": "Give D the same form: \"One partial denture for both sides, since a tooth can be added to it if she loses another\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and D's why say the denture can be adapted if a tooth is lost, but RPD-32 limits this to a denture whose framework was designed for it. The stem option says so; the why line drops the condition.",
+          "suggestion": "In D's why, write \"and, if designed for it, can have a tooth added if one is lost\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0297",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense alone gives B. The stem says the tooth will hold the final work and still has a deep, bleeding pocket, and adds that it is firm with good bone, which removes A. C and D both build on an untreated problem, so B (treat it, check it, then build) is the only sensible sequence. A student needs no knowledge of the 6 mm threshold, the endpoints of therapy or step 3.",
+          "suggestion": "Make the choices test the treatment decision. For example, keep the stem and offer: \"Access flap surgery at tooth 6, then remeasure before the final impressions\" (key); \"Final impressions now, since a single remaining pocket is within the goals of therapy\"; \"Supportive care every 3 months, with final impressions now because the tooth is firm\"; \"Extract tooth 6, then take the final impressions\". State stage III periodontitis in the stem or box so that PT-4 applies."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"Tooth 6, which will help hold the final replacement\" hints at R02's answer when the set is read together: a new bridge replacing tooth 3 would rest on teeth 2 and 4, so tooth 6 as a support points to a partial denture.",
+          "suggestion": "If students can see all items before feedback, say \"Tooth 6, which the final plan depends on\", or make sure R02 is locked before R03 shows."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0298",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable without the material. The stem says she can hold a hairbrush but can't button a shirt, which matches \"wide-handled\" and rules out string floss and a thin handle by common sense, and 18 months is an obviously long wait beside 3 months for someone with past gum disease. The options also converge on the key: the powered brush is in three of four, interdental brushes in three of four, and A is the only choice that combines both with the 3-month visits. D is wrong on two counts, so nobody needs to weigh it.",
+          "suggestion": "Balance the parts so that each appears twice: A powered + interdental brushes, 3 months (key); B powered + string floss, 18 months; C manual + interdental brushes, 18 months; D manual + string floss, 3 months. Better still, drop the interval contrast and test the interdental aid: use believable aids such as a water flosser, string floss, wooden picks and interdental brushes, and drop \"wide-handled\" from the choices so that the student supplies the reason."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "\"Interdental brushes also clean open spaces better than floss does\" is a comparative claim. The quotes in PDX-30 only show that the guideline recommends interdental brushes and doesn't suggest floss as the first choice.",
+          "suggestion": "Write \"For open spaces after gum disease, guidelines recommend interdental brushes rather than floss as the first choice.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

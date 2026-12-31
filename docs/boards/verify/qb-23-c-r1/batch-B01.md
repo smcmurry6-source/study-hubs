@@ -1,0 +1,180 @@
+# Batch B01
+
+## Case set (the items below share this patient box)
+
+**Patient:** Female, 67 years old
+**Chief Complaint:** “My bridge moves when I chew, and I have no back teeth on the other side.”
+**Background and/or Patient History:**
+- Osteoarthritis in both hands
+- Acetaminophen as needed
+- No known drug allergies
+- Last dental visit 6 years ago; nonsmoker
+- Can’t pay for implants or bone grafts
+**Current Findings:**
+- BP 128/78 mm Hg
+- Upper right: an old bridge replaces tooth 3 and is held by teeth 2 and 4; all of it moves slightly
+- Upper left: teeth 14, 15 and 16 are missing
+- Plaque at most gumlines; pockets of 5 to 7 mm that bleed around teeth 2, 4 and 6
+- No decay
+
+**Image (open it): `hubs/boards/img/img-pros-0001.webp`** · label students see: "Periapical radiograph, upper right back teeth" · for screen readers: "Periapical radiograph of the upper right back teeth. From left to right: a molar, a gap crossed by a bright metal bridge, a premolar and part of the next tooth."
+- Its source says it shows: Upper right molar (tooth 2, FDI 17) and premolar (tooth 4, FDI 15) at the ends of an old bridge that replaces tooth 3. Beside the gap, bone reaches only the end of the premolar's root and covers much more of the molar's. The source calls the bone loss severe and reports residual pockets over 6 mm at tooth 15. The far side of the premolar and the root tips are hard to read. The dark spot in the molar is its pulp chamber.
+
+### R01
+
+**Stem:** The dentist wants to know if teeth 2 and 4 could hold a new bridge. What does the radiograph show about their support?
+
+A. Neither end is weak: bone covers most of each root
+B. Tooth 4 is the weaker end: less of its root is in bone
+C. Both ends are equally weak: bone covers half of each root
+D. Tooth 2 is the weaker end: less of its root is in bone
+
+**Keyed answer:** B
+
+**Explanation:** Follow the bone from the gap to each tooth. At tooth 4, the premolar, it reaches only the end of the root. At tooth 2, the molar, it covers much more of the root. The part of a tooth outside the bone works as a lever on the part inside. For a bridge, the root in bone should be at least as long as the rest of the tooth, and tooth 4 falls short of that beside the gap. The bright metal draws the eye, but the bridge says nothing about support.
+
+**Why each option:**
+- A: True of tooth 2 at best. Most of the root of tooth 4 is bare beside the gap.
+- B: Correct. Beside the gap, bone reaches only the end of the root of tooth 4.
+- C: The two differ. The bone slopes away from the molar and leaves much more of the premolar's root bare.
+- D: Beside the gap, bone covers much more of the root of tooth 2 than of tooth 4.
+
+**Memory cue:** Judge a bridge's end teeth by the root still in bone, not by the crown or the metal on it.
+
+**Tags:** cc CC7; fk FK2; cognitive level 3; difficulty 2; phase dx
+
+**Cited facts:**
+- PDX-29 [verified]: The radiograph img-pros-0001 shows an upper right molar (tooth 2) and premolar (tooth 4) at the ends of an old bridge that replaces tooth 3. Beside the gap, bone reaches only the end of the premolar's root and covers much more of the molar's, so the premolar has less support. (Conditions: This image only. The source calls the bone loss severe and doesn't compare the two teeth: the comparison and the tooth numbers are our reading, and they fit its report of residual pockets over 6 mm at tooth 15 (tooth 4). The far side of the premolar and the root tips are hard to read, so never ask for a percentage. The dark spot in the molar is its pulp chamber.)
+  - Proposed protocol for treatment of severe periodontitis without platelet transfusion in patients with aplastic anemia: a case report (Investigations): "to assess the degree of alveolar bone loss, which was severe"
+  - Proposed protocol for treatment of severe periodontitis without platelet transfusion in patients with aplastic anemia: a case report (Treatment): "Scheduled sites for periodontal surgery were 15, 23, 26, 27, and 37"
+  - Proposed protocol for treatment of severe periodontitis without platelet transfusion in patients with aplastic anemia: a case report (Treatment): "with more than 6 mm of residual PPD after nonsurgical periodontal therapy"
+- PDX-10 [verified]: Crown-root ratio is the relationship between the part of the tooth outside the alveolar bone and the part within it, judged on a radiograph. For FPD abutments, a crown-root ratio of 2:3 is reported as optimal and 1:1 as the minimum when the periodontium is healthy and occlusion is controlled (Dykema called 1:2 ideal). Written as root/crown, the same targets are 1.5 (ideal) and 1 (minimum). (Conditions: These are clinical rules of thumb, not trial-derived cutoffs: a lower ratio may still be acceptable with a healthy periodontium and controlled occlusion, or opposing reduced occlusal forces. Watch the direction of the ratio (crown:root vs root/crown) in a stem.)
+  - The Glossary of Prosthodontic Terms 2023: Tenth Edition (crown-root ratio): "the physical relationship between the portion of the tooth not within the alveolar bone, as determined by a radiograph, compared with the portion of the tooth within alveolar bone"
+  - Inconsistency in the crown-to-root ratios of single-rooted premolars measured by 2D and 3D examinations (Introduction): "CRRs of 2:3 and 1:1 have been reported as the optimal and minimum ratios, respectively, for the abutment teeth on FPDs when the periodontium is healthy and occlusion is controlled"
+  - Inconsistency in the crown-to-root ratios of single-rooted premolars measured by 2D and 3D examinations (Introduction): "Dykema 10 proposed that a CRR of 1:2 was ideal and that a CRR of 2:3 was acceptable and desirable for fixed partial dentures (FPDs) on abutment teeth."
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Discussion): "suggested that an R/C ratio of 1.5 is ideal for FPD abutments and a ratio of 1:1 is the minimum ratio for abutments under normal circumstances"
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Discussion): "teeth with a lower ratio may also be acceptable abutments when the periodontium is healthy and the occlusion is under control"
+- PDX-11 [verified]: Abutment evaluation weighs tooth mobility, alveolar bone support, root configuration and angulation, opposing occlusion, pulpal status, endodontic treatment history, remaining tooth structure and the crown-root ratio, which is a primary variable when judging a tooth as an abutment for an FPD, RPD or overdenture. Teeth that have lost one-third to one-half of their periodontal attachment can still serve when carefully selected. (Conditions: Review section of Yun et al., 2014 (citing Tylman for the one-third to one-half statement). Root form (e.g., divergent multiple roots vs conical fused roots) is not described further in this source: don't key specific root shapes on it.)
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Discussion): "factors such as the tooth mobility, alveolar bone support, root configuration and angulation, opposing occlusion, pulpal state, history of endodontic treatment, and the remaining tooth structure should be comprehensively considered"
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Introduction): "The R/C ratio is a primary variable in the diagnosis of a tooth as an abutment for the various types of prosthetic restorations, such as fixed dental prostheses (FDPs) or removable partial dentures (RPDs) or overdentures."
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Discussion): "teeth lacking one-third to one-half of their normal periodontal attachment might be successfully retained when carefully selected"
+
+### R02
+
+**Stem:** Once her gums are healthy, she wants both gaps filled for good. She brings a leaflet about a study in which 90% of bridges were still in place after 10 years. The study followed patients at a university clinic who came in twice a year. Which replacement fits her best?
+
+A. An implant in each gap, since her own teeth stay uncut
+B. A new bridge on each side, since neither has to come out
+C. A new bridge on the right, since 9 in 10 last 10 years
+D. A removable partial denture, since it can be changed later
+
+**Keyed answer:** D
+
+**Explanation:** Two things about her mouth point to a removable partial denture. On the left there is no tooth behind the gap to hold a bridge, and on the right the end teeth have lost bone and move. One partial denture fills both gaps, and it can be designed so that it can be adapted if a weak tooth is lost. The 90% comes from people who were seen twice a year, and she has stayed away for 6 years. Some teeth with little bone do hold bridges for years, but only with steady care. (The study is made up for this question.)
+
+**Why each option:**
+- A: Leaving teeth uncut is a real advantage, but she can't pay for implants.
+- B: A bridge needs a tooth at both ends of the gap. On the left, nothing is left behind it.
+- C: The figure comes from patients with regular care. Her end teeth move, she has missed 6 years of visits, and the left side stays empty.
+- D: Correct. It fills both gaps without a back tooth on the left, and it can be adapted if a weak tooth is lost.
+
+**Memory cue:** Before you quote a survival figure, ask if the study's patients were like yours.
+
+**Tags:** cc CC12; fk FK10; cognitive level 3; difficulty 2; phase plan
+
+**Cited facts:**
+- RPD-32 [verified]: A removable partial denture is indicated when no back tooth is left behind the gap (a free-end gap), or when the remaining teeth are doubtful or have too little periodontal support for a fixed prosthesis. With a metal framework designed for it, an acrylic tooth can be added later if a doubtful tooth is lost. (Conditions: Teaching notes and one clinical review, not trials; a 2005 review says evidence-based indications are lacking. Adding a tooth depends on the design. Some teeth with reduced support do carry bridges for years when treatment and maintenance are good (PDX-12), so don't key a bridge as always wrong: the stem or box needs another reason too, such as no back tooth or missed visits.)
+  - Introduction to Removable Partial Dentures (lecture notes) (Indications of removable partial dentures): "Distal extension situations (free end situation)"
+  - Introduction to Removable Partial Dentures (lecture notes) (Indications of removable partial dentures): "If the prognosis of remaining teeth is questionable or reduced periodontal support of remaining teeth (these teeth cannot support fixed prostheses)"
+  - Rehabilitating a severely worn dentition with removable prosthodontics (General design features): "Dentures should be designed to account for loss of further teeth in the future"
+  - Rehabilitating a severely worn dentition with removable prosthodontics (General design features): "replacement acrylic teeth can be added to the existing framework"
+- PDX-12 [verified]: Ante's law (Irwin Ante, 1920s): the combined root (pericemental) surface area of the abutment teeth of a fixed partial denture should equal or exceed that of the teeth being replaced; for removable prostheses, abutment root area plus denture-base mucosal area should equal or exceed that of the missing teeth. The Glossary calls it an 'observation', and long-term studies show that cross-arch FPDs on teeth with advanced periodontal loss (including cantilever designs) can succeed for 15 years on average when periodontal treatment and maintenance are adequate. (Conditions: Treat Ante's law as a traditional rule of thumb, not a proven biologic limit: Yi et al., 1995 found design and initial amount of support had no significant influence on later periodontal change. Don't key 'violates Ante's law, so contraindicated' as the single correct answer.)
+  - The Glossary of Prosthodontic Terms 2023: Tenth Edition (Ante's Law): "for the observation that the combined pericemental area of all abutment teeth supporting a fixed partial denture should be equal to or greater in pericemental area compared with the tooth or teeth to be replaced"
+  - The Glossary of Prosthodontic Terms 2023: Tenth Edition (Ante's Law): "the combined pericemental area of the abutment teeth plus the mucosal area of the denture base should be equal to or greater than the pericemental area of the missing teeth"
+  - Long-term follow-up of cross-arch fixed partial dentures in patients with advanced periodontal destruction: evaluation of the supporting tissues (Abstract): "FPD design or initial amount of supporting tissues was found not to have significant influence on longitudinal changes in periodontal conditions."
+  - Long-term follow-up of cross-arch fixed partial dentures in patients with advanced periodontal destruction: evaluation of the supporting tissues (Abstract): "combined periodontal and prosthodontic treatment of patients with advanced loss of periodontal support may provide a high rate of long-term successful outcome, provided proper adequate periodontal and prosthetic treatment and maintenance care are given"
+  - Long-term follow-up of cross-arch fixed partial dentures in patients with advanced periodontal destruction: evaluation of the supporting tissues (Abstract): "Longitudinal changes in the amount of periodontal support were minimal over the average of 15 years of follow-up."
+- PDX-11 [verified]: Abutment evaluation weighs tooth mobility, alveolar bone support, root configuration and angulation, opposing occlusion, pulpal status, endodontic treatment history, remaining tooth structure and the crown-root ratio, which is a primary variable when judging a tooth as an abutment for an FPD, RPD or overdenture. Teeth that have lost one-third to one-half of their periodontal attachment can still serve when carefully selected. (Conditions: Review section of Yun et al., 2014 (citing Tylman for the one-third to one-half statement). Root form (e.g., divergent multiple roots vs conical fused roots) is not described further in this source: don't key specific root shapes on it.)
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Discussion): "factors such as the tooth mobility, alveolar bone support, root configuration and angulation, opposing occlusion, pulpal state, history of endodontic treatment, and the remaining tooth structure should be comprehensively considered"
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Introduction): "The R/C ratio is a primary variable in the diagnosis of a tooth as an abutment for the various types of prosthetic restorations, such as fixed dental prostheses (FDPs) or removable partial dentures (RPDs) or overdentures."
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Discussion): "teeth lacking one-third to one-half of their normal periodontal attachment might be successfully retained when carefully selected"
+
+### R03
+
+**Stem:** Her teeth are cleaned below the gums, and she improves her home care. Three months later, her other pockets are 4 mm or less and don't bleed. Tooth 6, which will help hold the final replacement, still has a 7 mm pocket that bleeds. It is firm, and most of its root is in bone. What should happen next?
+
+A. Extract tooth 6 and let the site heal, then take the final impressions
+B. Treat the pocket further and measure it again, then take the final impressions
+C. Take the final impressions, and measure the pocket again at each recall visit
+D. Take the final impressions, and treat the pocket once the replacement is in
+
+**Keyed answer:** B
+
+**Explanation:** The visit at three months is the checkpoint between controlling the disease and making the final work. Tooth 6 hasn't passed it: a deep pocket that still bleeds needs more treatment, often with surgery to reach the root. The result can change the plan, because it shows whether the tooth can be relied on. Going ahead is tempting because everything else has healed. But if tooth 6 fails later, the new work has to be changed with it.
+
+**Why each option:**
+- A: Too soon. The tooth is firm with most of its root in bone, and the pocket can still be treated.
+- B: Correct. The disease at a supporting tooth is controlled and checked before the final work is made.
+- C: Watching isn't enough for a deep pocket that bleeds, and the new work would lean on that tooth.
+- D: Has the right treatment in the wrong order. The result decides whether tooth 6 can be relied on.
+
+**Memory cue:** A supporting tooth with a deep, bleeding pocket: treat and remeasure before the final impressions.
+
+**Tags:** cc CC12; fk FK7; cognitive level 3; difficulty 2; phase tx
+
+**Cited facts:**
+- PDX-19 [verified]: Complex treatment is planned in phases: urgent care, disease control, re-evaluation (a holding phase), definitive treatment and maintenance. In the holding phase, home care is reinforced and the response is checked before definitive work such as a bridge begins. In a study of 1,116 fixed dental prostheses followed for a mean of 7 years, secondary caries was found in 18.4% of those in patients with poor oral hygiene, against 4% with good hygiene. (Conditions: The phases come from a review of treatment planning. No source gives a set number of months to wait. The caries figures are from one university clinic and show an association; hygiene was graded at follow-up.)
+  - Treatment planning in conservative dentistry (Sequencing): "Complex treatment plans often should be sequenced in phases, including an urgent phase, control phase, re-evaluation phase, definitive phase, and maintenance phase"
+  - Treatment planning in conservative dentistry (Holding phase): "Home care habits are reinforced, motivation for further treatment is assessed, and initial treatment and pulpal responses are re-evaluated before definitive care is begun"
+  - Secondary caries in fixed dental prostheses: Long-term clinical evaluation (Results): "50 out of 272 FDPs (18.4%) in patients with poor oral hygiene"
+  - Secondary caries in fixed dental prostheses: Long-term clinical evaluation (Results): "Secondary caries was found in nine out of 219 FDPs (4%) in patients with good oral hygiene"
+- PT-3 [verified]: Re-evaluation after steps 1-2: the endpoints of therapy are no pockets over 4 mm with bleeding on probing (and no deep pockets of 6 mm or more). If they are not reached, step 3 is considered; if they are, the patient enters supportive periodontal care.
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Steps of therapy, re-evaluation): "If the endpoints of therapy (no periodontal pockets >4 mm with bleeding on probing or no deep periodontal pockets [≥6 mm]) have not been achieved, the third step of therapy should be considered."
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Steps of therapy, re-evaluation): "If the treatment has been successful in achieving the endpoints of therapy, patients should be placed in a supportive periodontal care (SPC) programme."
+- PT-4 [verified]: Step 3: for deep residual pockets (6 mm or more) in stage III periodontitis after steps 1 and 2, access flap surgery is suggested; for moderately deep residual pockets (4-5 mm), repeated subgingival instrumentation.
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Recommendation 3.1): "In the presence of deep residual pockets (PPD ≥ 6 mm) in patients with Stage III periodontitis after the first and second steps of periodontal therapy, we suggest performing access flap surgery."
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Recommendation 3.1): "In the presence of moderately deep residual pockets (4–5 mm), we suggest repeating subgingival instrumentation."
+- PDX-11 [verified]: Abutment evaluation weighs tooth mobility, alveolar bone support, root configuration and angulation, opposing occlusion, pulpal status, endodontic treatment history, remaining tooth structure and the crown-root ratio, which is a primary variable when judging a tooth as an abutment for an FPD, RPD or overdenture. Teeth that have lost one-third to one-half of their periodontal attachment can still serve when carefully selected. (Conditions: Review section of Yun et al., 2014 (citing Tylman for the one-third to one-half statement). Root form (e.g., divergent multiple roots vs conical fused roots) is not described further in this source: don't key specific root shapes on it.)
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Discussion): "factors such as the tooth mobility, alveolar bone support, root configuration and angulation, opposing occlusion, pulpal state, history of endodontic treatment, and the remaining tooth structure should be comprehensively considered"
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Introduction): "The R/C ratio is a primary variable in the diagnosis of a tooth as an abutment for the various types of prosthetic restorations, such as fixed dental prostheses (FDPs) or removable partial dentures (RPDs) or overdentures."
+  - Radiographic assessment of clinical root-crown ratios of permanent teeth in a healthy Korean population (Discussion): "teeth lacking one-third to one-half of their normal periodontal attachment might be successfully retained when carefully selected"
+
+### R04
+
+**Stem:** The final replacement is in, and no pocket bleeds or is deeper than 4 mm. There are open spaces between her back teeth. Her fingers can close around a wide handle, but they can't pinch a thin one or wind floss. Which plan fits her best?
+
+A. Powered toothbrush and interdental brushes in a wide holder; visits every 3 months
+B. Powered toothbrush and interdental brushes in a wide holder; visits every 18 months
+C. Soft manual toothbrush and floss, taught again at each visit; visits every 3 months
+D. Soft manual toothbrush and a daily mouth rinse; visits every 3 months
+
+**Keyed answer:** A
+
+**Explanation:** Her hands decide the tools, and her history decides the visits. A powered brush with a wide handle needs less grip, and interdental brushes suit open spaces better than floss does. The American Dental Association (ADA) suggests both for arthritis in the hands. She has lost a lot of bone and stayed away for years, so she needs to be seen often: 2 to 4 times a year is usual after gum disease. More teaching is tempting, but it can't fix a grip she doesn't have.
+
+**Why each option:**
+- A: Correct. The tools match her grip and the open spaces, and the visits match her past gum disease.
+- B: Has the right tools, but 18 months is too long for someone who has lost this much bone.
+- C: Has the right visits, but she can't wind floss or grip a thin handle, however well it is taught.
+- D: Has the right visits, but a rinse doesn't clean between the teeth, and the thin handle is still a problem.
+
+**Memory cue:** Stiff hands: wide handles, a powered brush and interdental brushes. Past gum disease: frequent visits.
+
+**Tags:** cc CC52; fk FK9; cognitive level 3; difficulty 2; phase fu
+
+**Cited facts:**
+- PDX-30 [verified]: When arthritis limits the hands, the ADA suggests a manual toothbrush with a built-up handle or an electric one with a wide handle, floss holders or interdental brushes to clean between the teeth, and more frequent cleanings and exams. (Conditions: The ADA gives no set interval. For periodontal maintenance, the European guideline recommends interdental brushes where they fit and doesn't suggest floss as the first choice. Its supporting text gives 2 to 4 visits a year.)
+  - Aging and Dental Health (Oral Health Topics) (Patients with Physical Limitations/Loss of Mobility): "Modification of manual toothbrush handles (e.g., with Velcro® straps or attaching a bicycle handlebar grip) or use of an electronic toothbrush with a wide, grippable handle can help accommodate for lost mobility"
+  - Aging and Dental Health (Oral Health Topics) (Patients with Physical Limitations/Loss of Mobility): "Floss holders or interdental cleaners/brushes can aid in cleaning between teeth"
+  - Aging and Dental Health (Oral Health Topics) (Patients with Physical Limitations/Loss of Mobility): "Increasing the frequency of dental cleanings and examinations can help promote optimal maintenance of oral hygiene"
+  - Home Oral Care (Oral Health Topics) (Powered Toothbrushes): "those with manual dexterity deficit, consider a powered toothbrush"
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (R4.6): "we recommend that tooth brushing should be supplemented by the use of interdental brushes"
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (R4.7): "We do not suggest flossing as the first choice for interdental cleaning in periodontal maintenance patients"
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (R4.1, background): "the recommended interval ranges 2–4 times per year"
+- PT-5 [verified]: Supportive periodontal care visits are scheduled every 3 months up to a maximum of 12 months, tailored to the patient's risk profile and periodontal condition after active therapy.
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Recommendation 4.1): "We recommend that supportive periodontal care visits should be scheduled at intervals of 3 to a maximum of 12 months and ought to be tailored according to patient's risk profile and periodontal conditions after active"
+- PT-8 [verified]: Step 1 also includes supragingival professional mechanical plaque removal and control of plaque-retentive factors, plus oral hygiene instruction that engages the patient in behavior change; in supportive care the instruction (including interdental cleaning) is repeated and tailored to the patient. (Conditions: Expert-consensus recommendations. Do not key motivational interviewing or cognitive behavioral therapy as proven to improve oral hygiene. Step-1 plaque removal is supragingival; subgingival calculus belongs to step 2 (BF-5).)
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Recommendation 1.x): "We recommend supragingival professional mechanical plaque removal (PMPR) and control of retentive factors, as part of the first step of therapy."
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Recommendation 1.x): "We recommend emphasizing the importance of oral hygiene and engaging the periodontitis patient in behavioural change for oral hygiene improvement."
+  - Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline (Recommendation 4.x): "We recommend repeated individually tailored instructions in mechanical oral hygiene, including interdental cleaning, in order to control inflammation and avoid potential damage for patients in periodontal SPC."
+
