@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Pharmacology, seventh and last batch (QB-08-07)
+
+Sixteen new pharmacology questions, 2,143 in all, which finishes pharmacology at 148 of the 149 planned: what a Class III recall means, thrush at 10 weeks pregnant, "ants on the wall" after a cold sore drug, a monitoring report that misses methadone, why a cancer drug causes a rash like acne, and when a normal phenytoin level isn't.
+No key was wrong. The audit found four that could be guessed, and all were rewritten. A seventeenth, on what turned a tongue black, was dropped because a second choice could be argued. 4 helpers. Next in the pharm chain is QB-09-01, anesthesia. [Report](bank/reports/QB-08.md#qb-08-07).
+
 ### 2026-12-31 · Professionalism, third batch (QB-13-03)
 
 Ten new standalones cover downtime recovery, communication, hand symptoms, limits of training, self-assessment, near misses, workspace design, marketing, emergency plans and remote care. Nine count toward Practice and Profession. The [report](bank/reports/QB-13.md) records the review and the next 26 standalones.
