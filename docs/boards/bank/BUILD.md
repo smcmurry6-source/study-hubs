@@ -198,7 +198,7 @@ and move answers off the middle of its number scales.
   *December 31, 2026 (QB-23-G).* Case G is done: [`c-oms-0008`](reports/QB-23.md#qb-23-g), four questions, one needing its radiograph. Two cases to go, C (pros) and H (oper), each once the endo chain has no batch open on that unit.
   *December 31, 2026 (QB-23-H).* Case H is done: [`c-oper-0009`](reports/QB-23.md#qb-23-h), four questions, one needing its bitewing. Only case C (pros) is left.
   *December 31, 2026 (QB-23-C).* Case C is done: [`c-pros-0010`](reports/QB-23.md#qb-23-c), four questions, one needing its radiograph. **All eight cases and 32 questions are in.**
-- [ ] **QB-24 · Improve existing visual practice.** Start with the [image questions the text gives away](reports/QB-06.md#for-qb-24): rewording them is quicker than finding new images. Add images to existing text cases where reading one is the real task, until the
+- [x] **QB-24 · Improve existing visual practice.** Start with the [image questions the text gives away](reports/QB-06.md#for-qb-24): rewording them is quicker than finding new images. Add images to existing text cases where reading one is the real task, until the
   [image goals](COVERAGE.md#cases-and-images) are met. The ten visual standalones outside rad and opath come from
   Part 4. Recheck altered cases as complete sets.
   *Done when* the inventory shows the measured totals, interpretation tests, license records and screenshots.
@@ -207,7 +207,8 @@ and move answers off the middle of its number scales.
   *December 31, 2026 (QB-24-01).* [Six more questions need their image](reports/QB-24.md#qb-24-01), by rewording. Standalones 48 of 50, cases 11 of 25.
   *December 31, 2026 (QB-24-02).* [Three published cases got a picture they need](reports/QB-24.md#qb-24-02). Cases 14 of 25, standalones still 48 of 50.
   *December 31, 2026 (QB-24-03).* [Two more cases and one more standalone need their image](reports/QB-24.md#qb-24-03), and the pilot's small notes are done. Cases 16 of 25, standalones 49 of 50. With case C of QB-23 in, cases are 17 of 25.
-  *December 31, 2026 (QB-24-04).* [Four more cases and the last standalone need their image](reports/QB-24.md#qb-24-04). Cases 21 of 25, standalones 50 of 50. Next in this chain: QB-24-05, [from here](reports/QB-24.md#for-the-next-session-qb-24-05).
+  *December 31, 2026 (QB-24-04).* [Four more cases and the last standalone need their image](reports/QB-24.md#qb-24-04). Cases 21 of 25, standalones 50 of 50.
+  *December 31, 2026 (QB-24-05).* [The last four cases need their image](reports/QB-24.md#qb-24-05). **Cases 25 of 25, standalones 50 of 50: both goals are met.** The gpath chain's row is done, except physiology's last 2 (`t-physio-043` and `t-physio-046`).
 
 ## Part 4 · The rest of the subjects
 
