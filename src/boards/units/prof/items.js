@@ -3765,24 +3765,6 @@ const items = [
     checked: { on: '2026-12-31', by: 'verify', round: 2 } },
 
   { ...BASE,
-    id: "b-prof-0268",
-    stem: "A dental group requires a documented medical history update at each treatment visit. A merged file contains one row per treatment visit last quarter. Visit counts vary across the two offices, four dentists and individual patients. Which sample gives an unweighted estimate of the percentage of treatment visits missing an update?",
-    choices: ["Select 100 patients at random and draw one random row per patient", "Draw a simple random sample of 100 rows from the file", "Draw a random sample of 50 rows from each office", "Draw a random sample of 25 rows from each dentist"],
-    answer: 1,
-    ex: "The denominator counts visits, so each eligible visit should have the same chance of selection. A simple random sample from the complete visit list meets that condition, as described by Statistics Canada. Sampling one visit per patient gives each visit by a frequent patient a smaller chance of selection.",
-    why: ["Giving each patient equal representation underrepresents visits by patients who return often.", "Correct. A simple random draw gives each eligible visit the same chance of selection.", "Equal sample sizes give the smaller office too much influence on the unweighted percentage.", "Equal quotas give visits with less busy dentists a greater chance of selection."],
-    cue: "When the denominator counts visits, sample visits.",
-    refs: ["QI-9"],
-    cc: "CC55",
-    fk: "FK10",
-    cog: 3,
-    diff: 2,
-    concept: "audit-sample",
-    sec: "prof-practice",
-    added: "2026-12-31",
-    checked: null },
-
-  { ...BASE,
     id: "b-prof-0269",
     stem: "A hygienist reports tingling in the little finger and adjacent half of the ring finger after charting with raised shoulders and extended wrists. The tingling recurs when holding a phone to the ear and eases on straightening the arm, even with the wrist neutral and palm unsupported. Which nerve and workstation change best fit?",
     choices: ["Median nerve, reduce sustained elbow flexion", "Median nerve, relieve pressure at the wrist", "Ulnar nerve, relieve pressure at the wrist", "Ulnar nerve, reduce sustained elbow flexion"],
@@ -3798,7 +3780,7 @@ const items = [
     concept: "cubital-tunnel",
     sec: "prof-practice",
     added: "2026-12-31",
-    checked: null },
+    checked: { on: '2026-12-31', by: 'verify', round: 2 } },
 
   { ...BASE,
     id: "b-prof-0270",
@@ -3816,7 +3798,7 @@ const items = [
     concept: "secured-phi",
     sec: "prof-privacy",
     added: "2026-12-31",
-    checked: null },
+    checked: { on: '2026-12-31', by: 'verify', round: 1 } },
 
   { ...BASE,
     id: "b-prof-0271",
@@ -3834,7 +3816,7 @@ const items = [
     concept: "federal-exclusion",
     sec: "prof-practice",
     added: "2026-12-31",
-    checked: null },
+    checked: { on: '2026-12-31', by: 'verify', round: 1 } },
 
   { ...BASE,
     id: "b-prof-0272",
@@ -3852,7 +3834,7 @@ const items = [
     concept: "run-chart-shift",
     sec: "prof-practice",
     added: "2026-12-31",
-    checked: null },
+    checked: { on: '2026-12-31', by: 'verify', round: 2 } },
 
   { ...BASE,
     id: "b-prof-0273",
@@ -3870,7 +3852,7 @@ const items = [
     concept: "disclosure-preference",
     sec: "prof-communication",
     added: "2026-12-31",
-    checked: null },
+    checked: { on: '2026-12-31', by: 'verify', round: 2 } },
 ];
 
 const cases = [

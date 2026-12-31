@@ -1,0 +1,29 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D is the only design that guarantees equal inclusion probabilities for visits. But A, B and C also permit an unweighted estimate by dividing the number of sampled rows missing an update by 100. Unequal inclusion probabilities can bias that estimate, and the stem never requires it to be unbiased.",
+        "suggestion": "Ask, “Which sampling plan guarantees an unbiased estimate of the percentage of visits missing an update when each sampled row counts equally?”"
+      }
+    ]
+  }
+]
