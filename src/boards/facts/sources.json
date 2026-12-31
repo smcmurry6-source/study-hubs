@@ -13376,5 +13376,140 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12323320&rettype=xml",
     "kind": "xml",
     "date": "2025"
+  },
+  "naocl-accident-scoping-2026": {
+    "title": "The Management and Prevention of Sodium Hypochlorite Accidents: A Scoping Review",
+    "org": "Iranian Endodontic Journal",
+    "citation": "Iran Endod J 2026;21(1):e36; PMC13824472",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13824472/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824472&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "endo-flareup-2021": {
+    "title": "Endodontic postoperative flare-up: An update (abstract)",
+    "org": "Saudi Dent J",
+    "citation": "Saudi Dent J. 2021;33(7):386-394. PMID 34803278",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34803278/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34803278&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
+  "periapical-nonendo-2025": {
+    "title": "Periapical lesions: Assessment of clinical diagnostic accuracy and prevalence of nonendodontic lesions mimicking endodontic pathoses (abstract)",
+    "org": "Int Endod J",
+    "citation": "Int Endod J. 2025;58(10):1582-1593. PMID 40598469",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40598469/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40598469&retmode=xml",
+    "kind": "xml",
+    "date": "2025",
+    "note": "Quotes are from the abstract."
+  },
+  "nonendo-misdiagnosed-2014": {
+    "title": "Nonendodontic lesions misdiagnosed as apical periodontitis lesions: series of case reports and review of literature (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2014;40:16-27. PMID 24331985",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24331985/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24331985&retmode=xml",
+    "kind": "xml",
+    "date": "2014",
+    "note": "Quotes are from the abstract."
+  },
+  "barosinusitis-2017": {
+    "title": "Barosinusitis: Comprehensive review and proposed new classification system",
+    "org": "Allergy & Rhinology",
+    "citation": "Allergy Rhinol (Providence) 2017; PMC5662535",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5662535/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5662535&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "sinus-squeeze-statpearls": {
+    "title": "Sinus Squeeze (abstract)",
+    "org": "StatPearls",
+    "citation": "StatPearls. Archived chapter. PMID 29763210",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29763210/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29763210&retmode=xml",
+    "kind": "xml",
+    "date": "2025",
+    "note": "Quotes are from the abstract."
+  },
+  "apical-microsurgery-consensus-2025": {
+    "title": "Expert consensus on apical microsurgery",
+    "org": "International Journal of Oral Science",
+    "citation": "Int J Oral Sci 2025; PMC11693765",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11693765/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11693765&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "retreat-vs-surgery-2022": {
+    "title": "Comparison of Endodontic Failures between Nonsurgical Retreatment and Endodontic Surgery: Systematic Review and Meta-Analysis with Trial Sequential Analysis",
+    "org": "Medicina",
+    "citation": "Medicina (Kaunas) 2022; PMC9324533",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324533/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9324533&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "sinus-tract-stoma-2026": {
+    "title": "How Reliably Does Stoma Position Identify the Offending Tooth? A Prospective Study of 100 Odontogenic Sinus Tracts (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2026;52(12):2071-2077. PMID 42498037",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42498037/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42498037&retmode=xml",
+    "kind": "xml",
+    "date": "2026",
+    "note": "Quotes are from the abstract."
+  },
+  "coach-knowledge-2021": {
+    "title": "Global status of knowledge for prevention and emergency management of traumatic dental injuries in sports persons and coaches: A systematic review (abstract)",
+    "org": "Dent Traumatol",
+    "citation": "Dent Traumatol. 2021;37:196-207. PMID 33220152",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33220152/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33220152&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
+  "teacher-lecture-2008": {
+    "title": "School teachers' knowledge of tooth avulsion and dental first aid before and after receiving information about avulsed teeth and replantation (abstract)",
+    "org": "Dent Traumatol",
+    "citation": "Dent Traumatol. 2008;24(1):43-9. PMID 18173664",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18173664/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18173664&retmode=xml",
+    "kind": "xml",
+    "date": "2008",
+    "note": "Quotes are from the abstract."
+  },
+  "odontogenic-sinusitis-ten-year-2021": {
+    "title": "Ten-year experience with multidisciplinary diagnosis and treatment of odontogenic sinusitis (abstract)",
+    "org": "J Laryngol Otol",
+    "citation": "J Laryngol Otol. 2021;135:987-992. PMID 34470684",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34470684/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34470684&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
+  "ecr-management-2018": {
+    "title": "External cervical resorption: part 2 - management (abstract)",
+    "org": "Int Endod J",
+    "citation": "Int Endod J. 2018;51:1224-1238. PMID 29737544",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29737544/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29737544&retmode=xml",
+    "kind": "xml",
+    "date": "2018",
+    "note": "Quotes are from the abstract."
+  },
+  "ecr-review-2021": {
+    "title": "External cervical resorption: Radiological diagnosis and literature (Review)",
+    "org": "Experimental and Therapeutic Medicine",
+    "citation": "Exp Ther Med 2021; PMC8353645",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8353645/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8353645&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
   }
 }

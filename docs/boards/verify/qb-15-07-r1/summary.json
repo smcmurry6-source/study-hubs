@@ -1,0 +1,297 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0280",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0286",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B (\"will clear the sinus\") and C (\"can't help the sinus\") each carry an absolute promise, and A is the only measured statement, so a test-wise student can lean to A by tone.",
+          "suggestion": "Soften one of them, e.g. C: \"Please remove tooth 3 during the surgery. That treats the source and the sinus in one visit.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0282",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue covers a growing root and a complete root over 7 mm, but not a complete root driven in less than 3 mm (left to come down) or 3 to 7 mm. A student could take it as the whole rule.",
+          "suggestion": "Add to the explanation: 'A complete root driven in less than 3 mm may be left to come down first.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0278",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's stated reason (\"bleeding adds to the swelling\") is not really false: blood in the tissue does add to swelling and bruising. The why line answers only \"The swelling comes from the chemical injury\", just after saying that plugging keeps the blood in the tissue.",
+          "suggestion": "Reword why D: \"Plugging the canal keeps the solution and the blood in the tissue, so the swelling and the injury get worse, not better.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and memory cue tell the dentist to recheck the patient daily. That is sensible advice, but nothing in the printed EN-188 record or its quotes states it.",
+          "suggestion": "Add a supporting quote to the record, or say 'recheck the patient closely'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The follow-up steps leave out the gentle saline rinse that EN-188 lists between letting the canal bleed and using cold packs.",
+          "suggestion": "Add 'rinse gently with saline' before the cold packs."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0284",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem ends \"CBCT shows no crack, but the post blurs the image\", which names the suspected diagnosis and says the test for it was inconclusive. A is the only option containing the word \"crack\". A student who does not recognize the pattern (post, single narrow deep pocket, dark area running up the root) can match the word and pick A, which undercuts a difficulty 3 diagnosis item.",
+          "suggestion": "Take the word out of both places. Stem: \"On CBCT, streaks from the post hide the root around it.\" A: \"Raise a small flap and inspect the root surface.\" Leave the crack for the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0277",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D says the pain 'came on in seconds' but not seconds after what. The student must assume it happened during the rinsing.",
+          "suggestion": "Reword D: 'Sharp pain within seconds of a rinse, while the tooth was still numb'. If that makes the key stand out, keep the wording and state the link in D's why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line C says a dark area shows that 'infection had already reached the bone'. A periapical radiolucency shows bone loss from inflammation caused by the canal infection, not necessarily infection in the bone.",
+          "suggestion": "Say 'A dark area shows the canal infection had already caused bone loss at the root tip.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0283",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says a tract \"often opens beside a healthy neighbor\". The cited abstract supports only that the opening was directly over the diseased tooth in 20 of 100; it does not show in the quotes that the rest opened beside a healthy tooth.",
+          "suggestion": "Say \"so a tract often opens away from the tooth that feeds it, sometimes beside a healthy neighbor.\""
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Only the lay term \"gum boil\" is used, in the stem and the explanation. The exam calls this a sinus tract, and \"tract\" appears in option B without being introduced.",
+          "suggestion": "Write \"a painless gum boil (sinus tract)\" at first mention."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0281",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0285",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation teaches replanting on the field without the safeguards in cited fact EN-119: permanent teeth only, hold it by the crown, rinse it gently if dirty.",
+          "suggestion": "Add one sentence: \"Teach coaches to hold it by the crown, rinse it gently if dirty, and never put back a baby tooth.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem asks what 'would save the most teeth', but EN-194's conditions say the training studies measured knowledge, not teeth saved. The key still holds, because EN-119 names immediate replantation at the site as the best treatment.",
+          "suggestion": "Optionally ask 'Which is most likely to help the teeth survive?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The feedback teaches coaches to replant but leaves out the basic safety steps: permanent teeth only, hold by the crown, rinse if dirty, then go to a dentist at once. Why line D mentions only the dentist visit.",
+          "suggestion": "Add one sentence: 'Hold it by the crown, rinse it gently if dirty, put it back, and go straight to a dentist.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0279",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why C says spread cancer is \"one of the more often reported lesions mistaken for a root tip infection\". The quoted 31.5% is the share within \"MLMEPLs\", which appears to be the malignant lesions only, not all lesions mistaken for apical periodontitis.",
+          "suggestion": "Say \"Among cancers mistaken for a root tip infection, ones that spread from elsewhere are reported most often.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue \"a short filling means leftover infection\" is too certain. A short filling makes infection the likelier cause but does not rule out another disease.",
+          "suggestion": "Change to \"a short filling points to leftover infection.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0289",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0288",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says flatly that minocycline is the drug that darkens the crown and that calcium hydroxide does not stain. EN-157 notes the darkening evidence is one case and a small test on extracted teeth. The teaching is the accepted one, so the key is not affected.",
+          "suggestion": "No change needed; if edited, 'is the one known to darken the crown' is enough."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0287",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"A hollow just above the gumline\" is unclear on an upper tooth: it can mean under the gum (toward the root) or on the visible crown. The explanation and memory cue say \"at the gumline\", and why C calls it \"missing root\", which does not fit a hollow on the crown side of a normal gum margin.",
+          "suggestion": "Write \"a hollow just under the edge of the gum\" in the stem and match it in the explanation and cue."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the longest option and the only one that gathers more information first; the other three go straight to treatment.",
+          "suggestion": "Trim D: \"To an endodontist, for a CBCT scan and a repair of the root.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"But then the pink would come from inside, with no hollow to probe\" is stated as absolute; internal resorption that has perforated can be probed.",
+          "suggestion": "Say \"usually with no hollow to probe at the gumline.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

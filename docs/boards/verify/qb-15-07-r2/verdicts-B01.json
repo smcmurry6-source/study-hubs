@@ -1,0 +1,86 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option C is excluded only because tooth 3 is 'restorable'; the stem never says the patient wants to keep it, and extraction with sinus surgery is a real option when a patient prefers it. The key is still clearly best as the least invasive plan.",
+    "suggestion": "Optional: add 'and the patient wants to keep it' after 'restorable'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says a narrow pocket closing after canal treatment 'works when the pulp was dead and untreated'. A failing root canal with leftover infection can also drain through one narrow pocket and close after retreatment, so the line is too narrow. The last sentence (this canal is already well filled) still carries the argument.",
+    "suggestion": "Change to 'That is most likely when the pulp was dead and untreated, or the old filling was poor.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says CBCT 'often misses' a thin crack beside metal; EN-46 and EN-193 say it 'can miss' one.",
+    "suggestion": "Use 'can miss'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for C says a hypochlorite injury 'hurts at once' with no qualifier, while the evidence is case reports and EN-188 calls sudden pain the classic (not invariable) sign.",
+    "suggestion": "Change to 'A hypochlorite injury usually hurts at once.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation tells coaches how to replant but not when to hold back. In contact sports a player with a knocked-out tooth may also be dazed or unconscious, and a loose tooth is then an airway risk.",
+    "suggestion": "Optional: add 'only if the player is awake and alert; otherwise keep the tooth in milk' to the last sentence."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]
