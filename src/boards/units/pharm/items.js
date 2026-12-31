@@ -14,6 +14,7 @@ const base = { lec: 'pharm', type: 'mcq', ov: OV, fk: 'FK8', added: ADDED, check
 const QB08_1 = { on: '2026-12-30', by: 'verify', round: 1 };
 const QB08_2 = { on: '2026-12-30', by: 'verify', round: 2 };
 const QB08_3 = { on: '2026-12-30', by: 'verify', round: 1 };
+const QB08_4 = { on: '2026-12-31', by: 'verify', round: 1 };
 const base08 = { ...base, added: '2026-12-30' };
 const base08b = { ...base, added: '2026-12-31' };
 const HY = {
@@ -2509,7 +2510,7 @@ const items = [
   cue: 'Carbamazepine and ancestry from much of Asia: test HLA-B*15:02 first. Positive: usually choose another drug.',
   refs: ['AS-1', 'CNV-14', 'OPI-19', 'OPI-20'], cc: 'CC14', cc2: ['CC26'], fk: 'FK5', cog: 2, diff: 2, concept: 'carbamazepine-hla-b1502', sec: 'pharm-drugs-change-care', phase: 'plan', checked: QB08_3 },
 
-// QB-08-04 (2026-12-31): 14 decisions from the topic map. docs/boards/bank/reports/QB-08.md.
+// QB-08-04 (2026-12-31): 13 decisions from the topic map (b-pharm-0234 was dropped). docs/boards/bank/reports/QB-08.md.
 { ...base08b, id: 'b-pharm-0229',
   pbox: { patient: 'Male, 47 years old, 84 kg', cc: '"The swelling is bigger than it was on Wednesday."',
     hx: ['Prescribed brand-name amoxicillin-clavulanate 2 days ago at an urgent care center', 'Asked in private, he says he left it at the pharmacy: "It was $190"', 'No drug allergies; no medical problems'],
@@ -2523,7 +2524,7 @@ const items = [
     'It is the cheapest, but it is for people with a serious penicillin allergy, and more bacteria resist it.',
     'It is for people with a serious penicillin allergy, and it carries a higher risk of C. difficile infection.'],
   cue: 'Not better on an antibiotic? First ask if it was ever started, and if the price got in the way.',
-  refs: ['RX-17', 'AB-4', 'AB-5', 'AB-6'], cc: 'CC40', cc2: ['CC26'], fk: 'FK9', fk2: ['FK8'], cog: 3, diff: 2, concept: 'antibiotic-unfilled-cost', sec: 'pharm-antibiotics', phase: 'tx', checked: null },
+  refs: ['RX-17', 'AB-4', 'AB-5', 'AB-6'], cc: 'CC40', cc2: ['CC26'], fk: 'FK9', fk2: ['FK8'], cog: 3, diff: 2, concept: 'antibiotic-unfilled-cost', sec: 'pharm-antibiotics', phase: 'tx', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0230',
   stem: 'A patient takes a medicine that the FDA approved 6 months ago. The dentist has never heard of it, and plans to give oral triazolam this afternoon. Which source should the dentist check first?',
@@ -2538,7 +2539,7 @@ const items = [
     'A printed table can\'t list a drug that was approved after the book went to press.',
     'Correct. It is the newest label, and its Contraindications and Drug Interactions sections answer the question.'],
   cue: 'New drug, new combination: open DailyMed and read Contraindications and Drug Interactions.',
-  refs: ['EV-2'], cc: 'CC43', cc2: ['CC27'], fk: 'FK10', fk2: ['FK8'], cog: 2, diff: 1, concept: 'dailymed-label-section', sec: 'pharm-interactions', phase: 'plan', checked: null },
+  refs: ['EV-2'], cc: 'CC43', cc2: ['CC27'], fk: 'FK10', fk2: ['FK8'], cog: 2, diff: 1, concept: 'dailymed-label-section', sec: 'pharm-interactions', phase: 'plan', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0231',
   pbox: { patient: 'Female, 29 years old, 61 kg', cc: '"I can\'t take penicillin. It\'s in my chart."',
@@ -2556,7 +2557,7 @@ const items = [
     'The drug is right, but the alert would still be false. Testing is for a reaction that might have been allergic.',
     'The chart note is right, but it means there is no reason to avoid the first-choice drug. Cephalexin is the step for a mild penicillin allergy.'],
   cue: 'Stomach upset only = side effect. Give amoxicillin with food and correct the chart.',
-  refs: ['AB-12', 'AB-4', 'AB-5'], cc: 'CC11', cc2: ['CC26'], fk: 'FK5', fk2: ['FK8'], cog: 2, diff: 1, concept: 'penicillin-intolerance-not-allergy', sec: 'pharm-antibiotics', phase: 'clear', checked: null },
+  refs: ['AB-12', 'AB-4', 'AB-5'], cc: 'CC11', cc2: ['CC26'], fk: 'FK5', fk2: ['FK8'], cog: 2, diff: 1, concept: 'penicillin-intolerance-not-allergy', sec: 'pharm-antibiotics', phase: 'clear', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0232',
   pbox: { patient: 'Male, 31 years old', cc: '"I\'m just here for a cleaning."',
@@ -2574,7 +2575,7 @@ const items = [
     'Correct. The tablet alone, long term, with blood tests every 3 months, fits PrEP.',
     'After an exposure, the medicines are taken for 28 days. He has taken this for 14 months.'],
   cue: 'Emtricitabine/tenofovir alone every day: think PrEP. Ask what it is for before you chart a diagnosis.',
-  refs: ['HIV-4', 'HIV-5'], cc: 'CC11', fk: 'FK7', fk2: ['FK8'], cog: 3, diff: 2, concept: 'prep-on-medicine-list', sec: 'pharm-antifungal-antiviral', phase: 'clear', checked: null },
+  refs: ['HIV-4', 'HIV-5'], cc: 'CC11', fk: 'FK7', fk2: ['FK8'], cog: 3, diff: 2, concept: 'prep-on-medicine-list', sec: 'pharm-antifungal-antiviral', phase: 'clear', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0233',
   pbox: { patient: 'Female, 44 years old, 66 kg', cc: '"I\'m glad you\'re giving me something for my nerves."',
@@ -2592,25 +2593,7 @@ const items = [
     'That is a danger with drugs that affect serotonin, such as tramadol. Triazolam is a benzodiazepine and doesn\'t.',
     'CYP3A is what clears triazolam, and this herb speeds it up.'],
   cue: 'St. John\'s wort: speeds up CYP3A, so many drugs get weaker. With tramadol, it adds serotonin risk.',
-  refs: ['HERB-2', 'PK-1', 'OPI-21'], cc: 'CC11', cc2: ['CC27'], fk: 'FK8', cog: 2, diff: 2, concept: 'st-johns-wort-triazolam', sec: 'pharm-interactions', phase: 'plan', checked: null },
-
-{ ...base08b, id: 'b-pharm-0234',
-  pbox: { patient: 'Female, 52 years old', cc: '"My tongue swelled up an hour after that new pain pill."',
-    hx: ['Extraction of tooth 14 last week; the dentist prescribed a pain reliever that came on the market this year', 'Swelling of the tongue and throat after the first tablet; one night in the hospital', 'No other new medicine or food that day', 'Sees an allergist next month'],
-    findings: ['Fully recovered', 'Socket healing normally'] },
-  stem: 'Which is true about reporting this reaction to the FDA\'s MedWatch program?',
-  choices: ['The dentist can report it once allergy testing confirms the drug',
-    'The report has to come from the hospital that treated her',
-    'The dentist can report it if the label doesn\'t list swelling',
-    'The dentist can report it on suspicion, before any testing'],
-  answer: 3,
-  ex: 'A reaction that puts someone in the hospital is serious, and a health professional who suspects a drug can report it to MedWatch without being certain that the drug caused it. The FDA relies on these reports once a drug is on the market. The most tempting wrong answer waits for proof. Allergy testing helps her, and she must not take the drug again meanwhile, but the report doesn\'t depend on it. Reporting to MedWatch is voluntary, but the ADA Code makes it an ethical duty for the association\'s members.',
-  why: ['MedWatch doesn\'t ask for proof. Suspecting the drug is enough.',
-    'Any health professional can report, and the dentist prescribed the drug.',
-    'What counts is that the reaction was serious and the drug is suspected, whether or not the label lists it.',
-    'Correct. She was hospitalized and the drug is suspected, so the dentist can report it today.'],
-  cue: 'Serious + suspected = report to MedWatch. Proof isn\'t needed.',
-  refs: ['EV-3', 'ETH-37'], unnamed: { 'ETH-37': 'the question is about MedWatch; the explanation names the ADA Code' }, cc: 'CC44', cc2: ['CC27'], fk: 'FK8', fk2: ['FK9'], cog: 2, diff: 1, concept: 'medwatch-suspected-reaction', sec: 'pharm-drugs-change-care', phase: 'prof', checked: null },
+  refs: ['HERB-2', 'PK-1', 'OPI-21'], cc: 'CC11', cc2: ['CC27'], fk: 'FK8', cog: 2, diff: 2, concept: 'st-johns-wort-triazolam', sec: 'pharm-interactions', phase: 'plan', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0235',
   pbox: { patient: 'Male, 4 years old, 17 kg', cc: '"He hardly eats sweets, and I brush his teeth every night." (his mother)',
@@ -2626,9 +2609,9 @@ const items = [
   why: ['However well he is brushed, the syrup still goes on last and stays there all night.',
     'Water clears some of it but leaves plaque and brings no fluoride. Brushing after the dose does all three jobs.',
     'Correct. The dose stays on time, and the syrup comes off before he sleeps.',
-    'Milk with a meal, hours before bed and before brushing, isn\'t the likely cause. The bedtime syrup is.'],
+    'Milk with a meal, hours before bed and before brushing, isn\'t the likely cause. The bedtime syrup is far more likely.'],
   cue: 'Sweet liquid medicine at bedtime: the brushing comes last. Ask for a sugar-free form.',
-  refs: ['RX-18'], cc: 'CC52', cc2: ['CC2'], fk: 'FK2', fk2: ['FK8'], cog: 2, diff: 1, concept: 'sweetened-medicine-bedtime', sec: 'pharm-oral-effects', phase: 'prev', checked: null },
+  refs: ['RX-18'], cc: 'CC52', cc2: ['CC2'], fk: 'FK2', fk2: ['FK8'], cog: 2, diff: 1, concept: 'sweetened-medicine-bedtime', sec: 'pharm-oral-effects', phase: 'prev', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0236',
   pbox: { patient: 'Male, 38 years old, 80 kg', cc: '"Only oxycodone works on this. And I can\'t come back tomorrow."',
@@ -2640,13 +2623,13 @@ const items = [
     'It makes it safe to wait: give oxycodone for 3 days, and treat the pulp when he is back',
     'It isn\'t enough by itself: treat the pulp now, and hold pain medicine until his physician confirms his history'],
   answer: 0,
-  ex: 'The report lists the controlled drugs he has filled. It can warn of a risk, but it can\'t show that he needs an opioid. Treating the pulp removes the cause of the pain, and an NSAID with acetaminophen is still first-line afterward. The most tempting wrong answer reads a clean report as a green light for oxycodone. Asking for a drug by name isn\'t proof of misuse either: he took only 200 mg of ibuprofen, half the usual starting dose, so say so without accusing him. Tell him whom to call if the pain breaks through while he is away.',
+  ex: 'The report lists the controlled drugs he has filled. It can warn of a risk, but it can\'t show that he needs an opioid. Treating the pulp removes the cause of the pain, and an NSAID with acetaminophen (500 mg to start) is still first-line afterward. The most tempting wrong answer reads a clean report as a green light for oxycodone. Asking for a drug by name isn\'t proof of misuse either: he took only 200 mg of ibuprofen, half the usual starting dose, so say so without accusing him. Tell him whom to call if the pain breaks through while he is away.',
   why: ['Correct. The report lowers one concern and changes nothing else. Treatment and first-line medicines come first.',
     'Treating the pulp is right, but a clean report doesn\'t move an opioid ahead of first-line medicines he hasn\'t yet tried at full dose.',
     'Two weeks with the pulp untreated is likely to mean more pain, and oxycodone for 3 days wouldn\'t cover it.',
     'He needs pain relief tonight, and ibuprofen with acetaminophen doesn\'t have to wait for his physician.'],
   cue: 'A clean monitoring report shows less risk, not a need. Treat the tooth, then NSAID + acetaminophen.',
-  refs: ['OPI-5', 'OPI-10', 'RX-1', 'RX-2', 'EN-99'], cc: 'CC25', cc2: ['CC17'], fk: 'FK8', fk2: ['FK9'], cog: 3, diff: 2, concept: 'opioid-request-clean-pdmp', sec: 'pharm-opioids', phase: 'plan', checked: null },
+  refs: ['OPI-5', 'OPI-10', 'RX-1', 'RX-2', 'EN-99'], cc: 'CC25', cc2: ['CC17'], fk: 'FK8', fk2: ['FK9'], cog: 3, diff: 2, concept: 'opioid-request-clean-pdmp', sec: 'pharm-opioids', phase: 'plan', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0237',
   pbox: { patient: 'Male, 45 years old, 82 kg', cc: '"The pain finally quit. Can you just fix the tooth?"',
@@ -2664,7 +2647,7 @@ const items = [
     'Correct. He is past the 10-g mark, and feeling well early on doesn\'t mean he is safe.',
     'Poisoning may cause no symptoms for 12 hours or more, and his last tablets were only 3 hours ago. Waiting days could cost him his liver.'],
   cue: 'Add up every product with acetaminophen. 10 g or more in 24 hours: emergency department, even with no symptoms. Less than that under 50 kg, or when the overuse goes on for days.',
-  refs: ['RX-19', 'RX-4', 'LIV-4'], cc: 'CC17', cc2: ['CC27'], fk: 'FK6', fk2: ['FK8'], cog: 3, diff: 2, concept: 'acetaminophen-overdose-referral', sec: 'pharm-analgesics', phase: 'tx', checked: null },
+  refs: ['RX-19', 'RX-4', 'LIV-4'], cc: 'CC17', cc2: ['CC27'], fk: 'FK6', fk2: ['FK8'], cog: 3, diff: 2, concept: 'acetaminophen-overdose-referral', sec: 'pharm-analgesics', phase: 'tx', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0238',
   stem: 'A dental assistant\'s husband has had a toothache since Friday. He isn\'t a patient of the practice. She describes the tooth, shows a photo of it, and asks the dentist to send in hydrocodone with acetaminophen. Which federal rule would that prescription most clearly break?',
@@ -2673,13 +2656,13 @@ const items = [
     'The state monitoring report must be checked before any controlled drug',
     'A controlled drug must be prescribed in the usual course of practice'],
   answer: 3,
-  ex: 'Under federal rules, a controlled drug may be prescribed only for a legitimate medical purpose in the usual course of professional practice, and the prescriber answers for it. Sending one to someone who isn\'t a patient, from a coworker\'s description and a photo, isn\'t usual practice. The most tempting wrong answer is a ban on treating an employee\'s relative. There isn\'t one here: offer to see him today, examine him and keep a record, and he can be treated like any patient. Tramadol is a controlled drug too, so switching to it changes nothing. States add their own rules, so check yours.',
+  ex: 'Under federal rules, a controlled drug may be prescribed only for a legitimate medical purpose in the usual course of professional practice, and the prescriber answers for it. Sending one to someone who isn\'t a patient, from a coworker\'s description and a photo, isn\'t usual practice. The most tempting wrong answer is a ban on treating an employee\'s relative. There isn\'t one here: offer to see him today, examine him and keep a record, and he can be treated like any patient. The rule covers every controlled drug, tramadol included. States add their own rules, so check yours.',
   why: ['This rule turns on the purpose and the course of practice, not on who his wife works for. As a patient of record, he could be treated.',
     'An opioid isn\'t first-line for a toothache, but that comes from treatment guidelines, not from a federal ban.',
     'Checking the report is good practice, and the CDC recommends it. It isn\'t what this federal rule requires.',
     'Correct. He isn\'t a patient and hasn\'t been examined, so this falls outside the usual course of practice.'],
   cue: 'A controlled drug needs a legitimate purpose in the usual course of practice. See the person first.',
-  refs: ['OPI-29', 'OPI-5', 'RX-1'], cc: 'CC45', cc2: ['CC25'], fk: 'FK9', fk2: ['FK8'], cog: 2, diff: 1, concept: 'controlled-drug-nonpatient', sec: 'pharm-opioids', phase: 'prof', checked: null },
+  refs: ['OPI-29', 'OPI-5', 'RX-1'], cc: 'CC45', cc2: ['CC25'], fk: 'FK9', fk2: ['FK8'], cog: 2, diff: 1, concept: 'controlled-drug-nonpatient', sec: 'pharm-opioids', phase: 'prof', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0239',
   pbox: { patient: 'Male, 27 years old', cc: '"It can\'t be the weed. There\'s no sugar in it."',
@@ -2697,7 +2680,7 @@ const items = [
     'The snacking is right. Tar on the teeth isn\'t an established cause of decay.',
     'Neither is an established cause of decay, and he has no acid wear.'],
   cue: 'Cannabis and caries: dry mouth + the munchies = decay on smooth surfaces.',
-  refs: ['SU-5'], cc: 'CC3', cc2: ['CC52'], fk: 'FK8', fk2: ['FK2'], cog: 2, diff: 1, concept: 'cannabis-caries-mechanism', sec: 'pharm-substance-tobacco', phase: 'dx', checked: null },
+  refs: ['SU-5'], cc: 'CC3', cc2: ['CC52'], fk: 'FK8', fk2: ['FK2'], cog: 2, diff: 1, concept: 'cannabis-caries-mechanism', sec: 'pharm-substance-tobacco', phase: 'dx', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0240',
   stem: 'A patient has read that the FDA lets a generic drug "run from 80% to 125% of the brand," so he plans to take an extra capsule of his generic amoxicillin each day. What does the 80% to 125% range really limit?',
@@ -2708,11 +2691,11 @@ const items = [
   answer: 2,
   ex: 'A generic is usually tested against the brand in people. The whole 90% confidence interval for the ratio of their average blood levels has to fall between 80% and 125%, so the averages themselves must be close. Across 2,070 studies they differed by about 4%. The most tempting wrong answer applies the range to the average. A generic averaging 82% of the brand would almost surely fail, because the interval around 82% would reach below 80%. Tell him to take it as prescribed, because an extra capsule raises the chance of side effects and makes up for nothing.',
   why: ['The generic must have the same strength as the brand. The range isn\'t about what is in the capsule.',
-    'That would let the average sit as low as 80%. The whole interval has to fit, so the average must be much closer to the brand\'s.',
+    'The average does fall inside the range, but that isn\'t enough to pass. The whole interval has to fit, so the average must be much closer to the brand\'s.',
     'Correct. The interval has to fit inside the range, which keeps the averages close.',
     'The range is for a comparison of two products across a study group, not a promise about one patient.'],
   cue: '80% to 125% is where the confidence interval must fit, not the dose. Real averages differ by about 4%.',
-  refs: ['EV-4'], cc: 'CC13', cc2: ['CC41'], fk: 'FK10', fk2: ['FK8'], cog: 2, diff: 3, concept: 'generic-bioequivalence-range', sec: 'pharm-antibiotics', phase: 'plan', checked: null },
+  refs: ['EV-4'], cc: 'CC13', cc2: ['CC41'], fk: 'FK10', fk2: ['FK8'], cog: 2, diff: 3, concept: 'generic-bioequivalence-range', sec: 'pharm-antibiotics', phase: 'plan', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0241',
   stem: 'The day after an extraction, a healthy patient calls. Ibuprofen is controlling the pain, but she would rather use cannabidiol (CBD) oil from a store because "the FDA approved CBD." What should the dentist tell her about that approval?',
@@ -2727,7 +2710,7 @@ const items = [
     'The approval covers Epidiolex alone. It says nothing about the dose in a store oil.',
     'One is approved: Epidiolex, for seizures in a few rare conditions.'],
   cue: 'CBD: one approved drug, for seizures. Store oils aren\'t it, and none is approved for pain.',
-  refs: ['EV-5', 'RX-1'], cc: 'CC13', cc2: ['CC41'], fk: 'FK8', fk2: ['FK10'], cog: 2, diff: 2, concept: 'cbd-approval-pain', sec: 'pharm-analgesics', phase: 'fu', checked: null },
+  refs: ['EV-5', 'RX-1'], cc: 'CC13', cc2: ['CC41'], fk: 'FK8', fk2: ['FK10'], cog: 2, diff: 2, concept: 'cbd-approval-pain', sec: 'pharm-analgesics', phase: 'fu', checked: QB08_4 },
 
 { ...base08b, id: 'b-pharm-0242',
   stem: 'In a simplified model, the blood level peaks right after each dose: 8 mcg/mL after 500 mg of amoxicillin, and 24 mcg/mL after 1,500 mg. The half-life is 1 hour, and the minimum inhibitory concentration (MIC) for the bacterium is 1 mcg/mL. About how long does the level stay above the MIC each day on 500 mg every 8 hours, compared with 1,500 mg once a day?',
@@ -2742,7 +2725,7 @@ const items = [
     'The three doses are right, but the same daily total doesn\'t give the same time above the MIC.',
     'Correct. Three doses give 3 × 3 = 9 hours, and one tripled dose gives about 4.6.'],
   cue: 'Amoxicillin: time above the MIC counts. Each doubling of a dose buys only one more half-life.',
-  refs: ['PK-8', 'PK-3'], cc: 'CC26', cc2: ['CC13'], fk: 'FK10', fk2: ['FK8'], cog: 3, diff: 3, concept: 'time-above-mic-dosing', sec: 'pharm-antibiotics', phase: 'plan', checked: null },
+  refs: ['PK-8', 'PK-3'], cc: 'CC26', cc2: ['CC13'], fk: 'FK10', fk2: ['FK8'], cog: 3, diff: 3, concept: 'time-above-mic-dosing', sec: 'pharm-antibiotics', phase: 'plan', checked: QB08_4 },
 ];
 
 const caseBase = { units: ['pharm'], stim: [], beats: {}, added: ADDED, checked: null };
