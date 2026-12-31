@@ -3285,7 +3285,7 @@ const items = [
     cue: 'Root canal success rates: CBCT counts fewer teeth as healed than periapical radiographs, so do not compare across tests',
     refs: ['EN-187', 'EN-126'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'success-rate-depends-on-imaging', sec: 'endo-outcomes' },
   // QB-15-07
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0277', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0277', phase: 'dx',
     stem: "Yesterday a dentist cleaned the canals of tooth 19, which had a dead pulp, with sodium hypochlorite. Today the patient's cheek is swollen, with no fever. The dentist is deciding between hypochlorite pushed past the root tip and a flare-up of the infection. Which detail from yesterday best supports hypochlorite?",
     choices: [
       'A strong bleach taste while the canals were rinsed',
@@ -3297,13 +3297,13 @@ const items = [
     ex: "Hypochlorite burns living tissue the moment it leaves the root, so severe pain comes at once and breaks through the anesthetic. Swelling, bruising and bleeding into the canal follow. The tempting answer is the throbbing pain that evening. That is how a flare-up behaves: it builds hours or days after the visit, as inflammation around the root grows. Both can leave a swollen cheek the next day, so ask when the pain began.",
     why: [
       'A bleach taste means some solution leaked into the mouth, past the dental dam. It says nothing about what passed the root tip.',
-      'Pain that builds over hours fits a flare-up. A hypochlorite injury hurts at once.',
+      'Pain that builds over hours fits a flare-up. A hypochlorite injury usually hurts at once.',
       'Correct. Sudden, severe pain during rinsing, even in a numb tooth, is the classic start of a hypochlorite injury.',
       'Soreness on biting is common the evening after any root canal visit, so it does not point to hypochlorite.'
     ],
     cue: 'Swollen the day after a root canal: pain during rinsing points to hypochlorite; pain that built over hours points to a flare-up',
     refs: ['EN-188', 'EN-141'], cc: 'CC27', fk: 'FK5', cog: 2, diff: 2, concept: 'hypochlorite-or-flare-up', sec: 'endo-errors' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0278', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0278', phase: 'tx',
     stem: "While a dentist rinses the canals of tooth 5 with sodium hypochlorite, the patient cries out and the cheek begins to swell. Blood wells up through the opening in the tooth. Breathing and blood pressure are normal, and there is no rash. The dentist stops rinsing and gives more anesthetic. What should the dentist do about the blood?",
     choices: [
       'Let it flow and suction it away, because it carries some of the solution out',
@@ -3321,7 +3321,7 @@ const items = [
     ],
     cue: 'Hypochlorite past the root tip: stop, let the canal bleed, rinse gently with saline, cold packs',
     refs: ['EN-188', 'EN-74'], cc: 'CC27', fk: 'FK6', cog: 2, diff: 2, concept: 'hypochlorite-let-it-bleed', sec: 'endo-errors' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0279', phase: 'dx', fmt: 'least',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0279', phase: 'dx', fmt: 'least',
     stem: "Tooth 30 had a root canal one year ago. The dark area at its root tips has grown since then. The dentist wonders whether this is a tumor or another disease that did not start in the pulp. Which finding gives the LEAST reason to suspect that?",
     choices: [
       'The dark area now measures 3 cm across',
@@ -3339,7 +3339,7 @@ const items = [
     ],
     cue: 'Dark area grows after a root canal: wide, not round, or a past cancer means biopsy; a short filling points to leftover infection',
     refs: ['EN-189', 'EN-95', 'EN-107'], cc: 'CC10', fk: 'FK6', cog: 2, diff: 2, concept: 'lesion-not-from-the-pulp', sec: 'endo-apical-dx' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0280', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0280', phase: 'dx',
     stem: "A flight attendant with a stuffy nose has aching in several upper left back teeth each time the plane descends. It fades within an hour of landing. Those teeth respond normally to cold, percussion and biting. Two have old fillings with sound margins, and the radiographs look normal. What best explains the ache?",
     choices: [
       'Air trapped under a filling expands and presses on the pulp',
@@ -3357,7 +3357,7 @@ const items = [
     ],
     cue: 'Several normal upper teeth ache as the plane descends with a stuffy nose: a blocked sinus, with air shrinking inside',
     refs: ['EN-190'], cc: 'CC2', fk: 'FK2', cog: 3, diff: 2, concept: 'sinus-squeeze-on-descent', sec: 'endo-nonodontogenic' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0281', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0281', phase: 'plan',
     stem: "Tooth 9 had a root canal and a crown six years ago. The dark area at its root tip has not healed, and the patient wants to keep the tooth. The choice is between redoing the root canal through the crown and operating at the root tip. Which finding most favors operating?",
     choices: [
       'A gum boil has opened on the gum over the root tip',
@@ -3375,7 +3375,7 @@ const items = [
     ],
     cue: 'Failed root canal: a poor filling or leaking crown favors going back in; a post you cannot safely remove favors surgery',
     refs: ['EN-191', 'EN-113', 'EN-86'], cc: 'CC28', fk: 'FK3', cog: 3, diff: 2, concept: 'surgery-when-canal-blocked', sec: 'endo-outcomes' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0282', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0282', phase: 'plan',
     stem: "A 24-year-old was hit in the mouth this morning. Tooth 8 has been driven 8 mm up into the socket. Its root is fully formed. What is the best plan for the tooth and its pulp?",
     choices: [
       'Reposition it surgically now, and start the root canal at about 2 weeks',
@@ -3393,7 +3393,7 @@ const items = [
     ],
     cue: 'Driven-in permanent tooth: root still forming, let it come down; root complete and over 7 mm, reposition surgically and root canal at 2 weeks',
     refs: ['EN-174'], cc: 'CC17', fk: 'FK2', cog: 2, diff: 2, concept: 'intrusion-complete-root-8mm', sec: 'endo-emergency' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0283', phase: 'dx', fmt: 'least',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0283', phase: 'dx', fmt: 'least',
     stem: "A patient has a painless gum boil (sinus tract) on the cheek side near teeth 19 and 20. Both teeth have large fillings and sound gums. The dentist needs to know which one is feeding it. Which of these tells the dentist LEAST about that?",
     choices: [
       'Which tooth does not respond to cold',
@@ -3411,7 +3411,7 @@ const items = [
     ],
     cue: 'Gum boil: where it opens often misleads; trace it with gutta-percha and test the teeth',
     refs: ['EN-192'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 1, concept: 'gum-boil-opening-misleads', sec: 'endo-apical-dx' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0284', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0284', phase: 'dx',
     stem: "Tooth 13 got a root canal, a post and a crown six years ago. It is now sore to bite on. The root filling is dense and full length. A probe drops 9 mm at one narrow buccal spot and 3 mm elsewhere. A dark area runs from the root tip up that side of the root. A CBCT scan is hard to read because of streaks from the post. What is the best next step?",
     choices: [
       'Redo the root canal, and probe the spot again in 3 months',
@@ -3420,7 +3420,7 @@ const items = [
       'Raise a small flap and seal the end of the root'
     ],
     answer: 2,
-    ex: "A root-filled tooth with a post, one deep narrow pocket and a dark area running up the root probably has a vertical crack. CBCT often misses a thin crack beside metal. Look at the root before doing anything else, because a cracked root cannot be saved by the other plans. Redoing the root canal is tempting, since a narrow pocket can close once the canal is clean. That works when the pulp was dead and untreated. This canal is already well filled.",
+    ex: "A root-filled tooth with a post, one deep narrow pocket and a dark area running up the root probably has a vertical crack. CBCT can miss a thin crack beside metal. Look at the root before doing anything else, because a cracked root cannot be saved by the other plans. Redoing the root canal is tempting, since a narrow pocket can close once the canal is clean. That works when the pulp was dead and untreated. This canal is already well filled.",
     why: [
       'The filling is already dense and full length, and a new one would not close a crack. Look first.',
       'One narrow, deep spot with healthy gum around it is unlikely to be gum disease, so cleaning the root would only delay the answer.',
@@ -3429,7 +3429,7 @@ const items = [
     ],
     cue: 'Root-filled tooth with a post, one narrow deep pocket and a dark area up the root: suspect a vertical crack and look at the root',
     refs: ['EN-193', 'EN-46'], cc: 'CC4', fk: 'FK2', cog: 3, diff: 3, concept: 'look-for-root-crack-with-flap', sec: 'endo-cracks' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0285', phase: 'prev',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0285', phase: 'prev',
     stem: "A school district already requires mouthguards for contact sports. Even so, several students a year have a permanent tooth knocked out at practice, and few of the teeth last. The district asks a dentist for one more step. Which would most help these teeth survive?",
     choices: [
       'Give families a list of dentists who see injuries the same day',
@@ -3447,8 +3447,8 @@ const items = [
     ],
     cue: 'Knocked-out permanent tooth at practice: teach the people on the field to put it back at once',
     refs: ['EN-194', 'EN-119'], cc: 'CC53', fk: 'FK9', cog: 2, diff: 2, concept: 'teach-coaches-to-replant', sec: 'endo-emergency' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0286', phase: 'plan',
-    stem: "A right-sided sinus infection has lasted four months despite two courses of antibiotics. A surgeon plans to open the sinus next month and asks for a dental opinion. Tooth 3 is painless and restorable, but its pulp is dead and its dark area reaches the sinus floor. What should the dentist tell the surgeon?",
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0286', phase: 'plan',
+    stem: "A right-sided sinus infection has lasted four months despite two courses of antibiotics. A surgeon plans to open the sinus next month and asks for a dental opinion. Tooth 3 is painless and restorable, and the patient wants to keep it, but its pulp is dead and its dark area reaches the sinus floor. What should the dentist tell the surgeon?",
     choices: [
       '"I\'ll start a root canal on tooth 3 now. Let\'s recheck the sinus before the surgery."',
       '"Go ahead with the surgery. I\'ll start the root canal on tooth 3 once the sinus has healed."',
@@ -3465,7 +3465,7 @@ const items = [
     ],
     cue: 'One-sided sinus infection with a dead upper molar: treat the tooth, recheck the sinus, and plan with the surgeon',
     refs: ['EN-195', 'EN-51'], cc: 'CC12', fk: 'FK7', cog: 2, diff: 2, concept: 'sinusitis-coordinate-with-ent', sec: 'endo-nonodontogenic' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0287', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0287', phase: 'plan',
     stem: "A 34-year-old who wore braces as a teenager has a small pink spot near the gum on the front of tooth 9. The tooth is comfortable and responds normally to cold. A probe drops into a hollow just under the edge of the gum. The floor of the hollow feels hard and scratchy, and the hollow bleeds when probed. The dentist does not treat this problem. Which referral fits best?",
     choices: [
       'To an oral surgeon, to remove the tooth before the damage spreads',
@@ -3483,8 +3483,8 @@ const items = [
     ],
     cue: 'Pink spot and a hard, scratchy, bleeding hollow at the edge of the gum with a normal pulp: external cervical resorption; CBCT, then repair',
     refs: ['EN-196'], cc: 'CC42', fk: 'FK6', cog: 3, diff: 3, concept: 'cervical-resorption-referral', sec: 'endo-biology' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0288', phase: 'plan', fmt: 'not',
-    stem: "Tooth 8 has a dead pulp and an open root tip. A dentist plans to fill its canal with triple antibiotic paste (ciprofloxacin, metronidazole and minocycline) before revitalization. The parent worries that the crown will turn gray. Which change would NOT lower that risk?",
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0288', phase: 'plan', fmt: 'not',
+    stem: "A 9-year-old's tooth 8 has a dead pulp and an open root tip. A dentist plans to fill its canal with triple antibiotic paste (ciprofloxacin, metronidazole and minocycline) before revitalization. The parent worries that the crown will turn gray. Which change would NOT lower that risk?",
     choices: [
       'Using calcium hydroxide in place of the paste',
       'Leaving the metronidazole out of the paste',
@@ -3501,7 +3501,7 @@ const items = [
     ],
     cue: 'Triple antibiotic paste and a gray crown: minocycline is the drug that stains',
     refs: ['EN-157'], cc: 'CC27', fk: 'FK8', cog: 2, diff: 2, concept: 'minocycline-stains-crown', sec: 'endo-planning' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0289', phase: 'plan', fixed: true,
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0289', phase: 'plan', fixed: true,
     stem: "In an office's records, teeth with a 2 mm dark area at the root tip heal after a root canal about 80% of the time. In one prospective study, each added millimeter of width cut the odds of success by 14%. If that holds here, about how often would similar teeth with a 5 mm dark area heal?",
     choices: ['38%', '51%', '66%', '72%'],
     answer: 3,
