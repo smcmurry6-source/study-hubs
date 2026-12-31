@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Physiology (QB-21-03)
+
+Sixteen new physiology questions, 2,238 in all, which leaves physiology at 54 of 56: cramping hands before an injection, a saturation that hides carbon dioxide, severe anemia at 99%, carbon monoxide by a heater, ketoacidosis breathing, a blood gas in COPD, low potassium with worn teeth, aches after a dive, 90% on a mountain, a diver's crown, how long an oxygen cylinder lasts, yogurt against juice, pellagra, B12 after bowel surgery, lost lamina dura on dialysis and who gains from chewing gum.
+The last read found a second answer in the nitrous gauge question and a shaky one in the plaque pH graph, so both were dropped. The audit also caught an unsafe "call for help only if" line, which was fixed. 6 helpers. Next in this chain is QB-22, research. [Report](bank/reports/QB-21.md#qb-21-03).
+
 ### 2026-12-31 · Anesthesia, first batch (QB-09-01)
 
 Twelve new anesthesia and sedation questions, 2,222 in all: a snorer who wants a strong pill, how many cartridges are left at 45 kg, panic at the chair and mask, a chart that says only "two cartridges", no ride home, a dose for the car, "just pull it, doc" after the pill, snoring at 88%, nitrous oxide near the assistant, flumazenil with nightly clonazepam, a flat carbon dioxide tracing, and whom to sedate.
