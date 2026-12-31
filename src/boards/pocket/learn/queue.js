@@ -86,8 +86,8 @@ function comeback(night, ctx) {
   for (const id of night.misses) {
     const was = ctx.bank.byId.get(id); if (!was) continue;            // retired since
     if (night.asked.length - night.asked.lastIndexOf(id) < REST) continue;      // time to forget it a little
-    if (was.lec === night.unit && night.run >= RUN) continue;         // nor as a fifth in a row from one unit
-    const twins = (ctx.bank.byConcept.get(was.concept) || []).filter(q => !asked.has(q.id)), alone = twins.filter(q => !q.case), from = alone.length ? alone : twins;
+    if (was.lec === night.unit && night.run >= RUN) continue;         // nor as a fifth in a row from one unit (its twin below can be from another unit, so that is checked too)
+    const twins = (ctx.bank.byConcept.get(was.concept) || []).filter(q => !asked.has(q.id) && !(q.lec === night.unit && night.run >= RUN)), alone = twins.filter(q => !q.case), from = alone.length ? alone : twins;
     return { q: from.length ? from[Math.floor(rnd() * from.length)] : was, why: 'comeback', comeback: true, of: id };
   }
   return null;

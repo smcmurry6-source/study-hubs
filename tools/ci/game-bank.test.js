@@ -75,6 +75,13 @@ test('a bank that grows, loses and changes questions in the middle of a night', 
   assert.ok([...seen].some(id => /^zz-\d/.test(id)), 'the new questions turn up');
 });
 
+test('a miss never comes back as a fifth in a row from one unit, even as a question from another unit on the same concept', () => {
+  const [a, b] = units, q = (id, lec, concept) => made(1, { id, lec, concept }), bank = bankOf.make([q('miss', a, 'same'), q('twin', b, 'same'), ...[1, 2, 3, 4].map(i => q('run-' + i, b, 'run-' + i))]), night = queue.start();
+  const ask = id => queue.asked(night, { q: bank.byId.get(id), why: 'region' }); ask('miss'); queue.answered(night, { q: bank.byId.get('miss') }, false); ['run-1', 'run-2', 'run-3', 'run-4'].forEach(ask);
+  assert.equal(queue.comeback(night, student(1).ctx(bank)).q.id, 'miss', 'the twin would be the fifth, so the missed one itself comes'); night.run = 3;
+  assert.equal(queue.comeback(night, student(1).ctx(bank)).q.id, 'twin', 'with room left, its twin comes');
+});
+
 test('1,000 nights: no repeats, new ones and a unit with no home turn up, reviews come round', () => {
   const bank = bankOf.make([...real, ...grow(500), ...cases, ...newUnit]), met = new Set(), why = {}; let nights = 0, back = 0, extra = 0;
   for (let s = 1; s <= 20; s++) {
