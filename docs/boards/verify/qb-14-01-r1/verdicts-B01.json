@@ -1,0 +1,21 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Cycle for wrapped instruments has failed' does not say how. If a student reads it as a failed spore test, CDC would take the whole sterilizer out of service, so using its other cycle looks unsafe. 'Works and passes its tests' mostly closes this, and no option exploits it.","suggestion":"Say the fault is mechanical, e.g. 'A sterilizer's wrapped-instrument cycle won't run, but its unwrapped (flash) cycle runs normally and passes its tests.'"},
+ {"check":"key","severity":"low","detail":"Option A says 'carry them covered' without saying the cover is sterile. The cited CDC page warns that sterility can't be guaranteed once bare instruments touch nonsterile gloves or containers. Aseptic transfer appears only in the explanation.","suggestion":"Reword A: 'Run them unwrapped just before 2 p.m. and carry them in a sterile cover'."}]},
+{"id":"R02","verdict":"pass","issues":[]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The key says to repackage the load, but the explanation and D's why line give only the reason for a full new cycle. The power-loss source (SM-5) says 'reprocessed', not 'repackaged', so a student is left asking why new pouches are needed. R09 also faults a rerun for skipping the cleaning, while this key does not mention cleaning.","suggestion":"Add a short reason for the new pouches to the explanation (the packs may be damp and their indicators have already changed), or word D as 'Reprocess it in new pouches through one complete new cycle'."}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem names event-related shelf life and only option A mentions a dry, intact pouch, so a student who knows the term gets A without weighing the other options. Difficulty 3 looks high.","suggestion":"Lower the difficulty to 2, or keep it if the glutaraldehyde option is expected to draw many answers."}]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"'The cap is lying on the tray' in the stem is echoed by 'where the cap lies' in option D only.","suggestion":"Optional: reword D as 'Scoop the cap up with the needle, one-handed, then set it down', or drop the sentence about the cap from the stem."}]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Option A says 'if it is low' with no cutoff; the 10 mIU/mL figure appears only in the explanation.","suggestion":"Reword A: 'Test anti-HBs, and give HBIG and vaccine if it is under 10 mIU/mL', if the added length does not make the key stand out."}]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Option C gives years only (born 1991, first dose 1992). A counted MMR dose must be given on or after the first birthday, and birth late in 1991 with a dose early in 1992 would be too early. A careful student can question whether both doses are valid.","suggestion":"Use a first-dose year that rules this out, e.g. '(1993, 1996)'. Option A has the same gap (1985/1986), though it does not affect the answer there."},
+ {"check":"giveaway","severity":"low","detail":"The key is the longest option.","suggestion":"Trim to 'two MMR doses on record (1993, 1996), but a negative titer', or lengthen another option slightly."}]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Option C says 'until anti-HBs reaches 10' without units.","suggestion":"Write '10 mIU/mL'."},
+ {"check":"rationale","severity":"low","detail":"B's why line says 'current or past infection could explain the low antibody level'. Resolved past infection usually leaves anti-HBs positive; current (chronic) infection is the main explanation.","suggestion":"Reword: 'Correct. A current infection the dentist doesn't know about could explain the lack of response.'"}]},
+{"id":"R09","verdict":"pass","issues":[]}
+]

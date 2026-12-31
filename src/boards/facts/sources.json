@@ -633,7 +633,7 @@
     "org": "CDC",
     "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
     "kind": "html",
-    "date": "undated (checked 2026-10-11)"
+    "date": "2026-12-15"
   },
   "cdc-seizure": {
     "title": "First Aid for Seizures",
@@ -1566,8 +1566,7 @@
     "org": "Open-access review (Europe PMC)",
     "citation": "Reed KL, Malamed SF, Fonner AM. Anesth Prog. 2012;59(3):127-137.",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3468291/",
-    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3468291/fullTextXML",
-    "kind": "xml",
+    "kind": "html",
     "date": "2012"
   },
   "regional-anesthesia-review": {
@@ -15935,6 +15934,491 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10468077&retmode=xml",
     "kind": "xml",
     "date": "1999-08"
+  },
+  "radi-hypohyperdontia-2025": {
+    "title": "Hypohyperodontia in a sample of Chinese population: a retrospective study",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Li S, Zhou X, Yu G. BMC Oral Health. 2025;25:1861.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12667131/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12667131&rettype=xml",
+    "kind": "xml",
+    "date": "2025-12"
+  },
+  "ortho-retained-molars-2008": {
+    "title": "Agenesis of mandibular second premolars with retained primary molars: a longitudinal radiographic study of 99 subjects from 12 years of age to adulthood (abstract)",
+    "org": "European Journal of Orthodontics, via PubMed",
+    "citation": "Bjerklin K, Al-Najjar M, Kårestedt H, Andrén A. Eur J Orthod. 2008;30(3):254-261. PMID 18540014",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18540014/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18540014&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008-06"
+  },
+  "ortho-retained-molars-2000": {
+    "title": "The long-term survival of lower second primary molars in subjects with agenesis of the premolars (abstract)",
+    "org": "European Journal of Orthodontics, via PubMed",
+    "citation": "Bjerklin K, Bennett J. Eur J Orthod. 2000;22(3):245-255. PMID 10920557",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10920557/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10920557&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2000-06"
+  },
+  "ortho-late-premolars-1993": {
+    "title": "Hypodontia in 9-year-old Norwegians related to need of orthodontic treatment (abstract)",
+    "org": "Scandinavian Journal of Dental Research, via PubMed",
+    "citation": "Aasheim B, Ogaard B. Scand J Dent Res. 1993;101(5):257-260. PMID 8248724",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8248724/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8248724&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1993"
+  },
+  "dm-benazepril": {
+    "title": "Benazepril hydrochloride tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4d5a8b50-dd2f-4329-9e28-93608e8fe8da",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4d5a8b50-dd2f-4329-9e28-93608e8fe8da.xml",
+    "kind": "spl",
+    "date": "2026-12-18"
+  },
+  "dm-methimazole": {
+    "title": "Methimazole tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b53f84ac-4263-478c-883d-aca7ab44fef5",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b53f84ac-4263-478c-883d-aca7ab44fef5.xml",
+    "kind": "spl",
+    "date": "2026-12-21"
+  },
+  "acei-angioedema-2016": {
+    "title": "ACE-I Angioedema: Accurate Clinical Diagnosis May Prevent Epinephrine-Induced Harm",
+    "org": "Western Journal of Emergency Medicine",
+    "citation": "Curtis RM, et al. West J Emerg Med 2016;17(3):283-289",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4899059/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4899059&rettype=xml",
+    "kind": "xml",
+    "date": "2016-05"
+  },
+  "pregnancy-oral-surgery-2023": {
+    "title": "Protocol for management of pregnant patients requiring emergency minor oral surgical procedures: a prospective study in 52 patients",
+    "org": "Journal of the Korean Association of Oral and Maxillofacial Surgeons",
+    "citation": "Jadhav AN, et al. J Korean Assoc Oral Maxillofac Surg 2023;49(1):21-29",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9985993/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9985993&rettype=xml",
+    "kind": "xml",
+    "date": "2023-02"
+  },
+  "supine-hypotension-2026": {
+    "title": "Factors Associated with Supine Hypotensive Syndrome in Pregnant Women at 24, 32, and 38 Weeks of Gestation: A Retrospective Cohort Study",
+    "org": "International Journal of Women's Health",
+    "citation": "Ning J, et al. Int J Womens Health 2026;18:655615",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13795218/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13795218&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "autonomic-dysreflexia-2018": {
+    "title": "Autonomic Dysreflexia after Spinal Cord Injury: Systemic Pathophysiology and Methods of Management",
+    "org": "Autonomic Neuroscience: Basic and Clinical",
+    "citation": "Eldahan KC, Rabchevsky AG. Auton Neurosci 2018;209:59-70",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677594/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5677594&rettype=xml",
+    "kind": "xml",
+    "date": "2018-01"
+  },
+  "medlineplus-autonomic-dysreflexia": {
+    "title": "Autonomic dysreflexia",
+    "org": "MedlinePlus (U.S. National Library of Medicine)",
+    "url": "https://medlineplus.gov/ency/article/001431.htm",
+    "kind": "html",
+    "date": "2026-05-04"
+  },
+  "acs-children-err-2024": {
+    "title": "Respiratory management of acute chest syndrome in children with sickle cell disease",
+    "org": "European Respiratory Review",
+    "citation": "Ahmed B, et al. Eur Respir Rev 2024;33(173):240005",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11409057/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11409057&rettype=xml",
+    "kind": "xml",
+    "date": "2024-07"
+  },
+  "medlineplus-unstable-angina": {
+    "title": "Unstable angina",
+    "org": "MedlinePlus (U.S. National Library of Medicine)",
+    "url": "https://medlineplus.gov/ency/article/000201.htm",
+    "kind": "html",
+    "date": "2025-01-01"
+  },
+  "down-syndrome-dental-2026": {
+    "title": "Oral Health and Dental Management of Children With Down Syndrome: A Comprehensive Review",
+    "org": "Cureus",
+    "citation": "Alshamrani AS, et al. Cureus 2026;18(8):e114489",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472481/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13472481&rettype=xml",
+    "kind": "xml",
+    "date": "2026-08"
+  },
+  "3m-pano-cbct-2017": {
+    "title": "Differences between panoramic and Cone Beam-CT in the surgical evaluation of lower third molars",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "Rodriguez Y Baena R et al. J Clin Exp Dent. 2017;9(2):e259-e265. doi:10.4317/jced.53234",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5303328/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5303328&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "3m-real-contact-2021": {
+    "title": "Artificial Intelligence Model to Detect Real Contact Relationship between Mandibular Third Molars and Inferior Alveolar Nerve Based on Panoramic Radiographs",
+    "org": "Diagnostics (Basel)",
+    "citation": "Zhu T et al. Diagnostics (Basel). 2021;11(9):1664. doi:10.3390/diagnostics11091664",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8465495/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8465495&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "3m-expert-consensus-2026": {
+    "title": "Expert consensus on the management of third molar health",
+    "org": "International Journal of Oral Science",
+    "citation": "Sun R et al. Int J Oral Sci. 2026;18(1). doi:10.1038/s41368-025-00413-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13079848/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13079848&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ian-ln-injury-2024": {
+    "title": "Clinical insights into traumatic injury of the inferior alveolar and lingual nerves: a comprehensive approach from diagnosis to therapeutic interventions",
+    "org": "Clinical Oral Investigations",
+    "citation": "Kämmerer PW et al. Clin Oral Investig. 2024;28(4):216. doi:10.1007/s00784-024-05615-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10942925/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10942925&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "ian-repair-review-2025": {
+    "title": "Nerve Repair Strategies in Iatrogenic Inferior Alveolar Nerve Injuries: A Systematic Review",
+    "org": "Cureus",
+    "citation": "Olmedo Verdezoto JA et al. Cureus. 2025;17(6):e86657. doi:10.7759/cureus.86657",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12288704/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12288704&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "midmark-m9-m11-quick": {
+    "title": "M9 / M11 Steam Sterilizer: quick reference (cycle parameters)",
+    "org": "Midmark",
+    "citation": "Midmark, M9/M11 quick reference, 003-10155-00 Rev. AA5, March 15, 2024",
+    "url": "https://technicallibrary.midmark.com/PDF/003-10155-00.pdf",
+    "kind": "pdf",
+    "date": "2024-03-15"
+  },
+  "midmark-m9-m11-errors": {
+    "title": "M9 / M11 Sterilizer: control error codes",
+    "org": "Midmark",
+    "citation": "Midmark Technical Library, M9/M11 sterilizer (-05x) troubleshooting: control error codes",
+    "url": "https://technicallibrary.midmark.com/Sterilizer/SR/SmartM9M11-SR-00020.htm",
+    "kind": "html",
+    "date": "undated (checked 2026-12-31)"
+  },
+  "cdc-dental-sterilization-faq": {
+    "title": "Best Practices for Sterilization in Dental Settings",
+    "org": "CDC",
+    "citation": "CDC, Dental Infection Prevention and Control, December 15, 2026",
+    "url": "https://www.cdc.gov/dental-infection-control/hcp/dental-ipc-faqs/dental-sterilization.html",
+    "kind": "html",
+    "date": "2026-12-15"
+  },
+  "cdc-sterilizing-practices-2008": {
+    "title": "Sterilizing Practices: Guideline for Disinfection and Sterilization in Healthcare Facilities, 2008",
+    "org": "CDC",
+    "citation": "CDC (HICPAC), Guideline for Disinfection and Sterilization in Healthcare Facilities, 2008, web edition",
+    "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/sterilizing-practices.html",
+    "kind": "html",
+    "date": "2008"
+  },
+  "caries-delphi-when-2019": {
+    "title": "When to intervene in the caries process? An expert Delphi consensus statement",
+    "org": "Clinical Oral Investigations (abstract)",
+    "citation": "Schwendicke F et al. Clin Oral Investig. 2019;23(10):3691-3703. doi:10.1007/s00784-019-03058-w",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31444695/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31444695&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "caries-delphi-adults-2020": {
+    "title": "How to intervene in the caries process in adults: proximal and secondary caries? An EFCD-ORCA-DGZ expert Delphi consensus statement",
+    "org": "Clinical Oral Investigations (abstract)",
+    "citation": "Schwendicke F et al. Clin Oral Investig. 2020;24(9):3315-3321. doi:10.1007/s00784-020-03431-0",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32643090/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32643090&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "bitewing-quality-2026": {
+    "title": "Operator-related low diagnostic quality in bitewing examinations performed with sensors",
+    "org": "Acta Odontologica Scandinavica",
+    "citation": "Olsson et al. Acta Odontol Scand. 2026;85:46001. doi:10.2340/aos.v85.46001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13162787/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13162787&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ai-bitewing-caries-2026": {
+    "title": "Performance evaluation of AI-based caries detection technology and its educational training module: a dual-phase investigation",
+    "org": "Frontiers in Dental Medicine",
+    "citation": "Caldwell J, Parekh K, Crowther B, et al. Front Dent Med. 2026;6:1741855. doi:10.3389/fdmed.2025.1741855",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12894254/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12894254&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "cdc-flu-keyfacts": {
+    "title": "Key Facts About Seasonal Flu Vaccine",
+    "org": "CDC",
+    "citation": "CDC, Key Facts About Seasonal Flu Vaccine, 2026-09-01",
+    "url": "https://www.cdc.gov/flu/vaccines/keyfacts.html",
+    "kind": "html",
+    "date": "2026-09-01"
+  },
+  "cdc-tetanus-wound": {
+    "title": "Clinical Guidance for Wound Management to Prevent Tetanus",
+    "org": "CDC",
+    "citation": "CDC, Clinical Guidance for Wound Management to Prevent Tetanus, 2026-09-08",
+    "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html",
+    "kind": "html",
+    "date": "2026-09-08"
+  },
+  "cdc-tetanus-care": {
+    "title": "Clinical Care of Tetanus",
+    "org": "CDC",
+    "citation": "CDC, Clinical Care of Tetanus, 2026-09-08",
+    "url": "https://www.cdc.gov/tetanus/hcp/clinical-care/index.html",
+    "kind": "html",
+    "date": "2026-09-08"
+  },
+  "cdc-tetanus-signs": {
+    "title": "Clinical Features of Tetanus",
+    "org": "CDC",
+    "citation": "CDC, Clinical Features of Tetanus, 2026-09-08",
+    "url": "https://www.cdc.gov/tetanus/hcp/clinical-signs/index.html",
+    "kind": "html",
+    "date": "2026-09-08"
+  },
+  "cdc-pregnancy-vaccines": {
+    "title": "Guidelines for Vaccinating Pregnant Women",
+    "org": "CDC",
+    "citation": "CDC, Guidelines for Vaccinating Pregnant Women, 2025-08-22",
+    "url": "https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html",
+    "kind": "html",
+    "date": "2025-08-22"
+  },
+  "cdc-gbp-altered-immunity": {
+    "title": "General Best Practice Guidelines for Immunization: Altered Immunocompetence",
+    "org": "CDC",
+    "citation": "CDC, General Best Practice Guidelines for Immunization: Altered Immunocompetence, 2024-06-26",
+    "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/altered-immunocompetence.html",
+    "kind": "html",
+    "date": "2024-06-26"
+  },
+  "cdc-gbp-contraindications": {
+    "title": "General Best Practice Guidelines for Immunization: Contraindications and Precautions",
+    "org": "CDC",
+    "citation": "CDC, General Best Practice Guidelines for Immunization: Contraindications and Precautions, 2024-07-25",
+    "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/contraindications-precautions.html",
+    "kind": "html",
+    "date": "2024-07-25"
+  },
+  "cdc-rzv-immunocompromised": {
+    "title": "Clinical Considerations for Shingrix Use in Immunocompromised Adults Aged 19 Years and Older",
+    "org": "CDC",
+    "citation": "CDC, Clinical Considerations for Shingrix Use in Immunocompromised Adults Aged 19 Years and Older, 2024-07-09",
+    "url": "https://www.cdc.gov/shingles/hcp/vaccine-considerations/immunocompromised-adults.html",
+    "kind": "html",
+    "date": "2024-07-09"
+  },
+  "cdc-shingles-clinical": {
+    "title": "Clinical Overview of Shingles (Herpes Zoster)",
+    "org": "CDC",
+    "citation": "CDC, Clinical Overview of Shingles (Herpes Zoster), 2024-06-27",
+    "url": "https://www.cdc.gov/shingles/hcp/clinical-overview/index.html",
+    "kind": "html",
+    "date": "2024-06-27"
+  },
+  "cdc-varicella-vaccine": {
+    "title": "Varicella Vaccine Recommendations",
+    "org": "CDC",
+    "citation": "CDC, Varicella Vaccine Recommendations, 2024-07-15",
+    "url": "https://www.cdc.gov/chickenpox/hcp/vaccine-considerations/index.html",
+    "kind": "html",
+    "date": "2024-07-15"
+  },
+  "cdc-varicella-clinical": {
+    "title": "Clinical Overview of Chickenpox (Varicella)",
+    "org": "CDC",
+    "citation": "CDC, Clinical Overview of Chickenpox (Varicella), 2024-07-15",
+    "url": "https://www.cdc.gov/chickenpox/hcp/clinical-overview/index.html",
+    "kind": "html",
+    "date": "2024-07-15"
+  },
+  "cdc-immunity-types": {
+    "title": "Immunity Types",
+    "org": "CDC",
+    "citation": "CDC, Immunity Types, 2024-07-30",
+    "url": "https://www.cdc.gov/vaccines/basics/immunity-types.html",
+    "kind": "html",
+    "date": "2024-07-30"
+  },
+  "cdc-pinkbook-ch1": {
+    "title": "Pink Book, Chapter 1: Principles of Vaccination",
+    "org": "CDC",
+    "citation": "CDC, Pink Book, Chapter 1: Principles of Vaccination, 2024-03-22",
+    "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-1-principles-of-vaccination.html",
+    "kind": "html",
+    "date": "2024-03-22"
+  },
+  "cdc-measles-clinical": {
+    "title": "Clinical Overview of Measles",
+    "org": "CDC",
+    "citation": "CDC, Clinical Overview of Measles, 2026-11-20",
+    "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html",
+    "kind": "html",
+    "date": "2026-11-20"
+  },
+  "cdc-measles-ipc": {
+    "title": "Interim Infection Prevention and Control Recommendations for Measles in Healthcare Settings",
+    "org": "CDC",
+    "citation": "CDC, Interim Infection Prevention and Control Recommendations for Measles in Healthcare Settings, 2025-08-19",
+    "url": "https://www.cdc.gov/infection-control/hcp/measles/index.html",
+    "kind": "html",
+    "date": "2025-08-19"
+  },
+  "cdc-measles-vaccine-hcp": {
+    "title": "Measles Vaccine Recommendations",
+    "org": "CDC",
+    "citation": "CDC, Measles Vaccine Recommendations, 2026-12-10",
+    "url": "https://www.cdc.gov/measles/hcp/vaccine-considerations/index.html",
+    "kind": "html",
+    "date": "2026-12-10"
+  },
+  "cdc-measles-data": {
+    "title": "Measles Cases and Outbreaks",
+    "org": "CDC",
+    "citation": "CDC, Measles Cases and Outbreaks, 2026-12-29",
+    "url": "https://www.cdc.gov/measles/data-research/index.html",
+    "kind": "html",
+    "date": "2026-12-29"
+  },
+  "micro-m58862": {
+    "title": "Microbiology, 14.5 Drug Resistance",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/14-5-drug-resistance",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58862/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 14.5 (m58862), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58798": {
+    "title": "Microbiology, 4.4 Gram-Positive Bacteria",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/4-4-gram-positive-bacteria",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58798/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 4.4 (m58798), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58829": {
+    "title": "Microbiology, 9.2 Oxygen Requirements for Microbial Growth",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/9-2-oxygen-requirements-for-microbial-growth",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58829/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 9.2 (m58829), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58845": {
+    "title": "Microbiology, 11.7 How Asexual Prokaryotes Achieve Genetic Diversity",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/11-7-how-asexual-prokaryotes-achieve-genetic-diversity",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58845/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 11.7 (m58845), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58861": {
+    "title": "Microbiology, 14.4 Mechanisms of Other Antimicrobial Drugs",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/14-4-mechanisms-of-other-antimicrobial-drugs",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58861/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 14.4 (m58861), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "poeschl-2011": {
+    "title": "Endodontic pathogens causing deep neck space infections: clinical impact of different sampling techniques and antibiotic susceptibility",
+    "org": "Journal of Endodontics (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21846534/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21846534&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2011-09"
+  },
+  "miller-2004-vacv": {
+    "title": "The efficacy of valacyclovir in preventing recurrent herpes simplex virus infections associated with dental procedures",
+    "org": "Journal of the American Dental Association (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15493396/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15493396&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2004-09"
+  },
+  "koyuncu-2018": {
+    "title": "Latent versus productive infection: the alpha herpesvirus switch",
+    "org": "Future Virology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6021814/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6021814&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "mn-150a-055": {
+    "title": "Minnesota Statutes, section 150A.055: Administration of Vaccines",
+    "org": "Minnesota Office of the Revisor of Statutes",
+    "url": "https://www.revisor.mn.gov/statutes/cite/150A.055",
+    "kind": "html",
+    "date": "2026"
+  },
+  "cdc-measles-questions": {
+    "title": "Questions About Measles",
+    "org": "CDC",
+    "citation": "CDC, Questions About Measles, 2026-11-20",
+    "url": "https://www.cdc.gov/measles/about/questions.html",
+    "kind": "html",
+    "date": "2026-11-20"
+  },
+  "cdc-pinkbook-measles": {
+    "title": "Pink Book, Chapter 13: Measles",
+    "org": "CDC",
+    "citation": "CDC, Pink Book, Chapter 13: Measles, 2024-04-24",
+    "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-13-measles.html",
+    "kind": "html",
+    "date": "2024-04-24"
+  },
+  "acip-mmr-2013": {
+    "title": "Prevention of Measles, Rubella, Congenital Rubella Syndrome, and Mumps, 2013: Summary Recommendations of ACIP",
+    "org": "CDC",
+    "citation": "MMWR Recomm Rep 2013;62(RR-04):1-34",
+    "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6204a1.htm",
+    "kind": "html",
+    "date": "2013-06-14"
+  },
+  "prevotella-2024": {
+    "title": "A rare case report of Prevotella lung abscess diagnosed using third-generation metagenomic sequencing",
+    "org": "Journal of International Medical Research (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39324179/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39324179&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2024-09"
+  },
+  "p-melaninogenica-oxygen-2026": {
+    "title": "Aerotolerant capacity of the lung symbiont Prevotella melaninogenica",
+    "org": "Journal of Bacteriology (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42447308/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42447308&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026-08-20"
   },
   "cochrane-implant-loading-2009": {
     "title": "Interventions for replacing missing teeth: different times for loading dental implants (2009 version)",

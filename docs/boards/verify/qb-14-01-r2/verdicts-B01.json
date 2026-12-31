@@ -1,0 +1,13 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation gives the timing and the aseptic transfer but doesn't say this is an exception. CDC's dental page (cited in IP-6) says unwrapped cycles are not for convenience or saving time, so a student could take away that waiting until just before use makes an unwrapped cycle routinely fine.","suggestion":"Add one sentence to the explanation: 'CDC doesn't want this cycle used for convenience or to save time; here the wrapped cycle is down and the care can't wait.'"}]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The stem never says both injections are for the same patient. It is strongly implied by 'the first of two injections', but if they were for different patients the needle could not be reused and option C's new needle would be required.","suggestion":"Open with 'A dentist has given a patient the first of two injections with a reusable aspirating syringe and will give the second in 10 minutes.'"}]},
+{"id":"R04","verdict":"pass","issues":[]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"Why B says 'the vaccine series carries on' but nothing says plainly that the assistant still needs the third dose, so 'one HBIG plus a vaccine dose' in the memory cue could read as the whole plan.","suggestion":"Change why B to 'Correct. HBIG protects now, and dose 2 keeps the series going. The third dose is still due on schedule.'"}]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The key is right, but the explanation and why lines A and D describe reprocessing only as going through a complete cycle. A student could take that as pressing start again on the same sealed pouches. Their indicator strips have already changed color, so they could not show whether the second cycle worked, and the pouches may be damp from the interrupted cycle. It also sits awkwardly beside R01, which marks rerunning sealed pouches as wrong.","suggestion":"Add to the explanation: 'Repack the instruments with new pouches and strips first, because strips that have already changed color can't check the new cycle.' Add a supporting citation if the fact record doesn't cover it. The key can stay as it is."}]}
+]

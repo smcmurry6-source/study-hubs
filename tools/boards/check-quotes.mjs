@@ -87,7 +87,9 @@ function markupToText(s) {
     .replace(/[ \t ]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
 }
 function pdfToText(file) {
-  try { return execFileSync('pdftotext', ['-enc', 'UTF-8', file, '-'], { maxBuffer: 64 << 20 }).toString('utf8'); } catch (e) { /* try python */ }
+  // Reading order first, then the page as laid out: a table's rows stay whole only in the second.
+  const run = extra => execFileSync('pdftotext', [...extra, '-enc', 'UTF-8', file, '-'], { maxBuffer: 64 << 20 }).toString('utf8');
+  try { return run([]) + '\n' + run(['-layout']); } catch (e) { /* try python */ }
   for (const py of ['python3', 'python']) {
     try {
       return execFileSync(py, ['-I', '-c', 'import sys,pypdf;r=pypdf.PdfReader(sys.argv[1]);print("\\n".join((p.extract_text() or "") for p in r.pages))', file], { maxBuffer: 64 << 20 }).toString('utf8');
@@ -127,7 +129,10 @@ async function browserText(url) {
     const r = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForTimeout(2500);
     if (!r || r.status() >= 400) throw new Error('HTTP ' + (r && r.status()) + ' in browser');
-    return await page.evaluate(() => document.body ? document.body.innerText : '');
+    // innerText leaves out closed accordions (CDC pages, 2026-12-31), so their text is read from the markup and added at the end.
+    const seen = await page.evaluate(() => document.body ? document.body.innerText : '');
+    const closed = await page.evaluate(() => [...document.querySelectorAll('.collapse:not(.show), details:not([open])')].map(e => e.outerHTML).join('\n'));
+    return seen + (closed ? '\n' + markupToText(closed) : '');
   } finally { await browser.close(); }
 }
 

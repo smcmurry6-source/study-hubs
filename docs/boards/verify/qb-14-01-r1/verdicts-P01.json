@@ -1,0 +1,19 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Option A says 'if it is low' without the cutoff. The 10 mIU/mL threshold that decides treatment appears only in the explanation. The key is still the only correct option.", "suggestion": "Change A to 'Test anti-HBs, and give HBIG and vaccine if under 10 mIU/mL', provided it doesn't become the longest option."},
+    {"check": "rationale", "severity": "low", "detail": "The why line for D says only that HBIG is missing. D also skips the anti-HBs test now, which is the point of the item: a level of 10 mIU/mL or more would mean no vaccine dose is needed either.", "suggestion": "Add to D: 'It also treats before testing: at 10 mIU/mL or more, no dose is needed.'"}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The keyed option D has two steps, repackage and run a complete new cycle, but the explanation, D's why line and the memory cue cover only the new cycle. The cited support for this failure (SM-5: Midmark 'need to be reprocessed'; CDC 'do not use') doesn't mention repackaging. The only repack citation (IP-8) is about compromised packs, which the stem doesn't describe, and it says to reclean as well. The step is sound practice, but a student is keyed on it with no reason or source. The key itself is still the best answer.", "suggestion": "Either change D to 'Reprocess it through one complete new cycle', or keep 'Repackage' and explain it, e.g. 'New pouches and strips are needed because the used strips have already changed color and can't show whether the second cycle worked', with a fact that supports repackaging after an aborted cycle."},
+    {"check": "rationale", "severity": "low", "detail": "'So it isn't sterile' states as proven what the monitoring shows only as a failed cycle. The load can't be considered sterile and is treated as nonsterile.", "suggestion": "Write 'so it can't be counted as sterile and has to go through a complete cycle again'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The why line for A says 'Current or past infection could explain the low antibody level.' Current (chronic) infection is the main explanation. A resolved past infection usually leaves anti-HBs positive, so only the isolated anti-HBc pattern fits 'past'. As written it could blur the standard serology table.", "suggestion": "Change to 'Chronic hepatitis B infection could explain why the vaccine never raised anti-HBs, and these tests look for it.'"},
+    {"check": "rationale", "severity": "low", "detail": "The why line for C relies on the dentist not being infected, which isn't known yet at this point in the stem. It doesn't say that anti-HBs isn't what decides work limits.", "suggestion": "Change to 'A low anti-HBs alone is no reason to limit work. CDC recommends no restrictions for a nonresponder who isn't infected.'"},
+    {"check": "style", "severity": "low", "detail": "The stem gives both anti-HBs values in mIU/mL, but option C says only 'reaches 10', with no unit.", "suggestion": "Write 'reaches 10 mIU/mL' in option C."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The keyed forceps were sterilized 8 weeks ago, but the stem reports only last week's spore test. A careful reader could ask about the test that covered that load.", "suggestion": "Replace with 'its weekly spore tests have all been negative'."}
+  ]}
+]

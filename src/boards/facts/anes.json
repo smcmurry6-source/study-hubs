@@ -827,7 +827,12 @@
     {
      "src": "aapd-la",
      "loc": "p. 408, Injectable local anesthetic agents",
-     "quote": "Amide local anesthetics available for dental usage include lidocaine, mepivacaine, articaine, prilocaine, and bupivacaine"
+     "quote": "Amide local anesthetics available for dental usage include"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Injectable local anesthetic agents",
+     "quote": "mepivacaine, articaine, prilocaine, and bupivacaine"
     },
     {
      "src": "local-anesthesia-review",
@@ -2200,12 +2205,27 @@
     {
      "src": "aapd-la",
      "loc": "p. 408, Injectable local anesthetic agents",
-     "quote": "Agents that include epinephrine are formulated to an approximate pH of 4.5 in order to prolong the shelf life of the vasoconstrictor, but this may activate acid-sensing nociceptors and lead to increased pain"
+     "quote": "Agents that include epinephrine are formulated to an approx"
     },
     {
      "src": "aapd-la",
      "loc": "p. 408, Injectable local anesthetic agents",
-     "quote": "The higher acidity of local anesthetics with vasoconstrictor also may slow the onset of the anesthetic"
+     "quote": "imate pH of 4.5 in order to prolong the shelf life of the"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Injectable local anesthetic agents",
+     "quote": "vasoconstrictor, but this may activate acid-sensing nociceptors"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Injectable local anesthetic agents",
+     "quote": "and lead to increased pain"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "p. 408, Injectable local anesthetic agents",
+     "quote": "esthetics with vasoconstrictor also may slow the onset of the"
     }
    ],
    "units": [

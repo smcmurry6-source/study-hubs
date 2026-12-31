@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-gpath-0110",
+  "key": "C",
+  "sure": [
+   55,
+   60
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "The findings describe invasive squamous cell carcinoma without naming it, and the classic teaching photomicrograph shows islands with keratin pearls (well differentiated); nothing in the words themselves states the grade, so this is mostly a base-rate guess.",
+   "The words describe an invasive squamous cell carcinoma without giving its grade, so I leaned on the classic teaching photomicrograph being keratin pearls inside tumor islands, and on C being the only well-differentiated choice against two poorly differentiated ones."
+  ]
+ }
+]

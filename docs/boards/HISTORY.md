@@ -5,8 +5,48 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Prosthodontics, sixth and last batch (QB-16-06)
 
-Twelve new prosthodontics questions, 2,344 in all: an implant in soft bone, a bridge on a tooth and an implant, dentures that come loose only in chewing, a cracked and porous denture base, magnets for weak hands, denture visits with Parkinson disease, a crown that fits its die and not the tooth, a nickel allergy and an implant, a sugary antifungal with Sjogren disease, a drug that makes the tongue dart, a clasp with no room for an I-bar, and whether a sinus graft and an implant can share a day.
+Twelve new prosthodontics questions, 2,397 in all: an implant in soft bone, a bridge on a tooth and an implant, dentures that come loose only in chewing, a cracked and porous denture base, magnets for weak hands, denture visits with Parkinson disease, a crown that fits its die and not the tooth, a nickel allergy and an implant, a sugary antifungal with Sjogren disease, a drug that makes the tongue dart, a clasp with no room for an I-bar, and whether a sinus graft and an implant can share a day.
 No key was wrong and none was dropped. The check found five that could be guessed, and the audit two to fix. All twelve passed the last read. 4 helpers. **QB-16 is done:** 74 added, 146 of 145. Next in this chain is QB-17-01, operative and prevention. [Report](bank/reports/QB-16.md#qb-16-06).
+
+### 2026-12-31 · Microbiology and immunity (QB-11-01)
+
+Sixteen new questions on microbiology and immunity, 2,385 in all: why the flu shot is yearly, a tetanus booster after a dirty wound, live vaccines in pregnancy and beside a patient on chemotherapy, the shingles vaccine with weak immunity, immune globulin with vaccine, a child who may have measles, whose law decides if a dentist may vaccinate, tetanus that has already started, who can treat someone with shingles, two on antibiotic resistance, why some drugs fail or can't cure, and how to sample a deep abscess. Microbiology and immunity is done at 82 of 82.
+No key was wrong. The check found two to fix and the audit eight that could be guessed, and all were rewritten. One draft was dropped after the last read, because a second answer could be argued. 7 helpers. The pharm chain is finished. [Report](bank/reports/QB-11.md).
+
+### 2026-12-31 · Pictures for three patients we already had (QB-24-02)
+
+No new questions, 2,369 as before. Three published cases got a picture that one of their questions needs: a crossbite, Class II teeth and a floor of mouth cancer. A question about a molar caught on its neighbor got its bitewing, which helps but isn't needed. Six other questions in those cases were reworded. Two more were tried and put back as they were.
+No published answer was wrong. 14 of the 25 cases we want now need their image, and 48 of 50 standalones. 15 helpers. Next in this chain is case C, once pros is free, otherwise QB-24-03. [Report](bank/reports/QB-24.md#qb-24-02).
+
+### 2026-12-31 · Image questions that gave themselves away (QB-24-01)
+
+No new questions, 2,369 as before. Ten image questions could be answered from their words alone. Six now need the image: thrush, geographic tongue, a cheek fibroma, a jaw cyst, a lip mucocele and the dark band on a panoramic image. One more is harder to guess but still doesn't need its photo, one went back to its published wording and two stay text questions. Five others in the same cases were fixed after the audit.
+No key was wrong. 48 of the 50 standalones we want now need their image, and 11 of 25 cases. 9 helpers. Next in this chain is case C, once pros is free, otherwise QB-24-02. [Report](bank/reports/QB-24.md).
+
+### 2026-12-31 · Linked case H (QB-23-H)
+
+Four new questions about one patient, 2,369 in all: a 34-year-old whose last dentist was watching two spots of early decay. They ask which spot the new bitewing can answer and which needs a retake, what decay in the outer third of dentin calls for, why a trial of open cavities doesn't settle the choice for an unbroken spot, and when bitewings are due once a drying medicine and lemon drops raise her risk.
+No key was wrong. The check found one question that gave another away and one wrong choice that could be defended, and the audit found one that caution alone could answer. All were fixed. 7 helpers. Next in this chain is case C, once pros is free, then QB-24. [Report](bank/reports/QB-23.md#qb-23-h).
+
+### 2026-12-31 · Infection control (QB-14-01)
+
+Nine new questions on infection control, 2,365 in all: recapping between two injections, a power cut during a sterilizer cycle, pouches wet from a leak, the only sterilizer broken, proof of measles immunity, three needlesticks where the worker's hepatitis B record is incomplete, and one instrument needed while the wrapped cycle is down. Infection control is done at 56 of 55.
+No key was wrong and none was dropped. The check found one to fix and the audit two that could be guessed. 4 helpers. Next in the pharm chain is QB-11-01, its last brief. [Report](bank/reports/QB-14.md).
+
+### 2026-12-31 · Linked case G (QB-23-G)
+
+Four new questions about one patient, 2,356 in all: a 26-year-old with a lower wisdom tooth lying on its side. They ask what the radiograph can and can't say about the nerve, whether to scan a tooth she is keeping, which wisdom tooth a dentist who refers surgical extractions should take out, and what to do about a lip that is still numb at 12 weeks.
+No key was wrong. The audit found one question that its own wording answered and one explanation that left out the referral at 4 to 6 weeks. Both were fixed. 10 helpers. Next in this chain are cases C and H, once the endo chain is done in pros or oper, then QB-24. [Report](bank/reports/QB-23.md#qb-23-g).
+
+### 2026-12-31 · Complex patients, second batch (QB-12-02)
+
+Sixteen new questions on medically complex patients, 2,352 in all: tongue swelling from an ACE inhibitor and the drugs that would bring it back, hereditary angioedema before an extraction, faintness lying back in late pregnancy, possible and latent tuberculosis, a sore throat on methimazole, triazolam with an untreated thyroid, a dangerous blood pressure after a spinal cord injury, acute chest syndrome, angina that has changed, epinephrine with a controlled thyroid, overbreathing, high readings at one visit, a teen with Down syndrome who keeps tripping, and thyroid tests off methimazole. Complex patients is done at 109 of 108.
+No key was wrong and none was dropped. The check found three to fix and the audit six, all of which could be guessed, and all were rewritten. Seven older facts whose quotes no longer matched were repaired. 8 helpers. Next in the pharm chain is QB-14-01. [Report](bank/reports/QB-12.md#qb-12-02).
+
+### 2026-12-31 · Linked case F (QB-23-F)
+
+Four new questions about one patient, 2,336 in all: a 7-year-old with two gaps beside her front teeth. They ask which gap needs more than waiting, from the radiograph, what to tell her grandmother about a missing lower premolar, which prevention plan fits her risk, and what to do three years later when the baby molar over that gap is sinking.
+No key was wrong. The check found one wrong choice that was too close to a real option, and the audit found two questions that could be answered without the material. All were fixed. 8 helpers. Next in this chain is case G. [Report](bank/reports/QB-23.md#qb-23-f).
 
 ### 2026-12-31 · Complex patients, first batch (QB-12-01)
 
@@ -1170,7 +1210,6 @@ outcome has the details. Spot check: `node tools/boards/item-sheet.js pharm --sa
 84 (T-21):** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
 the INR with warfarin at sustained doses (0102 is silent on it).
 
-
 ## First: the move onto the engine (2026-11-22)
 
 Sam said yes to moving boards onto the hub engine before it ships (`vault/decisions.md` on `main`, 2026-11-22; the task is
@@ -1199,7 +1238,6 @@ lose it when next edited.
 
 What follows is the earlier handoff (2026-10-14, after Session 7); where it talks about rebuilding
 `hubs/boards/index.html`, the generated page, read it as rebuilding `hubs/boards/content/` (T-07).
-
 
 Start here. Branch `claude/boards-hub`, draft PR #70. Read, in order: `DECISIONS.md`, `PLAN_V2.md` (approved), then
 only the parts of `BUILD_SPEC.md` and `research/*.md` the current step needs (grep headings; never read big files

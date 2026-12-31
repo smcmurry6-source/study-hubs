@@ -9,8 +9,8 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,344 are published and none wait
-([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B, D and E](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md) [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 2,397 are published and none wait
+([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B, D, E, F, G and H](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [infection control](bank/reports/QB-14.md), [microbiology and immunity](bank/reports/QB-11.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md) [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). [QB-24](bank/reports/QB-24.md) has two batches in on making image questions need their image (14 of 25 cases, 48 of 50 standalones). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
@@ -131,7 +131,7 @@ For coagulation, distinguish factor II (prothrombin) from IIa (thrombin). One ex
 conflates them. The record's claim distinguishes them and the questions avoid the source's wording.
 
 **Micro Parts A and B complete** (U3, 2026-12-18). All 60 checked, including 18 across five cases.
-Second questions drafted (2026-12-26): 24 new standalones (`b-micro-0165` to `b-micro-0188`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/micro-second-r1/`). The next available ID is `b-micro-0189`. Keep the [source limits](verify/micro-notes/review.md) in mind for
+Second questions drafted (2026-12-26): 24 new standalones (`b-micro-0165` to `b-micro-0188`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/micro-second-r1/`). The next available ID is `b-micro-0206` (0189 to 0205 went to [QB-11](bank/reports/QB-11.md)). Keep the [source limits](verify/micro-notes/review.md) in mind for
 Sam's ten-question spot check. The build now measures the combined gzip size of the content files (2.2 MB limit since QB-02).
 
 **Physio Parts A and B complete** (U2, 2026-12-18). All 36 checked, 11 across three cases.
@@ -240,10 +240,10 @@ placement in the explanation for 0179. See the [review history](HISTORY.md).
 
 **Medcx Part B complete** (2026-12-20). All 84 checked, 42 in cases including the two shared with
 `c-perio-0010`. Keep the shared case in perio. For single-file review of medcx’s own cases use
-`--items docs/boards/verify/medcx-growth.cjs`. Retired 0113, 0115 and 0118. Second questions drafted (2026-12-27): 39 new standalones (`b-medcx-0191` to `b-medcx-0229`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/medcx-second-r1/`). Next free ID is `b-medcx-0248` (0234 to 0247 went to [QB-12](bank/reports/QB-12.md)). See the
+`--items docs/boards/verify/medcx-growth.cjs`. Retired 0113, 0115 and 0118. Second questions drafted (2026-12-27): 39 new standalones (`b-medcx-0191` to `b-medcx-0229`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/medcx-second-r1/`). Next free ID is `b-medcx-0264` (0234 to 0263 went to [QB-12](bank/reports/QB-12.md)). See the
 [review history](HISTORY.md) and use `node tools/boards/item-sheet.js medcx --sample 10` for Sam’s spot check.
 
-**Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-26): 20 new standalones (`b-infect-0137` to `b-infect-0156`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/infect-second-r1/`). Next free ID is `b-infect-0157`. If it grows, the
+**Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-26): 20 new standalones (`b-infect-0137` to `b-infect-0156`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/infect-second-r1/`). Next free ID is `b-infect-0166` (0157 to 0165 went to [QB-14](bank/reports/QB-14.md)). If it grows, the
 blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond their blueprint row (the count check's
 EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
 readers' low notes (polish only) are in `verify/infect-r1/summary.json`.

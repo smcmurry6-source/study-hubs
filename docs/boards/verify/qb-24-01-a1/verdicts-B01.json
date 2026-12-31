@@ -1,0 +1,199 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem says a recent periapical image is on file and names ALARA, so it announces the answer. D is the only choice that uses that image without a new exposure; A and B ignore it and C adds dose. A careful reader can pick D without knowing the material, so difficulty 3 is also too high.",
+    "suggestion": "Move the periapical image into the patient box (for example, 'On file: periapical images of the upper incisors, taken 3 months ago') and shorten the stem to 'The upper incisor apices are hard to read on the panoramic image. What is the best next step?' The student then has to notice the existing images. Set difficulty to 2."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Case timeline: R02 says there is one recent periapical image of these incisors and teaches not to take another before checking it. R03 then says two periapical images at different tube angles are available, with no word on where the second came from, and its explanation stresses that no further exposure is needed.",
+    "suggestion": "Give the source once in the patient box: 'On file: two periapical images of the upper incisors taken at different horizontal tube angles.' Then make R02 refer to 'the periapical images on file'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (paralleling technique) is a way to acquire one view, not a way to localize a tooth, so it is easy to drop.",
+    "suggestion": "Consider a localization-flavored choice such as comparing the size or sharpness of the tooth on one view."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem asks what limits the AREA exposed. B is about time, C about the patient's head and D about the receptor type, so A is the only choice that concerns the beam's shape or size, and the word 'rectangular' says so. It can be answered by matching words, without knowing what each measure does.",
+    "suggestion": "Use distractors that plausibly affect the beam or the tissue reached, such as added aluminum filtration, a longer position-indicating device or a thyroid collar (with a supporting fact), and drop 'rectangular' from A if a round-versus-rectangular contrast is not being tested."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK4 (genetic, congenital and developmental disease) is a loose fit for recognizing a benign inflammatory tongue condition.",
+    "suggestion": "Consider FK6."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says that with a network elsewhere the erosions 'count as the erosive form'. The cited criteria accept them as a subtype clinically but also need matching histology, and WRL-14 advises considering biopsy for erosive sites on the lateral tongue. The keyed choice says only 'can count'.",
+    "suggestion": "Write 'they can be accepted as the erosive form', and add that erosions on the side of the tongue may still need a biopsy to exclude dysplasia or cancer."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem calls it a 'contact reaction' and D says there is 'no restoration next to it', so D is simply the absence of contact. Plain logic gives the answer without knowing how lichenoid reactions behave.",
+    "suggestion": "Stop D from doing the reasoning: 'The left cheek shows the same white lines'. The box already says there are no restorations on the left, so the student has to connect the two. In the stem, use 'lichenoid reaction to the tooth 29 amalgam' in place of 'contact reaction'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The only cited record (WRL-14) supports a topical corticosteroid with an antifungal. It does not support the lines that tacrolimus is second-line or that systemic corticosteroids are kept for severe or widespread disease, although both are standard teaching.",
+    "suggestion": "Cite a treatment record that covers calcineurin inhibitors and systemic corticosteroids."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A names a drug class while B, C and D name specific drugs, so A stands out slightly.",
+    "suggestion": "Name a drug in A, for example 'Clobetasol gel, applied to the erosions'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is a drug-choice question tagged FK5 (host defense).",
+    "suggestion": "Consider FK8 (pharmacology), as in R17."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation separates a mucocele from a fibroma partly by feel (soft versus solid), but the findings give no consistency, so the student cannot use it. The photograph alone still favors a fibroma.",
+    "suggestion": "Add a consistency finding such as 'Firm on palpation', or drop the sentence about feel."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cited records cover recurrence and general surface texture. None describes the look of an irritation fibroma (smooth, same pink as the lining, at a bite site).",
+    "suggestion": "Cite a record on the clinical features of an irritation fibroma."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "This patient box gives temperature in °C (36.8 °C), while R13 uses °F.",
+    "suggestion": "Use 98.2°F, or show both units."
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R17",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only choice that is not a tablet, so it stands out by dosage form.",
+    "suggestion": "List the drug names alone, or give the forms so that at least two choices are liquids or lozenges."
+   }
+  ]
+ },
+ {
+  "id": "R18",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem reports the organism in the biopsy and then complete disappearance after antifungal treatment, and C is the only choice that says the plaque was the infection itself. 'Cured by an antifungal' leads to C by common sense, so difficulty 3 is not earned.",
+    "suggestion": "Ask for the deciding evidence and leave the outcome out of the stem: 'The biopsy shows the same organism and no dysplasia. Which result would best show that the plaque is the hyperplastic form of candidiasis and not a leukoplakia the organism has colonized?' Choices: it clears completely after antifungal treatment (key); it turns evenly white after treatment; a repeat smear shows the organism; a repeat biopsy again shows no dysplasia."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The cited record (WRL-9) uses 'candidal leukoplakia' as another name for chronic hyperplastic candidosis, so C and D are close to synonyms for some students.",
+    "suggestion": "Word D as 'A separate leukoplakia that the organism later colonized'."
+   }
+  ]
+ }
+]

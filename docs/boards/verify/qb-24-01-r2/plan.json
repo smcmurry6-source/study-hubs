@@ -1,0 +1,28 @@
+{
+  "kind": "unit",
+  "unit": "opath",
+  "itemsFile": "docs/boards/verify/qb-07-items.cjs",
+  "highRisk": [
+    "b-opath-0109",
+    "b-opath-0110",
+    "b-opath-0135",
+    "b-opath-0137",
+    "b-opath-0138",
+    "b-rad-0113"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 13,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 18,
+  "prepared": "2026-12-31"
+}

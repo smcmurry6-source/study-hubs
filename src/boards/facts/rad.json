@@ -4215,6 +4215,54 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In this child, an extra unerupted tooth lies beside the upper right lateral incisor, and no lower right second premolar is forming under the primary second molar (tooth T). One lateral incisor is on its way down on the upper left, and the lower left second premolar is forming.",
+   "conditions": "This image only. The caption names the extra tooth and the missing premolar. It does not say which of the two small upper right teeth is the extra one, so never key that. That the upper left lateral incisor and the lower left second premolar are present is our reading of the same film.",
+   "cites": [
+    {
+     "src": "radi-hypohyperdontia-2025",
+     "loc": "Figure 2 caption",
+     "quote": "congenitally missing right mandibular second premolar, 1 supernumerary tooth located in right maxillary lateral incisor region"
+    }
+   ],
+   "see": [
+    "OSC-3",
+    "OSC-4"
+   ],
+   "units": [
+    "rad",
+    "peds"
+   ],
+   "topic": "img-peds-0001",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RXS-31",
+   "status": "verified",
+   "risk": "high",
+   "claim": "For an adult with decay or a raised risk of decay, recall bitewings are due 6 to 18 months after the last ones. Risk is judged again at each recall, so a change in risk changes the interval.",
+   "conditions": "ADA and AAOMR, 2026 (Table 2). The low-risk adult interval, 24 to 36 months, is RXS-21. That a change in risk changes the interval follows from the two rows of the table.",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Table 2, recall visit, caries or increased risk, adult",
+     "quote": "Posterior bite-wing examination at 6- to 18-mo intervals."
+    }
+   ],
+   "see": [
+    "RXS-21",
+    "CAR-10"
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "topic": "bitewing-interval-raised-risk",
+   "recorded": "2026-12-31"
   }
  ]
 }

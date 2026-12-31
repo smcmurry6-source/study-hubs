@@ -777,6 +777,11 @@
      "src": "cdc-dental-ic-2003",
      "loc": "Receiving, Cleaning, and Decontamination",
      "quote": "Use of a liquid chemical sterilant/high-level disinfectant (e.g., glutaraldehyde) as a holding solution is not recommended"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Appendix A / Glossary",
+     "quote": "Washer-disinfector: Automatic unit that cleans and thermally disinfects instruments, by using a high-temperature cycle rather than a chemical bath."
     }
    ],
    "units": [
@@ -823,8 +828,8 @@
    "id": "IP-6",
    "status": "verified",
    "risk": "medium",
-   "claim": "An unwrapped (flash) sterilization cycle is only for items to be used immediately: the instruments are cleaned and dried first, mechanical monitors are checked and a chemical indicator is used each cycle, and the items are carried aseptically to the point of use. Critical instruments are never stored unwrapped, and implantable devices are never sterilized unwrapped, because an implant should be quarantined until its biological indicator result is known.",
-   "conditions": "CDC 2003 recommendations VI.E (categories IB and II) and background. The 2003 guideline calls it an unwrapped or 'flash' cycle; the newer term 'immediate-use steam sterilization' isn't in these sources, so a stem using it relies on the reader's knowledge.",
+   "claim": "An unwrapped (flash) sterilization cycle is only for items to be used immediately: the instruments are cleaned and dried first, mechanical monitors are checked and a chemical indicator is used each cycle, and the items are carried aseptically to the point of use. Critical instruments are never stored unwrapped, and implantable devices are never sterilized unwrapped, because an implant should be quarantined until its biological indicator result is known. A pouched or wrapped pack goes on the cycle its maker sets for packs, not on the unwrapped cycle.",
+   "conditions": "CDC 2003 recommendations VI.E (categories IB and II) and background. The 2003 guideline calls it an unwrapped or 'flash' cycle; the newer term 'immediate-use steam sterilization' isn't in these sources, so a stem using it relies on the reader's knowledge. CDC's dental sterilization page (December 2026) adds that it is not for routine use, convenience or saving time: a stem that keys an unwrapped cycle needs a real reason, such as a failed wrapped cycle and care that can't wait.",
    "cites": [
     {
      "src": "cdc-dental-ic-2003",
@@ -840,6 +845,36 @@
      "src": "cdc-dental-ic-2003",
      "loc": "Recommendations / VI. E. Sterilization of Unwrapped Instruments",
      "quote": "Do not store critical instruments unwrapped (IB)"
+    },
+    {
+     "src": "cdc-dental-sterilization-faq",
+     "loc": "Unwrapped Sterilization",
+     "quote": "Flash sterilization should not be used for reasons of convenience, as an alternative to buying additional instrument sets, or to save time."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization / Sterilization of Unwrapped Instruments",
+     "quote": "Critical instruments sterilized unwrapped should be transferred immediately by using aseptic technique, from the sterilizer to the actual point of use."
+    },
+    {
+     "src": "cdc-dental-sterilization-faq",
+     "loc": "Unwrapped Instruments",
+     "quote": "Once instruments are unwrapped, are handled with nonsterile gloves (such as nitrile or latex patient examination gloves), or are placed into or on non-sterile containers, instrument sterility cannot be guaranteed."
+    },
+    {
+     "src": "midmark-m9-m11-quick",
+     "loc": "Cycle Parameters / Unwrapped",
+     "quote": "Instruments loose on a tray."
+    },
+    {
+     "src": "midmark-m9-m11-quick",
+     "loc": "Cycle Parameters / Pouches",
+     "quote": "Pouched or loosely wrapped instruments."
+    },
+    {
+     "src": "cdc-dental-sterilization-faq",
+     "loc": "Packaging",
+     "quote": "This includes following instructions for the item being sterilized, the packaging, and any sterilization equipment being used."
     }
    ],
    "see": [
@@ -915,6 +950,16 @@
      "src": "cdc-dental-ic-2003",
      "loc": "Recommendations / VI. G. Storage Area for Sterilized Items and Clean Dental Supplies",
      "quote": "Reclean, repack, and resterilize any instrument package that has been compromised (II)."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Storage of Sterilized Items and Clean Dental Supplies",
+     "quote": "If packaging is compromised, the instruments should be recleaned, packaged in new wrap, and sterilized again."
+    },
+    {
+     "src": "cdc-sterilizing-practices-2008",
+     "loc": "Storage",
+     "quote": "Sterile items that become wet are considered contaminated because moisture brings with it microorganisms from the air and surfaces."
     }
    ],
    "units": [
@@ -1089,6 +1134,39 @@
    ],
    "topic": "sterilization-monitoring",
    "recorded": "2026-12-10"
+  },
+  {
+   "id": "SM-5",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A steam sterilizer cycle that loses power before the timed hold at temperature is finished leaves the load nonsterile. The load is reprocessed through a complete cycle, whatever the chemical indicators show, because a pack is not used when either the mechanical or the chemical monitoring shows inadequate processing.",
+   "conditions": "The power-loss instruction is one maker's (Midmark M9/M11, filling, heating and sterilizing modes); CDC's 2003 guideline has no line on power cuts, but tells the office not to use packs when mechanical or chemical indicators show inadequate processing. Power lost during venting or drying is a different case (Midmark: a risk of recontamination), so a stem must say the hold was not finished. The exact hold time and temperature come from the maker.",
+   "cites": [
+    {
+     "src": "midmark-m9-m11-errors",
+     "loc": "Power loss error",
+     "quote": "Modes 2, 3, 4: Instruments not sterile and need to be reprocessed."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations / VI. F. Sterilization Monitoring",
+     "quote": "Do not use instrument packs if mechanical or chemical indicators indicate inadequate processing (IB)"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Sterilization Monitoring",
+     "quote": "Correct readings do not ensure sterilization, but incorrect readings can be the first indication of a problem with the sterilization cycle."
+    }
+   ],
+   "see": [
+    "SM-1",
+    "IP-8"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "sterilization-monitoring",
+   "recorded": "2026-12-31"
   },
   {
    "id": "ES-1",
@@ -2226,6 +2304,16 @@
      "src": "cdc-hbv-hcp-2013",
      "loc": "Initial Postexposure Management",
      "quote": "The effectiveness of HBIG when administered >7 days after percutaneous, mucosal, or nonintact skin exposures is unknown."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Managing HCP Who Lack Documentation of Vaccination, are Unvaccinated or Incompletely Vaccinated",
+     "quote": "Testing unvaccinated or incompletely vaccinated HCP for anti-HBs is not necessary and is potentially misleading"
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Postexposure Prophylaxis",
+     "quote": "HBIG and HepB vaccine can be administered simultaneously at separate injection sites."
     }
    ],
    "see": [
@@ -2365,6 +2453,16 @@
      "src": "cdc-dental-ic-2003",
      "loc": "Exposure Prevention Methods",
      "quote": "Engineering controls are the primary method to reduce exposures to blood and OPIM from sharp instruments and needles."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Exposure Prevention Methods",
+     "quote": "For procedures involving multiple injections with a single needle, the practitioner should recap the needle between injections by using a one-handed technique or use a device with a needle-resheathing mechanism."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Exposure Prevention Methods",
+     "quote": "Before attempting to remove needles from nondisposable aspirating syringes, DHCP should recap them to prevent injuries."
     }
    ],
    "units": [
@@ -2373,6 +2471,42 @@
    ],
    "topic": "sharps-exposure",
    "recorded": "2026-12-10"
+  },
+  {
+   "id": "BE-7",
+   "status": "verified",
+   "risk": "high",
+   "stem_names": [
+    "CDC"
+   ],
+   "claim": "A health care worker with written records of a complete hepatitis B series who has never had an anti-HBs test is tested for anti-HBs as soon as possible after an exposure, at the same time as the source is tested for HBsAg. At 10 mIU/mL or more, nothing more is needed. Below 10 mIU/mL, with a source who is HBsAg-positive or unknown, the worker gets 1 dose of HBIG and starts revaccination as soon as possible.",
+   "conditions": "CDC 2013 guidance for health care personnel (MMWR RR-10). It holds for doses given in infancy when they are documented. If the source is HBsAg-negative, a worker below 10 mIU/mL gets a vaccine dose and a repeat test, with no HBIG.",
+   "cites": [
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Managing Vaccinated HCP",
+     "quote": "without previous anti-HBs testing, the HCP should be tested for anti-HBs and the source patient (if known) should be tested for HBsAg as soon as possible after the exposure."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Managing Vaccinated HCP",
+     "quote": "If the HCP has anti-HBs <10 mIU/mL and the source patient is HBsAg-positive or has unknown HBsAg status, the HCP should receive 1 dose of HBIG and be revaccinated as soon as possible after the exposure."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Managing Vaccinated HCP",
+     "quote": "has anti-HBs ≥10 mIU/mL at the time of the exposure, no postexposure HBV management is necessary, regardless of the source patient's HBsAg status."
+    }
+   ],
+   "see": [
+    "BE-3",
+    "IM-2"
+   ],
+   "units": [
+    "infect"
+   ],
+   "topic": "sharps-exposure",
+   "recorded": "2026-12-31"
   },
   {
    "id": "IM-1",
@@ -2543,7 +2677,7 @@
    "id": "IM-5",
    "status": "verified",
    "risk": "medium",
-   "claim": "Health-care personnel need documented evidence of immunity to measles, mumps, rubella and varicella. Accepted evidence for measles includes written proof of 2 doses of MMR at least 28 days apart, and most people born before 1957 may be presumed immune; rubella needs only 1 documented dose of MMR. Those without evidence of varicella immunity get 2 doses of varicella vaccine 4 to 8 weeks apart.",
+   "claim": "Health-care personnel need documented evidence of immunity to measles, mumps, rubella and varicella. Accepted evidence for measles includes written proof of 2 doses of MMR at least 28 days apart, and most people born before 1957 may be presumed immune; rubella needs only 1 documented dose of MMR. Those without evidence of varicella immunity get 2 doses of varicella vaccine 4 to 8 weeks apart. Someone with 2 documented MMR doses counts as immune to measles even if a later antibody test is negative or equivocal, and needs no third dose.",
    "conditions": "ACIP 2011 HCP recommendations. The other accepted evidence is laboratory evidence of immunity or laboratory confirmation of disease (and, for varicella, a provider's diagnosis or verification of varicella or zoster history; a history of rubella is not accepted). Birth before 1957 is presumptive only, subject to state rules: facilities should consider 2 doses of MMR for unvaccinated staff born before 1957 without lab evidence, and it is never accepted for rubella in a woman who could become pregnant. Workers with 2 documented MMR doses are not tested serologically.",
    "stem_names": [
     "ACIP"
@@ -2568,6 +2702,21 @@
      "src": "acip-hcp-2011",
      "loc": "Varicella / Recommendations / Vaccination",
      "quote": "HCP without evidence of immunity to varicella should receive 2 doses of varicella vaccine administered 4--8 weeks apart."
+    },
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Measles / Recommendations / Vaccination",
+     "quote": "In the event that a HCP who has 2 documented doses of MMR vaccine is tested serologically and determined to have negative or equivocal measles titer results, it is not recommended that the person receive an additional dose of MMR vaccine."
+    },
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Measles / Recommendations / Vaccination",
+     "quote": "Presumptive evidence of immunity to measles for persons who work in health-care facilities includes any of the following"
+    },
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Measles / Recommendations / Vaccination",
+     "quote": "laboratory evidence of immunity"
     }
    ],
    "units": [

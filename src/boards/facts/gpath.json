@@ -3378,7 +3378,7 @@
    "id": "GBC-11",
    "topic": "Reading a TSH",
    "claim": "The pituitary makes TSH to tell the thyroid how much hormone to make. When there is too much thyroid hormone, the pituitary stops releasing TSH, so TSH falls. When there is too little, TSH rises. In a patient who takes thyroid hormone, TSH is used to check the dose. The usual goal of replacement is a TSH back in the normal range.",
-   "conditions": "Another test, such as T4, helps find the cause of an abnormal TSH. Rarely, a low TSH comes from the pituitary gland itself. A patient treated after some thyroid cancers may be kept at a low TSH on purpose.",
+   "conditions": "T4 is high when the thyroid is overactive. T4 also helps find the cause of an abnormal TSH. Rarely, a low TSH comes from the pituitary gland itself. A patient treated after some thyroid cancers may be kept at a low TSH on purpose.",
    "risk": "medium",
    "cites": [
     {
@@ -3405,6 +3405,11 @@
      "src": "dm-synthroid",
      "loc": "2.4 Monitoring",
      "quote": "titrate until the patient is clinically euthyroid and the serum TSH returns to normal"
+    },
+    {
+     "src": "niddk-thyroid-tests",
+     "loc": "T4 tests",
+     "quote": "A high blood level of T 4 may mean you have hyperthyroidism"
     }
    ],
    "units": [
