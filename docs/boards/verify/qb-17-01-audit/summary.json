@@ -1,0 +1,302 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The history spells the frequency out twice ('one after another, from breakfast to bedtime'), and the mints are also the chief complaint, so attention is pushed toward C and D. The equal sugar amounts keep A a real lure, so the question still works.",
+          "suggestion": "Cut 'one after another' and leave '20 mints a day, spread from breakfast to bedtime'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Choice B's why line says a straw 'may keep some of the drink off the front teeth'. None of the cited facts mentions straws.",
+          "suggestion": "Cite a source for it, or write only: 'The sugar still reaches the plaque, and the mints would go on all day.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0233",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem gives the answer away. It names two faults (clear glasses, looking away), says the light can harm the eyes, and asks for the change that protects BOTH the eyes and the filling. Only B changes both faults: A keeps the clear glasses, and C and D say 'Keep looking away'. A student who has never heard of blue-light filters can pick B.",
+          "suggestion": "Drop the ADA sentence and the 'both the eyes and the filling' wording. For example: 'An assistant is about to light-cure a composite in tooth 3. What should the assistant do while the light is on?' A. Watch the tip through clear safety glasses. B. Watch the tip through an orange filter. C. Watch the tip through dark gray glasses. D. Look away, wearing orange glasses. Then update the why line for C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0241",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Choice A's why line says pine rosin is in 'many' fluoride varnishes. The cited fact (NRT-17) says only 'some'.",
+          "suggestion": "Write 'Pine rosin is in some fluoride varnishes'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Choice C's why line ('A nickel allergy matters for brackets and some crowns. The paste has no nickel.') has no support in the cited facts.",
+          "suggestion": "Add a fact on nickel allergy, or shorten it to: 'Nickel isn't on the maker's warning. The paste is made from milk protein.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0236",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem says the patient 'brushes right afterward' and then asks for a better routine, which hints that brushing at once is the fault and weakens B and D. Choice A is choice C with a helpful step taken out, so C also looks like the most complete answer.",
+          "suggestion": "Take 'and brushes right afterward with fluoride toothpaste' out of the stem and ask: 'What should the patient do right after vomiting to protect the enamel best?'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation follows the ADA's vomiting advice straight into 'About an hour'. The cited ADA advice on vomiting gives no time; the hour comes from its advice on acidic foods and a review that only suggests it.",
+          "suggestion": "Write: 'The ADA advises waiting an hour after acidic foods, and the same wait makes sense here.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Glossy, cupped wear with an amalgam left standing means that acid dissolved the tooth' is stated as certain. The cited facts say kinds of wear often combine.",
+          "suggestion": "Write 'points to acid as the main cause'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0243",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The patient's teeth are already sensitive to cold, but the stem doesn't say the cause was looked for. A careful student may want an exam before any whitening.",
+          "suggestion": "Add 'The exam finds no decay, cracks or leaking fillings.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Only D has the careful phrase 'at least as much', while A and B say 'clearly less'. The difference in tone slightly favors D.",
+          "suggestion": "Use matching words: 'less whitening' in A and B, and 'as much whitening' or 'at least as much whitening' in both C and D."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0237",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Choice A's why line gives the 6% a year failure rate but leaves out that the same 40-tooth study found no significant difference in tooth or pulp survival (in PRP-9's conditions). The evidence sounds stronger than it is.",
+          "suggestion": "Add 'though the teeth and pulps survived about equally well in both groups'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited sources recommend BONDED onlays, and the seven-year study tested composites. Nothing cited is about a gold onlay, which is the keyed material.",
+          "suggestion": "Add a source on cast gold onlays for cracked teeth, or key 'Bonded onlay that covers the cusps' and keep the inlay choice metal (PRP-9 warns against using a bonded ceramic inlay as a wrong answer)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0232",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only hedged, two-sided answer ('more likely... but it probably won't'), set between extremes: fill it now (A), it will probably need a filling (B), no added risk at all (D). A student with no knowledge of the study would pick the balanced middle answer.",
+          "suggestion": "Give all four choices the same two-part form, such as: 'No more likely than before, and it probably won't' / 'More likely than before, but it probably won't' / 'More likely than before, and it probably will' / 'No more likely than before, but it probably will'. Or ask for the size of the change in risk. Deal with the preventive filling in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The stem says the scratch was smoothed, and D is ruled out because 'Smoothing helps, but nicked surfaces were still treated more often'. The cited fact (PRP-10) says nothing about smoothing, neither that it helps nor that the nicked surfaces in the study were smoothed. So the evidence shown doesn't refute D for a smoothed surface, and 'Smoothing helps' has no source.",
+          "suggestion": "Take the smoothing out of the stem and rewrite D ('A scratch this small makes no difference'), or cite a source on polishing nicked surfaces. If smoothing stays, say plainly that the study didn't show that it removes the added risk."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue says the risk 'stays low', but about 15% in seven years is roughly 1 in 7, which many would not call low.",
+          "suggestion": "Write 'The risk more than doubles, but most never need a filling in seven years.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The numbers can be worked backward without knowing the Daily Value: the stem stresses 2.5 servings, and 120% is the only choice that is 2.5 times another choice (48%).",
+          "suggestion": "Replace 96% with a value from a different error, such as 24% (reading 24 g as 24%), so that more than one pair of choices fits the 2.5 (24% and 60%, 48% and 120%). Update that why line."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'A patient with new decay' plays no part in the answer.",
+          "suggestion": "Cut it, or have the patient ask about the label."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B is ruled out by tests of silica-based pastes only, and that source calls the fluoride 'potentially bioavailable'. The explanation says simply that it 'was available', and choice B itself covers all charcoal pastes.",
+          "suggestion": "Write 'the fluoride stayed stable and could still be available to the teeth', and add that other kinds of charcoal paste weren't covered by this result."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0242",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says all of the office's adhesives contain HEMA, and A and C both say 'with an adhesive', so reading alone removes them. That leaves B and D, which differ only in 'Conventional' and 'Resin-modified', and the word 'resin' gives away D for an allergy to a chemical in gel polish and adhesives. A student who doesn't know that resin-modified glass ionomer contains HEMA can still get it right.",
+          "suggestion": "Keep the stem's sentence about the adhesives, since some are HEMA-free, but take the adhesive out of the choices so students must know which materials need one: A. Composite over a conventional glass ionomer base. B. Conventional glass ionomer. C. Compomer. D. Resin-modified glass ionomer. The why lines for A and C can then say that each is bonded with an adhesive."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'positive for HEMA' isn't the usual wording for a patch test, and HEMA is never spelled out.",
+          "suggestion": "Write 'a patch test was positive to HEMA (2-hydroxyethyl methacrylate)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives the reasons for the low certainty as fact ('the certainty was low: the trials were old and done in children'), and choice A's why line repeats it. The quotes show low certainty and say composites have improved since, but not that age or the use of children is why the review graded it low.",
+          "suggestion": "Separate the two: 'The review rated the certainty low. The trials were also old and done in children, and composites have improved since, so the result may not fit an adult today.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key depends on sugar-free mints not feeding plaque acid, but none of the cited facts (CAR-5, CAR-6, CAR-14) says that sugar substitutes are non-fermentable. The point is correct general knowledge.",
+          "suggestion": "Add a short clause to why D, such as 'plaque bacteria make little or no acid from the sweeteners', and cite a fact for it if one exists."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks what the assistant 'should do' without naming the two goals (safe eyes and a well-aimed tip). C is safe for the eyes, so it is wrong only on the second, unstated goal.",
+          "suggestion": "Optional: 'What should the assistant do while the light is on, to protect the eyes and cure the filling well?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0241",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last line of the explanation says that for 'the others' the ADA prefers fluoride, sealants or resin infiltration. The others include the patient in A with a rosin allergy, for whom a rosin-based varnish is a caution. Sealants also have little role for smooth-surface white spots after braces.",
+          "suggestion": "Reword: 'For the others, the ADA still prefers other care, such as fluoride or resin infiltration, when it is available (a rosin-free varnish for the patient in A).'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0236",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the overlap of the other options: it shares its second half with A and its first half with D, so a test-wise student can lean toward it. The content still has to be known to reject A and D.",
+          "suggestion": "Acceptable as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box rules out diet, vomiting and medicines but not acid from work or a badly kept swimming pool. No option uses those sources, so the key is not affected.",
+          "suggestion": "Optional: add 'Office job; doesn't swim' to the history."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0243",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0237",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Fillings that left the cusps uncovered did worse' doesn't say worse than what. In the cited meta-analysis (PRP-9) the comparison was full crowns, not onlays, so a reader may think onlays were tested directly.",
+          "suggestion": "Write 'did worse than full crowns, which cover them'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says not to fill the tooth, and the cue says to watch it, but neither says what to do for the nicked surface now (smooth and polish it, fluoride).",
+          "suggestion": "Add a clause such as 'Smooth the scratch, apply fluoride and watch it', if a fact record supports it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C gives only one route to 60% (dividing by 100 g). The likelier slip is reading 60 g as 60%, the same error that why A describes.",
+          "suggestion": "Write 'This reads 60 g as 60%, as if the Daily Value were 100 g. It is 50 g.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B speaks of all charcoal pastes with fluoride, but the cited test (NRT-16) covers silica-based ones only. B is still the only unsupported statement, and why B states the limit openly.",
+          "suggestion": "Optional: 'Charcoal ties up the fluoride in silica-based pastes that contain it', which matches the evidence exactly."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0242",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'low certainty' but why C says 'the evidence is weak'. The item tests the certainty rating, so the wording should match.",
+          "suggestion": "In why C write 'but the evidence is of low certainty'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
