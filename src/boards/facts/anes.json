@@ -3452,7 +3452,7 @@
    "id": "LA-93",
    "status": "verified",
    "risk": "high",
-   "claim": "Oral triazolam usually starts to work within 30 minutes, but its blood level peaks at about 75 minutes, and may take up to 2 hours. A second dose given before the first has peaked can add up to deeper sedation than planned, even when the total is within the labeled maximum of 0.5 mg.",
+   "claim": "Oral triazolam usually starts to work within 30 minutes, but its blood level peaks at about 75 minutes, and may take up to 2 hours. A second dose given before the first has peaked can add up to deeper sedation than planned, even when the total is within the labeled maximum of 0.5 mg. Under the tongue, more of the drug reaches the blood (about 53%, against 44% when swallowed).",
    "conditions": "Onset and the 75-minute peak come from a dental review; the label says the peak is reached within 2 hours. The ADA allows divided doses for minimal sedation, up to the labeled maximum for home use, so never key that a second dose is forbidden: key the timing.",
    "units": [
     "anes",
@@ -3483,6 +3483,11 @@
      "src": "ada-sedation-2025",
      "loc": "II. Definitions / Titration",
      "quote": "one must know whether the previous dose has taken full effect before administering an additional drug increment"
+    },
+    {
+     "src": "anesthprog-oral-sedation-2007",
+     "loc": "Triazolam",
+     "quote": "The oral bioavailability for triazolam is only 44% but can be increased to 53% with sublingual administration"
     }
    ],
    "see": [
