@@ -1,0 +1,37 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The key is clinically correct, but its second half, crown before the frame impression, has no verbatim support. Both RPD-27 quotes say only that the design comes first and that the tooth preparation allows for the partial. That rules out B and D but not A, which also designs first. The record's own conditions admit that the abstract doesn't state the order, and its claim that fitting a crown to an existing partial is 'possible but complex' (the basis of why A) has no quote either.",
+    "suggestion": "Add to RPD-27 a verbatim quote that abutment crowns are finished before the framework impression, or at least the abstract's sentence on the difficulty of making a crown to fit an existing partial denture. No change to the stem, options or key is needed."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem says that tooth 28 'will hold a rest and a clasp', so part of the design already seems to be done before the options ask when to design.",
+    "suggestion": "Say 'Tooth 28 will help support it and also needs a crown.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The mechanism, that opening the sulcus gives the material enough thickness not to tear, is in the claim of IMR-9 but in none of its quotes. The key is still supported by the quote that a dual-cord technique went with fewer remade impressions when margins were subgingival.",
+    "suggestion": "Add a quote on sulcus width or material thickness and tearing."
+   }
+  ]
+ }
+]

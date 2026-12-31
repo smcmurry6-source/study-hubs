@@ -14729,5 +14729,13 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32124069&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "2020"
+  },
+  "rpd-retrofit-crown-2023": {
+    "title": "Retrofitting of an implant-supported surveyed crown under an existing removable partial denture by using an acrylic resin template",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34187700/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34187700&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
   }
 }

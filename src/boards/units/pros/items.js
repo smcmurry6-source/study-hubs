@@ -3037,7 +3037,7 @@ const items = [
     ],
     cue: 'Hole at the margin: uncover, dry and rescan it; never let anyone guess the edge',
     refs: ['LAB-10', 'IMR-9', 'LAB-2'], cc: 'CC56', fk: 'FK3', fk2: ['FK10'], cog: 2, diff: 1, concept: 'scan-void-at-margin', sec: 'pros-lab' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0232', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0232', phase: 'plan',
     stem: "A patient's health form says, \"No pork, for religious reasons.\" The plan for tooth 14 is an implant with a beta-tricalcium phosphate graft, a resorbable collagen membrane and PTFE sutures. What should the dentist do next?",
     choices: [
       'Ask the patient about the collagen membrane, since many come from pigs',
@@ -3055,7 +3055,7 @@ const items = [
     ],
     cue: 'Before a graft or membrane: say which animal it comes from, and ask if that is acceptable',
     refs: ['PDX-20'], cc: 'CC14', fk: 'FK9', cog: 2, diff: 2, concept: 'graft-material-origin', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0233', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0233', phase: 'plan',
     stem: "A 15-year-old was born without tooth 7. Orthodontic treatment has just finished, with enough space left for an implant. The patient's height hasn't changed in a year, and the family wants the tooth replaced before graduation. Which plan is best?",
     choices: [
       'Implant now, since a steady height shows that the jaws have stopped growing too',
@@ -3066,14 +3066,14 @@ const items = [
     answer: 3,
     ex: "An implant is fused to bone and stays where it is put, while the teeth beside it keep erupting as the face grows. Placed too early, it ends up short, with its gum line too high. Height can level off while the face is still growing, so neither height nor a birthday settles it. Cephalometric radiographs taken over time do. Until then, a resin-bonded bridge fills the gap and helps to keep the roots apart. The steady height is what makes an implant now so tempting.",
     why: [
-      'The face can keep growing after height has leveled off.',
+      'The face keeps growing after puberty, so a steady height doesn\'t prove that the jaws have stopped.',
       'A longer crown hides a small step but can\'t move the implant or its gum line. The step can be avoided by waiting.',
       'The bridge is right, but at 18 some faces are still growing. Check the radiographs, not the birthday.',
       'Correct. The radiographs show when growth has ended, and the bridge fills and holds the space until then.'
     ],
     cue: 'Teen missing a lateral: bonded bridge now, implant only when serial cephs show growth has stopped',
     refs: ['IMP-29', 'FXP-10'], unnamed: { 'FXP-10': 'No survival figure is used, only that this bridge is recommended for a missing upper lateral incisor.' }, cc: 'CC32', fk: 'FK4', cog: 3, diff: 2, concept: 'implant-timing-growth', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0234', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0234', phase: 'tx',
     stem: "A 29-year-old's implant crown at tooth 10 was placed at age 16 and matched tooth 7. Now its edge is 2 mm shorter than tooth 7's. The implant is firm, the bone and gum are healthy, and the gum line doesn't show in a full smile. The patient wants the edges even. Which plan and advice are right?",
     choices: [
       'Make a longer crown; the edges could drift apart again',
@@ -3091,7 +3091,7 @@ const items = [
     ],
     cue: 'Implant crown now too short: the neighbors erupted. Remake the crown, and warn that it can happen again',
     refs: ['IMP-30', 'IMP-29'], cc: 'CC32', fk: 'FK1', cog: 3, diff: 2, concept: 'implant-step-in-adults', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0235', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0235', phase: 'tx',
     stem: "A patient with denture stomatitis used a topical antifungal on the palate for 2 weeks, as directed. The redness faded, then came back within a month. The upper denture is all acrylic and fits well. The patient brushes it daily with mild soap and leaves it out at night. Which change to the next round of treatment is most likely to prevent another relapse?",
     choices: [
       'Use the same antifungal for 4 weeks instead of 2',
@@ -3109,7 +3109,7 @@ const items = [
     ],
     cue: 'Denture stomatitis that comes back: treat the denture, not just the palate',
     refs: ['CDN-30', 'CDN-23', 'CDN-22'], cc: 'CC23', fk: 'FK7', cog: 2, diff: 1, concept: 'denture-disinfection-in-stomatitis', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0236', phase: 'prev',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0236', phase: 'prev',
     stem: "Two lower canine roots, both with root canals, will support a new overdenture. The patient asks, \"They have no nerve, and the denture covers them. Do I still need to brush them?\" Which reply is best?",
     choices: [
       '"Yes, with regular toothpaste. High-fluoride toothpaste is for roots that have gone soft."',
@@ -3118,7 +3118,7 @@ const items = [
       '"No. Clean the denture well, and it will keep food off the roots."'
     ],
     answer: 1,
-    ex: "A root canal takes away the warning pain, not the risk of decay. Under a denture, plaque sits on the exposed root with little saliva to rinse it. In one clinic about 6.5% of these supporting teeth had new decay each year. In another study, patients who put no fluoride on the roots had a lot of decay. So daily brushing with high-fluoride toothpaste (5,000 ppm, by prescription) starts the day the denture is delivered, with regular recalls. Waiting until a root softens is tempting because high-fluoride toothpaste is also used to treat soft roots. How much it helps under a denture isn't well measured.",
+    ex: "A root canal takes away the warning pain, not the risk of decay. Under a denture, plaque sits on the root with little saliva to rinse it. In one clinic about 6.5% of these supporting teeth had new decay each year. In another study, patients who put no fluoride on the roots had a lot of decay. So daily brushing with high-fluoride toothpaste (5,000 ppm, by prescription) starts the day the denture is delivered, with regular recalls. Waiting until a root softens is tempting because high-fluoride toothpaste is also used to treat soft roots. Trials of fluoride on these roots are few and mixed, so don't promise that it will prevent decay.",
     why: [
       'Brushing is right, but extra fluoride is meant to prevent the softening. Don\'t wait for it.',
       'Correct. The roots are at high risk from the first day, so the extra fluoride starts then.',
@@ -3127,7 +3127,7 @@ const items = [
     ],
     cue: 'Roots under an overdenture: brush daily with high-fluoride toothpaste from day one',
     refs: ['CDN-33', 'RPD-23', 'NRT-5'], unnamed: { 'NRT-5': 'No figure from the record is used, only that high-fluoride toothpaste is used daily for root decay.' }, cc: 'CC52', fk: 'FK7', cog: 2, diff: 1, concept: 'overdenture-root-caries', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0237', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0237', phase: 'tx',
     stem: "A patient's first complete dentures were delivered 5 weeks ago. The lower one still shifts at meals, and the patient asks whether it will ever settle. There are no sore spots, and the fit, borders and bite all check out well. The patient has already turned down implants. What should the dentist advise?",
     choices: [
       'Remake it now; one that shifts at 5 weeks won\'t settle',
@@ -3145,7 +3145,7 @@ const items = [
     ],
     cue: 'New lower denture: 2 to 3 months to adapt, often longer for a first one, with regular daily wear',
     refs: ['CDN-32'], cc: 'CC13', fk: 'FK9', cog: 2, diff: 2, concept: 'first-denture-adaptation', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0238', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0238', phase: 'dx',
     stem: "A 62-year-old who grinds has flat, shiny wear on every tooth, and the upper front teeth are half their original height. The jaw joints are painless. With the jaw at rest, the back teeth are 3 mm apart. The dentist suspects that the vertical dimension has been lost. Which finding argues most against that?",
     choices: [
       'Back teeth 3 mm apart at rest',
@@ -3162,8 +3162,8 @@ const items = [
       'Flat, shiny wear points to grinding as the cause. It says nothing about height.'
     ],
     cue: 'Worn teeth with a normal 2 to 4 mm rest space: they probably erupted as they wore, and the height was kept',
-    refs: ['OCC-28', 'CDN-9', 'CDN-8'], cc: 'CC4', fk: 'FK2', cog: 3, diff: 2, concept: 'wear-with-kept-height', sec: 'pros-occlusion' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0239', phase: 'tx',
+    refs: ['OCC-28', 'CDN-9', 'CDN-8', 'CDN-13'], cc: 'CC4', fk: 'FK2', cog: 3, diff: 2, concept: 'wear-with-kept-height', sec: 'pros-occlusion' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0239', phase: 'tx',
     stem: "A 74-year-old has cracked, sore skin at both corners of the mouth. Antifungal cream clears it, and it returns within weeks. Swabs grow Candida. Blood tests for iron, vitamin B12, folate and sugar are normal. The complete dentures are 14 years old and steady, and at rest the teeth are 8 mm apart. Which plan is most likely to stop the relapses?",
     choices: [
       'Fluconazole tablets, and keep the same dentures',
@@ -3181,7 +3181,7 @@ const items = [
     ],
     cue: 'Sore mouth corners that keep coming back and a wide rest space: restore the height as well as treating the yeast',
     refs: ['CDN-31', 'CDN-9', 'CDN-13', 'WRL-10'], cc: 'CC4', fk: 'FK1', cog: 3, diff: 2, concept: 'angular-cheilitis-lost-height', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0240', phase: 'prev',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0240', phase: 'prev',
     stem: "A partial denture with a cobalt-chromium frame had a bright, smooth frame at delivery. A year later the metal is stained and rough. The pink acrylic is smooth, and the denture still fits. Which cleaning habit most likely caused this damage?",
     choices: [
       'Brushing it with toothpaste',
@@ -3199,7 +3199,7 @@ const items = [
     ],
     cue: 'Metal frame stained and rough: suspect bleach soaks',
     refs: ['RPD-26', 'RPD-24', 'CDN-20'], unnamed: { 'RPD-24': 'The ADA page is the only source for the toothpaste and hot-water advice, and nothing conflicts with it.', 'CDN-20': 'The ACP and the ADA both say to avoid bleach, so the answer is the same whoever is named.' }, cc: 'CC52', fk: 'FK3', cog: 2, diff: 2, concept: 'cleanser-damage-to-frame', sec: 'pros-rpd' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0241', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0241', phase: 'tx',
     stem: "A new porcelain-fused-to-metal crown on tooth 9 matches tooth 8 under the operatory lamp, both at try-in and a month later. By a window it looks clearly too yellow. The dentist is sending it back to be remade. What should the laboratory be told about the mismatch?",
     choices: [
       'The crown\'s chroma is too high for this tooth',
@@ -3208,16 +3208,16 @@ const items = [
       'The shade was taken while the tooth was dried out'
     ],
     answer: 2,
-    ex: "This is metamerism. Two surfaces that reflect light differently can match under one lamp and not under another source. The crown matched under the same lamp twice, so the light is what changed. Choose the shade again in daylight and in indoor light, and send the laboratory photographs of the tab beside tooth 8 in each. High chroma is the tempting answer, because the crown looks too yellow. But a crown with too much color would look too yellow under the lamp as well.",
+    ex: "This is metamerism. Two surfaces that reflect light differently can match under one lamp and not under another source. The crown matched under the same lamp twice, so the light is what changed. Choose the shade again in daylight and in indoor light, and send the laboratory photographs of the tab beside tooth 8 in each. High chroma is the tempting answer, because the crown looks too yellow. But lowering the chroma to suit the window would spoil the match under the lamp, so chroma alone isn't the fault.",
     why: [
-      'Too much color would show under the lamp too, and there the crown matches.',
+      'Less chroma might suit the window, but the match under the lamp would then be lost.',
       'Low value makes a crown look too dark, and it would show under the lamp too.',
       'Correct. The match depends on the light source, which is what metamerism means.',
       'A dried tooth looks whiter, so the crown would come out too light. It also couldn\'t explain a match that changes with the light.'
     ],
     cue: 'Matches in one light, not in another: metamerism. Check the shade in daylight and indoor light',
     refs: ['LAB-6', 'LAB-7', 'LAB-5', 'LAB-11'], cc: 'CC56', fk: 'FK3', cog: 3, diff: 2, concept: 'metamerism-remake', sec: 'pros-lab' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0242', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0242', phase: 'tx',
     stem: "The laboratory calls about a silicone impression for a crown on tooth 30. On the die, 3 mm of the lingual margin can't be made out. That part of the margin is 1 mm under the gum, and the impression is thin and torn there. What should the dentist tell the laboratory?",
     choices: [
       'Trim the die along the line that best joins the margin on either side',
@@ -3235,25 +3235,7 @@ const items = [
     ],
     cue: 'Margin can\'t be read on the die: widen the gap beside the tooth with cord and take a new impression',
     refs: ['IMR-9', 'LAB-10', 'LAB-2'], cc: 'CC56', fk: 'FK3', cog: 2, diff: 2, concept: 'unreadable-die-margin', sec: 'pros-lab' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0243', phase: 'plan',
-    stem: "A patient needs a lower partial denture with a metal frame. Tooth 28 will hold a rest and a clasp, and it also needs a crown. Which order of treatment is best?",
-    choices: [
-      'Crown tooth 28, then design the partial and take the frame impression',
-      'Design the partial, crown tooth 28, then take the frame impression',
-      'Design the partial, take the frame impression, then crown tooth 28',
-      'Take the frame impression, design the partial, then crown tooth 28'
-    ],
-    answer: 1,
-    ex: "The design comes first, because it says where the rest, the guide plane and the clasp's undercut go. The tooth is then prepared deep enough to make room for the rest, and the crown is made with those shapes built in. The frame is made last, to fit the finished crown. Crowning first and designing later is tempting, since the crown is still in place for the frame. But an ordinary crown may have no undercut for the clasp, and cutting a rest into it can leave it thin.",
-    why: [
-      'The crown would be made with no plan for the rest, guide plane or undercut.',
-      'Correct. The design shapes the crown, and the frame is then made to fit it.',
-      'The frame would fit the old tooth. A crown made later has to be copied to fit it, which is much harder.',
-      'The frame would fit the old tooth, and the design would come after the impression that depends on it.'
-    ],
-    cue: 'Partial denture tooth needs a crown: design, crown, then frame',
-    refs: ['RPD-27', 'RPD-16', 'RPD-17', 'RPD-11'], cc: 'CC12', fk: 'FK3', cog: 2, diff: 2, concept: 'abutment-crown-sequence', sec: 'pros-rpd' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0244', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0244', phase: 'plan',
     stem: "Teeth 7 to 10 had crown lengthening with bone removal 4 weeks ago. The gum looks pink and healed, and the temporary crowns look good. The patient has a high smile line and wants the final crowns this week. What should the dentist advise?",
     choices: [
       'Wait; the gum will probably creep down over the crown edges',

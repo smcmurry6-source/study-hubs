@@ -8709,6 +8709,11 @@
      "src": "mh-dentures",
      "loc": "New dentures",
      "quote": "The dentures may feel loose while the muscles of your cheek and tongue learn to keep them in place."
+    },
+    {
+     "src": "denture-adaptation-time-2023",
+     "loc": "Abstract",
+     "quote": "Lack of prior experience with mandibular dentures"
     }
    ],
    "see": [
@@ -8794,10 +8799,10 @@
   },
   {
    "id": "RPD-27",
-   "status": "verified",
+   "status": "partial",
    "risk": "medium",
    "claim": "When a tooth that will support a removable partial denture needs a crown, the partial denture is designed first. The tooth preparation has to leave room for the rest and other parts, and the crown is shaped to the planned path of placement, with its rest seat, guide plane and clasp undercut built in. The framework impression comes after the crown is in place. Fitting a new crown to an existing partial denture is possible but complex.",
-   "conditions": "From two abstracts (1994 and 2023). That the framework impression follows the crown is the plain consequence of building the frame's seats into the crown; the abstract doesn't state it in those words.",
+   "conditions": "Partial: from two abstracts (1994 and 2023). Neither says that the framework impression follows the crown, so don't key that order on this record until a source states it (b-pros-0243 was dropped for this, 2026-12-31).",
    "cites": [
     {
      "src": "rpd-abutment-crowns-1994",
@@ -8808,6 +8813,11 @@
      "src": "rpd-abutment-crowns-1994",
      "loc": "Abstract",
      "quote": "The preparation of the tooth itself must include provision for the components and path of placement of the removable partial denture"
+    },
+    {
+     "src": "rpd-retrofit-crown-2023",
+     "loc": "Abstract",
+     "quote": "Retrofitting a crown to an existing removable partial denture (RPD) is a complex process and requires additional clinical and laboratory procedures"
     }
    ],
    "see": [
