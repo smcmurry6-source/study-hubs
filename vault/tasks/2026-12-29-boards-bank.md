@@ -144,7 +144,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did case D of QB-23 in [#851](https://github.com/smcmurry6-source/study-hubs/pull/851) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-d)): four linked questions about bone loss read against age, 2,302 in all. Case E is next.
 - 2026-12-31. Claude Code (the endo chain) did QB-16-05 in [#852](https://github.com/smcmurry6-source/study-hubs/pull/852) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-05)): twelve prosthodontics questions, none dropped, 2,314 in all. It also repaired `EN-72`. Next in that chain is QB-16-06.
 - 2026-12-31. Claude Code (the gpath chain) did case E of QB-23 in [#853](https://github.com/smcmurry6-source/study-hubs/pull/853) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-e)): four linked questions about a suspicious patch, 2,318 in all. Case F is next.
-- 2026-12-31. Claude Code (the endo chain) did QB-16-06 in [#PRNUM](https://github.com/smcmurry6-source/study-hubs/pull/PRNUM) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-06)): twelve prosthodontics questions, none dropped, 2,344 in all. **QB-16 is done.** Next in that chain is QB-17-01.
+- 2026-12-31. Claude Code (the endo chain) did QB-16-06 in [#855](https://github.com/smcmurry6-source/study-hubs/pull/855) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-06)): twelve prosthodontics questions, none dropped, 2,344 in all. **QB-16 is done.** Next in that chain is QB-17-01.
 
 ## Outcome
 
