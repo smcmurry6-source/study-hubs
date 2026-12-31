@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Anatomy, first batch (QB-21-01)
 
-Sixteen new anatomy questions, 2,156 in all: a sinking baby molar, a clicking jaw, a boy of 7 with no adult teeth, molars renumbered by an old extraction, what has formed by the first prenatal visit, a peg lateral, a node behind the chin, ears after a cleft repair, bleeding under the tongue during implant drilling, a lump that drains through the ear, braces after leukemia, a consent form that leaves out the tongue, a tongue-tie ad, a neck "cyst" at 52, a split uvula and grooves that date an illness.
+Sixteen new anatomy questions, 2,166 in all: a sinking baby molar, a clicking jaw, a boy of 7 with no adult teeth, molars renumbered by an old extraction, what has formed by the first prenatal visit, a peg lateral, a node behind the chin, ears after a cleft repair, bleeding under the tongue during implant drilling, a lump that drains through the ear, braces after leukemia, a consent form that leaves out the tongue, a tongue-tie ad, a neck "cyst" at 52, a split uvula and grooves that date an illness.
 No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 5 helpers. Next in this chain is QB-21-02, the last 15 in anatomy. [Report](bank/reports/QB-21.md#qb-21-01).
+
+### 2026-12-31 · Endodontics, eighth and last batch (QB-15-08)
+
+Ten new endodontics questions, 2,150 in all, which takes endodontics to its goal of 151: a loosened tooth whose cold response comes back, braces on a root-filled tooth, a bulge growing inside a canal, a fungus ball around old filling material, what loupes add, a talon cusp ground down over months, bare bone from a dam clamp, a post removed too hot, air or allergy, and a 94% that belongs to another surgeon's method.
+No key was wrong. An eleventh, on why a file broke, was dropped because a second answer could be defended. The audit found six to rewrite. 4 helpers. It also fixed a Crown Harbor bug that let a fifth question in a row come from one unit. Next in this chain is QB-16-01, prosthodontics. [Report](bank/reports/QB-15.md#qb-15-08).
 
 ### 2026-12-31 · General pathology, seventh and last batch (QB-10-07)
 

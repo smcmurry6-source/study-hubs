@@ -3218,7 +3218,7 @@ for(const id of night.misses){
 const was=ctx.bank.byId.get(id);if(!was)continue;
 if(night.asked.length - night.asked.lastIndexOf(id)<REST)continue;
 if(was.lec===night.unit&&night.run>=RUN)continue;
-const twins=(ctx.bank.byConcept.get(was.concept)||[]).filter(q=>!asked.has(q.id)),alone=twins.filter(q=>!q.case),from=alone.length?alone:twins;
+const twins=(ctx.bank.byConcept.get(was.concept)||[]).filter(q=>!asked.has(q.id)&&!(q.lec===night.unit&&night.run>=RUN)),alone=twins.filter(q=>!q.case),from=alone.length?alone:twins;
 return{q:from.length?from[Math.floor(rnd()*from.length)]:was,why:'comeback',comeback:true,of:id};
 }
 return null;
