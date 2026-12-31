@@ -1,0 +1,509 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0196",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option A asks about symptoms now ('Do you get'). After two years of working treatment she could truthfully say no.",
+          "suggestion": "'Have you ever had swollen joints, or a rash from the sun?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Swollen joints and a sun rash are common signs of them' applies the sun rash to rheumatoid arthritis as well as lupus.",
+          "suggestion": "'Swollen joints fit both, and a sun rash fits lupus.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for B (eye harm) and C (heart rhythm) have no supporting fact among those cited.",
+          "suggestion": "Cite a hydroxychloroquine label record for retinopathy and QT prolongation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Two statements are true but not in the printed facts: 'more so with age' (why D) and 'lupus is much rarer than that' (explanation). GIM-17 instead gives the direct figure: only about 11-13% of people with a positive ANA have lupus or a related disease.",
+          "suggestion": "Drop 'more so with age' or cite it, and use the 11-13% figure in the explanation in place of the uncited rarity claim."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why A and why B both use early bone loss to favor cyclic neutropenia. That is clinically true, but no printed fact mentions bone loss; ULV-32 covers only fever, ulcers, sore throat and red gums.",
+          "suggestion": "Cite a fact that links neutropenia with early periodontal bone loss in children."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D says 'several times a week' while the explanation and GIM-18 say two or three times a week.",
+          "suggestion": "Change D to 'count them two or three times a week for six weeks'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'one normal count proves nothing' is overstated: a normal count between attacks does argue against severe chronic neutropenia.",
+          "suggestion": "Change to 'one normal count does not rule it out'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0194",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The keyed option opens with 'Wait', which can read as delaying the drug. The explanation and the label (GGD-16) say it is contraindicated.",
+          "suggestion": "Open A and C with 'Do not give it' and B and D with 'Give it', so the key matches the contraindication."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Wait' is the whole of the advice in option A, and the explanation only says the hospital has other treatments. A dizzy, breathless patient with a pulse of 118 still needs support on the way.",
+          "suggestion": "Add to the explanation: keep the oxygen going and take him to the hospital now (LA-9: supportive care, exchange transfusion, hyperbaric oxygen)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0200",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the IgE test looks for 'the same fast reaction the prick test already missed'. The prick test missed nothing: it correctly found no immediate reaction. The wording suggests an IgE reaction is present.",
+          "suggestion": "Change to 'the same fast reaction the prick test already looked for and did not find'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'It takes a day or more to show' is narrower than cited fact LX-1, which has the allergic contact rash starting hours after contact.",
+          "suggestion": "Change to 'it takes hours to days to show'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation confirms the diagnosis step but never says what follows from it, so a student is not told what a positive patch test changes for her braces.",
+          "suggestion": "Add a short line: if the patch test is positive, change the wire to a nickel-free one."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Chief complaint tense: 'My lips itch and crack since I got the new wire.'",
+          "suggestion": "'My lips have been itchy and cracked since I got the new wire.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0193",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says 'The local anesthetic this enzyme does break down is procaine', which reads as if procaine is the only one. Plasma cholinesterase also breaks down other esters such as chloroprocaine and tetracaine.",
+          "suggestion": "Change to 'This enzyme breaks down ester anesthetics such as procaine; lidocaine is an amide.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'A blood test can check her enzyme before surgery' is true but not in the printed facts. 'The lack is inherited' also leaves out the acquired form noted in GGD-15's conditions.",
+          "suggestion": "Cite the enzyme test, and write 'The lack is usually inherited'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Fever' is used for malignant hyperthermia in A's why line and the memory cue. It is overheating from muscle metabolism, not fever.",
+          "suggestion": "Use 'high temperature' or 'overheating' throughout."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "GGD-15's source names mivacurium as well, but the explanation mentions only succinylcholine as the drug to avoid.",
+          "suggestion": "Add: 'Mivacurium is cleared by the same enzyme.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's statement that the liver clears lidocaine is correct but is not in the cited facts.",
+          "suggestion": "Cite an amide-metabolism record."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0199",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says ibuprofen can 'weaken platelets', but CKD-3 supports only the kidney harm and no printed fact covers the platelet effect.",
+          "suggestion": "Add the NSAID platelet-effect fact to the citations."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation tells her to stop ibuprofen for daily joint pain but offers nothing in its place.",
+          "suggestion": "Add that acetaminophen is the usual substitute (CKD-3) and that her specialist should be called about the missed visits."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box says only 'Both ankles swollen' in a patient with sore joints. It never says whether this is edema or joint swelling. Option C can be defended by reading it as arthritis, and C's why line ('says nothing about her ankles') is true only if it is edema. The shoes and the BP point to edema, but the finding itself should settle it.",
+          "suggestion": "Change the finding to 'Pitting edema of both ankles; ankle joints not warm or tender'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Creatinine is presented as the kidney check with no mention that it can be normal early in lupus nephritis. The cited fact GIM-15 pairs it with a urine test.",
+          "suggestion": "Add: 'A urine test for protein is needed too, because creatinine can still be normal early on.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation says she has neither warfarin nor liver disease, but the box does not state either one.",
+          "suggestion": "Add 'No other medications; no liver disease' to the history."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation tells her to stop ibuprofen but gives no replacement for daily joint pain and does not mention her physician.",
+          "suggestion": "Add acetaminophen as the substitute and a call to her specialist."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0197",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The key asks 48,000/mm3 platelets to explain two weeks of gum bleeding and palatal petechiae, and why D says 'this few can cause' them. Cited fact CH-3 puts spontaneous gingival oozing below 20,000/uL. D is still the best option, but the number teaches a level that the item's own source does not support.",
+          "suggestion": "Lower the platelet value to under 20,000 (for example 16,000/mm3) and make the last line urgent: same-day call to the hematologist, no extraction until he is cleared. Or keep 48,000, say in the box that the gums bleed when he brushes, and cite a source for bleeding at that level."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The options give reference information unevenly: A has a normal range, C has a baseline, and B and the keyed D have neither.",
+          "suggestion": "Give a normal range or his earlier value for all four."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Most likely after a dose increase' is reasonable, but the printed facts do not state it.",
+          "suggestion": "Soften to 'so counts need checking after a dose increase', or cite it."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The key value does not match the item's own source. CH-3 says spontaneous gingival oozing may occur when platelets drop below 20,000, but option D is 48,000 and its why line says 'this few can cause pinpoint spots and bleeding gums'. Spontaneous petechiae and gum bleeding are not expected at 48,000, so the item teaches the wrong bleeding range.",
+          "suggestion": "Change option D to 'Platelets 16,000/mm³' and keep the why line. Make the explanation's referral same-day: call his hematologist today, and no extraction until the count is dealt with."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only option D is about bleeding; A, B and C are all red cell results. A student can match 'bleed' to 'platelets' without knowing anything about hydroxyurea.",
+          "suggestion": "Replace A with a hemostasis or marrow result that does not fit, for example 'INR 1.1', or lower the difficulty to 1."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Most likely after a dose increase' is not in the cited facts. GBC-14 gives the two-week monitoring rule, which the explanation leaves out.",
+          "suggestion": "Say the label calls for a count every two weeks, so his two-month-old count is overdue as well as older than the new dose."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0201",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Clopidogrel does little in him' (C and D) is stronger than the label, which says a reduced effect, and it sits awkwardly with why D's 'Weak protection is still protection'.",
+          "suggestion": "Change to 'Clopidogrel works less well in him' in both options."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says whether the extraction can go ahead on both drugs, though the patient asks what changes here. AC-4 supports local bleeding control without stopping them.",
+          "suggestion": "Add: 'The extraction can be done on both drugs with local measures once the cardiologist has been consulted.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says what happens to the extraction. AC-4 supports doing minor oral surgery on antiplatelets with local measures, and a change to a stronger drug could affect bleeding.",
+          "suggestion": "Add: 'The extraction can be done on both drugs with local measures once the cardiologist has settled the plan.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0195",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "citation",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "From reviewer memory, not the printed facts: the US brand of the 150 microgram spray (Stimate) was recalled in 2020 and was unavailable for a long time afterward, so a current yearly fill may be unrealistic. The pharmacology is unaffected.",
+          "suggestion": "Check current US availability. If it is still off the market, change the record to a past fill, for example 'last filled in 2019'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why C's 'Desmopressin does not raise the platelet count' is true but not in the printed facts.",
+          "suggestion": "Cite it, or say only that immune thrombocytopenia is not among the uses listed for this spray."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The US 150-microgram desmopressin spray for bleeding (Stimate) was recalled in 2020 and was long unavailable. A current yearly fill may not be realistic. This is from memory and needs checking.",
+          "suggestion": "Confirm present US availability. If there is none, date the record or add a line to the explanation that supply has been interrupted."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Diabetes insipidus (central) is now also called arginine vasopressin deficiency; the item gives only the older name.",
+          "suggestion": "Add the newer name once in B's why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line opens with 'Here the immune system destroys platelets', which can be read as describing this patient.",
+          "suggestion": "'In immune thrombocytopenia, the immune system destroys platelets.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0205",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to ask her physician to repeat the test but not when, and the memory cue stresses three months. A low eGFR on day three of vomiting may be an acute kidney injury, which GBC-17's own condition says is rechecked sooner. A student could conclude that the repeat waits three months.",
+          "suggestion": "Say 'Ask her physician to repeat the test soon, since a short illness can injure the kidneys; if it stays low for three months, it is chronic.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The eGFR of 52 in the box and the 60 to 89 range in the why line for D have no units.",
+          "suggestion": "Write 'eGFR 52 mL/min/1.73 m²' in the box."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D is weak: 52 is outside the G2 range, so anyone who knows the ranges drops it at once, and it fails for the same three-month reason as A.",
+          "suggestion": "Optional: replace it with a different error, such as 'Acute kidney injury, confirmed', with a why line that one value with no baseline can't confirm it."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to repeat the test but not when. Next to 'at least three months' and the memory cue, a student could conclude the repeat waits three months. GBC-17's condition says a suspected acute injury is rechecked sooner.",
+          "suggestion": "'Ask her physician to repeat it soon, and again at three months if it is still low.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C is weak: 52 is outside G2, so it falls to anyone who knows the ranges and does not test the three-month rule.",
+          "suggestion": "Replace with 'Chronic kidney disease, category to be decided'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The box gives 'mostly mature neutrophils' and a count from last month, but the explanation never uses the first and only says the rise 'matches his'. The student is not told that the rise is 4,700 or that a lack of immature forms also argues against infection.",
+          "suggestion": "Add 'His rose by 4,700, and the cells are mature, not the young forms an infection often brings out.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue ('blame the prednisone') is broader than GBC-16, whose condition says a larger rise than expected needs another explanation. The explanation leaves that limit out too.",
+          "suggestion": "Add one sentence to the explanation: 'A much larger rise would need another explanation.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "GBC-16 supports the key, but no cited fact supports the why line for C (an antibiotic without signs of infection adds risk without proven benefit) or for D (stopping prednisone during an asthma flare could be dangerous). Both statements are correct.",
+          "suggestion": "Cite an antibiotic stewardship record for C and a corticosteroid or asthma record for D."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box does not mention pain at day four, although the explanation lists worse pain as a warning sign.",
+          "suggestion": "Add 'Mild soreness, less each day' to the box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0203",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Which further finding would best tell jaundice from the effect of the juice?' can be read as asking for any finding that separates the two, in either direction. The why lines for C and D say those findings fit or support the juice, so by the item's own account they help separate them too. A student who picks C (deeper yellow on the tip of the nose, a typical carotene site) has an argument; only the word 'best' protects the key.",
+          "suggestion": "Give the stem a direction: 'Which further finding would point to jaundice rather than the juice?' Then C and D are wrong exactly as their why lines say, and A stays neutral."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for C names the folds beside the nose, and the explanation says carotene shows most where skin is thick or oily. Both are correct, but GBC-15 lists only the palms, soles, forehead and tip of the nose.",
+          "suggestion": "Drop the folds and 'thick or oily', or add a quote that covers them."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Here to have a crown seated' is the reason for the visit, not a finding, but it is listed under Current Findings.",
+          "suggestion": "Move it to Background and/or Patient History."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

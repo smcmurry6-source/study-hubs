@@ -1,0 +1,205 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says low neutrophils 'lead to infection, not bleeding'. Severe neutropenia can inflame and ulcerate the gums, which can then bleed; what really decides against C is the pinpoint spots on the palate.",
+    "suggestion": "Say: 'but they lead to infection and mouth sores, and they do not cause pinpoint spots.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The item is solved by 'pinpoint spots and bleeding = low platelets' alone. The hydroxyurea dose change, which is what the cue teaches, is never needed.",
+    "suggestion": "Acceptable as it is; lower the difficulty to 1, or ask which recent change in his care best explains the bleeding."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B says the deficiency matters 'only' with fava beans and malaria drugs, and D's allergy claim is weak, so the absolute wording and the 'about to give' stem both point toward C.",
+    "suggestion": "B: 'Give it: his usual triggers are fava beans and malaria drugs'."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "Many ambulance crews do not carry methylene blue; it is usually given in the emergency department.",
+    "suggestion": "Change 'The paramedics are' to 'The emergency team is'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A is C plus an extra claim: both say 'Low eGFR once' and both call for a repeat. If A were right, C would be right too, so A cannot be the single best answer. C is also the vaguest and safest choice. A student can pick it without knowing the three-month rule, which is the point of the item.",
+    "suggestion": "Make C commit to the fact being tested, in A's form: 'Low eGFR once; chronic only if it is still low at three months'. Keep the advice to repeat the test soon in the explanation, and reword why C to match."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A and D agree that neutrophils could still be the cause and differ only in how many counts are done. Many counts over six weeks plainly beat one, so D wins on thoroughness and on being the longest and most specific choice. The stem's 'between attacks' already tells the student that one normal count proves little, which removes B and C.",
+    "suggestion": "Replace A with a schedule that also sounds thorough: 'Her neutrophils could still be the cause: count them every day for one week'. Why A: a week can fall entirely between two drops that are 21 days apart. Rewrite the explanation's 'most tempting' sentence to match."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The early bone loss around the primary molars is presented as part of cyclic neutropenia ('gum disease'), but the cited facts name only ulcers and red gums.",
+    "suggestion": "Add a fact record for periodontal bone loss in cyclic neutropenia."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The stem asks what the count means, but every choice also gives a next step.",
+    "suggestion": "Ask: 'How should the normal blood count be used?'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only choice that calls the cardiologist, a familiar mark of the safe answer in a patient with a recent stent.",
+    "suggestion": "Give one wrong choice the same step, for example C: 'Clopidogrel builds up in him: ask his cardiologist to lower the dose'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "From memory, not checked here: the brand of 150-microgram desmopressin nasal spray was recalled in the United States in 2020 and supply has been limited since. A yearly pharmacy fill may look dated.",
+    "suggestion": "Check the product's current US availability and, if needed, add a short note to the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'It fits mild hemophilia A or von Willebrand disease' is too broad. The cited facts limit it to most type 1 disease and warn against it in types 2B and 3.",
+    "suggestion": "Write 'mild hemophilia A or type 1 von Willebrand disease'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The item can be answered without knowing that prednisone raises the white count. The stem rules out infection (no fever, swelling, pus or bad taste, and soreness improving), which removes A and B. C stops an asthma patient's prednisone in the middle of a flare, which is plainly unsafe. D is the only harmless choice left.",
+    "suggestion": "Replace C with a choice that only the steroid fact defeats: 'No antibiotic today: repeat the count tomorrow, and start one if it is still high'. Why C: prednisone will keep the count up, so a second high count would not show infection either. Move the warning about stopping prednisone into the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The 4,800 average comes from hospital patients with no infection, but the explanation states it as a general rule.",
+    "suggestion": "Write 'In one study of hospital patients, high doses raised it by about 4,800 on average'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'A blood test can check her enzyme before surgery' is true, but no printed quote supports it.",
+    "suggestion": "Add a quote on the pseudocholinesterase test to GGD-15."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never says what the team should do with the warning, although the cited label does.",
+    "suggestion": "Add: 'If her level is low, succinylcholine is not recommended.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A ('always gives a high level') and C ('healthy people do not make these antibodies') are absolutes, and C and D are direct opposites. With every sign of lupus absent in the stem, B is the only wrong choice that does much work.",
+    "suggestion": "Soften A: 'Lupus is ruled out, because the level in lupus is higher than 1:80'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Ibuprofen on most days can cause bruising with a normal platelet count. The explanation says only in its last line that it weakens platelets, and never says that a normal count would leave it as the likely cause.",
+    "suggestion": "Add: 'If the platelet count is normal, the ibuprofen may be the cause of the bruises.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Rheumatoid factor is weak: the patient already has a diagnosis of lupus, and the stem says the swelling dents and the joints are not warm, so A and C fall quickly.",
+    "suggestion": "Consider uric acid or another plausible test for swollen ankles in its place."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Yellow eyes as the sign of jaundice is common knowledge outside health care, and the stem names jaundice. B can be picked without knowing anything about carotene, and C and D never have to be considered.",
+    "suggestion": "Key the less familiar, more dental finding that the cited facts also support: B 'Yellow soft palate'. Keep the eyes in the explanation and the cue, and reword why B: carotene spares the lining of the mouth, and bilirubin does not."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is the absence of a symptom, while the other three are places that are yellow, so it stands out and is not really a 'further finding'.",
+    "suggestion": "Use another place where carotene gathers, such as 'Deeper yellow on the forehead'."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C and D ask about side effects and risks, not about why she takes the drug, so reading the stem closely removes them. Only B competes with A.",
+    "suggestion": "Replace one with a question about another disease the drug does not usually treat, for example 'Do you get thick, scaly patches on your elbows or knees?', with a supporting fact."
+   }
+  ]
+ }
+]

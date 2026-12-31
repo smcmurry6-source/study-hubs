@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · General pathology, fourth batch (QB-10-04)
+
+Thirteen new general pathology questions, 2,028 in all: a brother who couldn't move after surgery, methylene blue and G6PD deficiency, a nickel rash that a prick test misses, a gene report on clopidogrel, a low-positive lupus test, and yellow skin from carrot juice.
+No key was wrong and none was dropped. The audit found four that could be guessed, and all were rewritten. The last read passed all eleven it saw. 5 helpers. Next in this chain is QB-10-05. [Report](bank/reports/QB-10.md#qb-10-04).
+
 ### 2026-12-31 · Pharmacology, fourth batch (QB-08-04)
 
 Thirteen new pharmacology questions, 2,015 in all, which takes pharmacology to 104 of the 149 planned: an antibiotic he couldn't afford to pick up, stomach upset charted as an allergy, HIV prevention tablets, St. John's wort before sedation, 10 g of acetaminophen in someone who feels well, and what a generic's 80% to 125% really limits.

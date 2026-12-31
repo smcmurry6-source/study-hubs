@@ -1,0 +1,188 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation confirms the diagnosis step but never says what follows from it, so a student is not told what a positive patch test changes for her braces.",
+    "suggestion": "Add a short line: if the patch test is positive, change the wire to a nickel-free one."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Chief complaint tense: 'My lips itch and crack since I got the new wire.'",
+    "suggestion": "'My lips have been itchy and cracked since I got the new wire.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Wait' is the whole of the advice in option A, and the explanation only says the hospital has other treatments. A dizzy, breathless patient with a pulse of 118 still needs support on the way.",
+    "suggestion": "Add to the explanation: keep the oxygen going and take him to the hospital now (LA-9: supportive care, exchange transfusion, hyperbaric oxygen)."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The box says only 'Both ankles swollen' in a patient with sore joints. It never says whether this is edema or joint swelling. Option C can be defended by reading it as arthritis, and C's why line ('says nothing about her ankles') is true only if it is edema. The shoes and the BP point to edema, but the finding itself should settle it.",
+    "suggestion": "Change the finding to 'Pitting edema of both ankles; ankle joints not warm or tender'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Creatinine is presented as the kidney check with no mention that it can be normal early in lupus nephritis. The cited fact GIM-15 pairs it with a urine test.",
+    "suggestion": "Add: 'A urine test for protein is needed too, because creatinine can still be normal early on.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation says she has neither warfarin nor liver disease, but the box does not state either one.",
+    "suggestion": "Add 'No other medications; no liver disease' to the history."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation tells her to stop ibuprofen but gives no replacement for daily joint pain and does not mention her physician.",
+    "suggestion": "Add acetaminophen as the substitute and a call to her specialist."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The key value does not match the item's own source. CH-3 says spontaneous gingival oozing may occur when platelets drop below 20,000, but option D is 48,000 and its why line says 'this few can cause pinpoint spots and bleeding gums'. Spontaneous petechiae and gum bleeding are not expected at 48,000, so the item teaches the wrong bleeding range.",
+    "suggestion": "Change option D to 'Platelets 16,000/mm³' and keep the why line. Make the explanation's referral same-day: call his hematologist today, and no extraction until the count is dealt with."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Only option D is about bleeding; A, B and C are all red cell results. A student can match 'bleed' to 'platelets' without knowing anything about hydroxyurea.",
+    "suggestion": "Replace A with a hemostasis or marrow result that does not fit, for example 'INR 1.1', or lower the difficulty to 1."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Most likely after a dose increase' is not in the cited facts. GBC-14 gives the two-week monitoring rule, which the explanation leaves out.",
+    "suggestion": "Say the label calls for a count every two weeks, so his two-month-old count is overdue as well as older than the new dose."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option A asks about symptoms now ('Do you get'). After two years of working treatment she could truthfully say no.",
+    "suggestion": "'Have you ever had swollen joints, or a rash from the sun?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Swollen joints and a sun rash are common signs of them' applies the sun rash to rheumatoid arthritis as well as lupus.",
+    "suggestion": "'Swollen joints fit both, and a sun rash fits lupus.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why lines for B (eye harm) and C (heart rhythm) have no supporting fact among those cited.",
+    "suggestion": "Cite a hydroxychloroquine label record for retinopathy and QT prolongation."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Fever' is used for malignant hyperthermia in A's why line and the memory cue. It is overheating from muscle metabolism, not fever.",
+    "suggestion": "Use 'high temperature' or 'overheating' throughout."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "GGD-15's source names mivacurium as well, but the explanation mentions only succinylcholine as the drug to avoid.",
+    "suggestion": "Add: 'Mivacurium is cleared by the same enzyme.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "B's statement that the liver clears lidocaine is correct but is not in the cited facts.",
+    "suggestion": "Cite an amide-metabolism record."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never says what happens to the extraction. AC-4 supports doing minor oral surgery on antiplatelets with local measures, and a change to a stronger drug could affect bleeding.",
+    "suggestion": "Add: 'The extraction can be done on both drugs with local measures once the cardiologist has settled the plan.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says to repeat the test but not when. Next to 'at least three months' and the memory cue, a student could conclude the repeat waits three months. GBC-17's condition says a suspected acute injury is rechecked sooner.",
+    "suggestion": "'Ask her physician to repeat it soon, and again at three months if it is still low.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option C is weak: 52 is outside G2, so it falls to anyone who knows the ranges and does not test the three-month rule.",
+    "suggestion": "Replace with 'Chronic kidney disease, category to be decided'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The US 150-microgram desmopressin spray for bleeding (Stimate) was recalled in 2020 and was long unavailable. A current yearly fill may not be realistic. This is from memory and needs checking.",
+    "suggestion": "Confirm present US availability. If there is none, date the record or add a line to the explanation that supply has been interrupted."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Diabetes insipidus (central) is now also called arginine vasopressin deficiency; the item gives only the older name.",
+    "suggestion": "Add the newer name once in B's why line."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "D's why line opens with 'Here the immune system destroys platelets', which can be read as describing this patient.",
+    "suggestion": "'In immune thrombocytopenia, the immune system destroys platelets.'"
+   }
+  ]
+ }
+]
