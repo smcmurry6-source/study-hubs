@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Pictures for three more patients, and the standalone goal (QB-24-04)
+
+One new question, 2,445 in all. Three published cases got a radiograph that one of their questions needs: a broken jaw, an area under healthy lower front teeth and an extra front tooth. The new question asks how far a white patch extends in its photo and which biopsy fits. A question about a child's jaw cyst now has to be read from its radiograph. Eleven more were made clearer or harder to guess.
+No published answer was wrong. 21 of the 25 cases we want now need their image, and all 50 standalones. 11 helpers. Next in this chain is QB-24-05, the last four cases. [Report](bank/reports/QB-24.md#qb-24-04).
+
 ### 2026-12-31 · Operative and prevention, second batch (QB-17-02)
 
 Eleven new operative questions, 2,444 in all: another laser's goggles, why a hydroxyapatite toothpaste can't say "anticavity", what an erbium laser can't do, a curing light at half its output, what to write instead of "watch", a tooth still gray after whitening, a dark area where soft dentin was left on purpose, blood on etched dentin, a white spot after a polish, what points to decay beside an old amalgam, and FDA's amalgam advice with weak kidneys.
