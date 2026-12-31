@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-opath-0314",
+  "key": "D",
+  "sure": [
+   51,
+   52
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A firm, non-wipeable 3 cm patch in a heavy smoker and drinker, plus a note used to decide who is seen first, suggests the highest-risk description: mixed red and white with a raised, bumpy part.",
+   "A note used to decide who is seen first, plus a firm, non-wipeable patch in a heavy smoker and drinker, suggests the highest-risk look: mixed red and white with a raised, nodular part."
+  ]
+ },
+ {
+  "id": "b-opath-0316",
+  "key": "C",
+  "sure": [
+   48,
+   47
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "Asking for the one sample that shows the worst change points to a tissue biopsy over brushed cells, but the words do not say which place looks worse, so the site is close to a coin flip.",
+   "A firm, high-risk patch needs a tissue biopsy rather than a brush sample, which rules out B and D, but the words do not say which site looks worse, so A versus C is close to a guess."
+  ]
+ }
+]

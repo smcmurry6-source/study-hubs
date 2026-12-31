@@ -15843,6 +15843,24 @@
     "kind": "xml",
     "date": "2010"
   },
+  "bjorl-speckled-2009": {
+    "title": "Oral Erythroplakia and Speckled Leukoplakia: retrospective analysis of 13 cases",
+    "org": "Peer-reviewed study",
+    "citation": "Hosni ES, Salum FG, Cherubini K, Yurgel LS, Figueiredo MAZ. Braz J Otorhinolaryngol. 2009;75(2):295-299.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450733/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9450733&rettype=xml",
+    "kind": "xml",
+    "date": "2009"
+  },
+  "ihi-closing-loop-2017": {
+    "title": "Closing the Loop: A Guide to Safer Ambulatory Referrals in the EHR Era",
+    "org": "Institute for Healthcare Improvement / National Patient Safety Foundation",
+    "citation": "Institute for Healthcare Improvement / National Patient Safety Foundation. Closing the Loop: A Guide to Safer Ambulatory Referrals in the EHR Era. Cambridge, MA: IHI; 2017.",
+    "url": "https://www.ihi.org/library/publications/closing-loop-guide-safer-ambulatory-referrals-ehr-era",
+    "fetch": "https://www.ihi.org/sites/default/files/IHI_NPSF_Closing_the_Loop_Referral_Management_in_EHR.pdf",
+    "kind": "pdf",
+    "date": "2017"
+  },
   "aic-htn-crisis-2026": {
     "title": "Hypertensive crisis in the critically ill",
     "org": "Annals of Intensive Care",
