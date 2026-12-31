@@ -8324,8 +8324,8 @@
    "id": "RST-15",
    "status": "verified",
    "risk": "medium",
-   "claim": "After selective caries removal, the softened dentin left under the filling still shows as a dark area on a radiograph. The image alone can't tell it from missed or new decay, so a dentist who doesn't know the tooth's history might replace a good filling. In a study that followed such teeth for about 40 months, the lesions stopped progressing.",
-   "conditions": "The introduction of a laboratory study (2016) for the image, and a 32-tooth study (2007) for the follow-up. In that study one pulp died and one was exposed, so the tooth still needs follow-up. An item has to say what the old record shows.",
+   "claim": "After selective caries removal, the softened dentin left under the filling still shows as a dark area on a radiograph. The image alone can't tell it from missed or new decay, so a dentist who doesn't know the tooth's history might replace a good filling. In a study of teeth with some decayed dentin left in, followed for about 40 months, the lesions stopped progressing.",
+   "conditions": "The introduction of a laboratory study (2016) for the image, and a 32-tooth study (2007) for the follow-up. In that study one pulp died and one was exposed, so the tooth still needs follow-up. Its abstract doesn't say whether the teeth were reopened after a temporary filling, so don't call them the same as one-visit fillings. An item has to say what the old record shows.",
    "cites": [
     {
      "src": "caries-tagging-2016",
