@@ -1,0 +1,11 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The explanation says stopping the drug can cause 'a relapse' and names smoking as a confounder. IMP-33 and its quotes support only a discontinuation syndrome and 'important risk factors ... not adequately controlled'. Both statements are clinically correct, but neither is in the cited record.", "suggestion": "Add a source for relapse after stopping an antidepressant and for smoking as a confounder, or shorten to 'can cause withdrawal symptoms' and 'may differ in other risk factors'."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation leaves out that some later cohorts found no clear link (IMP-33 claim and the second study's conclusion). That is a strong reason not to treat the 2.4 figure as causal, and without it the evidence sounds more uniform than it is.", "suggestion": "Add one short sentence: 'Some later cohort studies found no clear link.'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The arithmetic holds (A and B each total exactly 12 mm; the minimum is 13 mm), but 12 mm is narrow for teeth 9 and 10: an average central (about 8.5 mm) plus lateral (about 6.5 mm) needs about 15 mm. The stem doesn't say why the gap is small, and two crowns in 12 mm would not match teeth 7 and 8. The key is still the best of the four options.", "suggestion": "Say that the neighboring teeth have drifted into the space, or that the patient accepts narrower crowns."},
+    {"check": "rationale", "severity": "low", "detail": "The why line for C ('it works well for two front teeth') and the explanation's 'about the same implant survival' give no time frame or strength of evidence. IMP-31 reports a mean follow-up of about 3 years, and only five patients per group in the direct comparisons.", "suggestion": "Write 'about the same implant survival over about 3 years', and soften C's why line to 'it is an accepted option for two front teeth'."},
+    {"check": "style", "severity": "low", "detail": "Option C says the second tooth is 'hung from its crown'. The exam term, 'cantilever', appears only in the explanation.", "suggestion": "Reword C: 'One implant, with the second tooth cantilevered from its crown'."}
+  ]}
+]
