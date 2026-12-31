@@ -8952,6 +8952,11 @@
     },
     {
      "src": "abfraction-review-2016",
+     "loc": "Monitoring lesions",
+     "quote": "The assessment of lesion activity can be performed every 6 months to 12 months and during regular hygiene visits."
+    },
+    {
+     "src": "abfraction-review-2016",
      "loc": "Management",
      "quote": "Preventive interventions may include counseling for changes in patient’s behavior, such as diet, brushing technique"
     }
@@ -8972,7 +8977,7 @@
    "id": "NRT-22",
    "status": "verified",
    "risk": "medium",
-   "claim": "A chlorhexidine mouthrinse reduces mild gingivitis and plaque, but it hasn't been shown to prevent tooth decay. In a trial of 1,101 older adults followed for up to 5 years, rinsing with 0.12% chlorhexidine didn't significantly protect crowns or roots compared with placebo. Fluoride rinses help prevent decay.",
+   "claim": "A chlorhexidine mouthrinse reduces mild gingivitis and plaque, but it hasn't been shown to prevent tooth decay. In a trial of 1,101 older adults followed for up to 5 years, rinsing with 0.12% chlorhexidine didn't significantly protect crowns or roots compared with placebo. Fluoride rinses help prevent decay. Chlorhexidine also stains teeth.",
    "conditions": "The trial's people were 60 to 75 years old and rinsed daily for one month, then weekly for five, over and over. Cochrane's gingivitis result is for mild inflammation. Chlorhexidine varnish for root decay is another matter (NRT-5). The ADA page on caries risk notes that some older recommendations include chlorhexidine rinse. Don't key that it is proven useless in every group.",
    "cites": [
     {
@@ -8989,6 +8994,11 @@
      "src": "ada-mouthrinse",
      "loc": "Therapeutic mouthrinse",
      "quote": "Both chlorhexidine and essential oils can be used to help control plaque and gingivitis."
+    },
+    {
+     "src": "cochrane-chx-rinse-2017",
+     "loc": "Main results",
+     "quote": "There was a large increase in extrinsic tooth staining in participants using chlorhexidine mouthrinse at 4 to 6 weeks."
     },
     {
      "src": "ada-mouthrinse",
