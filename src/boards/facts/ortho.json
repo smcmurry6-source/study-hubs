@@ -2253,6 +2253,186 @@
    ],
    "topic": "ortho-pain",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "OSC-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An unerupted extra tooth beside a permanent incisor is best taken out in the early mixed dentition, about age 6 to 7, once the permanent crown is complete and while its root is still shorter than the crown. The neighboring incisor can then usually come in by itself. After the root tip closes that is less likely.",
+   "conditions": "AAPD guidance. The passage on later removal is about a midline extra tooth. An extra tooth is found on the film and located with a second view (OSC-4) before anyone operates.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 502, Supernumerary teeth",
+     "quote": "Extraction of an unerupted supernumerary during the early mixed dentition"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 502, Supernumerary teeth",
+     "quote": "at age 6 to 7 years when the permanent crown has formed completely and the root"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 502, Supernumerary teeth",
+     "quote": "is less than the crown height"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 502, Supernumerary teeth",
+     "quote": "allows for a normal eruptive force and eruption of the adjacent normal permanent incisor"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 501, Supernumerary teeth",
+     "quote": "If there is an asymmetric eruption pattern of the maxillary incisors, delayed or ectopic eruption of an incisor, or an over-retained primary incisor, a supernumerary tooth can be suspected."
+    }
+   ],
+   "see": [
+    "OSC-3",
+    "OSC-4",
+    "OSC-5"
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "extra-incisor-timing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSC-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When a lower second premolar never forms, the primary molar above it can be kept or taken out as part of a plan: a prosthesis, orthodontic space closure or a transplanted tooth. A sound one often lasts into adulthood. In 99 people followed from age 12 to 13 to a mean age of about 25, only 7 of the 99 primary molars were lost.",
+   "conditions": "The two studies start at age 11 to 13, so they describe molars that were still there by then. They don't say that every one lasts, and roots can resorb or the tooth can sink (OSC-15). The authors expect survival in more than 90 percent. The choice depends on crowding, the bite and the molar itself.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "Congenitally missing teeth",
+     "quote": "For a congenitally missing premolar, the primary molar may either be maintained or extracted in conjunction with treatment options such as placement of a prosthesis, orthodontic space closure, or autotransplantation."
+    },
+    {
+     "src": "ortho-retained-molars-2008",
+     "loc": "Abstract",
+     "quote": "only seven of the 99 primary molars were lost due to extensive root resorption, infraocclusion, or caries"
+    },
+    {
+     "src": "ortho-retained-molars-2008",
+     "loc": "Abstract",
+     "quote": "Long-term survival may be expected in more than 90 per cent of patients"
+    },
+    {
+     "src": "ortho-retained-molars-2000",
+     "loc": "Abstract",
+     "quote": "If primary molars are present at 20 years of age they appear to have a good prognosis for long-term survival."
+    }
+   ],
+   "see": [
+    "OSC-15",
+    "OSC-16",
+    "IMP-29"
+   ],
+   "units": [
+    "ortho",
+    "peds",
+    "pros"
+   ],
+   "topic": "missing-premolar-plan",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSC-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A fused primary molar with no permanent tooth under it, in a child in whom a deep step is expected, comes out before the step gets large, or its crown is removed and the roots are left to hold the bone (decoronation). Kept in place, a sinking molar can leave a bone defect that makes a later implant harder.",
+   "conditions": "AAPD guidance: the choice also weighs age, the tooth's condition, the orthodontic and prosthetic plan and what the parents prefer. A molar with a premolar under it is usually watched instead (ERP-8). A stable, shallow step does not need this.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "Ankylosis: treatment",
+     "quote": "If severe infraocclusion is anticipated, ankylosed primary molars without a permanent successor should either undergo extraction before a large vertical occlusal discrepancy develops or decoronation to maintain alveolar width and prevent further loss of vertical height."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "Congenitally missing teeth",
+     "quote": "maintaining a submerged/ankylosed tooth may increase the likelihood of an alveolar defect which can compromise later implant success"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "Ankylosis: treatment",
+     "quote": "Decoronation helps preserve bone until an implant can be placed."
+    }
+   ],
+   "see": [
+    "ERP-8",
+    "OSC-14",
+    "IMP-29"
+   ],
+   "units": [
+    "ortho",
+    "peds",
+    "pros",
+    "oms"
+   ],
+   "topic": "sinking-molar-no-successor",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSC-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A second premolar that is not on the film yet can still start late. Among 9-year-old boys recorded as missing second premolars, 11.3% showed one by age 12; among girls, 2.9%. So confirm with a later film before treating the tooth as missing for good.",
+   "conditions": "One Norwegian study of 1,953 children, read as an abstract. The later film is our reading of it. Don't key the percentages.",
+   "cites": [
+    {
+     "src": "ortho-late-premolars-1993",
+     "loc": "Abstract",
+     "quote": "Of the boys registered with hypodontia of second premolars at the age of 9, 11.3% showed late mineralization between the ages of 9 and 12."
+    },
+    {
+     "src": "ortho-late-premolars-1993",
+     "loc": "Abstract",
+     "quote": "Only 2.9% of the girls showed late mineralization."
+    }
+   ],
+   "see": [
+    "OSC-14"
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "late-second-premolar",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSC-17",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A tooth that has fused to the bone (ankylosis) shows itself first by sitting below its neighbors, and it has none of a normal tooth's slight movement.",
+   "conditions": "Sources describe the sound on tapping differently: this AAPD passage says dull, and trauma guides say high and metallic. Don't key the sound. Radiographs may miss it.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "Ankylosis: general considerations",
+     "quote": "Submergence of the tooth, or infraocclusion, is the primary recognizable sign"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "Ankylosis: general considerations",
+     "quote": "Lack of physiologic mobility"
+    }
+   ],
+   "see": [
+    "OSC-15",
+    "ERP-8"
+   ],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "ankylosis-signs",
+   "recorded": "2026-12-31"
   }
  ]
 }

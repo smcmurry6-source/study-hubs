@@ -80,6 +80,10 @@
 "b-opath-0315":{"image":"img-opath-0033","reads":"helps","why":"Asks what to do about a seven-week wait. The photo shows that the patch is suspicious, and the text says it is firm and three months old","hidden":"not tested"},
 "b-opath-0316":{"image":"img-opath-0033","reads":"decides","why":"Which part of the picture is the patch and which is ordinary coating is only in the photo","hidden":"2 of 2 right without the image, at most 48% sure, on the first draft"},
 "b-opath-0317":{"image":"img-opath-0033","reads":"no","why":"Asks when a referral for a biopsy is finished","hidden":"not tested"},
+"b-peds-0191":{"image":"img-peds-0001","reads":"decides","why":"Which side has the extra tooth is only in the radiograph","hidden":"0 of 2 right without the image, at most 18% sure of the right answer, on the first draft"},
+"b-peds-0192":{"image":"img-peds-0001","reads":"no","why":"Asks what to tell her grandmother about a missing lower premolar, which is outside the crop; the text gives it","hidden":"not tested"},
+"b-peds-0193":{"image":"img-peds-0001","reads":"no","why":"Asks for a prevention plan from the risk facts in the box","hidden":"not tested"},
+"b-peds-0194":{"image":"img-peds-0001","reads":"no","why":"Asks about a sinking baby molar three years later; the text gives all of it","hidden":"not tested"},
 "b-medcx-0230": {"image":"img-medcx-0001","reads":"no","why":"Asks what a blood test can show; the text gives all of it","hidden":"2 of 2 right without the image, at most 90% sure"},
 "b-medcx-0231": {"image":"img-medcx-0001","reads":"decides","why":"That the gums have grown over the teeth is only in the photo","hidden":"2 of 2 right without the image, at most 58% sure, after one rewrite (67% before)"},
 "b-medcx-0232": {"image":"img-medcx-0001","reads":"no","why":"Asks what to write to the clinic","hidden":"2 of 2 right without the image, at most 93% sure, on the first draft"},
@@ -112,8 +116,6 @@
 {"row":"t-oper-103","slots":1,"brief":"QB-17","kind":"photo","instead":"A molar and incisor photo pair from the same child"},
 {"row":"t-opath-089","slots":1,"brief":"QB-20","kind":"photo","instead":"A shed incisor with its whole root"},
 {"row":"t-pros-155","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case C. A periapical of an abutment tooth with bone loss, and a chart written to match"},
-{"row":"t-peds-064","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case F. A panoramic with one tooth late or blocked; img-rad-0020 and 0022 show missing ones"},
-{"row":"t-peds-065","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case F, the same film if several teeth are missing; otherwise text only"},
 {"row":"t-oms-065","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case G. A panoramic with one clear nerve sign, confirmed at surgery or on CBCT"},
 {"row":"t-oms-066","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case G, the same film"},
 {"row":"t-oms-067","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case G, the same film"},
@@ -412,6 +414,12 @@
 {"row":"t-opath-134","source":"PMC10340032 f0A9","why":"A carcinoma with a granular surface. Glare and a smooth dome: a fresh reader thought only 55% of students would see it"},
 {"row":"t-opath-134","source":"PMC9450733 fig2","why":"Speckled patch, but in grayscale with a printed arrow"},
 {"row":"t-opath-134","source":"PMC10340032 and PMC9562013 A15, A17; PMC10644603 Fig2; PMC11249374 F1; PMC5852874 fig1; PMC8141311 F1; PMC11988088 f001","why":"Small panels with printed letters"},
-{"row":"t-opath-134","source":"PMC12706595; PMC10104264 F3","why":"Printed arrows in the first. The second has a green cast and no biopsy"}
+{"row":"t-opath-134","source":"PMC12706595; PMC10104264 F3","why":"Printed arrows in the first. The second has a green cast and no biopsy"},
+{"row":"t-peds-064","source":"PMC12667131 Fig2, wider crop","why":"The radiograph in use, cropped to both jaws. At 300 px a fresh reader missed the extra tooth and took the pair for a small lateral incisor and a canine"},
+{"row":"t-peds-064","source":"PMC13410741 fig-0007","why":"Both lower second premolars missing in ectodermal dysplasia, CC BY 4.0. Its question would repeat b-rad-0196, and ectodermal dysplasia is already asked four times"},
+{"row":"t-peds-064","source":"PMC4968180 F3; PMC4034629 F2","why":"An odontoma blocking a front tooth. It would repeat b-rad-0232 and b-rad-0234, and the first seems printed as a mirror image of its text"},
+{"row":"t-peds-064","source":"PMC11563462 FIG2 and FIG3; PMC6023125 g003 and g006","why":"Printed arrows and labels"},
+{"row":"t-peds-064","source":"PMC12716986 Fig3; PMC10932355 f003","why":"The extra tooth is hard to make out in the first. The second has a printed asterisk"},
+{"row":"t-peds-064","source":"PMC12161414; PMC10758274; PMC3517823","why":"Dark or blurred copies"}
 ]
 }
