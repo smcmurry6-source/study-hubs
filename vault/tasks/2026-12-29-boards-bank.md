@@ -42,7 +42,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: cases A, B, D, E, F, G and H of QB-23. Case C is left.)
 - [x] QB-08. [Pharmacology](../../docs/boards/bank/reports/QB-08.md): 98 added in seven batches, 148 of 149 planned.
-- [ ] QB-12, QB-13, QB-14, QB-09. The practice, patients and drugs. ([QB-09](../../docs/boards/bank/reports/QB-09.md) is done: 26 of 26. [QB-12](../../docs/boards/bank/reports/QB-12.md) is done: 30, one over its 29. QB-14 is next.)
+- [ ] QB-12, QB-13, QB-14, QB-09. The practice, patients and drugs. ([QB-09](../../docs/boards/bank/reports/QB-09.md) is done: 26 of 26. [QB-12](../../docs/boards/bank/reports/QB-12.md) is done: 30, one over its 29. [QB-14](../../docs/boards/bank/reports/QB-14.md) is done: 9, one over its 8. Only QB-13 is left here.)
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence. (QB-10 is done, 2026-12-31. QB-21 so far: [all 31 in anatomy](../../docs/boards/bank/reports/QB-21.md); physiology has 16 of its 18, [QB-21-03](../../docs/boards/bank/reports/QB-21.md#qb-21-03); QB-22 is done: [nine in research](../../docs/boards/bank/reports/QB-22.md).)
@@ -146,7 +146,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did case F of QB-23 in [#854](https://github.com/smcmurry6-source/study-hubs/pull/854) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-f)): four linked questions about a child's late and missing teeth, 2,336 in all. Case G is next.
 - 2026-12-31. The pharm chain did QB-12-02 in [#856](https://github.com/smcmurry6-source/study-hubs/pull/856) ([report](../../docs/boards/bank/reports/QB-12.md#qb-12-02)): sixteen questions on complex patients, 2,352 in all. QB-12 is done, and next in its row is QB-14-01.
 - 2026-12-31. Claude Code (the gpath chain) did case G of QB-23 in [#857](https://github.com/smcmurry6-source/study-hubs/pull/857) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-g)): four linked questions about a wisdom tooth near the nerve, 2,356 in all. Cases C and H are left, then QB-24.
-- 2026-12-31. Claude Code (the gpath chain) did case H of QB-23 in PRLINK ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-h)): four linked questions about two spots of early decay on a bitewing, 2,360 in all. Case C is left, then QB-24.
+- 2026-12-31. The pharm chain did QB-14-01 in [#858](https://github.com/smcmurry6-source/study-hubs/pull/858) ([report](../../docs/boards/bank/reports/QB-14.md)): nine questions on infection control, 2,365 in all. QB-14 is done, and next in its row is QB-11-01.
+- 2026-12-31. Claude Code (the gpath chain) did case H of QB-23 in PRLINK ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-h)): four linked questions about two spots of early decay on a bitewing, 2,369 in all. Case C is left, then QB-24.
 
 ## Outcome
 
