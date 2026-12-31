@@ -1,0 +1,19 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Options A ('B only') and B ('A only') reverse the laptop labels and answer letters, making it easy to misrecord a correct judgment.",
+        "suggestion": "Number the laptops and their patient groups 1, 2, and 3 throughout. Keep the answer letters and key D unchanged."
+      }
+    ]
+  }
+]

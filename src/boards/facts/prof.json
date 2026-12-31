@@ -7001,9 +7001,19 @@
    "status": "verified",
    "risk": "medium",
    "topic": "cubital-tunnel",
-   "claim": "Ulnar nerve compression at the elbow can cause tingling in the little finger and adjacent half of the ring finger. Reduce prolonged elbow flexion and direct pressure at the inner elbow.",
+   "claim": "Ulnar nerve compression at the elbow can cause tingling in the little finger and adjacent half of the ring finger. The ulnar nerve can also be compressed at the wrist. Symptoms provoked by holding the elbow bent favor the elbow. Reduce prolonged elbow flexion and direct pressure at the inner elbow.",
    "conditions": "A suggestive pattern, not a definitive diagnosis or an alternative to evaluation.",
    "cites": [
+    {
+     "src": "aaos-cubital",
+     "loc": "Introduction and symptoms",
+     "quote": "can be constricted in several places along the way, such as beneath the collarbone or at the wrist."
+    },
+    {
+     "src": "aaos-cubital",
+     "loc": "Symptoms",
+     "quote": "They happen more often when the elbow is bent, such as when driving or holding the phone."
+    },
     {
      "src": "aaos-cubital",
      "loc": "Anatomy and symptoms",
