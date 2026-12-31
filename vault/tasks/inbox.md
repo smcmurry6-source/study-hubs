@@ -506,6 +506,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **Boards: eleven published questions are still guessable or awkwardly worded** (#787: seven reworded, four kept with reasons) (2026-12-29 final check; the keys
   are right): `b-oms-0104`, `b-anat-0119`, `b-micro-0161`, `b-ortho-0111`, `b-ortho-0116`, `b-peds-0124`,
   `b-pubh-0127`, `b-rad-0136`, `b-anes-0112`, `b-infect-0107`, `b-oper-0106` (same report).
+- [ ] **The About page has almost no room left in Ask Timmy's prompt** (2026-12-31, the boards redesign): `tools/timmy/test.mjs` caps Review of
+  Systems' largest course at 95,000 tokens and it is within about 100. The next About entry has to cut one, until that hub's page comes down.
 - [ ] **Does "get rid of the arcade in general" cover every hub?** (2026-12-31, Sam, asking for the boards redesign.) Done for boards. The shared
   arcade code (`widget/games.js`, the lobby in `widget/hub.js`, the About page's games) is still there for course hubs; taking it out is Sam's call.
 - [ ] **Six test pictures sit at the top of the repo** (`flow-desk-*.png`, `flow-phone-*.png`, 420 KB): left there by the redesign's release (#359), nothing links to them, and they're published with the site. Delete them if Sam agrees (2026-12-30, found in Crown Harbor's review)
