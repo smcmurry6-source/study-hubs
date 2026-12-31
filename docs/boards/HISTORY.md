@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Prosthodontics, sixth and last batch (QB-16-06)
 
-Twelve new prosthodontics questions, TOTAL in all: an implant in soft bone, a bridge on a tooth and an implant, dentures that come loose only in chewing, a cracked and porous denture base, magnets for weak hands, denture visits with Parkinson disease, a crown that fits its die and not the tooth, a nickel allergy and an implant, a sugary antifungal with Sjogren disease, a drug that makes the tongue dart, a clasp with no room for an I-bar, and whether a sinus graft and an implant can share a day.
+Twelve new prosthodontics questions, 2,344 in all: an implant in soft bone, a bridge on a tooth and an implant, dentures that come loose only in chewing, a cracked and porous denture base, magnets for weak hands, denture visits with Parkinson disease, a crown that fits its die and not the tooth, a nickel allergy and an implant, a sugary antifungal with Sjogren disease, a drug that makes the tongue dart, a clasp with no room for an I-bar, and whether a sinus graft and an implant can share a day.
 No key was wrong and none was dropped. The check found five that could be guessed, and the audit two to fix. All twelve passed the last read. 4 helpers. **QB-16 is done:** 74 added, 146 of 145. Next in this chain is QB-17-01, operative and prevention. [Report](bank/reports/QB-16.md#qb-16-06).
+
+### 2026-12-31 · Complex patients, first batch (QB-12-01)
+
+Fourteen new questions on medically complex patients, 2,332 in all: adrenal crisis, thyroid storm, a very high blood pressure with blurred vision, weight gain in heart failure, a sleep test with an oral appliance in, an opioid on CPAP, what to do first before radiation and before chemotherapy, chewing aspirin, herpes at the white cell low point, HIV with a low CD4 count, jaw pain from the heart, giant cell arteritis and a broken tooth in irradiated bone. Complex patients is at 93 of 108.
+No key was wrong and none was dropped. The check found five to fix and the audit six, mostly questions that could be guessed, and all were rewritten. `check-items.mjs` now runs on a unit whose question sits in another unit's case. 8 helpers. Next in the pharm chain is QB-12-02. [Report](bank/reports/QB-12.md#qb-12-01).
 
 ### 2026-12-31 · Linked case E (QB-23-E)
 

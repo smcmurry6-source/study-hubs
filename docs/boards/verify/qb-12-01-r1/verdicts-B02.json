@@ -1,0 +1,62 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and why C rest on 'a randomized trial' of preventive hyperbaric oxygen (HOPON). The trial is in ORN-3's claim, but the only quote under it is about the 2024 ISOO-MASCC-ASCO guideline not recommending routine use; the record itself says the HOPON quote has not been added. The statement is true, so this is a sourcing gap, not wrong teaching.",
+        "suggestion": "Add the HOPON quote to ORN-3, or add the quoted support to the text: 'a randomized trial found no benefit, and current guidelines don't recommend it routinely'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option A's 'sealing the roots over' can be read as surgically burying the roots under a gum flap, which would be surgery in the irradiated field, rather than placing a filling over the canal openings.",
+        "suggestion": "Reword A to 'Root canal treatment, then a filling to seal the roots'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option D can be defended as a second urgent case. The stem puts all four patients in their 60s, and D gives jaw pain made worse by chewing plus stiffness every morning, with no duration. In that age group, new chewing-related jaw pain raises giant cell arteritis (morning stiffness also fits the polymyalgia rheumatica that often comes with it), which needs a same-day medical referral. B is still the best answer, but why D dismisses the pain as muscle or joint without a fact that rules this out, and R03 in this batch teaches the opposite reflex for the same age and symptom.",
+        "suggestion": "Make D clearly chronic and muscular, e.g. 'It's been stiff when I wake up for years, and it loosens by noon', or change the stem to 'Four adults in their 40s'. Keep why D in step with the new wording."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation names only vision loss, although GCA-1 lists stroke as the other serious harm. Stroke is not an option, so the key is unaffected.",
+        "suggestion": "Optionally add 'It can also cause a stroke' after the sentence on the eye."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Nothing for an antibiotic to prevent' (explanation) and 'without a known benefit' (why A) are too absolute. Any extraction carries some infection risk, and trials of preventive antibiotics, mostly for third molars, do show fewer infections. The supported point is that his CD4 count is not a reason for routine prophylaxis.",
+        "suggestion": "Explanation: 'so it is no reason to wait or to give an antibiotic'. Why A: 'His neutrophil count is well above 500, so his HIV gives no reason for routine preventive amoxicillin, which has its own side effects.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Why C says viral load 'doesn't predict healing after an extraction', but neither HIV-6 nor HIV-2 has a finding about viral load. The nearest support is the ADA line that the indications for extraction are the same as for any other patient.",
+        "suggestion": "Reword to 'A detectable virus isn't a reason to delay; the indications for extraction are the same as for anyone else', or cite a source on viral load."
+      }
+    ]
+  }
+]
