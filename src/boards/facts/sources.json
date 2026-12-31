@@ -12872,6 +12872,135 @@
     "url": "https://medlineplus.gov/genetics/condition/down-syndrome/",
     "kind": "html"
   },
+  "bl-crossreact-2021": {
+    "title": "β-Lactam Allergy and Cross-Reactivity: A Clinician’s Guide to Selecting an Alternative Antibiotic",
+    "org": "Journal of Asthma and Allergy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7822086/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7822086&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "ceph-sidechains-2019": {
+    "title": "Cephalosporins: A Focus on Side Chains and β-Lactam Cross-Reactivity",
+    "org": "Pharmacy: Journal of Pharmacy Education and Practice",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6789778/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6789778&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "dm-paxlovid": {
+    "title": "Paxlovid (nirmatrelvir tablets; ritonavir tablets), Pfizer",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8a99d6d6-fd9e-45bb-b1bf-48c7f761232a",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8a99d6d6-fd9e-45bb-b1bf-48c7f761232a.xml",
+    "kind": "spl",
+    "date": "2026-02-23"
+  },
+  "dm-lorazepam": {
+    "title": "Lorazepam tablets, Aurolife",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5b851f67-309d-4ef3-8b4b-ade8908256ea",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5b851f67-309d-4ef3-8b4b-ade8908256ea.xml",
+    "kind": "spl",
+    "date": "2026-12-02"
+  },
+  "covid-psychotropics-2023": {
+    "title": "Drug-Drug Interactions Between COVID-19 Treatments and Psychotropic Medications: An Updated Study",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786447/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10786447&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "postpartum-dental-2025": {
+    "title": "Oral health protection and restorative approaches in the puerperal period",
+    "org": "Journal of the Turkish German Gynecological Association",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11905181/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11905181&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "toxidromes-psych-2025": {
+    "title": "A Narrative Review on Toxidromes in the Psychiatric Population: Implications for Overdose Prevention",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12429776/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12429776&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "dm-simvastatin": {
+    "title": "Simvastatin tablets, Northstar",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0376351b-f1a0-43e5-a0b4-533072c49f39",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/0376351b-f1a0-43e5-a0b4-533072c49f39.xml",
+    "kind": "spl",
+    "date": "2026-12-21"
+  },
+  "medlineplus-rhabdo": {
+    "title": "Rhabdomyolysis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000473.htm",
+    "kind": "html"
+  },
+  "cpic-opioids-2021": {
+    "title": "Clinical Pharmacogenetics Implementation Consortium (CPIC) guideline for CYP2D6, OPRM1, and COMT genotype and select opioid therapy",
+    "org": "Clinical pharmacology and therapeutics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249478/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8249478&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "dm-sublocade": {
+    "title": "Sublocade (buprenorphine extended-release) injection",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6189fb21-9432-45f8-8481-0bfaf3ccde95",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/6189fb21-9432-45f8-8481-0bfaf3ccde95.xml",
+    "kind": "spl",
+    "date": "2026-07-28"
+  },
+  "dm-methadone-liquid": {
+    "title": "Methadone hydrochloride oral concentrate (CII), SpecGx LLC",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=14f7b1d8-344a-4eaa-a1bf-bc1a00c3ab58",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/14f7b1d8-344a-4eaa-a1bf-bc1a00c3ab58.xml",
+    "kind": "spl",
+    "date": "2026-07-29"
+  },
+  "ems-naloxone-ppv-2021": {
+    "title": "Evaluation of Basic Life Support First Responder Naloxone Administration Protocol Adherence",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604552/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8604552&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "overdose-sim-2026": {
+    "title": "Opioid Overdose Simulation in Medical Student Education",
+    "org": "Journal of Education & Teaching in Emergency Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12880882/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12880882&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "fda-510k": {
+    "title": "Premarket Notification 510(k)",
+    "org": "FDA",
+    "url": "https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/premarket-notification-510k",
+    "kind": "html"
+  },
+  "fda-is-it-approved": {
+    "title": "Is It Really ‘FDA Approved’?",
+    "org": "FDA",
+    "url": "https://www.fda.gov/consumers/consumer-updates/it-really-fda-approved",
+    "kind": "html"
+  },
+  "fda-off-label": {
+    "title": "Understanding Unapproved Use of Approved Drugs \"Off Label\"",
+    "org": "FDA",
+    "url": "https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/understanding-unapproved-use-approved-drugs-label",
+    "kind": "html",
+    "date": "2018-02-05"
+  },
   "endo-ian-injury-2007": {
     "title": "Damage to the inferior alveolar nerve as the result of root canal therapy (abstract)",
     "org": "Journal of the American Dental Association",
@@ -13247,5 +13376,140 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12323320&rettype=xml",
     "kind": "xml",
     "date": "2025"
+  },
+  "naocl-accident-scoping-2026": {
+    "title": "The Management and Prevention of Sodium Hypochlorite Accidents: A Scoping Review",
+    "org": "Iranian Endodontic Journal",
+    "citation": "Iran Endod J 2026;21(1):e36; PMC13824472",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13824472/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13824472&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "endo-flareup-2021": {
+    "title": "Endodontic postoperative flare-up: An update (abstract)",
+    "org": "Saudi Dent J",
+    "citation": "Saudi Dent J. 2021;33(7):386-394. PMID 34803278",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34803278/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34803278&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
+  "periapical-nonendo-2025": {
+    "title": "Periapical lesions: Assessment of clinical diagnostic accuracy and prevalence of nonendodontic lesions mimicking endodontic pathoses (abstract)",
+    "org": "Int Endod J",
+    "citation": "Int Endod J. 2025;58(10):1582-1593. PMID 40598469",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40598469/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40598469&retmode=xml",
+    "kind": "xml",
+    "date": "2025",
+    "note": "Quotes are from the abstract."
+  },
+  "nonendo-misdiagnosed-2014": {
+    "title": "Nonendodontic lesions misdiagnosed as apical periodontitis lesions: series of case reports and review of literature (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2014;40:16-27. PMID 24331985",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24331985/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24331985&retmode=xml",
+    "kind": "xml",
+    "date": "2014",
+    "note": "Quotes are from the abstract."
+  },
+  "barosinusitis-2017": {
+    "title": "Barosinusitis: Comprehensive review and proposed new classification system",
+    "org": "Allergy & Rhinology",
+    "citation": "Allergy Rhinol (Providence) 2017; PMC5662535",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5662535/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5662535&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "sinus-squeeze-statpearls": {
+    "title": "Sinus Squeeze (abstract)",
+    "org": "StatPearls",
+    "citation": "StatPearls. Archived chapter. PMID 29763210",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29763210/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29763210&retmode=xml",
+    "kind": "xml",
+    "date": "2025",
+    "note": "Quotes are from the abstract."
+  },
+  "apical-microsurgery-consensus-2025": {
+    "title": "Expert consensus on apical microsurgery",
+    "org": "International Journal of Oral Science",
+    "citation": "Int J Oral Sci 2025; PMC11693765",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11693765/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11693765&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "retreat-vs-surgery-2022": {
+    "title": "Comparison of Endodontic Failures between Nonsurgical Retreatment and Endodontic Surgery: Systematic Review and Meta-Analysis with Trial Sequential Analysis",
+    "org": "Medicina",
+    "citation": "Medicina (Kaunas) 2022; PMC9324533",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9324533/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9324533&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "sinus-tract-stoma-2026": {
+    "title": "How Reliably Does Stoma Position Identify the Offending Tooth? A Prospective Study of 100 Odontogenic Sinus Tracts (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2026;52(12):2071-2077. PMID 42498037",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42498037/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42498037&retmode=xml",
+    "kind": "xml",
+    "date": "2026",
+    "note": "Quotes are from the abstract."
+  },
+  "coach-knowledge-2021": {
+    "title": "Global status of knowledge for prevention and emergency management of traumatic dental injuries in sports persons and coaches: A systematic review (abstract)",
+    "org": "Dent Traumatol",
+    "citation": "Dent Traumatol. 2021;37:196-207. PMID 33220152",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33220152/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33220152&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
+  "teacher-lecture-2008": {
+    "title": "School teachers' knowledge of tooth avulsion and dental first aid before and after receiving information about avulsed teeth and replantation (abstract)",
+    "org": "Dent Traumatol",
+    "citation": "Dent Traumatol. 2008;24(1):43-9. PMID 18173664",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18173664/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18173664&retmode=xml",
+    "kind": "xml",
+    "date": "2008",
+    "note": "Quotes are from the abstract."
+  },
+  "odontogenic-sinusitis-ten-year-2021": {
+    "title": "Ten-year experience with multidisciplinary diagnosis and treatment of odontogenic sinusitis (abstract)",
+    "org": "J Laryngol Otol",
+    "citation": "J Laryngol Otol. 2021;135:987-992. PMID 34470684",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34470684/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34470684&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
+  "ecr-management-2018": {
+    "title": "External cervical resorption: part 2 - management (abstract)",
+    "org": "Int Endod J",
+    "citation": "Int Endod J. 2018;51:1224-1238. PMID 29737544",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29737544/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29737544&retmode=xml",
+    "kind": "xml",
+    "date": "2018",
+    "note": "Quotes are from the abstract."
+  },
+  "ecr-review-2021": {
+    "title": "External cervical resorption: Radiological diagnosis and literature (Review)",
+    "org": "Experimental and Therapeutic Medicine",
+    "citation": "Exp Ther Med 2021; PMC8353645",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8353645/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8353645&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
   }
 }

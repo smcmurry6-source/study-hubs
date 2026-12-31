@@ -1,0 +1,211 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0280",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0286",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option C is excluded only because tooth 3 is 'restorable'; the stem never says the patient wants to keep it, and extraction with sinus surgery is a real option when a patient prefers it. The key is still clearly best as the least invasive plan.",
+          "suggestion": "Optional: add 'and the patient wants to keep it' after 'restorable'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0282",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0278",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0284",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says a narrow pocket closing after canal treatment 'works when the pulp was dead and untreated'. A failing root canal with leftover infection can also drain through one narrow pocket and close after retreatment, so the line is too narrow. The last sentence (this canal is already well filled) still carries the argument.",
+          "suggestion": "Change to 'That is most likely when the pulp was dead and untreated, or the old filling was poor.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says CBCT 'often misses' a thin crack beside metal; EN-46 and EN-193 say it 'can miss' one.",
+          "suggestion": "Use 'can miss'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0277",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says a hypochlorite injury 'hurts at once' with no qualifier, while the evidence is case reports and EN-188 calls sudden pain the classic (not invariable) sign.",
+          "suggestion": "Change to 'A hypochlorite injury usually hurts at once.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0283",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0281",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0285",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation tells coaches how to replant but not when to hold back. In contact sports a player with a knocked-out tooth may also be dazed or unconscious, and a loose tooth is then an airway risk.",
+          "suggestion": "Optional: add 'only if the player is awake and alert; otherwise keep the tooth in milk' to the last sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0279",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0289",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation names 38% as the tempting answer, but 51% (applying 0.86 to the percentage itself) is at least as likely an error and is only covered in its why line.",
+          "suggestion": "Optional: mention both slips in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0288",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem mentions 'the parent' without having introduced a child or an age.",
+          "suggestion": "Open with an age, for example 'An 8-year-old's tooth 8 has a dead pulp and an open root tip.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0287",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option D commits to 'a repair of the root', while its why line says the scan decides whether the root can be repaired. The small, reachable-looking lesion makes repair the likely plan, so the key stands.",
+          "suggestion": "Optional: word D as 'for a CBCT scan and, if possible, a repair'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

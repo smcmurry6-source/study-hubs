@@ -1,0 +1,15 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The memory cue covers a growing root and a complete root over 7 mm, but not a complete root driven in less than 3 mm (left to come down) or 3 to 7 mm. A student could take it as the whole rule.","suggestion":"Add to the explanation: 'A complete root driven in less than 3 mm may be left to come down first.'"}]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"Option D says the pain 'came on in seconds' but not seconds after what. The student must assume it happened during the rinsing.","suggestion":"Reword D: 'Sharp pain within seconds of a rinse, while the tooth was still numb'. If that makes the key stand out, keep the wording and state the link in D's why line."},
+  {"check":"rationale","severity":"low","detail":"Why line C says a dark area shows that 'infection had already reached the bone'. A periapical radiolucency shows bone loss from inflammation caused by the canal infection, not necessarily infection in the bone.","suggestion":"Say 'A dark area shows the canal infection had already caused bone loss at the root tip.'"}]},
+ {"id":"R03","verdict":"pass","issues":[
+  {"check":"citation","severity":"low","detail":"The stem asks what 'would save the most teeth', but EN-194's conditions say the training studies measured knowledge, not teeth saved. The key still holds, because EN-119 names immediate replantation at the site as the best treatment.","suggestion":"Optionally ask 'Which is most likely to help the teeth survive?'"},
+  {"check":"rationale","severity":"low","detail":"The feedback teaches coaches to replant but leaves out the basic safety steps: permanent teeth only, hold by the crown, rinse if dirty, then go to a dentist at once. Why line D mentions only the dentist visit.","suggestion":"Add one sentence: 'Hold it by the crown, rinse it gently if dirty, put it back, and go straight to a dentist.'"}]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The explanation says flatly that minocycline is the drug that darkens the crown and that calcium hydroxide does not stain. EN-157 notes the darkening evidence is one case and a small test on extracted teeth. The teaching is the accepted one, so the key is not affected.","suggestion":"No change needed; if edited, 'is the one known to darken the crown' is enough."}]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"citation","severity":"low","detail":"The explanation and memory cue tell the dentist to recheck the patient daily. That is sensible advice, but nothing in the printed EN-188 record or its quotes states it.","suggestion":"Add a supporting quote to the record, or say 'recheck the patient closely'."},
+  {"check":"rationale","severity":"low","detail":"The follow-up steps leave out the gentle saline rinse that EN-188 lists between letting the canal bleed and using cold packs.","suggestion":"Add 'rinse gently with saline' before the cold packs."}]}
+]

@@ -218,7 +218,8 @@ and move answers off the middle of its number scales.
   *December 30, 2026 (QB-08-02).* [Fourteen added, two repeats retired](reports/QB-08.md#qb-08-02): 77 of 149.
   *December 30, 2026 (QB-08-03).* [Fourteen added](reports/QB-08.md#qb-08-03): 91 of 149.
   *December 31, 2026 (QB-08-04).* [Thirteen added, one draft dropped](reports/QB-08.md#qb-08-04): 104 of 149.
-  *December 31, 2026 (QB-08-05).* [Fourteen added](reports/QB-08.md#qb-08-05): 118 of 149. **Next: QB-08-06**, [from here](reports/QB-08.md#for-the-next-session-qb-08-06).
+  *December 31, 2026 (QB-08-05).* [Fourteen added](reports/QB-08.md#qb-08-05): 118 of 149.
+  *December 31, 2026 (QB-08-06).* [Fourteen added](reports/QB-08.md#qb-08-06): 132 of 149. **Next: QB-08-07**, [from here](reports/QB-08.md#for-the-next-session-qb-08-07).
 - [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
 
@@ -247,7 +248,7 @@ questions"). Nothing stops at 2,000.
 
 - [ ] **QB-15 · Endodontics (+93).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
   prognosis, retreatment and referral. Include visual evidence and uncertainty about restorability.
-  *December 31, 2026 (QB-15-01 to QB-15-06).* [Seventy added](reports/QB-15.md), one with an image: 128 of 151. **Next in this chain: QB-15-07**, [from here](reports/QB-15.md#for-the-next-session-qb-15-07).
+  *December 31, 2026 (QB-15-01 to QB-15-07).* [Eighty-three added](reports/QB-15.md), one with an image: 141 of 151. **Next in this chain: QB-15-08**, [from here](reports/QB-15.md#for-the-next-session-qb-15-08).
 - [ ] **QB-16 · Prosthodontics (+73).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
   materials, lab communication (CC56), failures and patient preferences.
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or

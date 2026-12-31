@@ -1,0 +1,36 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "\"A hollow just above the gumline\" is unclear on an upper tooth: it can mean under the gum (toward the root) or on the visible crown. The explanation and memory cue say \"at the gumline\", and why C calls it \"missing root\", which does not fit a hollow on the crown side of a normal gum margin.",
+    "suggestion": "Write \"a hollow just under the edge of the gum\" in the stem and match it in the explanation and cue."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the longest option and the only one that gathers more information first; the other three go straight to treatment.",
+    "suggestion": "Trim D: \"To an endodontist, for a CBCT scan and a repair of the root.\""
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "\"But then the pink would come from inside, with no hollow to probe\" is stated as absolute; internal resorption that has perforated can be probed.",
+    "suggestion": "Say \"usually with no hollow to probe at the gumline.\""
+   }
+  ]
+ }
+]
