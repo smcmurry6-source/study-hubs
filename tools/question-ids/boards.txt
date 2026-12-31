@@ -2504,6 +2504,18 @@ b-oper-0240
 b-oper-0241
 b-oper-0242
 b-oper-0243
+b-oper-0244
+b-oper-0245
+b-oper-0246
+b-oper-0247
+b-oper-0248
+b-oper-0249
+b-oper-0250 retired
+b-oper-0251
+b-oper-0252
+b-oper-0253
+b-oper-0254
+b-oper-0255
 b-micro-0189
 b-micro-0190
 b-micro-0191
@@ -2531,3 +2543,13 @@ b-prof-0248
 b-prof-0249
 b-prof-0253
 b-prof-0257
+b-prof-0261
+b-prof-0263
+b-prof-0266
+b-prof-0260
+b-prof-0264
+b-prof-0267
+b-prof-0258
+b-prof-0259
+b-prof-0262
+b-prof-0265

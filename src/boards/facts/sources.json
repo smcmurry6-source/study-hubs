@@ -16758,6 +16758,46 @@
     "kind": "xml",
     "date": "1999"
   },
+  "aaos-tos": {
+    "title": "Thoracic Outlet Syndrome",
+    "org": "AAOS OrthoInfo",
+    "url": "https://orthoinfo.aaos.org/en/diseases--conditions/thoracic-outlet-syndrome/",
+    "kind": "html",
+    "date": "2023-04-12",
+    "citation": "AAOS OrthoInfo, Thoracic Outlet Syndrome"
+  },
+  "apa-countertransference": {
+    "title": "Countertransference",
+    "org": "APA Dictionary of Psychology",
+    "url": "https://dictionary.apa.org/countertransference",
+    "kind": "html",
+    "date": "2018-04-19",
+    "citation": "APA Dictionary of Psychology, Countertransference"
+  },
+  "ama-safety-86": {
+    "title": "Promoting Patient Safety",
+    "org": "AMA Code of Medical Ethics, Opinion 8.6",
+    "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/promoting-patient-safety",
+    "kind": "html",
+    "date": "2024-10-29",
+    "citation": "AMA Code of Medical Ethics, Opinion 8.6, Promoting Patient Safety"
+  },
+  "doj-mobility-care": {
+    "title": "Access to Medical Care for Individuals with Mobility Disabilities",
+    "org": "US DOJ and HHS",
+    "url": "https://www.ada.gov/resources/medical-care-mobility/",
+    "kind": "html",
+    "date": "2020-06-26",
+    "citation": "US DOJ and HHS, Access to Medical Care for Individuals with Mobility Disabilities"
+  },
+  "dea-loss-76": {
+    "title": "21 CFR 1301.76, Other security controls for practitioners",
+    "org": "DEA via Cornell LII",
+    "url": "https://www.law.cornell.edu/cfr/text/21/1301.76",
+    "kind": "html",
+    "date": "2023-06-22",
+    "citation": "DEA via Cornell LII, 21 CFR 1301.76, Other security controls for practitioners"
+  },
   "osha-laser-eyewear-1926-102": {
     "title": "Eye and face protection, 29 CFR 1926.102",
     "org": "OSHA (Code of Federal Regulations)",
