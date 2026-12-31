@@ -8801,11 +8801,16 @@
   },
   {
    "id": "RPD-27",
-   "status": "partial",
+   "status": "verified",
    "risk": "medium",
    "claim": "When a tooth that will support a removable partial denture needs a crown, the partial denture is designed first. The tooth preparation has to leave room for the rest and other parts, and the crown is shaped to the planned path of placement, with its rest seat, guide plane and clasp undercut built in. The framework impression comes after the crown is in place. Fitting a new crown to an existing partial denture is possible but complex.",
-   "conditions": "Partial: from two abstracts (1994 and 2023). Neither says that the framework impression follows the crown, so don't key that order on this record until a source states it (b-pros-0243 was dropped for this, 2026-12-31).",
+   "conditions": "From three abstracts (1993, 1994 and 2023). The 1993 paper gives the order: the crown first, then a new partial denture fit to its contours. It says \"ideally\": when a good partial denture already exists, a crown can be made to fit it.",
    "cites": [
+    {
+     "src": "rpd-crown-existing-1993",
+     "loc": "Abstract",
+     "quote": "Ideally, a surveyed crown is made for the individual tooth, which is later followed by a new removable partial denture fit to the contours of the crown"
+    },
     {
      "src": "rpd-abutment-crowns-1994",
      "loc": "Abstract",
@@ -8831,7 +8836,10 @@
     "pros"
    ],
    "topic": "abutment-crown-sequence",
-   "recorded": "2026-12-31"
+   "recorded": "2026-12-31",
+   "errata": [
+    "2026-12-31: was partial, because no source gave the order. The 1993 paper does (QB-16-03)."
+   ]
   },
   {
    "id": "OCC-28",
@@ -8938,6 +8946,376 @@
     "pros"
    ],
    "topic": "metamerism-zirconia",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TPR-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Crown lengthening can open the furcation of a molar. In a study of 26 lower molars that had it, 10 (38.5%) showed furcation involvement on radiographs 5 years later, against none of 24 crowned molars that had no surgery. The risk was very high when the work came within 4 mm of the furcation. A tooth at raised risk of furcation involvement, or with too little root for its crown, is a reason not to do it.",
+   "conditions": "One small study of lower molars, read as an abstract, which does not say exactly where the 4 mm is measured from: use a furcation so close to the bone that either reading gives the same answer. The list of reasons not to do it is from a 2012 review.",
+   "cites": [
+    {
+     "src": "crown-lengthening-furcation-2003",
+     "loc": "Abstract",
+     "quote": "Of the 26 test teeth, 10 teeth (38.5%) were found to have radiographic evidence of furcation involvement, whereas none of the control teeth developed furcation invasions"
+    },
+    {
+     "src": "crown-lengthening-furcation-2003",
+     "loc": "Abstract",
+     "quote": "A critical distance from the furcation (CDF) of 4 mm was established as a landmark under which, if surgery was performed on mandibular molars, chances of furcation involvement in the future were very high"
+    },
+    {
+     "src": "biologic-width-2012",
+     "loc": "Contraindications for surgical crown lengthening",
+     "quote": "Tooth with inadequate crown root ratio (ideally 2:1 ratio is preferred)"
+    },
+    {
+     "src": "biologic-width-2012",
+     "loc": "Contraindications for surgical crown lengthening",
+     "quote": "Tooth with increased risk of furcation involvement"
+    }
+   ],
+   "see": [
+    "TPR-14",
+    "TPR-16"
+   ],
+   "units": [
+    "pros",
+    "perio"
+   ],
+   "topic": "crown-lengthening-furcation",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-21",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For one missing tooth, the condition of the neighboring teeth weighs heavily in choosing between an implant crown and a bridge. A systematic review found similar failure rates and similar long-term costs for the two. What favors the implant is keeping healthy neighbors uncut, so that advantage goes away when both neighbors need crowns anyway.",
+   "conditions": "The last clause is our inference from the review: it says that leaving healthy neighbors unprepared favors the implant, and that the state of the neighbors sets how complex treatment is. Read as an abstract.",
+   "cites": [
+    {
+     "src": "implant-vs-bridge-economics-2012",
+     "loc": "Abstract",
+     "quote": "Failure rates reported with single implant crowns and FDPs on teeth were similar"
+    },
+    {
+     "src": "implant-vs-bridge-economics-2012",
+     "loc": "Abstract",
+     "quote": "The conditions of neighboring teeth and of the alveolar ridge defined the complexity (costs) of the treatment"
+    },
+    {
+     "src": "implant-vs-bridge-economics-2012",
+     "loc": "Abstract",
+     "quote": "The utility for the patient to keep healthy adjacent teeth unprepared makes the implant crown more economic"
+    }
+   ],
+   "see": [
+    "TPR-2",
+    "PDX-16"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "bridge-when-neighbors-need-crowns",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TPR-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A full-crown preparation should have 10 to 20 degrees of total convergence, walls at least 4 mm tall on molars and 3 mm on other teeth, and a height at least 0.4 of its width. When these are missing, add grooves or boxes, preferably on the mesial and distal (proximal) surfaces. In the laboratory, proximal grooves made a 3 mm molar preparation resist tipping better, and making the lower part of the walls more parallel helped more. Grooves cut with the same 20-degree taper as the walls did not help.",
+   "conditions": "The guideline is a 2001 review, read as an abstract. The two laboratory studies used metal crowns on over-tapered dies (20 and 22 degrees). Do not offer more parallel walls beside grooves as a wrong answer. Bonded ceramic is a different question.",
+   "cites": [
+    {
+     "src": "complete-crown-preps-2001",
+     "loc": "Abstract",
+     "quote": "10 to 20 degrees of total occlusal convergence, a minimal occlusocervical dimension of 4 mm for molars and 3 mm for other teeth, and an occlusocervical-to-faciolingual dimension ratio of 0.4 or greater"
+    },
+    {
+     "src": "complete-crown-preps-2001",
+     "loc": "Abstract",
+     "quote": "the teeth should be modified with auxiliary resistance features such as axial grooves or boxes, preferably on proximal surfaces"
+    },
+    {
+     "src": "short-molar-resistance-2011",
+     "loc": "Abstract",
+     "quote": "Both were effective in increasing the resistance form of the original shape"
+    },
+    {
+     "src": "auxiliary-features-2004",
+     "loc": "Abstract",
+     "quote": "was not effective when these retentive features possessed the same 20-degree TOC as the prepared axial walls"
+    }
+   ],
+   "see": [
+    "TPR-6",
+    "TPR-7"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "short-molar-proximal-grooves",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-34",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Complete dentures made too tall (an increased occlusal vertical dimension) can cause discomfort, tired muscles and instability, and some patients stop wearing them.",
+   "conditions": "Which part of the mouth is sore is not described: soreness all over the ridge is standard teaching. Give the measured rest space in the question so that the answer does not rest on the soreness alone.",
+   "cites": [
+    {
+     "src": "denture-ovd-2011",
+     "loc": "Abstract",
+     "quote": "an increased occlusal vertical dimension may lead to discomfort and a decision not to wear the complete dentures"
+    },
+    {
+     "src": "vd-review-2025",
+     "loc": "Introduction",
+     "quote": "excessive VD may cause muscle fatigue, speech difficulties, bone resorption, and prosthetic instability"
+    }
+   ],
+   "see": [
+    "CDN-9",
+    "CDN-12"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "denture-too-tall-discomfort",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-35",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Copying a familiar denture means keeping its good features (outer shape, tooth position) and correcting its faults, such as poor fit and worn teeth. Older people, who adapt less easily to a new denture, may accept such a set more readily. In a case report of a patient with moderate dementia, the old dentures were first corrected for fit and bite and then copied, and the new set appeared easier to accept.",
+   "conditions": "Low-certainty evidence: technique papers, a narrative review and one case report in dementia. A trial of 20 patients without dementia found similar satisfaction with copied and new-shape dentures and about half as many sore spots with copies. Key it as the plan most likely to be accepted, not as proven better.",
+   "cites": [
+    {
+     "src": "copy-denture-technique-2014",
+     "loc": "Abstract",
+     "quote": "The aim is to replicate the good features of an otherwise successful prosthesis that now requires replacement and to alter the poor features"
+    },
+    {
+     "src": "copy-denture-critique-1994",
+     "loc": "Abstract",
+     "quote": "By maintaining, or slightly modifying these aspects to overcome faults that have developed, patients should find it easier to accept and learn to use their new dentures"
+    },
+    {
+     "src": "edentate-elders-2014",
+     "loc": "Abstract",
+     "quote": "Duplication techniques reduce the adaptation of replacement dentures"
+    },
+    {
+     "src": "copy-denture-dementia-2021",
+     "loc": "Abstract",
+     "quote": "the acceptance of new dentures appeared to be easier since the new dentures copied the morphology of the familiar dentures digitally"
+    }
+   ],
+   "see": [
+    "CDN-32"
+   ],
+   "units": [
+    "pros",
+    "medcx"
+   ],
+   "topic": "copy-denture-dementia",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-31",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When two adjacent front teeth are missing and there is no room for two implants, one implant can carry a two-unit crown with the second tooth cantilevered from it. Reviews of the esthetic zone found implant survival of about 97% with this design and about 98% with two implants, a difference that was not significant, over about 3 years.",
+   "conditions": "Front teeth only: one of these reviews calls the same design unwise for back teeth because of technical complications, and other authors disagree. The direct comparisons had five patients in each group.",
+   "cites": [
+    {
+     "src": "implant-cantilever-esthetic-2023",
+     "loc": "Abstract",
+     "quote": "Meta-analyses of implant survival rates were 96.9% (mean follow-up 3.4 ± 1.4 years) for the implant-cantilever treatment and 97.6% (mean follow-up 3.0 ± 1.8 years) for the adjacent implants treatment"
+    },
+    {
+     "src": "implant-cantilever-esthetic-2017",
+     "loc": "Abstract",
+     "quote": "can be a viable alternative to the placement of two adjacent single implant crowns in the aesthetic zone"
+    },
+    {
+     "src": "implant-cantilever-esthetic-2017",
+     "loc": "Abstract",
+     "quote": "placement of two-unit cantilever crowns in the posterior region can be considered unwise"
+    }
+   ],
+   "see": [
+    "IMP-6",
+    "PDX-17"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "two-missing-teeth-one-implant",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-22",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A nursing home that takes Medicare or Medicaid must refer a resident with a lost or damaged denture for dental services within 3 days. If it does not, it must document what it did to make sure the resident could still eat and drink, and why the referral was late. The home must have a policy saying when loss or damage is its responsibility, and may not charge the resident in those cases. It must also help with appointments and transportation if necessary or requested.",
+   "conditions": "Federal rule for skilled nursing facilities and nursing facilities (paragraphs (a)(5) and (b)(3)). It sets the time to refer, not the time to a new denture, and does not make the home pay in every case. State rules may add more.",
+   "cites": [
+    {
+     "src": "cfr-42-483-55",
+     "loc": "(a)(5) and (b)(3)",
+     "quote": "Must promptly, within 3 days, refer residents with lost or damaged dentures for dental services"
+    },
+    {
+     "src": "cfr-42-483-55",
+     "loc": "(a)(5) and (b)(3)",
+     "quote": "the facility must provide documentation of what they did to ensure the resident could still eat and drink adequately while awaiting dental services"
+    },
+    {
+     "src": "cfr-42-483-55",
+     "loc": "(a)(3) and (b)(4)",
+     "quote": "Must have a policy identifying those circumstances when the loss or damage of dentures is the facility's responsibility"
+    }
+   ],
+   "see": [
+    "CDN-28"
+   ],
+   "units": [
+    "pros",
+    "prof",
+    "pubh"
+   ],
+   "topic": "nursing-home-lost-denture",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-23",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Before upper jaw cancer surgery (maxillectomy), the dentist takes impressions so that a surgical obturator can be made and placed during the operation. It closes the opening into the nose and restores speech and swallowing within days. Patients given one at surgery returned to normal function faster than those given only a dressing. The final obturator is made about 3 to 4 months after surgery, once healing is complete. Remaining teeth help to hold and support the plate.",
+   "conditions": "Small retrospective series and expert descriptions, no trials. Surgery can turn out larger than planned, so the plate is adjusted in the operating room. That remaining teeth help to hold the plate is standard teaching, not quoted here.",
+   "cites": [
+    {
+     "src": "maxillectomy-prosthetics-1979",
+     "loc": "Abstract",
+     "quote": "preoperative dental impressions should be obtained, and clear communication should be established between the surgeon and the prosthodontist"
+    },
+    {
+     "src": "obturator-immediate-vs-delayed-1996",
+     "loc": "Abstract",
+     "quote": "the prosthesis group progressed more quickly and had a more rapid return to normal function"
+    },
+    {
+     "src": "obturator-immediate-2018",
+     "loc": "Introduction",
+     "quote": "The surgical obturator is the first prosthesis that is inserted at the time of surgery"
+    },
+    {
+     "src": "obturator-immediate-2018",
+     "loc": "Introduction",
+     "quote": "A definitive obturator is started approximately three to four months after surgery, when healing is complete"
+    },
+    {
+     "src": "obturator-immediate-2018",
+     "loc": "Discussion",
+     "quote": "Immediate obturators are fabricated on a pre-operative cast and they are periodically readapted to adjust the tissue changes during the healing period of the defect"
+    }
+   ],
+   "see": [],
+   "units": [
+    "pros",
+    "oms",
+    "opath"
+   ],
+   "topic": "surgical-obturator-timing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-32",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A later dentist needs to know which implant a patient has. Screw types and tightening torques differ between systems, and when nobody knows the system, maintenance is difficult and parts can be damaged. The FDA tells patients to ask for the brand and model of their implant system and keep it for their records. A patient implant card lists at least the device name, model, batch or serial number and manufacturer.",
+   "conditions": "The card is required in Australia and the European Union, not in the United States. The FDA text is advice to patients, not a rule for dentists.",
+   "cites": [
+    {
+     "src": "fda-dental-implants",
+     "loc": "Before choosing dental implants",
+     "quote": "Ask your dental provider what brand and model of dental implant system is being used and keep this information for your records"
+    },
+    {
+     "src": "implant-registry-anz-2026",
+     "loc": "Discussion",
+     "quote": "the precise type of implant and prosthetic devices (with varying screw types and insertion torques) are not known to the patient or to the new practitioner so implant maintenance is difficult"
+    },
+    {
+     "src": "implant-registry-anz-2026",
+     "loc": "Discussion",
+     "quote": "the name of the device, the model of the device, the batch code, lot number or serial number of the device"
+    }
+   ],
+   "see": [
+    "IMP-24",
+    "IMP-20"
+   ],
+   "units": [
+    "pros",
+    "prof"
+   ],
+   "topic": "implant-identity-record",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-33",
+   "status": "verified",
+   "risk": "high",
+   "claim": "People who take an SSRI antidepressant have had more implant failures in cohort studies: pooled from six retrospective studies, 5.6% to 19.6% of users had a failure against 1.9% to 8.0% of nonusers, a relative risk of about 2.4. Retrospective cohorts cannot show that the drug is the cause. At least one did not control well for other risk factors, and some later cohorts found no clear link. The review advises telling patients about it during consent. Sertraline should be tapered rather than stopped suddenly, because stopping it can cause a discontinuation syndrome.",
+   "conditions": "No trial has tested stopping an SSRI before an implant, and no source here advises it. The prescriber decides about the drug. Adjusted estimates in the 2022 cohort were too imprecise to rule a link in or out.",
+   "cites": [
+    {
+     "src": "ssri-implants-ma-2023",
+     "loc": "Abstract",
+     "quote": "The search yielded a total of 6 eligible studies, all retrospective cohorts"
+    },
+    {
+     "src": "ssri-implants-ma-2023",
+     "loc": "Abstract",
+     "quote": "at both the patient level (5.6%-19.6% vs 1.9%-8.0%)"
+    },
+    {
+     "src": "ssri-implants-ma-2023",
+     "loc": "Abstract",
+     "quote": "Providers should be aware of this association and educate patients on the risk of implant therapy when obtaining informed consent"
+    },
+    {
+     "src": "drugs-implants-cohort-2022",
+     "loc": "Discussion",
+     "quote": "even though the effect of important risk factors was not adequately controlled between the two groups"
+    },
+    {
+     "src": "drugs-implants-cohort-2022",
+     "loc": "Conclusion",
+     "quote": "The use of PPIs, SSRIs, and antihypertensive medications appeared to have no influence on implant survival"
+    },
+    {
+     "src": "dm-zoloft",
+     "loc": "Section 5.5",
+     "quote": "A gradual reduction in dosage rather than abrupt cessation is recommended whenever possible"
+    }
+   ],
+   "see": [
+    "IMP-17"
+   ],
+   "units": [
+    "pros",
+    "pharm",
+    "pubh"
+   ],
+   "topic": "ssri-and-implant-failure",
    "recorded": "2026-12-31"
   }
  ]
