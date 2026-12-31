@@ -13820,5 +13820,199 @@
     "kind": "html",
     "date": "2026-10-28",
     "citation": "National Institute for Occupational Safety and Health, Hierarchy of Controls"
+  },
+  "aga-ida-review-2020": {
+    "title": "AGA Technical Review on Gastrointestinal Evaluation of Iron Deficiency Anemia",
+    "org": "Gastroenterology (American Gastroenterological Association)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10824166/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10824166&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "medlineplus-col1a1": {
+    "title": "COL1A1 gene",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/gene/col1a1/",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "oi-genetics-2024": {
+    "title": "Update on the Genetics of Osteogenesis Imperfecta",
+    "org": "Calcified Tissue International",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11607015/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11607015&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "medlineplus-cf": {
+    "title": "Cystic fibrosis",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/cystic-fibrosis/",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "turner-guideline-2024": {
+    "title": "Clinical practice guidelines for the care of girls and women with Turner syndrome",
+    "org": "European Journal of Endocrinology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11759048/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11759048&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "medlineplus-turner": {
+    "title": "Turner syndrome",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/turner-syndrome/",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "medlineplus-coarctation": {
+    "title": "Coarctation of the aorta",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000191.htm",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "medlineplus-cfm": {
+    "title": "Craniofacial microsomia",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/craniofacial-microsomia/",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "medlineplus-xscid": {
+    "title": "X-linked severe combined immunodeficiency",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/x-linked-severe-combined-immunodeficiency/",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "dm-rotateq": {
+    "title": "RotaTeq (rotavirus vaccine, live, oral, pentavalent) solution",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=aaf3b24e-85fd-43ee-b657-2ee4df312ec3",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/aaf3b24e-85fd-43ee-b657-2ee4df312ec3.xml",
+    "kind": "spl",
+    "date": "2026-06-01"
+  },
+  "medlineplus-vaccines": {
+    "title": "Vaccines - immunizations",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/002024.htm",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "cf-cross-infection-2018": {
+    "title": "Risk of Bacterial Transmission in Bronchiectasis Outpatient Clinics",
+    "org": "Current Pulmonology Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6096922/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6096922&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "cf-ipc-debate-2020": {
+    "title": "Pro con debates in clinical medicine infection prevention and control in cystic fibrosis: One size fits all?",
+    "org": "Paediatric Respiratory Reviews",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7297174/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7297174&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "fda-accelerated-approval": {
+    "title": "Accelerated Approval",
+    "org": "Food and Drug Administration",
+    "url": "https://www.fda.gov/patients/fast-track-breakthrough-therapy-accelerated-approval-priority-review/accelerated-approval",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "congenital-syphilis-2023": {
+    "title": "Congenital Syphilis: An Illustrative Review",
+    "org": "Children",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10453258/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10453258&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "medlineplus-congenital-syphilis": {
+    "title": "Congenital syphilis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/001344.htm",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "medlineplus-waardenburg": {
+    "title": "Waardenburg syndrome",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/waardenburg-syndrome/",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "medlineplus-achondroplasia": {
+    "title": "Achondroplasia",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/achondroplasia/",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "achondroplasia-review-2019": {
+    "title": "Achondroplasia: a comprehensive clinical review",
+    "org": "Orphanet Journal of Rare Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6318916/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6318916&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "medlineplus-central-apnea": {
+    "title": "Central sleep apnea",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003997.htm",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "src-update-2023": {
+    "title": "Renal Disease and Systemic Sclerosis: an Update on Scleroderma Renal Crisis",
+    "org": "Clinical Reviews in Allergy & Immunology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10167155/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10167155&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "ssc-french-2021": {
+    "title": "French recommendations for the management of systemic sclerosis",
+    "org": "Orphanet Journal of Rare Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8310704/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8310704&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "condyle-children-2024": {
+    "title": "Management of Pediatric Mandibular Condyle Fractures: A Literature Review",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11594661/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11594661&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "aasld-hbv-2018": {
+    "title": "Update on Prevention, Diagnosis, and Treatment of Chronic Hepatitis B: AASLD 2018 Hepatitis B Guidance",
+    "org": "Hepatology (American Association for the Study of Liver Diseases)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5975958/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5975958&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "medlineplus-fbn1": {
+    "title": "FBN1 gene",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/gene/fbn1/",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "medlineplus-hiv-topic": {
+    "title": "HIV",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/hiv.html",
+    "kind": "html",
+    "date": "2026-12-31"
   }
 }

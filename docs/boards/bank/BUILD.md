@@ -229,7 +229,7 @@ questions"). Nothing stops at 2,000.
 
 ### Foundations and evidence
 
-- [ ] **QB-10 · General pathology (+90).** Genetic and developmental disease, host defense, cancer biology (1.6) and
+- [x] **QB-10 · General pathology (+90).** Genetic and developmental disease, host defense, cancer biology (1.6) and
   blood chemistry (2.1). The bank already has more plain pathology than the exam, so check FK6 coverage in other units first.
   - [x] 2026-12-30 · [QB-10-01](reports/QB-10.md). Thirteen added, one of them FK6. Now 52/129 standalones.
   - [x] 2026-12-30 · [QB-10-02](reports/QB-10.md#qb-10-02). Thirteen added, one of them FK6. Now 65/129 standalones.
@@ -237,11 +237,12 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-10-04](reports/QB-10.md#qb-10-04). Thirteen added, none of them FK6. Now 91/129 standalones.
   - [x] 2026-12-31 · [QB-10-05](reports/QB-10.md#qb-10-05). Thirteen added, none of them FK6. Now 104/129 standalones.
   - [x] 2026-12-31 · [QB-10-06](reports/QB-10.md#qb-10-06). Twelve added, none of them FK6, and one dropped. Now 116/129 standalones.
-    QB-10-07 starts at `b-gpath-0232`, [from here](reports/QB-10.md#for-the-next-session-qb-10-07).
+  - [x] 2026-12-31 · [QB-10-07](reports/QB-10.md#qb-10-07). Thirteen added, none of them FK6. Now 129/129 standalones. Done.
 - [ ] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
 - [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
   fluids and pressure change (2.2). Separate the two units.
+    QB-21-01 is anatomy, from `b-anat-0202`, [from here](reports/QB-10.md#for-the-next-session-qb-21-01).
 - [ ] **QB-22 · Research (+8).** Health informatics (10.4), searching (10.3) and misleading charts. Other research decisions (FK10) are written in clinical units,
   where the evidence is about a treatment. Verify all calculations.
 

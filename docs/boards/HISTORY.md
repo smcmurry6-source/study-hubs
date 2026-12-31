@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Endodontics, eighth and last batch (QB-15-08)
 
-Ten new endodontics questions, 2,137 in all, which takes endodontics to its goal of 151: a loosened tooth whose cold response comes back, braces on a root-filled tooth, a bulge growing inside a canal, a fungus ball around old filling material, what loupes add, a talon cusp ground down over months, bare bone from a dam clamp, a post removed too hot, air or allergy, and a 94% that belongs to another surgeon's method.
+Ten new endodontics questions, 2,150 in all, which takes endodontics to its goal of 151: a loosened tooth whose cold response comes back, braces on a root-filled tooth, a bulge growing inside a canal, a fungus ball around old filling material, what loupes add, a talon cusp ground down over months, bare bone from a dam clamp, a post removed too hot, air or allergy, and a 94% that belongs to another surgeon's method.
 No key was wrong. An eleventh, on why a file broke, was dropped because a second answer could be defended. The audit found six to rewrite. 4 helpers. It also fixed a Crown Harbor bug that let a fifth question in a row come from one unit. Next in this chain is QB-16-01, prosthodontics. [Report](bank/reports/QB-15.md#qb-15-08).
+
+### 2026-12-31 · General pathology, seventh and last batch (QB-10-07)
+
+Thirteen new general pathology questions, 2,140 in all, which finishes general pathology at 129: hepatitis B results before rituximab, iron deficiency in an older man, a sister's chance of carrying cystic fibrosis, Turner syndrome, a vaccine that is unsafe for a baby without working immunity, two cystic fibrosis patients on one morning, syphilis before birth, and a kidney crisis in scleroderma.
+No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 5 helpers. Next in this chain is QB-21-01, anatomy. [Report](bank/reports/QB-10.md#qb-10-07).
 
 ### 2026-12-31 · Professionalism, third batch (QB-13-03)
 

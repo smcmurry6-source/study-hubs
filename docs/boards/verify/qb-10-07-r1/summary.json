@@ -1,0 +1,399 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0241",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and why A say teeth in osteogenesis imperfecta are 'discolored and brittle'. The statement is true (dentinogenesis imperfecta), but the cited records (GGD-31, GEN-8) support only brittle teeth, blue sclerae and hearing loss, not discoloration.",
+          "suggestion": "Cite a record that covers the blue-gray or yellow-brown teeth of dentinogenesis imperfecta, or say only 'brittle'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and the why for D say osteogenesis imperfecta makes teeth 'discolored and brittle'. The cited facts (GEN-8, GGD-31) support 'brittle' and blue sclerae but not 'discolored'. The statement is true (dentinogenesis imperfecta), only uncited.",
+          "suggestion": "Cite a dentinogenesis imperfecta fact, or say only 'brittle'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Blue whites of the eyes' (option D) reads awkwardly, and students will meet the finding as 'blue sclerae' on the exam.",
+          "suggestion": "Use 'Blue sclerae (whites of the eyes)', or put the term in the why line."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0237",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says 'small bump of skin in front of the left ear', but the explanation and why D call it a skin tag. A 'bump' could also be read as a cyst, scar or other acquired lesion, which weakens D as proof of a prenatal origin.",
+          "suggestion": "In the box write 'Small, soft skin tag in front of the left ear' and make option D 'The skin tag in front of his ear'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that is not a jaw finding, so it stands out as the odd one.",
+          "suggestion": "Optional: replace B or C with another non-jaw finding that does not date the problem, such as the scar on his chin."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem says the jaw formed this way before birth, and options A, B and C are all features of the jaw asymmetry itself, so D is the odd one out as the only finding outside the jaw. A test-wise student could pick it without knowing the shared first- and second-arch origin.",
+          "suggestion": "Optional: ask which finding best separates a condition present from birth from the effect of the fall."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "An isolated skin tag in front of the ear also occurs in otherwise healthy children. The explanation rightly says it 'points to' craniofacial microsomia, but the stem's 'best shows' and the why for D sound more certain.",
+          "suggestion": "Change 'best shows' to 'best suggests'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "GIM-28 supports the key, but no cited record supports why B (HIV is not spread by air or by sitting nearby).",
+          "suggestion": "Add a record on HIV transmission."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0232",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The key is right, but the follow-up advice is incomplete on the safety point the item teaches. It gives the next steps as a repeat test and an HBV DNA level, then only asks that the rheumatologist has seen the result. The cited label (GIM-22) says to consult a physician who manages hepatitis B when anti-HBc is positive, and hepatology guidance advises preventive antiviral medicine for anti-HBc-positive patients starting an anti-CD20 drug even when HBsAg is negative. With the cue 'check for hidden hepatitis B', a student could conclude that an undetectable DNA level makes rituximab safe.",
+          "suggestion": "Replace the rheumatologist sentence with: 'Call his rheumatologist before the first dose. He needs a physician who manages hepatitis B, who may start an antiviral to prevent a flare even if no virus DNA is found.' Add a cited record for the antiviral advice."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The reason given for rejecting C is not sound. The explanation says 'a vaccine leaves surface antibody, and he has none', and the why for C says 'His surface antibody is negative'. Anti-HBs from a vaccine often fades to a negative result over the years, so a negative anti-HBs does not rule out past vaccination. The fact that defeats C is the positive total core antibody, which a vaccine never produces (GIM-2). As written, students learn that a negative anti-HBs means never vaccinated.",
+          "suggestion": "Why C: 'A vaccine never produces core antibody, so it cannot explain his positive result. The danger that result points to is hidden virus.' In the explanation: '...but a vaccine does not produce core antibody, and that is his only positive marker.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The follow-up is softer than the cited label. GIM-22 says to consult a physician who manages hepatitis B when either marker is positive; the explanation only says to make sure the rheumatologist 'has seen it'. Preventive antiviral treatment, commonly recommended with rituximab in core-antibody-positive patients, is not mentioned.",
+          "suggestion": "Add: 'His rheumatologist should involve a hepatitis B specialist before the first dose; he may need a preventive antiviral.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0238",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The patient is a girl, but the clinical-picture quote in GIM-26 is from a page on X-linked SCID, which affects almost only boys. The GIM-26 condition also refers to vaccines 'due at 4 months', while this baby is 3 months old and getting her first doses. The teaching is still correct, since other forms of SCID affect girls and IDF-6 is general.",
+          "suggestion": "Add a source on SCID in general and reword the record's condition to 'the other vaccines in this item', or make the patient a boy."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The condition on GIM-26 lists the non-live vaccines 'due at 4 months', but this baby is 3 months old and is getting her first set. The microbiology is the same, so the key is unaffected; the fact note and the item just do not match.",
+          "suggestion": "Reword the GIM-26 condition to 'the other vaccines given in the first months'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0236",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only option with a parenthetical technical term, 'Chromosome count (karyotype)'.",
+          "suggestion": "Use 'Chromosome count' in the option and introduce 'karyotype' in the explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option and the only one with a term in parentheses: 'Chromosome count (karyotype)'.",
+          "suggestion": "Use 'Karyotype' alone, or gloss the other options the same way."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Chromosome count' is a loose name for a karyotype. The explanation says the X can be 'missing or altered', and an altered X (such as an isochromosome) can come with a normal count of 46, so a count alone would miss it.",
+          "suggestion": "Say 'a karyotype, which shows the number and structure of the chromosomes'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why for D ties the fibrillin-1 gene to Marfan syndrome, but the printed GGD-7 claim and quotes never mention fibrillin-1.",
+          "suggestion": "Add an FBN1 quote to GGD-7."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D says 'similar patients' but not that they were assigned at random, so the comparison is good but not airtight. It is still clearly the best of the four.",
+          "suggestion": "Optional: say in the stem that the later results come from a randomized trial, or note in the explanation that random assignment is what makes the groups similar."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Why B, 'People can live no longer in the end', is hard to parse.",
+          "suggestion": "Write 'Tumors can pause without anyone living longer.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says only 'one wrong amino acid'. The severe pattern in GGD-28 is mainly for a swapped glycine, and the record notes that even some of those are mild. 'Most likely' keeps the key safe.",
+          "suggestion": "Optional: write 'a chain with one glycine swapped for another amino acid'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0244",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Options C and D say \"the father\", but the stem never calls anyone a father: he is \"her son\" / \"the son\". Option B's \"her son\" and D's \"the father\" are the same man, so the reader has to work out who is meant.",
+          "suggestion": "Name him the same way throughout, e.g. C \"From the grandmother's son to his daughter\" and D \"From the grandmother's son to his son\", or add \"(the father of the two grandchildren)\" to the stem."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "GGD-33 says one affected father with an affected son makes X-linked inheritance \"very unlikely\" and only when the mother's side is clear. The stem supplies that condition (no one who married in, nor their relatives, is affected), but the explanation never says why it matters, so a student may learn the rule without its limit.",
+          "suggestion": "Add one sentence: \"His wife's family is clear, so the boy did not get the gene on an X from his mother.\""
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The secondary tag FK10 (research methods and informatics) does not fit a pedigree and inheritance question.",
+          "suggestion": "Keep FK4 and drop FK10, or use FK1 as the secondary tag."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0243",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "ambiguity",
+        "tags",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"Most urgent\" lets a student set aside C (fear) without knowing scleroderma, and D is the only option that points to \"her disease\", the main item in the history.",
+          "suggestion": "Reword D to \"Sudden damage to the kidneys\" and consider replacing C with another organic cause, such as \"Narrowing of the aorta\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C rests only on the headache, which could be unrelated. The stronger evidence in the box is unused: the reading held after ten minutes, and her last three visits were about 112/70.",
+          "suggestion": "\"Fear can raise blood pressure for a short time, but hers was normal at three earlier visits, stayed high after ten minutes, and comes with a week of headache.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation calls the disease \"early, fast-spreading\", but \"tight skin spreading up both arms\" does not clearly show the diffuse form, which needs skin involvement above the elbows (or on the trunk).",
+          "suggestion": "Write \"tight skin that has spread past both elbows to the upper arms and chest\"."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The primary tag FK5 (host defense and immunity) is a loose fit: the item tests recognition of an organ complication of a systemic disease.",
+          "suggestion": "Consider FK6 (pathology) as primary, with FK1 and FK8 as secondary."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why for B says an adrenal tumor 'is rare and nothing else here suggests it'. The box and the chief complaint give a week of headache, and headache is one of the classic symptoms of pheochromocytoma, so the line contradicts the box. 'Usually in attacks' is also too strong, because many of these tumors cause sustained high blood pressure.",
+          "suggestion": "Why B: 'An adrenal tumor can cause headache and high blood pressure, often in attacks, but it is rare. Early, fast-spreading scleroderma plus prednisone makes a kidney crisis far more likely.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the prednisone dose makes the crisis more likely but does not warn against stopping it. After two months at 20 mg a day, a student could wrongly conclude that the patient should stop it herself.",
+          "suggestion": "Add: 'She should not stop the prednisone on her own.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "GIM-27 claims a third of patients die 'within a year', but the printed quote says only '36% mortality', with no time frame. The item itself does not use the figure.",
+          "suggestion": "Extend the quote to include the time frame, or drop 'within a year' from the fact."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0242",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option (\"The brainstem at the base of the skull\", against three options of five or six words).",
+          "suggestion": "Shorten D to \"The brainstem at the skull base\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation describes the mechanism but never gives the terms the boards use: foramen magnum and central (versus obstructive) sleep apnea. Both are in GGD-32.",
+          "suggestion": "\"...the opening at the base of the skull (foramen magnum) is small...\" and \"This is central sleep apnea; a blocked airway causes obstructive sleep apnea.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"Speak with his physician today\" is sound, but the explanation does not say how the cause is confirmed (GGD-32: a sleep study and an MRI, and one child can have both kinds of apnea) or when to call for emergency help.",
+          "suggestion": "Add: \"He needs an urgent sleep study and MRI. If he turns blue, goes limp or is hard to wake, call 911.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for A (narrow lower spinal canal causing leg pain and weakness later in life) and D (narrow chest making breaths small and fast) are true, but nothing in GGD-32 supports them.",
+          "suggestion": "Add a cited fact on lumbar stenosis and the small chest in achondroplasia."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
