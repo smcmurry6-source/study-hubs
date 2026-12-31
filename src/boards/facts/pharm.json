@@ -5253,6 +5253,482 @@
    ],
    "topic": "reading-evidence",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "AL-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Cephalexin, cefadroxil, cefprozil and cefaclor carry the same or nearly the same side chain as amoxicillin and ampicillin, and immediate allergy among beta-lactams follows the side chain more than the shared ring. In a pooled analysis of penicillin-allergic patients, cross-reactivity was 16.5% for these cephalosporins and 2.1% for those with low similarity (cefazolin, cefuroxime and others). Cefazolin shares its side chain with no FDA-approved beta-lactam. Someone who had a severe immediate reaction to a cephalosporin should see an allergist before any beta-lactam.",
+   "conditions": "The 16.5% and 2.1% figures come from penicillin-allergic patients given cephalosporins, the reverse direction. Key the ranking, not a percentage.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "bl-crossreact-2021",
+     "loc": "Cross-reactivity between penicillins and cephalosporins",
+     "quote": "cephalexin, cefadroxil, cefprozil, and cefaclor), which share an identical side chain (similarity score = 1) with an aminopenicillin"
+    },
+    {
+     "src": "bl-crossreact-2021",
+     "loc": "Cross-reactivity between penicillins and cephalosporins",
+     "quote": "with low similarity scores (below 0.4), irrespective of cephalosporin generation"
+    },
+    {
+     "src": "bl-crossreact-2021",
+     "loc": "Cephalosporin-allergic patients",
+     "quote": "25 participants (25.5%) had positive allergy tests to penicillins"
+    },
+    {
+     "src": "ceph-sidechains-2019",
+     "loc": "Side chains",
+     "quote": "Amoxicillin shares the same side chain as ampicillin, cephalexin, cefadroxil, cefprozil, and cefaclor"
+    },
+    {
+     "src": "ceph-sidechains-2019",
+     "loc": "Side chains",
+     "quote": "cefazolin does not share a similar side chain with any of the current FDA-approved β-lactams"
+    },
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Penicillin allergy, Recommendations",
+     "quote": "patients who deny penicillin allergy, but who report previous IgE-type reactions to cephalosporins, should be referred to an allergist for specific cephalosporin testing"
+    }
+   ],
+   "topic": "antibiotic-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AL-4",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After a severe skin reaction such as Stevens-Johnson syndrome or toxic epidermal necrolysis to a penicillin, the patient is not a candidate for penicillin skin testing or a test dose, and penicillin and every other beta-lactam (cephalosporins included) are avoided indefinitely. Refer the patient to an allergy center.",
+   "conditions": "CDC's advice. Some allergy guidance is less strict about other beta-lactams after specialist review; a dentist does not make that call.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Penicillin allergy, Recommendations",
+     "quote": "are not candidates for penicillin skin testing or challenge. Penicillin and any other ß-lactam antibiotics should be avoided indefinitely among these patients"
+    }
+   ],
+   "topic": "antibiotic-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-16",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Nirmatrelvir/ritonavir (Paxlovid) blocks CYP3A. Oral midazolam and triazolam are contraindicated with it (extreme sedation and respiratory depression), and diazepam, clorazepate, estazolam, flurazepam, zolpidem and buspirone may need a lower dose with monitoring. Lorazepam is cleared by glucuronidation, not CYP3A, so it is among the benzodiazepines least affected.",
+   "conditions": "The Paxlovid label does not name lorazepam. Lorazepam still sedates and slows breathing in its own right.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-paxlovid",
+     "loc": "7.3 Table, Sedative/hypnotics",
+     "quote": "Co-administration contraindicated due to potential for extreme sedation and respiratory depression"
+    },
+    {
+     "src": "dm-paxlovid",
+     "loc": "7.3 Table, Sedative/hypnotics",
+     "quote": "A dose decrease may be needed for these drugs when co-administered with PAXLOVID and monitoring for adverse events."
+    },
+    {
+     "src": "dm-lorazepam",
+     "loc": "Clinical pharmacology",
+     "quote": "Lorazepam is rapidly conjugated at its 3-hydroxy group into lorazepam glucuronide which is then excreted in the urine."
+    },
+    {
+     "src": "covid-psychotropics-2023",
+     "loc": "Table, benzodiazepines",
+     "quote": "emphasizing the preference for temazepam, oxazepam, or lorazepam over alprazolam"
+    }
+   ],
+   "see": [
+    "PK-1"
+   ],
+   "topic": "cyp-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-30",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Codeine and breastfeeding: codeine and morphine are present in human milk. A mother who is a CYP2D6 ultra-rapid metabolizer makes more morphine than expected, and at least one nursing infant has died this way; the codeine and tramadol labels both advise against breastfeeding during treatment. Ibuprofen is the preferred NSAID during breastfeeding, and acetaminophen is usable.",
+   "conditions": "The 2025 review's own table lists codeine as usable, which conflicts with the FDA label: follow the label. Unusual sleepiness on one tablet suggests fast metabolism but does not prove it.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-apap-codeine",
+     "loc": "Precautions, Nursing Mothers",
+     "quote": "Codeine and its active metabolite, morphine, are present in human milk."
+    },
+    {
+     "src": "dm-apap-codeine",
+     "loc": "Warnings, Nursing Mothers",
+     "quote": "At least one death was reported in a nursing infant who was exposed to high levels of morphine in breast milk because the mother was an ultra-rapid metabolizer of codeine."
+    },
+    {
+     "src": "dm-apap-codeine",
+     "loc": "Warnings, Nursing Mothers",
+     "quote": "Breastfeeding is not recommended during treatment with acetaminophen and codeine phosphate tablets."
+    },
+    {
+     "src": "dm-tramadol",
+     "loc": "5.6, Nursing Mothers",
+     "quote": "breastfeeding is not recommended during treatment with tramadol hydrochloride tablets"
+    },
+    {
+     "src": "postpartum-dental-2025",
+     "loc": "Analgesics",
+     "quote": "Ibuprofen is the drug of choice among the non-steroidal anti-inflammatory drugs during breastfeeding"
+    },
+    {
+     "src": "postpartum-dental-2025",
+     "loc": "Analgesics",
+     "quote": "paracetamol may be preferred as an analgesic in the first-line"
+    }
+   ],
+   "see": [
+    "OPI-19",
+    "OPI-20",
+    "RX-6"
+   ],
+   "topic": "opioid-prescribing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-31",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Telling serotonin syndrome from look-alikes: it comes on within hours to a few days of starting, raising or adding a serotonergic drug (such as tramadol with an SSRI), with agitation, sweating, fast pulse, fever, large pupils, diarrhea, tremor, brisk reflexes and clonus. Anticholinergic poisoning gives hot, DRY skin, large pupils and quiet bowels without clonus. Opioid overdose gives small pupils and slow breathing. Stop the serotonergic drugs and send for emergency care.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-tramadol",
+     "loc": "5.9 Serotonin Syndrome Risk",
+     "quote": "The onset of symptoms generally occurs within several hours to a few days of concomitant use"
+    },
+    {
+     "src": "dm-tramadol",
+     "loc": "5.9 Serotonin Syndrome Risk",
+     "quote": "Discontinue tramadol hydrochloride tablets if serotonin syndrome is suspected."
+    },
+    {
+     "src": "toxidromes-psych-2025",
+     "loc": "Conclusions",
+     "quote": "Opioid toxicity presents with miosis and hypoventilation; anticholinergic toxicity with hot, dry, agitated delirium, mydriasis, urinary retention, and decreased bowel sounds; and serotonin toxicity with spontaneous or inducible clonus, hyperreflexia, and hyperthermia."
+    },
+    {
+     "src": "toxidromes-psych-2025",
+     "loc": "Serotonin syndrome",
+     "quote": "Hyperreflexia and clonus are key distinguishing features from NMS and anticholinergic toxicity"
+    },
+    {
+     "src": "toxidromes-psych-2025",
+     "loc": "Serotonin syndrome",
+     "quote": "Gastrointestinal symptoms such as diarrhea may also be present"
+    },
+    {
+     "src": "toxidromes-psych-2025",
+     "loc": "Serotonin syndrome",
+     "quote": "involves immediate discontinuation of all serotonergic medications and supportive care"
+    }
+   ],
+   "see": [
+    "OPI-21"
+   ],
+   "topic": "opioid-prescribing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-32",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "CYP2D6 poor metabolizers make very little morphine from codeine (96% lower morphine exposure) and little M1 from tramadol, so both often fail from the first dose, while morphine itself works. CPIC: avoid codeine and tramadol, use another pain reliever, and if an opioid is truly needed choose one CYP2D6 doesn't have to activate.",
+   "conditions": "The story suggests it; only a genetic test, or ruling out a CYP2D6 inhibitor, settles it.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "cpic-opioids-2021",
+     "loc": "Codeine",
+     "quote": "poor metabolizers had a 96% lower mean serum morphine AUC"
+    },
+    {
+     "src": "cpic-opioids-2021",
+     "loc": "Codeine",
+     "quote": "poor metabolizers showed no difference in analgesia with codeine administration compared to placebo"
+    },
+    {
+     "src": "cpic-opioids-2021",
+     "loc": "Tramadol",
+     "quote": "poor metabolizers more often fail to exhibit analgesia in response to tramadol"
+    },
+    {
+     "src": "cpic-opioids-2021",
+     "loc": "Therapeutic recommendations",
+     "quote": "current evidence supports the avoidance of codeine and tramadol and the use of an alternative analgesics due to the likelihood of suboptimal or lack of effect"
+    },
+    {
+     "src": "cpic-opioids-2021",
+     "loc": "Therapeutic recommendations",
+     "quote": "other opioids that are not affected by CYP2D6 phenotype, are potential alternatives for use in CYP2D6 poor and ultrarapid metabolizers"
+    }
+   ],
+   "see": [
+    "OPI-19",
+    "OPI-20",
+    "DI-13"
+   ],
+   "topic": "opioid-prescribing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-33",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "FDA's warning about dental problems belongs to buprenorphine that dissolves in the mouth (film or tablet). The current labels for monthly buprenorphine injection (Sublocade), methadone oral concentrate and monthly naltrexone injection (Vivitrol) carry no warning about tooth decay.",
+   "conditions": "Absence checked over each full label on 2026-12-31 (no \"dental\", \"caries\" or \"tooth decay\"). Vivitrol's label lists toothache and tooth abscess among reported events, and methadone's lists dry mouth, so ask about a warning on tooth decay, not about any tooth problem.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-suboxone",
+     "loc": "5.13 Dental Adverse Events",
+     "quote": "have been reported following the use of transmucosal buprenorphine-containing products"
+    },
+    {
+     "src": "dm-sublocade",
+     "loc": "Title",
+     "quote": "(buprenorphine extended-release) injection, for subcutaneous use"
+    },
+    {
+     "src": "dm-methadone-liquid",
+     "loc": "Indications and usage",
+     "quote": "Methadone hydrochloride oral concentrate contains methadone, an opioid agonist"
+    },
+    {
+     "src": "dm-vivitrol",
+     "loc": "Title",
+     "quote": "(naltrexone for extended-release injectable suspension), for intramuscular use"
+    }
+   ],
+   "see": [
+    "OPI-12"
+   ],
+   "topic": "opioid-use-disorder",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-17",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Rhabdomyolysis from a statin: muscle pain, tenderness or weakness with a creatine kinase (CK) more than 10 times normal, over 40 times in rhabdomyolysis, and dark, red or cola-colored urine from myoglobin, which can injure the kidneys. The simvastatin label says to stop simvastatin during a strong CYP3A4 inhibitor such as clarithromycin.",
+   "conditions": "Dark urine can also mean liver injury, so an item must rule that out (no jaundice, no belly pain).",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-simvastatin",
+     "loc": "5.1 Myopathy and Rhabdomyolysis",
+     "quote": "accompanied by creatinine kinase (CK) increases greater than ten times the upper limit of normal"
+    },
+    {
+     "src": "dm-simvastatin",
+     "loc": "5.1 Myopathy and Rhabdomyolysis",
+     "quote": "rhabdomyolysis (defined as myopathy with a CK >40xULN)"
+    },
+    {
+     "src": "dm-simvastatin",
+     "loc": "7.1 Drug interactions",
+     "quote": "select macrolide antibiotics (e.g., erythromycin and clarithromycin)"
+    },
+    {
+     "src": "medlineplus-rhabdo",
+     "loc": "Symptoms",
+     "quote": "Dark, red, or cola-colored urine"
+    },
+    {
+     "src": "medlineplus-rhabdo",
+     "loc": "Exams and Tests",
+     "quote": "Creatine kinase (CK) level"
+    }
+   ],
+   "see": [
+    "DI-3",
+    "PK-1"
+   ],
+   "topic": "drug-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-18",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Metronidazole with lithium: in patients on relatively high lithium doses, a short metronidazole course has raised the lithium level and, in a few cases, caused toxicity.",
+   "conditions": "The label asks for lithium and creatinine levels several days after starting, so this is a caution, not a contraindication.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-metronidazole",
+     "loc": "Precautions, Drug Interactions",
+     "quote": "short-term metronidazole therapy has been associated with elevation of serum lithium and, in a few cases, signs of lithium toxicity"
+    }
+   ],
+   "see": [
+    "DI-1",
+    "DI-8"
+   ],
+   "topic": "drug-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IE-12",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A patient at high risk of endocarditis who is on a short antibiotic course: put an elective procedure off until 10 days after the course ends, if possible, then use the usual single dose. If it can't wait, use a drug from a different class.",
+   "conditions": "The AAPD restates the AHA here, for all ages.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "aapd-abx-2022",
+     "loc": "Additional considerations",
+     "quote": "If possible, elective procedures should be delayed 10 days after completion of short course antibiotic therapy"
+    },
+    {
+     "src": "aapd-abx-2022",
+     "loc": "Additional considerations",
+     "quote": "A different class of antibiotics is indicated if the patient is already on oral antibiotic therapy"
+    }
+   ],
+   "see": [
+    "IE-10",
+    "IE-5"
+   ],
+   "topic": "ie-prophylaxis",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IE-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Patients at risk of endocarditis should keep the best possible oral health, by daily cleaning at home and regular professional care, to cut down the source of bacteria.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "ada-abx-prophylaxis",
+     "loc": "Background",
+     "quote": "establish and maintain the best possible oral health to reduce potential sources of bacterial seeding"
+    },
+    {
+     "src": "ada-abx-prophylaxis",
+     "loc": "Background",
+     "quote": "Optimal oral health is maintained through regular professional dental care"
+    }
+   ],
+   "see": [
+    "IE-11"
+   ],
+   "topic": "ie-prophylaxis",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EM-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Opioid overdose with a pulse but hardly any breathing: open the airway and give breaths (bag-mask) first, then naloxone, and keep ventilating until breathing is adequate. With enough hands both happen together; no one waits for naloxone to work before giving breaths.",
+   "conditions": "The first source is Michigan's protocol for emergency crews; the opioid label (OPI-18) gives the same order. A bystander without a mask gives naloxone and calls 911 (EM-3).",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "ems-naloxone-ppv-2021",
+     "loc": "Protocol",
+     "quote": "requires that positive-pressure ventilation (PPV) be attempted prior to naloxone administration and continued until the patient resumes adequate spontaneous breathing"
+    },
+    {
+     "src": "overdose-sim-2026",
+     "loc": "Faculty guide",
+     "quote": "highlighting guidelines that prioritize ventilation support before pharmacologic reversal in suspected opioid overdose"
+    }
+   ],
+   "see": [
+    "OPI-18",
+    "OPI-17",
+    "EM-3"
+   ],
+   "topic": "medical-emergencies",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A 510(k) clearance means FDA found a device substantially equivalent to one already legally sold. It is not the approval that high-risk (Class III) devices need, which takes valid scientific evidence of safety and effectiveness, and it does not show the device works better than anything else.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "fda-510k",
+     "loc": "Overview",
+     "quote": "finds the device to be substantially equivalent to a legally marketed device"
+    },
+    {
+     "src": "fda-is-it-approved",
+     "loc": "Medical devices",
+     "quote": "allowing distribution once the manufacturer has demonstrated that the device is substantially equivalent to a legally marketed predicate device"
+    },
+    {
+     "src": "fda-is-it-approved",
+     "loc": "Medical devices",
+     "quote": "manufacturers must demonstrate with sufficient, valid scientific evidence that there is a reasonable assurance that the devices are safe and effective for their intended uses"
+    }
+   ],
+   "topic": "reading-evidence",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Off-label prescribing: once FDA approves a drug, a clinician generally may prescribe it for an unapproved use they judge medically appropriate, but FDA has not determined that it is safe and effective for that use.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "fda-off-label",
+     "loc": "Why might an approved drug be used for an unapproved use?",
+     "quote": "healthcare providers generally may prescribe the drug for an unapproved use when they judge that it is medically appropriate for their patient"
+    },
+    {
+     "src": "fda-off-label",
+     "loc": "Questions to ask",
+     "quote": "FDA has not determined that the drug is safe and effective for the unapproved use"
+    }
+   ],
+   "topic": "reading-evidence",
+   "recorded": "2026-12-31"
   }
  ]
 }

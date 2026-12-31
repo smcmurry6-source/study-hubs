@@ -12871,5 +12871,134 @@
     "org": "MedlinePlus Genetics",
     "url": "https://medlineplus.gov/genetics/condition/down-syndrome/",
     "kind": "html"
+  },
+  "bl-crossreact-2021": {
+    "title": "β-Lactam Allergy and Cross-Reactivity: A Clinician’s Guide to Selecting an Alternative Antibiotic",
+    "org": "Journal of Asthma and Allergy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7822086/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7822086&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "ceph-sidechains-2019": {
+    "title": "Cephalosporins: A Focus on Side Chains and β-Lactam Cross-Reactivity",
+    "org": "Pharmacy: Journal of Pharmacy Education and Practice",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6789778/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6789778&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "dm-paxlovid": {
+    "title": "Paxlovid (nirmatrelvir tablets; ritonavir tablets), Pfizer",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8a99d6d6-fd9e-45bb-b1bf-48c7f761232a",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8a99d6d6-fd9e-45bb-b1bf-48c7f761232a.xml",
+    "kind": "spl",
+    "date": "2026-02-23"
+  },
+  "dm-lorazepam": {
+    "title": "Lorazepam tablets, Aurolife",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5b851f67-309d-4ef3-8b4b-ade8908256ea",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5b851f67-309d-4ef3-8b4b-ade8908256ea.xml",
+    "kind": "spl",
+    "date": "2026-12-02"
+  },
+  "covid-psychotropics-2023": {
+    "title": "Drug-Drug Interactions Between COVID-19 Treatments and Psychotropic Medications: An Updated Study",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786447/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10786447&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "postpartum-dental-2025": {
+    "title": "Oral health protection and restorative approaches in the puerperal period",
+    "org": "Journal of the Turkish German Gynecological Association",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11905181/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11905181&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "toxidromes-psych-2025": {
+    "title": "A Narrative Review on Toxidromes in the Psychiatric Population: Implications for Overdose Prevention",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12429776/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12429776&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "dm-simvastatin": {
+    "title": "Simvastatin tablets, Northstar",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0376351b-f1a0-43e5-a0b4-533072c49f39",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/0376351b-f1a0-43e5-a0b4-533072c49f39.xml",
+    "kind": "spl",
+    "date": "2026-12-21"
+  },
+  "medlineplus-rhabdo": {
+    "title": "Rhabdomyolysis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000473.htm",
+    "kind": "html"
+  },
+  "cpic-opioids-2021": {
+    "title": "Clinical Pharmacogenetics Implementation Consortium (CPIC) guideline for CYP2D6, OPRM1, and COMT genotype and select opioid therapy",
+    "org": "Clinical pharmacology and therapeutics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249478/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8249478&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "dm-sublocade": {
+    "title": "Sublocade (buprenorphine extended-release) injection",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6189fb21-9432-45f8-8481-0bfaf3ccde95",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/6189fb21-9432-45f8-8481-0bfaf3ccde95.xml",
+    "kind": "spl",
+    "date": "2026-07-28"
+  },
+  "dm-methadone-liquid": {
+    "title": "Methadone hydrochloride oral concentrate (CII), SpecGx LLC",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=14f7b1d8-344a-4eaa-a1bf-bc1a00c3ab58",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/14f7b1d8-344a-4eaa-a1bf-bc1a00c3ab58.xml",
+    "kind": "spl",
+    "date": "2026-07-29"
+  },
+  "ems-naloxone-ppv-2021": {
+    "title": "Evaluation of Basic Life Support First Responder Naloxone Administration Protocol Adherence",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604552/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8604552&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "overdose-sim-2026": {
+    "title": "Opioid Overdose Simulation in Medical Student Education",
+    "org": "Journal of Education & Teaching in Emergency Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12880882/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12880882&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "fda-510k": {
+    "title": "Premarket Notification 510(k)",
+    "org": "FDA",
+    "url": "https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/premarket-notification-510k",
+    "kind": "html"
+  },
+  "fda-is-it-approved": {
+    "title": "Is It Really ‘FDA Approved’?",
+    "org": "FDA",
+    "url": "https://www.fda.gov/consumers/consumer-updates/it-really-fda-approved",
+    "kind": "html"
+  },
+  "fda-off-label": {
+    "title": "Understanding Unapproved Use of Approved Drugs \"Off Label\"",
+    "org": "FDA",
+    "url": "https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/understanding-unapproved-use-approved-drugs-label",
+    "kind": "html",
+    "date": "2018-02-05"
   }
 }
