@@ -2978,6 +2978,506 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-11",
+   "topic": "Testing for early HIV",
+   "claim": "Early (acute) HIV can cause fever, swollen lymph nodes, sore throat, rash and mouth ulcers, much like mononucleosis or influenza. At this stage antibodies are not yet present, so an antibody test can be negative while HIV RNA is already in the blood. When early HIV is suspected and the antibody test is negative or unclear, an HIV RNA test is needed.",
+   "conditions": "A nucleic acid test can usually detect HIV about 10 to 33 days after exposure, so one done even earlier can also be negative. A laboratory antigen/antibody test can also detect early infection. Do not offer it as a wrong choice.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "hhs-hiv-early",
+     "loc": "Introduction",
+     "quote": "typically characterized by the lack of anti-HIV antibodies and the presence of viremia"
+    },
+    {
+     "src": "hhs-hiv-early",
+     "loc": "Table 15",
+     "quote": "fever, lymphadenopathy, skin rash, myalgia, arthralgia, headache, diarrhea, pharyngitis, oral ulcers"
+    },
+    {
+     "src": "hhs-hiv-early",
+     "loc": "Diagnosing Acute HIV Infection",
+     "quote": "when acute HIV infection is suspected in a person with a negative or indeterminate HIV antibody test result, a quantitative or qualitative HIV RNA test should be performed"
+    },
+    {
+     "src": "hivinfo-testing",
+     "loc": "What are the types of HIV tests?",
+     "quote": "They can usually identify HIV as soon as 10 to 33 days after exposure"
+    },
+    {
+     "src": "hivinfo-testing",
+     "loc": "What are the types of HIV tests?",
+     "quote": "antibody tests that use blood from a vein can detect HIV sooner than tests that use blood from a finger stick or oral fluid"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-12",
+   "topic": "Antibiotics that can worsen myasthenia gravis",
+   "claim": "Azithromycin and other macrolides, and the fluoroquinolones, can worsen the weakness of myasthenia gravis. The azithromycin label and the Myasthenia Gravis Foundation of America both warn about it. Very little chlorhexidine from a mouth rinse is absorbed. Opioids slow breathing by acting on the brain stem.",
+   "conditions": "Worsening after these drugs is uncommon (under 2.5% of courses in one series), and the infection itself is a common trigger. In that series amoxicillin was not clearly safer. Do not claim that the drug is the only possible cause.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-azithromycin",
+     "loc": "5.7 Exacerbation of Myasthenia Gravis",
+     "quote": "Exacerbation of symptoms of myasthenia gravis and new onset of myasthenic syndrome have been reported in patients receiving azithromycin therapy"
+    },
+    {
+     "src": "mgfa-drugs",
+     "loc": "Drugs to avoid or use with caution in MG",
+     "quote": "Commonly prescribed antibiotics for gram-positive bacterial infections. May worsen MG. Use cautiously, if at all."
+    },
+    {
+     "src": "mg-antibiotics-2025",
+     "loc": "Abstract, Results",
+     "quote": "Infection was the most common confounder in exacerbations"
+    },
+    {
+     "src": "dm-chlorhexidine-rinse",
+     "loc": "Pharmacokinetics",
+     "quote": "chlorhexidine gluconate is poorly absorbed from the gastrointestinal tract"
+    },
+    {
+     "src": "dm-apap-codeine",
+     "loc": "Clinical Pharmacology",
+     "quote": "Codeine produces respiratory depression by direct action on brain stem respiratory centers"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-13",
+   "topic": "Rheumatoid arthritis against osteoarthritis",
+   "claim": "Rheumatoid arthritis usually affects the same joints on both sides, and morning stiffness lasting more than 1 hour is common. Osteoarthritis can cause morning stiffness too, but it usually lasts less than 30 minutes. Osteoarthritis pain tends to worsen with activity, and it can stiffen a joint after rest. Its hard bumps form at the end and middle finger joints. Rheumatoid arthritis most often affects the wrists, the knuckles and the middle finger joints.",
+   "conditions": "One finding does not make the diagnosis. It decides who should be sent for evaluation.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-ra",
+     "loc": "Symptoms",
+     "quote": "Most of the time, RA affects joints on both sides of the body equally"
+    },
+    {
+     "src": "medlineplus-ra",
+     "loc": "Symptoms",
+     "quote": "Morning stiffness, which lasts more than 1 hour, is common"
+    },
+    {
+     "src": "aafp-oa-2012",
+     "loc": "Diagnosis",
+     "quote": "Osteoarthritis can cause morning stiffness, but it usually lasts for less than 30 minutes, unlike rheumatoid arthritis"
+    },
+    {
+     "src": "aafp-oa-2012",
+     "loc": "Diagnosis",
+     "quote": "The pain tends to worsen with activity, especially following a period of rest"
+    },
+    {
+     "src": "aafp-oa-2012",
+     "loc": "Table 1",
+     "quote": "Hypertrophic changes at distal and proximal interphalangeal joints"
+    },
+    {
+     "src": "aafp-ra-2011",
+     "loc": "Typical presentation",
+     "quote": "The wrists, proximal interphalangeal joints, and metacarpophalangeal joints are most commonly involved"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-10",
+   "topic": "Factor levels in hemophilia carriers",
+   "claim": "A daughter of a man with hemophilia carries the gene. About 30% of carriers have a factor level under 40 IU/dL and can bleed like someone with mild hemophilia, including after an extraction. The World Federation of Hemophilia recommends measuring the factor level of every carrier before major procedures or surgery. The aPTT can be normal in mild hemophilia.",
+   "conditions": "Obligate carriers include every biological daughter of a man with hemophilia. A carrier with a normal level may never need factor.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "9.2 Carriers",
+     "quote": "any biological daughter of a father with hemophilia"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "4.2 Carriers",
+     "quote": "with approximately 30% having levels <40 IU/dL"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "Recommendation 9.2.3",
+     "quote": "should have their FVIII/FIX levels measured to establish their baseline levels prior to major procedures, surgery, or pregnancy"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "Factor levels in carriers",
+     "quote": "experience bleeding problems similar to males with mild hemophilia (e.g., hemorrhaging after dental extraction, surgery, or trauma)"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "3.2, remark on APTT",
+     "quote": "In some cases of mild hemophilia A or B, APTT may be within the normal range"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-11",
+   "topic": "Sickle cell trait against sickle cell disease",
+   "claim": "Sickle cell trait means one sickle gene and one normal hemoglobin gene. Most of the hemoglobin is normal hemoglobin A (about 60%), which holds back sickling. Most people with the trait have no symptoms. The trait does not turn into sickle cell disease, in which there is no gene that makes normal hemoglobin.",
+   "conditions": "Rare problems can happen with dehydration, high altitude or hard exercise. In sickle beta-plus thalassemia, a form of the disease, some hemoglobin A is present but there is more hemoglobin S than A. A recent transfusion also adds hemoglobin A.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "nhlbi-sickle-trait",
+     "loc": "What is the difference between sickle cell trait and sickle cell disease?",
+     "quote": "have only one copy of the sickle cell gene and usually do not have symptoms of the disease. Sickle cell trait does not turn into sickle cell disease"
+    },
+    {
+     "src": "nhlbi-sickle-trait",
+     "loc": "What does it mean if you have sickle cell trait?",
+     "quote": "Most people who have sickle cell trait never experience serious medical problems"
+    },
+    {
+     "src": "sct-gbt440-2016",
+     "loc": "Introduction",
+     "quote": "On the average, HbA accounts for ~60% of the total hemoglobin expressed in SCT RBCs"
+    },
+    {
+     "src": "sct-gbt440-2016",
+     "loc": "Introduction",
+     "quote": "HbA inhibits polymerization of deoxy-HbS, thus minimizing sickling and related complications"
+    },
+    {
+     "src": "sct-newborn-2021",
+     "loc": "Discussion",
+     "quote": "the relative quantification of HbA and HbS and the ratio between HbA/HbS are used"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-12",
+   "topic": "Recognizing hereditary angioedema",
+   "claim": "Hereditary angioedema causes repeated swelling of the face, limbs, bowel or airway without hives. Bowel swelling causes attacks of belly pain. Dental work can set off an attack. The swelling comes from bradykinin, not from mast cells, so antihistamines, corticosteroids and epinephrine do not work well. A low C4 level is a useful screening test, and tests of C1 inhibitor confirm the diagnosis. C3 stays normal. Tryptase, an enzyme that mast cells release, helps only in the first hours of an allergic attack.",
+   "conditions": "A normal C4 does not rule it out. About a quarter of patients have no family history. In a reaction that threatens life, epinephrine may still be given.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Diagnosis",
+     "quote": "Measurement of plasma C4 is a useful screening tool for use in individuals suspected of having HAE due to C1INH deficiency"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Diagnosis",
+     "quote": "should be made by assessing antigenic C1INH levels"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Treatment of attacks",
+     "quote": "antihistamines, corticosteroids, or epinephrine, which treat mast cell–mediated but not bradykinin-mediated angioedema"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Introduction",
+     "quote": "with about 25% of patients having no family history"
+    },
+    {
+     "src": "medlineplus-hae",
+     "loc": "Causes",
+     "quote": "Dental procedures, sickness (including colds and the flu), and surgery may trigger HAE attacks"
+    },
+    {
+     "src": "medlineplus-hae",
+     "loc": "Symptoms",
+     "quote": "Repeat episodes of abdominal cramping without obvious cause"
+    },
+    {
+     "src": "hae-brazil-2017",
+     "loc": "Laboratory diagnosis",
+     "quote": "C3 levels are normal in patients with HAE because C3 has greater turnover than C4"
+    },
+    {
+     "src": "angioedema-histamine-2017",
+     "loc": "Diagnosis",
+     "quote": "A serum tryptase level would only be useful during the first"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-13",
+   "topic": "Chance of a second child with a cleft",
+   "claim": "When a child has a cleft lip and palate with no syndrome, the chance for a brother or sister is a few percent. In a Danish study of more than 54,000 relatives it was 3.5% for close relatives overall, 2.5% for siblings when the cleft was on one side, and 4.6% when it was on both sides.",
+   "conditions": "Holds only for a cleft without a syndrome. A syndrome such as Van der Woude passes to half of the children. The figures come from one country.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cleft-recurrence-2010",
+     "loc": "Abstract, Results",
+     "quote": "recurrence risks for first-, second-, and third degree relatives of respectively 3.5%"
+    },
+    {
+     "src": "cleft-recurrence-2010",
+     "loc": "Abstract, Results",
+     "quote": "was 4.6% (3.2 to 6.1) versus 2.5% (1.8 to 3.2) for a proband born with a unilateral defect"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-8",
+   "topic": "Blood counts in acute myeloid leukemia",
+   "claim": "In acute myeloid leukemia, leukemia cells crowd the bone marrow. Anemia, a low platelet count and few working neutrophils are common, even when the total white count is high. Leukemia cells can invade the gums, and gum swelling and bleeding can be the first sign. The disease moves quickly, and infection and severe bleeding threaten life, so the patient needs a hematologist at once.",
+   "conditions": "Early counts can look normal. Bone marrow or blood tests make the diagnosis.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "nci-aml-hp",
+     "loc": "General Information",
+     "quote": "granulocytopenia, anemia, and thrombocytopenia are also common as proliferating leukemia cells interfere with normal hematopoiesis"
+    },
+    {
+     "src": "aml-oral-2020",
+     "loc": "Introduction",
+     "quote": "Leukemic cells can invade various organs: Liver, spleen, central nervous system (CNS), bone, and the gingiva"
+    },
+    {
+     "src": "aml-oral-2020",
+     "loc": "Acute Myeloid Leukemia",
+     "quote": "AML progresses rapidly and is typically fatal within weeks or months if left untreated"
+    },
+    {
+     "src": "aml-oral-2020",
+     "loc": "Acute Myeloid Leukemia",
+     "quote": "Life-threatening complications result in recurrent infections and also severe bleeding episodes"
+    },
+    {
+     "src": "aafp-leukemia-2014",
+     "loc": "Abstract",
+     "quote": "Patients with suspected leukemia should be referred promptly to a hematologist-oncologist"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-9",
+   "topic": "Thalassemia trait against iron deficiency",
+   "claim": "Thalassemia trait gives mild, lifelong anemia with small red cells and a normal ferritin. Iron deficiency also makes red cells small, but the ferritin is low. Iron does not help the trait and should be taken only if iron is also low. Hemoglobin electrophoresis comes next when thalassemia is suspected.",
+   "conditions": "Electrophoresis is usually normal in adults with alpha thalassemia trait. A normal ferritin rules out iron deficiency only when there is no inflammation.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "aafp-thalassemia-2009",
+     "loc": "Diagnosis",
+     "quote": "Most persons with thalassemia trait are found incidentally when their complete blood count shows a mild microcytic anemia"
+    },
+    {
+     "src": "aafp-thalassemia-2009",
+     "loc": "Diagnosis",
+     "quote": "In the absence of inflammation, a normal ferritin level generally excludes iron deficiency"
+    },
+    {
+     "src": "aafp-thalassemia-2009",
+     "loc": "Key recommendations",
+     "quote": "should not take iron supplements unless they have coexistent iron deficiency"
+    },
+    {
+     "src": "aafp-thalassemia-2009",
+     "loc": "Diagnosis",
+     "quote": "If thalassemia is still suspected, a hemoglobin electrophoresis"
+    },
+    {
+     "src": "aafp-thalassemia-2009",
+     "loc": "Diagnosis",
+     "quote": "The hemoglobin electrophoresis is usually normal in adults with alpha thalassemia trait"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-10",
+   "topic": "Liver injury against liver function",
+   "claim": "Damaged liver cells release ALT, so a high ALT shows injury. Albumin and prothrombin are made by the liver. A low albumin together with a long PT (high INR) shows that the liver is making too little protein. A normal ALT does not rule out cirrhosis.",
+   "conditions": "Kidney loss and poor nutrition also lower albumin. Warfarin and vitamin K deficiency also raise the INR. In cirrhosis the INR does not predict how much a patient will bleed.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-alt",
+     "loc": "What is an ALT test?",
+     "quote": "when liver cells are damaged, they release ALT into the bloodstream"
+    },
+    {
+     "src": "medlineplus-albumin",
+     "loc": "What is it used for?",
+     "quote": "If your liver is damaged or you're not well nourished, your liver may not make enough albumin"
+    },
+    {
+     "src": "medlineplus-pt",
+     "loc": "What is a prothrombin time test?",
+     "quote": "Prothrombin is a protein made by the liver"
+    },
+    {
+     "src": "medlineplus-pt",
+     "loc": "What is it used for?",
+     "quote": "See how well warfarin, an anti-coagulant or blood-thinning medicine, is working to prevent blood clots"
+    },
+    {
+     "src": "nafld-normal-alt-2019",
+     "loc": "Discussion",
+     "quote": "Normal aminotransferase levels provide no assurance of absence of clinically significant NAFLD"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-11",
+   "topic": "Reading a TSH",
+   "claim": "The pituitary makes TSH to tell the thyroid how much hormone to make. When there is too much thyroid hormone, the pituitary stops releasing TSH, so TSH falls. When there is too little, TSH rises. In a patient who takes thyroid hormone, TSH is used to check the dose. The usual goal of replacement is a TSH back in the normal range.",
+   "conditions": "Another test, such as T4, helps find the cause of an abnormal TSH. Rarely, a low TSH comes from the pituitary gland itself. A patient treated after some thyroid cancers may be kept at a low TSH on purpose.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "niddk-thyroid-tests",
+     "loc": "TSH test",
+     "quote": "A low TSH level usually means you have hyperthyroidism, or an overactive thyroid"
+    },
+    {
+     "src": "niddk-thyroid-tests",
+     "loc": "TSH test",
+     "quote": "so the pituitary stops making and releasing TSH into your blood"
+    },
+    {
+     "src": "niddk-thyroid-tests",
+     "loc": "TSH test",
+     "quote": "A high TSH level most often means you have hypothyroidism, or an underactive thyroid"
+    },
+    {
+     "src": "medlineplus-tsh",
+     "loc": "What is it used for?",
+     "quote": "This testing is done to check that you are taking the right dose of the medicine"
+    },
+    {
+     "src": "dm-synthroid",
+     "loc": "2.4 Monitoring",
+     "quote": "titrate until the patient is clinically euthyroid and the serum TSH returns to normal"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-12",
+   "topic": "What a reference range leaves out",
+   "claim": "A reference range usually covers the middle 95% of healthy people. So 1 healthy person in 20 falls outside it on any one test. With several tests, the chance that at least one is out of range grows.",
+   "conditions": "The calculation for several tests assumes that they are independent. Real panels are partly linked, so the true chance is somewhat lower. A result far out of range, or one that fits a symptom, needs follow-up.",
+   "risk": "medium",
+   "data": {
+    "share_inside": 0.95
+   },
+   "cites": [
+    {
+     "src": "reference-interval-2024",
+     "loc": "Limitations",
+     "quote": "the probability that a result on a “disease free” individual is outside of the RI is 1 in 20"
+    },
+    {
+     "src": "reference-interval-2024",
+     "loc": "Definition",
+     "quote": "RIs are a selection of a set of results, usually the middle 95%"
+    },
+    {
+     "src": "medlineplus-lab-results",
+     "loc": "What is a reference range?",
+     "quote": "It's common for healthy people to sometimes have results outside the reference range"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-13",
+   "topic": "Estimating GFR without race",
+   "claim": "Older eGFR equations multiplied the result by a race factor. They overestimated kidney function in Black patients and underestimated it in others. A National Kidney Foundation and American Society of Nephrology task force recommends the 2021 CKD-EPI equation for everyone. It was worked out again from the start without race, so it is not the same as reading the older \"non-Black\" number. For a 63-year-old man with a creatinine of 1.41 mg/dL, the 2009 equation gives about 53 without the race factor and 61 with it, and the 2021 equation gives about 56.",
+   "conditions": "Creatinine with cystatin C is more accurate than creatinine alone. Some labels still give drug doses by creatinine clearance.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "egfr-race-review-2022",
+     "loc": "Abstract",
+     "quote": "Incorporating race within eGFR equations results in overestimating and underestimating Black and nonblack patients, respectively"
+    },
+    {
+     "src": "egfr-race-review-2022",
+     "loc": "NKF-ASN task force",
+     "quote": "recommended the immediate implementation of the new 2021 CKD-EPI creatinine equation refit without the race variable in all laboratories in the United States"
+    },
+    {
+     "src": "niddk-egfr-equations",
+     "loc": "Adult equations",
+     "quote": "equations that do not include a race coefficient"
+    },
+    {
+     "src": "nkf-ckdepi-2021",
+     "loc": "Equation",
+     "quote": "eGFRcr = 142 x min(Scr/κ, 1)α x max(Scr/κ, 1)-1.200 x 0.9938Age x 1.012 [if female]"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }

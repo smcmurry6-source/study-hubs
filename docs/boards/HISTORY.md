@@ -3,6 +3,16 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Endodontics, fourth batch (QB-15-04)
+
+Twelve new endodontics questions, 2,002 in all: a fever after chemotherapy with a sore tooth, welts from household bleach, an antibiotic paste and a drug allergy, tooth pain on a plane, a crown that yellowed after a crash, a missed canal in a lower incisor, and two on numbers that mislead.
+No key was wrong and none was dropped. The audit found three that could be guessed, and all were rewritten. 5 helpers. Next in this chain is QB-15-05. [Report](bank/reports/QB-15.md#qb-15-04).
+
+### 2026-12-31 · General pathology, third batch (QB-10-03)
+
+Thirteen new general pathology questions, 1,990 in all: a hemophilia carrier who can bleed, early HIV that an antibody test misses, a myasthenia flare after azithromycin, sickle cell trait against the disease, and two kidney numbers on one report.
+No key was wrong. The audit found two that could be guessed, and both were rewritten. The last read passed all seven it saw. 5 helpers. Next in this chain is QB-10-04. [Report](bank/reports/QB-10.md#qb-10-03).
+
 ### 2026-12-30 · Pharmacology, third batch (QB-08-03)
 
 Fourteen new pharmacology questions, 1,977 in all, which takes pharmacology to 91 of the 149 planned: what a number needed to treat means for one practice, ibuprofen for a dehydrated patient or after a heart attack, gabapentin with an opioid, epinephrine with propranolol, the epinephrine nasal spray, and how a drug level builds up.
