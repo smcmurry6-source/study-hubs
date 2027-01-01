@@ -6960,6 +6960,11 @@
      "src": "nci-pdq-oral",
      "loc": "Oral mucositis",
      "quote": "Nonsteroidal anti-inflammatory drugs that affect platelet adhesion and damage gastric mucosa are contraindicated, especially if thrombocytopenia is present."
+    },
+    {
+     "src": "nci-pdq-oral",
+     "loc": "Oral mucositis, Analgesics",
+     "quote": "Opioid drugs: oral, intravenous (e.g., bolus, continuous infusion, patient-controlled analgesia), patches, transmucosal."
     }
    ],
    "see": [
@@ -8206,6 +8211,26 @@
    "units": [
     "medcx",
     "prof"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "AC-11",
+   "status": "verified",
+   "risk": "high",
+   "topic": "anticoagulants",
+   "claim": "Stopping apixaban early raises the risk of a clot, stroke included. The label puts this in a boxed warning.",
+   "conditions": "US label. Whether and how to restart or interrupt is for the prescriber.",
+   "cites": [
+    {
+     "src": "dm-eliquis",
+     "loc": "Boxed warning",
+     "quote": "Premature discontinuation of any oral anticoagulant, including ELIQUIS, increases the risk of thrombotic events."
+    }
+   ],
+   "units": [
+    "medcx",
+    "pharm"
    ],
    "recorded": "2027-01-01"
   }

@@ -17778,5 +17778,12 @@
   "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7591000&rettype=xml",
   "kind": "xml",
   "date": "2020"
+ },
+ "aha-perio-news-2025": {
+  "title": "Gum disease may be linked to plaque buildup in arteries, higher risk of major CVD events (release on the 2025 scientific statement)",
+  "org": "American Heart Association",
+  "url": "https://newsroom.heart.org/news/gum-disease-may-be-linked-to-plaque-buildup-in-arteries-higher-risk-of-major-cvd-events",
+  "kind": "html",
+  "date": "2025-12-16"
  }
 }

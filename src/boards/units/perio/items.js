@@ -2407,13 +2407,13 @@ const items = [
       hx: ["Flap surgery on the upper right 4 months ago","Chlorhexidine 0.12% rinse twice a day ever since","Brushes once a day now, \"because the rinse does the work\""],
       findings: ["Brown stain near the gumline and on the tongue","Plaque between most back teeth","Surgical sites healed; probing depths 2-4 mm"] },
     stem: "Which plan is best?",
-    choices: ["Keep the rinse, and polish off the stain at each visit","Keep the rinse, but use it once a day","Stop the rinse, and bleach the teeth","Stop the rinse, polish, and restart full daily cleaning"],
+    choices: ["Keep the rinse, and polish off the stain at each visit","Keep the rinse, but use it once a day","Stop the rinse, bleach the teeth, and restart full cleaning","Stop the rinse, polish the teeth, and restart full cleaning"],
     answer: 3,
     ex: "The rinse helped while the gums were too sore to clean. They have healed. Now it stains, changes her taste and, worst of all, has replaced cleaning: there is plaque between her teeth, and stain is heavier where plaque is left. Using it once a day is a tempting compromise, but it keeps the side effects and the false sense of safety. The stain is on the surface, so it polishes off.",
     why: [
       "The stain would return, and plaque between the teeth would stay.",
       "Less of it still stains, and she would go on trusting it in place of cleaning.",
-      "Stopping is right, but this stain sits on the surface. Polishing removes it.",
+      "Stopping and cleaning are right, but this stain sits on the surface. Polishing removes it, with no need for bleach.",
       "Correct. The sites have healed, and plaque control depends on brushing and cleaning between the teeth."
     ],
     cue: "Chlorhexidine is a bridge while gums heal, not a toothbrush",

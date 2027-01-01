@@ -2692,14 +2692,14 @@ const items = [
       "They don't cancel. Habit B adds over four times as much.",
       "The disease rate would give the number of cases, but it is the same for both habits, so the order holds."
     ],
-    cue: "Cases prevented = how strong the risk is x how many people have it",
+    cue: "Cases prevented = extra risk x how many people have it",
     refs: ["MEA-16"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC53", fk: "FK10", cog: 3, diff: 3,
     concept: "population-attributable-risk", sec: "pubh-measures", added: "2027-01-01", checked: null },
   { id: "b-pubh-0222", lec: "pubh", type: "mcq", phase: "prof",
     stem: "A parent brings a news story headlined \"Fluoride lowers IQ.\" It is about the 2024 review by the National Toxicology Program (NTP). Their town's water has 0.7 mg/L, the level that the U.S. Public Health Service (PHS) recommends. What did the review conclude about fluoride at that level and children's IQ?",
     choices: ["It lowers IQ by a small amount","It has no effect on IQ","It lowers IQ only in bottle-fed babies","There wasn't enough evidence to tell"],
     answer: 3,
-    ex: "The review linked lower IQ to higher exposures, such as water above 1.5 mg/L, more than twice the town's level. For 0.7 mg/L it found too little evidence to decide. \"No effect\" is a tempting way to reassure, but the review didn't say that either. Tell the parent both halves: what was found at high levels, and what is not known at this one.",
+    ex: "The review linked lower IQ to higher exposures, such as water above 1.5 mg/L, more than twice the town's level. A link does not prove that fluoride was the cause. For 0.7 mg/L it found too little evidence to decide. \"No effect\" is a tempting way to reassure, but the review didn't say that either. Tell the parent both halves: what was found at high levels, and what is not known at this one.",
     why: [
       "The link was with higher exposures, such as water above 1.5 mg/L.",
       "That goes further than the review did. It could not decide either way.",

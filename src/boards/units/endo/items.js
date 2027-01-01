@@ -3733,7 +3733,7 @@ const items = [
   { id: "b-endo-0303", lec: "endo", type: "mcq", phase: "tx",
     pbox: { patient: "Male, 41 years old", cc: "\"It swelled up overnight and it's throbbing.\" (since this morning)",
       hx: ["Root canal treatment on tooth 30 was started yesterday for a dead pulp; the tooth had not hurt before","No medical conditions","Ibuprofen 400 mg last night helped a little"],
-      findings: ["Temperature 98.4 F, pulse 78","Soft, movable swelling in the cheek gum beside tooth 30","Tooth 30 is very tender to percussion","No swollen lymph nodes; opens fully"] },
+      findings: ["Temperature 98.4 F, pulse 78","Soft swelling in the gum on the cheek side of tooth 30; it gives when pressed","Tooth 30 is very tender to percussion","No swollen lymph nodes; opens fully"] },
     stem: "What should be done first?",
     choices: ["Drain the swelling and clean the canals again","Prescribe amoxicillin and see him in three days","Extract the tooth, since the treatment has failed","Raise the ibuprofen dose and keep the next visit"],
     answer: 0,
@@ -3759,7 +3759,7 @@ const items = [
       "This seals in whatever has already reached the canals.",
       "A lucency would show that disease has started. Waiting also leaves the canals open longer.",
       "The leak came from the crown side, and the canals can still be reached from there.",
-      "Correct. After months open to saliva, the fillings can no longer be trusted."
+      "Correct. After months open to saliva, the fillings are likely contaminated."
     ],
     cue: "Canal fillings open to saliva for months: retreat before the new crown",
     refs: ["EN-211"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC31", fk: "FK7", cog: 2, diff: 2,
@@ -3770,7 +3770,7 @@ const items = [
     answer: 2,
     ex: "A quiet tooth with a dead pulp can flare up after the first visit: in one trial, 1 patient in 10 did. In that trial, amoxicillin an hour before treatment made no difference. One dose beforehand is the tempting middle way, and it is exactly what was tested. Give a plan for pain relief and a number to call instead.",
     why: [
-      "The bacteria are in a canal with no blood supply. Cleaning removes them, and amoxicillin did not lower the flare-up rate.",
+      "The bacteria are in a canal with no blood supply. Cleaning the canal clears out most of them, and amoxicillin did not lower the flare-up rate.",
       "This was the dose timing tested in the trial, and it did not help.",
       "Correct. In a placebo-controlled trial, amoxicillin did not change how often teeth flared up.",
       "It can. About 10% of the patients in the trial had a flare-up."
@@ -3782,15 +3782,15 @@ const items = [
     pbox: { patient: "Male, 35 years old", cc: "\"It's killing me. I can't think.\" (since noon)",
       hx: ["No medical conditions","No drug allergies","Took nothing for it yet"],
       findings: ["Tooth 14: deep caries; cold gives severe pain that lingers; no swelling","Temperature 98.2 F","The office is closing; treatment is set for 8 a.m. tomorrow"] },
-    stem: "He is given ibuprofen and acetaminophen. What else would relieve him fastest?",
+    stem: "He is given ibuprofen and acetaminophen. What else should he get before he leaves?",
     choices: ["A first dose of amoxicillin","An injection of lidocaine with epinephrine","A tablet of hydrocodone with acetaminophen","A tablet of dexamethasone"],
     answer: 1,
     ex: "Tablets need time to be absorbed. A local anesthetic stops the pain within minutes and covers the gap until the ibuprofen and acetaminophen work, which is why the ADA guideline offers a short-acting one for toothache. Hydrocodone sounds stronger, but it is another slow tablet, and opioids are kept for when the first-line drugs fail or can't be used.",
     why: [
       "An antibiotic does not relieve an inflamed pulp.",
       "Correct. Numbing the tooth works in minutes, while the tablets begin to act.",
-      "It is also a tablet, and an opioid is not first-line. It would add acetaminophen to what he has just taken.",
-      "This tablet takes time to act too, and it is not part of first-line care for a toothache."
+      "This is another tablet that takes time, and an opioid is not first-line. It would add acetaminophen to what he has just taken.",
+      "It takes time to act, and first-line care for a toothache is an NSAID with or without acetaminophen."
     ],
     cue: "Toothache at closing time: numb it now, tablets for the night, treat in the morning",
     refs: ["RX-5","RX-1"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC18", fk: "FK8", cog: 2, diff: 2,

@@ -4162,7 +4162,7 @@ const items = [
   // Launch gaps (2027-01-01): one question for each plain decision on the topic map that had none.
   { id: "b-pros-0299", lec: "pros", type: "mcq", phase: "plan",
     pbox: { patient: "Female, 58 years old", cc: "\"I can't go a day without front teeth.\" (starting a new job)",
-      hx: ["No medical conditions","Lost several lower teeth to gum disease"],
+      hx: ["No medical conditions","Gum disease; her lower teeth have been treated and are stable"],
       findings: ["All remaining upper teeth, 3 through 14, are loose and can't be saved","No pain or swelling","She accepts an upper complete denture"] },
     stem: "Which order of treatment meets her wish and lets most of the ridge heal before the denture is made?",
     choices: ["Back teeth out, healing, then front teeth out as the denture goes in","Front teeth out, healing, then back teeth out as the denture goes in","All teeth out, healing, then the denture","All teeth out on the day the denture goes in"],
@@ -4184,7 +4184,7 @@ const items = [
     stem: "The dentist wants to try the new height before the final crowns. Which way is best?",
     choices: ["Mount the casts again and move them through all bites","A removable splint, worn at night for a month","Fixed provisional crowns, worn for several weeks","The final crowns, set with temporary cement"],
     answer: 2,
-    ex: "Fixed provisionals let him chew, talk and smile at the new height all day, and the dentist can add or trim resin until it is right. The final crowns then copy them. A splint is tempting because it can simply be taken out, but he would not wear it to eat or work, and it changes speech and looks. A splint comes first for patients with jaw joint problems, and he has none.",
+    ex: "Fixed provisionals let him chew, talk and smile at the new height all day, and the dentist can add or trim resin until it is right. The final crowns then copy them. A trial has not been proved to change the result, but it lets both of them see and adjust the plan. A splint is tempting because it can simply be taken out, but he would not wear it to eat or work, and it changes speech and looks. A splint comes first for patients with jaw joint problems, and he has none.",
     why: [
       "Casts show how teeth meet. They can't show how he speaks, chews or feels.",
       "A splint makes speech and chewing harder, and a night-only trial says little about the day.",
@@ -4214,11 +4214,11 @@ const items = [
   { id: "b-pros-0302", lec: "pros", type: "mcq", phase: "dx",
     pbox: { patient: "Female, 63 years old", cc: "\"My mouth burns under the new denture.\" (5 weeks)",
       hx: ["Upper complete denture delivered 6 weeks ago; the old one never bothered her","Takes it out at night and cleans it well","Nystatin for 2 weeks did not help"],
-      findings: ["Bright red palate and ridge, ending exactly at the denture's edge","Fit, borders and bite are correct","Smear: no yeast","Redness cleared in a week without the denture and came back 2 days after wearing it"] },
+      findings: ["Bright red palate and ridge, ending exactly at the denture's edge","Fit, borders and bite are correct","Smear after the redness came back: no yeast","Redness cleared in a week without the denture and came back 2 days after wearing it"] },
     stem: "What should be done next?",
     choices: ["Reline it at the chair with self-cured resin","Give fluconazole for 2 weeks","Arrange patch testing for denture resin","Remake it in the same resin with a softer bite"],
     answer: 2,
-    ex: "The redness follows the denture exactly, goes when it is out and returns when it is in. Fit, hygiene and yeast, the usual causes, have been checked. That leaves a delayed allergy to the resin, and a patch test can show it before a new denture is made. A stronger antifungal is tempting because yeast is the most common cause, but there is no yeast, and nystatin didn't help.",
+    ex: "The redness follows the denture exactly, goes when it is out and returns when it is in. Fit, hygiene and yeast, the usual causes, have been checked. That makes a delayed allergy to the resin likely, and a patch test can show it before a new denture is made. A stronger antifungal is tempting because yeast is the most common cause, but there is no yeast, and nystatin didn't help.",
     why: [
       "Self-cured resin leaves more free monomer, so it could make an allergy worse.",
       "No yeast was found, and the first antifungal made no difference.",
@@ -4235,7 +4235,7 @@ const items = [
     stem: "A new denture is planned. Which step is most likely to help him wear it?",
     choices: ["Move the back border farther back for a tighter seal","Send him home with a plain palate base to practice with","Take the impressions under sedation and deliver as usual","Use a thicker palate so that the denture feels firmer"],
     answer: 1,
-    ex: "The denture itself is sound, and he gags at the mere sight of a tray, so much of this is learned. Learned gagging eases with practice: a thin, plain base worn for short times, then longer ones, while he breathes slowly. Sedation is tempting because it gets the impressions done, but he still has to wear the denture awake.",
+    ex: "The denture itself is sound, and he gags at the mere sight of a tray, so much of this is learned. Learned gagging can ease with practice: a thin, plain base worn for short times, then longer ones, while he breathes slowly. Sedation is tempting because it gets the impressions done, but he still has to wear the denture awake.",
     why: [
       "The border is already right. Going farther back touches the part that sets off the gag.",
       "Correct. Short, calm practice at home lets him get used to a covered palate.",
@@ -4250,7 +4250,7 @@ const items = [
       hx: ["No medical conditions","Understands what he is asking for and can pay"],
       findings: ["28 teeth; four small cavities","Healthy gums; no pain","No sign of depression or confusion"] },
     stem: "Which response is most ethical?",
-    choices: ["Do it, because he understands and consents","Do it after he signs a release of liability","Send him to a surgeon who will agree to it","Explain the harm, decline, and offer to treat the cavities"],
+    choices: ["Do it, because he understands and consents","Do it after he signs a release of liability","Decline, and send him to a surgeon who will do it","Decline, say why, and offer to treat the cavities"],
     answer: 3,
     ex: "A patient can refuse any treatment, but can't require a dentist to do harm. The ADA Code respects his wishes within the bounds of accepted treatment, and removing 28 teeth that can be kept is outside them. His clear understanding makes the first answer tempting: consent is needed for treatment, but it doesn't make a harmful one right. Ask what has worn him out, since implants need dentists too.",
     why: [
@@ -4264,7 +4264,7 @@ const items = [
     concept: "request-to-remove-sound-teeth", sec: "pros-planning", added: "2027-01-01", checked: null },
   { id: "b-pros-0305", lec: "pros", type: "mcq", phase: "prof",
     stem: "Systematic reviews of randomized trials found that complete dentures made without a facebow pleased patients as much as those made with one. A colleague cites this to skip the facebow for crowns on all the teeth of a patient with no missing teeth. What is the best reply?",
-    choices: ["\"I agree. Randomized trials are strong evidence.\"","\"I agree, if this patient doesn't mind.\"","\"I disagree. Patients can't judge a denture.\"","\"I disagree. Those trials tested only dentures.\""],
+    choices: ["\"We can skip it. Randomized trials are strong evidence.\"","\"We can skip it, as long as this patient doesn't mind.\"","\"Those trials are weak. Patients can't judge a denture.\"","\"Those trials tested only dentures. They can't tell us.\""],
     answer: 3,
     ex: "Good evidence answers only the question that was asked. These trials were about people with no teeth and removable dentures. Crowns on natural teeth are a different treatment, fixed in place, in a different kind of patient. The strength of the trials is what tempts: a strong study of dentures is still not a study of crowns. The reviews don't prove that a facebow is needed here either. They just don't say.",
     why: [
@@ -4284,7 +4284,7 @@ const items = [
     why: [
       "They were alike in chosen patients. This one would not have been let in.",
       "Being left out means that no one knows. It doesn't show harm.",
-      "Correct. The findings don't reach a loose implant in someone who grinds.",
+      "Correct. The findings don't reach someone who grinds and whose implant was not firm at placement.",
       "The review didn't test that, and a guard doesn't make the implant firm."
     ],
     cue: "\"No difference\" holds only for patients like those in the trial",

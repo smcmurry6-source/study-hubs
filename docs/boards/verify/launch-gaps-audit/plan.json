@@ -1,0 +1,61 @@
+{
+  "kind": "unit",
+  "unit": "endo",
+  "itemsFile": "docs/boards/verify/qb-05-items.cjs",
+  "highRisk": [
+    "b-endo-0303",
+    "b-endo-0305",
+    "b-endo-0306",
+    "b-gpath-0245",
+    "b-gpath-0248",
+    "b-gpath-0249",
+    "b-gpath-0250",
+    "b-gpath-0252",
+    "b-medcx-0264",
+    "b-medcx-0265",
+    "b-medcx-0267",
+    "b-medcx-0268",
+    "b-medcx-0269",
+    "b-micro-0206",
+    "b-opath-0320",
+    "b-oper-0275",
+    "b-prof-0275",
+    "b-pubh-0222",
+    "b-rad-0252"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 15,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 15,
+      "targets": null
+    },
+    {
+      "name": "B03",
+      "pass": 1,
+      "batch": "batch-B03.md",
+      "key": "key-B03.json",
+      "prompt": "prompt-B03.md",
+      "verdicts": "verdicts-B03.json",
+      "items": 15,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 15,
+  "prepared": "2027-01-01"
+}

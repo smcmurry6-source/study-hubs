@@ -3875,17 +3875,17 @@ const items = [
     checked: { on: '2026-12-31', by: 'verify', round: 1 } },
   // Launch gaps (2027-01-01): one question for each plain decision on the topic map that had none.
   { id: "b-prof-0275", lec: "prof", type: "mcq", phase: "prof",
-    stem: "An adult patient breaks out in hives and struggles to breathe. Two assistants, Maria and Dan, are in the room. Which order from the dentist is best?",
-    choices: ["\"Somebody get the epinephrine, 0.3 milligrams!\"","\"Maria, epinephrine, 0.3 milligrams. Say it back.\"","\"Maria, get me the epinephrine right now!\"","\"Epinephrine, 0.3 milligrams. Both of you, say it back.\""],
+    stem: "An adult patient breaks out in hives and struggles to breathe. Two assistants, Maria and Dan, are in the room. The dentist will give the epinephrine and needs it brought from the emergency kit. Which order is best?",
+    choices: ["\"Somebody bring the epinephrine auto-injector, 0.3 milligrams. Say it back.\"","\"Maria, bring the epinephrine auto-injector, 0.3 milligrams. Say it back.\"","\"Maria, bring me the epinephrine from the emergency kit right now.\"","\"Maria and Dan, bring the epinephrine auto-injector, 0.3 milligrams.\""],
     answer: 1,
-    ex: "An order in an emergency needs three things: one named person, the drug and dose, and a repeat-back. Without a name, both may run for it, or neither. Without the repeat-back, a wrong dose goes unnoticed. Naming Maria but leaving out the dose is the tempting one: it sounds quick and clear, yet she has to come back and ask.",
+    ex: "An order in an emergency needs one named person, exactly what is wanted, and a repeat-back. Without one name, both may run for it, or neither. Naming Maria but not the device or dose is the tempting one: it sounds quick and clear, yet the kit may hold a child's dose too, and nothing checks what she heard. If someone else is to give a drug, the order also names the route.",
     why: [
       "\"Somebody\" is no one. Each may think that the other is going.",
-      "Correct. One person, one drug and dose, and a check that it was heard right.",
-      "Maria knows that it is her job, but not how much to bring, and nothing checks what she heard.",
-      "The dose is checked, but two people share the job and the other tasks wait."
+      "Correct. One person, one exact item, and a check that it was heard right.",
+      "Maria knows that it is her job, but not which device or dose, and she isn't asked to repeat it.",
+      "Two people share one job while other tasks wait, and nothing checks what they heard."
     ],
-    cue: "Emergency order: a name, a dose, and \"say it back\"",
+    cue: "Emergency order: one name, the exact drug and dose, and \"say it back\"; add the route if they will give it",
     refs: ["COM-22","EM-1"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC49", fk: "FK9", cog: 2, diff: 2,
     concept: "named-order-repeated-back", sec: "prof-communication", added: "2027-01-01", checked: null },
   { id: "b-prof-0276", lec: "prof", type: "mcq", phase: "prof",
@@ -3904,7 +3904,7 @@ const items = [
     concept: "transference", sec: "prof-behavior", added: "2027-01-01", checked: null },
   { id: "b-prof-0277", lec: "prof", type: "mcq", phase: "prof",
     stem: "A dentist is asked for the records of a missing patient, last seen 3 years ago. The remains are compared with them. The charting and radiographs are known to be accurate. Which finding argues most strongly that the remains are someone else's?",
-    choices: ["Tooth 3 has a crown; the record shows a filling","Tooth 14 is gone; the record shows it present","Tooth 30 is filled; the record shows it sound","Tooth 19 is present; the record shows it extracted"],
+    choices: ["Tooth 3 has a crown; the record shows a filling","Tooth 14 is gone; the record shows it present","Tooth 30 is filled; the record shows it sound","Natural tooth 19 is present; the record shows it extracted"],
     answer: 3,
     ex: "Ask of each mismatch whether the 3 years could explain it. A filling can be placed, a filling can become a crown, and a tooth can be taken out. An extracted tooth can't come back. A missing tooth looks like the biggest difference, which makes it tempting, but it is an ordinary thing to happen in 3 years.",
     why: [
@@ -3919,7 +3919,7 @@ const items = [
   { id: "b-prof-0278", lec: "prof", type: "mcq", phase: "prof",
     pbox: { patient: "Male, 29 years old; his mother is with him", cc: "\"My tooth has a hole. You numb it and fix it.\" (1 week)",
       hx: ["Intellectual disability; lives with his parents, works at a grocery store","No guardian has been appointed by a court"],
-      findings: ["Tooth 30: moderate cavity; needs a filling","He says in his own words what the filling is for, what could go wrong, and what happens if it is left","He says that he wants it done","Mother: \"I sign everything for him.\""] },
+      findings: ["Tooth 30: moderate cavity; needs a filling","He says in his own words what the filling is for, what could go wrong, what the other choices are, and what happens if it is left","He says that he wants it done","Mother: \"I sign everything for him.\""] },
     stem: "Whose consent does the filling need?",
     choices: ["His own","His mother's, as his parent","His mother's, once he agrees","A court's, before any treatment"],
     answer: 0,

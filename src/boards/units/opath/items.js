@@ -5171,15 +5171,15 @@ const items = [
       "Allergic swelling fades within days and often comes with hives. Hers has lasted 5 months."
     ],
     cue: "Swollen lip that stays, face that weakens and recovers, grooved tongue: Melkersson-Rosenthal",
-    refs: ["DVC-37","DVC-4","FAC-10","SGL-18"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC4", fk: "FK5", cog: 2, diff: 3,
+    refs: ["DVC-37","DVC-4","FAC-10"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC4", fk: "FK5", cog: 2, diff: 3,
     concept: "melkersson-rosenthal", sec: "opath-lookalikes", added: "2027-01-01", checked: null },
   { id: "b-opath-0321", lec: "opath", type: "mcq", phase: "prof",
     stem: "A smooth pink bump on the left cheek has been biopsied and is harmless, so it will be left alone. At a recall visit 2 years later, the dentist wonders whether it has grown. Which entry in the old record would answer that best?",
-    choices: ["\"Pea-sized bump, left cheek. Photo taken, no scale.\"","\"Smooth, pink, firm, on a broad base. Left cheek.\"","\"6 x 4 mm by probe, left cheek, level with tooth 19.\"","\"Benign on biopsy. Patient says it is not growing.\""],
+    choices: ["\"About 5 mm by eye, left cheek. Photo taken, no scale.\"","\"Smooth, pink, firm, on a broad base. Left cheek.\"","\"6 x 4 mm by probe, left cheek, level with tooth 19.\"","\"Benign on biopsy. Patient says it is not growing.\""],
     answer: 2,
     ex: "Growth is a change in size, so the old record needs a measured size and the exact place. With both, the same bump can be measured the same way again. The description of color, surface and base is good charting and helps with the diagnosis, which makes it tempting, but a bump can double in size and still be smooth, pink and firm.",
     why: [
-      "Peas differ, and a photo with no scale can't be measured.",
+      "A guess by eye can be off by more than the growth, and a photo with no scale can't be measured.",
       "This describes it well, but gives nothing to measure against.",
       "Correct. A measured size at a named spot can be checked again.",
       "The biopsy says what it was. A patient's impression is not a measurement."

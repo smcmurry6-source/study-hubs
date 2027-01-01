@@ -5533,18 +5533,23 @@
    "status": "verified",
    "risk": "medium",
    "topic": "perio-heart-evidence",
-   "claim": "The American Heart Association found that gum disease and artery disease are linked even after shared risk factors are counted, but not that one causes the other. Treating the gums lowers inflammation for a while. There was no evidence that it prevents heart disease or changes its course.",
-   "conditions": "A 2012 statement, read as its abstract. Name the AHA in a stem that turns on it.",
+   "claim": "The American Heart Association links gum disease to heart attack, stroke and other artery disease, but says that cause and effect has not been confirmed and that there is no direct evidence that gum treatment prevents heart disease. It adds that lowering inflammation over a lifetime appears to help.",
+   "conditions": "The December 2025 statement (Circulation 2026;153:e73-e88, doi:10.1161/CIR.0000000000001390), read through the AHA's own news release; it updates the 2012 statement, read as its abstract. Name the AHA and the year in a stem that turns on it.",
    "cites": [
     {
-     "src": "aha-perio-asvd-2012",
-     "loc": "Abstract",
-     "quote": "Observational studies to date support an association between PD and ASVD independent of known confounders. They do not, however, support a causative relationship."
+     "src": "aha-perio-news-2025",
+     "loc": "Statement highlights",
+     "quote": "There is also no direct evidence that periodontal treatment will help prevent cardiovascular disease."
+    },
+    {
+     "src": "aha-perio-news-2025",
+     "loc": "Statement highlights",
+     "quote": "treatments that reduce the lifetime exposure to inflammation appear to be beneficial to reducing the risk of developing ASCVD"
     },
     {
      "src": "aha-perio-asvd-2012",
      "loc": "Abstract",
-     "quote": "there is no evidence that they prevent ASVD or modify its outcomes"
+     "quote": "Observational studies to date support an association between PD and ASVD independent of known confounders. They do not, however, support a causative relationship."
     }
    ],
    "units": [
