@@ -144,7 +144,7 @@ more people, never for anything about a person.
 
 - Ordinary nights use an arcade XP session named `deep-pocket`. Each answer uses the Boards question history. Finishing submits a null score, so the regular arcade leaderboard does not receive a score.
 - In migration v111, `game_saves` stores the versioned practice per visitor. Clinic visits expose a public projection. `game_gifts` records gifts. `game_weeks` and `game_week_scores` track the optional challenge separately. `game_bosses` holds the monthly boss.
-- At launch, v112 adds `boards_rewards` and `boards_stamps` for Crown Harbor progress. Wait until the drawings are live.
+- `boards_rewards` and `boards_stamps` hold Crown Harbor progress (v112, since 2027-01-01).
 
 ### Learn and Flashcards (migration_v56, from the redesign's release; [game-server](game-server.md))
 

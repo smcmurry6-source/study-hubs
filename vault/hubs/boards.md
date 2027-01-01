@@ -74,7 +74,7 @@ See the [review](../../docs/boards/verify/rad-notes/review.md)
 and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assignments.
 
 **Crown Harbor (DP-19b, 2026-12-26).** The [reward list](../../docs/boards/game/REWARDS.md) lives in Collections. Its 26 drawings were made again from nothing on 2026-12-31 (Sam), from the game's own pictures: `tools/figures/site/packs/crownharbor.mjs`. A shaded shape there is drawn with `FS` (the outline goes on last) and a hand with `fist()`, over what it holds.
-Only the Boards shelf gets the 15 extra trophies. At launch, wait for the site art on main before applying v112.
+Only the Boards shelf gets the 15 extra trophies. v112 was applied at the launch (2027-01-01).
 The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step.
 
 ## Its pages are its own (the redesign, 2026-12-31)
