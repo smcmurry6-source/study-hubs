@@ -731,10 +731,8 @@ function lint(hub, A){
     notes.push(`${hub}: audio off (archived, or no recordings yet; Listen uses the device's voice, no Timmy Time)`);
   } else if (A.CORE && A.NOTES) {
     const files = (MAN && MAN.files) || {}, hash = html => crypto.createHash('sha1').update(html, 'utf8').digest('hex').slice(0, 12);
-    const texts = {};
-    ['full', 'plain', 'hy'].forEach(level => Object.keys(NN[level] || {}).forEach(id => { texts[`${id}-${level}`] = NN[level][id]; }));
-    if ((A.STUDY && (A.STUDY.guide || []).length) || files.guide) texts.guide = require('child_process').execFileSync('node', [path.join(root, 'tools', 'hub-next', 'guide.mjs'), hub], { cwd: root, encoding: 'utf8' });
-    if (!texts.guide) delete texts.guide;
+    /* every text the hub could have a recording of: a lecture's levels, or each section's (core.json's recBy), and the study guide */
+    const texts = JSON.parse(require('child_process').execFileSync('node', [path.join(root, 'tools', 'audio', 'texts.mjs'), hub], { cwd: root, encoding: 'utf8', maxBuffer: 64 << 20 }));
     const again = key => key === 'guide' ? `python3 tools/narrate.py ${hub} --level guide --force` : `python3 tools/narrate.py ${hub} --level ${key.split('-').pop()} --lec ${key.split('-').slice(0, -1).join('-')} --force`;
     Object.entries(files).forEach(([key, r]) => {
       if (!r || !/^[A-Za-z0-9_-]+\.[0-9a-f]{10}$/.test(r.file || '') || r.file.slice(0, -11) !== key) { problems.push(`${hub}: content/audio.json's ${key} names no file of its own (${JSON.stringify(r && r.file)}; tools/audio/push.mjs writes it)`); return; }

@@ -77,7 +77,8 @@ def lexicon():
 
 def lexhits(line, lex, pat):
     """The lexicon's entries a line uses: a line is spoken again when one of them changes (or a new one matches)."""
-    return {m.group(1).lower(): lex[m.group(1).lower()] for m in pat.finditer(split_markers(line)[0])}
+    hits = (m.group(1).lower() if m.group(1) else m.group(0) for m in pat.finditer(split_markers(line)[0]))      # group 1: a word; else an acronym
+    return {w: lex[w] for w in hits}
 
 
 def stale(line, index, lex, pat):

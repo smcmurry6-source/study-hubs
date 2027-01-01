@@ -19,10 +19,31 @@ PARA_GAP = 0.6
 
 
 def load_lexicon(path):
-    lex = {k: v for k, v in json.load(open(path, encoding="utf-8")).items() if not k.startswith("_")}
-    keys = sorted(lex, key=len, reverse=True)
-    pat = re.compile(r"(?<![\w-])(" + "|".join(re.escape(k) for k in keys) + r")(?![\w-])", re.I)
-    return {k.lower(): v for k, v in lex.items()}, pat
+    raw = json.load(open(path, encoding="utf-8"))
+    lex = {k: v for k, v in raw.items() if not k.startswith("_")}
+    out = {k.lower(): v for k, v in lex.items()}
+    for k, v in list(out.items()):                      # Reichert's: the word and its s, not "Reichert ess"
+        if k[-1:].isalpha() and not k.endswith("s"): out.setdefault(k + "'s", v + ("ᵻz" if v[-1] in "szʃʒ" else "s" if v[-1] in "ptkfθ" else "z"))
+    keys = sorted(out, key=len, reverse=True)
+    # acronyms, in capitals as written: said letter by letter (_letters) or as _exact says
+    caps = {w: letters(w) for w in raw.get("_letters", "").split()}
+    caps.update(raw.get("_exact", {}))
+    for w, ph in list(caps.items()):
+        out[w] = ph                                     # its capitals keep it apart from the lower-case words above
+        for s in ("s", "'s"): out.setdefault(w + s, ph + ("ᵻz" if w[-1] in "SX" else "s" if w[-1] in "F" else "z"))
+    exact = "|".join(re.escape(w) for w in sorted((w for w in out if w != w.lower()), key=len, reverse=True))
+    pat = re.compile(r"(?<![\w-])((?i:" + "|".join(re.escape(k) for k in keys) + r"))(?![\w-])" + (r"|(?<![A-Za-z0-9])(" + exact + r")(?![A-Za-z0-9])" if exact else ""))
+    return out, pat
+
+
+LETTER = {"A": "ˈeɪ", "B": "bˈiː", "C": "sˈiː", "D": "dˈiː", "E": "ˈiː", "F": "ˈɛf", "G": "dʒˈiː", "H": "ˈeɪtʃ", "I": "ˈaɪ", "J": "dʒˈeɪ", "K": "kˈeɪ", "L": "ˈɛl", "M": "ˈɛm",
+          "N": "ˈɛn", "O": "ˈoʊ", "P": "pˈiː", "Q": "kjˈuː", "R": "ˈɑːɹ", "S": "ˈɛs", "T": "tˈiː", "U": "jˈuː", "V": "vˈiː", "W": "dˈʌbəljˌuː", "X": "ˈɛks", "Y": "wˈaɪ", "Z": "zˈiː"}
+
+
+def letters(w):
+    """AAPD -> ˌeɪˌeɪpˌiːdˈiː: each letter's name, the last one stressed. A plural's s (RCTs) is said as one."""
+    s = w[:-1] if w[-1] == "s" else w
+    return "".join(LETTER[c].replace("ˈ", "ˌ") for c in s[:-1]) + LETTER[s[-1]] + ("z" if s != w else "")
 
 
 def parse(script):
@@ -62,7 +83,7 @@ def to_phonemes(text, tok, lex, pat):
         chunk = text[pos:m.start()]
         if chunk.strip():
             out.append(_ph(tok, chunk))
-        out.append(lex[m.group(1).lower()])
+        out.append(lex[m.group(1).lower()] if m.group(1) else lex[m.group(0)])
         pos = m.end()
     if text[pos:].strip():
         out.append(_ph(tok, text[pos:]))

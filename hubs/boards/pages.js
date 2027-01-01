@@ -206,6 +206,17 @@ window.SH_HUB_EXT = function(HX){
   function partOf(prose, sec){ return sec === HY ? $("aside.hy", prose) : $$("section[id]", prose).filter(function(x){ return x.id === sec; })[0]; }
   function redrawList(el, lec){ var nav = $(".lec-list", el); if (nav) { nav.outerHTML = noteList(lec); HX.wireLecPick(el); } }
 
+  /* this section's recording at the level on show, or "" (Listen then reads it in the device's voice). Each section has its
+     own: core.json's recBy, tools/audio/texts.mjs */
+  function recOf(id, sec){ var lv = (HX.NOTES.plain || {})[id] && STATE.ui.level === "plain" ? "plain" : "full"; return HX.recURL((sec === HY ? id + "-" + HY : sec) + "-" + lv); }
+  /* Listen belongs to the section on show: the last one's player and Follow along go with it */
+  function listenTo(el, id, sec){
+    var b = $("#sh-tts-btn", el), url = recOf(id, sec), at = id + "/" + sec; if (!b) return;
+    if (b.__sec && b.__sec !== at) { if (b.__shPlayer) b.__shPlayer.hidden = true; var f = $("[data-follow]", el); if (f) f.hidden = true; }
+    b.__sec = at;
+    if (url) { b.setAttribute("data-sh-tts-audio", "1"); b.removeAttribute("title"); } else { b.removeAttribute("data-sh-tts-audio"); b.title = "Read aloud in your device's voice"; }
+  }
+
   /* the engine has drawn the unit's notes, or a section of the same unit was opened: show the one */
   function notesDrawn(el, lec){
     var id = lec.id, prose = $(".reading-prose", el), art = $(".reading", el); if (!prose || !SECS[id]) return;
@@ -215,7 +226,7 @@ window.SH_HUB_EXT = function(HX){
     var h1 = $(".rd-title", art); h1.innerHTML = '<a href="#notes/' + id + '">' + icon("chevron", 18, "flip") + esc(unit(lec.id).name) + "</a>";
     [".sub", ".mmap", "[data-mmap]", "[data-fold]", ".tool-tip", ".lec-note"].forEach(function(s){ var x = $(s, art); if (x) x.remove(); });
     $$(".reading > .note, .toolbar [data-report-notes]", el).forEach(function(x){ x.remove(); });
-    if (tts) { var t2 = tts.cloneNode(true); tts.replaceWith(t2); t2.addEventListener("click", function(){ var p = partOf(prose, cur.sec); if (window.shTTS && p) window.shTTS.speak(p, t2); }); }
+    if (tts) { var t2 = tts.cloneNode(true); tts.replaceWith(t2); t2.addEventListener("click", function(){ var p = partOf(prose, cur.sec); if (window.shTTS && p) window.shTTS.speak(p, t2, recOf(id, cur.sec)); }); }
     var src = HX.h('<button type="button" class="btn btn-text" data-srcs aria-pressed="' + !!STATE.ui.srcs + '">' + icon("check", 18) + "<span>Sources in the text</span></button>"); bar.appendChild(src);
     src.addEventListener("click", function(){ var on = !STATE.ui.srcs; STATE.ui.srcs = on; HX.saveState(); src.setAttribute("aria-pressed", String(on)); art.classList.toggle("show-src", on); HX.track("notes:sources=" + (on ? "on" : "off")); });
     $$("[data-level]", bar).forEach(function(b){ b.addEventListener("click", function(){ setTimeout(function(){ var n = $('[data-level="' + b.getAttribute("data-level") + '"]', el); if (n) n.focus(); }, 0); }); });
@@ -247,7 +258,7 @@ window.SH_HUB_EXT = function(HX){
     wirePractice(f);
     var d = $("[data-done]", f); d.addEventListener("click", function(){ mark(el, lec, d.getAttribute("data-done"), true); });
     var ur = $("[data-unread]", f); if (ur) ur.addEventListener("click", function(){ mark(el, lec, sec, false); redrawList(el, lec); show(el, lec); });
-    check(el, lec, sec); sources(el, part);
+    check(el, lec, sec); sources(el, part); listenTo(el, id, sec);
     redrawList(el, lec);
   }
   function mark(el, lec, sec, on){

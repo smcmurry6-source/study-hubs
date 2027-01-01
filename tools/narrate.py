@@ -60,6 +60,122 @@ SAY = [
 ]
 
 
+# What board notes write that SAY doesn't cover (2027-01-01, the boards hub): units, Roman numerals, comparisons, fractions
+# and formulas. Run before SAY, by say() below. Acronyms read letter by letter are in tools/podcast/lexicon.json (_letters).
+UNIT = {"mm": "millimeter", "cm": "centimeter", "µm": "micrometer", "μm": "micrometer", "nm": "nanometer", "kg": "kilogram", "g": "gram",
+        "mcg": "microgram", "µg": "microgram", "mL": "milliliter", "L": "liter", "h": "hour", "s": "second", "min": "minute", "MPa": "megapascal",
+        "Da": "dalton", "kV": "kilovolt", "keV": "kilo-electron-volt", "MeV": "mega-electron-volt", "J": "joule", "W": "watt"}
+PER = {"kg": "kilogram", "lb": "pound", "L": "liter", "mL": "milliliter", "dL": "deciliter", "µL": "microliter", "min": "minute", "minute": "minute", "day": "day", "beat": "beat",
+       "mm³": "cubic millimeter", "mm3": "cubic millimeter", "mm": "millimeter", "cm2": "square centimeter", "cm²": "square centimeter"}
+ROMAN = {"I": "one", "II": "two", "III": "three", "IV": "four", "V": "five", "VI": "six", "VII": "seven", "VIII": "eight", "IX": "nine", "X": "ten",
+         "XI": "eleven", "XII": "twelve", "XIII": "thirteen", "XVII": "seventeen"}
+NUMBERED = r"(?:class(?:es)?|types?|stages?|grades?|ASA|ADA|CN|nerves?|schedule|factor|division|posterior|anterior|through|classes:|class,)"   # what a lone I or V counts
+
+
+def roman(t):
+    """Class II -> class two, CN VII -> cranial nerve seven. A lone I, V, X or IV is a number only where it counts something:
+    "I" is also a pronoun, "IV" intravenous and "X" a code."""
+    t = re.sub(r"\bCN (?=[IVX]+\b)", "cranial nerve ", t)
+    t = re.sub(r"\b(IM(?: or |/))IV\b|\bIV\b(?= (?:antibiotic|lipid|methylene|antiresorptive|bisphosphonate|sedation|fluid|dextrose|access|infusion|line))",
+               lambda m: (m.group(1) or "") + "intravenous", t)
+    t = re.sub(r"(?<=[IVX])\s*[-–]\s*(?=[IVX]+\b)", " to ", t)
+    t = re.sub(r"\b(?:XVII|XIII|XII|XI|IX|VIII|VII|VI|IV|III|II)\b", lambda m: ROMAN[m.group(0)], t)
+    num = r"(?:two|three|four|five|six|seven|eight|nine)"
+    t = re.sub(r"(?<![\w.])([IVX])\b(?![-.]?\w)(?=(?:,? (?:or|and|to|through|>)|,) " + num + r"\b)", lambda m: ROMAN[m.group(1)], t)
+    t = re.sub(r"(?i:(?<![\w])(" + NUMBERED + r") )([IV])\b(?![-²']?\w)", lambda m: m.group(1) + " " + ROMAN[m.group(2)], t)
+    t = re.sub(r"\A([IV])(?=:| or )", lambda m: ROMAN[m.group(1)], t)                                # a table row's label
+    t = re.sub(r"\b(nerve|nine,|nine and|nine or) X\b", r"\1 ten", t)
+    t = re.sub(r"(?<![\w.])V(?= to )", "five", t)
+    return t
+
+
+# A word said one way as a noun and another as a verb (use, record). espeak takes most for nouns, so a verb (or the adjective
+# "present") is written with its last letter a capital, which tools/podcast/lexicon.json's _exact gives its own sound;
+# the words the page shows are untouched.
+VERB_AFTER = r"(?:to|can|can't|cannot|may|might|must|should|shouldn't|could|will|would|do|does|don't|doesn't|not|then|also|always|never|still|already|so|and|or|but|you|they|we|who|patients|dentists|clinicians|often|only|instead|significantly)"
+VERBS = [(r"(?i:(?<![\w-])(" + VERB_AFTER + r",? |(?:when|if|once|before|after)[^.;:,]*, )|(\A|[.;:?] |\) |, (?=\w+ (?:the|a|an|it|your|only|no|one|two)\b)))([Uu])se\b(?! or meaning| disorder|:|,)", "usE"),
+         (r"(?<![\w-])(?i:(?<!numbers and )(?<!\. )(?<!; )(?<!; )(?<!other )(?<!common )(?<!main )(?<!best )(?<!clinical )(?<!label )(?<!more ))\b(uses)\b(?= (?!and disclosures)\w| \d)", "useS")]
+
+
+def heteronyms(t):
+    pat, word = VERBS[0]
+    t = re.sub(pat, lambda m: (m.group(1) or m.group(2) or "") + m.group(3) + "sE", t)
+    pat, word = VERBS[1]
+    t = re.sub(pat, word, t)
+    t = re.sub(r"\b(that|both|\w+(?:ories|tions|rceps|sites|dren|sures)|[Cc]ells|Autoclaves) use(?= (?!(?:disorder|of|and|in|for)\b)\w)|\b(liver|caregiver|gingivitis), use\b",
+               lambda m: (m.group(1) + " usE") if m.group(1) else m.group(2) + ", usE", t)
+    t = re.sub(r"\busE(?= as graft)", "use", t); t = re.sub(r"\bUsE(?= longer)", "Use", t)
+    t = re.sub(r"(?<=, )record(?= (?:bilateral|surface))", "recorD", t)
+    rest = r"(?= (?:the|a|an|it|its|how|what|that|probing|recession|consciousness|every|each|each|any|both|all)\b)"
+    t = re.sub(r"\b([Rr])ecord" + rest, r"\1ecorD", t); t = re.sub(r"\brecords" + rest, "recordS", t)
+    t = re.sub(r"\b([Ee])stimates(?= (?:the|how|what|progression|risk)\b)", r"\1stimateS", t)
+    t = re.sub(r"(?<!an )(?<!the )(?<!no )(?<!any )(?<!this )\bincrease(?= (?!in\b|of\b)\w)", "increasE", t)
+    t = re.sub(r"(?<=\w )increases(?= (?!in\b|of\b)[\w])", "increaseS", t)
+    t = re.sub(r"\bpermits(?= (?!and|for|or)\w|,)", "permitS", t)
+    t = re.sub(r"(?<=and )contracts(?= during)", "contractS", t); t = re.sub(r"(?<=[a-z]s )conduct\b", "conducT", t)
+    t = re.sub(r"\bconflicts(?= on\b)", "conflictS", t); t = re.sub(r"(?<=ements )conflict\b", "conflicT", t)
+    t = re.sub(r"(?:(?<=\A)|(?<=[.:] ))([Ss])eparate(?= (?:the|how|what)\b)", r"\1eparatE", t); t = re.sub(r"(?<=damage, )separate(?= the)|(?<=factors )separate\b(?=\.)", "separatE", t)
+    t = re.sub(r"(?<=still )present\b", "presenT", t); t = re.sub(r"\b([Ss])uspect(?= (?!\b(?:is|was)\b)\w)", r"\1uspecT", t)
+    t = re.sub(r"(?<=\()extract(?=,)", "extracT", t); t = re.sub(r"(?<=or )exploit\b", "exploiT", t)
+    t = re.sub(r"(?<=gingiva )tears\b", "tearS", t); t = re.sub(r"(?<=and )tear(?= the)", "teaR", t)
+    return t
+
+
+def unit(m):
+    n, u = m.group("n"), m.group("u")
+    one = n == "1" or m.group("a")     # "1 mm", "a 2 mm increment"
+    return (m.group("a") or "") + n + " " + UNIT[u] + ("" if one else "s")
+
+
+def say(t):
+    """Notes text -> what is spoken."""
+    t = t.replace("’", "'").replace("μ", "µ")
+    t = re.sub(r"~\s*(?=\d)", "about ", t); t = re.sub(r"(?<=[a-z])\+(?=[a-z])", " plus ", t); t = re.sub(r"\bper µL\b", "per microliter", t)
+    t = re.sub(r"\bHbA1c\b", "hemoglobin A1C", t)
+    t = re.sub(r"\b1-800-QUIT-NOW\b", "1 800 quit now", t)
+    t = re.sub(r"\bG\.\s?V\. ?Black", "G V Black", t); t = t.replace("B.E. F.A.S.T.", "be fast")
+    t = re.sub(r"(?<![\w.])([A-Z])\. (?=[a-z]{5,})", r"\1 ", t)                                     # S. mutans
+    t = re.sub(r"\bCL/P\b", "cleft lip with or without cleft palate", t)
+    t = re.sub(r"\bNaF\b", "sodium fluoride", t); t = re.sub(r"\bHCl\b", "hydrochloric acid", t); t = re.sub(r"\bNAD\+", "NAD plus", t)
+    t = re.sub(r"\bI²", "I squared", t); t = re.sub(r"\bLR\+", "positive LR", t); t = re.sub(r"\bLR-(?!\w)", "negative LR", t)
+    t = re.sub(r"\b(\d)\.([A-F])\b", r"\1 \2", t); t = re.sub(r"(\d{4})-(?=(?:March|July|August)\b)", r"\1 through ", t)
+    # fractions, blood pressures, formulas
+    t = re.sub(r"(?<=\d):(?=\d)", " to ", t)                                                          # 1:100,000
+    t = re.sub(r"(?<=[A-Z])-(?=\d)", " ", t)                                                          # MMP-8, not "minus eight"
+    t = re.sub(r"(?<=\d)( percent)?\s*[–](?=\d)", lambda m: (m.group(1) or "") + " to ", t)
+    t = re.sub(r"(?<![\d/])2/3(?![\d/])", "two thirds", t); t = re.sub(r"(?<![\d/])1/3(?![\d/])", "one third", t)
+    t = re.sub(r"(?<![\d/])(\d{2,3})/(\d{2,3})(?![\d/])", r"\1 over \2", t)
+    t = re.sub(r"(?<![\d/])(\d)/(\d{2})(?![\d/])", r"\1 of \2", t)
+    t = re.sub(r"\bad ?/ ?bc\b", "A D over B C", t)
+    t = re.sub(r"(?<=[\])])(?: / ?| ?/ )(?=[\w(])|(?<=[\])])/(?=[\d(])|(?<=[\w%]) ?/ ?(?=\()|(?<=\b1)/(?=[A-Z])|(?<=\b[A-Z])/(?=\d\b)", " over ", t)
+    t = re.sub(r"[^.;]*=[^;]*", lambda m: re.sub(r"(?<=[\w)%\]]) x (?=\w)", " times ", re.sub(r" / ", " over ", m.group(0))), t)      # RR = a / b
+    t = t.replace("+/X/Y", "plus, X, Y").replace("H/U/µ", "H, U, mu"); t = re.sub(r"\bCo-Cr\b", "cobalt-chrome", t)
+    if re.search(r"=|Formula|\(1 - |1 - ", t): t = re.sub(r"(?<=[\w)]) - (?=[\w(])", " minus ", t)
+    t = re.sub(r"(?<=\d) x (?=\d)", " times ", t); t = re.sub(r"\b2x2\b", "two by two", t); t = re.sub(r"(?<=\d)x\b", " times", t)
+    t = re.sub(r">\s*(?=\d)", " more than ", t); t = re.sub(r"<\s*(?=\d)", " less than ", t)
+    t = re.sub(r"\s>\s", ", then ", t) if re.search(r"Type I > |buccal >", t) else re.sub(r"\s>\s", " more than ", t)
+    t = re.sub(r"\s<\s", ", then ", t)
+    t = re.sub(r"(?<=\d)\+(?= sites?\b)", " or more", t); t = re.sub(r"\b([5-9]\d)\+(?!\w)", r"\1 and older", t)
+    # units: "N mg/kg", "N mm", "/mm³"
+    t = re.sub(r"\bmIU/mL\b", "milli-international units per milliliter", t)
+    t = re.sub(r"(?<=\d)\s*mg(?=/)", " milligrams", t); t = re.sub(r"\bmg(?=/(?:mL|L|kg|dL)\b)", "milligrams", t)
+    t = re.sub(r"(?<=\d)\s*mm ?Hg\b", " millimeters of mercury", t)
+    t = re.sub(r"(?<=\d)\s*ppm\b", " parts per million", t)
+    t = re.sub(r"(?P<a>\b(?:[Aa]|[Ee]ach|[Ee]very|one) )?(?P<n>\d[\d,.]*)\s*(?P<u>" + "|".join(sorted(UNIT, key=len, reverse=True)) + r")(?![\w²³'-]|:\w)", unit, t)
+    t = re.sub(r"(?<=\d)-(mm|cm|µm|nm|kg|mL)\b", lambda m: " " + UNIT[m.group(1)], t)                 # a 1-µm particle
+    t = re.sub(r"(?<=[\w])/(" + "|".join(sorted(PER, key=len, reverse=True)) + r")(?![\w²³])", lambda m: " per " + PER[m.group(1)], t)
+    t = re.sub(r"(?<=\d)\s*mm[2²](?!\w)", " square millimeters", t); t = re.sub(r"\bµm\b", "micrometers", t)
+    t = re.sub(r"(?<=\d)\s?°(?!\s?C)", " degrees", t); t = re.sub(r"(?<!\d)% (?=of)", "percent ", t)
+    t = re.sub(r"(?<=\d) per (\w)", r" per \1", t)
+    t = roman(t)
+    t = re.sub(r"\band/or\b", "and or", t); t = re.sub(r"/-(?=\d)", " and ", t)
+    t = re.sub(r"(?<=[\w'.)])/(?=[\w(])", ", ", t)                                                # taste/touch, ACC/AHA
+    t = re.sub(r"\bwk (?=\d)", "week ", t); t = re.sub(r"\b([35]0)S\b", r"\1 S", t); t = re.sub(r"\b9s\b", "nines", t); t = re.sub(r"\bSpPIn\b", "spin", t); t = re.sub(r"\bSnNOut\b", "snout", t)
+    for pat, rep in SAY: t = re.sub(pat, rep, t)
+    t = re.sub(r"\bat\s+at (least|most)\b", r"at \1", t)
+    return heteronyms(t)
+
+
 POWER = {"3": "third", "6": "sixth", "9": "ninth", "12": "twelfth"}
 
 
@@ -89,7 +205,7 @@ class Spoken(HTMLParser):
         if tag in ("p", "li", "h2", "h4", "h3", "h5", "blockquote", "dt", "dd") and self.table is None: self.flush()
         if tag == "table": self.flush(); self.table, self.head = [], []
         elif tag == "tr" and self.table is not None: self.row = []
-        elif tag in ("td", "th") and self.table is not None: self.cell = []
+        elif tag in ("td", "th", "caption") and self.table is not None: self.cell = []
         elif tag == "br": self.buf.append(" "); self.sbuf.append(" ")
         # <span data-say="Lecture 17">L17</span>: the attribute is spoken, the text inside is what the page shows (the study guide's headings)
         if tag == "span" and a.get("data-say") and self.table is None: self.buf.append(a["data-say"]); self.stack.append("say"); return
@@ -98,7 +214,10 @@ class Spoken(HTMLParser):
     def handle_endtag(self, tag):
         if self.stack and (self.stack[-1] == tag or (tag == "span" and self.stack[-1] in ("hy-n", "say"))): self.stack.pop()
         if self.table is not None:
-            if tag in ("td", "th") and self.cell is not None:
+            if tag == "caption" and self.cell is not None:   # a table's title, read before its rows
+                t = " ".join("".join(self.cell).split()); self.cell = None
+                if t: self.shown.append(t); self.items += [("text", t if t[-1] in ".?!:;" else t + "."), ("pause", 0.45)]
+            elif tag in ("td", "th") and self.cell is not None:
                 self.row.append(" ".join("".join(self.cell).split())); self.cell = None
             elif tag == "tr" and self.row is not None:
                 if not self.head and ("th" in self.stack or self._row_is_head): self.head = self.row
@@ -147,7 +266,7 @@ def spoken(html_text, shown=False):
     out, k = [], 0
     for kind, v in p.items:
         if kind == "text":
-            for pat, rep in SAY: v = re.sub(pat, rep, v)
+            v = say(v)
             v = re.sub(r"\(\s*\)", "", " ".join(v.split()))
             if shown: out.append((kind, v, p.shown[k])); k += 1; continue
         out.append((kind, v))
@@ -173,11 +292,14 @@ def load(path):
     if path.endswith(".json"):
         notes = json.load(open(path, encoding="utf-8"))
         hub_dir = os.path.dirname(os.path.dirname(os.path.abspath(path)))
-        R = {lv: notes[lv] for lv in ("full", "plain", "hy") if isinstance(notes.get(lv), dict)}
-        # a professor's study guide (study.json's guide, the page #notes/guide): one recording, audio/guide.mp3, spoken from
-        # the page's readable part as tools/hub-next/guide.mjs writes it (the same HTML build.mjs and the smoke lint hash)
-        g = subprocess.run(["node", os.path.join(HERE, "hub-next", "guide.mjs"), os.path.dirname(os.path.abspath(path))], check=True, capture_output=True, text=True).stdout
-        if g: R["guide"] = {"guide": g}
+        # every text the hub could have a recording of (tools/audio/texts.mjs, which the build, the push and the smoke lint
+        # read too): a lecture's levels, or each section's on a hub that records by section (core.json's "recBy", the boards
+        # hub), and a professor's study guide (study.json's guide, the page #notes/guide), one recording, audio/guide.mp3
+        T = json.loads(subprocess.run(["node", os.path.join(HERE, "audio", "texts.mjs"), os.path.dirname(os.path.abspath(path))], check=True, capture_output=True, text=True).stdout)
+        R = {lv: {} for lv in ("full", "plain", "hy") if isinstance(notes.get(lv), dict)}
+        for key, h in T.items():
+            if key == "guide": R["guide"] = {"guide": h}
+            else: lec, lv = key.rsplit("-", 1); R[lv][lec] = h
         return R, os.path.join(hub_dir, "audio")
     return readings(open(path, encoding="utf-8").read()), os.path.join(os.path.dirname(os.path.abspath(path)), "audio")
 
@@ -252,7 +374,8 @@ def main():
     for level in (a.level or list(R)):
         if level not in R: sys.exit("no %s level in %s" % (level, a.hub))
         for lec in R[level]:
-            if a.lec and lec not in a.lec: continue
+            # --lec pharm names every section of pharm on a hub that records by section
+            if a.lec and lec not in a.lec and not any(lec.startswith(x + "-") and x not in R[level] for x in a.lec): continue
             out = out_path(audio_dir, lec, level)
             if a.text:
                 print("=== %s %s" % (lec, level)); print("\n".join(v for k, v in spoken(R[level][lec]) if k == "text")); continue

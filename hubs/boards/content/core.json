@@ -2,7 +2,7 @@
  "hub": "boards",
  "title": "INBDE Hub",
  "stateKey": "boards-state-v1",
- "audio": "off",
+ "recBy": "section",
  "hy": false,
  "itemStyle": "inbde",
  "likelyTopics": [],
