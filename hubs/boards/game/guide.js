@@ -218,13 +218,13 @@ up={t,steps,i:-1,since:0,back,was:'',sat:new Map()};told=true;if(t.calm)rested=s
 }
 function step(d){
 if(!up)return;do{up.i += d;seat((up.steps[up.i]||[''])[0]||'i.none');}while(up.steps[up.i]&&!sees(up.steps[up.i][0]));const s=up.steps[up.i];if(!s)return done();
-up.since=performance.now();up.was='';$('coachH').textContent=s[1];$('coachText').textContent=s[2];const more=up.i<up.steps.length - 1;
+up.shown=true;up.since=performance.now();up.was='';$('coachH').textContent=s[1];$('coachText').textContent=s[2];const more=up.i<up.steps.length - 1;
 $('coachN').textContent=up.steps.length>1?`${up.i + 1} of ${up.steps.length}`:'';$('coachSkip').hidden=!more;$('coachOn').textContent=more?'Next':'Got it';
 card.classList.remove('dp-came');void card.offsetWidth;card.classList.add('dp-came');lay();sound.play(up.i?'page':'pick');$('coachOn').focus({preventScroll:true});
 }
 function done(){
-if(!up)return;if(!el.isConnected){up=null;return;}const{t,back,sat}=up;sat.forEach((y,p)=>{p.scrollTop=y;});up=null;cancelAnimationFrame(raf);save.meet('tip',[TIPS.indexOf(t)]);if(again.delete(t.id))write(KEY + '-again',[...again].join(' ')||null);sync.soon();
-if(box.open)box.close();page.shield(120);if(back&&back.isConnected&&back!==document.body)back.focus({preventScroll:true});if(last==='question')look();
+if(!up)return;if(!el.isConnected){up=null;return;}const{t,back,sat,shown}=up;up=null;if(box.open)box.close();sat.forEach((y,p)=>{p.scrollTop=y;});cancelAnimationFrame(raf);if(shown){save.meet('tip',[TIPS.indexOf(t)]);if(again.delete(t.id))write(KEY + '-again',[...again].join(' ')||null);sync.soon();}
+page.shield(120);if(back&&back.isConnected&&back!==document.body)back.focus({preventScroll:true});if(last==='question')look();
 }
 function lay(){
 if(!up)return;const l=rects(up.steps[up.i][0]).map(r=>({x:Math.max(3,r.x - PAD),y:Math.max(3,r.y - PAD),w:Math.min(innerWidth - 3,r.x + r.w + PAD)- Math.max(3,r.x - PAD),h:Math.min(innerHeight - 3,r.y + r.h + PAD)- Math.max(3,r.y - PAD)})).map(r=>({x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.w),h:Math.round(r.h)}));

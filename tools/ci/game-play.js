@@ -1168,9 +1168,9 @@ async function tips(browser, { width, height, still, dark }, part) {
     }
     seen.add(id);
   }
-  /* these, one after another: coming back to the screen is what brings up the next */
+  /* these, one after another: coming back to the screen is what brings up the next. Two people talking hold one up, and the game's clock falls behind under 8 frames a second: 11 seconds of talk were over 15 in CI */
   async function here(k, want) {
-    await settledAt(k); for (let left = want.length; left > 0; left--) { const id = await p.waitForFunction(() => window.game.tips.now, null, { timeout: 15000 }).then(h => h.jsonValue(), () => null); if (!id) break; await answer(id); if (left > 1) await get(k => window.game.tips.at(k), k); }
+    await settledAt(k); for (let left = want.length; left > 0; left--) { const id = await p.waitForFunction(() => window.game.tips.now, null, { timeout: 60000 }).then(h => h.jsonValue(), () => null); if (!id) break; await answer(id); if (left > 1) await get(k => window.game.tips.at(k), k); }
     for (const w of want) if (!seen.has(w)) bad.push(`${k}: ${w} never came up`);
   }
   const base0 = { v: 4, born: { t: 0 }, purse: { d: { n: 1, earned: 5000, fights: 12, wins: 8 } }, bought: { 'steri:1': 200 }, best: { level: 9, 'story:gumwood': 3, 'season:winter': 2027 }, last: {}, clinic: { rooms: {} } };

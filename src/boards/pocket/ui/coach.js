@@ -69,14 +69,14 @@ module.exports = function guide({ page, save, sync, sound, world, phase, night, 
     up = { t, steps, i: -1, since: 0, back, was: '', sat: new Map() }; told = true; if (t.calm) rested = save.fights; if (last === 'play') spoke = [fight(), (fight() || {}).turn]; card.querySelector('img').src = world().art.timmy; box.showModal(); step(1); follow();
   }
   function step(d) {
-    if (!up) return; do { up.i += d; seat((up.steps[up.i] || [''])[0] || 'i.none'); } while (up.steps[up.i] && !sees(up.steps[up.i][0])); const s = up.steps[up.i]; if (!s) return done();
-    up.since = performance.now(); up.was = ''; $('coachH').textContent = s[1]; $('coachText').textContent = s[2]; const more = up.i < up.steps.length - 1;
+    if (!up) return; do { up.i += d; seat((up.steps[up.i] || [''])[0] || 'i.none'); } while (up.steps[up.i] && !sees(up.steps[up.i][0])); const s = up.steps[up.i]; if (!s) return done();      // none of it can be seen: left for the next time
+    up.shown = true; up.since = performance.now(); up.was = ''; $('coachH').textContent = s[1]; $('coachText').textContent = s[2]; const more = up.i < up.steps.length - 1;
     $('coachN').textContent = up.steps.length > 1 ? `${up.i + 1} of ${up.steps.length}` : ''; $('coachSkip').hidden = !more; $('coachOn').textContent = more ? 'Next' : 'Got it';
     card.classList.remove('dp-came'); void card.offsetWidth; card.classList.add('dp-came'); lay(); sound.play(up.i ? 'page' : 'pick'); $('coachOn').focus({ preventScroll: true });
   }
   function done() {
-    if (!up) return; if (!el.isConnected) { up = null; return; } const { t, back, sat } = up; sat.forEach((y, p) => { p.scrollTop = y; }); up = null; cancelAnimationFrame(raf); save.meet('tip', [TIPS.indexOf(t)]); if (again.delete(t.id)) write(KEY + '-again', [...again].join(' ') || null); sync.soon();
-    if (box.open) box.close(); page.shield(120); if (back && back.isConnected && back !== document.body) back.focus({ preventScroll: true }); if (last === 'question') look();
+    if (!up) return; if (!el.isConnected) { up = null; return; } const { t, back, sat, shown } = up; up = null; if (box.open) box.close(); sat.forEach((y, p) => { p.scrollTop = y; }); cancelAnimationFrame(raf); if (shown) { save.meet('tip', [TIPS.indexOf(t)]); if (again.delete(t.id)) write(KEY + '-again', [...again].join(' ') || null); sync.soon(); }
+    page.shield(120); if (back && back.isConnected && back !== document.body) back.focus({ preventScroll: true }); if (last === 'question') look();
   }
   /* the rings stay on the things as they move; the card only moves when they've gone somewhere */
   function lay() {
