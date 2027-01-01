@@ -135,7 +135,7 @@ export function says(files) {
     'facts and their sources': Object.fromEntries(Object.entries(facts.facts).map(([id, keys]) => [id, keys.map(k => { assert(facts.sources[k], `${id}: no source ${k}`); return facts.sources[k]; })])),
     sources: Object.fromEntries(Object.values(facts.sources).map(s => [JSON.stringify([s.url, s.name, s.org, s.date]), s])),
   };
-  for (const [level, notes] of Object.entries(J('notes.json'))) out['notes: ' + level] = notes;
+  for (const [level, notes] of Object.entries(J('notes.json'))) out['notes: ' + level] = typeof notes === 'string' ? { text: notes } : notes;   // recBase, the recordings' address, is a string
   for (const f of Object.keys(files)) if (!['core.json', 'questions.json', 'facts.json', 'notes.json'].includes(f)) out[f] = { text: files[f] };
   return out;
 }

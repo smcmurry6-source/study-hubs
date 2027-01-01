@@ -170,7 +170,7 @@ def say(t):
     t = roman(t)
     t = re.sub(r"\band/or\b", "and or", t); t = re.sub(r"/-(?=\d)", " and ", t)
     t = re.sub(r"(?<=[\w'.)])/(?=[\w(])", ", ", t)                                                # taste/touch, ACC/AHA
-    t = re.sub(r"\bwk (?=\d)", "week ", t); t = re.sub(r"\b([35]0)S\b", r"\1 S", t); t = re.sub(r"\b9s\b", "nines", t); t = re.sub(r"\bSpPIn\b", "spin", t); t = re.sub(r"\bSnNOut\b", "snout", t)
+    t = re.sub(r"\bwk (?=\d)", "week ", t); t = re.sub(r"\b([35]0)S\b", r"\1 S", t); t = re.sub(r"\b9s\b", "nines", t); t = re.sub(r"(?i)\bSpPIn\b", "spin", t); t = re.sub(r"(?i)\bSnNOut\b", "snout", t)
     for pat, rep in SAY: t = re.sub(pat, rep, t)
     t = re.sub(r"\bat\s+at (least|most)\b", r"at \1", t)
     return heteronyms(t)

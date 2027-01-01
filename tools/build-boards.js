@@ -586,8 +586,9 @@ async function main() {
   if (r.lintErrors.length || r.problems.length) { console.error('\n✗ build failed: fix the errors above (nothing was written)'); return 1; }
   if (opt.unit) { console.log(`\n✓ unit ${opt.unit} is valid (--unit writes nothing)`); return 0; }
 
-  // files in the folders this writes that it no longer builds (a game bundle dropped, a content file renamed)
-  const leftovers = () => [[r.contentDir, /(\.json|^figures\.(js|css))$/], [r.gameOut, /\.(js|json)$/]].flatMap(([d, re]) =>
+  // files in the folders this writes that it no longer builds (a game bundle dropped, a content file renamed);
+  // audio.json isn't one: tools/audio/push.mjs writes it, and the build only reads it
+  const leftovers = () => [[r.contentDir, /^(?!audio\.json$)(.+\.json|figures\.(js|css))$/], [r.gameOut, /\.(js|json)$/]].flatMap(([d, re]) =>
     exists(d) ? fs.readdirSync(d).filter(f => re.test(f)).map(f => path.join(d, f)).filter(p => !r.outputs.has(p)) : []);
   if (opt.check) {
     const stale = [];

@@ -138,7 +138,7 @@ node tools/audio/push.mjs boards --only <section id>-plain --wait
 ```
 
 How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/narrate-with-kokoro.md). Sizes and the plan:
-[the task](../tasks/2027-01-01-boards-narrate-core.md).
+[the task](../tasks/done/2027-01-01-boards-narrate-core.md).
 
 ## Before you work on it
 

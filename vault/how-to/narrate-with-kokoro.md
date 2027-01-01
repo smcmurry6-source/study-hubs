@@ -62,7 +62,8 @@ python3 tools/narrate.py boards --level plain --lec anes-max-doses --force
   read letter by letter (INR, CEJ); `_exact` are ones said some other way, matched with their capitals (IgA, CoA, NSAIDs).
 - **To check a hub's words:** print them with `--text`, get Kokoro's phonemes for each distinct word (`to_phonemes` in
   `tools/podcast/render_podcast.py`), and compare them with misaki's American dictionaries and CMUdict (pip packages `misaki` and
-  `cmudict`; don't add them here). Read through the words neither has. Then transcribe the recordings with Whisper
+  `cmudict`; don't add them here). Read every difference, small ones too: a wrong vowel scores as a small one ("LID-o-caine" for
+  lidocaine, 2027-01-01). Read through the words neither has. Then transcribe the recordings with Whisper
   (`faster-whisper`, `small.en`) and compare with the script: a word it hears as another word is worth a listen, and one
   it only spells its own way ("mepivacane") is fine.
 
