@@ -1,12 +1,12 @@
 ---
 type: task
-status: blocked
+status: in-progress
 hub: boards
 created: 2027-01-01
 requested-by: Sam
 due:
-waiting-on: Sam (a couple more updates to Crown Harbor first)
-agent:
+waiting-on:
+agent: Claude Code (two sessions, one a trailer)
 pr:
 ---
 
@@ -14,8 +14,8 @@ pr:
 
 ## Goal
 
-Sam, 2027-01-01, asked for two short trailers, then paused them the same day: "I think I'm going to make a couple more
-updates to the game first." **Don't start until Sam says so**, so the footage shows the updated game.
+Sam, 2027-01-01, asked for two short trailers, paused them for two game updates (#899, the guide, and #900, the menus), then the
+same day: "Go ahead and start the videos. Do them in separate session". One session a trailer:
 
 1. **The INBDE Hub**, hosted by Timmy "as normal": how the questions were made, how they were checked and verified, and the
    sources behind them ("communicate that these are good questions"), a little about the hub, and very briefly Crown Harbor
@@ -44,6 +44,8 @@ updates to the game first." **Don't start until Sam says so**, so the footage sh
   - **How they were checked:** separate AI reviewers who never saw the drafting, then an audit
     ([REVIEW](../../docs/boards/bank/REVIEW.md)).
   Take the counts from the bank as it is then.
+- **Who changes what:** the hub trailer's session has `tools/trailer/`; the game trailer's has a folder of its own,
+  `tools/pocket/trailer/`, and uses `tools/trailer/` and `tools/pocket/showcase/` without changing them.
 - **Timmy's trailer tools:** [tools/trailer](../../tools/trailer/README.md) (the studio, the voice, the recorder, the cut). `shots.mjs`
   and `record.mjs` still point at Occlusion, whose page is gone, so the footage scripts need writing for this hub.
 - **The game's footage and score:** [tools/pocket/showcase](../../tools/pocket/showcase/README.md) draws its films and fights a frame at a
@@ -54,7 +56,7 @@ updates to the game first." **Don't start until Sam says so**, so the footage sh
 
 ## Done when
 
-- [ ] Sam says the game updates are in and to go ahead
+- [x] Sam says to go ahead (2027-01-01)
 - [ ] The INBDE Hub trailer is made, each claim matches the pages linked above, and Sam has said yes to it
 - [ ] The Crown Harbor trailer is made from the updated game, without the ending, and Sam has said yes to it
 - [ ] Vault written back (hub note, decisions, this note's Outcome)
@@ -63,5 +65,6 @@ updates to the game first." **Don't start until Sam says so**, so the footage sh
 
 - 2027-01-01 (Claude Code): read the tools and the sources above, then Sam paused it. No script, footage or video was made.
 - 2027-01-01 (Claude Code): Sam said what the hub trailer should say about the questions (in Context).
+- 2027-01-01 (Claude Code): Sam said go ahead, with the game updates merged. Started in two sessions.
 
 ## Outcome
