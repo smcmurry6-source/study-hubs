@@ -362,8 +362,11 @@ const GONE = HUBS.filter((h) => !PAGED.includes(h)).map((h) => path.join(root, "
 for (const h of PAGED) {
   if (!EMBLEMS[h] || !MASTHEADS[h]) continue;
   outs.push([path.join(root, "widget/hub-art/" + h + ".js"), engineHead + "window.SH_HUB_ART_HUB = " +
-    JSON.stringify(Object.assign({ hub: h, tint: TINTS[h], emblem: EMBLEMS[h], masthead: MASTHEADS[h] }, h === "boards" ? { units: UNITS } : {}, arcades[h] ? { games: arcades[h], gamesViewBox: ARCADE_VIEWBOX.join(" ") } : {})) + ";\n"]);
+    JSON.stringify(Object.assign({ hub: h, tint: TINTS[h], emblem: EMBLEMS[h], masthead: MASTHEADS[h] }, arcades[h] ? { games: arcades[h], gamesViewBox: ARCADE_VIEWBOX.join(" ") } : {})) + ";\n"]);
 }
+/* the boards hub's unit pictures, in a file of their own: only the hub's pages draw them (hubs/boards/pages.js), and the
+   dashboard, which loads boards.js for its masthead, doesn't need them (5 KB over the wire) */
+outs.push([path.join(root, "widget/hub-art/boards-units.js"), engineHead + "window.SH_HUB_ART_HUB.units = " + JSON.stringify(UNITS) + ";\n"]);
 /* the new dashboard (widget/dash.js, redesign phase 3) shows every hub at once, so it gets every tint and emblem in one
    file; a hub's masthead still comes from that hub's own file, loaded when its tab is opened */
 outs.push([path.join(root, "widget/hub-art/dash.js"), engineHead + "window.SH_DASH_ART = " +

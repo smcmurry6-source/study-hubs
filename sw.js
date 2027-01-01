@@ -25,7 +25,7 @@ var NO_FIGURES = [];
 var PRECACHE = ['./', 'index.html', 'hubs.js', 'manifest.webmanifest', 'assets/icon.svg',
   'widget/site.bundle.css', 'widget/dash.bundle.js', 'widget/hub.bundle.js', 'widget/rest.bundle.js', 'widget/hub-rest.bundle.js',
   'assets/fonts/nunito-sans-normal.woff2', 'assets/fonts/nunito-sans-italic.woff2', 'assets/fonts/vt323.woff2',
-  'widget/hub-art/class.js', 'widget/hub-art/board.js',
+  'widget/hub-art/class.js', 'widget/hub-art/board.js', 'widget/hub-art/boards-units.js',
   'widget/study-modes.js', 'widget/study-modes.css', 'widget/case-sets.js', 'widget/case-sets.css', 'widget/mock-exam.js', 'widget/mock-exam.css', 'widget/guide.js', 'widget/guide.css', 'widget/sheet.js', 'widget/sheet.css', 'widget/journeys.js', 'widget/hub-art/journeys.js',
   'widget/place.js', 'widget/place.css', 'widget/hub-art/place.js', 'widget/shop.js', 'widget/shop.css', 'widget/hub-art/shop.js',
   'widget/bowling.js', 'widget/hub-art/bowling.js', 'widget/trophies.js', 'widget/trophies.css', 'widget/hub-art/trophies.js',
