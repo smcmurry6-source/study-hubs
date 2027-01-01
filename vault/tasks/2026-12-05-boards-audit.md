@@ -291,7 +291,7 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
 - [x] `hubs.js` (the hub in, its Coming soon card out), `sw.js` with `facts.json`, `widget/ranks.js`, `review/`, `tools/publish-recap.js`, budgets
 - [x] Ask Timmy: the exam note and the hub's tests, within his prompt's limit
 - [x] The About page: the hub, Crown Harbor, trophies, image credits, not affiliated, written with AI
-- [ ] The changelog's test-week lines replaced by one launch line; #70's description rewritten
+- [x] The changelog's test-week lines replaced by one launch line; #70's description rewritten
 - [x] Review of Systems' page down with the launch, its tests moved onto boards ([the inbox](inbox.md))
 
 **D. The questions** ([QB-26's open list](../../docs/boards/bank/reports/QB-26.md#whats-open-and-who-has-it))

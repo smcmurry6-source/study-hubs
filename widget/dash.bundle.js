@@ -604,7 +604,7 @@ $("themeBtn").addEventListener("click", function(){
 var dark = docEl.getAttribute("data-theme") === "dark" || (!themeNow() && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
 var t = dark ? "light" : "dark"; lsSet("sh_theme", t); applyTheme(t); paintTheme(); track("pref:theme=" + t);
 });
-function bareNote(hub){ return !!hub.examNote && [(CLASSES[hub.cls] || {}).short, hub.code, hub.title].indexOf(hub.examNote) >= 0; }
+function bareNote(hub){ return !!hub.examNote && [(CLASSES[hub.cls] || {}).name, hub.title].indexOf(hub.examNote) >= 0; }
 function tabSub(o){
 if (!o.exam) return lastExam(o.hub) ? "Exams finished" : bareNote(o.hub) ? o.hub.tabNote || "Study any time" : o.hub.examNote || "No exam date yet";
 return (o.exam.label || "Exam") + " " + daysText(o.d);
@@ -1061,7 +1061,7 @@ el.innerHTML =
 '<div class="dx-countrow">' +
 (x ? '<p class="dx-count"><b class="num flap" data-flap="' + (d === 0 ? "Today" : d) + '">' + (d === 0 ? "Today" : d) + "</b>" + (d === 0 ? "" : " <span>" + (d === 1 ? "day to go" : "days to go") + "</span>") + "</p>"
 : note ? '<p class="dx-count dx-count-note"><b>' + esc(note) + "</b> <span>Dates aren't announced yet</span></p>"
-: '<p class="dx-count dx-count-none"><span>' + esc(opened ? "You last opened this " + opened : hub.tabNote || "No exam ahead in this hub") + "</span></p>") +
+: '<p class="dx-count dx-count-none"><span>' + esc(opened ? "You last opened this " + opened : hub.cardNote || "No exam ahead in this hub") + "</span></p>") +
 trackHTML(hub, x, d) +
 "</div>" +
 '<p class="dx-livehub" id="hubLive">' + liveLine(hub) + "</p>" + eveHTML(x, d) +

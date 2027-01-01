@@ -2,7 +2,10 @@
 
 Check the title against the [phone](crown-harbor-390.png) and [desktop](crown-harbor-1366.png) captures. Check that the gold-crowned molar clears the controls. Watch the camera advance through all eight arenas and return to Gumwood. Check for a smooth dissolve without a dark frame or a jump. Start the game during a transition. Check that reduced motion starts paused. On a [return visit](crown-harbor-return.png), choose New game and then Keep this one to check that Continue comes back.
 
-Use the PR's Cloudflare Preview link with `/hubs/boards/#more/arcade/deep-pocket`. Look for the Preview badge. Use the same browser and the same link each day. Switching test accounts or adding a persona to the link clears browser storage. Use only made-up names. No class account is needed.
+**Start it:** open https://pr-70.study-hubs-preview.pages.dev/hubs/boards/#harbor on a phone (PR #70 has the `preview` label, so
+the link always has the newest build). Look for the Preview badge. Use the same browser and the same link each day: switching
+test accounts or adding a persona to the link clears browser storage. Use only made-up names. No class account is needed, and
+nothing played there reaches the class's data.
 
 - Hold a menu button, drag off it and release. The menu should stay put. Try a quick tap and keyboard activation. Check that the sparks disappear and that Reduce Motion skips them.
 - Play a day and time a night from choosing the path through pay. Pause during a fight, close and reopen, then check your answers, money and place.

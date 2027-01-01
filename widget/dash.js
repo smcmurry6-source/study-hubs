@@ -371,7 +371,7 @@
   /* ---------- the hub tabs and the open hub's panel ---------- */
   /* an examNote that only repeats the class's or the hub's name (boards' "INBDE": Sam wants no date, or talk of one, until
      it's booked) says nothing the card's title hasn't: the tab reads the hub's tabNote, the card leaves the note out */
-  function bareNote(hub){ return !!hub.examNote && [(CLASSES[hub.cls] || {}).short, hub.code, hub.title].indexOf(hub.examNote) >= 0; }
+  function bareNote(hub){ return !!hub.examNote && [(CLASSES[hub.cls] || {}).name, hub.title].indexOf(hub.examNote) >= 0; }
   function tabSub(o){
     if (!o.exam) return lastExam(o.hub) ? "Exams finished" : bareNote(o.hub) ? o.hub.tabNote || "Study any time" : o.hub.examNote || "No exam date yet";
     return (o.exam.label || "Exam") + " " + daysText(o.d);
@@ -909,7 +909,7 @@
             '<div class="dx-countrow">' +
               (x ? '<p class="dx-count"><b class="num flap" data-flap="' + (d === 0 ? "Today" : d) + '">' + (d === 0 ? "Today" : d) + "</b>" + (d === 0 ? "" : " <span>" + (d === 1 ? "day to go" : "days to go") + "</span>") + "</p>"
                  : note ? '<p class="dx-count dx-count-note"><b>' + esc(note) + "</b> <span>Dates aren't announced yet</span></p>"
-                 : '<p class="dx-count dx-count-none"><span>' + esc(opened ? "You last opened this " + opened : hub.tabNote || "No exam ahead in this hub") + "</span></p>") +
+                 : '<p class="dx-count dx-count-none"><span>' + esc(opened ? "You last opened this " + opened : hub.cardNote || "No exam ahead in this hub") + "</span></p>") +
               trackHTML(hub, x, d) +
             "</div>" +
             '<p class="dx-livehub" id="hubLive">' + liveLine(hub) + "</p>" + eveHTML(x, d) +

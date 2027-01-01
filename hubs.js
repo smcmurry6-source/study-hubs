@@ -65,6 +65,7 @@ window.SH_DASH_DATA = {
    "exams": [],
    "examNote": "INBDE",
    "tabNote": "About 2,500 questions",
+   "cardNote": "19 units, 132 patient cases and a game",
    "updated": "2027-01-01",
    "desc": "The whole INBDE in one hub, for the long run to the exam: about 2,500 questions in the INBDE's own style (one best answer from 3 to 5 choices, every choice explained, with sources), 132 patient cases, and notes for all 19 units at two levels, Core and Deep dive. A daily set brings back what's due for review. Timed blocks and a full-length practice exam run at the INBDE's pace. Crown Harbor is a game played with the same questions. Written with AI from public sources and checked by AI reviewers. Not affiliated with the ADA or the JCNDE.",
    "stateKey": "boards-state-v1"
