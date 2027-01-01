@@ -3530,7 +3530,7 @@ const items = [
     ],
     cue: "On the ADA form, three new cavities mean high risk; a low mutans count doesn't cancel them",
     refs: ["CDX-16","CAR-10"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC10", fk: "FK5", cog: 2, diff: 2,
-    concept: "mutans-count-and-risk", sec: "oper-caries", added: "2027-01-01", checked: null },
+    concept: "mutans-count-and-risk", sec: "oper-caries", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
   { id: "b-oper-0276", lec: "oper", type: "mcq", phase: "prof",
     stem: "A company says that its new adhesive has a higher bond strength on extracted teeth than the one a dentist uses now. The dentist's adhesive has a good long-term record in patients. Which evidence for the new product would best justify a switch?",
     choices: ["A trial of both in Class I fillings over several years","A trial of both in noncarious cervical lesions over several years","High bond strength after a year of storage in water","Good ratings from dentists who have used it for 6 months"],
@@ -3544,7 +3544,7 @@ const items = [
     ],
     cue: "Judge an adhesive by cervical fillings that stay in for years, not by laboratory strength",
     refs: ["ADH-13"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC41", fk: "FK10", cog: 3, diff: 2,
-    concept: "adhesive-evidence-to-switch", sec: "oper-composite", added: "2027-01-01", checked: null },
+    concept: "adhesive-evidence-to-switch", sec: "oper-composite", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
   // End of the launch gaps.
 ];
 

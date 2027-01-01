@@ -3099,7 +3099,7 @@ const items = [
     ],
     cue: "Can't hold any sensor: extraoral bitewings beat no images, but a sensor is still first choice",
     refs: ["RXS-32","RXS-23"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC14", fk: "FK9", cog: 2, diff: 2,
-    concept: "extraoral-bitewing-for-gagger", sec: "rad-selection", added: "2027-01-01", checked: null },
+    concept: "extraoral-bitewing-for-gagger", sec: "rad-selection", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
   // End of the launch gaps.
 ];
 

@@ -77,6 +77,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] (Done in QB-26.) Make `tools/boards/lint-core.cjs` fail a question whose `fmt` isn't exactly `except`, `not` or `least`. One was saved as `EXCEPT`, and the question bank's EXCEPT filter missed it (fixed in QB-17-02).
 - [x] [QB-25](../../docs/boards/bank/reports/QB-25.md). Repeated exams, and the study, review, game and device checks. Five bugs in the hub's code fixed; no question changed.
 - [x] [QB-26](../../docs/boards/bank/reports/QB-26.md). The recount, the remaining blueprint differences and the launch handoff. 2,495 questions.
+- [x] [The launch gaps](../../docs/boards/bank/reports/launch-gaps.md) (Sam, 2027-01-01). One question for each of the 45 plain decisions that had none. 2,540 questions.
 - [ ] QB-27. First aggregate review and dated follow-up, after the launch. It also has what [QB-26 left open](../../docs/boards/bank/reports/QB-26.md#whats-open-and-who-has-it):
   the 75 untested decisions, new questions for FK4, FK5, FK2 and FK10 first, 37 partly verified facts, three perio sources, the readers' wording notes, and more cases.
 - [x] Sam's two calls from QB-05 ("Go with your recommendation on answer order. Near repeats can be removed"): 17 near-repeats

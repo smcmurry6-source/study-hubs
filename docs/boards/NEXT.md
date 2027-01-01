@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-31)
+# Boards hub: what the next session does (handoff, updated 2027-01-01)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -9,7 +9,7 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,495 are published and none wait
+The 19 original units are built and every drafted question is settled: 2,540 are published, the last 45 on the [launch gaps](bank/reports/launch-gaps.md), and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B to H](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [infection control](bank/reports/QB-14.md), [microbiology and immunity](bank/reports/QB-11.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md), [operative](bank/reports/QB-17.md), [oral surgery, perio, pediatrics and ortho](bank/reports/QB-18.md), [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). [QB-24](bank/reports/QB-24.md) is done: all 25 cases and 50 standalones we wanted need their image. The original launch checklist still applies.
 
 **The bank is done: tested ([QB-25](bank/reports/QB-25.md)), recounted and handed off ([QB-26](bank/reports/QB-26.md), which lists what is open and who has it).** No person has read the questions. Next are the [launch steps](../../vault/tasks/2026-12-05-boards-audit.md). QB-27 comes after the launch.
@@ -29,7 +29,7 @@ in [game/](game/README.md); a game session does the next unticked one in [game/B
 in `BUILD_SPEC.md` 6, `design/` or briefs T-15 to T-17 says Chairside, that plan wins: its code came out in DP-01 (2026-12-23). Unit work, the hub's art, Sam's spot
 checks and the backup don't wait for it. Follow the [bank briefs](bank/BUILD.md) for second questions and new cases.
 
-After the [clinic performance tests](verify/dp-21/README.md#rendering-performance), [short screen tests](verify/dp-21/README.md#short-screen-stress-test) and [motion and clipping pass](verify/dp-21/README.md#motion-and-clipping), DP-21 awaits the [phone week](verify/dp-21/README.md) and fixes. Sam requested the [showcase](../../tools/pocket/showcase/README.md) during testing. Both cuts are private and include the ending. The second adds dialogue boxes and character sounds. See the [review and listening list](verify/dp-20/README.md). Keep `migration_v112.sql` pending until the launch serves the Crown Harbor
+After the [clinic performance tests](verify/dp-21/README.md#rendering-performance), [short screen tests](verify/dp-21/README.md#short-screen-stress-test) and [motion and clipping pass](verify/dp-21/README.md#motion-and-clipping), DP-21 is closed: Sam dropped the [phone week](verify/dp-21/README.md) (2027-01-01). Sam requested the [showcase](../../tools/pocket/showcase/README.md) during testing. Both cuts are private and include the ending. The second adds dialogue boxes and character sounds. See the [review and listening list](verify/dp-20/README.md). Keep `migration_v112.sql` pending until the launch serves the Crown Harbor
 drawings on main. Applying it earlier would give people pieces the live site cannot draw.
 
 ## One launch with all 19 units and the game (2026-12-05)
@@ -196,7 +196,7 @@ Second questions drafted (2026-12-26): 30 new standalones (`b-peds-0161` to `b-p
 - Sam's spot check is still due. Use `node tools/boards/item-sheet.js peds --sample 10`.
 
 **Pros is complete at 84** (2026-12-18). Nine cases cover 42 decisions. The new items are 0185–0188.
-Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-pros-0218`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pros-second-r1/`). Those are published, and so are 74 more ([QB-16](bank/reports/QB-16.md)). The next free ID is `b-pros-0295`. See `verify/pros-r4` through `pros-r8`.
+Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-pros-0218`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pros-second-r1/`). Those are published, and so are 74 more ([QB-16](bank/reports/QB-16.md)). The next free ID is `b-pros-0307`. See `verify/pros-r4` through `pros-r8`.
 - At the source review, keep 0141 about attachment design. IMP-27 does not give individual insert ratings.
   Keep 0188 away from the disputed boundary of 0.40. For 0127, distinguish the patient’s hypertension
   from drug interactions specific to nonselective beta blockers. Review 0129’s cognitive level with Sam.
@@ -260,7 +260,7 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   lean on the Part A hospital-stay rule three times. The CMS dental page (FIN-6, FIN-7) was exact on 2027-01-01; re-check it yearly.
 
 **Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
-[QB-13 is complete](bank/reports/QB-13.md#qb-13-07) with 143 standalones and 21 questions in five cases, none pending. Keep 0128, 0223, 0233 and 0268 retired. The next free ID is 0275. The Codex chain ends here.
+[QB-13 is complete](bank/reports/QB-13.md#qb-13-07) with 143 standalones and 21 questions in five cases, none pending; [four more](bank/reports/launch-gaps.md) came on 2027-01-01. Keep 0128, 0223, 0233 and 0268 retired. The next free ID is 0279. The Codex chain ends here.
 The HIPAA access questions (0120, 0190) ask about the extension, which the 2026 rule keeps, so they hold after July 19, 2027.
 At yearly review, recheck HPA-12 and the status of Section 1557.
 Keep the disability law written out and state-specific limits out of keys.
@@ -305,7 +305,7 @@ The [history](HISTORY.md) links all rounds.
 6. ~~T-15, the wiring~~ done (2027-01-01, #885), with Review of Systems' page taken down in the same PR.
    **What's left before the launch is one list:** "The last list before the launch" in
    [the launch task](../../vault/tasks/2026-12-05-boards-audit.md), launch-day steps and migration included.
-7. **Before the launch, on `main`:** the database backup (the site evaluation's first box, `vault/tasks/2026-11-27-site-evaluation.md`).
+7. **Before the launch, on `main`:** the database backup, to Sam's Google Drive (built; Sam turns it on: `vault/how-to/back-up-the-database.md`).
 
 **After the launch:** the recovery code and the handover page (on `main`), the yearly outline re-check.
 

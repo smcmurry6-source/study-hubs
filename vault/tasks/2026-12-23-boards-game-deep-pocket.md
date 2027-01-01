@@ -57,7 +57,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Sam's call on the launch: "Boards hub should launch with the game", with all 8 regions finished
 - [x] The full plan, with Sam's answers
 - [x] DP-20 settled the route adjustment and kept branching. [Results](../../docs/boards/game/RULES.md#dp-20-on-the-finished-game).
-- [ ] DP-21 time actual nights on phones. The 90% length goal is still open. Record whether the tails get in the way.
+- [x] ~~DP-21 time actual nights on phones. The 90% length goal is still open. Record whether the tails get in the way.~~ Dropped, not done (Sam, 2027-01-01: "Im not doing phone week").
 - [x] Ordinary nights now finish a private arcade session for XP and crowns. Checked repeat claims and the first daily game in a disposable database.
 - [x] `migration_v110.sql` applied (2026-12-23)
 - [x] `migration_v111.sql` applied (2026-12-23, Sam in chat: "Merge the migration"), in `supabase/schema.sql` here; its job, `sh-game`, runs every 5 minutes
@@ -89,7 +89,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [ ] A practice with every room at level 3 was very full to look at: Sam called it "a bit cramped" (2026-12-24) and every room is a third bigger each way now (DP-08c). Sam's word on the new size
 - [x] Build the Crown Harbor collection and Boards trophies ([REWARDS.md](../../docs/boards/game/REWARDS.md), DP-19b, 2026-12-26).
 - [ ] At launch, once main serves the Crown Harbor drawings, apply migration_v112.sql and update the pending list.
-- [ ] How smoothly the practice runs on a real phone: only tried on a computer without a graphics chip, where it can't be told (Sam's play link, or DP-21)
+- [x] ~~How smoothly the practice runs on a real phone: only tried on a computer without a graphics chip, where it can't be told (Sam's play link, or DP-21)~~ Dropped, not done (Sam, 2027-01-01: "Im not doing phone week").
 - [ ] The briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [x] DP-21b. [Crown Harbor showcase](../../tools/pocket/showcase/README.md), eight minutes with the new start screen, all eight regions and the ending. The second cut adds the game’s dialogue boxes, character chatter and a louder effects mix. Both stay off the site.
 - [ ] The boards hub live with the game
@@ -229,19 +229,19 @@ at the first unticked brief, on `claude/boards-hub`.
   Rechecked the corrected clinical lines independently. The private Claude play link has DP-20 since 2026-12-29.
 - [x] Add sourced explanations to all 60 instrument cards. “In the clinic” opens in the bag and Almanac. The game-goals test checks the fact references.
 - [x] Independent review checked all 60 instrument notes against their cited records. Tightened six explanations and rounded the blue light wavelength.
-- [ ] DP-21 check the wide harbor view on real hardware and listen to the effects and music in the review.
+- [x] ~~DP-21 check the wide harbor view on real hardware and listen to the effects and music in the review.~~ Dropped, not done (Sam, 2027-01-01: "Im not doing phone week").
 
 ## Outcome
 
 - 2026-12-27. DP-21 browser pass and [phone guide](../../docs/boards/verify/dp-21/README.md). The hosted fixture preview is the trial build. The separate Claude artifact update remains pending.
 - [x] Sam completed the playtest and reported “Looks good.” No issues reported.
-- [ ] Confirm friend coverage for the seven-day trial. Record dates, real screen-reader and iPhone results, issues and retests here. Fix findings before checking DP-21. Sam requested DP-21b during testing.
+- [x] ~~Confirm friend coverage for the seven-day trial. Record dates, real screen-reader and iPhone results, issues and retests here. Fix findings before checking DP-21. Sam requested DP-21b during testing.~~ Dropped, not done (Sam, 2027-01-01: "Im not doing phone week").
 
 - [x] 2026-12-27. Deep Pocket motion and clipping pass on synthetic saves. Fixed clinic paths and depth, camera drift, combat framing and timing.
   [Pictures, regression tests and remaining phone checks](../../docs/boards/verify/dp-21/README.md#motion-and-clipping). Keep DP-21 open.
 
 - [x] 2026-12-28. Stress test rotation and crowded fights on short browser screens. [Test steps](../../docs/boards/verify/dp-21/README.md#short-screen-stress-test). Physical devices remain in DP-21.
-- [ ] DP-21 phone week. Check opposing walkers at reception and on shared aisles, including when the clinic is full. Check for a blank frame after rotation and for achievement messages covering health bars.
+- [x] ~~DP-21 phone week. Check opposing walkers at reception and on shared aisles, including when the clinic is full. Check for a blank frame after rotation and for achievement messages covering health bars.~~ Dropped, not done (Sam, 2027-01-01: "Im not doing phone week").
 - [x] 2026-12-28. Measured and improved frame pacing in the crowded practice. [Results and repeatable test](../../docs/boards/verify/dp-21/README.md#rendering-performance). Check touch and display quality on hardware during DP-21.
 - [x] Walkers step aside on shared paths. Hub messages move below the health bars during fights. Check the revised behavior on hardware with the other DP-21 retests.
 - [x] Desktop audit pass. Address the train edges, car targets, question panels, clinic framing, regional lights and scrolling. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout).

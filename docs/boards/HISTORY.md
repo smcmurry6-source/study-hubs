@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2027-01-01 · The last gaps filled, the phone week dropped, a database backup
+
+Sam: "Im not doing phone week. Go ahead and do the 45 questions. Can we use google drive for the backup?" Forty-five questions went in, one for each plain decision the topic map had none for: 2,540 in all. No key was wrong and **no person has read them** ([report](bank/reports/launch-gaps.md)).
+DP-21 closed without the phone week. The backup is built and a full restore passes on made-up rows; it starts once `migration_v113.sql` is applied and Sam turns it on ([how](../../vault/how-to/back-up-the-database.md)).
+
 ### 2026-12-31 · The bank recounted and handed off (QB-26)
 
 2,495 questions, 132 cases, "about 2,500" to students. **No person has read them.** Forty-seven had been reworded after their last reader saw them, so they were read again, with 83 whose explanations had gained a claim. No key was wrong.

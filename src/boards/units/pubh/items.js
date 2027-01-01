@@ -2694,7 +2694,7 @@ const items = [
     ],
     cue: "Cases prevented = extra risk x how many people have it",
     refs: ["MEA-16"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC53", fk: "FK10", cog: 3, diff: 3,
-    concept: "population-attributable-risk", sec: "pubh-measures", added: "2027-01-01", checked: null },
+    concept: "population-attributable-risk", sec: "pubh-measures", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
   { id: "b-pubh-0222", lec: "pubh", type: "mcq", phase: "prof",
     stem: "A parent brings a news story headlined \"Fluoride lowers IQ.\" It is about the 2024 review by the National Toxicology Program (NTP). Their town's water has 0.7 mg/L, the level that the U.S. Public Health Service (PHS) recommends. What did the review conclude about fluoride at that level and children's IQ?",
     choices: ["It lowers IQ by a small amount","It has no effect on IQ","It lowers IQ only when other fluoride sources are added","There wasn't enough evidence to tell"],
@@ -2708,7 +2708,7 @@ const items = [
     ],
     cue: "The review: a link above 1.5 mg/L, not enough evidence at 0.7",
     refs: ["FLU-13","FLU-1"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC53", fk: "FK10", cog: 2, diff: 2,
-    concept: "fluoride-iq-review-limits", sec: "pubh-fluoride", added: "2027-01-01", checked: null },
+    concept: "fluoride-iq-review-limits", sec: "pubh-fluoride", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
   // End of the launch gaps.
 ];
 

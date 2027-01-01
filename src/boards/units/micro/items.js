@@ -2371,7 +2371,7 @@ const items = [
     ],
     cue: "Too young for MMR: protect the baby by vaccinating everyone around her",
     refs: ["MSL-2"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC53", fk: "FK5", cog: 2, diff: 2,
-    concept: "protect-infant-before-mmr", sec: "micro-adaptive", added: "2027-01-01", checked: null },
+    concept: "protect-infant-before-mmr", sec: "micro-adaptive", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
   // End of the launch gaps.
 ];
 

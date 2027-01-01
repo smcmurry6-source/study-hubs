@@ -317,6 +317,7 @@ questions"). Nothing stops at 2,000.
   unresolved items have owners, and the [launch task](../../../vault/tasks/2026-12-05-boards-audit.md)
   has the accurate student-facing count. Preserve the existing release decision.
   *December 31, 2026.* [The report and handoff](reports/QB-26.md): 2,495 questions, about 2,500 to students. No person has read them. No key was wrong; 25 questions fixed, two added. Next is the launch, then QB-27.
+  *January 1, 2027.* Sam asked for the [45 plain decisions nobody had tested](reports/launch-gaps.md): 2,540 questions.
 - [ ] **QB-27 · After launch, and yearly.** The hub launches once, after QB-26 (Sam, 2026-12-29). The yearly check runs before then
   too. After launch, at the first useful aggregate sample, use [question health](../../../vault/reference/question-health.md)
   and Sam's feedback to review ambiguous questions, missed concepts and repeated cases. At the yearly check,

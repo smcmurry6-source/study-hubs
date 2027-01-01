@@ -1,0 +1,751 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 13,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0305",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The trial gave one 3 g dose an hour beforehand; the patient may mean a several-day course, which it did not test. Why A applies the result to amoxicillin in general. One 70-patient trial is also small.",
+          "suggestion": "In the explanation, say 'a single dose an hour before treatment, in one small trial', so the reach of the evidence is clear."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0302",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Why D explains only the root planing and never says why the antibiotic is wrong.",
+          "suggestion": "Add 'and an antibiotic does not close it'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cited record says long, deep grooves have a poor outlook and may need surgery or extraction. This pocket is 8 mm, and the explanation does not mention outlook or access.",
+          "suggestion": "Add one sentence: a groove this deep may need a small flap to reach, and the outlook depends on how far down it runs."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0245",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that contains the word 'platelets', and the one abnormal value in the box is labeled 'Platelets 14,000/uL (normal 150,000-400,000)'. A student can match the word and key D without knowing that marrow failure and leukemia lower several cell lines.",
+          "suggestion": "Make another option name platelets too: replace C with 'Platelets that don't work properly' (why: poor function bleeds the same way but the count is usually normal), or reword so that no option uses the word, for example D 'An immune attack on one kind of blood cell'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0251",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the shortest option and the only plain 'no'; two options begin 'Go ahead'. The cautious answer is guessable, although B is a fair competitor.",
+          "suggestion": "Lengthen A to match, for example 'Avoid it, because the lip could scar the same way'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0306",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only injection among three tablets or doses by mouth, and the stem stresses 'right now'.",
+          "suggestion": "Optional: swap one tablet for another fast-sounding choice, such as topical benzocaine gel on the gum."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited steroid recommendation covers surgical extractions, not toothache, and no cited record supports why B (antibiotics do not relieve an inflamed pulp). Both lines are clinically right.",
+          "suggestion": "Cite the record on antibiotics in irreversible pulpitis for B, and keep D resting on first-line care, as written."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0246",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0303",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation calls the swelling 'small and local', but the box gives no size.",
+          "suggestion": "Add a size to the finding, for example '1.5 cm soft swelling'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0250",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The warning that steroids must not be stopped suddenly is correct but rests only on a condition note in END-16, not on a quoted source.",
+          "suggestion": "Cite the adrenal suppression record as well."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0301",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not mention that the repaired teeth still need follow-up until the roots finish, so a student could think B's recall is wrong in itself rather than inadequate alone.",
+          "suggestion": "End why B with 'Checks are still needed after the tubercle is protected'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0247",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The raised C-reactive protein is left without a next step.",
+          "suggestion": "Add that his physician should follow up the raised test."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0307",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C (keep moving) and D (hold still at length) are direct opposites, which hints that the key is one of the two.",
+          "suggestion": "Optional: change D to another plausible change, for example 'Press harder, so fewer passes are needed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0248",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation covers only the gap before surgery. The same label section also calls for a wait after major surgery until the wound has healed, and restarting too early is the other half of the risk.",
+          "suggestion": "Add 'The oncologist also decides when to restart, once the wound has healed'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item turns on a drug's effect and label, but is tagged FK1.",
+          "suggestion": "Consider FK8 (pharmacology)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0304",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "key",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "B has some support: clinical studies differ on whether well-filled canals with normal bone need retreatment after exposure, and the only cited support is one 1991 laboratory study. A is still the conventional best answer at 7 months, and the explanation admits the disagreement.",
+          "suggestion": "Keep the key; a clinical or guideline source on coronal leakage would strengthen it."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Type 2 diabetes with metformin has no control value and is never used or dismissed in the explanation.",
+          "suggestion": "Remove it, or give an HbA1c and say it does not change the plan."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0268",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box gives 90% on 2 L/min but not whether that is her usual reading. A new drop to 90% would argue for deferring the filling and calling her physician, which no option offers.",
+          "suggestion": "Write 'Oxygen saturation 90% on 2 L/min, her usual'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue 'skip the sedative' reads as an absolute ban; RES-14 says caution, not an absolute ban, and the explanation itself leaves room to plan with her physician.",
+          "suggestion": "Cue: 'COPD on oxygen: sit up, and try coaching before any sedative'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0253",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The teaching point (an open question to the physician gets a better answer than 'cleared?') is reasoning; EN-137 only supports sending the reason for referral and the relevant history, and it concerns dentist-to-dentist referral.",
+          "suggestion": "Note in the record that this step is our reasoning."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0271",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The why line for D says 'He has no fever or swelling', but the box gives no temperature, only 'no swelling'. Fever matters in sickle cell disease (it needs urgent medical care and would change the antibiotic decision), so the rejection of D rests on a fact the student was never given.",
+          "suggestion": "Add 'Temperature 98.4 F' to Current Findings."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The pulp is dead and the canal is infected' and 'the infection in the bone' are stated as certain. EN-94's own condition says not every apical lesion is proof of infection, and this pulp died from blocked vessels in an intact tooth. The bone change is usually an inflammatory response to the canal.",
+          "suggestion": "Say 'the pulp is dead and the canal has most likely become infected'; in B, 'Waiting lets the bone loss at the root end grow'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0208",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0269",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0206",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation leaves out what parents should do if she is exposed: call her physician at once, since infants too young for MMR can be given immune globulin within 6 days.",
+          "suggestion": "Add one sentence: 'If she is exposed, call her physician the same day.' Cite a fact for it."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D adds 'she needs no other step', an absolute that marks it as wrong.",
+          "suggestion": "'Wait for her routine dose at 12 months'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0265",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The acetaminophen statements (often too weak, can hide a fever) are right but not supported by the one cited fact, CH-12.",
+          "suggestion": "Cite a fact for acetaminophen masking fever in neutropenia."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that brings in the oncology team, a safe-sounding cue.",
+          "suggestion": "Move the coordination to the stem ('With his oncology team's agreement, what should be added...') and shorten A to 'An opioid'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0276",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0252",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "New petechiae and bruises during chemotherapy call for a blood count the same day. The explanation says to tell the oncologist today, but D only says 'before any extraction', so the urgency is missing from the key.",
+          "suggestion": "D: 'Get a new blood count today, before any extraction', if option lengths allow."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line on tranexamic acid ('steadies a clot that has formed') has no cited fact.",
+          "suggestion": "Cite the tranexamic acid fact."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0321",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the union of B and C (two widths, by probe, exact spot) and is the longest option, so a test-wise student can pick it by convergence.",
+          "suggestion": "Lengthen C, e.g. '6 mm by probe, left cheek, smooth, pink and firm', so that D is not the longest."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'With no measurement, it can't show a change of a few millimeters' is a little strong: a photo with a tooth in view gives a rough scale.",
+          "suggestion": "'With no measurement or scale, it can't reliably show...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0270",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0275",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says sipping sweet coffee 'adds to her risk', but on the ADA form for patients over 6, frequent or prolonged between-meal sugar exposure is itself a high-risk condition (CAR-10). Students may think the cavities are her only high-risk finding.",
+          "suggestion": "'Sipping sweet coffee all morning is a high-risk condition on the form too, so her plan should...'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The form's threshold (3 or more lesions or restorations in 36 months) is never stated.",
+          "suggestion": "Add 'the form counts three or more in the last 36 months'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0266",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0299",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stated benefit (a more reliable impression and bite over healed posterior ridge) is inferred; CDN-47 supports only that the posterior sites heal first while the front teeth stay.",
+          "suggestion": "Add a supporting quote on the healed posterior ridge, or mark this sentence as clinical reasoning."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0277",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Last seen 3 years ago' does not say by whom. The reasoning about tooth 3 depends on the date of the last dental record, not the last sighting.",
+          "suggestion": "Say 'whose last dental visit was 3 years ago'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0306",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Early' loading is never defined, though IMP-16 advises naming the scheme. The key does not depend on it.",
+          "suggestion": "Add '(1 week to 2 months after placement)' after 'early'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0300",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0304",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option C read literally leaves out his right to refuse treatment; the explanation and the why line supply it.",
+          "suggestion": "Optional: 'His right to choose doesn't extend to treatment outside accepted care'; watch the length."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0252",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Takes several kinds of image' leaves it unstated whether this machine can take extraoral bitewings, which the key needs.",
+          "suggestion": "Optional: say in the explanation that the office should confirm its machine has the bitewing program."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says it 'answers the question', but the explanation says small lesions can be missed.",
+          "suggestion": "Change to 'it can show the contacts between his back teeth'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0302",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0275",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The scenario is anaphylaxis, yet neither the stem nor the explanation mentions the call to 911. 'Which step was missed?' may make a careful student look for it.",
+          "suggestion": "Add to the stem that another team member is already calling 911, or ask 'Which step in giving the order was missed?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0305",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "OCC-22 says the evidence covers 'mostly' conventional complete dentures, while the key says 'only dentures'. It is true of the reviews as the stem describes them.",
+          "suggestion": "No change needed if the stem keeps its limit to complete dentures."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0303",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "CDN-45 is a single case report, and the explanation states the benefit without saying how thin the evidence is.",
+          "suggestion": "Add 'The evidence is mostly case reports'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Home use of the base has no safety instruction; the source patient took it out to eat and sleep.",
+          "suggestion": "Add 'He takes it out to eat and sleep'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0222",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B has a grain of truth: the NTP assessed total fluoride exposure from all sources. Its why line only says that no such conclusion was drawn.",
+          "suggestion": "Say in why B that the review looked at total exposure but did not conclude that 0.7 mg/L water plus other sources lowers IQ."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0278",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited facts cover capacity and guardianship, but none states directly that an adult without a guardian is presumed able to consent or that a parent has no authority by default.",
+          "suggestion": "Add a fact on the presumption of capacity in adults."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

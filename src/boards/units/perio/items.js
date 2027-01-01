@@ -2418,7 +2418,7 @@ const items = [
     ],
     cue: "Chlorhexidine is a bridge while gums heal, not a toothbrush",
     refs: ["PT-15","PT-8"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC27", fk: "FK7", cog: 2, diff: 2,
-    concept: "chlorhexidine-not-long-term", sec: "perio-maintenance", added: "2027-01-01", checked: null },
+    concept: "chlorhexidine-not-long-term", sec: "perio-maintenance", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
   // End of the launch gaps.
 ];
 

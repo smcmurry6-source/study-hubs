@@ -5172,7 +5172,7 @@ const items = [
     ],
     cue: "Swollen lip that stays, face that weakens and recovers, grooved tongue: Melkersson-Rosenthal",
     refs: ["DVC-37","DVC-4","FAC-10"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC4", fk: "FK5", cog: 2, diff: 3,
-    concept: "melkersson-rosenthal", sec: "opath-lookalikes", added: "2027-01-01", checked: null },
+    concept: "melkersson-rosenthal", sec: "opath-lookalikes", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
   { id: "b-opath-0321", lec: "opath", type: "mcq", phase: "prof",
     stem: "A smooth pink bump on the left cheek has been biopsied and is harmless, so it will be left alone. At a recall visit 2 years later, the dentist wonders whether it has grown. Which entry in the old record would answer that best?",
     choices: ["\"About 6 x 4 mm, left cheek, level with tooth 19.\"","\"6 mm by probe, left cheek.\"","\"6 x 4 mm by probe, left cheek, level with tooth 19.\"","\"Left cheek, level with tooth 19. Photo in the chart.\""],
@@ -5186,7 +5186,7 @@ const items = [
     ],
     cue: "To see growth later, write millimeters and the exact spot now",
     refs: ["OBR-10","LSN-2"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC46", fk: "FK10", cog: 2, diff: 1,
-    concept: "record-lesion-to-compare", sec: "opath-describe", added: "2027-01-01", checked: null },
+    concept: "record-lesion-to-compare", sec: "opath-describe", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
   // End of the launch gaps.
 ];
 

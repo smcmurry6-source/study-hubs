@@ -23,7 +23,7 @@ data files, and since 2026-11-22 no narration or Timmy Time recording: [no-narra
 PostgreSQL's server binaries), `node tools/release/admin-ops.js` (the admin page's database functions on the same kind of
 throwaway copy: who's studying now, archive overrides, newest-first check-ins), `node tools/release/retention.js` (the
 nightly retention job's deletes on the same kind of copy: the hourly totals, device linking and the recap survive them), `node tools/release/game.js`
-(Deep Pocket's server, since 2026-12-23), `node tools/release/xp.js`
+(Deep Pocket's server, since 2026-12-23), `node tools/release/backup.js` (the database backup, saved and restored on made-up rows, since 2027-01-01), `node tools/release/xp.js`
 (the game layer's server, [game-server](../reference/game-server.md): XP, a replayed call, a double tap, a linked device, the
 shop and the idea board; all four database suites apply `supabase/pending-migrations.txt` on top of the schema), `node tools/ci/archive.js` (the hub archive
 rules against the old date logic), `node tools/ci/size.js` (the published site against GitHub Pages' 1 GB limit: warns
