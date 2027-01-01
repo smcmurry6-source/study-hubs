@@ -20,7 +20,7 @@ module.exports = async function open(o) {
   w.tween = (ms, f, e = 'io') => new Promise(r => { f(0); tweens.push({ t: 0, d: ms, f: k => f(EASE[e](k)), r }); });
   w.later = (f, ms) => { const t = setTimeout(() => { timers.delete(t); if (!closed) f(); }, ms); timers.add(t); };
   w.stop = ms => { w.stopT = Math.max(w.stopT, calm ? 0 : ms); };
-  w.shake = k => { w.shakeK = Math.max(w.shakeK, calm ? 0 : k); };
+  w.shake = k => { w.shakeK = Math.max(w.shakeK, calm || w.steady ? 0 : k); };
   /* a sound from somewhere in the scene, `late` milliseconds from now: onsound is the page's (main.js) */
   w.sfx = (name, x = V.x, late = 0) => { if (api.onsound && !closed) api.onsound(name, clamp((x - V.x) / 170, -1, 1), late / 1000 / w.pace); };
   /* the day and the hour. o.when: another one, for the play link's switch and the tests */
@@ -166,7 +166,7 @@ module.exports = async function open(o) {
     /* the opening, or the end of a region's story, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
     film(f) { w.fade(); mode = 'fight'; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); }, turn: n => w.E.use(n),
     fade: ms => w.fade(ms), veil(on) { w.veiled = on; }, scene(m) { if (m === mode && !w.film) return; w.fade(); if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') { if (w.stand) w.stand.stop(); w.stand = null; w.E.use('yard'); season(); } w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = 0; },
-    tick(f) { ticks.push(f); }, get pace() { return w.pace; }, get calm() { return calm; }, setSpeed(s) { w.pace = s; },
+    tick(f) { ticks.push(f); }, get pace() { return w.pace; }, get calm() { return calm; }, setSpeed(s) { w.pace = s; }, set steady(v) { w.steady = v; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();
       const E = w.E; if (E) { const lost = E.dead; E.dead = true; if (!lost) E.free(); }

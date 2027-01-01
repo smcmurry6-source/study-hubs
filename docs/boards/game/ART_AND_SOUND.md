@@ -139,6 +139,20 @@ What looking caught in the Canals: a portrait that was a blank square because th
 
 What looking caught in Enamel Heights: lamps that burned holes in the snow, icicles that shattered into squares, germs off center in their squares on a laptop's map, and a rule nobody could see, two Block gone with no word about it.
 
+## Menus
+
+**Every menu is a place, not a box** (Sam, 2026-12-30 and 2027-01-01). Since 2027-01-01 that's all of them:
+
+- **The drawing table** (`ui/scene.js`, `kind: 'wood'`): Build. Rooms is a blueprint of the practice you pick rooms on, and a built one is in color (`ui/rooms.js`); Decor is a catalog with color tabs (`ui/decorate.js`); People is a rack
+  of badges (`ui/people.js`); Town is a jar and a board of postcards (`ui/fund.js`). One click looks, and the card beside it has the button that buys. So nothing is bought by a stray click, and what you can't afford can still be read.
+- **Cork, shelves and steel**: the notice board (`ui/board.js`), the library's two shelves of spines (`ui/library.js`), and Settings, the operatory's control panel (`ui/settings.js`): a dial for how hard it is, a small screen that
+  plays what that means, and switches with lights.
+- **A board on two ropes** (`ui/signs.js`), in the region's own frame: the way down, the camp, the peddler, a stranger, the stalls. By day the waiting room is a steel tray of photographs. What you win is dealt as cards across the whole
+  picture on a computer, and listed on the board on a phone.
+- **How a sheet gets one:** a new one calls `scene(page, {...})`. A plain `page.sheet()` with one of the marks in `signs.js` (`SIGN`, `DAY`, `TOWN`, `[data-take]`) is dressed as it opens, with nothing to do. All of it is in `desk.js`.
+- **The props** (hammer, jar, badge, stamp, dial, switch and the rest) are baked: `tools/pocket/bake/desk.glsl`, `menu-desk.webp`, used as `prop(name, size, frame)`. Whole pixels at every size, as with every frame.
+- Ropes, cards and lamps arrive once, then hold still; with reduced motion they're simply there.
+
 ## What has to be drawn
 
 | | Pieces | Size, at most |
@@ -275,6 +289,6 @@ sources ahead of time, never raw beeps.
 - The first time, the title asks: **Play with sound** or **Play quietly**. The speaker button is always on screen, and music and
   effects have separate sliders. The choice is kept.
 - iPhones: the audio session is set so the silent switch and the student's own music are respected where the browser allows. So a phone on silent hears nothing, and the game can't tell: on an iPhone or iPad the title's button says to
-  turn silent mode off, and the help says what the sound is doing (`doing` in `sound/player.js`: off, loading, held back, not downloaded, playing).
+  turn silent mode off, and Settings says what the sound is doing (`doing` in `sound/player.js`: off, loading, held back, not downloaded, playing).
 - **With sound off, no sound is downloaded.** Everything a sound says is also shown.
 - The arcade's "No beeps" rule doesn't cover this game (Sam, 2026-12-23): [arcade-skins](../../../vault/rules/arcade-skins.md).

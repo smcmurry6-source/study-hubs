@@ -1,0 +1,6 @@
+/* Crown Harbor's menus over the practice, game/desk.js: Build and its four sides, the notice board, the library and Settings, each a place of its own (ui/scene.js); and the boards and cards at the stops (ui/signs.js). Fetched with more.js, beside it (main.js more()), and its parts are handed out with that script's.
+   tools/build-boards.js leaves out what pocket.js already holds. Its styles are in here with it, and its limit is GAME_DESK_LIMIT in src/boards/config.js. */
+'use strict';
+const scene = require('./ui/scene.js'), tabs = require('./ui/tabs.js'), rooms = require('./ui/rooms.js'), decorate = require('./ui/decorate.js'), people = require('./ui/people.js'), harbor = require('./ui/fund.js'), board = require('./ui/board.js'), books = require('./ui/library.js'), settings = require('./ui/settings.js'), signs = require('./ui/signs.js');
+{ const s = document.createElement('style'); s.textContent = scene.CSS + tabs.CSS + rooms.CSS + decorate.CSS + people.CSS + harbor.CSS + board.CSS + books.CSS + settings.CSS + signs.CSS; document.head.append(s); }
+module.exports = { rooms: rooms.rooms, shop: decorate.shop, people, fund: harbor.fund, TOWN: require('./data/fund.js').TOWN, board, books, settings: settings.open, signs };

@@ -7,6 +7,7 @@
      node tools/pocket/sim.js --careers       20 students, each with 200 consecutive nights
      node tools/pocket/sim.js --staff         what each of the staff adds at 60% right, all of them, and all of them with every room finished
      node tools/pocket/sim.js --staff --story  compare with no replay moods (Rosa still needs a replay to offer a choice)
+     node tools/pocket/sim.js --modes         how hard it is (balance.js `mode`): cleared, questions and pay at each
      node tools/pocket/sim.js --moods         what each mood adds (player.js EASY)
      --nights <n>                             nights at each setting (2,000) */
 'use strict';
@@ -53,6 +54,9 @@ else if (isMainThread && require.main === module) (async () => {
   } else if (arg('staff') || arg('moods')) {
     const n = val('nights', 6000), who = { p: .6, planned: arg('story') }, ids = Object.keys(STAFF), all3 = Object.fromEntries(Object.keys(ROOM).map(k => [k, 3])), set = arg('moods') ? Object.keys(MOODS).map(mood => [mood, { mood }]) : [...ids.map(id => [id, { staff: [id] }]), ['all six', { staff: ids }], ['every room finished', { rooms: all3 }], ['both', { staff: ids, rooms: all3 }]];
     const [base, ...rs] = await all([{ n, opts: {}, who }, ...set.map(([, opts]) => ({ n, opts, who }))]); row('nobody', pc(base).toFixed(1) + '%'); set.forEach(([k], i) => row(k, (pc(rs[i]) - pc(base)).toFixed(1), '$' + Math.round(rs[i].pay / rs[i].n)));
+  } else if (arg('modes')) {
+    const ps = [.4, .55, .7, .85], ms = ['easy', 'normal', 'hard', 'super'], rs = await all([3, 1].flatMap(story => ms.flatMap(mode => ps.map(p => ({ n: NIGHTS, opts: { mode, story }, who: { p } }))))), mean = a => a.reduce((x, y) => x + y, 0) / a.length;
+    [3, 1].forEach((s, k) => { row(`story night ${s}`, ...ps.map(p => Math.round(p * 100) + '% right')); ms.forEach((m, i) => row(m, ...ps.map((_, j) => { const r = rs[k * 16 + i * 4 + j]; return `${pc(r).toFixed(0)}% ${mean(r.asked).toFixed(1)}q $${Math.round(r.pay / r.n)}`; }))); });
   } else if (arg('pairs')) {
     const c = Object.keys(CHARMS), pairs = c.flatMap((a, i) => c.slice(i + 1).map(b => [a, b])), n = val('nights', 120), rs = await all(pairs.map(wear => ({ n, opts: { depth: 6, wear }, who: { p: .7 } })));
     const top = pairs.map((p, i) => [pc(rs[i]), p.join(' + ')]).sort((a, b) => b[0] - a[0]); console.log('best pairs at Depth 6, 70% right (limit 97%)'); top.slice(0, 12).forEach(x => row(x[1], x[0].toFixed(0) + '%')); console.log('worst:', top.slice(-3).map(x => x[1] + ' ' + x[0].toFixed(0) + '%').join(', '));

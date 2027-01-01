@@ -1,4 +1,4 @@
-/* How to play, a line each: what it's about, and the rest of the sentence. ui/opening.js puts them in the page's help as the game opens */
+/* How to play, a line each: what it's about, and the rest of the sentence. ui/settings.js shows them, in Settings */
 'use strict';
 module.exports = [
   ['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
@@ -13,4 +13,5 @@ module.exports = [
   ['Every room can be made better,', 'twice. Build shows what each one does.'],
   ['Read the paper.', 'The Harbor Molar is on the waiting-room table, and there’s a new one after every night.'],
   ['Say hello.', 'Click anyone you know in the practice, or Mason, the cat. Hire people under Build. Each one helps at night too.'],
+  ['Make it easier or harder', 'in Settings, whenever you like. Easy pays more. Super hard asks the most questions.'],
 ];

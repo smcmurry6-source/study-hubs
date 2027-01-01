@@ -15,7 +15,7 @@
                                                        friends; story: how far a region's story is; seen: a thing that has been
                                                        explained (data/lessons.js); thanks: what patients have left, how many of each; won: a night cleared in that season;
                                                        kit: one cleared with that kit; a: how many of a shelf's three milestones are reached (data/milestones.js); jar: how many of the town's repairs were paid for, GIFT each: two devices apart that each paid for some keep the higher, and the rest of the money comes back. Those first two, and what the town remembers of you (rules/memory.js), hold the day it first happened
-     last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
+     last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; mode: how hard it is (data/balance.js `mode`); tips: the tooltips, on unless they've been turned off; quick, shake: the fights hurried along, and the picture kept still (ui/settings.js); music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
                                                        night was lost, and the next starts with a charm; day: who has come in today, by
                                                        their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js); eve: how the last night went, { won, who: which patient, friends: which
                                                        germs made friends, bloom: a bleeding place healed, again: won after losing with the same patient }; read: what
@@ -194,8 +194,9 @@ function open(store, now = Date.now, onFailure = () => {}) {
     /* what was last packed: { kit, helper, depth } */
     get pack() { const v = get('pack', null); return isObj(v) ? v : {}; }, setPack(v) { if (text(v) !== text(this.pack)) last('pack', v); },
     get solace() { return get('solace', false) === true; }, setSolace(on) { if (on !== (get('solace', false) === true)) last('solace', !!on); },
+    pref(k, d) { return get(k, d); }, setPref(k, v) { last(k, v); }, get mode() { return get('mode', 'normal'); }, setMode(v) { last('mode', v); }, get tips() { return get('tips', true) !== false; }, setTips(on) { last('tips', !!on); },
     setSound(on) { last('sound', !!on); }, setVolume(k, v) { last(k, v); }, night(v) { if (v || get('night', null)) last('night', v ? JSON.parse(JSON.stringify(v)) : null); },
-    erase() { put(KEY + ':said', {}); change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, { last: Object.fromEntries(['sound', 'music', 'effects'].filter(k => s.last[k]).map(k => [k, s.last[k]])) }); }); },
+    erase() { put(KEY + ':said', {}); change(s => { const born = {}; for (const k in s.born) born[k] = s.born[k] + 1; Object.assign(s, blank(), { born }, { last: Object.fromEntries(['sound', 'music', 'effects', 'mode', 'tips', 'quick', 'shake'].filter(k => s.last[k]).map(k => [k, s.last[k]])) }); }); },
   };
 }
 

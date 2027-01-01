@@ -1,7 +1,7 @@
 /* The page over the canvas: the health bars, the bubble over a germ's head or a tag over each when there are several, the
    sheet, the numbers that fly, and where the free part of the screen is. It draws what it's told and knows no rules. */
 'use strict';
-const { esc, icon, pic, count } = require('./kit.js'), WORDS = require('../data/words.js');
+const { esc, icon, pic, count } = require('./kit.js');
 const SHELL = `
 <canvas id="dp-view" aria-hidden="true"></canvas>
 <header id="dp-hud" hidden>
@@ -25,15 +25,8 @@ const SHELL = `
 <nav id="dp-home" aria-label="Your practice" hidden></nav>
 <section id="dp-place" aria-label="Your things" hidden></section>
 <p id="dp-now" hidden></p>
-<div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('door')}</button></div>
+<div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-gear" type="button" aria-label="Settings">${icon('gear')}</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('door')}</button></div>
 <div id="dp-look" role="group" aria-label="Look around">${[['closer', 'Closer'], ['further', 'Further away'], ['pot', 'Move your things'], ['house', 'Back to how it was']].map(([k, t]) => `<button type="button" id="dp-look-${k}" aria-label="${t}">${icon(k)}</button>`).join('')}</div>
-<dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
-  <label><input id="dp-simple" type="checkbox"> Simple graphics next time you open the game</label>
-  <ul id="dp-how"></ul>
-  <h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w, t]) => `<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
-  <div id="dp-mix" hidden><h3>Sound</h3>${[['music', 'Music'], ['effects', 'Effects']].map(([k, t]) => `<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}<p id="dp-doing"></p></div>
-  <p class="dp-keys">Keys: 1 to 4 choose a practice action, 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 9 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back. With something in your hand: arrows move it, R turns it, Enter puts it down, Delete puts it in the box, Escape puts it back.</p>
-  <button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
 <dialog id="dp-storage" aria-labelledby="dp-storageH" aria-describedby="dp-storageText"><h2 id="dp-storageH">Progress at risk</h2>
   <p id="dp-storageText">This device couldn’t save your game. Keep this tab open, free up space and try again.</p>
   <button type="button" class="dp-go" id="dp-retry">Try again</button>
@@ -67,7 +60,7 @@ module.exports = function page(root, icons, timmy) {
     }
     const top = hd.hidden ? (wide() ? 0 : 56) : hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top - (wide() ? 40 : 0), r = { x: 0, y: top, w, h: h - top, home: !$('home').hidden && wide() };
     const scene = !pn.hidden && pn.querySelector('.dp-arena');
-    if (scene) { const a = scene.getBoundingClientRect(), b = el.getBoundingClientRect(); Object.assign(r, { x: a.left - b.left, y: a.top - b.top, w: a.width, h: Math.max(120, a.height) }); }
+    if (scene && scene.offsetWidth) { const a = scene.getBoundingClientRect(), b = el.getBoundingClientRect(); Object.assign(r, { x: a.left - b.left, y: a.top - b.top, w: a.width, h: Math.max(120, a.height) }); }
     else if (!pn.hidden) { if (wide()) r.w = Math.max(260, pn.offsetLeft + 4); else r.h = Math.max(120, h - pn.offsetHeight - 8 - top); }
     else if (!pl.hidden) {
       r.h = Math.max(150, h - pl.offsetHeight - top + handInset());
@@ -114,7 +107,7 @@ module.exports = function page(root, icons, timmy) {
     b.dataset.up = area.scrollHeight - area.clientHeight - area.scrollTop < 3;
     b.textContent = b.dataset.up === 'true' ? 'Back to top ↑' : 'Scroll for more ↓';
   }
-  let opened = 0;
+  let opened = 0, dress = null;
   function sheet(html, label) {
     scrollWatch.disconnect(); opened = performance.now();
     const p = $('panel'); p.hidden = true; p.classList.remove('dp-turn'); hold(false); p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
@@ -136,7 +129,7 @@ module.exports = function page(root, icons, timmy) {
     }
     /* a menu over the practice has an X of its own, in its own corner, and the way out of the game isn't there to be taken for it (pocket.css) */
     if ($('toPrac')) { const x = Object.assign(document.createElement('button'), { type: 'button', id: 'dp-shut', innerHTML: icon('close'), title: 'Close' }); x.setAttribute('aria-label', 'Close this menu'); x.onclick = () => $('toPrac')?.click(); p.firstChild.prepend(x); }
-    settle(p); void p.offsetWidth; p.hidden = false; $('play').hidden = $('home').hidden = $('now').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
+    if (dress) dress(p); settle(p); void p.offsetWidth; p.hidden = false; $('play').hidden = $('home').hidden = $('now').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
   }
 
   /* the practice with nothing over it. now: the day, whether it's dark out, and the money. list: [{ id, name, more, n (how many wait), go }], the first one big */
@@ -240,7 +233,7 @@ module.exports = function page(root, icons, timmy) {
 
   return {
     el, $, all, wide, layout, clear, also, sheet, shield, fetching, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, get lifted() { return lifted; }, get fresh() { return performance.now() - opened < 400; }, popup, shout, say, up, told,
-    set onAim(f) { onAim = f; },
+    set onAim(f) { onAim = f; }, set dress(f) { dress = f; },      // dress: what a sheet is put on, once the second script is here (ui/signs.js)
     phase(p) { el.dataset.phase = p; if (p !== 'home') $('home').hidden = $('now').hidden = true; if (p !== 'place') $('place').hidden = true; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },
     close() { scrollWatch.disconnect(); watch.disconnect(); all('dialog[open]').forEach(d => d.close()); },

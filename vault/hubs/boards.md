@@ -285,6 +285,10 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
   **What you look back on** (DP-10a, 2026-12-24): the notice board's jobs, the sixty milestones and the almanac are one sheet (`ui/board.js`), and `rules/goals.js` works all of it out from the save. A shelf's id and numbers, a job's id and the order of the germs
   and charms are in people's saves: never change them.
 
+  **The menus and Settings** (2027-01-01): every menu is a place now ([Menus](../../docs/boards/game/ART_AND_SOUND.md)), in a script of its own, `desk.js` (55 of its 64 KB used), fetched with `more.js`. New menu code goes there: `pocket.js` has under
+  2 KB left. Settings (`#dp-gear`, `ui/settings.js`) took the question mark's place and holds how to play. A new setting is `save.pref(name, default)` and its name in `erase()` in `save.js`, so starting over keeps it. `save.tips` is the
+  switch for anything that explains the game: a tooltip or tutorial checks it. How hard it is: [RULES.md](../../docs/boards/game/RULES.md).
+
   **The way down is one path** (Sam, 2026-12-30: "Lets exchange the choose your own path for a super cool animated map that only has one path"): `rules/path.js` makes one stop after another and `ui/trail.js` (second script, 68 of its 70 KB used) draws the map.
   A night saved with forks in it is straightened as it's picked up (`straight` in `rules/path.js`). [How it looks](../../docs/boards/game/ART_AND_SOUND.md), [what it did to the numbers](../../docs/boards/game/RULES.md). Don't bring forks back without asking Sam.
 

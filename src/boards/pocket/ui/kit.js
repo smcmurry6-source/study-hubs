@@ -7,6 +7,7 @@ const pix = rows => `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-r
 const ICONS = {
   on: ['....k......', '...kk...k..', 'kkkkk.k..k.', 'kkkkk..k.k.', 'kkkkk..k.k.', 'kkkkk.k..k.', '...kk...k..', '....k......'],
   off: ['....k......', '...kk......', 'kkkkk.k..k.', 'kkkkk..kk..', 'kkkkk..kk..', 'kkkkk.k..k.', '...kk......', '....k......'],
+  gear: ['...k.k...', '.kkkkkkk.', '.kk...kk.', 'kk.....kk', '.k.....k.', 'kk.....kk', '.kk...kk.', '.kkkkkkk.', '...k.k...'],
   close: ['kk.....kk', 'kkk...kkk', '.kkk.kkk.', '..kkkkk..', '...kkk...', '..kkkkk..', '.kkk.kkk.', 'kkk...kkk', 'kk.....kk'],
   door: ['kkkkkk....', 'k....k....', 'k....k.k..', 'k....k.kk.', 'k..kkkkkkk', 'k..kkkkkkk', 'k....k.kk.', 'k....k.k..', 'k....k....', 'kkkkkk....'],
   closer: ['...kkk...', '...kkk...', '...kkk...', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', '...kkk...', '...kkk...', '...kkk...'],

@@ -256,6 +256,20 @@ A usual night brings home $400 to $500 before moods, Depths and rooms, and two d
 is separate from the site's XP and Shiny Gold Crowns, and neither buys the other. Progress, not money, earns pieces for Timmy's place ([REWARDS.md](REWARDS.md)). Answers in the game pay the site's usual
 XP, and a finished night pays the usual once-a-day arcade bonus, so a night in the game is never worth less than the bank.
 
+## How hard it is
+
+Since 2027-01-01 (Sam: "if you have it on like super hard, you're going to end up seeing throughout the entire playthrough of the game way more questions than if you had it on easy"), a dial in Settings. It changes how
+much health germs have (so how many questions they take), how hard they hit, and what answers pay, at night and by day. Nothing else: the story, what's for sale, its prices and the questions themselves are the same, and what
+was won on one setting stays won on another. A night keeps the setting it began with. The weekly challenge is the same for everybody, whatever the dial says. Numbers: `mode` in `data/balance.js`; Normal has no line there, so it is
+the game as it was balanced below. `node tools/pocket/sim.js --modes` plays them.
+
+| 70% right, a story night | Cleared | Questions | Money |
+|---|---|---|---|
+| Easy | 91% | 11 to 12 | about $540 |
+| Normal | 80% | 16 to 17 | about $440 |
+| Hard | 72% | 23 | about $360 |
+| Super hard | 53% | 30 to 31 | about $240 |
+
 ## The first ten nights
 
 Nothing is explained before it is needed. Each night adds one idea, in one sentence, on the thing itself.

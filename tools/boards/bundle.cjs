@@ -7,12 +7,12 @@ const fs = require('node:fs'), path = require('node:path');
 /* what a page needs of it: without the comments that have lines of their own sit in one, or end one (after four spaces or more), or the space each line starts with. About a sixth of the download */
 const bare = text => text.replace(/^[ \t]*\/\*[\s\S]*?\*\/[ \t]*\n?/gm, '').replace(/^[ \t]*\/\/.*\n/gm, '').replace(/\/\*[^*\n]*\*\/ ?/g, '').replace(/ {4,}\/\/ .*$/gm, '').replace(/^[ \t]+/gm, '').replace(/\n{2,}/g, '\n');
 
-/* has: a Set that is given the files the script holds. after: { name, has } of a script the page has already run: a file it holds isn't put in this one again, but taken from it. root: where the files' names start from, when the entry isn't at the top of the tree. instead: what goes in for a file, by its name, where a page gets another form of it (frames.cjs) */
-function bundle(entry, name, { has = new Set(), after = null, root = path.dirname(entry), instead = {} } = {}) {
-  const ids = new Map(), out = [], open = [];
+/* has: a Set that is given the files the script holds. after: { name, has } of a script the page has already run: a file it holds isn't put in this one again, but taken from it; or a list of them. parts: a later script takes from this one. late: it's a function, run once everything it takes from has, so they can all be fetched at once. root: where the files' names start from, when the entry isn't at the top of the tree. instead: what goes in for a file, by its name, where a page gets another form of it (frames.cjs) */
+function bundle(entry, name, { has = new Set(), after = null, parts = false, late = false, root = path.dirname(entry), instead = {} } = {}) {
+  const ids = new Map(), out = [], open = [], before = [].concat(after || []);
   const key = f => path.relative(root, f).split(path.sep).join('/');
   (function add(file) {
-    if (ids.has(file) || after && after.has.has(key(file))) return;
+    if (ids.has(file) || before.some(a => a.has.has(key(file)))) return;
     if (open.includes(file)) throw new Error(`${key(file)} requires itself, through ${open.map(key).join(' > ')}`);
     open.push(file);
     const src = (file.endsWith('.json') ? 'module.exports = ' : '') + (instead[key(file)] || fs.readFileSync(file, 'utf8')).replace(/\r\n/g, '\n').trim(), found = [];
@@ -24,7 +24,7 @@ function bundle(entry, name, { has = new Set(), after = null, root = path.dirnam
     found.forEach(add); open.pop(); ids.set(file, true); has.add(key(file));
     out.push(`def(${JSON.stringify(key(file))}, function(module, require){\n${bare(code)}\n});`);
   })(entry);
-  return `(function(){\nvar made = {};\nfunction require(k){ return made[k]${after ? ` || window.${after.name}Parts(k)` : ''}; }\nfunction def(k, f){ var m = { exports: {} }; f(m, require); made[k] = m.exports; }\n${out.join('\n')}\nwindow.${name} = require(${JSON.stringify(key(entry))});${after ? '' : `\nwindow.${name}Parts = require;`}\n})();\n`;
+  return `(function(){\n${late ? `window.${name} = function(){\n` : ''}var made = {};\nfunction require(k){ return made[k]${before.map(a => ` || window.${a.name}Parts(k)`).join('')}; }\nfunction def(k, f){ var m = { exports: {} }; f(m, require); made[k] = m.exports; }\n${out.join('\n')}\n${late ? 'return' : `window.${name} =`} require(${JSON.stringify(key(entry))});${late ? '\n};' : after && !parts ? '' : `\nwindow.${name}Parts = function(k){ return made[k]; };`}\n})();\n`;
 }
 // Strip horizontal padding at punctuation in the initial download. Use token
 // boundaries so dialogue, regular expressions and template text stay intact.
