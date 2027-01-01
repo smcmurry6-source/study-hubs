@@ -16,7 +16,8 @@
 //     sh_admin_cache_tick when due (sooner for new arguments or Refresh, later while the class is busy), reviews and
 //     reports laid over question health at once, a failed or timed-out refresh waits, the table closed to anon;
 //   - sh_surface() (the Insights tab's "Where time goes") places every section the engine sends (widget/hub.js
-//     section()), Learn and Flashcards apart from the bank (migration_v59).
+//     section()), Learn and Flashcards apart from the bank (migration_v59);
+//   - changing the admin secret (tools/handover/change-admin-secret.sql) reaches every function that holds it.
 // Nothing here touches the live database.   node tools/release/admin-ops.js   (PostgreSQL 14+ server binaries)
 'use strict';
 const { throwaway } = require('./pg');
@@ -362,10 +363,36 @@ try {
     ok(!row('debriefs'), 'the tick: a read nobody used in 30 days is deleted');
     notes.push('admin reads worked out ahead: each the same as its function, a copy until due (15 min, an hour while busy), new arguments first, reviews and reports laid over at once, Refresh, failures and the time limit wait, 30-day cleanup');
   }
+
+  /* ---------- changing the admin secret (tools/handover/change-admin-secret.sql) ---------- */
+  {
+    const file = require('fs').readFileSync(require('path').join(__dirname, '../handover/change-admin-secret.sql'), 'utf8');
+    const SLOT = 'TYPE-THE-NEW-SECRET-HERE', NEXT = 'next-class-secret_2029';
+    const change = s => { const r = sql(file.replace(SLOT, () => s)).pop(); return [r[0].split('\n').pop(), r[1]]; };   /* its last row */
+    const refused = (s, re, what) => { try { change(s); ok(false, `${what}: nothing stopped it`); } catch (e) { ok(re.test(e.message), `${what}: ${e.message.split('\n')[0]}`); } };
+    const fns = () => JSON.stringify(sql(`select proname, pg_get_function_identity_arguments(oid), proacl::text, prosecdef, proconfig::text, provolatile from pg_proc where pronamespace = 'public'::regnamespace order by 1, 2`));
+    const holding = s => sql(`select proname from pg_proc where pronamespace = 'public'::regnamespace and position(${q(s)} in prosrc) > 0 order by 1`).map(r => r[0]);
+    const was = holding(SECRET), before = fns();
+    ok(file.split(SLOT).length === 2, 'the secret change: one place to type it');
+    refused(SLOT, /type a new secret first/, 'the secret change, nothing typed');
+    refused('short', /type a new secret first/, 'the secret change, too short');
+    refused("it's-a-quote-in-the-middle", /./, 'the secret change, a quote in it');
+    ok(holding(SECRET).length === was.length, 'the secret change: a refused one changes nothing');
+    const r = change(NEXT);
+    ok(was.length > 1 && Number(r[0]) === was.length, `the secret change: ${r[0]} functions changed, ${was.length} held it (${was})`);
+    ok(!holding(SECRET).length && JSON.stringify(holding(NEXT)) === JSON.stringify(was), 'the secret change: every function that held the old one holds the new one');
+    ok(fns() === before, 'the secret change: who may call each function, and how it runs, stay the same');
+    ok(r[1].includes(require('crypto').createHash('sha256').update(NEXT).digest('hex')) && !r[1].includes(NEXT), "the secret change: study-hubs-2's line has the fingerprint, not the secret");
+    ok(anon(`select count(*) from admin_live_presence(${q(NEXT)}, 3)`).length > 0, 'the secret change: the new secret opens the admin page');
+    for (const c of [`admin_live_presence(${q(SECRET)}, 3)`, `log_changelog(${q(SECRET)}, 'boards', 'x')`]) {
+      try { anon(`select * from ${c}`); ok(false, `the secret change: the old secret still opens ${c.split('(')[0]}`); } catch (e) { ok(e.code === '28000', `the secret change: the old secret on ${c.split('(')[0]}: ${e.message.split('\n')[0]}`); }
+    }
+    notes.push(`the admin secret changed in all ${was.length} functions that hold it, the old one refused, nothing else moved`);
+  }
 } catch (e) {
   problems.push(`test run failed: ${e.message.split('\n')[0]}`);
 }
 db.stop();
 notes.forEach(n => console.log('  ' + n));
 if (problems.length) { console.error(`\n✗ admin operations: ${problems.length} problem(s) in ${checks} checks:\n` + problems.map(p => '  - ' + p).join('\n')); process.exit(1); }
-console.log(`\n✓ admin operations (live presence, archive overrides, order, surfaces, question health A/B, the A/B page, the reads worked out ahead): ${checks} checks passed`);
+console.log(`\n✓ admin operations (live presence, archive overrides, order, surfaces, question health A/B, the A/B page, the reads worked out ahead, changing the admin secret): ${checks} checks passed`);

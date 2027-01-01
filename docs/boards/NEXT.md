@@ -307,7 +307,7 @@ The [history](HISTORY.md) links all rounds.
    [the launch task](../../vault/tasks/2026-12-05-boards-audit.md), launch-day steps and migration included.
 7. **Before the launch, on `main`:** the database backup, to Sam's Google Drive (built; Sam turns it on: `vault/how-to/back-up-the-database.md`).
 
-**After the launch:** the recovery code and the handover page (on `main`), the yearly outline re-check.
+**After the launch:** the recovery code (on `main`) and the yearly review, each August ([how](../../vault/how-to/keep-the-inbde-hub-running.md)). The handover pages are done.
 
 ## Tools (details in `HISTORY.md`, "Landed 2026-12-05, the October tooling")
 

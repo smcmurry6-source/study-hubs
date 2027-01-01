@@ -50,8 +50,8 @@ study-hubs-2 alone (it has no class traffic, so any hour), never on the class's 
 Two keys are accepted by study-hubs-2's gated functions, each kept there only as its sha256 in `admin_keys` (never the key):
 
 - `admin`: the admin page's secret, the same one the class's database checks. Its hash was worked out on the class's
-  database from `sh_admin_ok`'s own text (2026-12-01), so the secret was never read out. **If the admin secret changes**,
-  put the new hash in: on the class's database `select encode(sha256(convert_to('<the new secret>', 'UTF8')), 'hex')` is
+  database from `sh_admin_ok`'s own text (2026-12-01), so the secret was never read out. **If the admin secret changes**
+  ([how](accounts-and-keys.md): its script prints this line ready to run), put the new hash in: on the class's database `select encode(sha256(convert_to('<the new secret>', 'UTF8')), 'hex')` is
   the hash (or the same query over `sh_admin_ok`'s text, as below), then on study-hubs-2
   `update admin_keys set sha256 = '<hash>', set_at = now() where name = 'admin'`.
 - `class-db`: the class database's key for `link_visitor` and `import_rows`, made in its Vault by `migration_v108.sql`

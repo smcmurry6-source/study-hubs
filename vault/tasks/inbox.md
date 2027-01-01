@@ -10,6 +10,11 @@ this folder (deleting the line: the note carries it) or just does it, if it's sm
 (`- [x] ... (#123)`); ticked lines are cleared the next time someone goes through the inbox. Anything left to do from a chat
 lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the-vault.md)). See [README](README.md).
 
+- [ ] **The handover's five calls: Sam's** (2027-01-01, the handover pages): who would take the site over, whether the INBDE Hub
+  stays up after October 2028, whether a new keeper may see each student's data, what happens to it once the class graduates,
+  and who pays for Timmy. They're at the end of [hand over the site](../how-to/hand-over-the-site.md); nothing is waiting on them.
+- [ ] **Ask Timmy's daily cap is $50 on the live database; the notes say Sam chose $10** (2027-01-01, found writing the
+  handover pages): nothing in the repo says who raised it or when. Sam: keep it, or set it back on the admin page's Ask Timmy tab.
 - [x] **Mark idea board #12 Shipped once the shorter mocks merge** (#636: Sam, "Merge when ready and mark the idea shipped on the idea board"; set Shipped through `admin_set_idea` right after the merge) (2026-12-09, Sam's call, the idea's PR): the admin page,
   Idea board, #12 "Could we get practice tests with fewer questions", status Shipped with a line such as "The mock can be any
   length now, or made from your filters: Test me on these in the Question Bank". That pays its author 500 XP and tells its

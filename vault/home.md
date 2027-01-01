@@ -85,6 +85,9 @@ Hub building
 - [Publish a hub's recordings](how-to/publish-recordings.md): the audio site, a second repo whose history stays one commit
 - [Package the to-do list into sessions](how-to/package-the-to-dos.md): every open item in numbered packages, one PR each
   (a really big item alone), and the prompt that starts the one Sam picks (Claude Code: `/backlog`).
+- [Hand over the site](how-to/hand-over-the-site.md): a helper, a new keeper or the next class's own copy, the calls only Sam can
+  make, and what would lose everyone's progress · [Keep the INBDE Hub running](how-to/keep-the-inbde-hub-running.md): weekly,
+  monthly and yearly checks, and what to do when something breaks
 - [Back up the class's database](how-to/back-up-the-database.md): every Sunday, to a private folder in Sam's Google Drive
 - [Read usage data and run surveys](how-to/read-usage-data.md)
 - [Run SQL on the live database without slowing the class](how-to/run-sql-on-the-live-database.md): the quiet
@@ -107,6 +110,7 @@ Hub building
 
 - [Repo map](reference/repo-map.md): what every file and folder is.
 - [Shared infrastructure](reference/shared-infrastructure.md): the widget, Supabase, Pages, the Kokoro model.
+- [Accounts and keys](reference/accounts-and-keys.md): what to pay, where each secret is kept, how to change them.
 - [Admin operations](reference/admin-operations.md): the admin page's Live tab (who's studying now), hub archive
   overrides (what wins over the dates, the audit log) and newest-first check-ins.
 - [Analytics governance](reference/analytics-governance.md): how usage data is collected, checked, kept and used. Its
@@ -131,17 +135,14 @@ Hub building
 ## Hubs
 
 Live
-- [INBDE Hub (`boards`)](hubs/boards.md): on `claude/boards-hub` until Sam merges #70, then live for years.
+- [INBDE Hub (`boards`)](hubs/boards.md): live since 2027-01-01 (#70), for years.
 
 Archived
-- Removed (no folder, labels only): [Review of Systems](hubs/review-of-systems.md) (archived 2026-12-10; its page comes down with the INBDE Hub's launch), [Heme & Endo Exam 3](hubs/heme-endo-exam3.md) (2026-11-20, the morning of its exam), [Periodontology](hubs/perio.md) (2026-11-19, the day of its final), [Occlusion](hubs/occlusion.md) (2026-11-19),
+- Removed (no folder, labels only): [Review of Systems](hubs/review-of-systems.md) (archived 2026-12-10; its page came down with the INBDE Hub's launch, 2027-01-01), [Heme & Endo Exam 3](hubs/heme-endo-exam3.md) (2026-11-20, the morning of its exam), [Periodontology](hubs/perio.md) (2026-11-19, the day of its final), [Occlusion](hubs/occlusion.md) (2026-11-19),
   the six old single-file pages (2026-11-19: [Heme & Endo Exam 2](hubs/heme-endo-exam2.md) · [PCD Implants Exam 1](hubs/pcd-implants-exam1.md) ·
   [Heme & Endo Exam 1](hubs/heme-endo-exam1.md) · [MSK Exam 4](hubs/msk-exam4.md) · [PCD Fixed Pros Exam 3](hubs/pcd-exam3.md) ·
   [MSK Exam 3](hubs/msk-exam3.md)), [Special Patient Care](hubs/special-patient-care.md) (2026-11-14), GI Exam 1 (`gi-exam1`),
   GI Exam 2 (`hepatobiliary`), Genetics, Fixed Pros.
-
-Being built on its own branch
-- [Boards (INBDE)](hubs/boards.md): on `claude/boards-hub`, not on `main` yet.
 
 Which hubs are live, and every exam date, comes from `hubs.js`: if this list disagrees, the code is right
 and this list needs fixing. A new hub gets a note from [the hub template](templates/hub.md).
