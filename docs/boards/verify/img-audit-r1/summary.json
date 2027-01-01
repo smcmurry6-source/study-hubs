@@ -1,0 +1,379 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C is the right sequence. The explanation says the child cannot tell that tooth 9 is sore without a normal comparison. EN-23 supports getting a baseline, but a patient can still report pain on the first tap.",
+          "suggestion": "Say that a sound control helps her distinguish normal pressure from tenderness and makes the comparison easier."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D is supported by the visible extent of the lucency and the normal cold response. The last sentence links follow-up of tooth 9 to an injury documented only for tooth 10 two years ago.",
+          "suggestion": "Tie retesting of tooth 9 to review of the presenting pain and adjacent lesion. Say the lucency projects to the root surface on this view."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D is the best image match, but “bacteria had a way in” and the explanation treat communication with the pulp as established. EN-122 describes a possible microscopic route. The film cannot show that route was patent or distinguish its role in necrosis from that of the prior injury. The apical lesion argues against transient loss of response without resolving causation.",
+          "suggestion": "Ask which visible feature could predispose this caries-free tooth to pulp infection. In D and its rationale say bacteria could enter through defects in the lining and acknowledge trauma as another possible contributor."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B attributes canal obliteration to trauma. EN-26 supports a poor response in a calcified tooth but does not explicitly support the post-traumatic sequence.",
+          "suggestion": "Cite a source on post-traumatic pulp canal obliteration or limit B to the narrow canal expected with calcification."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The shared screen-reader text supplies the wide root end but omits the feature that separates C from D. If feedback is shown between questions, R03’s B rationale also states that a wide dark canal continues above the fold, disclosing where the fold ends.",
+          "suggestion": "Describe the same two contours in the shared text, including the space beyond the rounded internal border. Ask for the clinical consequence for obturation or referral so that the student must interpret those findings. Alternatively, withhold case feedback until the end and remove the cross-item cue in R03."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The photograph supports C, but the attachment is partly concealed by the projecting nodule. The broad base claimed in the explanation, C rationale and screen-reader description is less clear than its smooth surface and mucosal color.",
+          "suggestion": "Emphasize the smooth pink buccal nodule. If another discriminator is wanted, add a firm consistency on palpation to the findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0290",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B is the best predicted histology. The stem asks what a biopsy would show, but the advice to follow the ulcer until it heals never conditions observation on diagnostic confirmation. ULV-19 warns that a malignant lesion can mimic this appearance and limited sampling can mislead.",
+          "suggestion": "State that this suspicious ulcer needs an adequate biopsy or prompt referral. Follow to resolution once the clinical and histologic findings support necrotizing sialometaplasia, and reassess discordant or persistent disease."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "ULV-9 establishes the site of recurrent intraoral herpes, but the discussion of C also relies on clustered shallow ulcers and epithelial multinucleation. WRL-7 describes plaques but does not document the superficial fungal filaments in D.",
+          "suggestion": "Add pathology references for the HSV morphology and cytopathic effect and for superficial candidal hyphae."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C fits the solitary palatal crater. The advice to follow it until it heals leaves the timing of diagnostic confirmation implicit, although ULV-19 describes malignant mimics and the risk of a misleading small biopsy.",
+          "suggestion": "Specify that conservative follow-up follows an adequate biopsy and a diagnosis consistent with the clinical findings."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "WRL-7 supports the plaque appearance in B and ULV-9 supports the site in D. Neither documents the microscopic features used to interpret those options, and ULV-9 does not describe the clustered shallow ulcers used to distinguish D.",
+          "suggestion": "Add references for superficial Candida hyphae and the clinical appearance and multinucleated keratinocytes of recurrent intraoral herpes."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0266",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0184",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0185",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A is correct. The closing statement that wanting to know the proximity is a good reason to scan before surgery is broader than the earlier, accurate qualification in TMX-17 and RXS-7.",
+          "suggestion": "Close by saying that if surgery is reconsidered, CBCT may help when lower-dose views cannot settle a question that changes the procedure or risk assessment."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "C is correct today. The closing statement calls wanting to know root proximity a good reason to scan before surgery. That wording drops the qualification in TMX-17 and RXS-7 and could encourage routine preoperative CBCT.",
+          "suggestion": "Say the surgeon may consider CBCT if conventional views leave a specific question about proximity unanswered and its answer would affect risk assessment or the surgical plan."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0186",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D is a reasonable option, but “what should the dentist take out today” treats removal of a sound antagonist as the required way to relieve trauma. TMX-13 also allows adjustment and says extraction of the antagonist may be considered. The request for both teeth out does not establish that these alternatives have been discussed. C gives a weak reason to defer, but same-day removal is still elective.",
+          "suggestion": "Ask which extraction is most likely within this dentist’s scope today if, after discussing adjustment and referral, she elects extraction to stop the traumatic contact. Keep referral for tooth 32 explicit."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D, its explanation and the memory cue promise that tooth 1 can come out without a flap. Eruption and apparently straight fused roots favor a closed approach but do not guarantee adequate access or uncomplicated delivery. The displayed crop shows only the lower jaw.",
+          "suggestion": "Give the current assessment of access and relevant maxillary anatomy in the stem. Say that a closed extraction appears feasible and that difficult access or delivery warrants referral. Avoid generalizing this prediction to every opposing upper third molar."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D is a reasonable way to relieve trauma, but the question asks what should be extracted today. TMX-13 allows removal of the antagonist or adjustment to relieve trauma. The rationale dismisses deferral in C categorically and D guarantees closed extraction from eruption and root shape alone.",
+          "suggestion": "Ask which tooth is the better candidate for closed extraction by this dentist if the patient elects extraction after discussing alternatives. Describe tooth 1 as likely suitable, explain that localized inflammation at tooth 32 does not itself require delaying treatment of tooth 1, and keep the referral for tooth 32."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The complaint supplies the horizontal orientation of tooth 32, the main radiographic reason to discount B. The visible crop includes only the lower jaw, although the stem also discusses the roots of tooth 1.",
+          "suggestion": "Use a neutral complaint about the wisdom tooth and attribute the upper root findings to review of the full study outside the displayed crop."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0187",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXQ-25 recommends closing the lips, but the quoted description of an air shadow concerns the tongue and upper apices. It does not describe the open-lip shadow over the anterior teeth in A's rationale.",
+          "suggestion": "Cite the open-lip artifact directly or limit A's explanation to why closing the lips cannot correct spinal superimposition."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0156",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The screen-reader description supplies both judgments tested by A. It explicitly says 'several rounded compartments' and 'the roots of the adjacent first molar look shortened.' A student can match both phrases to A without interpreting either feature.",
+          "suggestion": "Describe the visible lines and proportions instead. For example, describe thin curved white lines crossing the dark area and first molar roots extending about one crown height below the tooth neck. Leave classification of the spaces and root length to the student."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and B's rationale describe both root ends as blunt. The first molar roots look short, but the root toward the displaced molar tapers to a narrow point. The image source reports resorption without specifying blunt tips.",
+          "suggestion": "Use the short root length relative to the crown, as in C's rationale, and drop the claim about blunt tips."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0111",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D is a good choice for evaluating the apices, but B also uses an existing image with no added dose. 'Hard to read' leaves open whether display adjustment can help. RXS-3 and RXS-5 do not rank these two zero-dose steps by ALARA alone.",
+          "suggestion": "State that the apices remain obscured after display adjustment, then ask which step best evaluates them while avoiding unnecessary exposure. Phrase D as reviewing the prior periapicals for diagnostic adequacy."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B is the appropriate first method, but the explanation and A's rationale promise the pair can establish the side. Different horizontal angles alone do not establish that the tube-shift direction is known or that the tooth's movement relative to the incisors is discernible.",
+          "suggestion": "State that the shift direction is recorded and there is visible relative displacement, or make success conditional. Explain that displacement of the extra tooth relative to the incisors in the direction of tube movement indicates a palatal position."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "OSC-4 supports choosing parallax but does not give the same-direction versus opposite-direction rule in B's explanation. RXQ-11 describes the paralleling technique in D, not the two perpendicular projections used for localization in C.",
+          "suggestion": "Add support for the direction rule and the right-angle localization method, or confine the rationale to the documented indication for parallax and the available views."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The standalone cue 'skip the collar' omits the regulatory qualification included in the stem and RXS-6.",
+          "suggestion": "Keep the qualification in the cue, for example, 'Use rectangular collimation and follow local shielding rules.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

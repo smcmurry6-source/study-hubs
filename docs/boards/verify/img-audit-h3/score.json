@@ -1,0 +1,87 @@
+[
+ {
+  "id": "b-endo-0203",
+  "key": "D",
+  "sure": [
+   61,
+   52
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "The next question describes a distinct internal structure in a maxillary lateral incisor, a common site for dens invaginatus, though the trauma also makes calcification plausible.",
+   "The next question describes a distinct internal structure in a maxillary lateral incisor, a classic site for dens invaginatus, although the trauma also makes calcification plausible."
+  ]
+ },
+ {
+  "id": "b-endo-0204",
+  "key": "B",
+  "sure": [
+   55,
+   54
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Loss of vitality during root development could leave an open apex, and an invagination ending short of the apex seems more likely than one extending all the way.",
+   "Loss of vitality after injury at age eight could have left an open apex, and an invagination more commonly ends short of the apex."
+  ]
+ },
+ {
+  "id": "b-rad-0110",
+  "key": "B",
+  "sure": [
+   40,
+   39
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "The emphasis on the upper incisors suggests an artifact obscuring their roots, and failing to hold the tongue against the palate is common.",
+   "The concern about upper incisors slightly favors an artifact over the upper roots, and failure to hold the tongue against the palate is common."
+  ]
+ },
+ {
+  "id": "b-oms-0184",
+  "key": "D",
+  "sure": [
+   62,
+   62
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "The detailed sensory baseline suggests concern about canal proximity, and apparent overlap on a panoramic image cannot establish contact.",
+   "A panorama cannot confirm three-dimensional contact, and the attention to lower lip and chin sensation makes close proximity my best guess."
+  ]
+ },
+ {
+  "id": "b-oms-0186",
+  "key": "A",
+  "sure": [
+   88,
+   89
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "Straight fused roots and good access favor closed extraction of 1, while persistent partial eruption and overlying gum suggest that 32 will need surgical access.",
+   "Good access and straight fused roots favor closed extraction of tooth 1, while persistent partial eruption with recurrent swelling suggests surgical removal of tooth 32."
+  ]
+ }
+]

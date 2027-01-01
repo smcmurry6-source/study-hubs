@@ -418,7 +418,7 @@ is being built.
   nights, days and camera moves. `tools/trailer/` has the captions, the cut and what Sam said about the last trailer ("professional and polished"; no jittery scrolling; small captions).
   *Done when:* it runs 5 to 10 minutes; it was watched start to finish as pictures and its sound measured (no silence, clicks or clipping, cuts on the music); every region and the finale are in it; Sam has the file. The video and its working files are never
   committed; the shot list and tools are. It's a file for Sam to share: it doesn't go on the site or to the class, where it would give the ending away.
-- [ ] **DP-22 Launch with the hub.** The way in on Home, a large moving picture of the practice ([OPENING.md](OPENING.md)), the About page, the "Coming soon" card without Chairside, the two site trophies and their count, the Crown Harbor collection and the boards trophies (About page, then its migration once the drawings are live), Ask
+- [ ] **DP-22 Launch with the hub.** *Launched 2027-01-01 (#70, v112 applied). Left: delete `prototype/`.* The way in on Home, a large moving picture of the practice ([OPENING.md](OPENING.md)), the About page, the "Coming soon" card without Chairside, the two site trophies and their count, the Crown Harbor collection and the boards trophies (About page, then its migration once the drawings are live), Ask
   Timmy's help, the event list and privacy lines, `prototype/` deleted, and the rest of the
   [boards launch list](../../../vault/tasks/2026-12-05-boards-audit.md). Sam says "merge".
 

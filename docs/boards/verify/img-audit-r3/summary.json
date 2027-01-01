@@ -1,0 +1,176 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0110",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only option describing a dark shadow over upper roots. The screen-reader description gives those exact features. Matching the words picks A without knowing what tongue position does.",
+          "suggestion": "Keep the accessible description. Ask which positioning error caused the obscuration and offer the four positioning errors alone, or pair the dark upper band with a second plausible cause."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D uses the patient’s right, but the options simply say right or left. On a labially mounted image, a shift toward the patient’s right appears to the viewer’s left. A student applying the parallax rule correctly could therefore pick B.",
+          "suggestion": "Add “Use the patient’s right and left for all shifts” to the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0184",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0185",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue “Scan when the answer will change the plan” drops the lower-dose imaging condition and the role of risk assessment that the explanation correctly includes.",
+          "suggestion": "Use “Consider CBCT for a question conventional views leave open if the answer could change care or risk assessment.”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0186",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0187",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "D is clinically reasonable to exclude, but EN-26 covers sensibility testing of calcified teeth. It does not document the radiographic narrowing or obliteration described in the explanation for D.",
+          "suggestion": "Add a fact describing the radiographic appearance of pulp canal calcification."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C describes the visible contour correctly. “How far does the internal structure ... extend” could be read as asking for the true anatomical extent of the invagination from one projection.",
+          "suggestion": "Ask “Where does the curved radiopaque outline appear to end on this view, and what does the root end imply for canal filling?”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

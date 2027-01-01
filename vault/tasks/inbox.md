@@ -398,7 +398,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   (359 MB on 2026-11-21). **Done 2026-12-01** as study-hubs-2, with the clicks and feature events only (Sam: "Analytics
   only"; pings and question health stay with the answers): [analytics-database](../reference/analytics-database.md). What's
   left (applying `migration_v108.sql`, the key's hash, the morning-after check) is in package 4 of the task.
-- [ ] **The open boards PRs, as the engine plan splits them** (2026-11-20; rewritten 2026-11-24 to section 6 of
+- [x] **The open boards PRs, as the engine plan splits them** (2026-11-20; rewritten 2026-11-24 to section 6 of
   [the engine plan](https://github.com/smcmurry6-source/study-hubs/blob/claude/boards-hub/docs/boards/ENGINE_PLAN.md), on
   `claude/boards-hub`, which says each one's step): **#81, #97, #100 and #102 are closed as replaced** (2026-11-22: the
   engine's card and bank, T-13's `item_state`, `widget/cases.js`'s charts, T-14's mock blocks). **#95 and #101 land through
@@ -407,9 +407,10 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   checker or quote pass, or read section 6 gives it. None merges `main` in on its own, and once T-07 has landed they merge
   without a page rebuild. **T-07 landed 2026-11-25 (#562).** Of the twelve still open, only #111 touches a file T-07 replaced
   (the generated `hubs/boards/index.html`): take `claude/boards-hub`'s settings page and run `node tools/build-boards.js`. Merging any of them is Sam's call ([boards](../hubs/boards.md),
-  [the task](2026-11-22-boards-onto-the-engine.md)). **2026-12-06: nine of the ten landed** in `claude/boards-hub` (#620:
+  [the task](done/2026-11-22-boards-onto-the-engine.md)). **2026-12-06: nine of the ten landed** in `claude/boards-hub` (#620:
   #94, #98, #99, #110, #111; #621: #87, #103, #104, #106; merging into that branch is a standing OK since 2026-12-05), and
-  #91 through T-20 (#622, 2026-12-06). Left: #95 and #101 through T-16 and T-17.
+  #91 through T-20 (#622, 2026-12-06). Left: #95 and #101 through T-16 and T-17. **Both are closed** (checked
+  2027-01-01); Crown Harbor replaced Chairside.
 - [x] **Boards: 50 fact records wait for their sources** (2026-12-06, #621 on `claude/boards-hub`; Sam saved the PDFs to
   the Drive folder Boards › Hubs the same day). Done in #627 (fact check round 2, merged into `claude/boards-hub`
   2026-12-08): of the 52 records left by round 1, 43 verified, 6 partial (`EN-86` to `EN-88`, `LA-37`, `LA-40`, `MG-4`)
@@ -465,7 +466,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   before (against `supabase/schema.sql`) and after (against the file), that the three tables have RLS on and no anon access,
   and `select sh_retention_run()->'counts'->>'answers_folded'` (0: boards isn't on the site). Then, in that PR: append it to
   `supabase/schema.sql`, take it off `supabase/pending-migrations.txt`, and tick package 3's box in
-  [the plan for years](2026-11-22-sustainable-for-years.md) and its box in [the engine task](2026-11-22-boards-onto-the-engine.md).
+  [the plan for years](2026-11-22-sustainable-for-years.md) and its box in [the engine task](done/2026-11-22-boards-onto-the-engine.md).
 - [x] **Boards: after T-13, on `claude/boards-hub`** (2026-11-30, #593; done in #618: `docs/boards/tasks/T-13.md` and `NEXT.md`
   say done, with the one change): mark T-13 done in `docs/boards/NEXT.md`, with
   its one change from `docs/boards/tasks/T-13.md`: the answer save reads `item_state` and doesn't write it on every answer

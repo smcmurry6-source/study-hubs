@@ -137,7 +137,7 @@ Entries of [DEPLOY_NOTES.md](DEPLOY_NOTES.md)'s "Recent major changes" dated Dec
   trigger in place, and `sh_retention_run()`'s dry run folding 0 answers (boards isn't on the site). Nobody was answering at
   that hour. Appended to `supabase/schema.sql`, off `supabase/pending-migrations.txt`; package 3 of
   [the plan for years](vault/tasks/2026-11-22-sustainable-for-years.md) and its box in
-  [the engine task](vault/tasks/2026-11-22-boards-onto-the-engine.md) ticked.
+  [the engine task](vault/tasks/done/2026-11-22-boards-onto-the-engine.md) ticked.
 - **2026-12-01 (Timmy's shop: nine more collections, Claude Code, #591)** — Sam: "Add 9 more timmy collections. Have subagent
   do a second pass for polishing and perfecting the art" ([the task](vault/tasks/done/2026-11-30-nine-more-collections.md)).
   **Ancient Egypt, Viking fjord, South Pole, Building site, Movie night, Library, Raceway, Golf course and Tea party**

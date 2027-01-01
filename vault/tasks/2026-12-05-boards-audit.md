@@ -22,7 +22,7 @@ proposal Sam can approve, change or drop.
 
 ## Context
 
-- [The boards hub note](../hubs/boards.md), [the move onto the engine](2026-11-22-boards-onto-the-engine.md), and on
+- [The boards hub note](../hubs/boards.md), [the move onto the engine](done/2026-11-22-boards-onto-the-engine.md), and on
   `claude/boards-hub`: `docs/boards/NEXT.md`, `DECISIONS.md`, `PLAN_V2.md`, `ENGINE_PLAN.md`, `BUILD_SPEC.md` (sections
   3, 4, 7 and 8) and `research/inbde.md` (the INBDE's format, weights and units, from JCNDE's own documents).
 - The Drive folder "Boards" holds JCNDE's documents (candidate guide, Domain of Dentistry, test specifications, item
@@ -63,7 +63,7 @@ proposal Sam can approve, change or drop.
    (the inbox's "Boards' page coming down") and `config.EXAM_NOTE` ("INBDE ~Aug 2028") all say about August, so the page
    would come down two months early on that reading.
 2. **ADEX lingers after "INBDE only"** (2026-11-26): PR #70's title ("INBDE + ADEX"), the Goal of
-   [the engine task](2026-11-22-boards-onto-the-engine.md), the fact records' `exam: ["inbde", "adex"]` and #91's items'
+   [the engine task](done/2026-11-22-boards-onto-the-engine.md), the fact records' `exam: ["inbde", "adex"]` and #91's items'
    `exam` field.
 3. **The site's question-format rules clash with the INBDE's format.** The 2026 candidate guide (p. 12): every INBDE item
    is multiple choice with three to five options and one correct or best answer, in four styles: completion, direct
@@ -252,9 +252,9 @@ handover page.
      See the [handoff](../../docs/boards/NEXT.md).
 7. [x] The full-length simulation (2026-12-23, `widget/mock-exam.js`; `docs/boards/HISTORY.md`).
    - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).
-   - [x] T-14 timed exam blocks in the shared engine. The [engine task](2026-11-22-boards-onto-the-engine.md) tracks the rebuild.
+   - [x] T-14 timed exam blocks in the shared engine. The [engine task](done/2026-11-22-boards-onto-the-engine.md) tracks the rebuild.
    - [x] T-12 in the shared engine (spaced review, Today's 12, readiness). The converter step is on the
-     [engine task](2026-11-22-boards-onto-the-engine.md).
+     [engine task](done/2026-11-22-boards-onto-the-engine.md).
 8. [x] Chairside T-17 (full shift, protocols, attending, readiness windows, practice weeks and trophies).
    - [x] T-16 shift loop, #95 core and #101 art sources (2026-12-14). See the [hub note](../hubs/boards.md).
    - [x] Before launch, apply the pending arcade migration, check the new game id on a test session and verify the live answer keys.

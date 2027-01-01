@@ -1,6 +1,6 @@
 ---
 type: task
-status: in-progress
+status: done
 hub: boards
 created: 2026-11-22
 requested-by: Sam
@@ -15,7 +15,7 @@ pr: https://github.com/smcmurry6-source/study-hubs/pull/532 (the plan), https://
 ## Goal
 
 Sam, 2026-11-22: **"Yes to 2 and 3"**, 2 being the merging session's question "Should boards move onto the hub engine? I
-recommend yes" ([decisions](../decisions.md)). The boards hub (the INBDE alone since 2026-11-26, live until about October 2028) is built on the
+recommend yes" ([decisions](../../decisions.md)). The boards hub (the INBDE alone since 2026-11-26, live until about October 2028) is built on the
 same engine as every hub on `main` (`hubs/boards/content/*.json` drawn by `widget/hub.js`), not as the one page
 `tools/build-boards.js` generates today. Then it gets the engine's Home, Notes, Questions and More, the game layer (XP,
 crowns, ranks, Timmy, the shop), Ask Timmy, the service worker and every CI check the other hubs have, and fixes to the
@@ -25,19 +25,19 @@ engine reach it without a second copy.
 
 - **Where the work lives:** branch `claude/boards-hub` (draft PR https://github.com/smcmurry6-source/study-hubs/pull/70); its
   briefs, plan and Sam's boards decisions are in `docs/boards/` there (`NEXT.md`, `DECISIONS.md`, `PLAN_V2.md`). Branch from
-  it and open PRs into it. Read [the boards hub note](../hubs/boards.md) first; its rules hold (questions written from the
+  it and open PRs into it. Read [the boards hub note](../../hubs/boards.md) first; its rules hold (questions written from the
   fact records in `src/boards/facts/`, every key traced to a primary source, no released exam or prep-company items).
 - **What it has today** (`src/boards/` on that branch): units (`units/medcx`, `units/pharm`: Core and Deep notes, a
   blueprint, `unit.js`), the app in parts (`app/`: state, card, notes, bank, readiness plan, mock, home, clinic, boot,
   export), its own CSS and `config.js`, and the fact records. 16 PRs into the branch are still open (the hub note lists them).
-- **What the engine has:** [build-a-hub](../how-to/build-a-hub.md), [the repo map](../reference/repo-map.md) (the engine's
-  four scripts and `tools/hub-next/build.mjs`), [hub-home-page](../rules/hub-home-page.md),
-  [game-server](../reference/game-server.md).
-- **Storage** ([the plan for years](2026-11-22-sustainable-for-years.md), package 3, Sam's E): boards keeps each person's
+- **What the engine has:** [build-a-hub](../../how-to/build-a-hub.md), [the repo map](../../reference/repo-map.md) (the engine's
+  four scripts and `tools/hub-next/build.mjs`), [hub-home-page](../../rules/hub-home-page.md),
+  [game-server](../../reference/game-server.md).
+- **Storage** ([the plan for years](../2026-11-22-sustainable-for-years.md), package 3, Sam's E): boards keeps each person's
   latest state on each item, daily XP totals and about 30 days of attempts, so it grows with people × items, not with time.
   The engine's answer path (`record_answer_v2`) keeps every answer, so this move is where that gets decided.
 - **No High Likelihood for now** (2026-11-21) and **no narration or Timmy Time recording in the repo**
-  ([no-narration-in-the-repo](../rules/no-narration-in-the-repo.md)).
+  ([no-narration-in-the-repo](../../rules/no-narration-in-the-repo.md)).
 
 ## Done when
 
@@ -48,17 +48,17 @@ engine reach it without a second copy.
       how package 3's storage bound fits the answer path, and the order of the build as task briefs
       (`docs/boards/tasks/T-NN.md`), each one PR. Sam's questions in one message.
 - [x] Sam approves the plan (2026-11-22, keeping Chairside).
-- [ ] The build, brief by brief, into `claude/boards-hub` (the engine's briefs, T-08 to T-14, into `main`: the plan's
+- [x] The build, brief by brief, into `claude/boards-hub` (the engine's briefs, T-08 to T-14, into `main`: the plan's
       question 1).
 - [x] T-08 on `main`: the reading levels' names, High yield off, Practice this section, with T-07's shared-tool changes
       (2026-11-30, #586).
 - [x] T-08's boards side, at the next merge of `main` into `claude/boards-hub` (done in #618, 2026-12-05): `notes.levels` (`{ plain: "Core", full:
       "Deep dive" }`) in `hubs/boards/index.html`, `"hy": false` in the converter's `core.json`, `LIKELY_SKIP` out of
       `tools/ci/smoke.js`, the old `data-practice` buttons out of the converted notes, and the brief
-      `docs/boards/tasks/T-08.md` marked done ([the hub note](../hubs/boards.md)).
+      `docs/boards/tasks/T-08.md` marked done ([the hub note](../../hubs/boards.md)).
 - [x] `tools/ci/smoke.js` and the bank lint walk boards as an engine hub (its separate walk comes out), and the hub note
       says it's on the engine (T-07, #562; the hub note 2026-11-25).
-- [x] [Package 3](2026-11-22-sustainable-for-years.md)'s box ticked when the storage bound is built (`migration_v105.sql` applied 2026-12-01 at about 08:48 UTC, 2:48 am Central, #595).
+- [x] [Package 3](../2026-11-22-sustainable-for-years.md)'s box ticked when the storage bound is built (`migration_v105.sql` applied 2026-12-01 at about 08:48 UTC, 2:48 am Central, #595).
 - [x] T-12 in the shared engine (2026-12-14). Per-hub review gaps, Today's 12 and readiness, off by default.
 - [x] T-12 on the boards branch when it next brings in `main`. Write `SRS` and `BUDGET` from `src/boards/config.js`
       to `core.json` as `srs` and `plan` in `tools/build-boards.js`. Rebuild the index, check Home and the drill,
@@ -66,7 +66,7 @@ engine reach it without a second copy.
 - [x] T-14 in the shared engine (2026-12-14). Standalone and case blocks, off by default.
 - [x] When `claude/boards-hub` brings in the T-14 engine changes, rebuild with `node tools/build-boards.js`,
       check both block types with the converter's `mock.blocks`, and tick T-14 in the branch handoff.
-- [ ] T-15 (boards' wiring) also brings in what T-11 (#587) left for it: `sw.js` precaches `hubs/boards/content/facts.json` with
+- [x] T-15 (boards' wiring; done at the launch, 2027-01-01: `sw.js`'s `MORE` list has `facts.json`, and the About page's INBDE Hub entry has the chips and NOT / EXCEPT / LEAST) also brings in what T-11 (#587) left for it: `sw.js` precaches `hubs/boards/content/facts.json` with
       the hub's other content (`HUBS` precaches only core, questions, notes and study), and the About page's entry for
       boards names the source chips under an explanation and in the notes, and "Question types" says EXCEPT / NOT / LEAST
       (nothing live uses them before boards ships, so the About page has no entry yet).
@@ -121,11 +121,11 @@ engine reach it without a second copy.
   - Also: `checkCases()` in `tools/hub-next/build.mjs`, the box in Ask Timmy's context (`withCaseBox`), question health
     leaves held cards alone, and `tools/ci/smoke.js` walks a case (a made-up one on the first hub until a hub has its own).
   - Left: ticking T-10 in `docs/boards/` on `claude/boards-hub` (the inbox). Next: T-14 (mock case blocks) can start.
-- 2026-11-30: **T-13 into `main`** (#593, the database; package 3 of [the plan for years](2026-11-22-sustainable-for-years.md)):
+- 2026-11-30: **T-13 into `main`** (#593, the database; package 3 of [the plan for years](../2026-11-22-sustainable-for-years.md)):
   `migration_v105.sql`, the rolling answer store (`rolling_hubs` with boards, `item_state`, `xp_daily`, the nightly fold),
   and `widget/v3.js` starting a question's spaced review from the server's `items`. One change from the brief: the answer
   save reads `item_state` and doesn't write it on every answer (the nightly fold writes it), so an answer costs nothing more
-  and nothing has to be kept in step; [game-server](../reference/game-server.md) says how. Package 3's box above is ticked: the
+  and nothing has to be kept in step; [game-server](../../reference/game-server.md) says how. Package 3's box above is ticked: the
   migration was applied 2026-12-01 at about 08:48 UTC, 2:48 am Central (#595). Left: the inbox's lines (T-13 on the branch's NEXT.md, `get_my_answers` for a rolling hub,
   boards' recap and pack when its page comes down).
 
@@ -136,5 +136,9 @@ engine reach it without a second copy.
 
 ## Outcome
 
-Related: [the boards hub](../hubs/boards.md) · [build-a-hub](../how-to/build-a-hub.md) ·
-[the plan for years](2026-11-22-sustainable-for-years.md) · [decisions](../decisions.md)
+Done with the launch, 2027-01-01 ([#70](https://github.com/smcmurry6-source/study-hubs/pull/70)). The INBDE Hub runs on the shared engine, built from `src/boards/` by
+`tools/build-boards.js`. Chairside (T-16, T-17) was replaced by [Crown Harbor](../2026-12-23-boards-game-deep-pocket.md). Left, in [the inbox](../inbox.md): `get_my_answers` for a rolling hub, and the recap when
+the page comes down.
+
+Related: [the boards hub](../../hubs/boards.md) · [build-a-hub](../../how-to/build-a-hub.md) ·
+[the plan for years](../2026-11-22-sustainable-for-years.md) · [decisions](../../decisions.md)

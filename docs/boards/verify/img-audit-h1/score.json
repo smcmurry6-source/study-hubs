@@ -1,0 +1,172 @@
+[
+ {
+  "id": "b-rad-0110",
+  "key": "B",
+  "sure": [
+   67,
+   61
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "The upper incisor apices are a typical site of a dark palatoglossal air space when the tongue is down, though a raised chin can also superimpose the hard palate.",
+   "The upper incisor apices are often obscured by a dark palatoglossal air space when the tongue drops, though a raised chin can project the hard palate there."
+  ]
+ },
+ {
+  "id": "b-rad-0147",
+  "key": "B",
+  "sure": [
+   26,
+   29
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "There is no location or description of the artifact, so I favor the common failure to keep the tongue against the palate.",
+   "The stem names no location or shape, so I favor the common panoramic error of leaving air between the tongue and palate."
+  ]
+ },
+ {
+  "id": "b-rad-0156",
+  "key": "A",
+  "sure": [
+   26,
+   28
+  ],
+  "picked": [
+   "B",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "An incidental mandibular finding without reported symptoms makes me lean toward a single cavity without root resorption, but the lack of caries does little to establish either feature.",
+   "An incidental posterior mandibular lesion in an adult with a caries-free molar makes me consider a keratocyst with possible multilocularity but little root resorption."
+  ]
+ },
+ {
+  "id": "b-rad-0222",
+  "key": "B",
+  "sure": [
+   36,
+   23
+  ],
+  "picked": [
+   "B",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Two choices describe developing premolars, and the focus on a peripheral opacity makes me slightly favor an unexpected additional tooth.",
+   "A developing premolar could appear at the lower edge of a film centered on primary molars, although the patient's age and dentition are missing."
+  ]
+ },
+ {
+  "id": "b-oms-0184",
+  "key": "D",
+  "sure": [
+   65,
+   64
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "The emphasis on baseline sensation and canal proximity makes apparent approximation likely, and a panoramic projection cannot confirm physical contact.",
+   "The focus on canal proximity in a horizontal impaction suggests the roots may appear to reach the border, but a panoramic projection cannot establish contact."
+  ]
+ },
+ {
+  "id": "b-opath-0160",
+  "key": "B",
+  "sure": [
+   43,
+   47
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "A painless bump persisting for three months in a middle-aged adult fits a common irritation fibroma, though its site and surface would help distinguish the alternatives.",
+   "A painless bump persisting for months in a middle-aged adult fits a common irritation fibroma, though the site and surface would help distinguish it."
+  ]
+ },
+ {
+  "id": "b-endo-0202",
+  "key": "A",
+  "sure": [
+   65,
+   63
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Normal cold sensitivity favors retesting tooth 9, and the child's localization there suggests the lesion from nonresponsive tooth 10 may extend to its neighbor.",
+   "Pain perceived at the normally responsive central incisor beside a likely necrotic lateral incisor suggests the neighboring lesion may extend to tooth 9, which merits retesting."
+  ]
+ },
+ {
+  "id": "b-endo-0204",
+  "key": "B",
+  "sure": [
+   72,
+   70
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "Trauma around age eight followed by likely pulp necrosis could arrest lateral incisor root development before apical closure, with no specific clue to a sharp bend.",
+   "Trauma at age eight with subsequent pulp necrosis could have arrested lateral incisor root development, and there is no specific indication of a sharp bend."
+  ]
+ },
+ {
+  "id": "b-opath-0266",
+  "key": "C",
+  "sure": [
+   10,
+   19
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "A solitary change noticed incidentally by the hygienist fits a localized pouch placement lesion, although fluticasone without rinsing also raises the likelihood of candidiasis.",
+   "A solitary change found incidentally at a cleaning favors a localized reaction where she holds a nicotine pouch, although inhaled fluticasone also raises candidiasis risk."
+  ]
+ },
+ {
+  "id": "b-opath-0290",
+  "key": "A",
+  "sure": [
+   18,
+   19
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Recurrent cold sores and a short painful episode without systemic illness favor recurrent herpes, which causes ballooning and multinucleation of epithelial cells.",
+   "Her recurring cold sores and nine-day episode of localized soreness without fever suggest recurrent herpes simplex, which causes multinucleated ballooning epithelial cells."
+  ]
+ }
+]

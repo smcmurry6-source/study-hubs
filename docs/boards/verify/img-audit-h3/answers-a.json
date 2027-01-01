@@ -1,0 +1,32 @@
+[
+  {
+    "id": "b-endo-0203",
+    "answer": "D",
+    "p": {"A": 19, "B": 5, "C": 15, "D": 61},
+    "clue": "The next question describes a distinct internal structure in a maxillary lateral incisor, a common site for dens invaginatus, though the trauma also makes calcification plausible."
+  },
+  {
+    "id": "b-endo-0204",
+    "answer": "B",
+    "p": {"A": 9, "B": 55, "C": 20, "D": 16},
+    "clue": "Loss of vitality during root development could leave an open apex, and an invagination ending short of the apex seems more likely than one extending all the way."
+  },
+  {
+    "id": "b-rad-0110",
+    "answer": "B",
+    "p": {"A": 26, "B": 40, "C": 14, "D": 20},
+    "clue": "The emphasis on the upper incisors suggests an artifact obscuring their roots, and failing to hold the tongue against the palate is common."
+  },
+  {
+    "id": "b-oms-0184",
+    "answer": "D",
+    "p": {"A": 6, "B": 30, "C": 2, "D": 62},
+    "clue": "The detailed sensory baseline suggests concern about canal proximity, and apparent overlap on a panoramic image cannot establish contact."
+  },
+  {
+    "id": "b-oms-0186",
+    "answer": "A",
+    "p": {"A": 88, "B": 1, "C": 10, "D": 1},
+    "clue": "Straight fused roots and good access favor closed extraction of 1, while persistent partial eruption and overlying gum suggest that 32 will need surgical access."
+  }
+]

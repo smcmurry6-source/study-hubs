@@ -1,0 +1,20 @@
+[
+  {
+    "id": "b-endo-0203",
+    "answer": "A",
+    "p": {"A": 44, "B": 26, "C": 15, "D": 15},
+    "clue": "The old luxation injury, discoloration and absent cold response suggest post-traumatic canal calcification, though necrosis could also explain the findings."
+  },
+  {
+    "id": "b-opath-0290",
+    "answer": "A",
+    "p": {"A": 40, "B": 33, "C": 18, "D": 9},
+    "clue": "The short painful course in a young adult favors necrotizing sialometaplasia over chronic blistering or plaque disorders, but the lesion site is missing."
+  },
+  {
+    "id": "b-rad-0110",
+    "answer": "B",
+    "p": {"A": 22, "B": 68, "C": 3, "D": 7},
+    "clue": "A band obscuring roots suggests the palatoglossal air space left when the tongue fails to contact the palate, though the band’s density is unspecified."
+  }
+]

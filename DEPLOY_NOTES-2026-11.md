@@ -42,7 +42,7 @@ Entries of [DEPLOY_NOTES.md](DEPLOY_NOTES.md)'s "Recent major changes" dated Nov
   evaluation](vault/tasks/2026-11-27-site-evaluation.md), its other two small bugs.
 - **2026-11-30 (the engine: case sets, the boards brief T-10, Claude Code, #590)** — INBDE-style case sets on the hub
   engine, **off by default**: only a hub whose `core.json` has `cases` shows them, and no hub on `main` does yet (the
-  boards hub will be the first; [the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)). A case is one patient box
+  boards hub will be the first; [the task](vault/tasks/done/2026-11-22-boards-onto-the-engine.md)). A case is one patient box
   (`box` rows, optional `stim` figures or a drawn `pcase`) and two to six questions that carry `case`
   ([build-a-hub](vault/how-to/build-a-hub.md); `checkCases()` in `tools/hub-next/build.mjs` refuses a broken one).
   **On any card** a case's question shows the case's box and "Same patient · n of m" (`pboxHTML` in `widget/hub-bank.js`).
@@ -90,7 +90,7 @@ Entries of [DEPLOY_NOTES.md](DEPLOY_NOTES.md)'s "Recent major changes" dated Nov
   `main`). `tools/ci/smoke.js` walks a fixture made from Review of Systems with all three on and checks the button on any
   hub that has one. Review of Systems draws the same as before (10 screens compared with `main`, the class's data stubbed,
   time and randomness pinned). Bundles rebuilt; the About page's Notes entry; Ask Timmy's site help rebuilt. Left: the
-  boards side, at the branch's next merge of `main` ([the task](vault/tasks/2026-11-22-boards-onto-the-engine.md)).
+  boards side, at the branch's next merge of `main` ([the task](vault/tasks/done/2026-11-22-boards-onto-the-engine.md)).
 - **2026-11-30 (Review of Systems: Oral Micro and Radiology deepened, Claude Code, #592)** — from `/backlog`, the site
   evaluation's "Depth follows what sources there were" ([the note](vault/tasks/2026-11-27-site-evaluation.md)). **85 new
   questions**: Oral Microbiology 40 → 85 (`om-caries-16..30`, `om-perendo-14..28`, `om-viral-13..27`) and Radiology 44 → 84
