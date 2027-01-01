@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2027-01-01 · Image questions
+
+The [image audit](bank/reports/image-audit.md) fixed a filter that missed 71 questions with shared patient images.
+All ten flagged questions now pass the text-only review. Eighteen items changed across four units, with 24 revised
+image descriptions. The merged bank has 2,540 items. No student data or live site changed.
+
 ### 2027-01-01 · The last gaps filled, the phone week dropped, a database backup
 
 Sam: "Im not doing phone week. Go ahead and do the 45 questions. Can we use google drive for the backup?" Forty-five questions went in, one for each plain decision the topic map had none for: 2,540 in all. No key was wrong and **no person has read them** ([report](bank/reports/launch-gaps.md)).

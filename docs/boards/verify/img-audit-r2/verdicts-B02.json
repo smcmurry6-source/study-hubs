@@ -1,0 +1,71 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D addresses the dominant bright midline column, but a narrower dark band is also visible over the upper roots. Calling one artifact the 'most conspicuous' asks students to rank its visibility against the one addressed by C.",
+        "suggestion": "Ask about the artifact over the mandibular incisors. Leave the student to identify its density and cause."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The case already lists the two periapicals. 'Both earlier images include the apices' singles them out again just before D repeats 'the two earlier periapical images.'",
+        "suggestion": "Keep the coverage information with the imaging history in the box and ask for the next step without repeating it in the stem."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for C states that the earlier images have not been read. The stem establishes coverage but leaves prior interpretation unspecified.",
+        "suggestion": "Say that the dentist has yet to establish whether the available periapicals answer this question."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "R05 teaches students to use the two existing views before exposing the patient again. B is the only option labeled as analysis. A and C explicitly require new imaging and D is a receptor positioning technique. Students can select B by carrying over R05 without knowing how parallax localizes a tooth.",
+        "suggestion": "Give a specific horizontal tube shift and ask which observation supports a palatal position. Offer four observations on the existing views, such as relative movement in the same direction, opposite movement, no relative movement or a change in apparent size alone. Key same-direction movement relative to the incisor."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The rationale for B reasonably warns about an underexposed adult image needing a repeat, but RXS-8 addresses pediatric exposure settings only. The supplied records do not document that repeat mechanism.",
+        "suggestion": "Limit the rationale to the lack of an indication for a child setting in this adult, or cite a source on underexposure and repeat imaging."
+      }
+    ]
+  }
+]

@@ -76,6 +76,13 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
 Only the Boards shelf gets the 15 extra trophies. At launch, wait for the site art on main before applying v112.
 The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step.
 
+## Image questions
+
+In the question bank, open **Choose units and filters → More filters → Image questions** to find individual and shared patient images.
+The [audit and fixes](../tasks/done/2027-01-01-boards-image-audit.md) cover all 136 illustrated questions.
+The [retest](../../docs/boards/bank/reports/image-audit.md) separates questions requiring interpretation from those sharing the same patient.
+Test the filter with `node tools/ci/boards-paths.js --only images`.
+
 ## Its pages are its own (the redesign, 2026-12-31)
 
 Sam: "the whole boards hub can kind of have a full redesign"; Crown Harbor shouldn't be "so hidden away, it's a big part of it"; and

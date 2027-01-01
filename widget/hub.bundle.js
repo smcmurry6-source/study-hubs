@@ -1985,8 +1985,20 @@ var FMTS = [["recall", "Recall (self-graded)"], ["2stmt", "Two statements"], ["t
 var PAGE = 50, bankSearch = "";
 var SIZES = [[50, "50"], [100, "100"], [200, "200"], ["all", "All"]];
 function qsize(){ var v = STATE.ui.qsize; return v === 50 || v === 100 || v === 200 || v === "all" ? v : 100; }
-function isFmt(q, fm){ return fm === "pbox" ? !!(q.pbox || q.case) : fm === "img" ? !!q.img : (fm === "multi" || fm === "match" || fm === "sequence" || fm === "recall") ? q.type === fm : fm === "except" ? !!NEG[q.fmt] : q.fmt === fm; }
-function fmtList(){ var least = (HX.QS || []).some(function(q){ return q.fmt === "least"; }); return FMTS.map(function(f){ return f[0] === "except" && least ? ["except", "EXCEPT / NOT / LEAST"] : f; }); }
+function isFmt(q, fm){
+if (fm === "img") {
+var c = q.case && caseBy(q.case);
+return !!(q.img || (c && c.stim && c.stim.length));
+}
+return fm === "pbox" ? !!(q.pbox || q.case) : (fm === "multi" || fm === "match" || fm === "sequence" || fm === "recall") ? q.type === fm : fm === "except" ? !!NEG[q.fmt] : q.fmt === fm;
+}
+function fmtList(){
+var least = (HX.QS || []).some(function(q){ return q.fmt === "least"; });
+return FMTS.map(function(f){
+if (f[0] === "img" && HX.CORE.itemStyle === "inbde") return ["img", "Image questions"];
+return f[0] === "except" && least ? ["except", "EXCEPT / NOT / LEAST"] : f;
+});
+}
 function labelOf(list, k){ for (var i = 0; i < list.length; i++) if (list[i][0] === k) return list[i][1]; return k; }
 function presetOf(){ var s = parse()[1].split("/")[0]; return sets().some(function(x){ return x[0] === s; }) ? s : s === "missed" ? "" : ""; }
 function pins(){ try { return window.shPins ? window.shPins.list() : JSON.parse(ls("sh_pins_" + HUB) || "[]"); } catch (e) { return []; } }

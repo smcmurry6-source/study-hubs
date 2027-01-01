@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-rad-0110",
+  "key": "B",
+  "sure": [
+   42,
+   32
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "The focus on upper teeth makes a palatoglossal air space obscuring the maxillary roots plausible, though the wording gives no pattern of image loss.",
+   "The emphasis on upper teeth makes me lean toward an air space above the tongue obscuring maxillary roots, though the question never locates the lost detail."
+  ]
+ },
+ {
+  "id": "b-endo-0204",
+  "key": "B",
+  "sure": [
+   45,
+   39
+  ],
+  "picked": [
+   "B",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "Trauma at age eight and absent cold responses suggest arrested root development with a wide apex, and the instruction to trace the curved outline separately weakly suggests it ends short.",
+   "Trauma at age eight followed by darkening and absent cold responses suggests pulp necrosis before apical closure, but there is little to tell me where the white outline ends."
+  ]
+ }
+]
