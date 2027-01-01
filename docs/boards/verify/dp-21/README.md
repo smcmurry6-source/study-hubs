@@ -1,5 +1,8 @@
 # Crown Harbor phone week
 
+**Dropped** (Sam, 2027-01-01: "Im not doing phone week"). The launch doesn't wait for it. The browser checks below were done. The
+steps that need real phones were not, so use them when a phone problem is reported.
+
 Check the title against the [phone](crown-harbor-390.png) and [desktop](crown-harbor-1366.png) captures. Check that the gold-crowned molar clears the controls. Watch the camera advance through all eight arenas and return to Gumwood. Check for a smooth dissolve without a dark frame or a jump. Start the game during a transition. Check that reduced motion starts paused. On a [return visit](crown-harbor-return.png), choose New game and then Keep this one to check that Continue comes back.
 
 **Start it:** open https://pr-70.study-hubs-preview.pages.dev/hubs/boards/#harbor on a phone (PR #70 has the `preview` label, so

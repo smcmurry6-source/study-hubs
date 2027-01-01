@@ -4301,6 +4301,30 @@
    ],
    "topic": "img-rad-0044",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "RXS-32",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "extraoral-bitewing",
+   "claim": "An extraoral bitewing is taken on a panoramic machine with nothing inside the mouth, so a patient who gags on a sensor can have one. It finds caries between teeth less accurately than an intraoral bitewing, which stays the first choice for everyone who can hold it.",
+   "conditions": "A 2025 laboratory study on extracted teeth. Both kinds were poor for very small enamel lesions.",
+   "cites": [
+    {
+     "src": "extraoral-bitewing-2025",
+     "loc": "Discussion",
+     "quote": "patients with strong gag reflex or narrow anatomical conditions would benefit from extraoral imaging"
+    },
+    {
+     "src": "extraoral-bitewing-2025",
+     "loc": "Conclusions",
+     "quote": "higher diagnostic accuracy for intraoral bitewing radiography as compared to its extraoral counterpart"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "recorded": "2027-01-01"
   }
  ]
 }

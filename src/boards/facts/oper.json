@@ -9206,6 +9206,30 @@
    ],
    "topic": "amelogenesis-crowns-teens",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDX-16",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "salivary-mutans-test",
+   "claim": "A salivary mutans streptococci count misses many people who go on to get caries: its sensitivity was low in the studies pooled. A low count does not clear a patient who has new lesions.",
+   "conditions": "A 2015 systematic review, read as its abstract. Specificity was high, and the evidence was low quality for past caries too, so do not key past caries as a proven better test. The ADA form counts recent lesions toward high risk.",
+   "cites": [
+    {
+     "src": "caries-risk-accuracy-2015",
+     "loc": "Abstract",
+     "quote": "Tests using salivary mutans streptococci resulted in low sensitivity and high specificity."
+    },
+    {
+     "src": "caries-risk-accuracy-2015",
+     "loc": "Abstract",
+     "quote": "Evidence on the validity of analysed methods used for caries risk assessment is limited."
+    }
+   ],
+   "units": [
+    "oper"
+   ],
+   "recorded": "2027-01-01"
   }
  ]
 }

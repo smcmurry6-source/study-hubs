@@ -26,7 +26,7 @@ for the first run and the size issue for QB-02.
 
 Crown Harbor (DP-21). Review desktop pictures first at 1366 × 768, 1920 × 1080 and 2560 × 1080. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout). Check the four clinic shortcuts on desktop and the swiping hand on short and tall phones. Sam finished playtesting and reported no issues. An [independent review](../tasks/2026-12-23-boards-game-deep-pocket.md) on 2026-12-30 went through all of it at desktop sizes. A region that has to wait for others in its act is in `AFTER` (`data/regions.js`); player-facing words say "click" or "pick", not "tap"; `tools/ci/game-play.js` fails if the whole game ever scrolls. Its late money goes to the harbor fund (`data/fund.js`, a fourth side of Build), whoever Timmy goes down for by name stays in the chair (`floor()` in `day.js`), and `pocket.js` is within 2 KB of its 180 KB limit, so new code goes in `more.js`. The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks hardware and accessibility checks.
 
-**Professionalism** (2026-12-31). [QB-13 is complete](../../docs/boards/bank/reports/QB-13.md#qb-13-07) with 143 standalones and 21 questions in five cases, none pending. Keep 0128, 0223, 0233 and 0268 retired. The next free ID is 0275. The Codex chain ends here.
+**Professionalism** (2026-12-31). [QB-13 is complete](../../docs/boards/bank/reports/QB-13.md#qb-13-07) with 143 standalones and 21 questions in five cases, none pending; [four more](../../docs/boards/bank/reports/launch-gaps.md) came on 2027-01-01. Keep 0128, 0223, 0233 and 0268 retired. The next free ID is 0279. The Codex chain ends here.
 
 **Endodontics, Anesthesia and Professionalism** (T-21 Part B, 2026-12-22) have
 72, 36 and 72 checked questions respectively. The restored facial pain case uses
@@ -126,9 +126,9 @@ with so much content, show it "in a way that is more digestible, and so you can 
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
-- **The bank is finished and handed off** ([QB-26](../../docs/boards/bank/reports/QB-26.md), 2026-12-31): 2,495 questions, "about 2,500" to students. **No person has read them, so never say one has.** A question
+- **The bank is finished and handed off** ([QB-26](../../docs/boards/bank/reports/QB-26.md), 2026-12-31): 2,540 questions with the [45 launch gaps](../../docs/boards/bank/reports/launch-gaps.md) (2027-01-01), "about 2,500" to students. **No person has read them, so never say one has.** A question
   isn't edited after its last read: `node tools/boards/review-trail.mjs` shows any that was. Its report lists what is open and who has it.
-- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **2,495
+- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **2,540
   published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md), less [17 near-repeats](../../docs/boards/bank/reports/near-repeats.md), plus the [14 pilot questions](../../docs/boards/bank/reports/QB-07.md) [47 radiology ones](../../docs/boards/bank/reports/QB-19.md) and [64 in oral pathology](../../docs/boards/bank/reports/QB-20.md) and [linked cases B to H](../../docs/boards/bank/reports/QB-23.md), [professionalism](../../docs/boards/bank/reports/QB-13.md), [pharmacology](../../docs/boards/bank/reports/QB-08.md), [anesthesia](../../docs/boards/bank/reports/QB-09.md), [complex patients](../../docs/boards/bank/reports/QB-12.md), [infection control](../../docs/boards/bank/reports/QB-14.md), [microbiology and immunity](../../docs/boards/bank/reports/QB-11.md), [endodontics](../../docs/boards/bank/reports/QB-15.md), [prosthodontics](../../docs/boards/bank/reports/QB-16.md), [operative](../../docs/boards/bank/reports/QB-17.md), [oral surgery, perio, pediatrics and ortho](../../docs/boards/bank/reports/QB-18.md) and [general pathology](../../docs/boards/bank/reports/QB-10.md) and [anatomy](../../docs/boards/bank/reports/QB-21.md) and [research](../../docs/boards/bank/reports/QB-22.md)). **All 50 standalones and all 25 cases we wanted need their image** ([QB-24](../../docs/boards/bank/reports/QB-24.md)). **The topic map is built**
   ([QB-04](../../docs/boards/bank/reports/QB-04.md)): `node tools/boards/topic-map.mjs --unit <unit>` lists what to write next, and CI
   fails when a published question isn't on it. **The audit's leftovers are closed** ([QB-05](../../docs/boards/bank/reports/QB-05.md)). **The images are
@@ -230,7 +230,7 @@ with so much content, show it "in a way that is more digestible, and so you can 
   script (`tools/boards/bundle.cjs`), fetched only when the game opens with its picture sheets (two files each since DP-05), the small pictures (`icons.webp`) and two fonts in
   `hubs/boards/game/`. Its loading screens are `load.js` (opening the game) and `trip.js` (the ride to and from each region; #806, and with `onward.js` in it, the walk between two stops), each a script of its own:
 
-  Check [clinic frame times](../../docs/boards/verify/dp-21/README.md#rendering-performance), rotation during the four-target Storm fight, zoom, the short phone card tray and furnished rooms in both graphics modes during the [phone trial](../../docs/boards/verify/dp-21/README.md#motion-and-clipping).
+  Check [clinic frame times](../../docs/boards/verify/dp-21/README.md#rendering-performance), rotation during the four-target Storm fight, zoom, the short phone card tray and furnished rooms in both graphics modes when a phone problem is reported ([what was never tried on real phones](../../docs/boards/verify/dp-21/README.md#motion-and-clipping); Sam dropped the phone week, 2027-01-01).
 
   | Folder | What it holds |
   |---|---|
@@ -326,5 +326,7 @@ with so much content, show it "in a way that is more digestible, and so you can 
   through T-16 and T-17; the other ten are finished as they are and, now that T-07 has landed, merge without a page rebuild
   (#111 changes the old generated page: take the branch's settings page and rebuild). None merges `main` in on its own (the
   inbox line).
+- **Narration is planned, for the Core notes only** (Sam, 2027-01-01): a recording per section, once the notes settle; the
+  launch doesn't wait for it. Sizes, steps and what has to change first: [the task](../tasks/2027-01-01-boards-narrate-core.md).
 
 Related: [home](../home.md) · [decisions](../decisions.md)

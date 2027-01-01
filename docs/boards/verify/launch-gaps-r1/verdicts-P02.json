@@ -1,0 +1,80 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The model order gives no route. The explanation teaches that a complete emergency order is a name, drug and dose, and a repeat-back. Epinephrine given by the wrong route (IV instead of IM) is a well-known serious error, so the keyed order is incomplete for a high-alert drug.",
+    "suggestion": "Name the device or route in A, B and C, e.g. 'Maria, epinephrine auto-injector, 0.3 milligrams, outer thigh. Say it back.', and add the route to the explanation and memory cue."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Only distractors B and D end in exclamation marks, which marks them as the panicked, wrong orders.",
+    "suggestion": "End all four orders with a period."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "SGL-18 (hidden tumors behind progressive palsy) supports nothing the item says; her palsies recovered.",
+    "suggestion": "Drop SGL-18 or replace it with a Bell palsy record."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'linked' but never tells the student that an association does not prove cause, which the headline gets wrong and FLU-13 states.",
+    "suggestion": "Add: 'A link does not prove that fluoride was the cause.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Under the ridges' doesn't say which ridges; the clue is a shadow under the marginal ridge.",
+    "suggestion": "Write 'Gray shadows under the marginal ridges'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation's claim that a CBCT scan gives more radiation is not in the cited records; RXS-23 says only that it is not supported for caries.",
+    "suggestion": "Cite a dose record or drop the phrase."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and D both say 'from high risk', which tells the student her starting rating, and the stem 'How should the result change her rating?' hints at a trick.",
+    "suggestion": "Ask 'What is her caries risk rating?' with the options as rating plus reason, or drop 'from high risk' from A and D."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The form lets the dentist raise or lower the rating by judgment (CAR-10); the explanation reads as if the rating were automatic.",
+    "suggestion": "Add that the dentist may adjust the rating, but a low mutans count is no reason to."
+   }
+  ]
+ }
+]

@@ -2357,6 +2357,22 @@ const items = [
     cue: 'Deep abscess: draw the pus with a needle. Air on a swab can kill the anaerobes.',
     refs: ['OBF-13', 'OBF-9'], cc: 'CC7', fk: 'FK7', cog: 3, diff: 3,
     concept: 'anaerobe-sampling', sec: 'micro-biofilm' },
+  // Launch gaps (2027-01-01): one question for each plain decision on the topic map that had none.
+  { id: "b-micro-0206", lec: "micro", type: "mcq", phase: "prev",
+    stem: "Measles is spreading in town. The parents of a healthy 4-month-old ask how to protect her now. Which advice is best?",
+    choices: ["Give her the first MMR dose today","Make sure that everyone close to her is immune","Count on her mother's antibodies until she turns 1","Wait for her routine dose; until then, she needs no other step"],
+    answer: 1,
+    ex: "She is too young for the vaccine: even in an outbreak, 6 months is the earliest. So her protection comes from the people around her. Family, sitters and the staff who treat her should have their MMR doses on record. An early first dose is tempting because 6 months is allowed in an outbreak, but she is only 4 months old. Her mother's antibodies help at first and then fade.",
+    why: [
+      "The earliest outbreak dose is at 6 months. She is 4 months old.",
+      "Correct. People who are immune are very unlikely to bring measles to her.",
+      "These antibodies fade over the first months, often well before 12 months.",
+      "The routine dose is at 12 to 15 months. Measles is in town now, and the people around her can be protected today."
+    ],
+    cue: "Too young for MMR: protect the baby by vaccinating everyone around her",
+    refs: ["MSL-2"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC53", fk: "FK5", cog: 2, diff: 2,
+    concept: "protect-infant-before-mmr", sec: "micro-adaptive", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
+  // End of the launch gaps.
 ];
 
 const cases = [

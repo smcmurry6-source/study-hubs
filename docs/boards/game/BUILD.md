@@ -402,7 +402,7 @@ is being built.
   sound looked at again, the slowest screen made fast, dental facts on cards and germs checked by a fresh-context checker.
   *2026-12-27.* [Balance results](RULES.md#dp-20-on-the-finished-game) and [review](../verify/dp-20/README.md). The standard night adapts more to the route. The 90% length target remains unmet.
   DP-21 should check zoomed-out lighting on phones, time real nights and listen to the listed sounds. All 60 instruments now have “In the clinic” explanations in the bag and Almanac. The references in `data/backs.js` use the same source links as questions. See the vault task for independent review.
-- [ ] **DP-21 Everyone and every phone.** Keyboard, screen reader, reduced motion, 320 px, landscape, simple graphics, a slow phone, a lost
+- [x] **DP-21 Everyone and every phone.** *Closed 2027-01-01: the browser checks were done; the phone week was dropped, not done (Sam: "Im not doing phone week").* Keyboard, screen reader, reduced motion, 320 px, landscape, simple graphics, a slow phone, a lost
   connection, a full device. **▲ Sam and a few friends play it on their own phones** for a week, on a preview.
   [Phone week and browser checks](../verify/dp-21/README.md). Simple graphics works without WebGL. Check sound on the next tap and retry after storage fills.
   Keep this open through seven days on the fixture preview and fixes for what players find. Wait for Sam before filming.

@@ -5155,6 +5155,39 @@ const items = [
     cue: 'A biopsy referral is finished when the result is in and the patient knows it.',
     refs: ['OBR-9', 'OBR-7', 'OPM-3', 'OPM-6'],
     cc: 'CC46', cc2: ['CC42'], fk: 'FK9', cog: 2, diff: 2, concept: 'referral-open-until-result', sec: 'opath-cancer' },
+  // Launch gaps (2027-01-01): one question for each plain decision on the topic map that had none.
+  { id: "b-opath-0320", lec: "opath", type: "mcq", phase: "dx",
+    pbox: { patient: "Female, 31 years old", cc: "\"My lip swells, and now it won't go down.\" (5 months)",
+      hx: ["Right side of the face went weak twice in 3 years and recovered each time; no ear pain or blisters","Cetirizine for 2 months did not help","No other medicines; no stomach, bowel or lung problems"],
+      findings: ["Firm, painless swelling of the whole upper lip","Deep grooves across the top of the tongue","No hives"] },
+    stem: "Which diagnosis best explains all of this?",
+    choices: ["Melkersson-Rosenthal syndrome","Ramsay Hunt syndrome","Recurrent Bell palsy","Angioedema from an allergy"],
+    answer: 0,
+    ex: "Lasting lip swelling, facial weakness that comes and goes, and a grooved tongue together make Melkersson-Rosenthal syndrome. The swelling comes from granulomas, which is why it is firm and an antihistamine does nothing. Allergy is the usual first guess, but that swelling is soft and goes away. Crohn disease and sarcoidosis can also swell a lip this way, so a physician still has to rule them out.",
+    why: [
+      "Correct. It is the one diagnosis that covers the lip, the face and the tongue.",
+      "This gives facial weakness with ear pain and blisters. She has had neither.",
+      "Bell palsy explains the weak face, but not the lip or the tongue.",
+      "Allergic swelling fades within days and often comes with hives. Hers has lasted 5 months."
+    ],
+    cue: "Swollen lip that stays, face that weakens and recovers, grooved tongue: Melkersson-Rosenthal",
+    refs: ["DVC-37","DVC-4","FAC-10"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC4", fk: "FK5", cog: 2, diff: 3,
+    concept: "melkersson-rosenthal", sec: "opath-lookalikes", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
+  { id: "b-opath-0321", lec: "opath", type: "mcq", phase: "prof",
+    stem: "A smooth pink bump on the left cheek has been biopsied and is harmless, so it will be left alone. At a recall visit 2 years later, the dentist wonders whether it has grown. Which entry in the old record would answer that best?",
+    choices: ["\"About 6 x 4 mm, left cheek, level with tooth 19.\"","\"6 mm by probe, left cheek.\"","\"6 x 4 mm by probe, left cheek, level with tooth 19.\"","\"Left cheek, level with tooth 19. Photo in the chart.\""],
+    answer: 2,
+    ex: "Growth is a change in size, so the old record needs a measured size and the exact place. With both, the same bump can be measured the same way again. \"About 6 x 4 mm\" is tempting because it looks complete, but it was not measured, so a small difference now could be growth or a poor guess. Color, surface and firmness belong in the record too, for the diagnosis.",
+    why: [
+      "\"About\" is an estimate. It can be off by more than the bump has grown.",
+      "One width leaves out the other, and \"left cheek\" doesn't say which spot to measure.",
+      "Correct. Two measured widths at a named spot can be checked again.",
+      "A photo shows how it looked. With no measurement, it can't show a change of a few millimeters."
+    ],
+    cue: "To see growth later, write millimeters and the exact spot now",
+    refs: ["OBR-10","LSN-2"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC46", fk: "FK10", cog: 2, diff: 1,
+    concept: "record-lesion-to-compare", sec: "opath-describe", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
+  // End of the launch gaps.
 ];
 
 const cases = [
