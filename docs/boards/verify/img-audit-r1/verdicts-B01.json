@@ -1,0 +1,131 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C is the right sequence. The explanation says the child cannot tell that tooth 9 is sore without a normal comparison. EN-23 supports getting a baseline, but a patient can still report pain on the first tap.",
+        "suggestion": "Say that a sound control helps her distinguish normal pressure from tenderness and makes the comparison easier."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D is supported by the visible extent of the lucency and the normal cold response. The last sentence links follow-up of tooth 9 to an injury documented only for tooth 10 two years ago.",
+        "suggestion": "Tie retesting of tooth 9 to review of the presenting pain and adjacent lesion. Say the lucency projects to the root surface on this view."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D is the best image match, but “bacteria had a way in” and the explanation treat communication with the pulp as established. EN-122 describes a possible microscopic route. The film cannot show that route was patent or distinguish its role in necrosis from that of the prior injury. The apical lesion argues against transient loss of response without resolving causation.",
+        "suggestion": "Ask which visible feature could predispose this caries-free tooth to pulp infection. In D and its rationale say bacteria could enter through defects in the lining and acknowledge trauma as another possible contributor."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B attributes canal obliteration to trauma. EN-26 supports a poor response in a calcified tooth but does not explicitly support the post-traumatic sequence.",
+        "suggestion": "Cite a source on post-traumatic pulp canal obliteration or limit B to the narrow canal expected with calcification."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The shared screen-reader text supplies the wide root end but omits the feature that separates C from D. If feedback is shown between questions, R03’s B rationale also states that a wide dark canal continues above the fold, disclosing where the fold ends.",
+        "suggestion": "Describe the same two contours in the shared text, including the space beyond the rounded internal border. Ask for the clinical consequence for obturation or referral so that the student must interpret those findings. Alternatively, withhold case feedback until the end and remove the cross-item cue in R03."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The photograph supports C, but the attachment is partly concealed by the projecting nodule. The broad base claimed in the explanation, C rationale and screen-reader description is less clear than its smooth surface and mucosal color.",
+        "suggestion": "Emphasize the smooth pink buccal nodule. If another discriminator is wanted, add a firm consistency on palpation to the findings."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "B is the best predicted histology. The stem asks what a biopsy would show, but the advice to follow the ulcer until it heals never conditions observation on diagnostic confirmation. ULV-19 warns that a malignant lesion can mimic this appearance and limited sampling can mislead.",
+        "suggestion": "State that this suspicious ulcer needs an adequate biopsy or prompt referral. Follow to resolution once the clinical and histologic findings support necrotizing sialometaplasia, and reassess discordant or persistent disease."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "ULV-9 establishes the site of recurrent intraoral herpes, but the discussion of C also relies on clustered shallow ulcers and epithelial multinucleation. WRL-7 describes plaques but does not document the superficial fungal filaments in D.",
+        "suggestion": "Add pathology references for the HSV morphology and cytopathic effect and for superficial candidal hyphae."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A is correct. The closing statement that wanting to know the proximity is a good reason to scan before surgery is broader than the earlier, accurate qualification in TMX-17 and RXS-7.",
+        "suggestion": "Close by saying that if surgery is reconsidered, CBCT may help when lower-dose views cannot settle a question that changes the procedure or risk assessment."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D is a reasonable option, but “what should the dentist take out today” treats removal of a sound antagonist as the required way to relieve trauma. TMX-13 also allows adjustment and says extraction of the antagonist may be considered. The request for both teeth out does not establish that these alternatives have been discussed. C gives a weak reason to defer, but same-day removal is still elective.",
+        "suggestion": "Ask which extraction is most likely within this dentist’s scope today if, after discussing adjustment and referral, she elects extraction to stop the traumatic contact. Keep referral for tooth 32 explicit."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "D, its explanation and the memory cue promise that tooth 1 can come out without a flap. Eruption and apparently straight fused roots favor a closed approach but do not guarantee adequate access or uncomplicated delivery. The displayed crop shows only the lower jaw.",
+        "suggestion": "Give the current assessment of access and relevant maxillary anatomy in the stem. Say that a closed extraction appears feasible and that difficult access or delivery warrants referral. Avoid generalizing this prediction to every opposing upper third molar."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  }
+]

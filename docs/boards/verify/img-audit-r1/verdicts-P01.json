@@ -1,0 +1,101 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C fits the solitary palatal crater. The advice to follow it until it heals leaves the timing of diagnostic confirmation implicit, although ULV-19 describes malignant mimics and the risk of a misleading small biopsy.",
+        "suggestion": "Specify that conservative follow-up follows an adequate biopsy and a diagnosis consistent with the clinical findings."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "WRL-7 supports the plaque appearance in B and ULV-9 supports the site in D. Neither documents the microscopic features used to interpret those options, and ULV-9 does not describe the clustered shallow ulcers used to distinguish D.",
+        "suggestion": "Add references for superficial Candida hyphae and the clinical appearance and multinucleated keratinocytes of recurrent intraoral herpes."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B accounts for the prominent dark band, but the stem asks about loss of detail anywhere on the image. The occlusal plane also looks quite flat, a feature of C under RXQ-22, and the lower incisor tips are indistinct on the phone-sized view despite the claim in A.",
+        "suggestion": "Ask which positioning error best explains the band obscuring the upper root tips. Leave its density for the student to read. In A, focus on the absence of an exaggerated smile curve."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "C is sensible, but D also adds zero dose. The stem only says the apices are hard to read. It does not establish that contrast adjustment has failed or that the prior views cover the apices adequately. ALARA alone cannot rank the two zero-dose steps.",
+        "suggestion": "Say the apices remain obscured after display adjustment and the existing periapicals include the apical regions. Ask which images to review next."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B is correct. The explanation describes movement of the extra tooth without explicitly identifying the reference point. The direction of its image shift relative to the incisors is what matters.",
+        "suggestion": "Say to compare the extra tooth with the same incisor on both views using the recorded direction of tube shift. Relative movement with the tube indicates palatal position."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "C is correct today. The closing statement calls wanting to know root proximity a good reason to scan before surgery. That wording drops the qualification in TMX-17 and RXS-7 and could encourage routine preoperative CBCT.",
+        "suggestion": "Say the surgeon may consider CBCT if conventional views leave a specific question about proximity unanswered and its answer would affect risk assessment or the surgical plan."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D is a reasonable way to relieve trauma, but the question asks what should be extracted today. TMX-13 allows removal of the antagonist or adjustment to relieve trauma. The rationale dismisses deferral in C categorically and D guarantees closed extraction from eruption and root shape alone.",
+        "suggestion": "Ask which tooth is the better candidate for closed extraction by this dentist if the patient elects extraction after discussing alternatives. Describe tooth 1 as likely suitable, explain that localized inflammation at tooth 32 does not itself require delaying treatment of tooth 1, and keep the referral for tooth 32."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The complaint supplies the horizontal orientation of tooth 32, the main radiographic reason to discount B. The visible crop includes only the lower jaw, although the stem also discusses the roots of tooth 1.",
+        "suggestion": "Use a neutral complaint about the wisdom tooth and attribute the upper root findings to review of the full study outside the displayed crop."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "b-endo-0203",
+    "answer": "A",
+    "p": {"A": 43, "B": 31, "C": 16, "D": 10},
+    "clue": "The earlier mobility after trauma, slight discoloration and absent cold response fit post-traumatic canal calcification, though pulp necrosis could also explain the test result."
+  },
+  {
+    "id": "b-opath-0290",
+    "answer": "A",
+    "p": {"A": 39, "B": 29, "C": 21, "D": 11},
+    "clue": "Nine days of localized soreness without systemic signs favors an acute process such as necrotizing sialometaplasia, though the site and appearance would matter a great deal."
+  },
+  {
+    "id": "b-rad-0110",
+    "answer": "B",
+    "p": {"A": 23, "B": 65, "C": 4, "D": 8},
+    "clue": "A band obscuring roots in a case focused on the maxilla suggests the palatoglossal air space left when the tongue is below the palate."
+  }
+]

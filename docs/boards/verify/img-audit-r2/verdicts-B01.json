@@ -1,0 +1,118 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A says cold would not reproduce her pain. Biting is a reported trigger, but the history does not establish that it is her only trigger.",
+        "suggestion": "Say that cold was already tested twice and does not assess mechanical tenderness."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation correctly says the lucency projects against tooth 9, but the reason for B states that no band of normal bone separates them. This view shows apparent contiguity in projection only.",
+        "suggestion": "Use 'No band of normal bone is visible between the lucency and the root on this view.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "D is the only choice with a white-edged fold. The next stem explicitly directs students to a curved white outline inside tooth 10, so anyone able to review the set can solve R03 from R04. The screen-reader description also maps directly to D without requiring interpretation.",
+        "suggestion": "Ask which process best explains the internal contour, with choices such as internal resorption, pulp canal obliteration, normal immature anatomy and dens invaginatus. Keep the descriptive alternative text and remove the color cue from R04."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Matching a visible contour to a description does not require the level 3 reasoning implied by the tag. The infection route appears only in feedback.",
+        "suggestion": "Use level 2 for the current recognition task or ask the learner to integrate the contour with the clinical findings."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "For a screen-reader user, the two clauses of C are both supplied in the image description. The space continues beyond the curve and the walls remain separated at their ends. The referral framing adds no decision to that transcription task.",
+        "suggestion": "Keep the accessible description. Ask what the relationship implies for obturation, with options distinguishing the internal contour from a true apical stop and contrasting conventional filling with an immature-tooth approach."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "TMX-1 requests naming the organization when using its management recommendation. Here surveillance is already the patient's decision and A tests CBCT selection, so the recommendation about choosing surveillance is extraneous.",
+        "suggestion": "Drop TMX-1 if the rationale is limited to imaging selection, or identify AAOMS when discussing its surveillance recommendation."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The complaint already describes the wisdom tooth lying on its side. The stem then singles out tooth 1 as accessible with straight, fused roots, and only D cites position and root form. A student can match these words to D without inspecting tooth 32 or recognizing the blocked path past tooth 31.",
+        "suggestion": "Use a neutral complaint about a wisdom tooth. Give parallel choices pairing the approach for tooth 1 with a specific interpretation of the path of delivery of tooth 32. Include two choices favoring closed extraction of tooth 1 so the lower image determines the answer."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The cropped image belongs to the initial visit. Two years later the stem supplies a panoramic finding for tooth 1 but never confirms whether the depicted position of tooth 32 relative to tooth 31 still applies. Ruling out A depends on that current relationship.",
+        "suggestion": "State that a current panoramic view shows tooth 32 in the same position as in the displayed crop and supplies the stated findings for tooth 1."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's 'works best within 6 months' sounds like a fixed optimum. NVI-7 supports better sensory recovery with earlier repair and reports variation in timing. The lack of recovery and new burning justify assessment now.",
+        "suggestion": "Phrase B as 'Assess her for nerve repair now, because earlier repair may improve sensory recovery.' Keep the approximate timing in the explanation."
+      }
+    ]
+  }
+]

@@ -6,7 +6,7 @@
 //   3. the bank changes: the section, the exam, Today's set, the case and the saved night all go on without what was retired, and the new ones turn up
 //   4. the service worker: a changed bank shows on the second load, and the hub still opens with no connection
 // Desktop and phone, on the repo's own files behind the CI guard: nothing reaches the live site.
-//   node tools/ci/boards-paths.js [--only papers|change|cache|stuck] [--shots <folder>]
+//   node tools/ci/boards-paths.js [--only papers|change|cache|stuck|images] [--shots <folder>]
 'use strict';
 const assert = require('node:assert/strict'), fs = require('node:fs'), http = require('node:http'), path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
@@ -80,6 +80,47 @@ async function start(p, base, size, seen) {
 async function papers(browser, size) {
   const site = await serve(), { ctx, p, errors } = await open(browser, { viewport: { width: 1280, height: 900 } }), { seen, srs } = account(SEED);
   try { await p.clock.setFixedTime(new Date(at0)); await setUp(p)({ seen, srs }); await start(p, site.url, size, seen); assert.deepEqual(errors, []); console.log(`✓ ${size}: the page draws the report's paper`); } finally { await ctx.close(); site.close(); }
+}
+
+/* The image filter must include every member of a case with a shared film, but only
+   the illustrated items when pictures are attached to individual questions. */
+async function images(browser) {
+  const site = await serve(), { ctx, p, errors } = await open(browser, { viewport: { width: 390, height: 844 } });
+  const expected = questions.filter(q => q.img || C.get(q.case)?.stim?.length);
+  try {
+    await p.goto(site.url + '#questions');
+    const chip = p.locator('[data-fmt="img"]');
+    assert.equal(await chip.textContent(), 'Image questions ' + expected.length);
+    await p.click('.fl-tog');
+    await p.click('.morefil summary');
+    await chip.click();
+    await p.click('[data-qsize="all"]');
+    const cards = p.locator('#qlist [data-qid]');
+    await p.waitForSelector('#qlist .bimg img');
+    if (shots) {
+      fs.mkdirSync(shots, { recursive: true });
+      await chip.scrollIntoViewIfNeeded();
+      await p.screenshot({ path: path.join(shots, 'image-filter.png') });
+    }
+    for (let n = await cards.count(); n < expected.length; n = await cards.count()) {
+      await p.locator('#qlist .sentinel button').evaluate(b => b.click());
+      await p.waitForFunction(n => document.querySelectorAll('#qlist [data-qid]').length > n, n);
+    }
+    const files = () => cards.evaluateAll(list => list.map(card => [card.dataset.qid, card.querySelector('.bimg img')?.getAttribute('src')]));
+    const want = expected.map(q => [q.id, 'img/' + (q.img || C.get(q.case).stim[0]) + '.webp']).sort();
+    assert.deepEqual((await files()).sort(), want);
+    await quiet(p);
+    await p.click('[data-mktest]');
+    const pool = p.locator('[data-mkfrom="filters"]');
+    assert.equal(await pool.getAttribute('aria-pressed'), 'true');
+    assert.equal(await pool.locator('.n').textContent(), String(expected.length));
+    await p.fill('[data-mkany]', String(expected.length));
+    await p.click('[data-mockstart]');
+    await p.waitForSelector('[data-ctx="mock"]');
+    assert.deepEqual((await files()).sort(), want);
+    assert.deepEqual(errors, []);
+    console.log('✓ Image questions filter and files:', expected.length);
+  } finally { await ctx.close(); site.close(); }
 }
 
 async function change(browser, name, view) {
@@ -191,6 +232,7 @@ async function cache(browser) {
 (async () => {
   ({ buildFrom } = await import('../hub-next/build.mjs')); forms = await import('../boards/exam-forms.mjs');
   const browser = await guard.launch(chromium, process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}), jobs = [];
+  if (!only || only === 'images') jobs.push(images(browser));
   if (!only || only === 'papers') jobs.push(papers(browser, 'full'), papers(browser, 'mini'));
   if (!only || only === 'change') jobs.push(change(browser, 'desktop', { viewport: { width: 1280, height: 900 } }), change(browser, 'phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }));
   if (!only || only === 'cache') jobs.push(cache(browser));
