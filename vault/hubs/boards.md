@@ -77,6 +77,13 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
 Only the Boards shelf gets the 15 extra trophies. v112 was applied at the launch (2027-01-01).
 The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step.
 
+## Image questions
+
+In the question bank, open **Choose units and filters → More filters → Image questions** to find individual and shared patient images.
+The [audit and fixes](../tasks/done/2027-01-01-boards-image-audit.md) cover all 136 illustrated questions.
+The [retest](../../docs/boards/bank/reports/image-audit.md) separates questions requiring interpretation from those sharing the same patient.
+Test the filter with `node tools/ci/boards-paths.js --only images`.
+
 ## Its pages are its own (the redesign, 2026-12-31)
 
 Sam: "the whole boards hub can kind of have a full redesign"; Crown Harbor shouldn't be "so hidden away, it's a big part of it"; and
@@ -204,7 +211,7 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
   `CLAUDE.md`; its old `AGENTS.md` and `DEPLOY_HISTORY.md` are gone. Bring `main` in again with a merge (never a rebase),
   then rerun `node tools/build-boards.js`; never resolve `hubs/boards/content/` by picking a side (rebuild it).
 - **It moves onto the engine before it ships** (Sam, 2026-11-22: "Yes to 2 and 3", 2 being "Should boards move onto the hub
-  engine? I recommend yes"; [decisions](../decisions.md)): **[the task](../tasks/2026-11-22-boards-onto-the-engine.md)**. The plan is
+  engine? I recommend yes"; [decisions](../decisions.md)): **[the task](../tasks/done/2026-11-22-boards-onto-the-engine.md)**. The plan is
   `docs/boards/ENGINE_PLAN.md` on the branch (approved 2026-11-22, Chairside kept), built as briefs T-07 to T-17.
   **Since T-07 (2026-11-25, #562) it is a hub on the engine**: `hubs/boards/content/` drawn by `widget/hub.js`, and
   `tools/ci/smoke.js` walks it as one, with the bank lint and `lintBoards` reading `content/`. The units are its
@@ -235,7 +242,7 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
   `hubs/boards/index.html`, `"hy": false` in the `core.json` `tools/build-boards.js` writes (then no `likelyTopics` key, or
   an empty one, and no `hy` in `notes.json`), and `LIKELY_SKIP` out of `tools/ci/smoke.js` (`"hy": false` does its job;
   `main`'s line reads it), and the converter drops the old app's `<button class="practice" data-practice="...">` from the
-  notes, since the engine draws its own button (the box in [the task](../tasks/2026-11-22-boards-onto-the-engine.md)).
+  notes, since the engine draws its own button (the box in [the task](../tasks/done/2026-11-22-boards-onto-the-engine.md)).
 - **T-14 in the shared engine** (2026-12-14). The next merge of `main` and rebuild picks up the converter's
   `mock.blocks` settings. The default target is 30, at 63 seconds per standalone question or 95 seconds per
   case question. Checked both on the rebuilt branch on 2026-12-14. **The full-length exam is
@@ -318,7 +325,7 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
   `node tools/ci/game-play.js --shots <dir>` (a script plays whole nights at three sizes, and opens every kind of stop and sees patients by day at four, a few minutes; `--only opening`, `ending`, `walk`, `home`, `people`, `stops`, `visits`, `quick`, `longest`, `noWebGL` or `sound`, and `--size 390`, run one part. To see what CI
   sees, run it on Playwright's headless shell, which piles up frames where full Chrome waits, on two cores:
   `CHROMIUM_PATH=/opt/pw-browsers/chromium_headless_shell taskset -c 0,1 node tools/ci/game-play.js`).
-- **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/2026-11-22-boards-onto-the-engine.md)).
+- **T-12 in the shared engine** (2026-12-14, #649, [engine task](../tasks/done/2026-11-22-boards-onto-the-engine.md)).
   The converter writes `SRS` and `BUDGET` as `core.json`'s `srs` and `plan`.
   [Settings and checks](../how-to/build-a-hub.md). A game can use `shDrill.set(cb)` and `shDrill.mark(id, correct)`
   to share Today's 12. The day’s set, final reviews and monthly refreshers stay on the device. T-13 restores

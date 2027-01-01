@@ -135,7 +135,7 @@ Hub building
 ## Hubs
 
 Live
-- [INBDE Hub (`boards`)](hubs/boards.md): live since 2027-01-01 (#70), for years.
+- [INBDE Hub (`boards`)](hubs/boards.md): live since 2027-01-01, for years.
 
 Archived
 - Removed (no folder, labels only): [Review of Systems](hubs/review-of-systems.md) (archived 2026-12-10; its page came down with the INBDE Hub's launch, 2027-01-01), [Heme & Endo Exam 3](hubs/heme-endo-exam3.md) (2026-11-20, the morning of its exam), [Periodontology](hubs/perio.md) (2026-11-19, the day of its final), [Occlusion](hubs/occlusion.md) (2026-11-19),

@@ -605,7 +605,7 @@
     $('[data-fz="close"]', dlg).focus();
     track("fig-zoom:photo");
   }
-  /* a case set (core.json's cases: { id, box, items[, title, pcase, stim] }; vault/tasks/2026-11-22-boards-onto-the-engine.md,
+  /* a case set (core.json's cases: { id, box, items[, title, pcase, stim] }; vault/tasks/done/2026-11-22-boards-onto-the-engine.md,
      T-10): 2-6 questions on one patient, sharing one box. A question in one carries its id as `case`. Looked up by id,
      built again if the content was read again */
   var CASEBY = null, CASEOF = null;
