@@ -7049,6 +7049,16 @@
    "conditions": "Consider data at rest with no other accessible copies. Loss of protection alone does not establish a reportable breach. Apply the breach assessment and exceptions separately.",
    "cites": [
     {
+     "src": "cfr-45-164-404",
+     "loc": "45 CFR 164.404(a)(1)",
+     "quote": "A covered entity shall, following the discovery of a breach of unsecured protected health information, notify each individual"
+    },
+    {
+     "src": "cfr-45-164-402",
+     "loc": "45 CFR 164.402, Unsecured protected health information",
+     "quote": "protected health information that is not rendered unusable, unreadable, or indecipherable to unauthorized persons through the use of a technology or methodology specified by the Secretary"
+    },
+    {
      "src": "hhs-phi-secure",
      "loc": "Electronic PHI",
      "quote": "such confidential process or key that might enable decryption has not been breached"
