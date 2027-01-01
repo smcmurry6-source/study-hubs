@@ -318,9 +318,10 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
 
 **F. Launch day, in this order**
 - [ ] Sam: the sound and music heard, if Sam wants to (the phone week is dropped)
-- [ ] #70 out of draft, green, and Sam says "merge"
-- [ ] The After merge run is green: the answer keys are loaded, Ask Timmy is deployed, the changelog line is logged
-- [ ] The live site serves `widget/hub-art/place/` with the Crown Harbor drawings; then `migration_v112.sql`, with Sam's OK
+- [x] #70 out of draft, green, and Sam says "merge" (2027-01-01: "Merge"; `main` at dc3e53d7, with the 216 Core recordings of #892)
+- [x] The After merge run is green: the answer keys are loaded (2,540), Ask Timmy is deployed (version 96), the changelog line is logged, the post-release check found 276 of 276 files live and no page errors
+- [x] The live site serves `widget/hub-art/place/crownharbor.js`, the same file as `main`
+- [ ] `migration_v112.sql`, with Sam's OK (asked 2027-01-01)
 - [ ] One test session on the live hub's game id, and the admin page shows the hub
 
 After launch: the recovery code and the handover page (the site evaluation), the yearly outline re-check.
