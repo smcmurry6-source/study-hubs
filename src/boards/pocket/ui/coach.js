@@ -10,9 +10,9 @@
 const { esc } = require('./kit.js'), { place } = require('./spot.js'), WORDS = require('../data/words.js'), { TIPS, HELP, TOPICS } = require('../data/guide.js');
 const KEY = 'boards-pocket-tips', LULL = 350, PAD = 6;
 /* on or off is in the save (save.tips), and follows somebody from device to device. These two are this device's: '0' is off here whatever the save says (the tests' way, and what the switch wrote on its first day); again: the tips asked for a second time */
-const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, write = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* then only until it's closed */ } };
 
-module.exports = function guide({ page, save, sync, sound, world, phase, night, fight }) {
+module.exports = function guide({ store, page, save, sync, sound, world, phase, night, fight }) {
+  const read = k => { try { return store.getItem(k); } catch (e) { return null; } }, write = (k, v) => { try { if (v === null) store.removeItem(k); else store.setItem(k, v); } catch (e) { /* then only until it's closed */ } };
   const { el, $, all } = page, fresh = new Set();
   let again = new Set((read(KEY + '-again') || '').split(' ').filter(Boolean)), timer = 0, rested = -1, told = false, up = null, last = '', raf = 0, spoke = [];      // spoke: the fight and the turn that already had one in the middle of it
   if (!document.getElementById('dp-guide-css')) { const s = document.createElement('style'); s.id = 'dp-guide-css'; s.textContent = CSS; document.head.append(s); }

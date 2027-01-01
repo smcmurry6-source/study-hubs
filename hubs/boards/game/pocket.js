@@ -3578,10 +3578,12 @@ module.exports={IDS,LOST,NIGHT,WHERE,step,next,kept,due,mark,meet};
 });
 def("server.js",function(module,require){
 'use strict';
+let off=false;
 module.exports={
-who(){try{return localStorage.getItem('sh_visitor_id')||'';}catch(e){return '';}},
+dev(on){off=on;},
+who(){if(off)return '';try{return localStorage.getItem('sh_visitor_id')||'';}catch(e){return '';}},
 busy:()=>!!(window.shDb&&window.shDb.busy()),
-ask:(fn,args)=>window.shGame&&(args.p_visitor||fn==='get_game_clinic'&&args.p_key)?window.shGame.ask(fn,args):Promise.resolve(null),
+ask:(fn,args)=>!off&&window.shGame&&(args.p_visitor||fn==='get_game_clinic'&&args.p_key)?window.shGame.ask(fn,args):Promise.resolve(null),
 beacon(fn,args){
 const c=window.shSupabase;if(!c||!c.supabaseUrl||window.shAutomated||!args.p_visitor)return;const body=JSON.stringify(args);
 try{fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn,{method:'POST',keepalive:body.length<60000,headers:{apikey:c.supabaseKey,Authorization:'Bearer ' + c.supabaseKey,'Content-Type':'application/json'},body}).catch(()=>{});}catch(e){}
@@ -3659,7 +3661,7 @@ for(const name of['desk','desk-navy','desk-jade','desk-ivory']){
 page.el.style.setProperty('--' + name,`url("${new URL(url(name + '.webp'),document.baseURI).href}")`);
 }
 const warn=()=>{if(page.el.isConnected&&!$('storage').open)$('storage').showModal();};
-const save=saves.open(localStorage,Date.now,warn),sync=saves.sync(save,{...server,onTake:()=>refresh()});
+const dev=url.dev||null,store=dev?dev.store:localStorage;server.dev(!!dev);const save=saves.open(store,Date.now,warn),sync=saves.sync(save,{...server,onTake:()=>refresh()});
 $('risk').onclick=()=>$('storage').close();
 $('retry').onclick=()=>{
 if(save.retry())$('storage').close();
@@ -3682,11 +3684,11 @@ let n=null,S=null,Q=null,number=0,cur=null,since=0,missed=[],given=0,e=null,plan
 let intro=null,hour0=null;
 const setPhase=p=>{if(intro&&intro.at(p))return;if(p!==phase&&(phase==='home'||QUIET.includes(phase)))page.hush();phase=p;$('bagBtn').hidden=!n||!!e;page.phase(p);if(look)look.show(QUIET.includes(p)?1:p==='home'?2:0);if(tips)tips.at(p);};
 let look=null,goals=null,more1=null,tips=null,guide1=null;const more=()=>more1||(more1=Promise.all([engine.loadScript(url('more.js')),engine.loadScript(url('desk.js')),W.lines()]).then(()=>{Object.assign(window.BoardsPocketMore,window.BoardsPocketDesk());page.dress=window.BoardsPocketMore.signs(page,{url,region:()=>R});if(!closed&&!look){look=window.BoardsPocketMore.notice({page,save,sound,world:()=>W,words:()=>chat.words,facts:()=>chat.facts(),region:()=>R});page.also(look.place);look.show(QUIET.includes(phase)?1:phase==='home'?2:0);
-goals=window.BoardsPocketMore.board({chat,engine,url,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,home:()=>{if(phase==='board')home0();},things:()=>{things.refresh();$('look-pot').hidden=!things.any();},lesson,day:()=>day,units:()=>unitsOf(R),fetched,kits:()=>plan().kits,pals:()=>memory.friends(save),teach:teaching,deep:()=>!!plan().deep,unit:unitName,film:()=>intro&&intro.watch,replay:()=>intro&&intro.replay});if(phase==='home')home(true);}},e=>{more1=null;throw e;}));
+goals=window.BoardsPocketMore.board({store,chat,engine,url,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,home:()=>{if(phase==='board')home0();},things:()=>{things.refresh();$('look-pot').hidden=!things.any();},lesson,day:()=>day,units:()=>unitsOf(R),fetched,kits:()=>plan().kits,pals:()=>memory.friends(save),teach:teaching,deep:()=>!!plan().deep,unit:unitName,film:()=>intro&&intro.watch,replay:()=>intro&&intro.replay});if(phase==='home')home(true);}},e=>{more1=null;throw e;}));
 const keep=()=>{if(n&&!e)(weekly?weekly.save:save.night)(tonight.pack({night:n,q:Q,given,missed:missed.map(q=>q.id),asked:cur&&(n.stage==='fight'?S.phase==='question':n.meeting&&n.meeting.asked)?{id:cur.q.id,comeback:cur.comeback,why:cur.why,of:cur.of}:null}));};
 let finishNight;
 function startNight(night){
-finishNight=rewards.start(night,window.shGame,()=>{
+finishNight=rewards.start(night,dev?null:window.shGame,()=>{
 if(!closed&&n===night&&!e)keep();
 });
 }
@@ -3721,7 +3723,7 @@ scene.turn(false);scene.draw();scene.intents();now=sheet.ask(page,engine,{q:cur.
 setPhase('question');sound.asking(true);since=performance.now();if(closed)return;
 page.say(S.foes.map((f,i)=>f.down?'':`${f.name}: ${page.told(rules.sees(S,i)?rules.intent(S,0,i):null)}. `).join(''));
 }
-function put(q,pick,sure){const ok=pick===q.answer;if(sure!==null){save.tally(sure?{sure:1,right:+ok}:{maybe:1,well:+ok});if(goals)goals.said(q.lec,sure,ok);}engine.record(q.id,q.lec,ok,'game',pick,null,{conf:sure?'sure':'unsure',session:n?.session||null});if(window.shDrill)window.shDrill.mark(q.id,ok);return ok;}
+function put(q,pick,sure){const ok=pick===q.answer;if(sure!==null){save.tally(sure?{sure:1,right:+ok}:{maybe:1,well:+ok});if(goals)goals.said(q.lec,sure,ok);}engine.record(q.id,q.lec,ok,'game',pick,null,{conf:sure?'sure':'unsure',session:n?.session||null});if(window.shDrill&&!dev)window.shDrill.mark(q.id,ok);return ok;}
 function record(sure,pick){
 const{q}=cur,ok=put(q,pick,sure);if(weekly)weekly.answer(q.id,sure,ok);if(ok)nights.studied(n,q.lec);queue.answered(Q,cur,ok);if(!ok&&!missed.includes(q))missed.push(q);return ok;
 }
@@ -3941,7 +3943,7 @@ const q=was.asked&&bank.byId.get(was.asked.id);cur=q?{...was.asked,q}:null;page.
 let weekly=null,finishWeek=null;
 const leaveText=$('leave').querySelector('p').textContent;
 async function playWeek(data,finish,retry){
-weekly=require("rules/weekly.js")(data,localStorage,bank);
+weekly=require("rules/weekly.js")(data,store,bank);
 if(!weekly)return retry('A question or picture is missing. Reload the hub to get the latest set.');
 finishWeek=finish;
 if(weekly.clinic||!weekly.next())return endWeek();
@@ -4064,9 +4066,9 @@ const dialog=id=>{$(id).showModal();$(id).scrollTop=0;};
 const DOING={off:'Sound is off. Flip this to turn it on.',waiting:'The sound starts with your next click.',held:'Your browser is holding the sound back. Click anywhere to start it.',loading:'Getting the sound…',lost:'Some of the sound didn’t download. It keeps trying by itself.',
 on:`Sound is playing. Hear nothing? ${apple?`Turn off silent mode on your ${apple}, and turn`:'Check that this tab isn’t muted, and turn'} the volume up.`};
 const doing=()=>DOING[sound.doing];
-const guide=()=>guide1||(guide1=engine.loadScript(url('guide.js')).then(()=>{if(closed||tips)return;tips=window.BoardsPocketGuide.guide({page,save,sync,sound,world:()=>W,phase:()=>phase,night:()=>n,fight:()=>S});tips.at(phase);}).catch(e=>{guide1=null;throw e;}));
+const guide=()=>guide1||(guide1=engine.loadScript(url('guide.js')).then(()=>{if(closed||tips)return;tips=window.BoardsPocketGuide.guide({store,page,save,sync,sound,world:()=>W,phase:()=>phase,night:()=>n,fight:()=>S});tips.at(phase);}).catch(e=>{guide1=null;throw e;}));
 const pace=()=>{W.setSpeed(save.pref('quick',false)?1.6:1);W.steady=!save.pref('shake',true);};
-$('gear').onclick=()=>{sound.start();soon(()=>more2().settings(page,{url,tips:()=>tips,guide,save,sound,calm:W.calm,world:()=>W,hears,hear,doing,simple,night:!!n,saved:()=>sync.soon(),onShake:pace,onPace:pace,onErase:['home',...BUILDS].includes(phase)?()=>{save.erase();sync.soon();inside=false;if(intro)intro.fresh();else home();}:null}));};$('end').onclick=endTurn;page.onAim=aim;
+$('gear').onclick=()=>{sound.start();soon(()=>more2().settings(page,{workshop:dev?null:url.workshop,url,tips:()=>tips,guide,save,sound,calm:W.calm,world:()=>W,hears,hear,doing,simple,night:!!n,saved:()=>sync.soon(),onShake:pace,onPace:pace,onErase:['home',...BUILDS].includes(phase)?()=>{save.erase();sync.soon();inside=false;if(intro)intro.fresh();else home();}:null}));};$('end').onclick=endTurn;page.onAim=aim;
 let unpacked=null;
 $('bagBtn').onclick=()=>soon(()=>{
 const bag=more2().bag.open({page,sound,n,number,money:given,along:more2().packing.along(n),refsHTML:engine.refsHTML,words:chat.words,calm:W.calm,pic:new URL(url('bag.webp'),document.baseURI).href,quick:unpacked===n});unpacked=n;
@@ -4139,7 +4141,7 @@ if(W.simple)simple.on=true;pace();
 sync.start();more().catch(()=>{});rides().catch(()=>{});
 url.loader?.arrive(page.el.querySelector('.dp-name'));
 })();
-return{close,get phase(){return phase;},get fresh(){return page.fresh;},get night(){return n;},get region(){return R;},fetched,get fight(){return S;},get ended(){return e;},get question(){return phase==='chart'?day.asking:cur&&cur.q;},get save(){return save;},get world(){return W;},get sound(){return sound;},get day(){return day;},get things(){return things;},get chat(){return chat;},get intro(){return intro;},get tips(){return tips;}};
+return{close,get phase(){return phase;},get fresh(){return page.fresh;},get night(){return n;},get region(){return R;},fetched,get fight(){return S;},get ended(){return e;},get question(){return phase==='chart'?day.asking:cur&&cur.q;},get save(){return save;},get world(){return W;},get sound(){return sound;},get day(){return day;},get things(){return things;},get chat(){return chat;},get intro(){return intro;},get tips(){return tips;},dev:dev&&{act:acted,draw(){scene.act([]);if(phase==='play')hand.draw(S);},refresh(){refresh();},pace:()=>pace()}};
 };
 });
 window.BoardsPocket=require("main.js");

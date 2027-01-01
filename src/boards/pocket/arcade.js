@@ -22,15 +22,20 @@ window.SH_ARCADE = function(engine){
       document.head.appendChild(l);
     }));
   }
-  function stopAll(){
+  /* The workshop (src/boards/pocket/dev.js): Settings opens it with a code. A practice of its own that counts nowhere, until the game is left; then the page starts afresh, so nothing it held back goes out later */
+  var shop = false;
+  url.workshop = function(){ shop = true; startGame(); };
+  function stopAll(again){
+    if (again !== startGame) shop = false;
     if (!active) return;
     var a = active; active = null;
     if (a.game) a.game.close();
+    if (url.dev) { url.dev.close(); url.dev = null; if (again !== startGame) { location.reload(); return; } }
     a.root.classList.remove('dp-stage'); a.root.innerHTML = '';
     requestAnimationFrame(function(){ var b = document.querySelector('[data-game="deep-pocket"]'); if (!active && b) b.focus({ preventScroll: true }); });
   }
   function startGame(){
-    stopAll();
+    stopAll(startGame);
     var a = active = { root: document.getElementById('panel-arcade'), game: null };
     a.root.classList.add('dp-stage');
     // The ferry that Timmy boarded on the hub's page (below) is the loading screen already: it moves in here and sails on
@@ -45,8 +50,11 @@ window.SH_ARCADE = function(engine){
     };
     if (came) loader.aboard(); else engine.loadScript(url('load.js')).then(function(){ if (active === a && plain.isConnected) { loader = window.BoardsPocketLoad(plain, url); loader.step(step); } }).catch(function(){});
     var styled = css().then(function(){ if (step === 'start') url.loader.step('css'); });
-    Promise.all([styled, engine.loadScript(url('pocket.js'))]).then(function(){
-      if (active === a) a.game = window.BoardsPocket(a.root, engine, url);
+    Promise.all([styled, engine.loadScript(url('pocket.js'))].concat(shop ? engine.loadScript(url('dev.js')) : [])).then(function(){
+      if (active !== a) return;
+      if (!shop) { a.game = window.BoardsPocket(a.root, engine, url); return; }
+      var dev = url.dev = window.BoardsPocketDev({ again: startGame, leave: stopAll });
+      a.game = window.BoardsPocket(a.root, dev.engine(engine), url); dev.join(a.game, a.root);
     }).catch(function(e){
       if (window.console) console.error(e);
       if (active === a) a.root.innerHTML = '<div style="display:grid;place-content:center;gap:16px;height:100%;padding:20px;color:#fff1d6;text-align:center"><p>Couldn’t open the game. Check your connection and try again.</p><button class="btn" type="button" data-back>Back to Crown Harbor</button></div>';

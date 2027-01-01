@@ -19,7 +19,7 @@ module.exports = function open(root, engine, url) {
     page.el.style.setProperty('--' + name, `url("${new URL(url(name + '.webp'), document.baseURI).href}")`);
   }
   const warn = () => { if (page.el.isConnected && !$('storage').open) $('storage').showModal(); };
-  const save = saves.open(localStorage, Date.now, warn), sync = saves.sync(save, { ...server, onTake: () => refresh() });
+  const dev = url.dev || null, store = dev ? dev.store : localStorage; server.dev(!!dev); const save = saves.open(store, Date.now, warn), sync = saves.sync(save, { ...server, onTake: () => refresh() });
   $('risk').onclick = () => $('storage').close();
   $('retry').onclick = () => {
     if (save.retry()) $('storage').close();
@@ -51,7 +51,7 @@ module.exports = function open(root, engine, url) {
   const setPhase = p => { if (intro && intro.at(p)) return; if (p !== phase && (phase === 'home' || QUIET.includes(phase))) page.hush(); phase = p; $('bagBtn').hidden = !n || !!e; page.phase(p); if (look) look.show(QUIET.includes(p) ? 1 : p === 'home' ? 2 : 0); if (tips) tips.at(p); };
   /* the second script (more.js), asked for once the practice is up: the paper, and what there is to notice on the way down. Nothing waits for it but the paper */
   let look = null, goals = null, more1 = null, tips = null, guide1 = null; const more = () => more1 || (more1 = Promise.all([engine.loadScript(url('more.js')), engine.loadScript(url('desk.js')), W.lines()]).then(() => { Object.assign(window.BoardsPocketMore, window.BoardsPocketDesk()); page.dress = window.BoardsPocketMore.signs(page, { url, region: () => R }); if (!closed && !look) { look = window.BoardsPocketMore.notice({ page, save, sound, world: () => W, words: () => chat.words, facts: () => chat.facts(), region: () => R }); page.also(look.place); look.show(QUIET.includes(phase) ? 1 : phase === 'home' ? 2 : 0);
-    goals = window.BoardsPocketMore.board({ chat, engine, url, page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, stand, home: () => { if (phase === 'board') home0(); }, things: () => { things.refresh(); $('look-pot').hidden = !things.any(); }, lesson, day: () => day, units: () => unitsOf(R), fetched, kits: () => plan().kits, pals: () => memory.friends(save), teach: teaching, deep: () => !!plan().deep, unit: unitName, film: () => intro && intro.watch, replay: () => intro && intro.replay }); if (phase === 'home') home(true); } }, e => { more1 = null; throw e; }));
+    goals = window.BoardsPocketMore.board({ store, chat, engine, url, page, save, sync, sound, world: () => W, phase: () => phase, to: setPhase, stand, home: () => { if (phase === 'board') home0(); }, things: () => { things.refresh(); $('look-pot').hidden = !things.any(); }, lesson, day: () => day, units: () => unitsOf(R), fetched, kits: () => plan().kits, pals: () => memory.friends(save), teach: teaching, deep: () => !!plan().deep, unit: unitName, film: () => intro && intro.watch, replay: () => intro && intro.replay }); if (phase === 'home') home(true); } }, e => { more1 = null; throw e; }));
 
   /* ---------- the save ---------- */
   /* the night as it stands, after every action, so it can be picked up from here */
@@ -60,7 +60,7 @@ module.exports = function open(root, engine, url) {
      nothing. A fight that's over is already the next stop in the save, and a night that's over is gone from it, before either is acted out */
   let finishNight;
   function startNight(night) {
-    finishNight = rewards.start(night, window.shGame, () => {
+    finishNight = rewards.start(night, dev ? null : window.shGame, () => {
       if (!closed && n === night && !e) keep();
     });
   }
@@ -103,7 +103,7 @@ module.exports = function open(root, engine, url) {
   }
   /* one answer, recorded by the hub's one path, once */
   /* sure: null when it couldn't be said, as with a riddle */
-  function put(q, pick, sure) { const ok = pick === q.answer; if (sure !== null) { save.tally(sure ? { sure: 1, right: +ok } : { maybe: 1, well: +ok }); if (goals) goals.said(q.lec, sure, ok); } engine.record(q.id, q.lec, ok, 'game', pick, null, { conf: sure ? 'sure' : 'unsure', session: n?.session || null }); if (window.shDrill) window.shDrill.mark(q.id, ok); return ok; }
+  function put(q, pick, sure) { const ok = pick === q.answer; if (sure !== null) { save.tally(sure ? { sure: 1, right: +ok } : { maybe: 1, well: +ok }); if (goals) goals.said(q.lec, sure, ok); } engine.record(q.id, q.lec, ok, 'game', pick, null, { conf: sure ? 'sure' : 'unsure', session: n?.session || null }); if (window.shDrill && !dev) window.shDrill.mark(q.id, ok); return ok; }
   function record(sure, pick) {
     const { q } = cur, ok = put(q, pick, sure); if (weekly) weekly.answer(q.id, sure, ok); if (ok) nights.studied(n, q.lec); queue.answered(Q, cur, ok); if (!ok && !missed.includes(q)) missed.push(q); return ok;
   }
@@ -375,7 +375,7 @@ module.exports = function open(root, engine, url) {
   let weekly = null, finishWeek = null;
   const leaveText = $('leave').querySelector('p').textContent;
   async function playWeek(data, finish, retry) {
-    weekly = require('./rules/weekly.js')(data, localStorage, bank);
+    weekly = require('./rules/weekly.js')(data, store, bank);
     if (!weekly) return retry('A question or picture is missing. Reload the hub to get the latest set.');
     finishWeek = finish;
     if (weekly.clinic || !weekly.next()) return endWeek();
@@ -522,9 +522,9 @@ module.exports = function open(root, engine, url) {
     on: `Sound is playing. Hear nothing? ${apple ? `Turn off silent mode on your ${apple}, and turn` : 'Check that this tab isn’t muted, and turn'} the volume up.` };
   const doing = () => DOING[sound.doing];
   /* the guide (guide.js). Settings asks again when it didn't come the first time */
-  const guide = () => guide1 || (guide1 = engine.loadScript(url('guide.js')).then(() => { if (closed || tips) return; tips = window.BoardsPocketGuide.guide({ page, save, sync, sound, world: () => W, phase: () => phase, night: () => n, fight: () => S }); tips.at(phase); }).catch(e => { guide1 = null; throw e; }));
+  const guide = () => guide1 || (guide1 = engine.loadScript(url('guide.js')).then(() => { if (closed || tips) return; tips = window.BoardsPocketGuide.guide({ store, page, save, sync, sound, world: () => W, phase: () => phase, night: () => n, fight: () => S }); tips.at(phase); }).catch(e => { guide1 = null; throw e; }));
   const pace = () => { W.setSpeed(save.pref('quick', false) ? 1.6 : 1); W.steady = !save.pref('shake', true); };
-  $('gear').onclick = () => { sound.start(); soon(() => more2().settings(page, { url, tips: () => tips, guide, save, sound, calm: W.calm, world: () => W, hears, hear, doing, simple, night: !!n, saved: () => sync.soon(), onShake: pace, onPace: pace, onErase: ['home', ...BUILDS].includes(phase) ? () => { save.erase(); sync.soon(); inside = false; if (intro) intro.fresh(); else home(); } : null })); }; $('end').onclick = endTurn; page.onAim = aim;
+  $('gear').onclick = () => { sound.start(); soon(() => more2().settings(page, { workshop: dev ? null : url.workshop, url, tips: () => tips, guide, save, sound, calm: W.calm, world: () => W, hears, hear, doing, simple, night: !!n, saved: () => sync.soon(), onShake: pace, onPace: pace, onErase: ['home', ...BUILDS].includes(phase) ? () => { save.erase(); sync.soon(); inside = false; if (intro) intro.fresh(); else home(); } : null })); }; $('end').onclick = endTurn; page.onAim = aim;
   let unpacked = null;
   $('bagBtn').onclick = () => soon(() => {
     const bag = more2().bag.open({ page, sound, n, number, money: given, along: more2().packing.along(n), refsHTML: engine.refsHTML, words: chat.words, calm: W.calm, pic: new URL(url('bag.webp'), document.baseURI).href, quick: unpacked === n }); unpacked = n;
@@ -607,5 +607,5 @@ module.exports = function open(root, engine, url) {
     sync.start(); more().catch(() => { /* the paper asks again */ }); rides().catch(() => { /* it goes without */ });
     url.loader?.arrive(page.el.querySelector('.dp-name'));
   })();
-  return { close, get phase() { return phase; }, get fresh() { return page.fresh; }, get night() { return n; }, get region() { return R; }, fetched, get fight() { return S; }, get ended() { return e; }, get question() { return phase === 'chart' ? day.asking : cur && cur.q; }, get save() { return save; }, get world() { return W; }, get sound() { return sound; }, get day() { return day; }, get things() { return things; }, get chat() { return chat; }, get intro() { return intro; }, get tips() { return tips; } };
+  return { close, get phase() { return phase; }, get fresh() { return page.fresh; }, get night() { return n; }, get region() { return R; }, fetched, get fight() { return S; }, get ended() { return e; }, get question() { return phase === 'chart' ? day.asking : cur && cur.q; }, get save() { return save; }, get world() { return W; }, get sound() { return sound; }, get day() { return day; }, get things() { return things; }, get chat() { return chat; }, get intro() { return intro; }, get tips() { return tips; }, dev: dev && { act: acted, draw() { scene.act([]); if (phase === 'play') hand.draw(S); }, refresh() { refresh(); }, pace: () => pace() } };
 };

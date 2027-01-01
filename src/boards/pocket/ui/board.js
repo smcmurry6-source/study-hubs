@@ -217,8 +217,8 @@ module.exports = function board(g) {
     el.insertAdjacentHTML('beforeend', `<svg class="dp-pencil" width="${box.width}" height="${box.height}" aria-hidden="true"><path d="${line}M${x(x0)} ${y(y0)}C${x(side - 2)} ${y(y0 + 10)} ${x(side + 3)} ${y(y0 + 40)} ${x(side)} ${y((y0 + ty) / 2)}S${x(side - 3)} ${y(ty + 2)} ${x(to.left - 6)} ${y(ty)}m-9 -5l9 5l-8 7M${x(to.left)} ${y(to.bottom + 1)}Q${x((to.left + to.right) / 2)} ${y(to.bottom + 4)} ${x(to.right)} ${y(to.bottom)}"/></svg>`);
   }
   /* ---------- how sure, by subject: counted on this device alone. It isn't worth the save's room, and it starts over when the save does ---------- */
-  const born = () => Object.values(save.data.born).reduce((a, b) => a + b, 0), perUnit = () => { try { const x = JSON.parse(localStorage.getItem(SURE)); return x && x.b === born() && x.u && typeof x.u === 'object' ? Object.fromEntries(Object.entries(x.u).filter(([, v]) => Array.isArray(v) && v.length === 4 && v.every(Number.isFinite))) : {}; } catch (e) { return {}; } };
-  function said(unit, sure, ok) { const u = perUnit(), v = u[unit] || (u[unit] = [0, 0, 0, 0]), i = sure ? 0 : 2; v[i]++; if (ok) v[i + 1]++; try { localStorage.setItem(SURE, JSON.stringify({ b: born(), u })); } catch (e) { /* a private window: only the totals, then */ } }
+  const born = () => Object.values(save.data.born).reduce((a, b) => a + b, 0), perUnit = () => { try { const x = JSON.parse(g.store.getItem(SURE)); return x && x.b === born() && x.u && typeof x.u === 'object' ? Object.fromEntries(Object.entries(x.u).filter(([, v]) => Array.isArray(v) && v.length === 4 && v.every(Number.isFinite))) : {}; } catch (e) { return {}; } };
+  function said(unit, sure, ok) { const u = perUnit(), v = u[unit] || (u[unit] = [0, 0, 0, 0]), i = sure ? 0 : 2; v[i]++; if (ok) v[i + 1]++; try { g.store.setItem(SURE, JSON.stringify({ b: born(), u })); } catch (e) { /* a private window: only the totals, then */ } }
   return { pinned, show, came, night, visit, said, ready, look, hub };
 };
 module.exports.CSS = CSS;

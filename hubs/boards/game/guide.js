@@ -173,8 +173,8 @@ def("ui/coach.js",function(module,require){
 'use strict';
 const{esc}=require("ui/kit.js"),{place}=require("ui/spot.js"),WORDS=require("data/words.js"),{TIPS,HELP,TOPICS}=require("data/guide.js");
 const KEY='boards-pocket-tips',LULL=350,PAD=6;
-const read=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},write=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}};
-module.exports=function guide({page,save,sync,sound,world,phase,night,fight}){
+module.exports=function guide({store,page,save,sync,sound,world,phase,night,fight}){
+const read=k=>{try{return store.getItem(k);}catch(e){return null;}},write=(k,v)=>{try{if(v===null)store.removeItem(k);else store.setItem(k,v);}catch(e){}};
 const{el,$,all}=page,fresh=new Set();
 let again=new Set((read(KEY + '-again')||'').split(' ').filter(Boolean)),timer=0,rested=-1,told=false,up=null,last='',raf=0,spoke=[];
 if(!document.getElementById('dp-guide-css')){const s=document.createElement('style');s.id='dp-guide-css';s.textContent=CSS;document.head.append(s);}

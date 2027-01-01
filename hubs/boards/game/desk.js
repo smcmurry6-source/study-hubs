@@ -712,8 +712,8 @@ const x=v=>(v - box.left).toFixed(1),y=v=>(v - box.top).toFixed(1),rows=[];for(c
 const base=r=>Math.max(...r.map(w=>w.bottom))+ 4,line=rows.map(r=>`M${x(r[0].left + 3)} ${y(base(r)- 2)}Q${x((r[0].left + r.at(-1).right)/ 2)} ${y(base(r)+ 4)} ${x(r.at(-1).right - 3)} ${y(base(r)- 1)}`).join(''),last=rows.at(-1),x0=last[0].left + 3,y0=base(last)- 2,side=box.left + 5,ty=to.top + to.height / 2;
 el.insertAdjacentHTML('beforeend',`<svg class="dp-pencil" width="${box.width}" height="${box.height}" aria-hidden="true"><path d="${line}M${x(x0)} ${y(y0)}C${x(side - 2)} ${y(y0 + 10)} ${x(side + 3)} ${y(y0 + 40)} ${x(side)} ${y((y0 + ty)/ 2)}S${x(side - 3)} ${y(ty + 2)} ${x(to.left - 6)} ${y(ty)}m-9 -5l9 5l-8 7M${x(to.left)} ${y(to.bottom + 1)}Q${x((to.left + to.right)/ 2)} ${y(to.bottom + 4)} ${x(to.right)} ${y(to.bottom)}"/></svg>`);
 }
-const born=()=>Object.values(save.data.born).reduce((a,b)=>a + b,0),perUnit=()=>{try{const x=JSON.parse(localStorage.getItem(SURE));return x&&x.b===born()&&x.u&&typeof x.u==='object'?Object.fromEntries(Object.entries(x.u).filter(([,v])=>Array.isArray(v)&&v.length===4&&v.every(Number.isFinite))):{};}catch(e){return{};}};
-function said(unit,sure,ok){const u=perUnit(),v=u[unit]||(u[unit]=[0,0,0,0]),i=sure?0:2;v[i]++;if(ok)v[i + 1]++;try{localStorage.setItem(SURE,JSON.stringify({b:born(),u}));}catch(e){}}
+const born=()=>Object.values(save.data.born).reduce((a,b)=>a + b,0),perUnit=()=>{try{const x=JSON.parse(g.store.getItem(SURE));return x&&x.b===born()&&x.u&&typeof x.u==='object'?Object.fromEntries(Object.entries(x.u).filter(([,v])=>Array.isArray(v)&&v.length===4&&v.every(Number.isFinite))):{};}catch(e){return{};}};
+function said(unit,sure,ok){const u=perUnit(),v=u[unit]||(u[unit]=[0,0,0,0]),i=sure?0:2;v[i]++;if(ok)v[i + 1]++;try{g.store.setItem(SURE,JSON.stringify({b:born(),u}));}catch(e){}}
 return{pinned,show,came,night,visit,said,ready,look,hub};
 };
 module.exports.CSS=CSS;
@@ -790,9 +790,22 @@ if(glitch>0)for(let i=0;i<9;i++){const y=Math.random()*h | 0;g.drawImage(cv,0,y,
 }
 return{set,draw};
 }
+const LOCK='3973db5e3a97bf0741b6b0ade8f36238ee282c03265cdd104ece65ebee93e215',N_CODE=6;
+const scrambled=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('crown-harbor:' + t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+function keypad(d,sound,calm,onOpen){
+if(d.querySelector('.dk-pad'))return;const p=document.createElement('div'),back=document.activeElement;let typed='',wrong=0,shut=false;p.className='dk-pad';p.setAttribute('role','group');p.setAttribute('aria-label','Code');
+p.innerHTML=`<div><output aria-live="polite" aria-label="Typed so far">${'<i></i>'.repeat(N_CODE)}</output>${[1,2,3,4,5,6,7,8,9].map(k=>`<button type="button" data-k="${k}">${k}</button>`).join('')}<button type="button" data-k="x" aria-label="Close">×</button><button type="button" data-k="0">0</button><button type="button" data-k="b" aria-label="Rub out">‹</button></div>`;d.querySelector('.dp-sheet').append(p);
+const lamps=[...p.querySelectorAll('i')],lit=(cls='')=>{p.dataset.is=cls;lamps.forEach((l,i)=>l.classList.toggle('on',i<typed.length));},close=()=>{shut=true;p.remove();d.removeEventListener('keydown',keys,true);if(back&&back.isConnected)back.focus({preventScroll:true});};
+async function press(k){
+if(shut||p.dataset.is)return;if(k==='x')return close();if(k==='b')typed=typed.slice(0,-1);else if(typed.length<N_CODE)typed += k;sound.play('pick',typed.length);lit();if(typed.length<N_CODE)return;
+let ok=false;try{ok=await scrambled(typed)===LOCK;}catch(e){}if(shut)return;lit(ok?'yes':'no');sound.play(ok?'built':'wrong');await new Promise(r=>setTimeout(r,calm?250:650));if(shut)return;if(ok){close();return onOpen();}typed='';if(++wrong>2)return close();lit();
+}
+function keys(e){const k=e.key==='Backspace'?'b':e.key==='Escape'?'x':/^\d$/.test(e.key)?e.key:'';if(!k)return;e.preventDefault();e.stopPropagation();press(k);}
+p.onclick=e=>{const b=e.target.closest('[data-k]');if(b)press(b.dataset.k);else if(e.target===p)close();};d.addEventListener('keydown',keys,true);p.querySelector('[data-k="1"]').focus({preventScroll:true});
+}
 function open(page,g){
 const{save,sound,calm,url}=g,$=id=>d.querySelector('#dp-' + id);let d=page.el.querySelector('#dp-settings');if(d){if(d.open)return;d.remove();}
-d=document.createElement('dialog');d.id='dp-settings';d.setAttribute('aria-label','Settings');page.el.append(d);const host={$:id=>$(id),sheet(html){d.innerHTML=`<div class="dp-sheet">${html}</div>`;return d;}};let tab=g.tab||0,erasing=false,again=false;const back=document.activeElement;
+d=document.createElement('dialog');d.id='dp-settings';d.setAttribute('aria-label','Settings');page.el.append(d);const host={$:id=>$(id),sheet(html){d.innerHTML=`<div class="dp-sheet">${html}</div>`;return d;}};let tab=g.tab||0,erasing=false,again=false,knocks=[];const back=document.activeElement;
 const flick=(id,name,text,on)=>`<button type="button" class="dk-switch" role="switch" id="dp-${id}" aria-checked="${on}" aria-describedby="dp-${id}T">${prop('switch',1,+on)}<span><b>${name}</b><small id="dp-${id}T">${text}</small></span>${prop('bulb',.5,on?1:0,'dk-bulb')}</button>`;
 const fader=(k,name)=>`<label class="dk-fader"><b>${name}</b><span class="dk-slot"><i></i><input type="range" id="dp-${k}" min="0" max="100" step="5" value="${Math.round(save.volume(k)*100)}"></span><canvas class="dk-meter" data-meter="${k}" width="60" height="9" aria-hidden="true"></canvas></label>`;
 const controls=()=>`<div class="dk-panel"><section class="dk-rack dk-hardness" aria-labelledby="dp-hardH"><h3 id="dp-hardH">Difficulty</h3><div class="dk-crt"><canvas class="dk-tube" aria-hidden="true"></canvas></div><div class="dk-read" aria-live="polite"></div>
@@ -807,6 +820,7 @@ const T=tube(S.q('.dk-tube'),g.world().still('gerA',0),calm),knob=S.q('.dk-knob 
 const show=quick=>{const L=LEVELS[mode],i=IDS.indexOf(mode);T.set(mode,quick);knob.style.rotate=ANGLE[i]+ 'deg';modes.forEach(b=>{const on=b.dataset.mode===mode;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1;});S.el.style.setProperty('--mode',L.hue);S.q('.dk-read').innerHTML=`<h4>${L.name}</h4><dl><div><dt>Questions</dt><dd>About ${L.q} a night</dd></div><div><dt>Money</dt><dd>${L.pays}</dd></div></dl><p>${L.text}${g.night&&!quick?' <b>From your next night.</b>':''}</p>`;};
 const pick=(k,focus)=>{if(k!==mode){mode=k;save.setMode(k);g.saved();sound.play('pick',IDS.indexOf(k));show();const[x,y]=S.at(S.q('.dk-knob'));S.spray(x,y,22,220,[LEVELS[k].hue,'#fff'],{g:60,end:.5});}if(focus)modes[IDS.indexOf(k)].focus({preventScroll:true});};
 modes.forEach((b,i)=>{b.onclick=()=>pick(b.dataset.mode);b.onkeydown=e=>{const way={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(way){e.preventDefault();pick(IDS[Math.max(0,Math.min(3,i + way))],true);}};});S.q('.dk-knob').onclick=()=>pick(IDS[(IDS.indexOf(mode)+ 1)% 4]);show(true);T.draw(0,0);
+if(g.workshop)S.q('.dk-crt').onclick=()=>{const t=performance.now();knocks=knocks.filter(k=>t - k<4000).concat(t);if(knocks.length>6){knocks=[];keypad(d,sound,calm,()=>{d.close();g.workshop();});}};
 const wire=(id,f)=>{const b=$(id);if(b)b.onclick=async()=>{const on=b.getAttribute('aria-checked')!=='true';if(await f(on)===false)return;flip(b,on);sound.play('tap');};},flip=(b,on)=>{b.setAttribute('aria-checked',on);turn(b.querySelector('[data-prop=switch]'),+on);turn(b.querySelector('.dk-bulb'),+on);if(on)S.spray(...S.at(b.querySelector('.dk-bulb')),8,90,['#7ff0cf','#fff'],{g:40,end:.4});};
 wire('tips',on=>{if(g.tips())g.tips().turn(on);else save.setTips(on);g.saved();});if($('tipsAgain'))$('tipsAgain').onclick=e=>{g.tips().again();g.saved();again=true;e.target.disabled=true;e.target.textContent='Each one comes up again';const b=$('tips');if(b.getAttribute('aria-checked')!=='true')flip(b,true);sound.play('tap');b.focus({preventScroll:true});};wire('quick',on=>{save.setPref('quick',on);g.onPace();g.saved();});wire('shake',on=>{save.setPref('shake',on);g.onShake();g.saved();});wire('simple',on=>g.simple.set(on));wire('loud',on=>{g.hear(on);doing();});wire('full',async on=>{try{await(on?document.documentElement.requestFullscreen():document.exitFullscreen());}catch(e){return false;}});
 document.onfullscreenchange=()=>{const b=$('full');if(b&&(b.getAttribute('aria-checked')==='true')!==!!document.fullscreenElement)flip(b,!!document.fullscreenElement);};
@@ -818,6 +832,11 @@ S.loop((t,dt)=>{T.draw(t,dt);if((at += dt)>.07){at=0;if((t | 0)% 7===0)doing();S
 draw();d.onclose=()=>{document.onfullscreenchange=null;d.remove();page.el.contains(back)&&back.focus({preventScroll:true});};d.showModal();$('set' + tab).focus({preventScroll:true});page.el.dispatchEvent(new Event('dp-settings'));
 }
 const CSS=`
+.dp-game .dk-pad{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:rgba(6,8,24,.72)}
+.dp-game .dk-pad>div{display:grid;grid-template-columns:repeat(3,62px);gap:9px;padding:20px;background:linear-gradient(#4d5a86,#39436a);box-shadow:inset 0 3px #7f8fbd,inset 0 -5px #262d4c,0 0 0 3px #12142c,0 12px 0 3px rgba(8,8,26,.4)}
+.dp-game .dk-pad output{grid-column:1/-1;display:flex;justify-content:space-between;padding:12px 14px;background:#0c1430;box-shadow:inset 0 0 0 3px #10122a}.dp-game .dk-pad i{width:16px;height:16px;background:#232b4d}.dp-game .dk-pad i.on{background:#ffd35e;box-shadow:0 0 10px #ffd35e}.dp-game .dk-pad[data-is=yes] i{background:#62e8b8;box-shadow:0 0 12px #62e8b8}.dp-game .dk-pad[data-is=no] i{background:#ff6f66;box-shadow:0 0 12px #ff6f66}
+.dp-game .dk-pad button{height:54px;padding:0;border:0;font:400 31px/1 var(--pix);color:#17153a;background:#c4d2ee;box-shadow:inset 0 -5px #8594bd,0 0 0 3px #1d2340;cursor:pointer}.dp-game .dk-pad button:hover{background:#eaf2ff}.dp-game .dk-pad button:active{box-shadow:inset 0 3px #8594bd,0 0 0 3px #1d2340}.dp-game .dk-pad button:focus-visible{outline:3px solid #ffd35e;outline-offset:4px}
+.dp-game .dk-pad[data-is=no]>div{animation:dk-no .3s 2}@keyframes dk-no{25%{translate:-7px}75%{translate:7px}}@media(prefers-reduced-motion:reduce){.dp-game .dk-pad>div{animation:none!important}}
 .dp-game #dp-settings#dp-settings[open]{display:block;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-image:none;background:#1a1f3c;filter:none;box-shadow:none;overflow:hidden;outline:0}
 .dp-game #dp-settings h3{margin:0}.dp-game .dk-set .dk-main{--ink:#eaf2ff;--soft:#a9b8dd}
 .dp-game .dk-panel{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;max-width:1560px;margin:auto}
