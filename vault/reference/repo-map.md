@@ -153,6 +153,8 @@ tags: [map]
   ([the task](../tasks/done/2026-11-13-launch-trailer.md), its `README.md`): the script, the voice (the show's), a new music
   cue, the drawn studio, the feature shots recorded from a preview, and the cut. It makes a file to send the class;
   the video, its working files (`out/`) and the names its boards show (`names.local.json`) are never committed.
+- `tools/handover/change-admin-secret.sql` — changes the admin secret in every function that holds it; a person runs it in the
+  Supabase editor ([accounts-and-keys](accounts-and-keys.md)). `tools/release/admin-ops.js` tests it.
 - `tools/backup/` — the weekly copy of the class's database in Sam's own Google Drive ([back-up-the-database](../how-to/back-up-the-database.md)): `drive-backup.gs`,
   the script Sam pastes into Google, and `restore.js`, which puts a copy back. `tools/release/backup.js` tests both on made-up rows.
 - `tools/todo/list.mjs` — every open item on the to-do list in one printout (task notes, the inbox, pending migrations,

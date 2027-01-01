@@ -9,6 +9,9 @@ Calls Sam made that an agent would otherwise get wrong: what was approved, skipp
 one line each, with where it applies and where it came from. Standing rules have their own notes in
 `vault/rules/` (listed in [home](home.md)); a call that becomes a rule moves there.
 
+- 2027-01-01. **The INBDE Hub stays up indefinitely.** Sam: "Just leave up the INBDE indefinitely for right now" (chat). This replaces "through October 2028" (2026-12-05).
+- 2027-01-01. **The handover's other questions.** A new keeper may see all the data: "If there's ever a new keeper, they can see all the data". Who would take over and what happens to the class's data after graduation stay open ("Don't worry about it right now"), and so does who pays for Timmy after Sam (chat). Don't ask again until there is a keeper: [hand over the site](how-to/hand-over-the-site.md).
+- 2027-01-01. **Ask Timmy's daily cap is $50, and Sam raised it.** "I raised Timmy's cap" (chat). It was $10 as built. Leave it.
 - 2027-01-01. **No phone week for Crown Harbor.** Sam: "Im not doing phone week" (chat). DP-21 is closed and nothing waits for it. Sam had already played it ("Looks good"). What only real phones can show (VoiceOver, TalkBack, heat, frame rate) was never tested on purpose, and comes in as reports after the launch.
 - 2027-01-01. **The boards bank gets its 45 missing decisions before the launch.** Sam: "Go ahead and do the 45 questions" (chat): one question for each plain, untested decision on the topic map.
 - 2027-01-01. **The class database's backup lives in Google Drive.** Sam: "Can we use google drive for the backup?" (chat). Read as: a private folder in Sam's own Drive, shared with no one, and the one exception to "per-person rows never leave the database". [How](how-to/back-up-the-database.md).
