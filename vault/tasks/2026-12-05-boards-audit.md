@@ -270,6 +270,46 @@ handover page.
 11. [ ] The database backup (the site evaluation's first box), before the class's progress starts building up on boards.
 12. [ ] PR #70 out of draft; Sam says "merge"; the hub is live.
 
+## The last list before the launch (2027-01-01)
+
+Sam: "Lets go ahead get everything sorted now before launch. Id rather not have to keep adding to or changing this hub much once
+launched". **This is the one list**: it replaces steps 10 to 12 above and QB-27's wait for the launch. Details stay where they are
+linked. One PR at a time into `claude/boards-hub`, top to bottom.
+
+**A. Ready for the phone week** (it takes seven days, so it goes first)
+- [x] `main` brought into `claude/boards-hub`, so #70 no longer conflicts
+- [x] BUG-210: a preview of a hub that isn't in `hubs.js` can't reach the live database
+- [ ] The phone week's link and a short how-to sent to Sam ([DP-21](../../docs/boards/verify/dp-21/README.md))
+
+**B. What students would notice**
+- [ ] A photo or X-ray in a question opens large
+- [ ] The full-length exam: no cheers or scores between sections (QB-25 did most; check what is left)
+- [ ] The notes: readable sources in place of "Sources: LSN-2, ...", and sub-headings smaller than their section's title
+- [ ] Crown Harbor: BUG-223, 224, 230, 233 and 235
+
+**C. The wiring** ([T-15](../../docs/boards/tasks/T-15.md), [DP-22](../../docs/boards/game/BUILD.md))
+- [ ] `hubs.js` (the hub in, its Coming soon card out), `sw.js` with `facts.json`, `widget/ranks.js`, `review/`, `tools/publish-recap.js`, budgets
+- [ ] Ask Timmy: the exam note and the hub's tests, within his prompt's limit
+- [ ] The About page: the hub, Crown Harbor, trophies, image credits, not affiliated, written with AI
+- [ ] The changelog's test-week lines replaced by one launch line; #70's description rewritten
+- [ ] Review of Systems' page down with the launch, its tests moved onto boards ([the inbox](inbox.md))
+
+**D. The questions** ([QB-26's open list](../../docs/boards/bank/reports/QB-26.md#whats-open-and-who-has-it))
+- [ ] The 37 partly verified facts that questions cite; `PT-4`, `MG-1` and the crown margin line in `b-perio-0179`
+- [ ] The 15 sources that refused to open, and each unit's recheck notes in [NEXT](../../docs/boards/NEXT.md)
+- [ ] Questions tied to a date reworded so they last (HIPAA access time, July 19, 2027)
+- [ ] The gaps: untested decisions, then FK4, FK5, FK2 and FK10, and more cases. Sam hears the number and the cost first
+
+**E. Safety**
+- [ ] A database backup and one practice restore. It is student data: never the repo, a PR or an artifact. Sam says where it lives
+
+**F. Launch day, in this order**
+- [ ] Sam: the phone week is done and its fixes are in (DP-21); the sound and music heard
+- [ ] #70 out of draft, green, and Sam says "merge"
+- [ ] The After merge run is green: the answer keys are loaded, Ask Timmy is deployed, the changelog line is logged
+- [ ] The live site serves `widget/hub-art/place/` with the Crown Harbor drawings; then `migration_v112.sql`, with Sam's OK
+- [ ] One test session on the live hub's game id, and the admin page shows the hub
+
 After launch: the recovery code and the handover page (the site evaluation), the yearly outline re-check.
 
 ## Done when

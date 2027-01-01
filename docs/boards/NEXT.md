@@ -318,8 +318,8 @@ The [history](HISTORY.md) links all rounds.
 ## Tools (details in `HISTORY.md`, "Landed 2026-12-05, the October tooling")
 
 - `node tools/build-boards.js` writes `hubs/boards/content/` from `src/boards/` (`--check` in CI; `--unit <id>` validates
-  one unit; `--include-drafts --out <dir>` for a preview that writes only to a folder). Never serve the page with
-  `tools/preview/serve.js` (BUG-210: it reaches the live database).
+  one unit; `--include-drafts --out <dir>` for a preview that writes only to a folder). `tools/preview/serve.js`
+  shows the checkout on made-up data. It refuses a drafts folder (BUG-210).
 - `node tools/boards/lint-items.mjs`, the item and fact lint; `node tools/boards/check-quotes.mjs`, the fact quotes against
   their sources (a `.local.pdf` in `.cache/boards-sources/` wins).
 - `node tools/boards/check-items.mjs --unit <unit> --passes 2` (or `--ids <changed>` for stage 4b) writes the checker

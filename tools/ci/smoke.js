@@ -136,6 +136,16 @@ const IDEAS = { total: 4, hubs: { '': 3, perio: 1 }, categories: { feature: 2, f
    report can be edited and turned down; every button names itself with a fixed data-ska value (click counts must never
    pick up anyone's words); on a hub, an answer's "From the notes" link opens the notes at the lecture. Returns what was sent. */
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type, apikey, authorization, x-client-info', 'access-control-allow-methods': 'POST, OPTIONS' };
+async function checkTabLoop(page, selector, name){
+  const panel = page.locator(selector);
+  const controls = panel.locator('button:enabled:visible, input:enabled:visible, textarea:enabled:visible, select:enabled:visible, a[href]:visible');
+  await controls.first().focus();
+  await page.keyboard.press('Shift+Tab');
+  if (!await controls.last().evaluate(el => document.activeElement === el)) problems.push(name + ': Shift+Tab did not wrap to the last control');
+  await controls.last().focus();
+  await page.keyboard.press('Tab');
+  if (!await controls.first().evaluate(el => document.activeElement === el)) problems.push(name + ': Tab did not wrap to the first control');
+}
 async function askCheck(page, name, o){
   const sent = [];
   await page.route(/supabase\.co\/functions\/v1\/timmy/, route => {
@@ -155,6 +165,7 @@ async function askCheck(page, name, o){
   const p0 = await page.evaluate(() => { const r = document.querySelector('.ska'); if (!r || r.hidden) return null;
     return { title: document.getElementById('skaT').textContent, note: document.querySelector('.ska-note').textContent, starters: document.querySelectorAll('.ska-starters [data-ska^="starter-"]').length }; });
   if (!p0) { problems.push(`${name}: the Ask button didn't open Ask Timmy's chat`); return sent; }
+  if (await page.$('.ska-panel[aria-modal="true"]')) await checkTabLoop(page, '.ska-panel', name + ' Ask Timmy');
   if (p0.title !== 'Ask the hub' || !/saved to help improve the hub/.test(p0.note) || p0.starters < 3) problems.push(`${name}: the chat should say who answers, that chats are saved to help improve the hub, and offer starters (${JSON.stringify(p0)})`);
   await page.fill('#skaIn', 'What is a smoke test?'); await page.click('.ska-send');
   await page.waitForSelector('.ska-m.is-tim:not(.is-wait)', { timeout: 8000 }).catch(() => {});
@@ -845,10 +856,12 @@ function lintBoards(A){
       for (const gone of ['#changelog', '#boardSeg [data-board="arcade"]', '#hoursLine']) if (await page.$(gone)) problems.push(`${name}: ${gone} is back on the page`);
       await page.click('#setBtn'); await page.waitForTimeout(200);
       if (!(await page.$('.dx-dlg [data-focus]')) || (await page.$$('.dx-dlg .set-row')).length < 8) problems.push(`${name}: Settings didn't open with Focus mode and the extras`);
+      else await checkTabLoop(page, '.dx-dlg', name + ' Settings');
       await page.keyboard.press('Escape'); await page.waitForTimeout(100);
       if (await page.$('.dx-dlg')) problems.push(`${name}: Escape didn't close Settings`);
       await page.click('#greetEdit'); await page.waitForTimeout(200);
       if (!(await page.$('.dx-dlg input'))) problems.push(`${name}: the name dialog didn't open`);
+      else await checkTabLoop(page, '.dx-dlg', name + ' name dialog');
       await page.keyboard.press('Escape');
       await page.click('#menuBtn'); await page.waitForTimeout(100);
       if (!(await page.$('#dxMenu:not([hidden]) #tourBtn')) || !(await page.$('#dxMenu #aboutBtn'))) problems.push(`${name}: the menu didn't open with About and the tour`);
@@ -963,6 +976,8 @@ function lintBoards(A){
         if (!st.h1) problems.push(`${name} (${label}): ${r} has no page title`);
         if (st.w > 1) problems.push(`${name} (${label}): ${r} scrolls sideways by ${st.w}px`);
         if (r === 'questions') { const c = await page.$('#qlist .qcard .ch'); if (c) { await c.click(); await page.waitForTimeout(300); if (!(await page.$('#qlist .qcard.is-answered'))) problems.push(`${name} (${label}): answering a question didn't mark the card answered`); } }
+        if (r === 'more/arcade' && !await page.evaluate(() => window.SH_HUB.arcade?.games?.length || document.querySelector('.more-tiles')))
+          problems.push(`${name} (${label}): a hub without games should show More for an arcade link`);
         if (r === 'more/arcade') { const g = await page.$('.ar-grid [data-game]'); if (g) { await g.click(); await page.waitForTimeout(400); const back = await page.$('#panel-arcade [data-back]'); if (back) await back.click().catch(() => {}); } }
       }
       /* High yield, the notes' third reading level (tools/hub-next/high-yield.mjs): on a lecture that has it, the switch shows

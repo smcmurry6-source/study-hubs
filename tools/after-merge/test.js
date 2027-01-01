@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Checks tools/after-merge/run.js's plan (what a push needs after it merges) on made-up pushes, with nothing sent
-// anywhere. Run by "Check hubs" (the fast job).   node tools/after-merge/test.js
+// anywhere. Run by "Check hubs" (the fast job).   node tools/after-merge/test.js [base ref to check new changelog lines against]
 'use strict';
-const { plan, checkHub, closedCheckins, closedCheckinsSql, examEves, examEvesSql, downSql, upSql, coverFrom } = require('./run.js');
+const { plan, addedLines, checkHub, closedCheckins, closedCheckinsSql, examEves, examEvesSql, downSql, upSql, coverFrom } = require('./run.js');
 const fails = [];
 const eq = (name, got, want) => { const g = JSON.stringify(got), w = JSON.stringify(want); if (g !== w) fails.push(`${name}: got ${g}, want ${w}`); };
 const ch = (...a) => a.map(s => ({ status: s[0], path: s.slice(2) }));
@@ -54,6 +54,13 @@ eq('audio off', pod({ id: 'final-review', seconds: 2862 }, null), []);
 p = plan({ ...base, changes: [], added: ['# a comment', '', 'occlusion | Four questions fixed.', 'all | The bank shows more at a time.', 'Occlusion: no bar', 'perio |  ' + 'x'.repeat(401)] });
 eq('changelog', p.changelog, [{ hub: 'occlusion', message: 'Four questions fixed.' }, { hub: 'all', message: 'The bank shows more at a time.' }]);
 eq('changelog warnings', p.warnings.length, 2);
+eq('400 characters fit', plan({ ...base, changes: [], added: ['all | ' + 'x'.repeat(400)] }).changelog.length, 1);
+
+// Check only additions since the PR base. Older messages have already shipped.
+if (process.argv[2]) {
+  const added = addedLines(process.argv[2], 'HEAD');
+  fails.push(...plan({ ...base, changes: [], added }).warnings);
+}
 
 // a hub's page coming down deletes its "Good question?" thumbs (Sam, 2026-11-21); an edit or another deleted file doesn't
 eq('down when a hub page is deleted', plan({ ...base, changes: ch('D hubs/perio/index.html', 'D hubs/perio/content/notes.json', 'D hubs/occlusion/audio/x.mp3') }).down, ['perio']);
