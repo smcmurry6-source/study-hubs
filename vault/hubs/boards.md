@@ -162,10 +162,8 @@ with so much content, show it "in a way that is more digestible, and so you can 
   https://github.com/smcmurry6-source/study-hubs/tree/claude/boards-hub/docs/boards
 - **Start at** `docs/boards/NEXT.md` on that branch (the handoff), then `docs/boards/DECISIONS.md` (Sam's boards
   decisions) and `docs/boards/PLAN_V2.md` (the plan Sam approved on 2026-10-11).
-- **Review of Systems' page comes down with the launch** (Sam, 2026-12-10: "Archive now, page later"): it archived after
-  Mock 2, but `hubs/review-of-systems/` stays on `main` because it is the last engine hub there and the engine's page tests run on
-  it. The launch PR (or the one right after) moves those tests onto boards and deletes the page: the steps are on
-  [the inbox](../tasks/inbox.md) ("When the boards hub reaches `main`").
+- **Review of Systems' page comes down with the launch** (Sam, 2026-12-10: "Archive now, page later"): done on this branch
+  (2027-01-01, #885). Its tests run on this hub, or on `tools/ci/plain-hub.js`, a made-up ordinary hub.
 - **The dashboard already shows it as "Coming soon"** (Sam, 2026-12-10: "You can put and design a coming soon tab for boards to
   fill that space"): an entry in `hubs.js`'s `soon` on `main` (title, "INBDE · about August 2028", what's coming: a goal of 2,500
   questions in the INBDE's style, notes for all 19 units, Chairside, the daily plan and exam blocks), drawn by `renderSoon()` in
@@ -202,9 +200,9 @@ with so much content, show it "in a way that is more digestible, and so you can 
   the card's line: drop it (the inbox). **T-11 is on `main`** (2026-11-30): the engine draws an item's `refs` as source
   chips from `content/facts.json` (the shape the converter writes) and a notes `data-ref` the same way, keeps `fixed` and
   `pin` in the card's order, files `fmt` `not`/`least` with EXCEPT and shows `cue` under the verdict after a miss
-  (`node tools/ci/card.js` tests them); `claude/boards-hub` gets it when it next brings `main` in. T-15's `sw.js` entry
-  should precache `facts.json` with the other content files. Still to come: the coming units, and its art, `hubs.js`
-  (`"exams": []` and the note), `sw.js` and the dashboard (T-15).
+  (`node tools/ci/card.js` tests them); `claude/boards-hub` gets it when it next brings `main` in. The wiring is done
+  (T-15, 2027-01-01): `hubs.js`, `sw.js` with `facts.json`, the admin page and the dashboard. The unit pictures are
+  `widget/hub-art/boards-units.js`, which only the hub loads.
   **Case sets are on `main` since T-10** (2026-11-30, off by default: only a hub whose `core.json` has `cases`
   shows them): the converter's `cases` (`id`, `box`, `stim`, `items`) are what the engine reads, `tools/hub-next/build.mjs`
   checks them (`checkCases()`: 2 to 6 multiple-choice or select-all items, each pointing back, in one case only), and the

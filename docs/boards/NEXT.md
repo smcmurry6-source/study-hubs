@@ -123,7 +123,7 @@ Next free ID is `b-rad-0190`.
 **Image records built** (T-22). See `src/boards/images/README.md`. Rad supplied a caries bitewing and
 a sharper alternative to `img-rad-0001`. The original remains available. Opath has eleven;
 `img-opath-0002` is still small (374 px; no sharper one found). Images in notes are not supported.
-T-15 writes the About page's `#image-credits` list.
+`tools/build-boards.js` writes the About page's `#image-credits` list.
 
 **Gpath Parts A and B complete** (U4, 2026-12-19). The unit has 129 standalones and 11 case questions, all checked. [QB-10](bank/reports/QB-10.md#qb-10-is-done) is done.
 Next free ID is `b-gpath-0245`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
@@ -236,9 +236,7 @@ the AAPD tables. Do not rank levonordefrin or key the 0.05 mg proposal in VC-5.
 `--items docs/boards/verify/perio-growth.cjs` to include its two medcx questions.
 For Sam’s spot check, review 0102 on grade modifiers, 0167 on the EFP surgical endpoint
 and 0168 on estimated attachment loss. Keep MG-3 and MG-4 out of answer keys.
-At source review, complete the PT-4 excerpt on repeat instrumentation and the MG-1
-excerpt on CEJ visibility. Add a direct citation on how the bone crest affects crown margin
-placement in the explanation for 0179. See the [review history](HISTORY.md).
+See the [review history](HISTORY.md).
 
 **Medcx Part B complete** (2026-12-20). All 84 checked, 42 in cases including the two shared with
 `c-perio-0010`. Keep the shared case in perio. For single-file review of medcx’s own cases use
@@ -267,7 +265,8 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
 
 **Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
 [QB-13 is complete](bank/reports/QB-13.md#qb-13-07) with 143 standalones and 21 questions in five cases, none pending. Keep 0128, 0223, 0233 and 0268 retired. The next free ID is 0275. The Codex chain ends here.
-At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of Section 1557.
+The HIPAA access questions (0120, 0190) ask about the extension, which the 2026 rule keeps, so they hold after July 19, 2027.
+At yearly review, recheck HPA-12 and the status of Section 1557.
 Keep the disability law written out and state-specific limits out of keys.
 
 **Oper is complete at 84** (2026-12-16). The five replacements use 0185–0189. Cases 0001 and 0007
@@ -307,10 +306,9 @@ The [history](HISTORY.md) links all rounds.
    **The full-length exam is built** (2026-12-23, `HISTORY.md`). See `vault/hubs/boards.md` for the game checks. Every engine
    piece is in: what is left is 5, 6 and 7.
 5. ~~Sam's spot check~~ dropped (Sam, 2026-12-30).
-6. **T-15, the wiring**, last (the art shown to Sam first): `hubs.js`, `sw.js` (with `facts.json`), `widget/ranks.js`,
-   `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, Crown Harbor, its source
-   chips, EXCEPT / NOT / LEAST, and the line that the hub isn't affiliated with the ADA or the JCNDE and is written with AI
-   from public sources). Then PR #70 out of draft, and Sam's "merge".
+6. ~~T-15, the wiring~~ done (2027-01-01, #885), with Review of Systems' page taken down in the same PR.
+   **What's left before the launch is one list:** "The last list before the launch" in
+   [the launch task](../../vault/tasks/2026-12-05-boards-audit.md), launch-day steps and migration included.
 7. **Before the launch, on `main`:** the database backup (the site evaluation's first box, `vault/tasks/2026-11-27-site-evaluation.md`).
 
 **After the launch:** the recovery code and the handover page (on `main`), the yearly outline re-check.

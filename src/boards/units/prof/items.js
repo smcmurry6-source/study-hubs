@@ -19,6 +19,7 @@ const R3 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/prof-r3)',
 const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
 const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
+const LAUNCH = { on: '2027-01-01', by: 'claude checker x1, stage 4b (verify/launch-hipaa)', round: 3 };
 const BASE = {
   lec: 'prof', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -431,14 +432,14 @@ const items = [
     id: "b-prof-0120",
     case: "c-prof-0005",
     phase: "prof",
-    checked: R1x2,
-    stem: "She also sends a written request for a copy of her own record. Under the HIPAA Privacy Rule in force in 2026, how long does the practice have to act on it?",
-    choices: ["15 days, with one 15-day extension if she is told why in writing","30 days, with no extension allowed for any reason","30 days, with one 30-day extension if she is told why in writing","60 days, with one 60-day extension if she is told why in writing"],
-    answer: 2,
-    fixed: true,
-    ex: "HIPAA's right of access requires a covered entity to act on a request within 30 days of receiving it, with one extension of no more than 30 more days, given only if the patient gets a written statement of the reason and the expected date within the first 30 days. HHS finalized a rule in November 2026 that cuts the first period to 15 days and keeps the 30-day extension; compliance is required from July 19, 2027. The tempting wrong answer is 15 days with a 15-day extension, which was HHS's 2021 proposal and never took effect.",
-    why: ["This was HHS's 2021 proposal, which was not adopted in that form; the 2026 final rule's 15 days keeps a 30-day extension and is not required until July 19, 2027.","Misses the extension: the rule allows one extension of up to 30 more days with a written reason and date.","Correct. HIPAA allows 30 days, and one extension of no more than 30 more days if she gets the reason and expected date in writing.","Doubles both periods; the federal ceiling is 30 days plus a single 30-day extension."],
-    cue: "HIPAA access in 2026: 30 + 30, one extension, in writing. From July 19, 2027: 15 + 30.",
+    checked: LAUNCH,
+    stem: "She also sends a written request for a copy of her own record. The practice can't finish by the first deadline HIPAA sets. What does the Privacy Rule let it do?",
+    choices: ["Take one extension of up to 30 days, after giving her the reason and a completion date in writing","Take one extension of up to 60 days, after giving her the reason and a completion date in writing","Take two extensions of up to 30 days each, after giving her a written reason for each of them","Take one extension of up to 30 days, after recording the reason and a completion date in her chart"],
+    answer: 0,
+    fixed: false,
+    ex: "HIPAA's right of access gives a practice one extension of no more than 30 days. Before the first deadline passes, it has to give the patient a written statement of the reason for the delay and the date it will finish. The first deadline is 30 days after the request, and 15 calendar days once compliance with the November 2026 final rule is required, on July 19, 2027. The extension is the same under both. A state may require faster.",
+    why: ["Correct. HIPAA allows one extension of no more than 30 days, and only if she gets the reason and the expected date in writing before the first deadline passes.","Doubles the extension. HIPAA caps it at 30 more days.","HIPAA allows one extension on an access request, however good the second reason is.","A chart note isn't enough. The reason and the expected date have to reach the patient in writing."],
+    cue: "HIPAA access: one extension, up to 30 days, with the reason and date in writing. First deadline 30 days; 15 from July 19, 2027.",
     refs: ["HPA-12"],
     cc: "CC47",
     fk: "FK9",
@@ -1906,7 +1907,7 @@ const items = [
    id: 'b-prof-0190',
    lec: 'prof',
    type: 'mcq',
-   stem: "On April 1, 2026, an office receives a patient's written request for a copy of her dental record. On April 28, it sends her a written reason for the delay and a completion date that uses the full extension HIPAA allows. On May 25, staff propose adding 15 more days. Under federal HIPAA, what is the latest date allowed to act?",
+   stem: "A patient asks in writing for a copy of her dental record, and HIPAA's first deadline for the office to act falls on May 1. On April 28, the office sends her a written reason for the delay and a completion date that uses the full extension HIPAA allows. On May 25, staff propose adding 15 more days. Under federal HIPAA, what is the latest date allowed to act?",
    choices: [
      'May 1',
      'May 31',
@@ -1915,9 +1916,9 @@ const items = [
    ],
    answer: 1,
    fixed: true,
-   ex: "Under federal HIPAA, a practice must act on a right-of-access request within 30 days—here, May 1 (April has 30 days, so April 1 plus 30 days is May 1). Because the office sent a timely written reason and expected date on April 28 (day 27), it validly invoked the single allowed extension of up to 30 more days, setting a final deadline of May 31. The tempting wrong answer is June 15, which wrongly adds a second extension; HIPAA permits only one on an access request. State laws may require a shorter turnaround. A 2026 final rule cuts the first period to 15 days, with compliance required from July 19, 2027.",
-   why: ["Uses only the initial 30-day deadline and ignores the valid April 28 written extension sent within those first 30 days.","Correct. April 1 plus 30 days is May 1, and one timely written 30-day extension pushes the federal ceiling to May 31, with no second extension allowed.","Erroneously grants the 15 extra days staff proposed; HIPAA explicitly limits right-of-access delays to a single extension.","Confuses the right-of-access clock (30 plus 30 days) with the 60-day initial clock plus 30-day extension used for amendment and accounting requests."],
-   cue: 'HIPAA clocks: access 30+30 (one extension); amendment/accounting 60+30.',
+   ex: "The office sent the reason and a completion date in writing before May 1, so it has the one extension HIPAA allows on an access request: up to 30 more days, to May 31. Adding 15 days on May 25 would be a second extension, which HIPAA doesn't permit. The first deadline is 30 days after the request, and 15 calendar days once compliance with the November 2026 final rule is required, on July 19, 2027. The 30-day extension is the same under both. State law may require a faster answer.",
+   why: ["This is the first deadline. The written notice sent on April 28 extended it.","Correct. One timely written extension adds up to 30 days to May 1, and there is no second extension.","Adds the 15 days staff proposed, which would be a second extension. HIPAA allows only one on an access request.","Adds 60 days to May 1. Sixty days is HIPAA's first period for acting on a request to amend a record or for an accounting of disclosures, not the access extension."],
+   cue: 'HIPAA access: one extension of up to 30 days, in writing, and no second. Amendment and accounting: 60 days, then one 30-day extension.',
    refs: [
      'HPA-12',
      'HPA-14',
@@ -1933,7 +1934,7 @@ const items = [
    concept: 'access-request-deadline',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: QB05B
+   checked: LAUNCH
  },
  {
    id: 'b-prof-0191',

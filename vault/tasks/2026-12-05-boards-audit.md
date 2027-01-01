@@ -279,7 +279,7 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
 **A. Ready for the phone week** (it takes seven days, so it goes first)
 - [x] `main` brought into `claude/boards-hub`, so #70 no longer conflicts
 - [x] BUG-210: a preview of a hub that isn't in `hubs.js` can't reach the live database
-- [ ] The phone week's link and a short how-to sent to Sam ([DP-21](../../docs/boards/verify/dp-21/README.md))
+- [x] The phone week's link and a short how-to sent to Sam ([DP-21](../../docs/boards/verify/dp-21/README.md))
 
 **B. What students would notice**
 - [x] A photo or X-ray in a question opens large
@@ -295,9 +295,12 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
 - [x] Review of Systems' page down with the launch, its tests moved onto boards ([the inbox](inbox.md))
 
 **D. The questions** ([QB-26's open list](../../docs/boards/bank/reports/QB-26.md#whats-open-and-who-has-it))
-- [ ] The 37 partly verified facts that questions cite; `PT-4`, `MG-1` and the crown margin line in `b-perio-0179`
+- [x] The 37 partly verified facts that questions cite: each read against every question that cites it (2027-01-01). Every answer rests on the
+  part its source supports, or on another fact that is fully checked (`b-pros-0239` rests on `CDN-31`), so no question changed.
+  `PT-4`'s quotes were already whole, `MG-1` has its quote on the CEJ, and `b-perio-0179` cites `TPR-16` for the crown margin line
 - [ ] The 15 sources that refused to open, and each unit's recheck notes in [NEXT](../../docs/boards/NEXT.md)
-- [ ] Questions tied to a date reworded so they last (HIPAA access time, July 19, 2027)
+- [x] Questions tied to a date reworded so they last (2027-01-01, each passed a fresh read, `verify/launch-hipaa`): `b-prof-0120` and `b-prof-0190` now ask about HIPAA's 30-day extension, which
+  both rules share, and not the first deadline, which changes on July 19, 2027. Every other dated question names its guideline or its dates
 - [ ] The gaps: untested decisions, then FK4, FK5, FK2 and FK10, and more cases. Sam hears the number and the cost first
 
 **E. Safety**

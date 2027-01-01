@@ -1582,7 +1582,7 @@ const items = [
          'Correct. Deep caries can compromise the remaining tooth structure and affect the pulp and periapical tissues.',
          'Bone levels can help guide restorative planning, but bone levels and probing depths alone cannot establish restorability or pulp status.' ],
       cue: 'With deep caries, check both restorability and endodontic status.',
-      refs: [ 'PR-7', 'PR-3', 'PR-4' ],
+      refs: [ 'PR-7', 'PR-3', 'PR-4', 'TPR-16' ],
       fk: 'FK6',
       cog: 3,
       diff: 2,
