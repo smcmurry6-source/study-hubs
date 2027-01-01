@@ -302,7 +302,7 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
   table, **none missing**. Each unit's online recheck notes in [NEXT](../../docs/boards/NEXT.md) are done
 - [ ] 16 sources still refuse a script (302 quotes): seven AAE papers, AHA endocarditis 2021, AAP mucogingival 2018, EFP peri-implant
   2023, endodontic outcomes 2025, the Glossary of Prosthodontic Terms, Japan's thyroid storm guideline, two HHS pages and Statistics
-  Canada. They were recorded from the source when written, and 19 questions rest on them alone (`HPA-25` now also quotes the
+  Canada. Most of their facts are marked verified from an earlier session, and 19 questions rest on them alone (`HPA-25` now also quotes the
   regulation). A person can save a PDF from a browser as `.cache/boards-sources/<source>.local.pdf` and run the check. Doesn't hold the launch
 - [x] Questions tied to a date reworded so they last (2027-01-01, each passed a fresh read, `verify/launch-hipaa`): `b-prof-0120` and `b-prof-0190` now ask about HIPAA's 30-day extension, which
   both rules share, and not the first deadline, which changes on July 19, 2027. Every other dated question names its guideline or its dates
