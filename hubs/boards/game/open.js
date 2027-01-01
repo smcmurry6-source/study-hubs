@@ -155,23 +155,6 @@ at(i, t) { this.go(i); since = w.time - t; }, set low(v) { low = v; }, get beat(
 return api;
 } };
 });
-def("data/help.js", function(module, require){
-'use strict';
-module.exports = [
-['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
-['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: the front germ’s next attack does double.'],
-['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, click the one you mean, or use the left and right arrow keys.'],
-['Answer several right in a row', 'and every hit gets stronger, up to 4 more.'],
-['What you miss comes back', 'a few questions later. Get it right that time for extra energy and a charged instrument.'],
-['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
-['By day, patients come in.', 'Read the box, answer all their questions, then go over them together. $25 for each one right, and $60 more when most of them are.'],
-['Look around your practice.', 'Drag to move. Scroll, pinch or use + and − to come closer or see all the way to the harbor. Click a room to open it. It has the same season and time of day as you do.'],
-['Put things where you like.', 'The button with the plant lists what’s yours. Build has a catalog of 120 more. Pick one up, drag it or click a square, turn it, and put it down.'],
-['Every room can be made better,', 'twice. Build shows what each one does.'],
-['Read the paper.', 'The Harbor Molar is on the waiting-room table, and there’s a new one after every night.'],
-['Say hello.', 'Click anyone you know in the practice, or Mason, the cat. Hire people under Build. Each one helps at night too.'],
-];
-});
 def("data/firstday.js", function(module, require){
 'use strict';
 const FIX = [
@@ -217,7 +200,7 @@ module.exports = { EDGE, crest };
 });
 def("ui/opening.js", function(module, require){
 'use strict';
-const { esc } = require("ui/kit.js"), HELP = require("data/help.js"), { film: FILM, BEATS, SHEET } = require("world/film.js"), queue = require("learn/queue.js"), cases = require("learn/cases.js"), { STEPS, FIX, SAY, ASKS } = require("data/firstday.js"), { ROOM } = require("world/plan.js"), ROOMS = require("data/rooms.js"), { REGULARS } = require("data/town.js"), { unitsOf, REGIONS } = require("data/regions.js"), { EDGE, crest } = require("ui/crest.js");
+const { esc } = require("ui/kit.js"), { film: FILM, BEATS, SHEET } = require("world/film.js"), queue = require("learn/queue.js"), cases = require("learn/cases.js"), { STEPS, FIX, SAY, ASKS } = require("data/firstday.js"), { ROOM } = require("world/plan.js"), ROOMS = require("data/rooms.js"), { REGULARS } = require("data/town.js"), { unitsOf, REGIONS } = require("data/regions.js"), { EDGE, crest } = require("ui/crest.js");
 const SCENES = [...new Set(BEATS.map(b => b.s))], EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
 const titleFrame = `<div id="dp-shade"></div><div class="dp-dusk"></div>
 <div class="dp-brand"><h1 class="dp-name">${crest}<span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav></div>`;
@@ -231,7 +214,7 @@ const CSS = `
 .dp-game .dp-first .dp-go:first-child:is(:hover,:active):after{translate:-5px 0}
 }
 .dp-game #dp-open{position:absolute;inset:0;z-index:5;pointer-events:none}.dp-game #dp-open>*{pointer-events:auto}
-.dp-game.dp-intro #dp-tools{top:13px!important;right:13px!important;left:auto!important;bottom:auto!important}.dp-game.dp-film1 #dp-helpBtn{display:none}
+.dp-game.dp-intro #dp-tools{top:13px!important;right:13px!important;left:auto!important;bottom:auto!important}.dp-game.dp-film1 #dp-gear{display:none}
 .dp-game #dp-open :is(#dp-shade,.dp-dusk){position:absolute;inset:0;pointer-events:none}
 .dp-game #dp-shade{background:#100b25}.dp-game #dp-shade canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 .dp-game .dp-dusk{background:linear-gradient(90deg,#110b27e6,#130d2c80 36%,transparent 69%),linear-gradient(#0f092e69,transparent 30%,transparent 72%,#0d0826d9)}
@@ -333,7 +316,6 @@ module.exports = function opening(g) {
 const { page, save, sync, sound, world: W, engine, day, things } = g, { el, $ } = page, style = document.createElement('style'), box = document.createElement('section');
 buttonFeedback(el);
 style.textContent = CSS; el.append(style); box.id = 'dp-open'; box.setAttribute('aria-label', 'Crown Harbor'); el.insertBefore(box, $('tools'));
-$('how').innerHTML = HELP.map(([b, t]) => `<li><b>${b}</b>${t[0] === ',' ? '' : ' '}${t}</li>`).join('');
 let on = null, film = null, beat = 0, turn = 0, then = null, seen1 = false, hot = null, ready = false;
 const far = () => save.far('open'), mark = n => { if (n > far()) { save.mark('open', n); sync.soon(); } }, wait = (ms, f) => { const n = turn; W.wait(ms).then(() => { if (n === turn && el.isConnected) f(); }); }, any = () => save.fights || save.cases || save.rooms.length || far() > 35, still = W.calm;
 const btn = (id, cls, t) => `<button type="button" class="${cls}" id="dp-${id}">${t}</button>`, tap = (id, f) => { $(id).onclick = e => { e.stopPropagation(); sound.start(); f(); }; };

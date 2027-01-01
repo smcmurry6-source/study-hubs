@@ -23,6 +23,11 @@ test('a real save of every version loads, with everything in it', () => {
   // 4: the server's copy was the same as the device's
   const four = old('v4.json'), f = box(store({ [saves.KEY]: JSON.stringify(four) })); eq([f.data.v, f.data.best, f.data.bought, f.data.put, f.data.met, f.data.last], [saves.V, four.best, four.bought, four.put, four.met, four.last]); same(saves.read(clone(saves.packed(f.data))), f.data);
 });
+test('settings: what they are before anyone has been there, kept, the newest wins, and starting over keeps them', () => {
+  const st = store(), b = box(st); eq([b.mode, b.tips, b.pref('shake', true), b.pref('quick', false)], ['normal', true, true, false]); b.setMode('super'); b.setTips(false); b.setPref('shake', false); b.earn(500);
+  const c = box(st); eq([c.mode, c.tips, c.pref('shake', true), c.money], ['super', false, false, 500]); const other = box(); other.setMode('easy'); eq(saves.merge(c.data, other.data).last.mode.v, 'easy', 'another device, later'); eq(saves.merge(other.data, c.data).last.mode.v, 'easy');
+  c.erase(); eq([c.money, c.mode, c.tips, c.pref('shake', true)], [0, 'super', false, false]);
+});
 test('the server’s copy is written closer, and reads back the same whatever is in it', () => {
   const b = box(); b.shop('crate', 0, 3); b.note({ climb: 1, 'told:gumwood:1:after': 20813, 'told:gumwood:1:before': 1, 'odd name:x y': 3, ':none': 2, 'end:': 4, 'half:x': .5 }); const p = clone(saves.packed(b.data)); same(saves.read(p), b.data); eq(p.best, { 'odd name:x y': 3, ':none': 2 }); eq(p.clinic, b.data.clinic); eq(p.v, saves.V);
   const more = clone(b.data); more.best.climb = 9; const two = saves.merge(saves.read(p), saves.read(more)); eq([two.best.climb, two.best['told:gumwood:1:after']], [9, 20813]);      // the higher of each, as ever

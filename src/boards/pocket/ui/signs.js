@@ -1,0 +1,57 @@
+/* What a stop says, on a board of its own. Down in a region it's that region's, let down on two ropes beside whoever is there: the way down, the camp, the peddler, a stranger, the stalls, and choosing one of your own. By day the waiting room is a tray, and Classmates is a board off the quay.
+   What you win is dealt out as cards, face down and then over, across the whole picture where there's room for that, and on the board where there isn't.
+   Nothing here changes what a sheet says or does. page.sheet() hands each one over as it's made (page.dress), and without desk.js it's the plain sheet. In desk.js. */
+'use strict';
+const { frame } = require('./frame.js');
+const SIGN = '[data-camp],[data-buy],[data-sell],[data-meet],[data-bet],#dp-slotGo,.dp-map', DAY = '[data-call],[data-carry],#dp-paper', TOWN = '.dp-town';
+/* g: { url, region(), calm } */
+module.exports = (page, g) => {
+  let was = '';
+  return p => {
+    const s = p.firstElementChild, loot = s.querySelector('[data-take]'), night = s.querySelector(SIGN), day = s.querySelector(DAY), town = s.querySelector(TOWN); if (!loot && !night && !day && !town) { was = ''; return; }
+    const key = p.getAttribute('aria-label') + !!loot, art = day ? 'menu-tray' : town ? 'sign-papilla' : `sign-${g.region()}`; s.classList.add('dp-sg', day || town ? 'dp-sg-day' : 'dp-sg-night'); if (day) s.classList.add('dp-sg-tray'); if (was === key && !loot) s.classList.add('dp-sg-same'); was = key;
+    if (loot) { s.classList.add('dp-loot'); s.insertAdjacentHTML('afterbegin', '<i class="dp-arena" aria-hidden="true"></i>'); s.querySelectorAll('.dp-big').forEach((b, i, all) => { b.style.setProperty('--i', i); b.style.setProperty('--lean', all.length > 1 ? (i - (all.length - 1) / 2) * 1.3 + 'deg' : '0deg'); }); } else s.querySelectorAll('.dp-big,.dp-slot').forEach((b, i) => b.style.setProperty('--i', Math.min(i, 12)));
+    frame(s, g.url(art + '.webp'));
+  };
+};
+const CARDS = '(min-width:760px) and (min-aspect-ratio:1/1) and (min-height:521px)';
+module.exports.CSS = `
+.dp-game #dp-panel:has(.dp-sg){animation:none;--fpx:1}
+.dp-game .dp-sheet.dp-sg{--pad:calc(var(--sg,2)*13px);--ink:#fff1d6;--soft:#e6cdb0;--plum:#ffd98a;background:none;border:0;border-image:none;outline:0;box-shadow:none;overflow:visible;min-height:0;padding:var(--pad);color:var(--ink);filter:drop-shadow(0 9px 0 rgba(14,6,24,.38))}
+.dp-game .dp-sheet.dp-sg-tray{--pad:calc(var(--sg,2)*9px)}.dp-game .dp-sheet.dp-sg::before,.dp-game .dp-sheet.dp-sg::after{display:none}
+.dp-game .dp-sg .dp-body{padding:8px 12px 10px;scrollbar-color:#e6b98a transparent}.dp-game .dp-sheet.dp-sg:has(>#dp-shut) .dp-body{--bt:8px}.dp-game .dp-sheet.dp-sg:has(>#dp-shut) .dp-body>h2:first-child{background:#3b3f6e;min-height:52px}.dp-game .dp-sg>#dp-shut{z-index:4}.dp-game .dp-sg .dp-foot{padding:10px 12px 8px;border-top:0;background:none}
+.dp-game .dp-sg h2{color:#ffe2a0;text-shadow:0 3px #1c0d26,0 0 18px #ffb93855}.dp-game .dp-sg .dp-money strong{padding:3px 12px 6px;background:#1c0d26;color:#ffd98a;box-shadow:0 0 0 3px #b9812f;font-size:30px}
+.dp-game .dp-sg :is(.dp-lead,.dp-sky,.dp-gloss,.dp-about){color:var(--soft)}.dp-game .dp-sg :is(.dp-gloss,.dp-about,.dp-lead) b{color:#ffd98a}.dp-game .dp-sg .dp-new{background:#1f5a62;color:#fff}.dp-game .dp-sg .dp-new b{color:#10263a}
+.dp-game .dp-sg :is(.dp-big,.dp-slot){--c:#1c0d26;--ink:#2b2350;--soft:#5c5378;--plum:#8c2f4c;position:relative;color:#2b2350;background:linear-gradient(#fff8e6,#f6e2bd);box-shadow:0 0 0 3px #1c0d26,inset 0 -5px #d9b584,inset 0 3px #fff,0 7px 0 3px rgba(14,6,24,.35)}
+.dp-game .dp-sg .dp-big{min-height:82px;padding:7px 13px 11px 7px}.dp-game .dp-sg .dp-big .dp-pic{height:68px;box-shadow:0 0 0 3px #1c0d26,inset 0 0 0 3px #ffffff24}.dp-game .dp-sg .dp-cards3{gap:17px}
+.dp-game .dp-sg .dp-big>.dp-price{padding:5px 11px 8px;background:#ffc14d;color:#2e1a36;font-size:25px;box-shadow:0 0 0 3px #1c0d26,inset 0 3px #ffe9a8,inset 0 -3px #c8802f;rotate:3deg}
+.dp-game .dp-sg .dp-big.dp-poor{background:#cbb9a6;box-shadow:0 0 0 3px #1c0d26,inset 0 -5px #a8937f}.dp-game .dp-sg .dp-big.dp-poor>.dp-price{background:#94806f;color:#2b1d30;box-shadow:0 0 0 3px #1c0d26}.dp-game .dp-sg .dp-big.dp-built{background:#cdeedd;box-shadow:0 0 0 3px #1c0d26,inset 0 -5px #7cc4a6}.dp-game .dp-sg .dp-built>.dp-price{background:#2f9c7e;color:#fff;box-shadow:0 0 0 3px #1c0d26}
+.dp-game .dp-sg .dp-slot[aria-pressed=true]{background:#ffe9a8;outline:0;box-shadow:0 0 0 3px #1c0d26,0 0 0 7px #ffb938,0 0 0 10px #1c0d26}
+@media(hover:hover){.dp-game .dp-sg button.dp-big:not(:disabled):hover,.dp-game .dp-sg button.dp-slot:hover{background:#fff;filter:brightness(1.07)}.dp-game .dp-sg button.dp-big:not(:disabled):hover .dp-ico{transform:none}}.dp-game .dp-sg :is(.dp-big,.dp-slot):focus-visible{outline:4px solid #ffb938;outline-offset:3px}
+.dp-game .dp-sg .dp-foot .dp-plain,.dp-game .dp-sg .dp-inline .dp-plain,.dp-game .dp-sg .dp-town>.dp-plain{width:100%;min-height:46px;padding:6px 16px 10px;background:#4b2f4f;color:#ffe9cf;font:400 24px/1 var(--pix);text-decoration:none;box-shadow:0 0 0 3px #1c0d26,inset 0 3px #ffffff24,inset 0 -4px #0004}@media(hover:hover){.dp-game .dp-sg .dp-foot .dp-plain:hover,.dp-game .dp-sg .dp-inline .dp-plain:hover{background:#6a4470;color:#fff}}
+.dp-game .dp-sg-tray :is(.dp-foot,.dp-inline) .dp-plain{background:#252b55}
+.dp-game .dp-sg .dp-map{box-shadow:0 0 0 3px #1c0d26,0 0 0 6px #ffffff1c}.dp-game .dp-sg .dp-foot .dp-about{min-height:42px}
+/* let down on its ropes */
+@keyframes sg-down{0%{transform:translateY(-108vh)}58%{transform:translateY(14px) rotate(-.8deg)}78%{transform:translateY(-7px) rotate(.5deg)}100%{transform:none}}@keyframes sg-up{0%{transform:translateY(40px);opacity:0}60%{transform:translateY(-5px);opacity:1}}@keyframes sg-in{0%{transform:translateX(26px);opacity:0}}
+.dp-game .dp-sg:not(.dp-sg-same){animation:sg-up .34s cubic-bezier(.2,1,.4,1)}.dp-game .dp-sg:not(.dp-sg-same) .dp-big{animation:sg-in .26s calc(.16s + var(--i,0)*.06s) backwards}
+@media(min-aspect-ratio:1/1) and (min-height:521px){.dp-game .dp-sg-night:not(.dp-loot,.dp-sg-same){transform-origin:50% -60vh;animation:sg-down .62s cubic-bezier(.3,.7,.4,1)}.dp-game .dp-sg-night:not(.dp-loot)::before,.dp-game .dp-sg-night:not(.dp-loot)::after{display:block;content:"";top:auto;bottom:calc(100% - 15px);width:10px;height:100vh;background:repeating-linear-gradient(155deg,#c99a62 0 6px,#8c5f3c 6px 9px,#e6bf85 9px 12px);box-shadow:0 0 0 2px #1c0d26;z-index:-2}.dp-game .dp-sg-night:not(.dp-loot)::before{left:15%}.dp-game .dp-sg-night:not(.dp-loot)::after{right:15%}}
+/* who's waiting: a photograph, what hurts, and how many questions it is */
+.dp-game .dp-sg .dp-someone{grid-template-columns:78px minmax(0,1fr) auto;padding:9px 13px 13px 10px}.dp-game .dp-sg .dp-someone .dp-pic.dp-room{height:76px;rotate:-3deg;border:5px solid #fff;border-bottom-width:11px;box-shadow:0 0 0 2px #1c0d26,3px 5px 0 1px rgba(20,8,28,.3)}.dp-game .dp-sg .dp-someone:nth-child(2n) .dp-pic.dp-room{rotate:2.5deg}.dp-game .dp-sg .dp-someone .dp-n{padding:6px 9px 8px;border:3px solid #2f9c7e;color:#1b7a62;rotate:4deg}
+/* dealt */
+@keyframes sg-deal{0%{transform:translateY(46vh) rotate(16deg)}34%{transform:rotate(var(--lean)) scaleX(1)}56%{transform:rotate(var(--lean)) scaleX(0)}80%{transform:rotate(var(--lean)) scaleX(1.05)}100%{transform:rotate(var(--lean))}}@keyframes sg-back{0%,55.9%{opacity:1}56%,100%{opacity:0}}@keyframes sg-slam{0%{transform:scale(1.7);opacity:0}60%{transform:scale(.96);opacity:1}}@keyframes sg-dark{0%{opacity:0}}@keyframes sg-shine{0%,72%{translate:-130% 0}100%{translate:130% 0}}
+.dp-game .dp-loot>.dp-arena{display:none;position:absolute;inset:0;pointer-events:none;z-index:-3}
+@media${CARDS}{
+.dp-game #dp-panel:has(.dp-loot){inset:0;width:auto;max-height:none!important;justify-content:stretch}.dp-game .dp-sheet.dp-loot{flex:1;min-height:0;justify-content:center;padding:70px 3vw 26px;filter:none;animation:none}.dp-game .dp-loot>.dp-frame{display:none}
+.dp-game .dp-loot>.dp-arena{display:block;background:radial-gradient(90% 74% at 50% 52%,rgba(20,8,34,.5),rgba(12,4,24,.86));animation:sg-dark .3s}
+.dp-game .dp-loot .dp-body{overflow:visible;display:grid;justify-items:center;padding:0 24px;min-height:0}.dp-game .dp-loot h2{font-size:clamp(50px,5.2vw,88px);text-align:center;text-shadow:0 4px #8c2f4c,0 8px #1c0d26;animation:sg-slam .34s backwards}.dp-game .dp-loot .dp-new{max-width:620px;margin-top:12px}
+.dp-game .dp-loot .dp-cards3{display:flex;justify-content:center;gap:clamp(16px,2.2vw,44px);margin:clamp(18px,4vh,46px) 0 0}
+.dp-game .dp-sg.dp-loot .dp-big{display:flex;flex-direction:column;gap:0;width:clamp(166px,17.5vw,300px);min-height:clamp(292px,44vh,470px);padding:12px 12px 18px;text-align:center;background:linear-gradient(#fffaf0,#f8e6c4);box-shadow:0 0 0 4px #1c0d26,inset 0 0 0 5px var(--f2,#a84664),inset 0 0 0 8px #ffffff80,0 14px 0 4px rgba(8,2,18,.45);transform:rotate(var(--lean));animation:sg-deal .74s calc(.12s + var(--i)*.13s) cubic-bezier(.3,.8,.4,1) backwards}
+.dp-game .dp-sg.dp-loot .dp-big::after{content:"";position:absolute;z-index:3;inset:0;opacity:0;pointer-events:none;background:radial-gradient(circle,#ffd98a 0 9px,#1c0d26 9px 12px,transparent 12px),repeating-conic-gradient(#7a2f57 0 25%,#5c2149 0 50%) 0 0/28px 28px;box-shadow:inset 0 0 0 5px #ffd98a,inset 0 0 0 10px #3a1638;animation:sg-back .74s calc(.12s + var(--i)*.13s) backwards}
+.dp-game .dp-sg.dp-loot .dp-big .dp-pic{position:relative;flex:none;width:100%;height:clamp(140px,23vh,270px);overflow:hidden}.dp-game .dp-sg.dp-loot .dp-big .dp-pic::after{content:"";position:absolute;inset:0;background:linear-gradient(112deg,transparent 42%,#ffffff59 50%,transparent 58%);animation:sg-shine 4.2s calc(1s + var(--i)*.3s) infinite}.dp-game .dp-loot .dp-big .dp-ico{zoom:2}
+.dp-game .dp-loot .dp-big b{margin-top:14px;font-size:clamp(25px,2.1vw,38px);line-height:1}.dp-game .dp-loot .dp-big span{margin-top:7px;font-size:clamp(15px,1.15vw,20px);line-height:1.32}.dp-game .dp-loot .dp-big>.dp-e{position:absolute;z-index:2;left:-13px;top:-13px;width:48px;height:48px;font-size:38px;line-height:45px;box-shadow:0 0 0 4px #1c0d26,inset 0 4px #fff0b8,inset 0 -5px #c8802f}.dp-game .dp-loot .dp-big>.dp-rare{position:absolute;z-index:2;right:7px;top:-12px;font-size:23px;rotate:5deg;box-shadow:0 0 0 3px #1c0d26}
+.dp-game .dp-loot .dp-gloss{margin-top:24px;max-width:760px;text-align:center;font-size:15px}.dp-game .dp-loot .dp-foot{display:flex;justify-content:center;align-items:center;gap:20px;margin-top:10px}.dp-game .dp-sg.dp-loot .dp-foot .dp-plain{width:auto;min-width:210px}}
+@media(min-height:1000px) and (min-width:1600px){.dp-game #dp-panel:has(.dp-sg){--fpx:1.5}.dp-game #dp-panel:has(.dp-sg .dp-map){--fpx:1}.dp-game .dp-loot .dp-big .dp-ico{zoom:3}}
+@media(max-aspect-ratio:1/1){.dp-game .dp-sg .dp-body{padding:4px 7px 8px}.dp-game .dp-sg .dp-foot{padding:8px 7px 4px}.dp-game .dp-sg h2{font-size:31px}.dp-game .dp-sg .dp-big{min-height:70px;padding:6px 10px 10px 6px}.dp-game .dp-sg .dp-big .dp-pic{height:58px}.dp-game #dp-panel:has(.dp-sg){left:5px;right:5px;bottom:5px}}
+@media(max-height:520px){.dp-game .dp-sg .dp-body{padding:2px 8px 6px}.dp-game .dp-sg .dp-foot{padding:6px 8px 2px}.dp-game .dp-sheet.dp-sg{--pad:calc(var(--sg,2)*11px)}}
+@media(prefers-reduced-motion:reduce){.dp-game .dp-sg,.dp-game .dp-sg *,.dp-game .dp-sg *::after{animation:none!important}}
+`;

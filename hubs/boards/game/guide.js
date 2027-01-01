@@ -33,7 +33,7 @@ const TIPS=[
 {id:'health',at:at('question'),until:3,when:c=>c.S&&c.S.turn>1,show:[
 ['.dp-plate.dp-me .dp-bar','Timmy’s health','If it runs out, the night’s over and he goes home for a nap. You keep everything you earned.'],
 ['.dp-plate.dp-foe .dp-bar','And the germ’s','Empty this one and you’ve won the fight.'],
-['#dp-helpBtn','It’s all in here','The guide has everything you’ve been shown so far. You can turn these tips off in it, too.']]},
+['#dp-gear','It’s all in here','How to play has everything you’ve been shown so far. Settings can turn these tips off, and make the game easier or harder.']]},
 {id:'exposed',at:at('play'),until:12,when:c=>c.sees('.dp-me .dp-chip.dp-r'),show:[['.dp-me .dp-chip.dp-r','Exposed','You were sure, and it wasn’t that one. The front germ’s next attack does double, so this is a good turn for Block.']]},
 {id:'charged',at:at('play'),until:12,when:c=>c.S&&c.S.charged,show:[['.dp-card.dp-hot','Charged','The next instrument you use does double: damage, Block or healing. Spend it on a big one.']]},
 {id:'tartar',at:at('play'),until:12,when:c=>c.sees('.dp-foe .dp-chip.dp-t'),show:[['.dp-foe .dp-chip.dp-t','Tartar','A germ’s armor. Your hits have to chip it away before they reach its health. Scaling instruments are good at it.']]},
@@ -84,20 +84,22 @@ const TIPS=[
 ['#dp-panel .dp-case','The patient box','Read this first. It stays with you while you answer.'],
 ['#dp-first','Then the questions','You answer all of them before you hear how you did, the same as on the exam. Then you go over them together.']]},
 {id:'room',at:at('rooms'),lesson:'room',show:[
-['#dp-panel .dp-cards3','Build a room','Your pay buys rooms, and every room helps: most of them help Timmy at night. Each can be made better twice.'],
-['.dp-tabs','More than rooms','Decorations and people to hire are in here too.']]},
-{id:'decor',at:at('decor'),lesson:'decor',show:[['.dp-goods','Make it yours','Buy something, then drag it where you want it. For wallpaper and floors, pick the rooms. It’s only for looks.']]},
-{id:'staff',at:at('people'),lesson:'staff',show:[['#dp-panel .dp-cards3','People who’d like to work here','You hire each of them once. They stay for good, and every one of them helps at night.']]},
-{id:'fund',at:at('fund'),show:[['#dp-panel .dp-cards3','The harbor fund','Your practice is doing well, so now you can fix up the town. What you pay for goes up outside for good.']]},
+['.dk-sheet','Build a room','Click a room on the plan to see what it does and what it costs. Most of them help Timmy at night, and each can be made better twice.'],
+['.dk-side .dk-act','Then pay for it here','Nothing is bought until you click this. Changed your mind? You can give back the last thing you bought.'],
+['.dk-tabs','More than rooms','Decorations and people to hire are in here too.']]},
+{id:'decor',at:at('decor'),lesson:'decor',show:[['.dk-goods','Make it yours','Click something to see it up close. Buy it, then drag it where you want it. For wallpaper and floors, pick the rooms. It’s only for looks.']]},
+{id:'staff',at:at('people'),lesson:'staff',show:[['.dk-crew .dk-rail','People who’d like to work here','You hire each of them once. They stay for good, and every one of them helps at night.']]},
+{id:'fund',at:at('fund'),show:[['.dk-town','The harbor fund','Your practice is doing well, so now you can fix up the town. What you pay for goes up outside for good.']]},
 {id:'place',at:at('place'),show:[['#dp-place','Arranging your things','Pick one up, then drag it or click a square. You can turn it, put it down or put it away in the box. Nothing is ever lost.']]},
-{id:'library',at:at('library'),show:[['.dp-shelves','Read before you go','Read a section of your notes here, and right answers in that subject pay more tonight.']]},
+{id:'library',at:at('library'),show:[['.dk-case0','Read before you go','Read a section of your notes here, and right answers in that subject pay more tonight.']]},
 {id:'board',at:at('board'),lesson:'board',show:[
-['.dp-cork','Jobs','There’s no hurry about any of them. Come back here to collect, and swap one a day if you don’t like it.'],
-['.dp-tabs','Milestones and the almanac','The long goals, and everything you’ve met and found so far.']]},
+['.dk-jobs','Jobs','There’s no hurry about any of them. Come back here to collect, and swap one a day if you don’t like it.'],
+['.dk-tabs','Milestones and the almanac','The long goals, and everything you’ve met and found so far.']]},
 {id:'town',at:at('class'),when:c=>c.sees('#dp-round'),show:[
 ['#dp-round','The weekly challenge','The same questions for everybody, once a week. Your first answer to each one is the one that counts.'],
 ['#dp-giant','The class boss','One huge germ for the whole class. Every right answer anywhere in the INBDE Hub wears it down.'],
 ['#dp-doors','Go and see','Walk through a classmate’s practice and leave something nice on the doorstep.']]},
+{id:'hard',at:at('home'),calm:1,when:c=>c.nights>1,show:[['#dp-gear','Easier or harder?','Settings has four difficulties. Harder means more questions a night and less money. Change it whenever you like.']]},
 ];
 const HELP={
 streak:['In a row','Right answers in a row. Every hit does this much more, up to 4. A miss starts it over.'],
@@ -110,7 +112,7 @@ foe:['The germ’s health','Tartar has to go before hits reach it.'],
 about:['About this germ','Its habit, and its moves in order.'],
 money:['Your money','Spend it under Build.'],
 cost:['What it costs','The energy it takes to use this.'],
-bagBtn:['Your bag','What Timmy’s carrying tonight.'],mute:['Sound','On or off. How loud is in the guide.'],helpBtn:['The guide','How everything works, and the settings.'],exit:['Leave the game','It’s all saved. You carry on from here.'],
+bagBtn:['Your bag','What Timmy’s carrying tonight.'],mute:['Sound','On or off. How loud is in Settings.'],gear:['Settings','How hard it is, sound, tips, and how to play.'],exit:['Leave the game','It’s all saved. You carry on from here.'],
 'look-closer':['Closer','Or scroll, pinch or press +'],'look-further':['Further away','Or scroll, pinch or press −'],'look-pot':['Move your things','Everything you own, and where it is.'],'look-house':['Back to how it was','The whole practice, or press 0'],
 };
 const seen=id=>s=>s.has('seen:' + id),room=id=>s=>!!s.levels[id],won=r=>s=>s.far('story:' + r)>0;
@@ -140,6 +142,7 @@ const TOPICS=[
 ['The fair’s stalls','A small bet with tonight’s money, once at each stop, with the odds printed on it.',won('fair')],
 ]],
 ['Before you go',[
+['Easier or harder','Settings has four difficulties. On Easy germs give up sooner and everything pays more. On Super hard you see the most questions, for the least money. A night that’s started keeps the one it began with.'],
 ['Where to go','Finish a place’s three nights and others open. A finished place can be visited again for practice and money.',s=>s.far('story:gumwood')>2],
 ['Moods','Every visit to a healed place has a twist. It’s on the patient’s page before you go.',seen('mood')],
 ['Kits','Another bag to start with, and a rule of its own. Finishing places finds more of them.',seen('kit')],
@@ -170,14 +173,15 @@ def("ui/coach.js",function(module,require){
 'use strict';
 const{esc}=require("ui/kit.js"),{place}=require("ui/spot.js"),WORDS=require("data/words.js"),{TIPS,HELP,TOPICS}=require("data/guide.js");
 const KEY='boards-pocket-tips',LULL=350,PAD=6;
-const read=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},write=(k,v)=>{try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(e){}};
-module.exports=function guide({page,save,sync,sound,world,phase,night,fight}){
+module.exports=function guide({store,page,save,sync,sound,world,phase,night,fight}){
+const read=k=>{try{return store.getItem(k);}catch(e){return null;}},write=(k,v)=>{try{if(v===null)store.removeItem(k);else store.setItem(k,v);}catch(e){}};
 const{el,$,all}=page,fresh=new Set();
-let on=read(KEY)!=='0',again=new Set((read(KEY + '-again')||'').split(' ').filter(Boolean)),timer=0,rested=-1,told=false,up=null,last='',raf=0,spoke=[];
+let again=new Set((read(KEY + '-again')||'').split(' ').filter(Boolean)),timer=0,rested=-1,told=false,up=null,last='',raf=0,spoke=[];
 if(!document.getElementById('dp-guide-css')){const s=document.createElement('style');s.id='dp-guide-css';s.textContent=CSS;document.head.append(s);}
 el.insertAdjacentHTML('beforeend',`<dialog id="dp-coach" aria-labelledby="dp-coachH" aria-describedby="dp-coachText"><div class="dp-dim"></div><div class="dp-rings" aria-hidden="true"></div>
 <div class="dp-coached"><img alt=""><div aria-live="polite"><h2 id="dp-coachH"></h2><p id="dp-coachText"></p></div><div class="dp-steps"><span id="dp-coachN"></span><button type="button" class="dp-plain" id="dp-coachSkip">Skip</button><button type="button" class="dp-go" id="dp-coachOn"></button></div><i class="dp-nib" aria-hidden="true"></i></div></dialog>
 <div id="dp-what" role="tooltip" hidden></div>`);
+const on=()=>save.tips&&read(KEY)!=='0';
 const box=$('coach'),card=box.querySelector('.dp-coached'),rings=box.querySelector('.dp-rings'),dim=box.querySelector('.dp-dim'),nib=box.querySelector('.dp-nib');
 function rect(x){
 if(!x.getClientRects().length||getComputedStyle(x).visibility==='hidden')return null;const r=x.getBoundingClientRect();let a={l:r.left,t:r.top,r:r.right,b:r.bottom};
@@ -203,7 +207,7 @@ const moving=()=>el.getAnimations({subtree:true}).some(a=>{const x=a.effect,t=x&
 const ready=()=>!document.hidden&&!document.querySelector('.dpl,.dpw,.sh-name-dlg')&&!el.querySelector('dialog[open],.dp-pays')&&$('shield').hidden&&!page.speaking&&($('panel').hidden||$('panel').style.pointerEvents!=='none'&&!$('panel').inert)&&!moving();
 function at(p){last=p;told=false;hush();look();}
 function look(){
-clearInterval(timer);if(!on||up)return;const p=last;let calm=0;
+clearInterval(timer);if(!on()||up)return;const p=last;let calm=0;
 if(!TIPS.some((t,i)=>t.at.includes(p)&&due(t,i)))return;
 timer=setInterval(()=>{
 if(!el.isConnected||phase()!==p||up)return clearInterval(timer);if(!ready()){calm=0;return;}if(++calm<3)return;clearInterval(timer);
@@ -268,16 +272,10 @@ all('#dp-tools button[title],#dp-look button[title]').forEach(b=>b.removeAttribu
 all('#dp-hud .dp-chip').forEach(x=>{if(x.dataset.says!==undefined)return;x.dataset.says=x.title||'';x.removeAttribute('title');const m=means(x);x.tabIndex=0;x.setAttribute('role','img');if(m)x.setAttribute('aria-label',`${x.matches('.dp-set')?x.getAttribute('aria-label'):x.textContent}. ${m[1]}`);});
 }
 const seen=new MutationObserver(()=>{if(over&&!over.isConnected)hush();plain();});for(const k of['myChips','foeChips'])seen.observe($(k),{childList:true});seen.observe($('tools'),{attributes:true,attributeFilter:['title'],subtree:true});plain();
-function book(){
-const open=new Set(all('#dp-how details[open]').map(d=>d.dataset.topic));
-$('how').innerHTML=TOPICS.map(([part,l])=>{const met=l.filter(t=>!t[2]||t[2](save)),rest=l.length - met.length;return `<li class="dp-part"><h3>${part}</h3>${met.map(([h,t])=>`<details data-topic="${esc(h)}" ${open.has(h)?'open':''}><summary>${esc(h)}</summary><p>${esc(t)}</p></details>`).join('')}${rest?`<p class="dp-later">${rest===1?'One more page':rest + ' more pages'} once you find ${rest===1?'it':'them'}.</p>`:''}</li>`;}).join('');
-if($('tips'))return;$('help').querySelector('h2').textContent='The guide';
-$('simple').closest('label').className='dp-tick';$('simple').closest('label').insertAdjacentHTML('beforebegin','<label class="dp-tick"><input id="dp-tips" type="checkbox"> Show me how new things work</label>');$('simple').closest('label').insertAdjacentHTML('afterend','<button type="button" class="dp-plain" id="dp-tipsAgain">Show me the tips again</button>');
-$('tips').checked=on;$('tips').onchange=()=>{on=$('tips').checked;write(KEY,on?null:'0');if(on){told=false;}};
-$('tipsAgain').onclick=()=>{again=new Set(TIPS.map(t=>t.id));write(KEY + '-again',[...again].join(' '));on=$('tips').checked=true;write(KEY,null);told=false;rested=-1;$('tipsAgain').textContent='You’ll see each one again as it comes up';$('tipsAgain').disabled=true;};
-$('help').addEventListener('close',()=>{if(!told)look();});
-}
-return{at,book,lesson(id){if(!on||!TIPS.some(t=>t.lesson===id))return false;fresh.add(id);return true;},get on(){return on;},get now(){return up&&up.t.id;},TIPS};
+const book=()=>TOPICS.map(([part,l])=>{const met=l.filter(t=>!t[2]||t[2](save)),rest=l.length - met.length;return `<li class="dp-part"><h3>${part}</h3>${met.map(([h,t])=>`<details data-topic="${esc(h)}"><summary>${esc(h)}</summary><p>${esc(t)}</p></details>`).join('')}${rest?`<p class="dp-later">${rest===1?'One more page':rest + ' more pages'} once you find ${rest===1?'it':'them'}.</p>`:''}</li>`;}).join('');
+const turn=v=>{save.setTips(v);write(KEY,null);if(v){if(!up)told=false;look();}else clearInterval(timer);};
+const replay=()=>{again=new Set(TIPS.map(t=>t.id));write(KEY + '-again',[...again].join(' '));rested=-1;turn(true);};
+return{at,book,turn,again:replay,lesson(id){if(!on()||!TIPS.some(t=>t.lesson===id))return false;fresh.add(id);return true;},get on(){return on();},get now(){return up&&up.t.id;},TIPS};
 };
 const CSS=`
 .dp-game dialog#dp-coach{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;box-shadow:none;filter:none;overflow:hidden;animation:none} 
@@ -297,10 +295,8 @@ const CSS=`
 .dp-game #dp-what[hidden]{display:none}.dp-game #dp-what b{display:block;font:400 22px/1 var(--pix);color:#ffd36b}.dp-game #dp-what p{margin:4px 0 0}.dp-game #dp-what em{font-style:normal;color:#ffd36b}
 .dp-game :is(#dp-hud .dp-chip,#dp-hud .dp-bar,#dp-intent){pointer-events:auto;cursor:help}.dp-game #dp-hud .dp-chip:focus-visible{outline:3px solid #fff;outline-offset:1px}
 .dp-game #dp-hand .dp-card,.dp-game .dp-tag,.dp-game #dp-tools button,.dp-game #dp-look button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.dp-game #dp-help #dp-how{gap:0;margin:10px 0 0}.dp-game #dp-how .dp-part h3{margin:16px 0 4px}.dp-game #dp-how details{border-bottom:2px solid var(--line)}.dp-game #dp-how summary{display:flex;align-items:center;min-height:44px;gap:9px;cursor:pointer;font-weight:800;font-size:16px;list-style:none}.dp-game #dp-how summary::-webkit-details-marker{display:none}
+.dp-game #dp-how .dp-part h3{margin:16px 0 4px}.dp-game #dp-how .dp-part:first-child h3{margin-top:0}.dp-game #dp-how details{border-bottom:2px solid var(--line)}.dp-game #dp-how summary{display:flex;align-items:center;min-height:44px;gap:9px;cursor:pointer;font-weight:800;font-size:16px;list-style:none}.dp-game #dp-how summary::-webkit-details-marker{display:none}
 .dp-game #dp-how summary::before{content:"+";flex:0 0 18px;font:400 26px/1 var(--pix);color:var(--teal);text-align:center}.dp-game #dp-how [open] summary::before{content:"−"}.dp-game #dp-how summary:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}.dp-game #dp-how details p{margin:0 0 12px 27px;font-size:15.5px;line-height:1.42}.dp-game #dp-how .dp-later{margin:9px 0 0 27px;font-size:14.5px;color:var(--soft)}
-.dp-game #dp-help .dp-tick{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}.dp-game #dp-help .dp-tick input{flex:0 0 20px;height:20px;margin:0;accent-color:var(--teal)}
-.dp-game #dp-help #dp-tipsAgain{margin:4px 3px;min-height:44px;padding:5px 16px 8px;font-size:22px}
 @media(max-width:420px){.dp-game .dp-coached{padding:12px 12px 11px;gap:3px 11px}.dp-game .dp-coached>img{width:46px;height:38px}.dp-game .dp-coached h2{font-size:26px}.dp-game .dp-coached p{font-size:15.5px}}
 @media(max-height:500px){.dp-game .dp-coached{width:min(470px,calc(100vw - 20px));padding:9px 12px}.dp-game .dp-steps{margin-top:5px}.dp-game .dp-coached p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.dp-game #dp-coach .dp-rings i,.dp-game .dp-came{animation:none}}

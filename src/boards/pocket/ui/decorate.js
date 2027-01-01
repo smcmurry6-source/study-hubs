@@ -1,36 +1,63 @@
-/* The catalog: ten sets of things to put in the practice, each with a wallpaper and a floor. None of it helps by night; it's for looks.
+/* Build's second side: the mail-order catalog, open on the desk. Ten sets of things to put in the practice, each with a wallpaper and a floor, a page to a set. None of it helps by night; it's for looks, so whatever's picked is shown where it would live: in front of its own set's wallpaper, on its floor.
      sets: game/decor.json's, or null while it's on its way (lost: it isn't coming). o: { save, still(name), text, at (which set is open), last (the thing to go back to), to (Build's sides: tabs.js), onSet(set), onBuy(set, id, part), onBack }
    part is 'things', 'paper' or 'floor' */
 'use strict';
-const { esc } = require('./kit.js'), { tabs, wire } = require('./tabs.js');
+const { esc } = require('./kit.js'), { scene, button, dollars, HUES, flip } = require('./scene.js'), { build, wire, slide } = require('./tabs.js');
 const CSS = `
-.dp-game #dp-setName{margin:18px 0 0;outline:0}
-.dp-game #dp-catalog svg{height:30px}@media(max-width:680px),(max-height:500px){.dp-game #dp-setName{margin-top:10px}}
-.dp-game .dp-goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin:12px 3px 8px}
-.dp-game .dp-goods button{display:grid;align-content:start;justify-items:center;gap:2px;padding:6px 6px 9px;border:0;background:#fffaf0;color:var(--ink);text-align:center;cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
-@media(hover:hover){.dp-game .dp-goods button:not(:disabled):hover{--c:var(--dark);background:#fff}}
-.dp-game .dp-goods :disabled{cursor:default}.dp-game .dp-goods .dp-got{--c:var(--teal);background:#d8f5e4}
-.dp-game .dp-shot{width:100%;height:92px;margin-bottom:5px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#8f6f74 0 62%,#6e4d56 62%);box-shadow:inset 0 0 0 3px rgba(255,225,170,.28)}
-.dp-game .dp-shot img{zoom:2;image-rendering:pixelated;display:block}.dp-game .dp-shot:is(.dp-paper,.dp-floor) img{zoom:1;width:100%;height:92px;object-fit:cover}.dp-game .dp-shot.dp-floor img{object-fit:contain}
-.dp-game .dp-goods b{font:400 22px/1 var(--pix);color:var(--plum)}.dp-game .dp-goods small{font:700 14px/1.2 var(--read);color:var(--soft)}.dp-game .dp-goods em{font:400 26px/1 var(--pix);color:var(--teal)}.dp-game .dp-goods .dp-poor em{color:#80604f}
+.dp-game .dk-book{position:absolute;inset:4px 4px 8px;display:grid;grid-template-columns:auto minmax(0,1fr);filter:drop-shadow(0 14px 0 rgba(16,5,24,.42))}
+.dp-game .dk-sets{display:flex;flex-direction:column;justify-content:center;gap:5px;z-index:2;margin-right:-3px}
+.dp-game .dk-sets button{--c:#1c0d26;position:relative;min-height:44px;flex:0 1 50px;padding:2px 13px 5px 14px;text-align:right;background:var(--h);color:#fff8e6;font:400 21px/1 var(--pix);box-shadow:-3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c),inset 0 3px #ffffff3d,inset -12px 0 12px -8px #0006;text-shadow:0 2px #0007;cursor:pointer}
+.dp-game .dk-sets button small{margin-left:8px;font:800 12px/1 var(--read);opacity:.9}
+.dp-game .dk-sets [aria-pressed=true]{z-index:3;background:#fff7e4;color:#2e1a36;text-shadow:none;box-shadow:-3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c),inset 9px 0 var(--h)}
+@media(hover:hover){.dp-game .dk-sets button:not([aria-pressed=true]):hover{filter:brightness(1.2)}}
+.dp-game .dk-leaf{position:relative;min-width:0;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);padding:16px 20px 14px 24px;color:#2e1a36;background:linear-gradient(90deg,#d9c19c,#fff3da 26px,#fff8e8 50%,#fff1d4);box-shadow:0 0 0 3px #1c0d26,7px 4px 0 0 #ead3a8,7px 4px 0 3px #1c0d26,13px 8px 0 0 #dcc193,13px 8px 0 3px #1c0d26;transform-origin:0 50%}
+.dp-game .dk-leafh{display:flex;align-items:baseline;gap:14px;margin-bottom:11px;border-bottom:5px solid var(--h,#b2303f)}
+.dp-game .dp-sheet .dk-leafh h3{margin:0;outline:0;font:400 44px/1 var(--pix);color:var(--h,#8c2f4c)}.dp-game .dk-leafh span{margin-left:auto;font:400 22px/1 var(--pix);color:#6d4a62}
+.dp-game .dk-goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));grid-auto-rows:minmax(128px,1fr);gap:13px;overflow:auto;padding:4px 6px 6px 4px;scrollbar-width:thin;scrollbar-color:#b98a7a transparent}
+.dp-game .dk-goods button{--c:#cfae7f;position:relative;min-width:0;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:0 0 6px;border:0;background:#fffdf6;color:#2e1a36;text-align:center;cursor:pointer;box-shadow:0 0 0 3px var(--c)}
+.dp-game .dk-goods i{position:relative;min-height:70px;overflow:hidden;background:radial-gradient(circle at 50% 46%,#fff4d8,#f1d6a5);box-shadow:inset 0 -14px #dcb884}
+.dp-game .dk-goods img{position:absolute;left:50%;bottom:7px;translate:-50% 0;zoom:2;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(70,30,40,.3));transition:translate .14s}
+.dp-game .dk-goods :is(.dk-paper,.dk-floor) img{inset:0;translate:none;zoom:1;width:100%;height:100%;object-fit:cover;filter:none}
+.dp-game .dk-goods .dk-floor img{opacity:0}
+.dp-game .dk-goods b{display:block;padding:5px 3px 0;font:400 20px/1 var(--pix)}.dp-game .dk-goods em{font:400 20px/1 var(--pix);color:#12695a}.dp-game .dk-goods .dp-poor em{color:#8b6b5a}
+.dp-game .dk-goods .dp-got{--c:#2f9c7e}.dp-game .dk-goods .dp-got em{color:#2f9c7e}
+.dp-game .dk-goods u{position:absolute;z-index:1;right:4px;top:5px;padding:2px 7px 4px;border:3px solid #c23b45;color:#c23b45;background:#fffdf6e0;font:400 19px/1 var(--pix);text-decoration:none;rotate:7deg}
+.dp-game .dk-goods [aria-pressed=true]{--c:#1c0d26;background:#ffe9a8;outline:4px solid #ffb938;outline-offset:3px}
+@media(hover:hover){.dp-game .dk-goods button:hover{--c:#1c0d26}.dp-game .dk-goods button:hover img{translate:-50% -4px}.dp-game .dk-goods button:is(.dk-paper,.dk-floor):hover img{translate:none}}
+.dp-game .dk-room{position:absolute;inset:0;overflow:hidden;background:#6e4d56}
+.dp-game .dk-room s{position:absolute;left:0;right:0;background-repeat:repeat;image-rendering:pixelated}.dp-game .dk-room .dk-wall{top:0;bottom:34%;box-shadow:inset 0 -9px #6b3b44,inset 0 -12px #2a1528,inset 0 20px 30px -14px #0006}.dp-game .dk-room .dk-deck{bottom:0;height:34%;box-shadow:inset 0 9px 16px -6px #0007}
+.dp-game .dk-room img{position:absolute;left:50%;bottom:13%;translate:-50% 0;image-rendering:pixelated;filter:drop-shadow(0 6px 0 rgba(26,10,30,.4));transform-origin:50% 100%;animation:dk-plop .36s cubic-bezier(.3,1.4,.5,1)}.dp-game .dk-room .dk-hung{bottom:46%}@keyframes dk-plop{0%{transform:translateY(-46px) scale(.92,1.1)}55%{transform:scale(1.07,.9)}}
+.dp-game .dk-wait{align-self:center;justify-self:center;font:400 28px/1.2 var(--pix);color:#6d4a62;text-align:center}
+@media(max-aspect-ratio:1/1){.dp-game .dk-book{grid-template:auto minmax(0,1fr)/minmax(0,1fr);inset:2px 2px 6px}.dp-game .dk-sets{flex-direction:row;justify-content:flex-start;overflow-x:auto;gap:7px;margin:0 0 -3px;padding:5px 5px 3px;scrollbar-width:none}.dp-game .dk-sets button{flex:none;min-height:44px;font-size:20px;padding:2px 11px 5px;box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),inset 0 3px #ffffff3d}.dp-game .dk-sets [aria-pressed=true]{box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),inset 0 8px var(--h)}.dp-game .dk-sets small{display:none}
+  .dp-game .dk-leaf{padding:8px 9px;box-shadow:0 0 0 3px #1c0d26}.dp-game .dp-sheet .dk-leafh h3{font-size:30px}.dp-game .dk-leafh{margin-bottom:7px}.dp-game .dk-goods{grid-template-columns:repeat(auto-fill,minmax(98px,1fr));grid-auto-rows:118px;gap:11px}.dp-game .dk-goods b{font-size:18px}.dp-game .dk-room img{zoom:.6}}
+@media(min-aspect-ratio:1/1) and (max-height:520px){.dp-game .dk-sets{justify-content:flex-start;overflow-y:auto;scrollbar-width:none;padding:3px 0}.dp-game .dk-sets button{flex:none;font-size:18px;padding-inline:9px}.dp-game .dk-sets small{display:none}.dp-game .dk-leaf{padding:7px 10px 7px 16px}.dp-game .dp-sheet .dk-leafh h3{font-size:27px}.dp-game .dk-leafh{margin-bottom:6px}.dp-game .dk-goods{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));grid-auto-rows:112px}.dp-game .dk-goods b{font-size:17px}}
 `;
-const dollars = n => '$' + n.toLocaleString('en-US');
-/* what's in a set, the same for all three kinds: { id, name, price, most, part } */
-const inside = s => [...s.things.map(([id, name, price, , , , most]) => ({ id, name, price, most, part: 'things' })), ...['paper', 'floor'].map(part => ({ id: s[part][0], name: s[part][1], price: s[part][2], most: 1, part }))];
-function shop(page, sets, { save, still, lost, text, at, last, to, onSet, onBuy, onBack }) {
-  const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong id="dp-purse"></strong></div>${tabs(1, save, to)}${text ? `<p class="dp-new"><b>New</b>${esc(text)}</p>` : '<p class="dp-lead">Just for looks. Put it anywhere, and move it whenever you like.</p>'}
-    ${sets ? `<div class="dp-sets" role="group" aria-label="Sets">${Object.keys(sets).map(k => `<button type="button" data-set="${k}">${esc(sets[k].name)}</button>`).join('')}</div><h3 id="dp-setName" tabindex="-1"></h3><div class="dp-goods"></div>` : `<p class="dp-lead" role="status">${lost ? 'The catalog didn’t arrive. Check your connection and open this again.' : 'Getting the catalog…'}</p>`}</div>
-    <div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Decor');
-  page.$('toPrac').onclick = onBack; wire(page, 1, to); page.$('purse').textContent = dollars(save.money); if (!sets) return;
-  const goods = save.goods, set = p.querySelector('.dp-goods');
-  function show(k) {
-    const l = inside(sets[k]), got = l.filter(t => goods[t.id]).length; p.querySelectorAll('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === k)); page.$('setName').textContent = `${sets[k].name}: ${got === l.length ? 'all 12' : `${got} of ${l.length}`}`;
-    set.innerHTML = l.map(t => { const n = goods[t.id] || 0, all = n >= t.most, roll = t.part !== 'things', ok = roll && all || !all && save.money >= t.price;
-      return `<button type="button" class="${all ? 'dp-got' : ok ? '' : 'dp-poor'}" data-good="${t.id}" ${ok ? '' : 'disabled'}><span class="dp-shot dp-${t.part}"><img src="${still('d_' + t.id)}" alt=""></span><b>${esc(t.name)}</b><small>${roll ? all ? 'Yours. Pick rooms' : t.part === 'paper' ? 'Wallpaper' : 'Floor' : n ? `${n} of ${t.most} yours` : t.most > 1 ? `Up to ${t.most}` : 'One of a kind'}</small>${all ? '' : `<em>${dollars(t.price)}</em>`}</button>`; }).join('');
-    set.querySelectorAll('[data-good]').forEach((b, i) => { b.onclick = () => onBuy(k, l[i]); });
+/* a floor is one diamond of it: two laps of it, half a step apart, are a whole one */
+const sized = new Map(), tile = (el, src, z) => { const go = ([w, h]) => { w *= z; h *= z; el.style.cssText += `;background:url("${src}") 0 0/${w}px ${h}px,url("${src}") ${w / 2}px ${h / 2}px/${w}px ${h}px;image-rendering:pixelated`; }; if (sized.has(src)) return go(sized.get(src)); const i = new Image(); i.onload = () => { sized.set(src, [i.naturalWidth, i.naturalHeight]); go(sized.get(src)); }; i.src = src; };
+/* what's in a set, the same for all three kinds: { id, name, price, most, part, on: 'w' for what hangs } */
+const inside = s => [...s.things.map(([id, name, price, on, , , most]) => ({ id, name, price, most, part: 'things', on })), ...['paper', 'floor'].map(part => ({ id: s[part][0], name: s[part][1], price: s[part][2], most: 1, part }))];
+function shop(page, sets, { save, still, lost, text, at, last, to, url, calm, sound, onSet, onBuy, onBack }) {
+  const S = scene(page, { ...build(1, save, to), label: 'Decor', from: slide(page, 1), calm, url, aside: !!sets, lead: 'Just for looks. Put it anywhere, and move it whenever you like.', main: sets ? `<div class="dk-book"><div class="dk-sets" role="group" aria-label="Sets">${Object.keys(sets).map((k, i) => `<button type="button" data-set="${k}" style="--h:${HUES[i % 10]}">${esc(sets[k].name)}<small></small></button>`).join('')}</div><div class="dk-leaf"><div class="dk-leafh"><h3 id="dp-setName" tabindex="-1"></h3><span id="dp-setHas"></span></div><div class="dk-goods dp-goods"></div></div></div>` : `<div class="dk-book"><span></span><div class="dk-leaf"><p class="dk-wait" role="status">${lost ? 'The catalog didn’t arrive. Check your connection and open this again.' : 'Getting the catalog…'}</p></div></div>` });
+  page.$('toPrac').onclick = onBack; wire(page, to); if (!sets) return; const { q, all } = S, goods = save.goods, box = q('.dk-goods'), leaf = q('.dk-leaf'); let picked = null, list = [];
+  const has = k => inside(sets[k]).filter(t => goods[t.id]).length; all('[data-set]').forEach(b => { b.querySelector('small').textContent = `${has(b.dataset.set)}/12`; });
+  /* on the clipboard: in front of its own wallpaper, on its own floor */
+  function pick(t, k, quiet) {
+    picked = t.id; all('[data-good]').forEach(b => b.setAttribute('aria-pressed', b.dataset.good === t.id)); const n = goods[t.id] || 0, mine = n >= t.most, roll = t.part !== 'things', s = sets[k], what = t.part === 'paper' ? 'Wallpaper, for as many rooms as you like' : t.part === 'floor' ? 'A floor, for as many rooms as you like' : t.on === 'w' ? 'Hangs on a wall' : t.on === 'r' ? 'A rug: things can stand on it' : 'Stands on the floor';
+    S.show({ title: t.name, tag: mine ? 'Yours' : n ? `${n} of ${t.most} yours` : '', pic: `<div class="dk-room"><s class="dk-wall"></s><s class="dk-deck"></s>${roll ? '' : `<img class="${t.on === 'w' ? 'dk-hung' : ''}" src="${still('d_' + t.id)}" alt="">`}</div>`,
+      html: `${quiet === 1 && text ? `<p class="dp-new"><b>New</b>${esc(text)}</p>` : ''}<p>${what}.</p><p>${roll ? '' : mine ? t.most > 1 ? `You have all ${t.most} there are.` : 'There’s only the one, and you have it.' : t.most > 1 ? `Up to ${t.most} of them. ${n ? `You have ${n}.` : ''}` : 'One of a kind.'}</p>`,
+      act: roll && mine ? button('doBuy', 'Pick rooms for it', 'roll', 0, 0) : mine ? '<p class="dk-done">Move it from the practice, with the flowerpot.</p>' : button('doBuy', roll ? 'Order it' : n ? 'Order another' : 'Order it', 'stamper', t.price, save.money) }, quiet);
+    { const z = innerHeight > 990 ? 3 : 2, w = q('.dk-wall'), src = still('d_' + s.paper[0]), i = new Image(); i.onload = () => { w.style.background = `url("${src}") 0 0/${i.naturalWidth * z}px ${i.naturalHeight * z}px`; }; i.src = src; tile(q('.dk-deck'), still('d_' + s.floor[0]), z); }
+    const img = q('.dk-room img'), fit = () => { const r = q('.dk-room'); if (!r || !img.naturalWidth) return; const z = Math.max(1, Math.min(6, Math.floor(Math.min(r.clientWidth * .8 / img.naturalWidth, r.clientHeight * (t.on === 'w' ? .5 : .78) / img.naturalHeight)))); img.style.width = img.naturalWidth * z + 'px'; }; if (img) { img.onload = fit; fit(); }
+    const b = page.$('doBuy'); if (b && !b.disabled) b.onclick = () => onBuy(k, t);
   }
-  p.querySelectorAll('[data-set]').forEach(b => { b.onclick = () => { onSet(b.dataset.set); show(b.dataset.set); b.scrollIntoView({ block: 'nearest', inline: 'center' }); }; }); show(at);
-  const b = last && p.querySelector(`[data-good="${last}"]`); if (b) { b.scrollIntoView({ block: 'center' }); if (!b.disabled) b.focus({ preventScroll: true }); }
-  p.querySelector(`[data-set="${at}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
+  function show(k, turned) {
+    const i = Object.keys(sets).indexOf(k); list = inside(sets[k]); leaf.style.setProperty('--h', HUES[i % 10]); all('[data-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === k)); page.$('setName').textContent = sets[k].name; const got = has(k); page.$('setHas').textContent = got === 12 ? 'All 12, yours' : `${got} of ${list.length} yours`;
+    box.innerHTML = list.map(t => { const n = goods[t.id] || 0, mine = n >= t.most, poor = save.money < t.price; return `<button type="button" class="dk-${t.part} ${mine ? 'dp-got' : poor ? 'dp-poor' : ''}" data-good="${t.id}" aria-pressed="false"><i><img src="${still('d_' + t.id)}" alt=""></i>${mine ? '<u aria-hidden="true">Yours</u>' : ''}<span><b>${esc(t.name)}</b><em>${mine ? 'Yours' : dollars(t.price)}${n && !mine ? ` · ${n} yours` : ''}</em></span></button>`; }).join(''); box.scrollTop = 0; S.all('.dk-goods .dk-floor i').forEach(i => tile(i, still('d_' + sets[k].floor[0]), 1));
+    all('[data-good]').forEach((b, i) => { b.onclick = () => { const t = list[i]; if (picked === t.id) { const d = page.$('doBuy'); if (d && !d.disabled) d.focus({ preventScroll: true }); return; } sound.play('card'); pick(t, k); }; }); S.walk(() => all('[data-good]'), b => { sound.play('card'); pick(list.find(t => t.id === b.dataset.good), k); });
+    pick(list.find(t => t.id === last) || list.find(t => !goods[t.id] && save.money >= t.price) || list[0], k, turned ? 0 : 1);
+    if (turned) flip(leaf, turned, calm);
+  }
+  const keys = Object.keys(sets); let open = at; all('[data-set]').forEach(b => { b.onclick = () => { const k = b.dataset.set; if (k === open) return; const d = keys.indexOf(k) - keys.indexOf(open); open = k; last = null; onSet(k); show(k, d); b.scrollIntoView({ block: 'nearest', inline: 'center' }); }; }); show(at);
+  const b = last && q(`[data-good="${last}"]`); if (b) { b.scrollIntoView({ block: 'center' }); b.focus({ preventScroll: true }); } q(`[data-set="${at}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 module.exports = { shop, CSS };

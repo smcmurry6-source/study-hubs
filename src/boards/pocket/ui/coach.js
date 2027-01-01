@@ -2,22 +2,24 @@
      guide({ page, save, sync, sound, world(), phase(), night(), fight() })
    gives  at(phase)    the game is somewhere new: whatever hasn't been explained there is, once the sheet has settled. One at a time
           lesson(id)   true when a tip will say that lesson (data/lessons.js), so its line stays off the sheet
-          book()       the ? page, filled in with what's been met
+          book()       How to play, for Settings: the guide as far as it's been met, as HTML
+          turn(on)     the switch in Settings; again() shows every one of them a second time
           on, now      are tips on; and the one that's up, if any
    A tip is a real modal dialog, so nothing under it can be played by mistake and the keyboard stays in it. Nothing is ever timed, and a tip whose thing isn't on the screen is left for the next time. */
 'use strict';
 const { esc } = require('./kit.js'), { place } = require('./spot.js'), WORDS = require('../data/words.js'), { TIPS, HELP, TOPICS } = require('../data/guide.js');
 const KEY = 'boards-pocket-tips', LULL = 350, PAD = 6;
-/* set apart from the save: they're about this device. '0' is off. again: the tips asked for a second time */
-const read = k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, write = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* then only until it's closed */ } };
+/* on or off is in the save (save.tips), and follows somebody from device to device. These two are this device's: '0' is off here whatever the save says (the tests' way, and what the switch wrote on its first day); again: the tips asked for a second time */
 
-module.exports = function guide({ page, save, sync, sound, world, phase, night, fight }) {
+module.exports = function guide({ store, page, save, sync, sound, world, phase, night, fight }) {
+  const read = k => { try { return store.getItem(k); } catch (e) { return null; } }, write = (k, v) => { try { if (v === null) store.removeItem(k); else store.setItem(k, v); } catch (e) { /* then only until it's closed */ } };
   const { el, $, all } = page, fresh = new Set();
-  let on = read(KEY) !== '0', again = new Set((read(KEY + '-again') || '').split(' ').filter(Boolean)), timer = 0, rested = -1, told = false, up = null, last = '', raf = 0, spoke = [];      // spoke: the fight and the turn that already had one in the middle of it
+  let again = new Set((read(KEY + '-again') || '').split(' ').filter(Boolean)), timer = 0, rested = -1, told = false, up = null, last = '', raf = 0, spoke = [];      // spoke: the fight and the turn that already had one in the middle of it
   if (!document.getElementById('dp-guide-css')) { const s = document.createElement('style'); s.id = 'dp-guide-css'; s.textContent = CSS; document.head.append(s); }
   el.insertAdjacentHTML('beforeend', `<dialog id="dp-coach" aria-labelledby="dp-coachH" aria-describedby="dp-coachText"><div class="dp-dim"></div><div class="dp-rings" aria-hidden="true"></div>
     <div class="dp-coached"><img alt=""><div aria-live="polite"><h2 id="dp-coachH"></h2><p id="dp-coachText"></p></div><div class="dp-steps"><span id="dp-coachN"></span><button type="button" class="dp-plain" id="dp-coachSkip">Skip</button><button type="button" class="dp-go" id="dp-coachOn"></button></div><i class="dp-nib" aria-hidden="true"></i></div></dialog>
     <div id="dp-what" role="tooltip" hidden></div>`);
+  const on = () => save.tips && read(KEY) !== '0';
   const box = $('coach'), card = box.querySelector('.dp-coached'), rings = box.querySelector('.dp-rings'), dim = box.querySelector('.dp-dim'), nib = box.querySelector('.dp-nib');
 
   /* ---------- where things are ---------- */
@@ -51,7 +53,7 @@ module.exports = function guide({ page, save, sync, sound, world, phase, night, 
   const ready = () => !document.hidden && !document.querySelector('.dpl,.dpw,.sh-name-dlg') && !el.querySelector('dialog[open],.dp-pays') && $('shield').hidden && !page.speaking && ($('panel').hidden || $('panel').style.pointerEvents !== 'none' && !$('panel').inert) && !moving();
   function at(p) { last = p; told = false; hush(); look(); }
   function look() {
-    clearInterval(timer); if (!on || up) return; const p = last; let calm = 0;
+    clearInterval(timer); if (!on() || up) return; const p = last; let calm = 0;
     if (!TIPS.some((t, i) => t.at.includes(p) && due(t, i))) return;
     timer = setInterval(() => {
       if (!el.isConnected || phase() !== p || up) return clearInterval(timer); if (!ready()) { calm = 0; return; } if (++calm < 3) return; clearInterval(timer);
@@ -129,17 +131,12 @@ module.exports = function guide({ page, save, sync, sound, world, phase, night, 
   }
   const seen = new MutationObserver(() => { if (over && !over.isConnected) hush(); plain(); }); for (const k of ['myChips', 'foeChips']) seen.observe($(k), { childList: true }); seen.observe($('tools'), { attributes: true, attributeFilter: ['title'], subtree: true }); plain();
 
-  /* ---------- the book behind the ? button ---------- */
-  function book() {
-    const open = new Set(all('#dp-how details[open]').map(d => d.dataset.topic));
-    $('how').innerHTML = TOPICS.map(([part, l]) => { const met = l.filter(t => !t[2] || t[2](save)), rest = l.length - met.length; return `<li class="dp-part"><h3>${part}</h3>${met.map(([h, t]) => `<details data-topic="${esc(h)}" ${open.has(h) ? 'open' : ''}><summary>${esc(h)}</summary><p>${esc(t)}</p></details>`).join('')}${rest ? `<p class="dp-later">${rest === 1 ? 'One more page' : rest + ' more pages'} once you find ${rest === 1 ? 'it' : 'them'}.</p>` : ''}</li>`; }).join('');
-    if ($('tips')) return; $('help').querySelector('h2').textContent = 'The guide';
-    $('simple').closest('label').className = 'dp-tick'; $('simple').closest('label').insertAdjacentHTML('beforebegin', '<label class="dp-tick"><input id="dp-tips" type="checkbox"> Show me how new things work</label>'); $('simple').closest('label').insertAdjacentHTML('afterend', '<button type="button" class="dp-plain" id="dp-tipsAgain">Show me the tips again</button>');
-    $('tips').checked = on; $('tips').onchange = () => { on = $('tips').checked; write(KEY, on ? null : '0'); if (on) { told = false; } };
-    $('tipsAgain').onclick = () => { again = new Set(TIPS.map(t => t.id)); write(KEY + '-again', [...again].join(' ')); on = $('tips').checked = true; write(KEY, null); told = false; rested = -1; $('tipsAgain').textContent = 'You’ll see each one again as it comes up'; $('tipsAgain').disabled = true; };
-    $('help').addEventListener('close', () => { if (!told) look(); });
-  }
-  return { at, book, lesson(id) { if (!on || !TIPS.some(t => t.lesson === id)) return false; fresh.add(id); return true; }, get on() { return on; }, get now() { return up && up.t.id; }, TIPS };
+  /* ---------- the guide book, and the switch: both are in Settings (ui/settings.js) ---------- */
+  const book = () => TOPICS.map(([part, l]) => { const met = l.filter(t => !t[2] || t[2](save)), rest = l.length - met.length; return `<li class="dp-part"><h3>${part}</h3>${met.map(([h, t]) => `<details data-topic="${esc(h)}"><summary>${esc(h)}</summary><p>${esc(t)}</p></details>`).join('')}${rest ? `<p class="dp-later">${rest === 1 ? 'One more page' : rest + ' more pages'} once you find ${rest === 1 ? 'it' : 'them'}.</p>` : ''}</li>`; }).join('');
+  /* whatever's due waits for Settings to close (ready(), above) */
+  const turn = v => { save.setTips(v); write(KEY, null); if (v) { if (!up) told = false; look(); } else clearInterval(timer); };
+  const replay = () => { again = new Set(TIPS.map(t => t.id)); write(KEY + '-again', [...again].join(' ')); rested = -1; turn(true); };
+  return { at, book, turn, again: replay, lesson(id) { if (!on() || !TIPS.some(t => t.lesson === id)) return false; fresh.add(id); return true; }, get on() { return on(); }, get now() { return up && up.t.id; }, TIPS };
 };
 
 const CSS = `
@@ -160,10 +157,8 @@ const CSS = `
 .dp-game #dp-what[hidden]{display:none}.dp-game #dp-what b{display:block;font:400 22px/1 var(--pix);color:#ffd36b}.dp-game #dp-what p{margin:4px 0 0}.dp-game #dp-what em{font-style:normal;color:#ffd36b}
 .dp-game :is(#dp-hud .dp-chip,#dp-hud .dp-bar,#dp-intent){pointer-events:auto;cursor:help}.dp-game #dp-hud .dp-chip:focus-visible{outline:3px solid #fff;outline-offset:1px}
 .dp-game #dp-hand .dp-card,.dp-game .dp-tag,.dp-game #dp-tools button,.dp-game #dp-look button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-.dp-game #dp-help #dp-how{gap:0;margin:10px 0 0}.dp-game #dp-how .dp-part h3{margin:16px 0 4px}.dp-game #dp-how details{border-bottom:2px solid var(--line)}.dp-game #dp-how summary{display:flex;align-items:center;min-height:44px;gap:9px;cursor:pointer;font-weight:800;font-size:16px;list-style:none}.dp-game #dp-how summary::-webkit-details-marker{display:none}
+.dp-game #dp-how .dp-part h3{margin:16px 0 4px}.dp-game #dp-how .dp-part:first-child h3{margin-top:0}.dp-game #dp-how details{border-bottom:2px solid var(--line)}.dp-game #dp-how summary{display:flex;align-items:center;min-height:44px;gap:9px;cursor:pointer;font-weight:800;font-size:16px;list-style:none}.dp-game #dp-how summary::-webkit-details-marker{display:none}
 .dp-game #dp-how summary::before{content:"+";flex:0 0 18px;font:400 26px/1 var(--pix);color:var(--teal);text-align:center}.dp-game #dp-how [open] summary::before{content:"−"}.dp-game #dp-how summary:focus-visible{outline:3px solid var(--teal);outline-offset:-3px}.dp-game #dp-how details p{margin:0 0 12px 27px;font-size:15.5px;line-height:1.42}.dp-game #dp-how .dp-later{margin:9px 0 0 27px;font-size:14.5px;color:var(--soft)}
-.dp-game #dp-help .dp-tick{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}.dp-game #dp-help .dp-tick input{flex:0 0 20px;height:20px;margin:0;accent-color:var(--teal)}
-.dp-game #dp-help #dp-tipsAgain{margin:4px 3px;min-height:44px;padding:5px 16px 8px;font-size:22px}
 @media(max-width:420px){.dp-game .dp-coached{padding:12px 12px 11px;gap:3px 11px}.dp-game .dp-coached>img{width:46px;height:38px}.dp-game .dp-coached h2{font-size:26px}.dp-game .dp-coached p{font-size:15.5px}}
 @media(max-height:500px){.dp-game .dp-coached{width:min(470px,calc(100vw - 20px));padding:9px 12px}.dp-game .dp-steps{margin-top:5px}.dp-game .dp-coached p{font-size:15px}}
 @media(prefers-reduced-motion:reduce){.dp-game #dp-coach .dp-rings i,.dp-game .dp-came{animation:none}}

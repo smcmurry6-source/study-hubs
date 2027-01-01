@@ -11,7 +11,7 @@
      last(id)  the latest try: true, false, or null if it was never answered
      ready     { unit: 0 to 1 }, how ready each unit is */
 'use strict';
-const { day: room } = require('../data/day-rooms.js');
+const { day: room } = require('../data/day-rooms.js'); const { mode: MODES } = require('../data/balance.js');
 const PER_DAY = 2, RIGHT = 25, WELL = 60, PASS = .6;      // two are waiting each day; $25 a right answer, $60 more when 60% of them are (CLINIC.md, "What things cost")
 const BACK = 60, AGAIN = 3, NEW_DAYS = 14;                // days: a finished case comes back with a new face, one that was referred comes back, how long a new case goes first
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -90,5 +90,5 @@ function finish(v, ctx, gift = null, rates = { right: RIGHT, well: WELL }) {
 }
 /* what the rooms do by day: who comes in, and what a right answer and a visit that went well pay. levels: save.js's */
 const perDay = levels => PER_DAY + room(levels, 'wait', 'patients') + room(levels, 'op2', 'patients');
-const rates = levels => { const k = 1 + room(levels, 'op2', 'more'); return { right: Math.round((RIGHT + room(levels, 'op', 'right')) * k), well: Math.round(WELL * k) }; };
+const rates = (levels, mode) => { const k = (1 + room(levels, 'op2', 'more')) * (MODES[mode] ? MODES[mode].pay : 1); return { right: Math.round((RIGHT + room(levels, 'op', 'right')) * k), well: Math.round(WELL * k) }; };
 module.exports = { perDay, rates, PER_DAY, RIGHT, WELL, PASS, BACK, AGAIN, hash, cases, stands, day, waiting, more, visit, load, asked, next, answer, rows, finish };

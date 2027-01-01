@@ -287,5 +287,5 @@ module.exports.dock = url => new Promise((ok, no) => { const img = new Image(); 
 module.exports.OFF = OFF;
 });
 window.BoardsPocketLoad = require("load.js");
-window.BoardsPocketLoadParts = require;
+window.BoardsPocketLoadParts = function(k){ return made[k]; };
 })();

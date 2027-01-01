@@ -8,7 +8,7 @@ const step = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k *
 const LAWN = { winter: [M.SNOW, M.SNOW, 95], spring: [81, 80, 81], summer: [83, 82, 83], fall: [85, 84, 85] };
 /* a tree's two greens: spring's are in blossom at first, fall's each have their own */
 const LEAVES = { bloom: [[86, 87], [87, 86], [86, 86]], spring: [81, 80], summer: [92, 93], fall: [[88, 90], [89, 88], [90, 93], [91, 88], [88, 89]] };
-const { TREES, BUSHES, POSTS } = require('./lawn.js');
+const { TREES, BUSHES, POSTS, SIGN } = require('./lawn.js');
 /* light for each season's day, and what the edge of the world fades to. Held well under white: snow at noon was a glare, with nothing in it easy to look at */
 const DAY = { winter: { bg: [.5, .6, .8], warm: [.89, .89, .92] }, spring: { bg: [.58, .76, .79], warm: [.94, .93, .9] }, summer: { bg: [.48, .71, .77], warm: [.97, .92, .85] }, fall: { bg: [.74, .66, .58], warm: [.98, .9, .82] } }, NIGHT = [.1, .12, .27], DUSK = [.82, .52, .54];
 
@@ -53,7 +53,7 @@ module.exports = function yard(w) {
     const boat = (kind, x, z, i) => { const a = E.SPR.boat && E.SPR.boat.a[kind]; if (a) put('boat', x, z, a[0] + Math.floor(t * 1.6 + i) % a[1], { map: [[M.CORAL, [M.CORAL, M.TEAL, M.BLUEG][i % 3]]] }, -27); };
     const post = ([x, z], i) => { put('lamp2', x, z, 0, { map: cap(.3 + rnd(i) * .5, M.INK), bias: sky.lamp * .1 }); return P(x, 40, z); }, lamps = POSTS.map(post);
     if (town.length && window.BoardsPocketMore) window.BoardsPocketMore.town(w, { P, put, tree, bush, boat, ground, sky, post }, town);
-    put('sign', 100, 292, 0, { map: cap(.5, M.WOOD), rot: begun ? 0 : .13 }); put('mailbox', 48, 354, 0, { map: cap(.4, M.CORAL) });
+    put('sign', ...SIGN, 0, { map: cap(.5, M.WOOD), rot: begun ? 0 : .13 }); put('mailbox', 48, 354, 0, { map: cap(.4, M.CORAL) });
     /* the harbor */
     { const p = P(-20, -27, 554), up = 78; E.spr('lighth', 0, p[0], p[1], p[2], { map: cap(.6, M.CORAL) }); if (sky.lamp > .3) { const q = P(-20, up - 27, 554); E.light(q[0], q[1], q[2] + 8, 120, (.6 + .6 * Math.max(0, Math.sin(t * .8))) * sky.lamp, C.warm, .5 * sky.lamp); } }
     const along = (v, i) => ((t * v + i * 290) % 1060) - 290;
