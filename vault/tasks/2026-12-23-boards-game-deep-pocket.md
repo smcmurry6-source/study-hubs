@@ -88,11 +88,11 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Kept the level 3 perks after checking the full practice. (Reviewed in DP-20.)
 - [ ] A practice with every room at level 3 was very full to look at: Sam called it "a bit cramped" (2026-12-24) and every room is a third bigger each way now (DP-08c). Sam's word on the new size
 - [x] Build the Crown Harbor collection and Boards trophies ([REWARDS.md](../../docs/boards/game/REWARDS.md), DP-19b, 2026-12-26).
-- [ ] At launch, once main serves the Crown Harbor drawings, apply migration_v112.sql and update the pending list.
+- [x] (2027-01-01) At launch, once main serves the Crown Harbor drawings, apply migration_v112.sql and update the pending list.
 - [x] ~~How smoothly the practice runs on a real phone: only tried on a computer without a graphics chip, where it can't be told (Sam's play link, or DP-21)~~ Dropped, not done (Sam, 2027-01-01: "Im not doing phone week").
 - [ ] The briefs in [BUILD.md](../../docs/boards/game/BUILD.md), ticked there
 - [x] DP-21b. [Crown Harbor showcase](../../tools/pocket/showcase/README.md), eight minutes with the new start screen, all eight regions and the ending. The second cut adds the game’s dialogue boxes, character chatter and a louder effects mix. Both stay off the site.
-- [ ] The boards hub live with the game
+- [x] The boards hub live with the game (2027-01-01)
 - [ ] The lore, threads, callbacks and small details of [LORE.md](../../docs/boards/game/LORE.md) (DP-09b, every region, paid off in DP-18; Sam, 2026-12-23)
 - [x] More than one song a place, cycling, and music that reacts to the game ([ART_AND_SOUND.md](../../docs/boards/game/ART_AND_SOUND.md), DP-10c, 2026-12-24; Sam, 2026-12-23)
 - [x] Two songs with their reacting parts for each of the other seven regions, by ART_AND_SOUND.md's recipe (DP-11 to DP-18). *Enamel Heights (DP-11b), the Canals (DP-12b), Bridgeworks (DP-13b), Papilla Meadows (DP-14b), Echo Caverns (DP-15b) The Red Line (DP-16b) and The Night Fair (DP-17b) have theirs, 2026-12-25*

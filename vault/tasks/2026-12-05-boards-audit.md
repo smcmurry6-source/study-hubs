@@ -257,7 +257,7 @@ handover page.
      [engine task](2026-11-22-boards-onto-the-engine.md).
 8. [x] Chairside T-17 (full shift, protocols, attending, readiness windows, practice weeks and trophies).
    - [x] T-16 shift loop, #95 core and #101 art sources (2026-12-14). See the [hub note](../hubs/boards.md).
-   - [ ] Before launch, apply the pending arcade migration, check the new game id on a test session and verify the live answer keys.
+   - [x] Before launch, apply the pending arcade migration, check the new game id on a test session and verify the live answer keys.
    - [x] Keep the mixed-shift confidence check for protocols. A uniformly high-accuracy player can tie always-Sure.
    - ~~Measure the Chairside exit gate after four study weeks outside exam eves.~~ Dropped 2026-12-23: Deep Pocket replaced it.
    - [x] The question bank through QB-26: **2,495 questions then, 2,540 with the [launch gaps](../../docs/boards/bank/reports/launch-gaps.md), "about 2,500" to students**, and no person has read them ([handoff](../../docs/boards/bank/reports/QB-26.md)) ([the bank task](2026-12-29-boards-bank.md)). Sam, 2026-12-29: "I want to launch once
@@ -321,8 +321,8 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
 - [x] #70 out of draft, green, and Sam says "merge" (2027-01-01: "Merge"; `main` at dc3e53d7, with the 216 Core recordings of #892)
 - [x] The After merge run is green: the answer keys are loaded (2,540), Ask Timmy is deployed (version 96), the changelog line is logged, the post-release check found 276 of 276 files live and no page errors
 - [x] The live site serves `widget/hub-art/place/crownharbor.js`, the same file as `main`
-- [ ] `migration_v112.sql`, with Sam's OK (asked 2027-01-01)
-- [ ] One test session on the live hub's game id, and the admin page shows the hub
+- [x] `migration_v112.sql`, with Sam's OK (2027-01-01: "Apply it"; all 11 functions match the file)
+- [x] One test session on the live hub's game id (`deep-pocket`: started, finished and paid, in a transaction that was rolled back), and the admin page lists the hub
 
 After launch: the recovery code and the handover page (the site evaluation), the yearly outline re-check.
 
@@ -343,7 +343,7 @@ After launch: the recovery code and the handover page (the site evaluation), the
 - [x] The pipeline decided and written into `PLAN_V2.md` and `NEXT.md` (finding 11; #618).
 - [x] The ADA topics table in `docs/boards/research/` on the branch, each topic with its unit, CC and primary source to
       read (finding 13; #618).
-- [ ] The launch steps above, each in its own PR; the hub live with all 19 units and Deep Pocket.
+- [x] The launch steps above, each in its own PR; the hub live with all 19 units and Deep Pocket.
 - [ ] A backup before launch and a recovery code soon after (findings 15, 16): the site evaluation's boxes.
 - [ ] The not-affiliated line on the About page and the hub's Home (finding 17; done 2027-01-01), and a handover page (finding 18).
 

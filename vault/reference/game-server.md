@@ -16,7 +16,7 @@ of the switch on made-up history). What each part should do and why:
 [Timmy's place](../tasks/done/2026-11-06-redesign-timmys-place.md), [the idea board](../tasks/done/2026-11-06-idea-board.md). The code is
 the home of the details: read `migration_v54.sql` (its sections are numbered as below).
 
-## Crown Harbor (v112, pending for the Boards launch)
+## Crown Harbor (v112, live since the boards launch, 2027-01-01)
 
 `claim_boards_rewards` reads the finished game save and both stores of Boards answers. It writes permanent
 `boards_rewards` rows and achievements. Linking devices combines ownership and keeps the earliest earning date.
