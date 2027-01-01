@@ -29,19 +29,26 @@
      answer is right by itself when, tidied the same way, its words are the right choice's words: case, accents,
      punctuation, "a", "an" and "the", a plural s, word order, number words ("two", "first") and one small typo in a long
      word (7 letters or more, never in its first two letters, so "abduction" is never "adduction") don't matter, and a
-     parenthesis in the choice may be left out. It is never right when it matches a wrong choice too. Anything else shows
-     the answer, and the student says whether they had it. Pure, no page needed: tools/ci/typed.js tests it. */
+     parenthesis in the choice may be left out. Numbers are exact: a decimal point, a minus sign and the order two numbers
+     come in all count ("1.5" is never "15", "2:3" never "3:2"). It is never right when it matches a wrong choice too.
+     Anything else shows the answer, and the student says whether they had it. Pure, no page needed: tools/ci/typed.js
+     tests it. */
   var NUMW = { zero: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9", ten: "10", eleven: "11", twelve: "12",
     first: "1st", second: "2nd", third: "3rd", fourth: "4th", fifth: "5th", sixth: "6th", seventh: "7th", eighth: "8th", ninth: "9th", tenth: "10th" };
   var DROP = { a: 1, an: 1, the: 1 };
   function words(str){
     var s = String(str == null ? "" : str), out = [];
     try { s = s.normalize("NFD"); } catch (e) {}
-    s = s.replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/['\u2018\u2019`]/g, "").replace(/[^a-z0-9]+/g, " ");
+    s = s.replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g, " and ").replace(/['\u2018\u2019`]/g, "")
+      .replace(/(\d),(?=\d{3}(?!\d))/g, "$1")                        /* 1,000 is 1000 */
+      .replace(/(^|[\s(=])[-\u2013\u2212](?=\.?\d)/g, "$1 minus ")  /* a minus sign, not a range's dash */
+      .replace(/(^|[^a-z0-9.])\.(?=\d)/g, "$10.")                    /* .5 is 0.5 */
+      .replace(/[^a-z0-9.]+/g, " ").replace(/\.(?!\d)/g, " ").replace(/(^|\D)\./g, "$1 ");  /* a point stays only between digits */
     s.split(" ").forEach(function(t){
       if (!t) return;
-      (/^\d+(st|nd|rd|th)$/.test(t) ? [t] : t.split(/(\d+)/)).forEach(function(w){
-        if (!w || DROP[w]) return;
+      (/^\d+(st|nd|rd|th)$/.test(t) ? [t] : t.split(/(\d+(?:\.\d+)?)/)).forEach(function(w){
+        if (!w || w === "." || DROP[w]) return;
+        if (/^\d+\.\d+$/.test(w)) w = w.replace(/0+$/, "").replace(/\.$/, "");  /* 4.0 is 4 */
         w = NUMW[w] || w;
         if (!/\d/.test(w) && w.length > 3 && /s$/.test(w) && !/(ss|us|is)$/.test(w)) w = w.slice(0, -1);
         out.push(w);
@@ -59,19 +66,22 @@
   }
   /* t typed for k: the same, or one small typo in a long word (numbers are exact) */
   function close(t, k){ return t === k || (k.length >= 7 && !/\d/.test(t + k) && t.slice(0, 2) === k.slice(0, 2) && oneEdit(t, k)); }
+  function numbers(A){ return A.filter(function(w){ return /\d/.test(w); }).join(" "); }
   function sameWords(A, B){
-    if (!A.length || A.length !== B.length) return false;
+    if (!A.length || A.length !== B.length || numbers(A) !== numbers(B)) return false;
     var left = A.slice(), rest = [];
     B.forEach(function(w){ var i = left.indexOf(w); if (i > -1) left.splice(i, 1); else rest.push(w); });
     return rest.every(function(k){ for (var i = 0; i < left.length; i++) if (close(left[i], k)) { left.splice(i, 1); return true; } return false; });
   }
+  /* words run together, two numbers side by side kept apart, so "1-3" is never "13" */
+  function glue(A){ return A.reduce(function(s, w){ return s + (/\d$/.test(s) && /^\d/.test(w) ? " " : "") + w; }, ""); }
   /* the same words, or the same letters run together ("mesio-buccal" for "Mesiobuccal"; exact, so a typo can't cross
      from one word into the next: "Factor VII" is never "Factor VIII") */
   function matches(text, choice){
     var A = words(text); if (!A.length) return false;
     var c = String(choice == null ? "" : choice), forms = [c], bare = c.replace(/\([^)]*\)/g, " ");
     if (bare !== c) forms.push(bare);
-    return forms.some(function(f){ var B = words(f); return B.length > 0 && (sameWords(A, B) || A.join("") === B.join("")); });
+    return forms.some(function(f){ var B = words(f); return B.length > 0 && (sameWords(A, B) || glue(A) === glue(B)); });
   }
   /* { right, other }: right when it matches the right choice (in either wording) and no wrong one; other when it matches
      a wrong one and not the right one */
