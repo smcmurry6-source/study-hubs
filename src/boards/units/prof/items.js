@@ -3873,6 +3873,67 @@ const items = [
     sec: "prof-practice",
     added: "2026-12-31",
     checked: { on: '2026-12-31', by: 'verify', round: 1 } },
+  // Launch gaps (2027-01-01): one question for each plain decision on the topic map that had none.
+  { id: "b-prof-0275", lec: "prof", type: "mcq", phase: "prof",
+    stem: "An adult patient breaks out in hives and struggles to breathe. The dentist says, \"Maria, bring the epinephrine auto-injector, 0.3 milligrams.\" Maria nods and runs to the emergency kit. Dan stays with the patient, and the front desk is already calling 911. Which step was missed in giving the order?",
+    choices: ["Sending Dan along to help her find it","Having Maria repeat the order aloud","Telling Maria why it was needed","Writing the order down before she left"],
+    answer: 1,
+    ex: "In an emergency, the leader gives each order to one person by name, and that person says it back. The dentist did the first half. A nod shows that Maria heard something, not what she heard: the kit may also hold the 0.15 mg child's dose. Saying it back takes two seconds and catches the mistake before she leaves. Writing it down sounds careful, but that comes after the drug has been given.",
+    why: [
+      "Two people on one job leaves the patient with less help. Naming one person was right.",
+      "Correct. The repeat-back lets the dentist check what she heard.",
+      "She can see the patient. Explaining now would cost time and wouldn't check the order.",
+      "The time and dose are recorded, but not while the patient waits for the drug."
+    ],
+    cue: "Emergency order: one name, then \"say it back\"; a nod is not a check",
+    refs: ["COM-22","EM-1"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC49", fk: "FK9", cog: 2, diff: 2,
+    concept: "named-order-repeated-back", sec: "prof-communication", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
+  { id: "b-prof-0276", lec: "prof", type: "mcq", phase: "prof",
+    stem: "At a first visit, before anyone has touched him, a patient snaps at the dentist: \"You people love to hurt me.\" Later he says that she sounds just like the harsh dentist he had as a boy. Which term best describes his reaction to her?",
+    choices: ["Countertransference","Rationalization","Transference","Regression"],
+    answer: 2,
+    ex: "He brings feelings that belong to someone from his past and puts them on the dentist in front of him. That is transference. Countertransference is the tempting mix-up: it runs the other way, from the clinician to the patient, and it would describe her getting angry back. Naming it helps her not to take it personally. She can say that he has had a bad time, and ask what would help today.",
+    why: [
+      "This is the clinician's own reaction to a patient. Here the feelings are the patient's.",
+      "This is giving a reasonable-sounding excuse for an act. He isn't excusing anything.",
+      "Correct. Feelings about a dentist from his childhood are aimed at a new one.",
+      "This is going back to childish behavior under stress. He is angry, not childlike."
+    ],
+    cue: "Transference: patient to clinician. Countertransference: clinician to patient",
+    refs: ["BEH-20","BEH-19"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC15", fk: "FK9", cog: 2, diff: 2,
+    concept: "transference", sec: "prof-behavior", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
+  { id: "b-prof-0277", lec: "prof", type: "mcq", phase: "prof",
+    stem: "Remains are compared with the dental records of a missing patient, last seen 3 years ago. Fourteen teeth agree. Tooth 3 has a crown where the record shows a filling. Natural tooth 19 is present, but the record shows it extracted. The charting has been checked and is correct. What does the comparison show?",
+    choices: ["A match, because fourteen teeth agree","A match, because 3 years can explain both differences","Nothing, until a DNA test is done","Not a match, because of tooth 19"],
+    answer: 3,
+    ex: "Ask of each difference whether time could explain it. A filling can become a crown in 3 years. An extracted tooth can't come back, so tooth 19 rules this patient out. Fourteen teeth that agree are tempting, but many people share the same sound teeth and common fillings, and one difference that can't be explained outweighs them.",
+    why: [
+      "Teeth that agree support a match only when no difference is left unexplained.",
+      "Time explains the crown on tooth 3. It can't return tooth 19.",
+      "DNA is another way to identify remains. Here the records already give an answer.",
+      "Correct. A tooth that was extracted can't be there later."
+    ],
+    cue: "Teeth can be lost or filled with time, but never come back",
+    refs: ["REC-6"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC11", fk: "FK10", cog: 3, diff: 2,
+    concept: "record-mismatch-time-explains", sec: "prof-records", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
+  { id: "b-prof-0278", lec: "prof", type: "mcq", phase: "prof",
+    pbox: { patient: "Male, 29 years old; his mother is with him", cc: "\"My tooth has a hole. You numb it and fix it.\" (1 week)",
+      hx: ["Intellectual disability; lives with his parents, works at a grocery store","No guardian has been appointed by a court"],
+      findings: ["Tooth 30: moderate cavity; needs a filling","In his own words: \"You clean the hole and fill it. It might ache after. Or you could pull it. If we do nothing, it gets worse. I want it fixed.\"","Mother: \"I sign everything for him.\""] },
+    stem: "Whose consent does the filling need?",
+    choices: ["His own","His mother's, as his parent","His mother's, once he agrees","A court's, before any treatment"],
+    answer: 0,
+    ex: "He is an adult, and no court has named a guardian. He understands the filling, what could go wrong and what happens without it, and he makes a clear choice, so he can consent for himself. His mother's signature with his agreement is tempting because it seems to respect both, but it treats him like a child. With his permission, she can still help him talk it over. The rules for adults who can't decide vary by state.",
+    why: [
+      "Correct. He is an adult who understands the choice and can state it.",
+      "Being his parent doesn't give her authority over an adult who can decide for himself.",
+      "His agreement with her signature is how it works for a child. He can decide for himself.",
+      "No court order is needed when an adult can decide for himself."
+    ],
+    cue: "A diagnosis doesn't remove consent: ask who has legal authority, and whether he understands",
+    refs: ["ICR-13","ICR-24"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC14", fk: "FK9", cog: 2, diff: 2,
+    concept: "adult-disability-who-consents", sec: "prof-capacity", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
+  // End of the launch gaps.
 ];
 
 const cases = [

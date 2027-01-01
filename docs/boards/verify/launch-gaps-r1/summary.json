@@ -1,0 +1,810 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 15,
+  "complete": false,
+  "stopReason": "no verdicts file yet for P01, P02",
+  "items": [
+    {
+      "id": "b-endo-0307",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0247",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The item turns on what 'the American Heart Association' says, but the only source is the 2012 statement (GIM-30). To my knowledge the AHA published an updated scientific statement on periodontal disease and atherosclerotic cardiovascular disease in Circulation in December 2025. The key should still hold (association supported, causation and event prevention not proven), but a superseded statement is presented as the current position, and the why line for D ('No study has shown...') rests on 2012 evidence.",
+          "suggestion": "Check the key, explanation and the why lines for B and D against the newer AHA statement, re-cite it in GIM-30, and keep the wording 'linked, but not shown to cause heart disease or that treatment prevents heart attacks'. I could not check the newer text here (no browsing)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0302",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0303",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0305",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and the why line for A say the trial gave amoxicillin one hour before treatment. This is right from my knowledge of the trial, but neither printed quote nor the claim in EN-212 states the timing.",
+          "suggestion": "Add the dose-timing line from the abstract to EN-212."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0306",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three options are tablets or doses by mouth and only D is an injection, so 'fastest' points to D without much knowledge.",
+          "suggestion": "Acceptable at this difficulty; optionally replace B with another route, such as a topical benzocaine gel, if it can be shown wrong."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for C says dexamethasone is not first-line care for a toothache, but the corticosteroid recommendation in RX-5 is about surgical extractions. RX-1 supports the point only indirectly.",
+          "suggestion": "Rest the why line on slow onset and on RX-1's first-line drugs."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0251",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0248",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0252",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0246",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0301",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0249",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key depends on a residual defect next to a patch. The IE-2 claim states it correctly, but none of the three printed quotes covers it; they cover valves, transplant valvulopathy and the 6-month rule.",
+          "suggestion": "Add the AHA/ADA quote on repaired congenital heart disease with residual defects at or next to the patch or device."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0245",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Hemophilia A is a weak distractor: the patient is female with no family history, and a count of 14,000 is given.",
+          "suggestion": "Optional: use a closer alternative such as aplastic anemia, which the normal hemoglobin and white cells rule out."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0250",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Medicine is the usual outside source' is unclear: it never says that steroid medicine is the common cause of this picture.",
+          "suggestion": "Write 'The usual cause from outside the body is steroid medicine'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0304",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B says the fillings 'can no longer be trusted' as a certainty, while the evidence is one 1991 laboratory study and EN-211 notes that later studies differ. The explanation does say it is laboratory work.",
+          "suggestion": "Soften to 'After months open to saliva, the fillings are likely contaminated, so retreatment is advised'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0269",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why B says a prothrombin time is not a reliable check for apixaban. The cited AC-3 only says DOACs need little or no monitoring (no INR); it does not say that the test is insensitive to the drug. The claim is correct.",
+          "suggestion": "Cite a fact stating that a normal PT does not exclude apixaban."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0206",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0264",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key rests on stroke risk after stopping apixaban early. AC-3 and AC-5 support it only in general terms; the label's boxed warning on premature discontinuation is the direct source.",
+          "suggestion": "Add a fact from the apixaban label's boxed warning."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0265",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "CH-12 supports a systemic analgesic and rules out NSAIDs, but neither the claim nor its quotes name an opioid, which is the keyed drug.",
+          "suggestion": "Add the NCI PDQ or MASCC text that names opioids for mucositis pain."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation goes straight from a topical rinse to an opioid. A student will ask about acetaminophen, which spares platelets; it is not an option, so the key stands.",
+          "suggestion": "Add a sentence: acetaminophen spares platelets but is often too weak here and can hide a fever, so oncology decides on its use."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0267",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue is absolute ('treatment ends for the day'), while SYN-7 says continuing is 'generally discouraged', not an absolute rule.",
+          "suggestion": "Soften it: 'After a faint, plan to stop for the day, even when the patient feels fine'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0268",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0276",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem describes the current adhesive's good evidence as 'a clinical trial' that 'held 86% of cervical fillings after 13 years'. Key C, 'Fillings in cervical lesions, followed for years in patients', repeats that design, and no other option mentions cervical fillings, patients or years of follow-up. A student can match the words without knowing why cervical lesions test an adhesive.",
+          "suggestion": "Cut the design from the stem ('The dentist's current adhesive has a good long-term clinical record'), or make a distractor share the words, e.g. 'Class I fillings followed for years in patients', whose undercuts hold them even if the bond fails."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "To justify a switch, the new product should be compared with the present adhesive. Option C has no comparison, so a one-arm follow-up would satisfy it.",
+          "suggestion": "Reword C: 'A trial against the current adhesive in cervical lesions, with years of follow-up'; balance the other options' lengths."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0320",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0208",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that restores cleaning, the problem the box points to, and it lists three steps while the others list two.",
+          "suggestion": "Give A a cleaning step too, e.g. 'Stop the rinse, bleach the teeth, and restart full daily cleaning', so that bleach versus polish decides between them."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0271",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "No radiograph is reported, yet the explanation says that the tooth needs root canal treatment. The diagnosis of necrosis rests on sensibility tests alone.",
+          "suggestion": "Add a periapical finding, e.g. 'Radiograph: small radiolucency at the root end of tooth 24; no root fracture or resorption'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and D are weak: few students would believe that low folic acid or hydroxyurea kills a single pulp.",
+          "suggestion": "Replace one with a more tempting cause, such as an old injury that he forgot or referred pain from the crisis."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0253",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Key B, 'She bleeds for hours from cuts. Why?', repeats the stem's 'bleeds for hours after small cuts' almost word for word, and it is the only option that mentions bleeding. It can be picked by matching words.",
+          "suggestion": "Paraphrase the key and put bleeding in a distractor, e.g. B 'Her cuts ooze for hours and her periods are heavy. What is the cause?' and C 'She bleeds easily. Please repeat the prothrombin time this week.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to give the bleeding history and calls the cuts plus heavy periods the clue, but the keyed message leaves out the heavy periods.",
+          "suggestion": "Include the heavy periods in option B."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-137 is ADA guidance on referring to a dental specialist, not on writing to a physician.",
+          "suggestion": "Note the extension in the fact's conditions, or cite a source on medical consultation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0321",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option with numbers, so 'has it grown?' points straight to it. Acceptable for a difficulty 1 item.",
+          "suggestion": "Optionally give a distractor a number that doesn't help, e.g. 'About 5 mm, by eye; site not recorded'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0270",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0275",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Whatever a test says' is firmer than the form, whose instructions let the dentist's judgment raise or lower the result (CAR-10).",
+          "suggestion": "Say 'and a low count is no reason to lower it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0266",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem asks for a preventive step at the next visit, but the phase tag is dx.",
+          "suggestion": "Retag the phase as plan or prev."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A symptomatic fall of 32/18 mm Hg on two blood pressure drugs should be reported. The explanation only says that any change belongs to her physician.",
+          "suggestion": "Add 'let her physician know about today's readings'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0301",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0304",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options A, B and D all end with 28 sound teeth removed; C is the only one that declines, and it is also the longest and the only three-part option. A student can pick it without knowing how autonomy is bounded.",
+          "suggestion": "Replace D or B with a second option that also refuses but is wrong, e.g. 'Decline, and end his care at this office', with a why line on abandoning a patient who needs four fillings, and shorten C to 'Decline, say why, and offer to treat the cavities'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0276",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The records support A and B only; nothing cited covers the definitions of regression or rationalization used in why C and D. Both definitions are correct.",
+          "suggestion": "Add a defense-mechanism fact record if the hub has one."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0277",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Tooth 19 is present' does not say natural tooth; an implant crown placed in the 3 years could be charted as present.",
+          "suggestion": "Write 'Natural tooth 19 is present'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0299",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box mentions lost lower teeth but not what opposes the new upper denture.",
+          "suggestion": "Add one finding on the lower arch, or drop the lower-tooth line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0300",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cited record says a trial phase has not been shown to improve outcomes; the explanation does not say so, so a student may take the trial as proven or required.",
+          "suggestion": "Add a short clause: a trial has not been proved to change the result, but it lets the dentist adjust and plan."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0222",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0305",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'I disagree' can be read as claiming that a facebow is needed for these crowns, while the explanation says the reviews don't show that either.",
+          "suggestion": "Make A 'Those trials tested only dentures, so they can't tell us' and drop the agree/disagree openers, or keep them and say 'I disagree with using those trials here'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0252",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Extraoral bitewings need a panoramic machine with that program; the box only says that he did well in the panoramic machine.",
+          "suggestion": "Add that the office's panoramic machine can make extraoral bitewings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0303",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The step-up schedule (short times, then longer ones) is not in the cited record, which is one case of wearing training bases for a week. It is standard desensitization advice, but the evidence is thin.",
+          "suggestion": "Say 'can ease with practice' rather than 'eases with practice'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0275",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The keyed order gives no route and does not say whether Maria is to bring or give the drug, yet the explanation teaches that an emergency order needs only a name, the drug and dose, and a repeat-back. Wrong-route (IV instead of IM) epinephrine is a well-known serious error in anaphylaxis, so the model order is incomplete.",
+          "suggestion": "Add the route to B, C and D ('Epinephrine, 0.3 milligrams, in the thigh muscle') and change the explanation and cue to 'a name, the drug with dose and route, and a repeat-back'; cite EM-1 for the route. Or state in the stem that the dentist will give it and only needs it brought."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D combines the good part of each other option (the name from A, the dose from B and C, the repeat-back from B), so it can be found by convergence.",
+          "suggestion": "Give one distractor a name and a repeat-back without the dose."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0306",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D calls it 'a loose implant', but the stem says it was not firm at placement. A loose implant suggests one that has failed.",
+          "suggestion": "Write 'an implant that was not firm at placement'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The record supports 'selected patients' but not the specific exclusion of people who grind. The stem states it as a premise, so the item still works.",
+          "suggestion": "Add a quote on the trials' exclusion criteria."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0302",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'That leaves a delayed allergy to the resin' is stronger than the record, which says it can be an allergy. Direct irritation from leftover monomer is also possible and would give a negative patch test.",
+          "suggestion": "Write 'That makes a delayed allergy to the resin likely'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The smear's timing is not given; one taken just after nystatin could be falsely negative.",
+          "suggestion": "Write 'Smear after the redness came back: no yeast'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0221",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue multiplies 'how strong the risk is' by prevalence, but the worked numbers use the extra risk (10 - 1 = 9 and 2 - 1 = 1). Using the cue literally gives 10 and 80, not 9 and 40.",
+          "suggestion": "Change the cue to 'Cases prevented = extra risk x how many people have it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0278",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The findings show that he understands the purpose, risks and result of no treatment, but not the alternatives, which the cited capacity record lists.",
+          "suggestion": "Add 'and the other choices' to the finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

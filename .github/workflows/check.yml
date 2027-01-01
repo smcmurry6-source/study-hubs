@@ -97,6 +97,9 @@ jobs:
       - name: Deep Pocket's server on a throwaway copy (the save, the weekly challenge, the class boss, visits and gifts)
         if: ${{ !cancelled() }}
         run: node tools/release/game.js
+      - name: The database backup on a throwaway copy (saved by the Google script, restored, every table compared)
+        if: ${{ !cancelled() }}
+        run: node tools/release/backup.js
       - name: The analytics database on fixtures (study-hubs-2's schema; the class database's move to it, migration_v108)
         if: ${{ !cancelled() }}
         run: node tools/release/analytics.js

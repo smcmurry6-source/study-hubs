@@ -1,0 +1,132 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "medium",
+        "detail": "The item turns on what 'the American Heart Association' says, but the only source is the 2012 statement (GIM-30). To my knowledge the AHA published an updated scientific statement on periodontal disease and atherosclerotic cardiovascular disease in Circulation in December 2025. The key should still hold (association supported, causation and event prevention not proven), but a superseded statement is presented as the current position, and the why line for D ('No study has shown...') rests on 2012 evidence.",
+        "suggestion": "Check the key, explanation and the why lines for B and D against the newer AHA statement, re-cite it in GIM-30, and keep the wording 'linked, but not shown to cause heart disease or that treatment prevents heart attacks'. I could not check the newer text here (no browsing)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and the why line for A say the trial gave amoxicillin one hour before treatment. This is right from my knowledge of the trial, but neither printed quote nor the claim in EN-212 states the timing.",
+        "suggestion": "Add the dose-timing line from the abstract to EN-212."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Three options are tablets or doses by mouth and only D is an injection, so 'fastest' points to D without much knowledge.",
+        "suggestion": "Acceptable at this difficulty; optionally replace B with another route, such as a topical benzocaine gel, if it can be shown wrong."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why line for C says dexamethasone is not first-line care for a toothache, but the corticosteroid recommendation in RX-5 is about surgical extractions. RX-1 supports the point only indirectly.",
+        "suggestion": "Rest the why line on slow onset and on RX-1's first-line drugs."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key depends on a residual defect next to a patch. The IE-2 claim states it correctly, but none of the three printed quotes covers it; they cover valves, transplant valvulopathy and the 6-month rule.",
+        "suggestion": "Add the AHA/ADA quote on repaired congenital heart disease with residual defects at or next to the patch or device."
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Hemophilia A is a weak distractor: the patient is female with no family history, and a count of 14,000 is given.",
+        "suggestion": "Optional: use a closer alternative such as aplastic anemia, which the normal hemoglobin and white cells rule out."
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Medicine is the usual outside source' is unclear: it never says that steroid medicine is the common cause of this picture.",
+        "suggestion": "Write 'The usual cause from outside the body is steroid medicine'."
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for B says the fillings 'can no longer be trusted' as a certainty, while the evidence is one 1991 laboratory study and EN-211 notes that later studies differ. The explanation does say it is laboratory work.",
+        "suggestion": "Soften to 'After months open to saliva, the fillings are likely contaminated, so retreatment is advised'."
+      }
+    ]
+  }
+]

@@ -260,14 +260,14 @@ handover page.
    - [ ] Before launch, apply the pending arcade migration, check the new game id on a test session and verify the live answer keys.
    - [x] Keep the mixed-shift confidence check for protocols. A uniformly high-accuracy player can tie always-Sure.
    - ~~Measure the Chairside exit gate after four study weeks outside exam eves.~~ Dropped 2026-12-23: Deep Pocket replaced it.
-   - [x] The question bank through QB-26: **2,495 questions, "about 2,500" to students**, and no person has read them ([handoff](../../docs/boards/bank/reports/QB-26.md)) ([the bank task](2026-12-29-boards-bank.md)). Sam, 2026-12-29: "I want to launch once
+   - [x] The question bank through QB-26: **2,495 questions then, 2,540 with the [launch gaps](../../docs/boards/bank/reports/launch-gaps.md), "about 2,500" to students**, and no person has read them ([handoff](../../docs/boards/bank/reports/QB-26.md)) ([the bank task](2026-12-29-boards-bank.md)). Sam, 2026-12-29: "I want to launch once
      like all the questions are ready".
 9. Sam's spot check: **dropped** (Sam, 2026-12-30: "Drop it too"). No person reads the questions.
 10. [ ] T-15, trimmed: the art (emblem, masthead, medals, tint; shown to Sam), `hubs.js` (`"exams": []` and the note),
     `sw.js` (with `facts.json`), `widget/ranks.js`'s names and medal, `review/`, `tools/publish-recap.js`, the budgets, Ask
     Timmy's exam note (the inbox line), the About page (the hub, its source chips, EXCEPT / NOT / LEAST, Deep Pocket, and
     the not-affiliated line), `DEPLOY_NOTES.md` and a changelog line.
-11. [ ] The database backup (the site evaluation's first box), before the class's progress starts building up on boards.
+11. [ ] The database backup (part E of the last list below), before the class's progress starts building up on boards.
 12. [ ] PR #70 out of draft; Sam says "merge"; the hub is live.
 
 ## The last list before the launch (2027-01-01)
@@ -276,7 +276,7 @@ Sam: "Lets go ahead get everything sorted now before launch. Id rather not have 
 launched". **This is the one list**: it replaces steps 10 to 12 above and QB-27's wait for the launch. Details stay where they are
 linked. One PR at a time into `claude/boards-hub`, top to bottom.
 
-**A. Ready for the phone week** (it takes seven days, so it goes first)
+**A. The phone week: dropped** (Sam, 2027-01-01: "Im not doing phone week")
 - [x] `main` brought into `claude/boards-hub`, so #70 no longer conflicts
 - [x] BUG-210: a preview of a hub that isn't in `hubs.js` can't reach the live database
 - [x] The phone week's link and a short how-to sent to Sam ([DP-21](../../docs/boards/verify/dp-21/README.md))
@@ -306,13 +306,18 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
   regulation). A person can save a PDF from a browser as `.cache/boards-sources/<source>.local.pdf` and run the check. Doesn't hold the launch
 - [x] Questions tied to a date reworded so they last (2027-01-01, each passed a fresh read, `verify/launch-hipaa`): `b-prof-0120` and `b-prof-0190` now ask about HIPAA's 30-day extension, which
   both rules share, and not the first deadline, which changes on July 19, 2027. Every other dated question names its guideline or its dates
-- [ ] The gaps: untested decisions, then FK4, FK5, FK2 and FK10, and more cases. Sam hears the number and the cost first
+- [x] The gaps: one question for each of the 45 plain decisions that had none (Sam, 2027-01-01: "Go ahead and do the 45 questions";
+  [report](../../docs/boards/bank/reports/launch-gaps.md)). More cases can wait for what students' answers show
 
 **E. Safety**
-- [ ] A database backup and one practice restore. It is student data: never the repo, a PR or an artifact. Sam says where it lives
+- [x] Where it lives: a private folder in Sam's Google Drive (Sam, 2027-01-01). The tools are built and a full restore passes on
+  made-up rows: [how](../how-to/back-up-the-database.md)
+- [x] `migration_v113.sql` applied, with Sam's OK (2027-01-01; read-only functions)
+- [ ] Sam turns the backup on (5 minutes, the how-to's steps) and the first copy is in the folder
+- [ ] One practice restore of a real copy, on a computer of Sam's
 
 **F. Launch day, in this order**
-- [ ] Sam: the phone week is done and its fixes are in (DP-21); the sound and music heard
+- [ ] Sam: the sound and music heard, if Sam wants to (the phone week is dropped)
 - [ ] #70 out of draft, green, and Sam says "merge"
 - [ ] The After merge run is green: the answer keys are loaded, Ask Timmy is deployed, the changelog line is logged
 - [ ] The live site serves `widget/hub-art/place/` with the Crown Harbor drawings; then `migration_v112.sql`, with Sam's OK

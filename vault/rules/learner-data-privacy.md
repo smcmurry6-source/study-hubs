@@ -14,7 +14,8 @@ in the hubs (time by section, taps, answers, events) and what students chose to 
 surveys, comments, a leaderboard name). No accounts, emails, IP addresses, device fingerprints or third-party trackers.
 
 **The boundaries:**
-- **Per-person rows never leave the database.** Visitor ids, a person's answers or minutes, and leaderboard names next
+- **Per-person rows never leave the database**, except for one private backup in Sam's own Google Drive, shared with no one
+  (Sam, 2027-01-01, [back-up-the-database](../how-to/back-up-the-database.md)). Visitor ids, a person's answers or minutes, and leaderboard names next
   to any of it stay in Supabase. Never put them in the repo (it's public), a PR, a vault note, a notice, a recap, a chat
   you share or a file you send.
 - **Anything written down is a total over at least 5 people.** A group smaller than 5 is described in words ("a few") or
