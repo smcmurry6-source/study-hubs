@@ -10,11 +10,6 @@ this folder (deleting the line: the note carries it) or just does it, if it's sm
 (`- [x] ... (#123)`); ticked lines are cleared the next time someone goes through the inbox. Anything left to do from a chat
 lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the-vault.md)). See [README](README.md).
 
-- [ ] **The handover's five calls: Sam's** (2027-01-01, the handover pages): who would take the site over, whether the INBDE Hub
-  stays up after October 2028, whether a new keeper may see each student's data, what happens to it once the class graduates,
-  and who pays for Timmy. They're at the end of [hand over the site](../how-to/hand-over-the-site.md); nothing is waiting on them.
-- [ ] **Ask Timmy's daily cap is $50 on the live database; the notes say Sam chose $10** (2027-01-01, found writing the
-  handover pages): nothing in the repo says who raised it or when. Sam: keep it, or set it back on the admin page's Ask Timmy tab.
 - [x] **Mark idea board #12 Shipped once the shorter mocks merge** (#636: Sam, "Merge when ready and mark the idea shipped on the idea board"; set Shipped through `admin_set_idea` right after the merge) (2026-12-09, Sam's call, the idea's PR): the admin page,
   Idea board, #12 "Could we get practice tests with fewer questions", status Shipped with a line such as "The mock can be any
   length now, or made from your filters: Test me on these in the Question Bank". That pays its author 500 XP and tells its
@@ -481,7 +476,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   (`widget/ask.js`'s `serverSeen`) misses boards' older tries on a device that hasn't opened the hub, and so does
   `widget/v3.js`'s fallback (only when `get_my_answers_since` is missing, which it isn't on the live database). Before boards
   goes live (T-15): read `get_my_answers_since` with no cursor there and add its `items`, as `widget/v3.js` does.
-- [ ] **Boards' page coming down** (after the INBDE window, which for UAB's D4s runs August to mid-October, so about October 2028; Sam, 2026-12-05: keep it up through October; 2026-11-30, T-13, #593): a rolling hub is never packed as a down hub
+- [ ] **Boards' page coming down, if it ever does** (Sam, 2027-01-01: it stays up "indefinitely for right now", so nothing to do yet; 2026-11-30, T-13, #593): a rolling hub is never packed as a down hub
   (`sh_pack_answers` refuses it), and the recap and retrospective (`get_hub_recap`, `tools/retro.sql`) read its answers, which
   hold 30 days. First make the recap and run the retrospective with the folded part added (`xp_daily`, `item_state`), then
   take it off `rolling_hubs` and pack it: `answers_packed` from `item_state` and `xp_daily`, the `roll:` rows renamed

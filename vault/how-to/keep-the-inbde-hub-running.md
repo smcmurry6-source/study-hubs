@@ -5,8 +5,8 @@ tags: [handover, boards, maintenance]
 
 # Keep the INBDE Hub running
 
-The INBDE Hub was built to need little once it launched (2027-01-01). This is what it does need, for whoever keeps it. The
-plan is to keep its page up through October 2028. Everything else about the hub: [its note](../hubs/boards.md).
+The INBDE Hub was built to need little once it launched (2027-01-01). This is what it does need, for whoever keeps it. Its
+page stays up indefinitely (Sam, 2027-01-01). Everything else about the hub: [its note](../hubs/boards.md).
 
 ## What to check
 
@@ -42,8 +42,8 @@ The INBDE changes slowly, but guidelines and the exam's own outline do change. A
   hold either way. Recheck fact `HPA-12` and the professionalism notes, which give both.
 - **2027 and 2028:** the JCNDE plans panels on the INBDE's outline and its passing standard, and is considering an adaptive exam.
   Nothing has a start date yet. Sam's call: carry on as if nothing changes, and adjust when it does.
-- **October 2028:** the page comes down, unless Sam decides it stays for the next class. It needs steps that no other hub does,
-  in the right order: "Boards' page coming down" in [the inbox](../tasks/inbox.md).
+- **No end date.** The page stays up indefinitely (Sam, 2027-01-01). If it ever comes down, it needs steps that no other hub
+  does, in the right order: "Boards' page coming down" in [the inbox](../tasks/inbox.md).
 
 ## When something breaks
 

@@ -13,7 +13,7 @@ the keys. The two pages that go with this one:
 - [Keep the INBDE Hub running](keep-the-inbde-hub-running.md): what to check each week, month and year, and what to do when
   something breaks.
 
-**Nothing has been handed over yet** (written 2027-01-01). The calls only Sam can make are at the end.
+**Nothing has been handed over yet** (written 2027-01-01). What Sam has decided is at the end.
 
 ## Pick how much to hand over
 
@@ -57,7 +57,8 @@ you only want ideas or fixes from can send a pull request from their own copy, w
 
 Do it when nobody has an exam that week. In this order:
 
-1. **Sam settles the calls at the end of this page**, and they go in [decisions](../decisions.md).
+1. **Settle what's still open at the end of this page**: who pays for Timmy, and what happens to the class's data. It goes in
+   [decisions](../decisions.md).
 2. **Take a backup**, and check that the newest copy is in the folder ([how](back-up-the-database.md)).
 3. **Add the new keeper as a helper** (above). The repos stay in Sam's GitHub account, so Sam keeps that account open and keeps
    its two-factor codes. GitHub's pages don't say whether the address survives turning the account into an organization: ask
@@ -107,17 +108,16 @@ class builds its course hubs from its own lectures ([build-a-hub](build-a-hub.md
 8. Look for the old addresses again (step 5): **a copy that still points at the old database writes into the first class's
    data.** Only then open it in a browser.
 
-## The calls only Sam can make
+## What Sam has decided
 
-Nothing here is decided. Each answer goes in [decisions](../decisions.md).
+Asked on 2027-01-01 ([decisions](../decisions.md)):
 
-- [ ] **Who?** Name a keeper, or someone to ask, for the day Sam can't do it.
-- [ ] **After October 2028:** does the INBDE Hub stay up for the classes behind this one, or come down as planned?
-- [ ] **May a new keeper see each student's answers, reports and Timmy chats?** Students were told that only Sam does. The
-  safer answer is no: add only a helper until this class has graduated.
-- [ ] **What happens to this class's data once it graduates?** The About page promises that XP, rank and trophies are "kept for
-  good", so deleting them needs a notice first ([what's kept](../reference/analytics-retention.md)).
-- [ ] **Who pays** for Timmy after Sam, or is he turned off?
+- **The INBDE Hub stays up indefinitely,** for the classes behind this one too.
+- **A new keeper may see all the data.** Students were told that only Sam does, so step 8 of changing keepers comes with it.
+- **Left open on purpose:** who would take over, what happens to the class's data after graduation, and who pays for Timmy after
+  Sam. Don't ask again until there is a keeper. Until then the data stays as it is. If anyone ever wants to delete it, the About
+  page promises that XP, rank and trophies are "kept for good", so the class hears first
+  ([what's kept](../reference/analytics-retention.md)).
 
 Related: [accounts-and-keys](../reference/accounts-and-keys.md) · [keep-the-inbde-hub-running](keep-the-inbde-hub-running.md) ·
 [back-up-the-database](back-up-the-database.md) · [the boards hub](../hubs/boards.md) ·

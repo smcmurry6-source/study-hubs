@@ -121,8 +121,8 @@ list, no limit on gap answers. they are uncommon" ([decisions](../decisions.md))
 ## Limits and money
 
 - 40 questions a person a Central day (answers that failed don't count), one at a time, 1,000 characters each.
-- A site-wide daily estimate: each question holds $0.08 against the day's cap ($10 as built; $50 on the live database on
-  2027-01-01: read it on the admin page) while it's answered, then its
+- A site-wide daily estimate: each question holds $0.08 against the day's cap ($10 as built; Sam raised it to $50,
+  confirmed 2027-01-01) while it's answered, then its
   estimated cost from the usage the API reports. Visitor ids are easy to reset, so this cap and **the Console's spending
   limit** (Sam sets it at the credit) are the real backstop.
 - `admin_timmy_config(secret, enabled, day_cap_usd, per_visitor_day)` turns him off or changes the limits at once.

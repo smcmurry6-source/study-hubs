@@ -23,7 +23,7 @@ Checked 2027-01-01. Prices change: look before you count on one.
 
 There is no domain to renew. **If nobody pays anything, only Ask Timmy stops.** Notes, questions, narration and the game go on.
 
-**Timmy's limits.** His daily cap is set on the admin page, Ask Timmy tab: **$50 a day for everyone together** on 2027-01-01,
+**Timmy's limits.** His daily cap is set on the admin page, Ask Timmy tab: **$50 a day for everyone together** (Sam raised it from $10),
 and 40 questions a person. There is no spending limit in the Claude Console, so the cap and the prepaid credit are what stop
 a bad day. If auto-reload is on in the Console, the credit doesn't stop anything. Credit
 [expires a year after it's bought](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage), so buy a little at a time.

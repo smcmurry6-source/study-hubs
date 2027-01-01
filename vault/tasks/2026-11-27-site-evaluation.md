@@ -160,7 +160,7 @@ edge logs without one failed request.
 ### 7. If Sam steps away
 
 - [x] **No handover page** (what to pay, where the secrets are, how to hand the site to the next class). Written 2027-01-01:
-      [hand over the site](../how-to/hand-over-the-site.md). Sam's calls in it are in [the inbox](inbox.md).
+      [hand over the site](../how-to/hand-over-the-site.md). Sam's answers are at its end.
 - [x] Nothing on the site said the notes and questions are written by AI and aren't official (the About page and the INBDE
       Hub's Home, 2027-01-01).
 - [ ] **No privacy page.** The About page and the admin page load Google's fonts, the site's only third-party requests.
