@@ -56,7 +56,11 @@ function start(opts){
       if (!built) {
         const body = T.transformFile(rel, fs.readFileSync(file), o);
         if (body !== null) return send(200, body, type);
-      } else if (/^(text|application\/(javascript|json|manifest))|svg/.test(type)) return send(200, fs.readFileSync(file), type);
+      } else if (/^(text|application\/(javascript|json|manifest))|svg/.test(type)) {
+        const body = fs.readFileSync(file), why = T.unsafe(rel, body);
+        if (why) { console.error(`refused ${rel}: ${why}`); return send(403, `Refused: ${why}. Only serve a folder tools/preview/build.js wrote; to see this checkout, leave out --dir.`); }
+        return send(200, body, type);
+      }
       /* media: byte ranges, so narration can seek */
       const range = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
       if (range) {
