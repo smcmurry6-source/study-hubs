@@ -32,6 +32,9 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2027-01-01 (Boards branch only, before the launch)** — A photo or X-ray in a question opens large, with a tap or its new Enlarge button, in Crown Harbor too. Today's XP and crowns
+  are held, like the score, until a full-length exam ends. Crown Harbor offers a way out if it ever stops answering (BUG-224), and the hub's motion layer leaves it alone (BUG-223).
+  `main` was brought in, and `serve.js --dir` refuses a folder that isn't a built preview (BUG-210).
 - **2026-12-31 (Boards branch only)** — The INBDE Hub's question bank is recounted and handed off (QB-26): 2,495 questions, "about 2,500" on the Coming soon card once the hub launches. 179 questions read by AI reviewers, 25 fixed, two added, no wrong key. New: `tools/boards/review-trail.mjs`. [Report](docs/boards/bank/reports/QB-26.md).
 - **2026-12-31 (Boards branch only)** — The Boards Hub is now the **INBDE Hub** wherever students read it (Sam). Its id, folder and address stay `boards`, so no link or saved progress changes. `main`'s Coming soon card gets the new name at the launch.
 - **2026-12-31 (Boards branch only)** — The whole question bank tested as an exam (QB-25). Practice exams take new cases first, then the ones met longest ago: before, about 36 of a Full's 52 patients

@@ -547,6 +547,64 @@
     document.documentElement.classList.remove("hx-fz-open");
     if (z.btn && z.btn.isConnected) z.btn.focus({ preventScroll: true });
   }
+  /* A photo or X-ray in a question, large (2027-01-01): a tap on it, or Enlarge under it, opens it over everything in a real
+     dialog, so it also sits above Crown Harbor's own sheets. It starts whole; a tap zooms in on that spot and out again,
+     + and - step, and it scrolls (or drags, with a mouse) both ways. Listened for before the page, so a tap never also
+     flips a flashcard or plays a card in the game. */
+  var PHOTO = "figure .bimg";
+  document.addEventListener("click", function(e){
+    var box = e.target.closest && e.target.closest(PHOTO), im = box && $("img", box);
+    if (!im || !(e.target === im || e.target.closest("[data-photo]"))) return;
+    e.preventDefault(); e.stopPropagation(); photoOpen(im, $("[data-photo]", box));
+  }, true);
+  function photoOpen(im, btn){
+    var dlg = document.createElement("dialog"), big = new Image(), steps = [1, 1.5, 2.5, 4], i = 0, drag = null, moved = false;
+    if (!dlg.showModal) { window.open(im.src, "_blank", "noopener"); return; }
+    dlg.className = "hx-figzoom hx-photo"; dlg.setAttribute("aria-label", "The image, enlarged");
+    dlg.innerHTML = '<div class="hx-fz-bar"><span class="hx-fz-t">Tap to zoom</span>' +
+      '<button type="button" data-fz="out" aria-label="Zoom out">−</button><button type="button" data-fz="fit">Fit</button>' +
+      '<button type="button" data-fz="in" aria-label="Zoom in">+</button><button type="button" data-fz="close" class="hx-fz-x">Close</button></div>' +
+      '<div class="hx-fz-body" tabindex="0"></div>';
+    var body = $(".hx-fz-body", dlg), W = im.naturalWidth || im.width, H = im.naturalHeight || im.height;
+    big.alt = im.alt; big.src = im.currentSrc || im.src; big.draggable = false; body.appendChild(big);
+    /* x, y: where on the image to keep in the middle, 0 to 1 */
+    function set(k, x, y){
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      var fit = Math.min(body.clientWidth / W, body.clientHeight / H), w = Math.floor(W * fit * steps[i]);
+      big.style.width = w + "px"; dlg.classList.toggle("is-in", i > 0);
+      body.scrollLeft = (x == null ? .5 : x) * w - body.clientWidth / 2;
+      body.scrollTop = (y == null ? .5 : y) * w * H / W - body.clientHeight / 2;
+      $('[data-fz="out"]', dlg).disabled = i === 0; $('[data-fz="in"]', dlg).disabled = i === steps.length - 1;
+      $('[data-fz="fit"]', dlg).setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    }
+    function mid(){ var r = big.getBoundingClientRect(), b = body.getBoundingClientRect(); return [(b.left + b.width / 2 - r.left) / r.width, (b.top + b.height / 2 - r.top) / r.height]; }
+    function step(k){ var m = mid(); set(k, m[0], m[1]); }
+    function size(){ step(i); }
+    dlg.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (e.target === big) { if (moved) return; var r = big.getBoundingClientRect(); if (i) set(0); else set(2, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); return; }
+      var c = e.target.closest("[data-fz]"), k = c && c.getAttribute("data-fz"); if (!k) return;
+      if (k === "close") dlg.close(); else if (k === "in") step(i + 1); else if (k === "out") step(i - 1); else set(0);
+    });
+    body.addEventListener("pointerdown", function(e){ moved = false; if (e.pointerType === "mouse" && i) drag = [e.clientX, e.clientY, body.scrollLeft, body.scrollTop]; });
+    dlg.addEventListener("pointermove", function(e){
+      if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+      if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+      body.scrollLeft = drag[2] - dx; body.scrollTop = drag[3] - dy;
+    });
+    dlg.addEventListener("pointerup", function(){ drag = null; }); dlg.addEventListener("pointerleave", function(){ drag = null; });
+    /* the page behind (a question's 1-4 keys, the game's) hears nothing while it's open; the browser closes it on Escape */
+    function key(e){ e.stopPropagation(); if (e.key === "+" || e.key === "=") step(i + 1); else if (e.key === "-") step(i - 1); }
+    window.addEventListener("keydown", key, true); window.addEventListener("resize", size);
+    dlg.addEventListener("close", function(){
+      window.removeEventListener("keydown", key, true); window.removeEventListener("resize", size);
+      document.documentElement.classList.remove("hx-fz-open"); dlg.remove();
+      if (btn && btn.isConnected) btn.focus({ preventScroll: true });
+    });
+    document.body.appendChild(dlg); document.documentElement.classList.add("hx-fz-open"); dlg.showModal(); set(0);
+    $('[data-fz="close"]', dlg).focus();
+    track("fig-zoom:photo");
+  }
   /* a case set (core.json's cases: { id, box, items[, title, pcase, stim] }; vault/tasks/2026-11-22-boards-onto-the-engine.md,
      T-10): 2-6 questions on one patient, sharing one box. A question in one carries its id as `case`. Looked up by id,
      built again if the content was read again */

@@ -1271,12 +1271,12 @@ return '<a class="today-plan" href="#questions/drill">' + icon(set && set.day ==
 "<b>Today's " + fmt(plan.daily) + "</b><span>" + label + "</span></a>";
 }
 function rightToday(t){
-var n = t.n, r = t.r || 0, d = day(0), all = STATE.exams || {};
+var n = t.n, r = t.r || 0, h = 0, d = day(0), all = STATE.exams || {};
 Object.keys(all).forEach(function(k){
 var x = all[k]; if (!x || x.end || !Array.isArray(x.done) || !Array.isArray(x.secs) || x.done.length >= x.secs.length) return;
-x.done.forEach(function(m){ if (m.held && m.held[0] === d) { n -= m.held[1]; r -= m.held[2]; } });
+x.done.forEach(function(m){ if (m.held && m.held[0] === d) { n -= m.held[1]; r -= m.held[2]; h++; } });
 });
-return [Math.max(0, n), Math.max(0, r)];
+return [Math.max(0, n), Math.max(0, r), h];
 }
 function todayPanel(){
 var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null, rt = rightToday(t);
@@ -1288,11 +1288,11 @@ spot("today", { tint: T.ink, light: T.light, line: T.ink }, "today-art") + "</di
 '<div class="big-ring"><div class="teeth-wrap">' + teethRing(dn, g) + '<p class="ring-num"><b class="num">' + fmt(dn) + '</b><span>of ' + g + '</span><span class="sr">' + (t.k ? " questions and flashcards today" : " questions today") + '</span></p></div><p class="ring-cap">' + esc(cap) + "</p></div>" +
 planLink() + '<ul class="today-stats">' +
 '<li class="ts-flame">' + flame(n, "ts-art") + '<span><b class="num">' + (n ? pl(n, "day") : "Not yet") + "</b><small>Streak</small></span></li>" +
-'<li class="ts-xp">' + artSvg(A.xp, "0 0 24 24", "ts-art", "") + '<span><b class="num">+' + fmt(t.xp) + "</b><small>XP today</small></span></li>" +
+'<li class="ts-xp">' + artSvg(A.xp, "0 0 24 24", "ts-art", "") + '<span><b class="num">' + (rt[2] ? "Held" : "+" + fmt(t.xp)) + "</b><small>" + (rt[2] ? "XP, until the exam ends" : "XP today") + "</small></span></li>" +
 '<li class="ts-right">' + icon("check", 26) + '<span><b class="num">' + fmt(rt[1]) + " of " + fmt(rt[0]) + "</b><small>Right today</small></span></li>" +
 (t.k ? '<li class="ts-cards">' + icon("cards", 26) + '<span><b class="num">' + fmt(t.k) + "</b><small>" + (t.k === 1 ? "Flashcard" : "Flashcards") + " today</small></span></li>" : "") +
 (w ? '<li class="ts-crowns"><a href="#more/shop"' + (w.earned ? ' title="' + fmt(w.earned) + ' Shiny Gold Crowns earned in all"' : "") + ">" + HX.shopCoin(30) + '<span><b class="num">' + fmt(w.balance) + "</b><small>" + (w.balance === 1 ? "Gold crown" : "Gold crowns") + '<span class="sr"> to spend in Timmy’s shop</span></small>' +
-(t.c > 0 ? '<small class="ts-plus">+' + fmt(t.c) + " today</small>" : "") + "</span></a></li>" : "") +
+(t.c > 0 && !rt[2] ? '<small class="ts-plus">+' + fmt(t.c) + " today</small>" : "") + "</span></a></li>" : "") +
 "</ul>" + weekRow() +
 (hp !== null ? '<p class="today-pet">' + icon("tooth", 18) + "<span>Timmy has <b class=\"num\">" + hp + " HP</b></span></p>" : "") + "</div>";
 }
@@ -3170,6 +3170,58 @@ if (z.ph.parentNode) z.ph.parentNode.replaceChild(z.an, z.ph);
 if (z.dlg.parentNode) z.dlg.parentNode.removeChild(z.dlg);
 document.documentElement.classList.remove("hx-fz-open");
 if (z.btn && z.btn.isConnected) z.btn.focus({ preventScroll: true });
+}
+var PHOTO = "figure .bimg";
+document.addEventListener("click", function(e){
+var box = e.target.closest && e.target.closest(PHOTO), im = box && $("img", box);
+if (!im || !(e.target === im || e.target.closest("[data-photo]"))) return;
+e.preventDefault(); e.stopPropagation(); photoOpen(im, $("[data-photo]", box));
+}, true);
+function photoOpen(im, btn){
+var dlg = document.createElement("dialog"), big = new Image(), steps = [1, 1.5, 2.5, 4], i = 0, drag = null, moved = false;
+if (!dlg.showModal) { window.open(im.src, "_blank", "noopener"); return; }
+dlg.className = "hx-figzoom hx-photo"; dlg.setAttribute("aria-label", "The image, enlarged");
+dlg.innerHTML = '<div class="hx-fz-bar"><span class="hx-fz-t">Tap to zoom</span>' +
+'<button type="button" data-fz="out" aria-label="Zoom out">−</button><button type="button" data-fz="fit">Fit</button>' +
+'<button type="button" data-fz="in" aria-label="Zoom in">+</button><button type="button" data-fz="close" class="hx-fz-x">Close</button></div>' +
+'<div class="hx-fz-body" tabindex="0"></div>';
+var body = $(".hx-fz-body", dlg), W = im.naturalWidth || im.width, H = im.naturalHeight || im.height;
+big.alt = im.alt; big.src = im.currentSrc || im.src; big.draggable = false; body.appendChild(big);
+function set(k, x, y){
+i = Math.max(0, Math.min(steps.length - 1, k));
+var fit = Math.min(body.clientWidth / W, body.clientHeight / H), w = Math.floor(W * fit * steps[i]);
+big.style.width = w + "px"; dlg.classList.toggle("is-in", i > 0);
+body.scrollLeft = (x == null ? .5 : x) * w - body.clientWidth / 2;
+body.scrollTop = (y == null ? .5 : y) * w * H / W - body.clientHeight / 2;
+$('[data-fz="out"]', dlg).disabled = i === 0; $('[data-fz="in"]', dlg).disabled = i === steps.length - 1;
+$('[data-fz="fit"]', dlg).setAttribute("aria-pressed", i === 0 ? "true" : "false");
+}
+function mid(){ var r = big.getBoundingClientRect(), b = body.getBoundingClientRect(); return [(b.left + b.width / 2 - r.left) / r.width, (b.top + b.height / 2 - r.top) / r.height]; }
+function step(k){ var m = mid(); set(k, m[0], m[1]); }
+function size(){ step(i); }
+dlg.addEventListener("click", function(e){
+e.stopPropagation();
+if (e.target === big) { if (moved) return; var r = big.getBoundingClientRect(); if (i) set(0); else set(2, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); return; }
+var c = e.target.closest("[data-fz]"), k = c && c.getAttribute("data-fz"); if (!k) return;
+if (k === "close") dlg.close(); else if (k === "in") step(i + 1); else if (k === "out") step(i - 1); else set(0);
+});
+body.addEventListener("pointerdown", function(e){ moved = false; if (e.pointerType === "mouse" && i) drag = [e.clientX, e.clientY, body.scrollLeft, body.scrollTop]; });
+dlg.addEventListener("pointermove", function(e){
+if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+body.scrollLeft = drag[2] - dx; body.scrollTop = drag[3] - dy;
+});
+dlg.addEventListener("pointerup", function(){ drag = null; }); dlg.addEventListener("pointerleave", function(){ drag = null; });
+function key(e){ e.stopPropagation(); if (e.key === "+" || e.key === "=") step(i + 1); else if (e.key === "-") step(i - 1); }
+window.addEventListener("keydown", key, true); window.addEventListener("resize", size);
+dlg.addEventListener("close", function(){
+window.removeEventListener("keydown", key, true); window.removeEventListener("resize", size);
+document.documentElement.classList.remove("hx-fz-open"); dlg.remove();
+if (btn && btn.isConnected) btn.focus({ preventScroll: true });
+});
+document.body.appendChild(dlg); document.documentElement.classList.add("hx-fz-open"); dlg.showModal(); set(0);
+$('[data-fz="close"]', dlg).focus();
+track("fig-zoom:photo");
 }
 var CASEBY = null, CASEOF = null;
 function caseBy(id){

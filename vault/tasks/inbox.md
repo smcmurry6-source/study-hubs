@@ -511,10 +511,10 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **Does "get rid of the arcade in general" cover every hub?** No, only boards, where it's already gone (Sam, 2026-12-31; #882). (Sam, asking for the boards redesign.) The shared
   arcade code (`widget/games.js`, the lobby in `widget/hub.js`, the About page's games) stays for course hubs.
 - [ ] **Six test pictures sit at the top of the repo** (`flow-desk-*.png`, `flow-phone-*.png`, 420 KB): left there by the redesign's release (#359), nothing links to them, and they're published with the site. Delete them if Sam agrees (2026-12-30, found in Crown Harbor's review)
-- [ ] **A photo or x-ray in a question can't be enlarged** (2026-12-30, the boards pilot): a phone draws it 300 px wide, 266 in a patient box, and tapping does nothing, though a
+- [x] **A photo or x-ray in a question can't be enlarged** (done 2027-01-01 on `claude/boards-hub`: a tap or Enlarge opens it over everything, in the game too) (2026-12-30, the boards pilot): a phone draws it 300 px wide, 266 in a patient box, and tapping does nothing, though a
   drawn figure opens large. It matters most for boards, which will have about 100 image questions. A shared-engine change (`widget/hub-bank.js`, and Crown Harbor's question card), so its
   own PR into `main` with Sam's "merge". Sam's call.
-- [ ] **The full-length exam cheers between sections** (2026-12-30, the boards pilot): scores are held until the end, but "5 in a row!" and the XP count (`widget/v3.js`, the streak
+- [x] **The full-length exam cheers between sections** (done on `claude/boards-hub`: the cheers in #879, today's XP and crowns held too on 2027-01-01) (2026-12-30, the boards pilot): scores are held until the end, but "5 in a row!" and the XP count (`widget/v3.js`, the streak
   cheer after a section is handed in) show how the section went. Hold both until the exam is finished. Shared engine, so its own PR into `main`.
 - [ ] **Ask Timmy's test needs a hub with a cram sheet** (2026-12-31, QB-09-01): `tools/timmy/test.mjs` tests its course checks on Review of Systems, the only hub of courses that has one.
   When that hub's page comes down, only boards is left, and the cram sheet check will fail. Give the test a small made-up cram sheet then.

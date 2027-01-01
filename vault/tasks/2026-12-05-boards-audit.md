@@ -282,10 +282,10 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
 - [ ] The phone week's link and a short how-to sent to Sam ([DP-21](../../docs/boards/verify/dp-21/README.md))
 
 **B. What students would notice**
-- [ ] A photo or X-ray in a question opens large
-- [ ] The full-length exam: no cheers or scores between sections (QB-25 did most; check what is left)
-- [ ] The notes: readable sources in place of "Sources: LSN-2, ...", and sub-headings smaller than their section's title
-- [ ] Crown Harbor: BUG-223, 224, 230, 233 and 235
+- [x] A photo or X-ray in a question opens large
+- [x] The full-length exam: no cheers or scores between sections (QB-25 did most; today's XP and crowns are held now too)
+- [x] The notes (the redesign did it): readable sources in place of "Sources: LSN-2, ...", and sub-headings smaller than their section's title
+- [x] Crown Harbor: BUG-223 and 235 fixed, and 224 has a way out. BUG-230 and 233 are tests that stall now and then on a busy runner; nobody has seen either in the game
 
 **C. The wiring** ([T-15](../../docs/boards/tasks/T-15.md), [DP-22](../../docs/boards/game/BUILD.md))
 - [ ] `hubs.js` (the hub in, its Coming soon card out), `sw.js` with `facts.json`, `widget/ranks.js`, `review/`, `tools/publish-recap.js`, budgets
