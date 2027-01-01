@@ -22,7 +22,7 @@ a new `visit_secret`, so links to other people's places change.
 
 ## Turn it on (Sam, once, about 5 minutes on a computer)
 
-`migration_v113.sql` has to be on the live database first.
+`migration_v113.sql` is on the live database (2027-01-01).
 
 1. Open [script.google.com](https://script.google.com) in your own Google account and choose **New project**.
 2. Delete what is there and paste all of `tools/backup/drive-backup.gs`. Save.

@@ -312,7 +312,7 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
 **E. Safety**
 - [x] Where it lives: a private folder in Sam's Google Drive (Sam, 2027-01-01). The tools are built and a full restore passes on
   made-up rows: [how](../how-to/back-up-the-database.md)
-- [ ] `migration_v113.sql` applied, with Sam's OK (read-only functions; it doesn't wait for the launch)
+- [x] `migration_v113.sql` applied, with Sam's OK (2027-01-01; read-only functions)
 - [ ] Sam turns the backup on (5 minutes, the how-to's steps) and the first copy is in the folder
 - [ ] One practice restore of a real copy, on a computer of Sam's
 
