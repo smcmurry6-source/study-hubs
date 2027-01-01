@@ -23,7 +23,7 @@ the keys. The two pages that go with this one:
 | Address | the same | the same | a new one |
 | Students' progress | untouched | untouched | starts empty |
 | Gets | write access on GitHub | that, the database, the admin secret and the bills | a copy of the code, and accounts of their own |
-| Sees each student's data | no | **yes** | only their own class's |
+| Sees each student's data | not on any page, but see the warning below | **yes** | only their own class's |
 
 Students of any class can already use the INBDE Hub at its address, with no handover at all. A copy is only for a class
 that wants to change it, or wants its own leaderboards.
@@ -32,7 +32,7 @@ that wants to change it, or wants its own leaderboards.
 
 - **Don't rename the GitHub account, and don't move or rename the `study-hubs` repo, while students use it.** Everyone's
   progress is kept in their browser for the address `smcmurry6-source.github.io`. A new address starts every student from
-  zero (only Link my devices brings them back), and GitHub
+  zero, and nothing on the site could bring their progress back. GitHub
   [doesn't redirect a Pages site](https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository).
   GitHub's guide suggests renaming the account and making an organization with the old name. **That would lose the address for
   good here:** GitHub [retires an old name](https://docs.github.com/en/account-and-profile/reference/username-reference) when a
@@ -49,7 +49,9 @@ that wants to change it, or wants its own leaderboards.
    Sam says in [decisions](../decisions.md) what the helper may merge alone.
 
 The helper needs no secret: the After merge workflow uses the repo's own. Sam still does anything in Settings, on Supabase and
-on the admin page.
+on the admin page. **Pick someone you'd trust with all of it, though:** what gets merged runs with the site's keys (a file in
+`tools/data-fixes/` runs on the live database), so a person who can merge could reach the class's data if they tried. Someone
+you only want ideas or fixes from can send a pull request from their own copy, with no access at all.
 
 ## 2. Change keepers, same address
 
@@ -112,7 +114,7 @@ Nothing here is decided. Each answer goes in [decisions](../decisions.md).
 - [ ] **Who?** Name a keeper, or someone to ask, for the day Sam can't do it.
 - [ ] **After October 2028:** does the INBDE Hub stay up for the classes behind this one, or come down as planned?
 - [ ] **May a new keeper see each student's answers, reports and Timmy chats?** Students were told that only Sam does. The
-  safer answer is no: hand over nothing but helper access until this class has graduated.
+  safer answer is no: add only a helper until this class has graduated.
 - [ ] **What happens to this class's data once it graduates?** The About page promises that XP, rank and trophies are "kept for
   good", so deleting them needs a notice first ([what's kept](../reference/analytics-retention.md)).
 - [ ] **Who pays** for Timmy after Sam, or is he turned off?
