@@ -522,3 +522,5 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [ ] **`tools/ci/quiet.js` can fail at midnight Central** (2026-12-31, #845's "smoke (desktop)" job at 06:00 UTC): its phase 2 check expects the tenth answer to be worked out on
   the page, but `shRankLocal` (`widget/v3.js`) rightly reads the rank again on a new Central day, so a run that crosses midnight fails. A re-run passes. Run the check's page on a fixed
   date, away from midnight. A test only; its own PR into `main`.
+- [ ] **Record the INBDE Hub's Deep dive notes?** (2027-01-01, left out by Sam for now: "just leave out deep dive right now"): about 15.5 hours and 400-465 MB more, which would put the audio site near
+  its 750 MB warning. Sam's call, from how much Core is played. The tools already handle it (`python3 tools/narrate.py boards --level full`): [the Core task](done/2027-01-01-boards-narrate-core.md) has the sizes.
