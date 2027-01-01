@@ -10,8 +10,9 @@ status: building
 **Students see "INBDE Hub"**, or "INBDE" for short (Sam, 2026-12-31). The id, folder and address stay `boards`, and notes for agents still say "boards hub". Never write "Boards Hub" where a student reads it.
 
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
-and a game built around the questions (Crown Harbor). It is being built on its own branch, `claude/boards-hub`, in draft
-PR https://github.com/smcmurry6-source/study-hubs/pull/70. Nothing of it is on the live site yet. Orthodontics, occlusion and TMD
+and a game built around the questions (Crown Harbor). **It launched on 2027-01-01**
+([#70](https://github.com/smcmurry6-source/study-hubs/pull/70), Sam: "Merge"), so `main` is what students see: a change on `claude/boards-hub` reaches
+them only when that branch is merged into `main`. What's left of the launch: [the launch list](../tasks/2026-12-05-boards-audit.md). Orthodontics, occlusion and TMD
 (T-21 Part B, 2026-12-15) has 48 checked questions, 19 across five cases. Question 0102 is retired. The screening decision in the first case now uses 0149. See the unit’s blueprint and the [session decision](../decisions.md).
 
 **Question bank expansion (QB).** Read [the plan](../../docs/boards/bank/README.md) and take the next available
