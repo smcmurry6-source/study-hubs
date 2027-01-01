@@ -41,6 +41,7 @@ here into pixel sprites that keep their depth, surface direction, material and g
 | The supply bag as it opens, eight frames | `bag.glsl` | `node bag.js && python3 bag.py`, into `game/bag.webp` |
 | The loading screen's harbor, boat and lighthouse | `load.js` | `node load.js && python3 load.py`, into `game/load.webp` and `world/load.json` |
 | Timmy's face when he talks | `timmy.glsl` | `node timtalk.js && python3 timtalk.py`, into `game/timmy.webp` |
+| What the menus are made of: the plans, sofa, badge, jars, hammer, gear, stamp, knob, switch and the rest | `desk.glsl` | `node desk.js`, `python3 desk.py [look dir]`, which writes `menu-desk.webp` and `src/boards/pocket/ui/props.json` |
 | The place behind each ride down or home, and Timmy on the lift | nothing by hand: it's photographed from the built game. Run it again when a region's look changes | `node trip.js [region ...] && python3 trip.py`, into `game/trip-<region>.webp` and `trip.webp` |
 | The moving card on the hub's Home (`hubs/boards/card.js` draws it): the eight places in three depths, the practice with everyone about, and who's in them | nothing by hand: photographed from the built game too. Run it again when a region or the practice looks different | `node card.js [region ...]`, `node cardhome.js`, `python3 card.py`, into `game/card-<region>.webp`, `card-home.webp`, `card-timmy.webp` and `hubs/boards/card.json` |
 

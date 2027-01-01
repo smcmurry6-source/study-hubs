@@ -238,5 +238,5 @@ module.exports.LANDS = LANDS;
 module.exports.onward = (el, url, o) => onward(el, url, o, { LANDS, THINGS, make, picture, clamp, lerp, rnd, WIDE, HIGH, GROUND });
 });
 window.BoardsPocketTrip = require("trip.js");
-window.BoardsPocketTripParts = require;
+window.BoardsPocketTripParts = function(k){ return made[k]; };
 })();

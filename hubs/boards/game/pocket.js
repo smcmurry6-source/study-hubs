@@ -600,13 +600,13 @@ const TREES=[[-44,24,0],[-78,99,1],[-38,157,2],[-70,229,'pine'],[-30,301,1],[-11
 [592,45,1],[586,155,'pine'],[610,261,0],[586,346,2],[-150,293,0],[-96,336,2]];
 const BUSHES=[[-12,261],[37,248],[-52,261],[32,346],[117,346],[-20,80],[-16,195],[248,346],[387,344],[570,213],[-80,346]],POSTS=[[-92,374],[24,374],[123,374],[280,374],[440,374],[48,275],[97,320]];
 const YARD={x:-84,z:231,w:28,d:17};
-const NOTICE=[97,262],OUT=[[...NOTICE,13],[100,292,11],[48,354,7],[-26,322,12],[19,298,11],[50,236,4],[87,236,4],[96,235,9],[101,237,9],[-10,235,9],[-14,235,9],[-24,317,12],[84,236,8]];
+const NOTICE=[97,262],SIGN=[42,308],OUT=[[...NOTICE,13],[...SIGN,11],[48,354,7],[-26,322,12],[19,298,11],[50,236,4],[87,236,4],[96,235,9],[101,237,9],[-10,235,9],[-14,235,9],[-24,317,12],[84,236,8]];
 function taken(S){
 const on=new Uint8Array(YARD.w*YARD.d),all=[...OUT,...TREES.map(([x,z,k])=>[x,z,k==='pine'?11:9]),...BUSHES.map(([x,z])=>[x,z,9]),...POSTS.map(([x,z])=>[x,z,5])];
 for(let r=0;r<YARD.d;r++)for(let c=0;c<YARD.w;c++){const x=YARD.x +(c + .5)*S,z=YARD.z +(r + .5)*S;if(x>53&&x<83||all.some(([a,b,n])=>Math.hypot(x - a,z - b)<n))on[r*YARD.w + c]=1;}
 return on;
 }
-module.exports={NOTICE,TREES,BUSHES,POSTS,YARD,taken};
+module.exports={NOTICE,SIGN,TREES,BUSHES,POSTS,YARD,taken};
 });
 def("world/yard.js",function(module,require){
 'use strict';
@@ -614,7 +614,7 @@ const{PI,TAU,lerp,clamp,rand,pick,hex,C}=require("world/kit.js"),S=require("data
 const step=(a,b,x)=>{const k=clamp((x - a)/(b - a),0,1);return k*k*(3 - 2*k);},mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k)),rnd=n=>{const x=Math.sin(n*127.1 + 11.7)*43758.5453;return x - Math.floor(x);};
 const LAWN={winter:[M.SNOW,M.SNOW,95],spring:[81,80,81],summer:[83,82,83],fall:[85,84,85]};
 const LEAVES={bloom:[[86,87],[87,86],[86,86]],spring:[81,80],summer:[92,93],fall:[[88,90],[89,88],[90,93],[91,88],[88,89]]};
-const{TREES,BUSHES,POSTS}=require("world/lawn.js");
+const{TREES,BUSHES,POSTS,SIGN}=require("world/lawn.js");
 const DAY={winter:{bg:[.5,.6,.8],warm:[.89,.89,.92]},spring:{bg:[.58,.76,.79],warm:[.94,.93,.9]},summer:{bg:[.48,.71,.77],warm:[.97,.92,.85]},fall:{bg:[.74,.66,.58],warm:[.98,.9,.82]}},NIGHT=[.1,.12,.27],DUSK=[.82,.52,.54];
 module.exports=function yard(w){
 const{V,calm}=w,FALL=Array.from({length:170},(_,i)=>[rnd(i),rnd(i + 200),.5 + rnd(i + 400),rnd(i + 600)*TAU]);
@@ -651,7 +651,7 @@ for(let i=0;i<12;i++){const x=-258 + i*63 +(i>4?28:0);put('fence',x,362,0,{map:c
 const boat=(kind,x,z,i)=>{const a=E.SPR.boat&&E.SPR.boat.a[kind];if(a)put('boat',x,z,a[0]+ Math.floor(t*1.6 + i)% a[1],{map:[[M.CORAL,[M.CORAL,M.TEAL,M.BLUEG][i % 3]]]},-27);};
 const post=([x,z],i)=>{put('lamp2',x,z,0,{map:cap(.3 + rnd(i)*.5,M.INK),bias:sky.lamp*.1});return P(x,40,z);},lamps=POSTS.map(post);
 if(town.length&&window.BoardsPocketMore)window.BoardsPocketMore.town(w,{P,put,tree,bush,boat,ground,sky,post},town);
-put('sign',100,292,0,{map:cap(.5,M.WOOD),rot:begun?0:.13});put('mailbox',48,354,0,{map:cap(.4,M.CORAL)});
+put('sign',...SIGN,0,{map:cap(.5,M.WOOD),rot:begun?0:.13});put('mailbox',48,354,0,{map:cap(.4,M.CORAL)});
 {const p=P(-20,-27,554),up=78;E.spr('lighth',0,p[0],p[1],p[2],{map:cap(.6,M.CORAL)});if(sky.lamp>.3){const q=P(-20,up - 27,554);E.light(q[0],q[1],q[2]+ 8,120,(.6 + .6*Math.max(0,Math.sin(t*.8)))*sky.lamp,C.warm,.5*sky.lamp);}}
 const along=(v,i)=>((t*v + i*290)% 1060)- 290;
 boat('fish',270,482,0);if(s.name!=='winter'&&wet.fog<.7)boat('fish',along(4,1),524,1);if(s.name==='summer'||(s.name==='spring'&&s.day>6)){boat('sail',along(6,2),560,2);if(s.name==='summer'){boat('sail',520 - along(5,0),604,4);boat('sail',along(3,1.4),644,5);}}
@@ -1230,7 +1230,7 @@ w.wait=ms=>new Promise(r=>{tweens.push({t:0,d:ms,f:null,r});});
 w.tween=(ms,f,e='io')=>new Promise(r=>{f(0);tweens.push({t:0,d:ms,f:k=>f(EASE[e](k)),r});});
 w.later=(f,ms)=>{const t=setTimeout(()=>{timers.delete(t);if(!closed)f();},ms);timers.add(t);};
 w.stop=ms=>{w.stopT=Math.max(w.stopT,calm?0:ms);};
-w.shake=k=>{w.shakeK=Math.max(w.shakeK,calm?0:k);};
+w.shake=k=>{w.shakeK=Math.max(w.shakeK,calm||w.steady?0:k);};
 w.sfx=(name,x=V.x,late=0)=>{if(api.onsound&&!closed)api.onsound(name,clamp((x - V.x)/ 170,-1,1),late / 1000 / w.pace);};
 w.when=()=>({...seasons.now(),...(o.when&&o.when())});w.ramps=ART.ramps;
 w.home=home;
@@ -1345,7 +1345,7 @@ glance(){if(calm)return;const g=glance={},[x,y]=K.street();V.tx=x;V.ty=y;V.near=
 wear(f){w.fit=f&&f(w);},weather(f){w.air=f&&f(w);},help(){if(w.fit)w.fit.hop();},
 film(f){w.fade();mode='fight';owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.clearBits();w.film=null;w.film=f(w);w.E.use('opening');return w.film;},sheet(n,s){w.E.add(n,s);return w.E.load(n);},turn:n=>w.E.use(n),
 fade:ms=>w.fade(ms),veil(on){w.veiled=on;},scene(m){if(m===mode&&!w.film)return;w.fade();if(w.film){w.film=null;if(w.E.has('decor'))w.E.use('decor');}mode=m;owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.E.use(m==='fight'?where:'people');w.E.use(m==='fight'?'burrow':'rooms');if(m!=='fight'){if(w.stand)w.stand.stop();w.stand=null;w.E.use('yard');season();}w.clearBits();V.close=0;home();V.snap=true;w.flash=0;},
-tick(f){ticks.push(f);},get pace(){return w.pace;},get calm(){return calm;},setSpeed(s){w.pace=s;},
+tick(f){ticks.push(f);},get pace(){return w.pace;},get calm(){return calm;},setSpeed(s){w.pace=s;},set steady(v){w.steady=v;},
 close(){
 if(closed)return;closed=true;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers.clear();tweens=[];sized.disconnect();
 const E=w.E;if(E){const lost=E.dead;E.dead=true;if(!lost)E.free();}
@@ -1417,6 +1417,7 @@ const pix=rows=>`<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rende
 const ICONS={
 on:['....k......','...kk...k..','kkkkk.k..k.','kkkkk..k.k.','kkkkk..k.k.','kkkkk.k..k.','...kk...k..','....k......'],
 off:['....k......','...kk......','kkkkk.k..k.','kkkkk..kk..','kkkkk..kk..','kkkkk.k..k.','...kk......','....k......'],
+gear:['...k.k...','.kkkkkkk.','.kk...kk.','kk.....kk','.k.....k.','kk.....kk','.kk...kk.','.kkkkkkk.','...k.k...'],
 close:['kk.....kk','kkk...kkk','.kkk.kkk.','..kkkkk..','...kkk...','..kkkkk..','.kkk.kkk.','kkk...kkk','kk.....kk'],
 door:['kkkkkk....','k....k....','k....k.k..','k....k.kk.','k..kkkkkkk','k..kkkkkkk','k....k.kk.','k....k.k..','k....k....','kkkkkk....'],
 closer:['...kkk...','...kkk...','...kkk...','kkkkkkkkk','kkkkkkkkk','kkkkkkkkk','...kkk...','...kkk...','...kkk...'],
@@ -1431,17 +1432,9 @@ const count=(n,one,many=one + 's')=>`${n} ${n===1?one:many}`;
 const nav=typeof navigator==='undefined'?{userAgent:''}:navigator,apple=(/iPhone|iPod|iPad/.exec(nav.userAgent)||[/Macintosh/.test(nav.userAgent)&&nav.maxTouchPoints>1?'iPad':''])[0];
 module.exports={apple,esc,pic,count,icon:k=>pix(ICONS[k]),sheet:PICTURES};
 });
-def("data/words.js",function(module,require){
-'use strict';
-module.exports={
-Block:'Stops that much damage this turn.',Tartar:'A germ’s armor. It has to be broken first.',Charged:'Your next instrument does double: damage, Block, Dose or healing.',
-Exposed:'The front germ’s next attack does double.',Numb:'Its next attack does half. With a number, its next few.',Dose:'Damage at the end of each turn. Fades by 2. Half through tartar.',
-Loose:'It takes half again as much damage this turn.',Set:'This instrument stays on the field for the whole fight.',
-};
-});
 def("ui/page.js",function(module,require){
 'use strict';
-const{esc,icon,pic,count}=require("ui/kit.js"),WORDS=require("data/words.js");
+const{esc,icon,pic,count}=require("ui/kit.js");
 const SHELL=`
 <canvas id="dp-view" aria-hidden="true"></canvas>
 <header id="dp-hud" hidden>
@@ -1465,15 +1458,8 @@ const SHELL=`
 <nav id="dp-home" aria-label="Your practice" hidden></nav>
 <section id="dp-place" aria-label="Your things" hidden></section>
 <p id="dp-now" hidden></p>
-<div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('door')}</button></div>
+<div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-gear" type="button" aria-label="Settings">${icon('gear')}</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('door')}</button></div>
 <div id="dp-look" role="group" aria-label="Look around">${[['closer','Closer'],['further','Further away'],['pot','Move your things'],['house','Back to how it was']].map(([k,t])=>`<button type="button" id="dp-look-${k}" aria-label="${t}">${icon(k)}</button>`).join('')}</div>
-<dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
-<label><input id="dp-simple" type="checkbox"> Simple graphics next time you open the game</label>
-<ul id="dp-how"></ul>
-<h3>Eight words</h3><dl>${Object.entries(WORDS).map(([w,t])=>`<div><dt>${w}</dt><dd>${t}</dd></div>`).join('')}</dl>
-<div id="dp-mix" hidden><h3>Sound</h3>${[['music','Music'],['effects','Effects']].map(([k,t])=>`<label class="dp-vol"><span>${t}</span><input type="range" id="dp-${k}" min="0" max="100" step="5"></label>`).join('')}<p id="dp-doing"></p></div>
-<p class="dp-keys">Keys: 1 to 4 choose a practice action, 1 to 5 pick an answer, S sure, N not sure, Enter continue, 1 to 9 play an instrument, left and right pick a germ, E end turn, B the patient box, arrows look around the practice, + and − come closer and go further, 0 goes back. With something in your hand: arrows move it, R turns it, Enter puts it down, Delete puts it in the box, Escape puts it back.</p>
-<button type="button" class="dp-go" id="dp-helpClose">Got it</button></dialog>
 <dialog id="dp-storage" aria-labelledby="dp-storageH" aria-describedby="dp-storageText"><h2 id="dp-storageH">Progress at risk</h2>
 <p id="dp-storageText">This device couldn’t save your game. Keep this tab open, free up space and try again.</p>
 <button type="button" class="dp-go" id="dp-retry">Try again</button>
@@ -1501,7 +1487,7 @@ hand.classList.toggle('dp-lots',hand.childElementCount>limit);
 }
 const top=hd.hidden?(wide()?0:56):hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top -(wide()?40:0),r={x:0,y:top,w,h:h - top,home:!$('home').hidden&&wide()};
 const scene=!pn.hidden&&pn.querySelector('.dp-arena');
-if(scene){const a=scene.getBoundingClientRect(),b=el.getBoundingClientRect();Object.assign(r,{x:a.left - b.left,y:a.top - b.top,w:a.width,h:Math.max(120,a.height)});}
+if(scene&&scene.offsetWidth){const a=scene.getBoundingClientRect(),b=el.getBoundingClientRect();Object.assign(r,{x:a.left - b.left,y:a.top - b.top,w:a.width,h:Math.max(120,a.height)});}
 else if(!pn.hidden){if(wide())r.w=Math.max(260,pn.offsetLeft + 4);else r.h=Math.max(120,h - pn.offsetHeight - 8 - top);}
 else if(!pl.hidden){
 r.h=Math.max(150,h - pl.offsetHeight - top + handInset());
@@ -1540,7 +1526,7 @@ b.hidden=area.scrollHeight<=area.clientHeight + b.offsetHeight + 1;
 b.dataset.up=area.scrollHeight - area.clientHeight - area.scrollTop<3;
 b.textContent=b.dataset.up==='true'?'Back to top ↑':'Scroll for more ↓';
 }
-let opened=0;
+let opened=0,dress=null;
 function sheet(html,label){
 scrollWatch.disconnect();opened=performance.now();
 const p=$('panel');p.hidden=true;p.classList.remove('dp-turn');hold(false);p.innerHTML='<div class="dp-sheet">' + html + '</div>';if(label)p.setAttribute('aria-label',label);else p.removeAttribute('aria-label');
@@ -1561,7 +1547,7 @@ scrollWatch.observe(area);
 area.addEventListener('load',refreshCue,true);
 }
 if($('toPrac')){const x=Object.assign(document.createElement('button'),{type:'button',id:'dp-shut',innerHTML:icon('close'),title:'Close'});x.setAttribute('aria-label','Close this menu');x.onclick=()=>$('toPrac')?.click();p.firstChild.prepend(x);}
-settle(p);void p.offsetWidth;p.hidden=false;$('play').hidden=$('home').hidden=$('now').hidden=true;p.focus({preventScroll:true});layout();return p;
+if(dress)dress(p);settle(p);void p.offsetWidth;p.hidden=false;$('play').hidden=$('home').hidden=$('now').hidden=true;p.focus({preventScroll:true});layout();return p;
 }
 function home(now,list){
 if($('home').hidden)shield();
@@ -1645,7 +1631,7 @@ function shout(t,cls=''){const n=++shouted;$('shout').innerHTML=`<span class="${
 const say=t=>{$('said').textContent=t;};
 return{
 el,$,all,wide,layout,clear,also,sheet,shield,fetching,home,hold,hud,jolt,intents,quiet,bubble,hush,mine:k=>whose===k,get speaking(){return !!voice;},get lifted(){return lifted;},get fresh(){return performance.now()- opened<400;},popup,shout,say,up,told,
-set onAim(f){onAim=f;},
+set onAim(f){onAim=f;},set dress(f){dress=f;},
 phase(p){el.dataset.phase=p;if(p!=='home')$('home').hidden=$('now').hidden=true;if(p!=='place')$('place').hidden=true;layout();},
 world(world){W=world;W.onresize=layout;W.tick(follow);layout();},
 close(){scrollWatch.disconnect();watch.disconnect();all('dialog[open]').forEach(d=>d.close());},
@@ -2368,9 +2354,27 @@ terrarium:{friends:[2,4,6]},
 const day=(levels,id,what)=>levels[id]?DAY[id][what][Math.min(3,levels[id])- 1]:0;
 module.exports={DAY,day};
 });
+def("data/balance.js",function(module,require){
+'use strict';
+module.exports={
+small:{hp:1,pow:1},tough:{hp:1,pow:1},boss:{hp:1,pow:1},
+group:{2:{hp:.62,pow:.62},3:{hp:.45,pow:.45}},
+stop:.05,
+story:[.92,.96,.985],
+teach:{2:.9,3:.84},
+guest:[{hp:2.4,pow:1.75},{hp:2.6,pow:1.98}],
+gentle:.8,
+mode:{easy:{name:'Easy',hp:.6,pow:1.1,pay:1.5},hard:{name:'Hard',hp:1.6,pow:.62,pay:.65},super:{name:'Super hard',hp:2.4,pow:.24,pay:.35}},
+rested:{usual:9,each:.095,depth:.06,least:.75,most:1.5},
+germ:{
+redcomplex:{hp:1.46,pow:1.20},cavity:{hp:1.56,pow:0.67},lodger:{hp:0.44,pow:0.95},bruxa:{hp:1.87,pow:1.74},
+shaggy:{hp:1.58,pow:1.44},wisdom:{hp:1.00,pow:1.57},storm:{hp:1.34,pow:1.06},ringmaster:{hp:1.28,pow:1.20},
+},
+};
+});
 def("learn/cases.js",function(module,require){
 'use strict';
-const{day:room}=require("data/day-rooms.js");
+const{day:room}=require("data/day-rooms.js");const{mode:MODES}=require("data/balance.js");
 const PER_DAY=2,RIGHT=25,WELL=60,PASS=.6;
 const BACK=60,AGAIN=3,NEW_DAYS=14;
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
@@ -2422,7 +2426,7 @@ function finish(v,ctx,gift=null,rates={right:RIGHT,well:WELL}){
 const r=rows(v,ctx),right=r.filter(x=>x.ok).length,well=right / r.length>=PASS;v.end={right,of:r.length,well,pay:right*rates.right +(well?rates.well:0),each:rates.right,gift:well?gift:null,at:0};return r;
 }
 const perDay=levels=>PER_DAY + room(levels,'wait','patients')+ room(levels,'op2','patients');
-const rates=levels=>{const k=1 + room(levels,'op2','more');return{right:Math.round((RIGHT + room(levels,'op','right'))*k),well:Math.round(WELL*k)};};
+const rates=(levels,mode)=>{const k=(1 + room(levels,'op2','more'))*(MODES[mode]?MODES[mode].pay:1);return{right:Math.round((RIGHT + room(levels,'op','right'))*k),well:Math.round(WELL*k)};};
 module.exports={perDay,rates,PER_DAY,RIGHT,WELL,PASS,BACK,AGAIN,hash,cases,stands,day,waiting,more,visit,load,asked,next,answer,rows,finish};
 });
 def("data/people.js",function(module,require){
@@ -2557,7 +2561,7 @@ if(g.phase()!=='chart')return;g.to('act');sound.play('lock');if(elsewhere())retu
 cases.answer(v,q,{pick,sure,shown});if(cases.next(v,ctx)){save.setChair(v);show();}else finish();
 }
 function finish(){
-const p=people.get(v.case),rows=cases.finish(v,ctx,p.gift,cases.rates(save.levels));if(v.case&&!d.seen.includes(v.case))d.seen.push(v.case);save.visited({chair:v,day:d,pay:v.end.pay,gift:v.end.gift});sync.soon();
+const p=people.get(v.case),rows=cases.finish(v,ctx,p.gift,cases.rates(save.levels,save.mode));if(v.case&&!d.seen.includes(v.case))d.seen.push(v.case);save.visited({chair:v,day:d,pay:v.end.pay,gift:v.end.gift});sync.soon();
 rows.forEach(r=>g.record(r.q,r.pick,r.sure));if(v.case){keep(rows);g.seen(caseOf(v.case).units,rows);}show();
 }
 function keep(rows){
@@ -2649,6 +2653,14 @@ surgery:{name:'Surgery suite',cost:at(2500),text:['Tough germs drop three charms
 garden:{name:'Garden',cost:at(3000),text:['One more person to meet on every path.','One more person to meet, and everyone has something rare to offer.','One more person to meet, with something rare, and three offers each, not two.']},
 };
 });
+def("data/words.js",function(module,require){
+'use strict';
+module.exports={
+Block:'Stops that much damage this turn.',Tartar:'A germ’s armor. It has to be broken first.',Charged:'Your next instrument does double: damage, Block, Dose or healing.',
+Exposed:'The front germ’s next attack does double.',Numb:'Its next attack does half. With a number, its next few.',Dose:'Damage at the end of each turn. Fades by 2. Half through tartar.',
+Loose:'It takes half again as much damage this turn.',Set:'This instrument stays on the field for the whole fight.',
+};
+});
 def("data/encounters.js",function(module,require){
 'use strict';
 module.exports={
@@ -2685,23 +2697,6 @@ depth:{from:11,follows:'the last night of a story',text:'The path goes deeper no
 const taught=(night,id)=>!night||night>=LESSONS[id].from;
 const FOUND=['hoe','finishing','sealant','gel','etch','planing','spray','checkup','articaine','matrix','polisher','slow','enamel','drip','crown','gracey','carbide','loading','debridement','rotary','nightguard','antifungal','postcore'];
 module.exports={LESSONS,taught,FOUND};
-});
-def("data/balance.js",function(module,require){
-'use strict';
-module.exports={
-small:{hp:1,pow:1},tough:{hp:1,pow:1},boss:{hp:1,pow:1},
-group:{2:{hp:.62,pow:.62},3:{hp:.45,pow:.45}},
-stop:.05,
-story:[.92,.96,.985],
-teach:{2:.9,3:.84},
-guest:[{hp:2.4,pow:1.75},{hp:2.6,pow:1.98}],
-gentle:.8,
-rested:{usual:9,each:.095,depth:.06,least:.75,most:1.5},
-germ:{
-redcomplex:{hp:1.46,pow:1.20},cavity:{hp:1.56,pow:0.67},lodger:{hp:0.44,pow:0.95},bruxa:{hp:1.87,pow:1.74},
-shaggy:{hp:1.58,pow:1.44},wisdom:{hp:1.00,pow:1.57},storm:{hp:1.34,pow:1.06},ringmaster:{hp:1.28,pow:1.20},
-},
-};
 });
 def("data/patients.js",function(module,require){
 'use strict';
@@ -2758,13 +2753,13 @@ const{DEF,BAG}=require("data/instruments.js"),{taught}=require("data/lessons.js"
 const MOODS=require("data/moods.js"),DEPTHS=require("data/depths.js"),ROOM=require("data/night-rooms.js"),TRADES=require("data/encounters.js"),{scenes}=require("data/scenes.js"),B=require("data/balance.js"),PATIENTS=require("data/patients.js"),STAFF=require("data/staff.js");
 const fights=require("rules/fight.js"),path=require("rules/path.js"),{next,shuffle}=require("rules/rng.js"),LAST='finale';
 const HEALTH=60,CAMP=.3,GIFT=25,PRICE={instrument:50,charm:120,rare:180,remove:40},PAY=fights.PAY,PRIZE=40;
-function create({seed=1,region='gumwood',story=0,kit='student',depth=0,mood=null,rooms={},helper=null,pool=Object.keys(DEF),solace=false,carried=null,teach=0,staff=[],gentle=false,want=null}={}){
+function create({seed=1,region='gumwood',story=0,kit='student',depth=0,mood=null,rooms={},helper=null,pool=Object.keys(DEF),solace=false,carried=null,teach=0,staff=[],gentle=false,want=null,mode=null}={}){
 const K=KITS[kit],n={
 v:1,seed:seed | 0,teach,region,story,kit,depth,mood,rooms:{...rooms},staff:staff.slice(),helper,pool:pool.slice(),charms:carried?[carried]:[],uid:0,bag:[],tally:{},coin:0,
 max:0,hp:0,stage:'path',at:-1,way:0,trail:[],path:null,fight:null,offer:null,shop:null,meeting:null,after:null,family:null,
 asked:0,right:0,best:0,streak:0,stops:0,earned:{tips:0},spent:0,lost:0,won:null,friends:[],polish:room({rooms},'hygiene','polish'),rolls:room({rooms},'kids','reroll'),trim:staff.includes('theo')?STAFF.theo.n:0,flowers:0,swapped:false,met:null,read:null,tough:Math.imul(seed ^ 0x5bd1e995,0x9e3779b1)>>> 31,
 };
-if(want)n.want=want;if(gentle)n.gentle=true;
+if(B.mode[mode])n.mode=mode;if(want)n.want=want;if(gentle)n.gentle=true;
 n.max=Math.min(K.health,depth>=3?K.health -(HEALTH - DEPTHS[2].n):K.health)+ room(n,'break','health');n.hp=n.max;
 n.bag=(teach===1?BAG:K.bag).map(id=>card(n,id));n.path=teach===1?{stops:[[{kind:'boss',to:[]}]]}:region===LAST?{stops:[[{kind:'tough',to:[0]}],[{kind:'camp',to:[0]}],[{kind:'boss',to:[]}]]}:path.make(n,{depth,mood,region,garden:rooms.garden||0,teach});
 if(staff.includes('kit'))n.bag.push(card(n,STAFF.kit.tool));if(staff.includes('amara'))for(const stop of n.path.stops.flat())if(stop.kind==='germ')stop.who=group(n);
@@ -2821,11 +2816,11 @@ function helperN(n,id){return fights.helped({helper:n.helper,mood:n.mood},id);}
 const first2=n=>(n.story===1||n.story===2)&&!!(PATIENTS[n.region]||{}).ends,last=n=>first2(n)?PATIENTS[n.region].ends[n.story - 1]:byRegion(n.region,'boss')[0];
 function tough(n,i){const two=byRegion(n.region,'tough');if(first2(n))return two.find(id=>id!==last(n));return two[((n.tough||0)+ n.path.stops.slice(0,i).filter(st=>st[0].kind==='tough').length)% two.length];}
 function foes(n,kind){
-const own=id=>({hp:1,pow:1,...B.germ[id]}),R=B.rested,rested=Math.min(R.most,Math.max(R.least,1 +(R.usual - n.asked)*(n.depth?R.depth:R.each))),deep=1 + B.stop*n.at,tale=(n.story?B.story[n.story - 1]:1)*(B.teach[n.teach]||1)*(n.gentle?B.gentle:1),one=(id,role,g={hp:1,pow:1})=>({id,scale:B[role].hp*(role==='boss'?rested:1)*own(id).hp*g.hp*tale*(role==='boss'?1:deep),pow:B[role].pow*own(id).pow*g.pow*tale*(role==='boss'?1:deep)});
+const own=id=>({hp:1,pow:1,...B.germ[id]}),R=B.rested,rested=Math.min(R.most,Math.max(R.least,1 +(R.usual - n.asked /((B.mode[n.mode]||{}).hp||1))*(n.depth?R.depth:R.each))),deep=1 + B.stop*n.at,tale=(n.story?B.story[n.story - 1]:1)*(B.teach[n.teach]||1)*(n.gentle?B.gentle:1),M=B.mode[n.mode]||{hp:1,pow:1},one=(id,role,g={hp:1,pow:1})=>({id,scale:M.hp*B[role].hp*(role==='boss'?rested:1)*own(id).hp*g.hp*tale*(role==='boss'?1:deep),pow:M.pow*B[role].pow*own(id).pow*g.pow*tale*(role==='boss'?1:deep)});
 if(n.teach===1)return[{...FIRST}];if(n.region===LAST)return[{id:'dust',n:kind==='boss'?4:0}];
 if(kind==='tough')return[one(tough(n,n.at),'tough')];
 if(kind==='boss'){
-const end=last(n),list=first2(n)?[{...one(end,'tough'),scale:rested*tale*own(end).hp*B.guest[n.story - 1].hp,pow:tale*own(end).pow*B.guest[n.story - 1].pow}]:[one(end,'boss')];
+const end=last(n),list=first2(n)?[{...one(end,'tough'),scale:M.hp*rested*tale*own(end).hp*B.guest[n.story - 1].hp,pow:M.pow*tale*own(end).pow*B.guest[n.story - 1].pow}]:[one(end,'boss')];
 if(n.depth>=12)list.push(one(shuffle(n,byRegion(n.region,'small')).find(id=>id!=='raft'),'small',B.group[2]));return list;
 }
 const who=n.path.stops[n.at][n.way].who||group(n);return who.map(id=>one(id,'small',who.length>1?B.group[who.length]:undefined));
@@ -2895,14 +2890,15 @@ if(w.instrument){n.offer=some(n,3).map(c=>({...c,up:1}));n.stage='pick';return n
 }
 const STALLS=[{odds:1 / 2,stake:20,pays:42},{odds:1 / 6,stake:10,pays:65},{odds:3 / 4,stake:30,pays:38}];
 function bet(n,k){const b=STALLS[k];if(n.region!=='fair'||n.stage!=='path'||!b||n.betAt===n.at||money(n)<b.stake)return n;n.betAt=n.at;n.spent += b.stake;n.bet=next(n)<b.odds;if(n.bet)n.earned.tips += b.pays;return n;}
-function earned(n){const s=n.fight;return(n.right +(s?s.right:0))*PAY.right + n.stops*PAY.stop + n.earned.tips +(n.read?n.read.sum:0)- n.lost;}
+const rate=n=>B.mode[n.mode]?B.mode[n.mode].pay:1;
+function earned(n){const s=n.fight;return Math.round(((n.right +(s?s.right:0))*PAY.right + n.stops*PAY.stop + n.earned.tips +(n.read?n.read.sum:0))*rate(n))- n.lost;}
 function studied(n,unit){if(n.read&&n.read.units.includes(unit))n.read.sum += n.read.pay;return n;}
 function pay(n){
 const more=(n.mood==='payday'?MOODS.payday.pay:0)+ .08*n.depth +(n.charms.includes('change')?CHARMS.change.n:0),lines=[[`${n.right} right ${n.right===1?'answer':'answers'}`,n.right*PAY.right]];
 if(n.best>=3)lines.push([`Best run of ${n.best}`,n.best*PAY.run]);
 if(n.stops&&n.teach!==1)lines.push([`${n.stops} ${n.stops===1?'stop':'stops'} cleared`,n.stops*PAY.stop]);if(n.won)lines.push(['Pocket cleared',taught(n.teach,'peddler')&&n.region!==LAST&&n.mood!=='lowtide'?PRIZE:PAY.boss]);if(n.read&&n.read.sum)lines.push(['From what you read',n.read.sum]);if(n.earned.tips)lines.push(['Found on the way',n.earned.tips]);
-const sum=lines.reduce((a,l)=>a + l[1],0);if(more)lines.push(['Tonight’s extra',Math.round(sum*more)]);if(n.lost)lines.push(['Taken by gremlins',-n.lost]);if(n.spent)lines.push(['Spent on the way',-n.spent]);
-return{lines,total:Math.max(n.right*PAY.right - n.spent,lines.reduce((a,l)=>a + l[1],0),0)};
+const sum=lines.reduce((a,l)=>a + l[1],0);if(more)lines.push(['Tonight’s extra',Math.round(sum*more)]);if(n.mode){const all=lines.reduce((a,l)=>a + l[1],0);lines.push([`${B.mode[n.mode].name} pays ${rate(n)>1?'more':'less'}`,Math.round(all*(rate(n)- 1))]);}if(n.lost)lines.push(['Taken by gremlins',-n.lost]);if(n.spent)lines.push(['Spent on the way',-n.spent]);
+return{lines,total:Math.max(Math.round(n.right*PAY.right*rate(n))- n.spent,lines.reduce((a,l)=>a + l[1],0),0)};
 }
 function soFar(n){const s=n.fight;return pay(s?{...n,right:n.right + s.right,best:Math.max(n.best,s.best),lost:n.lost + s.stolen,earned:{tips:n.earned.tips + s.tips}}:n);}
 module.exports={soFar,some,create,ways,cable,go,settle,take,reroll,polish,trim,studied,wear,camp,buy,sell,leave,fair,meet,reply,offer,bet,STALLS,money,pay,foes,last,tough};
@@ -3415,8 +3411,9 @@ get day(){return get('day',null);},setDay(v){last('day',v);},get chair(){return 
 visited({chair,day,pay,gift}){mine((p,s)=>{p.earned += pay;if(chair.case){p.cases++;if(chair.end.well)p.good++;if(!s.last.first&&chair.who.name)s.last.first={at:4e12 - now(),v:chair.who.name};}for(const[k,v]of[['chair',chair],['day',day]])s.last[k]={at:Math.max(now(),(s.last[k]||{at:0}).at + 1),v:JSON.parse(JSON.stringify(v))};if(gift)s.best['thanks:' + gift]=(s.best['thanks:' + gift]||0)+ 1;});},
 get pack(){const v=get('pack',null);return isObj(v)?v:{};},setPack(v){if(text(v)!==text(this.pack))last('pack',v);},
 get solace(){return get('solace',false)===true;},setSolace(on){if(on!==(get('solace',false)===true))last('solace',!!on);},
+pref(k,d){return get(k,d);},setPref(k,v){last(k,v);},get mode(){return get('mode','normal');},setMode(v){last('mode',v);},get tips(){return get('tips',true)!==false;},setTips(on){last('tips',!!on);},
 setSound(on){last('sound',!!on);},setVolume(k,v){last(k,v);},night(v){if(v||get('night',null))last('night',v?JSON.parse(JSON.stringify(v)):null);},
-erase(){put(KEY + ':said',{});change(s=>{const born={};for(const k in s.born)born[k]=s.born[k]+ 1;Object.assign(s,blank(),{born},{last:Object.fromEntries(['sound','music','effects'].filter(k=>s.last[k]).map(k=>[k,s.last[k]]))});});},
+erase(){put(KEY + ':said',{});change(s=>{const born={};for(const k in s.born)born[k]=s.born[k]+ 1;Object.assign(s,blank(),{born},{last:Object.fromEntries(['sound','music','effects','mode','tips','quick','shake'].filter(k=>s.last[k]).map(k=>[k,s.last[k]]))});});},
 };
 }
 function sync(box,{ask,beacon,busy,who,now=Date.now,later=setTimeout,stop=clearTimeout,onTake=()=>{}}){
@@ -3581,10 +3578,12 @@ module.exports={IDS,LOST,NIGHT,WHERE,step,next,kept,due,mark,meet};
 });
 def("server.js",function(module,require){
 'use strict';
+let off=false;
 module.exports={
-who(){try{return localStorage.getItem('sh_visitor_id')||'';}catch(e){return '';}},
+dev(on){off=on;},
+who(){if(off)return '';try{return localStorage.getItem('sh_visitor_id')||'';}catch(e){return '';}},
 busy:()=>!!(window.shDb&&window.shDb.busy()),
-ask:(fn,args)=>window.shGame&&(args.p_visitor||fn==='get_game_clinic'&&args.p_key)?window.shGame.ask(fn,args):Promise.resolve(null),
+ask:(fn,args)=>!off&&window.shGame&&(args.p_visitor||fn==='get_game_clinic'&&args.p_key)?window.shGame.ask(fn,args):Promise.resolve(null),
 beacon(fn,args){
 const c=window.shSupabase;if(!c||!c.supabaseUrl||window.shAutomated||!args.p_visitor)return;const body=JSON.stringify(args);
 try{fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn,{method:'POST',keepalive:body.length<60000,headers:{apikey:c.supabaseKey,Authorization:'Bearer ' + c.supabaseKey,'Content-Type':'application/json'},body}).catch(()=>{});}catch(e){}
@@ -3662,18 +3661,15 @@ for(const name of['desk','desk-navy','desk-jade','desk-ivory']){
 page.el.style.setProperty('--' + name,`url("${new URL(url(name + '.webp'),document.baseURI).href}")`);
 }
 const warn=()=>{if(page.el.isConnected&&!$('storage').open)$('storage').showModal();};
-const save=saves.open(localStorage,Date.now,warn),sync=saves.sync(save,{...server,onTake:()=>refresh()});
+const dev=url.dev||null,store=dev?dev.store:localStorage;server.dev(!!dev);const save=saves.open(store,Date.now,warn),sync=saves.sync(save,{...server,onTake:()=>refresh()});
 $('risk').onclick=()=>$('storage').close();
 $('retry').onclick=()=>{
 if(save.retry())$('storage').close();
 else{$('storageText').setAttribute('role','alert');$('storageText').textContent='Still unable to save. Keep this tab open and check your storage.';}
 };
 const simpleKey='boards-pocket-simple';
-let pref;try{pref=localStorage.getItem(simpleKey);$('simple').checked=pref==='1';}catch(e){}
-$('simple').onchange=()=>{
-try{localStorage.setItem(simpleKey,$('simple').checked?'1':'0');}
-catch(e){$('simple').checked=!$('simple').checked;page.say('Could not save graphics preference.');}
-};
+let pref=null;try{pref=localStorage.getItem(simpleKey);}catch(e){}
+const simple={on:pref==='1',set(on){try{localStorage.setItem(simpleKey,on?'1':'0');simple.on=on;}catch(e){page.say('Could not save graphics preference.');return false;}}};
 const hears=()=>save.sound;
 const outside=()=>W&&W.sky?{...heard(W.sky),color:tint(W.sky)}:{};
 let R='gumwood',picked=null;const TALE=()=>'story:' + R,FLOWERS=()=>'flowers:' + R,TURN=()=>'heard:' + R,who1=()=>PATIENTS[R],NAME=()=>(REGIONS.find(r=>r.id===R)||who1()).name,told=(k,when,r=R)=>`told:${r}:${k}:${when}`,far=r=>save.far('story:' + r);
@@ -3687,12 +3683,12 @@ let bank=null,W=null,sound=player({get:()=>engine.loadScript(url('sound.js')).th
 let n=null,S=null,Q=null,number=0,cur=null,since=0,missed=[],given=0,e=null,planned=[],later=null,coached=save.fights>0,pictures=true;
 let intro=null,hour0=null;
 const setPhase=p=>{if(intro&&intro.at(p))return;if(p!==phase&&(phase==='home'||QUIET.includes(phase)))page.hush();phase=p;$('bagBtn').hidden=!n||!!e;page.phase(p);if(look)look.show(QUIET.includes(p)?1:p==='home'?2:0);if(tips)tips.at(p);};
-let look=null,goals=null,more1=null,tips=null;const more=()=>more1||(more1=Promise.all([engine.loadScript(url('more.js')),W.lines()]).then(()=>{if(!closed&&!look){look=window.BoardsPocketMore.notice({page,save,sound,world:()=>W,words:()=>chat.words,facts:()=>chat.facts(),region:()=>R});page.also(look.place);look.show(QUIET.includes(phase)?1:phase==='home'?2:0);
-goals=window.BoardsPocketMore.board({chat,engine,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,home:()=>{if(phase==='board')home0();},things:()=>{things.refresh();$('look-pot').hidden=!things.any();},lesson,day:()=>day,units:()=>unitsOf(R),fetched,kits:()=>plan().kits,pals:()=>memory.friends(save),teach:teaching,deep:()=>!!plan().deep,unit:unitName,film:()=>intro&&intro.watch,replay:()=>intro&&intro.replay});if(phase==='home')home(true);}},e=>{more1=null;throw e;}));
+let look=null,goals=null,more1=null,tips=null,guide1=null;const more=()=>more1||(more1=Promise.all([engine.loadScript(url('more.js')),engine.loadScript(url('desk.js')),W.lines()]).then(()=>{Object.assign(window.BoardsPocketMore,window.BoardsPocketDesk());page.dress=window.BoardsPocketMore.signs(page,{url,region:()=>R});if(!closed&&!look){look=window.BoardsPocketMore.notice({page,save,sound,world:()=>W,words:()=>chat.words,facts:()=>chat.facts(),region:()=>R});page.also(look.place);look.show(QUIET.includes(phase)?1:phase==='home'?2:0);
+goals=window.BoardsPocketMore.board({store,chat,engine,url,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,home:()=>{if(phase==='board')home0();},things:()=>{things.refresh();$('look-pot').hidden=!things.any();},lesson,day:()=>day,units:()=>unitsOf(R),fetched,kits:()=>plan().kits,pals:()=>memory.friends(save),teach:teaching,deep:()=>!!plan().deep,unit:unitName,film:()=>intro&&intro.watch,replay:()=>intro&&intro.replay});if(phase==='home')home(true);}},e=>{more1=null;throw e;}));
 const keep=()=>{if(n&&!e)(weekly?weekly.save:save.night)(tonight.pack({night:n,q:Q,given,missed:missed.map(q=>q.id),asked:cur&&(n.stage==='fight'?S.phase==='question':n.meeting&&n.meeting.asked)?{id:cur.q.id,comeback:cur.comeback,why:cur.why,of:cur.of}:null}));};
 let finishNight;
 function startNight(night){
-finishNight=rewards.start(night,window.shGame,()=>{
+finishNight=rewards.start(night,dev?null:window.shGame,()=>{
 if(!closed&&n===night&&!e)keep();
 });
 }
@@ -3708,7 +3704,7 @@ const A=engine.state.arcade;if(A&&A.best){A.best[ID]=Math.max(A.best[ID]||0,save
 if(n.flowers)save.mark(FLOWERS(),save.far(FLOWERS())+ n.flowers);n.friends.forEach(id=>save.mark('friend:' + id,save.far('friend:' + id)+ 1));const again=!!(n.won&&eve&&!eve.won&&eve.r===R&&eve.who===who),run=memory.slept(save,n,{again,eve,season:W.sky&&W.sky.s.name,hour:W.sky?W.sky.hour:12,now:at});save.setEve({won:!!n.won,run,who,friends:n.friends.slice(0,3),bloom:!!n.flowers,again,r:R,pal:n.helper?n.helper.id:undefined,late:W.sky&&W.sky.hour<5?1:undefined,boss:R!==LAST&&!n.story&&n.path.stops[n.at][n.way].kind==='boss'?1:undefined});e.kept=placed.kept(save).filter(k=>!had.includes(k));if(more2()){const up=goals.pinned();const got=goals.night(n,Q.asked,missed.map(q=>q.id));e.grew=[...more2().packing.grew(W,n,was,nightsWith(),deep),...got];e.more=got.more;e.jobs=goals.pinned().filter(j=>j.what!=='day').map(j=>[j,(up.find(u=>u.id===j.id)||j).n]);}
 e.pic=k=>things.pic(k);e.bonus=finishNight();sync.soon();
 }
-const once=id=>{if(save.has('seen:' + id))return '';save.mark('seen:' + id);return tips&&tips.lesson(id)?'':LESSONS[id].text;},lesson=id=>taught(n?n.teach:number,id)?once(id):'';
+const once=id=>{if(save.has('seen:' + id))return '';save.mark('seen:' + id);return !save.tips||tips&&tips.lesson(id)?'':LESSONS[id].text;},lesson=id=>taught(n?n.teach:number,id)?once(id):'';
 function readPlan(){if(window.shDrill)window.shDrill.set(s=>{planned=s?s.items.slice(s.start||0).filter(i=>!(i.id in(s.res||{}))).map(i=>i.id):[];});}
 let ready=null;
 function context(){
@@ -3727,7 +3723,7 @@ scene.turn(false);scene.draw();scene.intents();now=sheet.ask(page,engine,{q:cur.
 setPhase('question');sound.asking(true);since=performance.now();if(closed)return;
 page.say(S.foes.map((f,i)=>f.down?'':`${f.name}: ${page.told(rules.sees(S,i)?rules.intent(S,0,i):null)}. `).join(''));
 }
-function put(q,pick,sure){const ok=pick===q.answer;if(sure!==null){save.tally(sure?{sure:1,right:+ok}:{maybe:1,well:+ok});if(goals)goals.said(q.lec,sure,ok);}engine.record(q.id,q.lec,ok,'game',pick,null,{conf:sure?'sure':'unsure',session:n?.session||null});if(window.shDrill)window.shDrill.mark(q.id,ok);return ok;}
+function put(q,pick,sure){const ok=pick===q.answer;if(sure!==null){save.tally(sure?{sure:1,right:+ok}:{maybe:1,well:+ok});if(goals)goals.said(q.lec,sure,ok);}engine.record(q.id,q.lec,ok,'game',pick,null,{conf:sure?'sure':'unsure',session:n?.session||null});if(window.shDrill&&!dev)window.shDrill.mark(q.id,ok);return ok;}
 function record(sure,pick){
 const{q}=cur,ok=put(q,pick,sure);if(weekly)weekly.answer(q.id,sure,ok);if(ok)nights.studied(n,q.lec);queue.answered(Q,cur,ok);if(!ok&&!missed.includes(q))missed.push(q);return ok;
 }
@@ -3934,7 +3930,7 @@ sound.start();below();if(go)return go();await Promise.race([more().catch(()=>0),
 }
 async function begin(t,{kit='student',helper=null,depth=0},go){
 if(phase!=='title')return;if(R!==LAST)save.mark(TURN(),save.far(TURN())+ 1);const pal=helper&&t.pals.find(p=>p.id===helper);e=null;setPhase('act');page.layout();if(t.teach!==1&&t.story&&!save.has(told(t.story,'before'))){go=null;music();if(!await arrived())return;await tell(t.story,'before');if(closed)return;}await dive(t,kit,pal,go);if(closed)return;if(!await rideDown(t.teach===1,{story:t.story}))return;
-down();picked=null;n=nights.create({seed:Math.floor(Math.random()*1e9),region:R,story:t.story,kit,depth,helper:pal&&{...pal},mood:t.mood,rooms:Object.fromEntries(Object.entries(save.levels).filter(([r])=>NIGHT[r])),staff:save.staff,pool:pool(),solace:t.solace,gentle:t.back,carried:t.carry,teach:t.teach,want:((save.board||{}).jobs||[]).map(j=>j&&/^use:/.test(j.id)&&j.id.slice(4)).find(Boolean)||null});if(t.kits.length>1||t.pals.length||t.deep)save.setPack({kit,helper:helper||'',depth});packed=null;dressed();
+down();picked=null;n=nights.create({seed:Math.floor(Math.random()*1e9),region:R,story:t.story,kit,depth,helper:pal&&{...pal},mood:t.mood,rooms:Object.fromEntries(Object.entries(save.levels).filter(([r])=>NIGHT[r])),staff:save.staff,pool:pool(),solace:t.solace,gentle:t.back,carried:t.carry,teach:t.teach,mode:save.mode,want:((save.board||{}).jobs||[]).map(j=>j&&/^use:/.test(j.id)&&j.id.slice(4)).find(Boolean)||null});if(t.kits.length>1||t.pals.length||t.deep)save.setPack({kit,helper:helper||'',depth});packed=null;dressed();
 {const r=notes.forNight(save.read,t.night),more=byDay(save.levels,'library','pay');if(r&&more)n.read={units:r.units.slice(),pay:more,sum:0};}save.setCarry(null);
 if(t.solace)save.setSolace(false);save.began();number=save.fights;const A=engine.state.arcade;if(A&&A.plays){A.plays[ID]=(A.plays[ID]||0)+ 1;engine.save();}
 Q=queue.start();missed=[];given=0;cur=null;if(t.teach===1||R===LAST&&n.stage==='path'&&!polishes()&&!trims())nights.go(n,0);
@@ -3947,7 +3943,7 @@ const q=was.asked&&bank.byId.get(was.asked.id);cur=q?{...was.asked,q}:null;page.
 let weekly=null,finishWeek=null;
 const leaveText=$('leave').querySelector('p').textContent;
 async function playWeek(data,finish,retry){
-weekly=require("rules/weekly.js")(data,localStorage,bank);
+weekly=require("rules/weekly.js")(data,store,bank);
 if(!weekly)return retry('A question or picture is missing. Reload the hub to get the latest set.');
 finishWeek=finish;
 if(weekly.clinic||!weekly.next())return endWeek();
@@ -4021,20 +4017,20 @@ const from=phase;if(from!=='home'&&from!=='waiting')return;sound.start();sound.p
 const M=window.BoardsPocketMore,t=chat.facts(),day0=memory.today(Date.now()),i=M.issue(chat.words.molar,chat.words.back,t,{night:save.fights,id:day0*1000 + save.fights % 1000,said:k=>save.said(k),say:(k,l)=>save.say(k,l)}),fill=x=>x&&talking.fill(x,save);
 M.print(page,{...i,head:i.head.slice(0,2).map(fill),radio:fill(i.radio),letter:fill(i.letter)},{day:today(),art:t.has('won')||t.has('lost')?W.art.timmy:'',onBack:()=>{if(phase!=='paper')return;sound.play('page');back();}});setPhase('paper');
 }
-function rooms(at){
-if(!more2()){soon(()=>rooms(at));return;}stand();W.wide(false);more2().rooms(page,W.room,save,{at,text:once('room'),onBuild:build,to:sides,onErase:()=>{save.erase();sync.soon();inside=false;if(intro)intro.fresh();else home();},onBack:home0});setPhase('rooms');
+function rooms(at,built){
+if(!more2()){soon(()=>rooms(at,built));return;}stand();W.wide(false);more2().rooms(page,W,save,{at,built,url,calm:W.calm,sound,text:once('room'),onBuild:build,to:sides,onBack:home0});setPhase('rooms');
 }
 const side=f=>()=>{if(!BUILDS.includes(phase))return;sound.play('page');f();},sides=Object.assign([side(()=>rooms()),side(()=>decor()),side(()=>chat.show()),side(()=>town())],{town:()=>save.has('home3')||!Object.keys(ROOMS).some(k=>save.next(k)),
 back:side(()=>{const l=save.lent,at=BUILDS.indexOf(phase);if(l){for(const r in l.worn)if(save.wears(l.part,r)===l.id)save.dress(l.part,r,l.worn[r]);save.giveBack();page.say(`${l.name}: given back.`);}sides[at]();})});
 function town(at){
 if(!more2())return soon(()=>town(at));stand();W.wide(false);const seen=!W.here('decor')&&W.decor().then(s=>{sets=s;if(!closed&&phase==='fund')town(at);},()=>{});
-more2().fund(page,{save,at,to:sides,name:chat.name,pic:k=>more2().townPic(W,k),onBack:home0,onGive:()=>{if(phase!=='fund'||!save.give())return;sync.soon();sound.play('spend');town('gift');},onFund:async k=>{
+more2().fund(page,{save,at,url,calm:W.calm,sound,to:sides,name:chat.name,pic:k=>more2().townPic(W,k),onBack:home0,onGive:()=>{if(phase!=='fund'||!save.give())return;sync.soon();sound.play('spend');town('gift');},onFund:async k=>{
 if(phase!=='fund'||!save.fund(k,more2().TOWN[k].cost))return;sync.soon();setPhase('act');sound.play('spend');$('panel').hidden=true;page.layout();await Promise.race([seen,W.wait(4000)]);if(closed)return;const{at}=more2().TOWN[k];W.closer(at,1.7);
 for(let i=0;i<3;i++){await W.wait(420);if(closed)return;sound.play('hammer');}W.showRooms(save.levels,floor(),true);W.mended(at);sound.play('built');page.shout('Done!','gold');await W.wait(2600);if(closed)return;W.rest();town(k);}});save.mark('seen:fund');setPhase('fund');
 }
 let open1='harbor',last1=null;
 function decor(at=open1){
-if(!more2()){soon(()=>decor(at));return;}open1=at;stand();W.wide(false);const show=lost=>{more2().shop(page,sets,{save,lost,still:k=>W.still(k,0,{amb:.34}),last:last1,to:sides,text:sets?once('decor'):'',at:open1,onSet:k=>{sound.play('page');open1=k;last1=null;},onBuy:buy,onBack:home0});setPhase('decor');};
+if(!more2()){soon(()=>decor(at));return;}open1=at;stand();W.wide(false);const show=lost=>{more2().shop(page,sets,{save,lost,url,calm:W.calm,sound,still:k=>W.still(k,0,{amb:.34}),last:last1,to:sides,text:sets?once('decor'):'',at:open1,onSet:k=>{sound.play('page');open1=k;last1=null;},onBuy:buy,onBack:home0});setPhase('decor');};
 show();if(!sets)W.decor().then(s=>{sets=s;if(!closed)radio();if(!closed&&phase==='decor')show();},()=>{if(!closed&&phase==='decor')show(true);});
 }
 function buy(set,{id,name,price,most,part}){
@@ -4045,12 +4041,12 @@ const things=placing({page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPha
 $('look-pot').onclick=()=>{if(phase!=='home')return;if(!more2())return soon(()=>$('look-pot').onclick());sound.start();sound.play('tap');things.start();view.show();};
 const view=looking($('view'),{hand:things,buttons:['closer','further','house'].map(k=>$('look-' + k)),onButton:()=>{sound.start();sound.play('tap');},on:()=>['home','place','visit'].includes(phase),world:()=>W,onTap:(x,y)=>{if(phase==='visit')return;if(phase==='place'){things.tap(x,y);return view.show();}if(chat.tap(x,y)||look&&look.tap(x,y))return;const at=W.spot(x,y);if(!at)return;sound.play('tap');if((at==='wait'||at==='op')&&day.list())waiting();else if(at==='library'&&save.levels.library&&shelves().length)library(home0,true);else rooms(at);}});
 const day=days({engine,page,save,sync,sound,world:()=>W,context:()=>({...context(),cases:casesOf.cases(engine.cases,bank,pictures)}),record:put,seen:(units,rows)=>{if(goals)goals.visit(units,rows);},phase:()=>phase,to:setPhase,lesson,home:waiting,things:()=>things.refresh()});
-const chat=chatting({engine,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,lesson,taught:()=>taught(teaching(),'staff'),refresh:()=>W.showRooms(save.levels,floor(),true),
+const chat=chatting({engine,url,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,lesson,taught:()=>taught(teaching(),'staff'),refresh:()=>W.showRooms(save.levels,floor(),true),
 home:()=>{if(phase==='people')home0();},sides,paper:()=>paper(home0),board});
 async function build(k,to){
 if(phase!=='rooms'||!save.buy(k,to))return;setPhase('act');sound.play('spend');$('panel').hidden=true;page.layout();
 if(!W.here('rooms'))await Promise.race([W.rooms().catch(()=>{}),W.wait(6000)]);if(closed)return;
-things.refresh();await W.build(k,to,()=>sound.play('hammer'));if(closed)return;sound.play('built');page.shout(ROOMS[k].name +(to>1?`, level ${to}!`:'!'),'gold');await W.wait(1300);if(!closed)rooms();
+things.refresh();await W.build(k,to,()=>sound.play('hammer'));if(closed)return;sound.play('built');page.shout(ROOMS[k].name +(to>1?`, level ${to}!`:'!'),'gold');await W.wait(1300);if(!closed)rooms(k,true);
 }
 const shelves=()=>notes.shelves(engine.readings,unitsOf(R)),unitName=id=>{const l=engine.lectureById[id];return l?l.title:id;},inShort=id=>{const l=engine.lectureById[id];return l?l.short||l.title:id;};
 const open=night=>({pay:byDay(save.levels,'library','pay'),most:byDay(save.levels,'library','sections'),units:(notes.forNight(save.read,night)||{units:[]}).units});
@@ -4058,20 +4054,21 @@ function books(night){if(!save.levels.library||!shelves().length)return null;con
 function library(back,fromHome){
 if(!more2()){soon(()=>library(back,fromHome));return;}
 const night=save.fights + 1,turn=f=>(...a)=>{if(phase!=='library')return;sound.play('page');f(...a);};stand();W.wide(false);
-const shelfs=()=>{const o=open(night);more2().books.shelves(page,{...o,place:NAME(),read:o.units.map(inShort),shelves:shelves().map(s=>({...s,name:unitName(s.id),n:notes.sections(engine.readings[s.id]).length,read:o.units.includes(s.id)})),back:fromHome?'Back to the practice':'Back to tonight',onOpen:turn(one),onBack:()=>{if(phase==='library')back();}});setPhase('library');};
-const one=id=>{const list=notes.sections(engine.readings[id]);more2().books.unit(page,{name:unitName(id),list,onRead:turn(i=>page1(id,list[i])),onBack:turn(shelfs)});};
-const page1=(id,section)=>{const now=()=>notes.done(save.read,{night,unit:id,section:section.id,most:open(night).most});more2().books.read(page,{name:unitName(id),section,counts:!!now(),onBack:turn(()=>one(id)),onDone:turn(()=>{const r=now();if(r){save.setRead(r);sync.soon();sound.play('right',1,.1);page.shout(`${inShort(id)}: $${open(night).pay} more`,'gold');page.say(`Right answers in ${inShort(id)} pay $${open(night).pay} more tonight.`);}if(r&&!books(night).more)back();else shelfs();})});};
+const shelfs=()=>{const o=open(night);more2().books.shelves(page,{...o,url,calm:W.calm,place:NAME(),read:o.units.map(inShort),shelves:shelves().map(s=>({...s,name:unitName(s.id),n:notes.sections(engine.readings[s.id]).length,read:o.units.includes(s.id)})),back:fromHome?'Back to the practice':'Back to tonight',onOpen:turn(one),onBack:()=>{if(phase==='library')back();}});setPhase('library');};
+const one=id=>{const list=notes.sections(engine.readings[id]);more2().books.unit(page,{url,calm:W.calm,name:unitName(id),list,onRead:turn(i=>page1(id,list[i])),onBack:turn(shelfs)});};
+const page1=(id,section)=>{const now=()=>notes.done(save.read,{night,unit:id,section:section.id,most:open(night).most});more2().books.read(page,{url,calm:W.calm,name:unitName(id),section,counts:!!now(),onBack:turn(()=>one(id)),onDone:turn(()=>{const r=now();if(r){save.setRead(r);sync.soon();sound.play('right',1,.1);page.shout(`${inShort(id)}: $${open(night).pay} more`,'gold');page.say(`Right answers in ${inShort(id)} pay $${open(night).pay} more tonight.`);}if(r&&!books(night).more)back();else shelfs();})});};
 shelfs();
 }
-const drawMute=()=>{const on=hears();$('mute').hidden=$('mix').hidden=!sound.here;$('mute').innerHTML=icon(on?'on':'off');$('mute').setAttribute('aria-pressed',on);};drawMute();
+const drawMute=()=>{const on=hears();$('mute').hidden=!sound.here;$('mute').innerHTML=icon(on?'on':'off');$('mute').setAttribute('aria-pressed',on);};drawMute();
 function hear(on){save.setSound(on);sound.set(on);drawMute();}
 $('mute').onclick=()=>hear(!hears());
-for(const k of['music','effects']){$(k).value=save.volume(k)*100;$(k).oninput=()=>sound.volume(k,$(k).value / 100);$(k).onchange=()=>{save.setVolume(k,$(k).value / 100);sound.play('right',1);};}
 const dialog=id=>{$(id).showModal();$(id).scrollTop=0;};
-const DOING={off:'Sound is off. The speaker button at the top turns it on.',waiting:'The sound starts with your next click.',held:'Your browser is holding the sound back. Click anywhere to start it.',loading:'Getting the sound…',lost:'Some of the sound didn’t download. It keeps trying by itself.',
+const DOING={off:'Sound is off. Flip this to turn it on.',waiting:'The sound starts with your next click.',held:'Your browser is holding the sound back. Click anywhere to start it.',loading:'Getting the sound…',lost:'Some of the sound didn’t download. It keeps trying by itself.',
 on:`Sound is playing. Hear nothing? ${apple?`Turn off silent mode on your ${apple}, and turn`:'Check that this tab isn’t muted, and turn'} the volume up.`};
-const doing=()=>{const t=DOING[sound.doing];if($('doing').textContent!==t)$('doing').textContent=t;if($('help').open&&!closed)setTimeout(doing,500);};
-$('helpBtn').onclick=()=>{if(tips)tips.book();dialog('help');if(sound.here)doing();};$('helpClose').onclick=()=>$('help').close();$('end').onclick=endTurn;page.onAim=aim;
+const doing=()=>DOING[sound.doing];
+const guide=()=>guide1||(guide1=engine.loadScript(url('guide.js')).then(()=>{if(closed||tips)return;tips=window.BoardsPocketGuide.guide({store,page,save,sync,sound,world:()=>W,phase:()=>phase,night:()=>n,fight:()=>S});tips.at(phase);}).catch(e=>{guide1=null;throw e;}));
+const pace=()=>{W.setSpeed(save.pref('quick',false)?1.6:1);W.steady=!save.pref('shake',true);};
+$('gear').onclick=()=>{sound.start();soon(()=>more2().settings(page,{workshop:dev?null:url.workshop,url,tips:()=>tips,guide,save,sound,calm:W.calm,world:()=>W,hears,hear,doing,simple,night:!!n,saved:()=>sync.soon(),onShake:pace,onPace:pace,onErase:['home',...BUILDS].includes(phase)?()=>{save.erase();sync.soon();inside=false;if(intro)intro.fresh();else home();}:null}));};$('end').onclick=endTurn;page.onAim=aim;
 let unpacked=null;
 $('bagBtn').onclick=()=>soon(()=>{
 const bag=more2().bag.open({page,sound,n,number,money:given,along:more2().packing.along(n),refsHTML:engine.refsHTML,words:chat.words,calm:W.calm,pic:new URL(url('bag.webp'),document.baseURI).href,quick:unpacked===n});unpacked=n;
@@ -4130,7 +4127,7 @@ if(closed)return;step('fonts');
 try{await engine.figures();}catch(e){pictures=false;}
 if(closed)return;step('world');bank=bankOf.make(engine.questions,pictures);
 try{
-const w=await world({simple:pref==null?null:$('simple').checked,canvas:$('view'),root:page.el,url,when:()=>({...window.DP_WHEN,...hour0}),gone:()=>closed,onLost:()=>stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.')});
+const w=await world({simple:pref==null?null:simple.on,canvas:$('view'),root:page.el,url,when:()=>({...window.DP_WHEN,...hour0}),gone:()=>closed,onLost:()=>stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.')});
 if(closed){w.close();return;}W=w;fetched('gumwood').catch(()=>{});
 }catch(e){if(!closed){console.error(e);stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.');}return;}
 step('season');try{await W.season();}catch(e){}if(closed)return;
@@ -4138,15 +4135,15 @@ step('rooms');{const coming=W.rooms().then(()=>{if(!closed&&phase==='rooms')room
 page.world(W);{let hour='';W.tick(()=>{const k=W.sky&&W.sky.part + W.sky.s.name;if(k===hour)return;const was=hour;hour=k;if(was&&phase==='home'){home(true);sound.song(W.sky.part);}});}W.onsound=(name,x,late)=>sound.play(name,0,late,x);scene=acting(page,W,sound);hand=hands(page,sound,playCard,takeOne);$('faceMe').src=W.art.timmy;readPlan();
 step('icons');{const i=new Image();new Image().src=url('timmy.webp');i.src=url('icons.webp');try{await i.decode();}catch(e){}if(closed)return;}
 const go=async()=>{const o=owed();if(o){if(!await arrived())return;url.loader?.drop();await tell(o,'after');if(closed)return;}if(save.tonight||!intro&&!save.fights){stand();lobby();}else home();};
-engine.loadScript(url('guide.js')).then(()=>{if(closed)return;tips=window.BoardsPocketGuide.guide({page,save,sync,sound,world:()=>W,phase:()=>phase,night:()=>n,fight:()=>S});tips.at(phase);}).catch(e=>{console.warn(e);});
+guide().catch(e=>{console.warn(e);});
 step('title');try{await titles;intro=window.BoardsPocketOpen.opening({engine,page,save,sync,sound,world:W,fetched,more,phase:()=>phase,to:setPhase,day,things,plan,begin,stand,home:()=>home(),go,hear,inside:on=>{inside=on;},hour:h=>{hour0=h;},outside,context});await intro.title();}catch(e){console.error(e);intro=null;await go();}if(closed)return;
-if(W.simple)$('simple').checked=true;
+if(W.simple)simple.on=true;pace();
 sync.start();more().catch(()=>{});rides().catch(()=>{});
 url.loader?.arrive(page.el.querySelector('.dp-name'));
 })();
-return{close,get phase(){return phase;},get fresh(){return page.fresh;},get night(){return n;},get region(){return R;},fetched,get fight(){return S;},get ended(){return e;},get question(){return phase==='chart'?day.asking:cur&&cur.q;},get save(){return save;},get world(){return W;},get sound(){return sound;},get day(){return day;},get things(){return things;},get chat(){return chat;},get intro(){return intro;},get tips(){return tips;}};
+return{close,get phase(){return phase;},get fresh(){return page.fresh;},get night(){return n;},get region(){return R;},fetched,get fight(){return S;},get ended(){return e;},get question(){return phase==='chart'?day.asking:cur&&cur.q;},get save(){return save;},get world(){return W;},get sound(){return sound;},get day(){return day;},get things(){return things;},get chat(){return chat;},get intro(){return intro;},get tips(){return tips;},dev:dev&&{act:acted,draw(){scene.act([]);if(phase==='play')hand.draw(S);},refresh(){refresh();},pace:()=>pace()}};
 };
 });
 window.BoardsPocket=require("main.js");
-window.BoardsPocketParts=require;
+window.BoardsPocketParts=function(k){return made[k];};
 })();

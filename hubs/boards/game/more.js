@@ -230,42 +230,90 @@ return out;
 const lower=t=>t[0].toLowerCase()+ t.slice(1);
 module.exports={pack,tonight,along,fireside,grew,does,until,since,CSS};
 });
-def("ui/back.js",function(module,require){
+def("ui/place.js",function(module,require){
 'use strict';
-const{esc}=require("ui/kit.js");
-module.exports=function back(id,refsHTML,words){
-if(!words||!words.backs)return '';
-const backs=words.backs;
-const{text,ref}=backs[id];
-return `<details class="dp-study"><summary>In the clinic</summary>${esc(text)} <small>INBDE · ${esc(ref)}</small>${refsHTML?refsHTML([ref],'card'):''}</details>`;
+const P=require("rules/place.js"),THINGS=require("data/things.js"),ROOMS=require("data/rooms.js"),{esc,icon}=require("ui/kit.js");
+const DIR={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]},room=id=>id==='yard'?'Front yard':ROOMS[id].name;
+module.exports=function placing(g,t0){
+const{page,save,sync,sound}=g,{$}=page;let from=null,roll=null,off=[0,0];
+const{refresh,pic}=t0,here=t=>({kind:t.kind,metal:t.metal,side:t.spot.side,turn:t.spot.turn,at:P.at(t.spot,t.kind)}),by=id=>t0.list.find(t=>t.id===id),name=t=>THINGS[t.kind].name,on=()=>g.phase()==='place',all=t=>P.open(t0.list,t.id,save.levels,t.turn);
+function bar(html,label){const b=$('place');b.innerHTML=html;b.setAttribute('aria-label',label);b.hidden=false;page.layout();return b;}
+function tray(at){
+const boxed=Object.keys(THINGS).map(k=>t0.list.filter(t=>t.kind===k&&!t.spot)).filter(l=>l.length),out=t0.list.filter(t=>t.spot),one=(t,where)=>`<button type="button" class="dp-plain" data-thing="${t.id}"><span aria-hidden="true">${pic(t.kind)}</span><b>${name(t)}</b><small>${esc(where)}</small></button>`;
+const b=bar(`<p>Click something to pick it up.</p><div class="dp-tray"><button type="button" class="dp-plain" id="dp-catalog"><span aria-hidden="true">${icon('bag')}</span><b>Catalog</b><small>Buy more</small></button>${boxed.map(l=>one(l[0],`${l.length} in the box`)).join('')}${out.map(t=>one(t,room(t.spot.room))).join('')}</div><button type="button" class="dp-go" id="dp-placed">${from?'Back to the catalog':'Done'}</button>`,'Your things');$('catalog').onclick=()=>{if(on()&&!t0.hand){sound.play('page');g.shop(from);}};
+b.querySelectorAll('[data-thing]').forEach(x=>{x.onclick=()=>{if(on()&&!t0.hand)pick(x.dataset.thing);};});$('placed').onclick=done1;
+const f=at&&(b.querySelector(`[data-thing="${at}"]`)||b.querySelector('[data-thing]'));if(f){f.focus({preventScroll:true});f.scrollIntoView({block:'nearest',inline:'center'});}
+}
+const done1=()=>{if(on()){sound.play('tap');g.leave(from);}};
+const fit=r=>save.levels[r]&&P.skin(r)[roll.part==='paper'?0:1];
+function rolls(at){
+const b=bar(`<p><b>${esc(roll.name)}</b> Pick its rooms. Click one again to take it off.</p><div class="dp-tray">${Object.keys(ROOMS).filter(fit).map(r=>`<button type="button" class="dp-plain" data-wear="${r}" aria-pressed="${save.wears(roll.part,r)===roll.id}"><b>${esc(ROOMS[r].name)}</b></button>`).join('')}</div><button type="button" class="dp-go" id="dp-placed">Back to the catalog</button>`,roll.name);
+b.querySelectorAll('[data-wear]').forEach(x=>{x.onclick=()=>wear(x.dataset.wear);});$('placed').onclick=done1;const f=b.querySelector(at?`[data-wear="${at}"]`:'button');if(f){f.focus({preventScroll:true});f.scrollIntoView({block:'nearest',inline:'center'});}
+}
+function wear(r){if(!on()||!roll||!fit(r))return;const off=save.wears(roll.part,r)===roll.id;save.dress(roll.part,r,off?'':roll.id);sync.soon();sound.play(off?'page':'set');refresh();g.world().closer(P.middle(r),1.7);rolls(r);page.say(`${roll.name}: ${off?'off':'on'}, ${ROOMS[r].name}.`);}
+function held(){
+const b=bar(`<p><b>${name(t0.hand)}</b> <span id="dp-placeAt"></span></p><div class="dp-hold"><button type="button" class="dp-go" id="dp-put">Put down</button>${THINGS[t0.hand.kind].turns>1?'<button type="button" class="dp-plain" id="dp-turn">Turn</button>':''}${t0.hand.was?'<button type="button" class="dp-plain" id="dp-stow">In the box</button>':''}<button type="button" class="dp-plain" id="dp-undo">${t0.hand.was?'Cancel':'Leave in the box'}</button></div>`,`${name(t0.hand)}, in your hand`);
+for(const[id,f]of[['put',put],['turn',turn],['stow',stow],['undo',undo]])if($(id))$(id).onclick=()=>{if(on()&&t0.hand)f();};b.querySelector('#dp-put').focus({preventScroll:true});where();
+}
+const where=()=>{$('placeAt').textContent=room(t0.hand.spot.room);};
+const tell=()=>{const{side,c,r}=t0.hand.spot;page.say(`${name(t0.hand)}: ${room(t0.hand.spot.room)}, ${side==='f'||side==='r'?`row ${r + 1}, square ${c + 1}`:`${side==='l'?'left':'back'} wall, ${r?'high':'low'}, square ${c + 1}`}.`);};
+function show(follow){const at=P.at(t0.hand.spot,t0.hand.kind);g.world().hold({id:t0.hand.id,kind:t0.hand.kind,metal:t0.hand.metal,side:t0.hand.spot.side,turn:t0.hand.turn,at,dots:t0.hand.all.map(s=>P.at(s,t0.hand.kind))});if(follow)g.world().keep(at);}
+function start(){t0.hand=roll=from=null;refresh();g.to('place');tray();const f=$('place').querySelector('button');if(f)f.focus({preventScroll:true});page.say('Your things. Pick one up to move it.');}
+function pick(id){
+const t=by(id),W=g.world();if(!t)return;t0.hand={id,kind:t.kind,metal:t.metal,turn:t.spot?t.spot.turn:0,was:t.spot};t0.hand.all=all(t0.hand);
+if(!t0.hand.all.length){t0.hand=null;page.say('There’s no room left for it.');page.shout('No room left for it');return;}
+t0.hand.spot=t.spot||t0.hand.all[W.middle(t0.hand.all.map(s=>P.at(s,t.kind)))];sound.play('pick');W.closer(P.at(t0.hand.spot,t0.hand.kind));show();held();tell();
+}
+function over(s){if(!t0.hand||P.same(s,t0.hand.spot))return false;const r=t0.hand.spot.room;t0.hand.spot=s;sound.play('tap');if(r!==s.room)where();return true;}
+const near=(x,y)=>{const i=g.world().near(t0.hand.all.map(s=>P.at(s,t0.hand.kind)),x,y);return t0.hand.all[i.i];};
+function turn(){if(THINGS[t0.hand.kind].turns<2)return;const n={...t0.hand,turn:(t0.hand.turn + 1)% THINGS[t0.hand.kind].turns},open=all(n);if(!open.length)return;t0.hand.turn=n.turn;t0.hand.all=open;const s={...t0.hand.spot,turn:n.turn};t0.hand.spot=open.find(p=>P.same(p,s))||open[g.world().nearest(open.map(p=>P.at(p,t0.hand.kind)),P.at(t0.hand.spot,t0.hand.kind))];sound.play('page');where();show();page.say('Turned.');}
+const pins=()=>Object.fromEntries(t0.list.filter(t=>!t.own&&t.spot&&t.id!==t0.hand.id).map(t=>[t.id,P.pack(t.spot)]));
+function done(v,words){const{id}=t0.hand;if(v){save.place(id,v,pins());sync.soon();}t0.hand=null;g.world().hold(null);refresh();tray(id);page.say(words);}
+function put(){const same=t0.hand.was&&P.same(t0.hand.was,t0.hand.spot),n=name(t0.hand),r=room(t0.hand.spot.room);sound.play('set');g.world().land(t0.hand.id);done(same?null:P.pack(t0.hand.spot),`${n} put down. ${r}.`);}
+function stow(){sound.play('page');done('box',`${name(t0.hand)} put in the box.`);}
+function undo(){sound.play('tap');done(null,`${name(t0.hand)} put back.`);}
+return{start,
+take(id,set){t0.hand=roll=null;from=set;refresh();g.to('place');tray(id);pick(id);},rolls(r,set){t0.hand=null;roll=r;from=set;refresh();g.to('place');rolls();},
+again(){if(roll){refresh();return rolls();}const id=t0.hand&&t0.hand.id;const f=document.activeElement;refresh();if(!id||!t0.hand)return tray(id||f&&f.dataset.thing);t0.hand.was=by(id).spot;t0.hand.all=all(t0.hand);const i=t0.hand.all.findIndex(s=>P.same(s,t0.hand.spot));if(i<0){if(!t0.hand.all.length)return undo();t0.hand.spot=t0.hand.all[g.world().nearest(t0.hand.all.map(s=>P.at(s,t0.hand.kind)),P.at(t0.hand.spot,t0.hand.kind))];}where();show();},
+tap(x,y){if(roll){const r=g.world().spot(x,y);if(r)wear(r);return;}if(t0.hand){if(over(near(x,y))){show();tell();}return;}const l=t0.list.filter(t=>t.spot),i=g.world().hit(l.map(here),x,y);if(i.i>=0&&i.far<22)pick(l[i.i].id);},
+grab(x,y){if(!t0.hand||g.world().hit([{...here(t0.hand),turn:t0.hand.turn}],x,y).far>26)return false;const[a,b]=g.world().onPage(P.at(t0.hand.spot,t0.hand.kind));off=[x - a,y - b];return true;},drag(x,y){if(t0.hand&&over(near(x - off[0],y - off[1]))){show();tell();}},
+key(k){
+if(k==='escape'){if(t0.hand)undo();else return false;return true;}if(!t0.hand)return false;if(DIR[k]){if(over(P.step(t0.hand.all,t0.hand.spot,t0.hand.kind,DIR[k]))){show(true);tell();}return true;}
+if(k==='r')turn();else if((k==='delete'||k==='backspace')&&t0.hand.was)stow();else return false;return true;
+},
+leave(){roll=null;},
+};
 };
 });
-def("data/jobs.js",function(module,require){
+def("world/weather.js",function(module,require){
 'use strict';
-module.exports={
-use:{what:'night',each:'tools',n:1,pay:60,text:'Clear a night using {x} twice.',says:'Wes'},
-family:{what:'night',each:'families',n:1,pay:60,text:'Clear a night playing 8 {x} instruments.',says:'Theo'},
-kit:{what:'night',each:'kits',n:1,pay:70,text:'Clear a night with the {x}’s kit.',says:'Somebody’s aunt',from:9},
-charms:{what:'night',n:1,pay:60,text:'Clear a night carrying 3 charms.',says:'The peddler',from:5},
-healthy:{what:'night',n:1,pay:60,text:'Clear a night with at least half your health left.',says:'Ines'},
-tough:{what:'night',n:1,pay:60,text:'Beat a tough germ.',says:'A worried gum',from:5},
-meet:{what:'night',n:1,pay:50,text:'Stop for somebody on the way down.',says:'Nobody, it says',from:3},
-buy:{what:'night',n:1,pay:50,text:'Buy something from the peddler.',says:'The peddler',from:7},
-pal:{what:'night',each:'pals',n:1,pay:60,text:'Clear a night with {x} along.',says:'Something very small',from:6},
-befriend:{what:'night',n:1,pay:70,text:'Make friends with a germ.',says:'Something very small',from:6},
-deep:{what:'night',n:1,pay:90,text:'Clear a night at Depth 1 or deeper.',says:'An old diver',from:11},
-read:{what:'night',n:1,pay:60,text:'Read in the library, then clear a night.',says:'The library'},
-see:{what:'day',each:'waiting',n:1,pay:60,text:'See a patient for {x}.',says:'Rosa'},
-seen:{what:'day',n:3,pay:70,text:'See 3 patients.',of:'cases',says:'Rosa'},
-well:{what:'day',n:2,pay:70,text:'Get 60% or more right with 2 patients.',of:'good',says:'Amara'},
-whole:{what:'day',n:1,pay:80,text:'Get every question right for one patient.',says:'A proud mother'},
-pet:{what:'day',n:3,pay:40,text:'Pet Mason 3 times. It’s for science.',of:'pets',says:'Unsigned. There’s a paw print'},
-right:{what:'learn',each:'units',n:8,pay:70,text:'Get 8 questions right in {x}, by night or by day.',says:'The Harbor Molar'},
-streak:{what:'learn',n:1,pay:60,text:'Get 5 right in a row in one night.',says:'The lighthouse'},
-back:{what:'learn',n:2,pay:70,text:'Get 2 comebacks: an idea you missed, right later the same night.',of:'back',says:'A teacher, retired'},
-bloom:{what:'learn',n:2,pay:60,text:'Heal 2 bleeding places in Gumwood.',of:'flowers',says:'The garden club'},
-nights:{what:'learn',n:3,pay:80,text:'Clear 3 nights.',of:'wins',says:'The town council'},
+const{rand,pick,lerp,hex,C}=require("world/kit.js"),col=a=>a.map(hex);
+const mix=(a,b,k)=>a.map((v,i)=>i<b.length?lerp(v,b[i],k):v),FAMILY={scaling:'#7fe0d0',handpiece:'#ffb35c',medicine:'#ff8fa3',prevention:'#8fc7ff',restoration:'#e6d3a3'};
+const PETAL=col(['#6f8a4a','#a9813f','#c46a3a']),SUGAR=col(['#ffd1e6','#fff4fa','#ff9ccb']),GRIT=col(['#cbb994','#a8926b','#e6d8b8']),HEART=col(['#ff8fa3','#ffc1cc']),SOAP=[.8,1,1.1],MIST=[.72,.66,.84];
+const air=(e,c,k)=>{e.fogC=[...mix(e.fogC,c,k).slice(0,3),1];};
+const LOOKS={
+fog(w,e,{X,Y,drift}){e.fog=[-120,260,.9,0];air(e,MIST,.55);e.ray[0]*= .4;for(let i=0;i<5;i++)w.E.fx(1,X(drift(i,9)),Y(14 + i % 3*16),100 - i*30,120,20,0,0,MIST,.22,false);},
+payday(w,e,{some}){air(e,[.62,.42,.16],.5);e.warm=[1.12,1.03,.84];some(9,()=>w.bit({k:7,x:rand(-160,175),y:rand(150,190),vy:rand(-70,-42),s:rand(2,3),life:3.2,c:C.gold,z:rand(-10,118)}));some(6,()=>w.bit({k:2,x:rand(-160,175),y:rand(20,150),s:rand(4,7),s1:.4,life:.7,c:C.gold,add:true,z:110}));},
+sugar(w,e,{some}){air(e,[.62,.28,.5],.5);e.warm=[1.1,.96,1.04];some(16,()=>w.bit({k:0,x:rand(-170,180),y:180,vy:rand(-95,-60),vx:rand(-12,12),s:pick([.6,1]),life:2.6,c:pick(SUGAR),z:rand(-30,120)}));},
+lowtide(w,e,{X,Y,some}){air(e,[.04,.34,.42],.8);e.moonC=[.3,1.05,1.25,1];e.warm=[.9,1.04,1.06];w.E.light(X(20),Y(6),80,220,.45,C.teal,.1);some(5,()=>w.bit({k:7,x:rand(-160,170),y:175,vy:-10,g:260,s:rand(1.6,2.4),life:1.15,c:[.55,.9,.95],z:rand(-20,116)}));},
+fullmoon(w,e){e.moon=[...e.moon.slice(0,3),.62];e.moonC=[.85,.98,1.35,1];e.ray[0]=.5;e.amb=[e.amb[0]+ .05,...e.amb.slice(1)];},
+tangled(w,e,{some}){air(e,[.16,.26,.14],.6);e.moonC=[.7,1.05,.8,1];some(1.6,()=>w.bit({k:5,x:rand(-160,170),y:175,vy:rand(-30,-18),vx:rand(-14,14),s:rand(1.6,2.8),life:5,vr:2,c:pick(PETAL),z:rand(-20,110)}));},
+echo(w,e,{X,Y,beat}){air(e,[.16,.3,.42],.6);for(let i=0;i<4;i++){const t=(w.time*.3 + i / 4)% 1;w.E.fx(3,X(10),Y(62),-40,24 + t*230,18 + t*150,0,.93,C.teal,(1 - t)*.5*beat,true);}},
+dry(w,e,{some}){air(e,[.5,.36,.22],.65);e.warm=[1.12,1,.84];e.ray[0]*= 1.6;some(7,()=>w.bit({k:0,x:rand(-190,120),y:rand(4,120),vx:rand(14,36),vy:rand(-3,5),s:.6,life:3.4,c:GRIT[2],a:.7,z:rand(-30,120)}));},
+visitors(w,e,{X,Y,calm}){air(e,[.12,.07,.2],.45);for(let i=0;i<8;i++){const t=calm?1:(w.time*.5 + i*1.37)% 4.6,x=X([-150,-112,-76,-30,26,74,120,160][i],.8),y=Y([74,118,92,132,112,138,98,126][i],.8);if(t>3.6||t % 1.9<.09)continue;for(const k of[-5,5]){w.E.fx(7,x + k,y,60,3.6,4.4,0,0,i % 2?C.gold:C.mint[1],1,false);w.E.fx(0,x + k + Math.sin(w.time*.8 + i),y,61,1,1.6,0,0,[.08,.04,.1],1,false);}}},
+cleaning(w,e,{some}){e.warm=[.98,1.04,1.06];air(e,[.28,.42,.5],.45);some(3.4,()=>w.bit({k:3,x:rand(-150,165),y:rand(0,40),vy:rand(16,30),vx:rand(-6,6),s:rand(2.5,5),s1:rand(5,7),life:rand(2.6,4),c:SOAP,add:true,a:.7,z:rand(-10,110)}));},
+lantern(w,e,{X,Y,fl}){air(e,[.5,.26,.2],.5);e.warm=[1.12,1,.86];for(let i=0;i<9;i++){const y=(w.time*(9 + i % 3*3)+ i*53)% 250 - 20,x=[-158,-120,-82,-44,-4,38,78,116,156][i]+ Math.sin(w.time*.5 + i*2)*9,a=X(x,.9),b=Y(y,.9),k=1 + i % 3*.25;w.E.fx(1,a,b,58,24*k,24*k,0,0,C.fire,.75*fl(i),true);w.E.fx(0,a,b,60,5*k,6.5*k,0,0,[.95,.5,.22],1,false);w.E.fx(0,a,b - 7*k,61,3.4*k,1,0,0,[.5,.2,.16],1,false);w.E.fx(0,a,b + 2,61,3*k,4*k,0,0,[1.2,.95,.5],1,false);if(i % 3===0)w.E.light(a,b,50,110,.3*fl(i),C.warm,.05);}},
+sleepy(w,e,{some}){e.amb=[e.amb[0]*.8,...e.amb.slice(1)];air(e,[.14,.13,.34],.7);e.vig=.72;e.warm=[.92,.95,1.1];some(1.3,()=>w.bit({k:1,x:rand(-140,150),y:rand(10,70),vy:rand(4,9),vx:rand(-4,4),s:5,s1:2,life:4,c:C.blue,a:.55,add:true,z:rand(0,110)}));},
+windy(w,e,{X,Y,some,calm}){air(e,[.36,.4,.5],.4);for(let i=0;i<11&&!calm;i++){const x=(w.time*(250 + i*31)+ i*131)% 680 - 340,y=14 + i*16 + Math.sin(x*.02 + i)*6;w.E.fx(0,X(x),Y(y),i % 2?108:-10,26 + i % 4*9,.5,0,0,C.snow[1],.34,true);}some(9,()=>w.bit({k:5,x:-200,y:rand(10,150),vx:rand(150,230),vy:rand(-18,18),s:rand(2.2,3.6),life:2.6,vr:6,c:pick(PETAL),z:rand(0,116)}));},
+friends(w,e,{some}){air(e,[.55,.22,.34],.5);e.warm=[1.08,.99,.99];some(7,()=>w.bit({k:8,x:rand(-155,165),y:rand(4,70),vy:rand(16,30),vx:rand(-6,6),s:rand(4.5,7),s1:3,life:rand(2.4,3.8),c:pick(HEART),z:rand(20,116)}));},
+family(w,e,{X,Y,some,family}){const c=hex(FAMILY[family]||FAMILY.scaling);air(e,c.map(v=>v*.5),.6);w.E.light(X(10),Y(120),60,260,.5,c.map(v=>v*1.3),.08);some(9,()=>w.bit({k:2,x:rand(-160,170),y:rand(10,150),vy:rand(4,14),s:rand(3.5,6.5),s1:.3,life:rand(1.2,2.2),c,add:true,z:rand(0,116)}));},
+tartar(w,e,{some}){air(e,[.42,.37,.28],.65);e.warm=[1.05,1,.9];some(9,()=>w.bit({k:0,x:rand(-170,175),y:178,vy:rand(-60,-34),s:pick([.6,1,1.5]),life:4,c:pick(GRIT),z:rand(-30,118)}));},
 };
+const weather=(mood,family)=>LOOKS[mood]?w=>(e,at)=>{
+const calm=w.calm,some=(n,f)=>{for(let k=calm?0:n*at.dt;k>0;k--)if(Math.random()<k)f();},drift=(i,v)=>((calm?0:w.time*v)+ i*118 + 400)% 560 - 280;
+LOOKS[mood](w,e,{...at,calm,some,drift,family,beat:calm?.6:1});return e;
+}:null;
+module.exports={weather,LOOKS};
 });
 def("data/story.js",function(module,require){
 'use strict';
@@ -633,631 +681,6 @@ fair:{...PATIENTS.fair,faces:PIP,nights:[
 };
 module.exports={STORY,FACES};
 });
-def("rules/goals.js",function(module,require){
-'use strict';
-const{SHELVES,HAD}=require("data/milestones.js"),JOBS=require("data/jobs.js"),{REGIONS}=require("data/regions.js"),{STORY}=require("data/story.js"),{GERMS}=require("data/germs.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js"),{DEF,FAMILIES}=require("data/instruments.js"),{taught}=require("data/lessons.js");
-const ORDER=REGIONS.map(r=>r.id),BUILT=ORDER.filter(id=>STORY[id]),best=(save,pre)=>Object.keys(save.data.best).filter(k=>k.startsWith(pre)&&save.data.best[k]>0),sum=(save,pre)=>best(save,pre).reduce((n,k)=>n + save.far(k),0);
-const PETS=25,SURE=.85,germs=Object.keys(GERMS),charms=Object.keys(CHARMS),small=id=>GERMS[id].role==='small';
-const cured=(save,id)=>save.met('germ',germs.indexOf(id)),carried=(save,id)=>save.met('charm',charms.indexOf(id));
-const COUNT={
-wins:s=>s.wins,cases:s=>s.cases,good:s=>s.good,pets:s=>s.pets,back:s=>s.tallied('back'),jobs:s=>s.tallied('jobs'),climb:s=>s.far('climb'),
-regions:s=>ORDER.filter(id=>s.far('story:' + id)>2).length,depth:s=>Math.max(0,...best(s,'depth:').map(k=>s.far(k))),friends:s=>germs.filter(id=>small(id)&&s.has('friend:' + id)).length,flowers:s=>sum(s,'flowers:'),
-rooms:s=>s.rooms.length,staff:s=>s.staff.length,decor:s=>Object.values(s.goods).reduce((a,b)=>a + b,0),wraps:s=>ORDER.filter(id=>s.has('wrap:' + id)).length,kits:s=>Object.keys(KITS).filter(k=>s.has('kit:' + k)).length,cured:s=>germs.filter(id=>cured(s,id)).length,
-secrets:s=>+s.has('clean')+ +s.has('again')+ +(s.pets>=PETS),ideas:(s,hub)=>hub.ideas,boards:(s,hub)=>+!!hub.inbde + +!!hub.round + +(s.far('stamps')>=10),
-honest:s=>s.tallied('sure'),
-};
-const ALSO={honest:s=>s.tallied('right')>=s.tallied('sure')*SURE};
-const MOST={
-regions:b=>b.length,wraps:b=>b.length,friends:b=>germs.filter(id=>small(id)&&b.includes(GERMS[id].region)).length,cured:b=>germs.filter(id=>b.includes(GERMS[id].region)).length,kits:b=>Object.values(KITS).filter(k=>!k.region||b.includes(k.region)).length,
-};
-function waits(shelf,i,built=BUILT){
-const most=MOST[shelf.of],n=shelf.at[i];if(!most||most(built)>=n)return null;const b=built.slice();
-for(const r of REGIONS){if(b.includes(r.id))continue;b.push(r.id);if(most(b)>=n)return r.name;}return null;
-}
-const words=(shelf,i)=>shelf.at[i]===1&&shelf.one?shelf.one:shelf.text.replace('{n}',shelf.at[i]);
-function stands(save,hub,shelf){
-const tier=Math.min(3,save.far('a:' + shelf.id)),now=COUNT[shelf.of](save,hub);return{shelf,tier,now,next:tier>2?null:{i:tier,n:shelf.at[tier],text:words(shelf,tier),waits:waits(shelf,tier)}};
-}
-const all=(save,hub)=>SHELVES.map(s=>stands(save,hub,s)),reached=save=>SHELVES.reduce((n,s)=>n + Math.min(3,save.far('a:' + s.id)),0);
-function check(save,hub){
-const got=[];for(const shelf of SHELVES){
-const was=save.far('a:' + shelf.id),now=COUNT[shelf.of](save,hub),ok=!ALSO[shelf.of]||ALSO[shelf.of](save);let to=was;while(to<3&&ok&&now>=shelf.at[to])to++;if(to===was)continue;const o={['a:' + shelf.id]:to};let pay=0;
-for(let i=was;i<to;i++){const tool=shelf.tools&&shelf.tools[i],had=!!tool&&save.has('tool:' + tool);if(had)pay += HAD;else if(tool)o['tool:' + tool]=1;got.push({shelf,i,tool,had,text:words(shelf,i)});}save.note(o);save.earn(pay);
-}
-return got;
-}
-const uses=n=>Object.entries(n.tally||{}).map(([u,k])=>[(n.bag.find(c=>c.u===+u)||{}).id||(n.knew||{})[u],k]).filter(x=>x[0]),kinds=n=>n.trail.map((k,i)=>n.path.stops[i][k].kind);
-const NIGHT={
-use:(n,x)=>n.won&&FAR.use[1](n,x)>=2,family:(n,x)=>n.won&&FAR.family[1](n,x)>=8,kit:(n,x)=>n.won&&n.kit===x,charms:n=>n.won&&n.charms.length>2,healthy:n=>n.won&&n.hp*2>=n.max,
-tough:n=>kinds(n).some((k,i)=>(k==='tough'||k==='boss'&&(n.story===1||n.story===2))&&(n.won||i<n.at)),meet:n=>kinds(n).includes('encounter'),buy:n=>!!n.bought,pal:(n,x)=>n.won&&!!n.helper&&n.helper.id===x,befriend:n=>n.friends.length>0,deep:n=>n.won&&n.depth>0,read:n=>n.won&&!!n.read,streak:n=>n.best>4,right:(n,x,right)=>right[x]||0,
-};
-const FAR={
-use:[2,(n,x)=>uses(n).reduce((a,[id,k])=>a +(id===x?k:0),0)],family:[8,(n,x)=>uses(n).reduce((a,[id,k])=>a +(DEF[id][0].family===x?k:0),0)],charms:[3,n=>n.charms.length],streak:[5,n=>n.best],
-};
-const DAY={see:(v,x)=>v.units.includes(x),whole:v=>v.ok===v.of,right:(v,x)=>v.right[x]||0};
-const split=id=>{const i=id.indexOf(':');return i<0?[id,'']:[id.slice(0,i),id.slice(i + 1)];},real=j=>!!j&&typeof j.id==='string'&&Object.hasOwn(JOBS,split(j.id)[0]);
-const EACH={
-tools:s=>Object.keys(DEF).filter(id=>s.has('tool:' + id)),families:()=>Object.keys(FAMILIES),kits:(s,hub)=>hub.kits.filter(k=>k!=='student'),pals:(s,hub)=>hub.pals,units:(s,hub)=>hub.units,waiting:(s,hub)=>hub.waiting,
-};
-const NEEDS={deep:(s,hub)=>hub.deep,read:(s,hub)=>hub.read,seen:(s,hub)=>hub.cases,well:(s,hub)=>hub.cases,whole:(s,hub)=>hub.cases};
-function could(save,hub,id){const J=JOBS[id];if(hub.night&&hub.night<(J.from||0)||NEEDS[id]&&!NEEDS[id](save,hub))return[];return J.each?EACH[J.each](save,hub).map(x=>id + ':' + x):[id];}
-function another(save,hub,what,up,lately,rnd){
-const no=new Set(up.map(id=>split(id)[0])),late=new Set(lately),of=w=>Object.keys(JOBS).filter(id=>(!w||JOBS[id].what===w)&&!no.has(id)).map(id=>[id,could(save,hub,id)]).filter(x=>x[1].length),one=l=>l[Math.floor(rnd()*l.length)];
-for(const l of[of(what).filter(x=>!late.has(x[0])),of(what),of(null).filter(x=>!late.has(x[0])),of(null)])if(l.length){const id=one(one(l)[1]),J=JOBS[split(id)[0]];return J.of?{id,b:COUNT[J.of](save,hub)}:{id,n:0};}
-return null;
-}
-const SLOTS=['day','night','learn'],LATELY=5;
-function board(save,hub,rnd=Math.random){
-const b=save.board||{},jobs=SLOTS.map((_,i)=>real((b.jobs||[])[i])?b.jobs[i]:null),was=Array.isArray(b.was)?b.was.filter(x=>typeof x==='string'):[],o={jobs,was,day:b.day||''};
-SLOTS.forEach((what,i)=>{if(jobs[i])return;jobs[i]=another(save,hub,what,jobs.filter(Boolean).map(j=>j.id),was,rnd);});o.jobs=jobs.filter(Boolean);save.setBoard(o);return o;
-}
-const about=(id,x,hub)=>({tools:()=>(DEF[x]||[{}])[0].name,families:()=>FAMILIES[x],kits:()=>(KITS[x]||{name:''}).name.toLowerCase(),pals:()=>(GERMS[x]||{}).name})[JOBS[id].each]||(()=>hub.name(x));
-function job(save,hub,j){
-const[id,x]=split(j.id),J=JOBS[id],n=Math.max(0,J.of?COUNT[J.of](save,hub)-(j.b||0):j.n||0);return{id:j.id,art:[id,x],text:J.text.replace('{x}',J.each?about(id,x,hub)()||'':''),says:J.says,pay:J.pay,n:Math.min(J.n,n),of:J.n,done:n>=J.n,what:J.what,best:FAR[id]?[Math.min(FAR[id][0],j.m||0),FAR[id][0]]:null,tried:j.t||0,clear:/^Clear a night|then clear/.test(J.text)};
-}
-const pinned=save=>{const b=save.board;return b&&Array.isArray(b.jobs)?b.jobs:[];},ready=(save,hub)=>pinned(save).filter(j=>real(j)&&job(save,hub,j).done).length;
-function add(save,f){const b=save.board;if(!b||!Array.isArray(b.jobs))return;for(const j of b.jobs)if(real(j)){const[id,x]=split(j.id);if(JOBS[id].of)continue;const n=+f(id,x)||0;if(n)j.n=(j.n||0)+ n;}save.setBoard(b);}
-function night(save,n,right){
-const b=save.board;if(b&&Array.isArray(b.jobs)){for(const j of b.jobs)if(real(j)){const[id,x]=split(j.id);if(JOBS[id].what==='day')continue;j.t=(j.t||0)+ 1;if(FAR[id])j.m=Math.max(j.m||0,FAR[id][1](n,x));}save.setBoard(b);}
-add(save,(id,x)=>NIGHT[id]&&NIGHT[id](n,x,right));
-}
-const visit=(save,v)=>add(save,(id,x)=>DAY[id]&&DAY[id](v,x));
-function find(save,id){save.reread();const b=save.board;return b&&Array.isArray(b.jobs)?[b,b.jobs.findIndex(j=>real(j)&&j.id===id)]:[null,-1];}
-const down=(b,i)=>({...b,jobs:b.jobs.map((j,k)=>k===i?null:j),was:[split(b.jobs[i].id)[0],...(b.was||[])].slice(0,LATELY)});
-function collect(save,hub,id,rnd){const[b,i]=find(save,id);if(i<0)return 0;const j=job(save,hub,b.jobs[i]);if(!j.done)return 0;save.paid(j.pay,down(b,i));board(save,hub,rnd);return j.pay;}
-const canSwap=(save,hub)=>(save.board||{}).day!==hub.day;
-function swap(save,hub,id,rnd){const[b,i]=find(save,id);if(i<0||b.day===hub.day)return false;save.setBoard({...down(b,i),day:hub.day});board(save,hub,rnd);return true;}
-const FEW=20;
-function honest([sure,right,maybe,well]){
-const one=(n,r)=>({n,right:r,pc:n?Math.round(r / n*100):0,enough:n>=FEW}),a=one(sure,right),b=one(maybe,well),left=FEW - sure;
-if(!a.enough)return{sure:a,not:b,says:`Say “I’m sure” ${left} more ${left===1?'time':'times'}, and this will tell you how often you’re right.`,tip:'It takes twenty before the number means anything.'};
-const says=`When you say you’re sure, you’re right ${a.pc}% of the time.`,gap=b.enough?a.pc - b.pc:null;
-const tip=a.pc>=85?b.enough&&b.pc>=75?'You know more than you let on. Try “I’m sure” a little more often.':'That’s well judged. When you feel sure on exam day, trust it and move on.':a.pc>=70?'Close. When you feel sure, take one more look at the choice you like second best.':gap!==null&&gap<8?'Sure and not sure come out about the same. Before you lock one in, say to yourself why the others are wrong.':'A good few of the sure ones get away. Before you lock one in, say to yourself why the others are wrong.';
-return{sure:a,not:b,says,tip};
-}
-module.exports={BUILT,COUNT,cured,carried,waits,words,stands,all,reached,check,board,job,ready,night,visit,collect,canSwap,swap,honest,could,FEW,SLOTS};
-});
-def("data/almanac.js",function(module,require){
-'use strict';
-const TRUE={
-gingi:{ref:'OBF-9',text:'Hundreds of kinds of bacteria can live in one mouth’s biofilm. Some use up the oxygen, and that suits the ones who can’t stand it.'},
-trep:{ref:'OBF-4',text:'The gap between gum and tooth is the gingival crevice. Its fluid carries antibodies and the cells that eat bacteria.'},
-fuso:{ref:'OBF-7',text:'Biofilm bacteria sit in a slime they make themselves, rich in sugars, with proteins, fats and nucleic acids in it.'},
-calculus:{ref:'BF-5',text:'Calculus is plaque that has mineralized. It’s rough, which gives the next bacteria a good place to hold on.'},
-redcomplex:{ref:'PSY-1',text:'About 42% of US adults aged 30 or older who still have teeth have periodontitis. The bone is lost to the body’s own answer to the plaque.'},
-mutans:{ref:'CAR-5',text:'After sugar, plaque pH can fall low enough to dissolve enamel in minutes. Saliva slowly raises the pH.'},
-lacto:{ref:'CAR-3',text:'Lactobacilli go with decay that has already reached the dentin, more than with the start of it.'},
-gremlin:{ref:'CAR-7',text:'How often you have sugar matters, as well as how much. Between meals, each time makes the acid last longer.'},
-whitespot:{ref:'EST-9',text:'A white spot looks chalky because enamel that has lost mineral bends light differently. Its pores hold air or saliva.'},
-cavity:{ref:'CAR-1',text:'Teeth lose and regain minerals. If loss keeps outpacing repair, a hole can form.'},
-wisp:{ref:'EN-4',text:'Inflamed pulp can cause pain that starts on its own, lingers after cold or seems to come from another spot.'},
-faecalis:{ref:'EN-95',text:'When a root canal treatment fails, it’s most often bacteria that stayed on in the canal, or got back in past a leak.'},
-raft:{ref:'EN-94',text:'Bacteria can settle in canals after the pulp dies. Root canal treatment aims to reduce them and prevent reinfection.'},
-fourthcanal:{ref:'EN-68',text:'Upper first molars often hide a second canal in one root, the mesiobuccal. Scans found it in about two out of three.'},
-lodger:{ref:'EN-91',text:'A tooth that still isn’t well after a root canal needn’t be lost. Cleaning the canals again is one of the choices.'},
-screw:{ref:'IMP-20',text:'A crown can be screwed on to an implant, so it can come off again for repairs. The usual trouble is the screw working loose.'},
-overbite:{ref:'MAL-7',text:'Overbite is how far the top front teeth overlap the bottom ones, up and down. Front to back is overjet.'},
-elastic:{ref:'OAP-1',text:'In braces it’s the wire that moves the teeth. Small elastics often tie it to the brackets.'},
-dentures:{ref:'RPD-24',text:'Brush a partial denture daily. After adjustment, it usually soaks overnight in water or denture solution. Never use hot water.'},
-bruxa:{ref:'CAR-13',text:'Teeth that rub on teeth wear down. That’s attrition, and it needs no bacteria at all.'},
-candida:{ref:'WRL-7',text:'Thrush can look like white patches that wipe off, leaving red areas underneath.'},
-fever:{ref:'ULV-9',text:'Herpes can recur on the lips or, with normal immunity, on the hard palate and attached gums. Canker sores favor softer sites.'},
-lacework:{ref:'WRL-11',text:'Lichen planus often makes a white lace inside the cheeks. It’s no plant, and it can stay for years, so a dentist keeps looking.'},
-crater:{ref:'ULV-4',text:'Most canker sores are small and round, with a red ring. They usually heal by themselves in about two weeks, without a scar.'},
-shaggy:{ref:'WRL-5',text:'Hairy tongue isn’t hair. Keratin builds up on tiny projections called filiform papillae, making them look long and fuzzy.'},
-echo:{ref:'RXQ-27',text:'One earring can show up twice in a panoramic x-ray: once where it is, and once as a ghost. That’s why they ask you to take it off.'},
-crack:{ref:'EN-43',text:'A cracked tooth can hurt when you bite, or when you let go. It can mind cold and sweets too, and still be alive inside.'},
-bats:{ref:'EN-51',text:'A bad upper tooth can upset the sinus above it, most often on one side only. The tooth itself often doesn’t hurt at all.'},
-nerve:{ref:'LA-68',text:'The nerve that runs through the lower jaw ends in two branches, the mental and the incisive.'},
-platelets:{ref:'GHE-1',text:'When a vessel is cut, platelets stick to what’s underneath it, and then to each other, and plug the hole.'},
-mixup:{ref:'RX-4',text:'Some pain medicines already contain acetaminophen. Count it from every product toward the daily limit.'},
-highlow:{ref:'DM-3',text:'Blood sugar below 70 mg/dL is low. It can make you shaky, sweaty, hungry, confused or irritable.'},
-gauge:{ref:'BP-3',text:'The ADA advises rechecking high blood pressure in adults. A confirmed high reading may mean delaying elective care and referring to a physician.'},
-storm:{ref:'END-2',text:'Thyroid storm is a life-threatening emergency. A trigger can set it off in untreated or poorly controlled Graves’ disease.'},
-toffee:{ref:'CAR-7',text:'How often you eat sugar matters too. Each sugary snack between meals starts another acid attack.'},
-ticket:{ref:'MEA-12',text:'Odds are the chance that something happens over the chance that it doesn’t. Three times in four is three to one.'},
-firsttooth:{ref:'FLU-18',text:'The ADA recommends a rice-grain smear of fluoride toothpaste from the first tooth until age three, then a pea-sized amount through age six.'},
-mirrormaze:{ref:'COM-4',text:'Ask somebody to tell it back in their own words. It shows how well you explained it, not how well they remember.'},
-ringmaster:{ref:'CAR-5',text:'After something sugary, plaque turns acid in minutes. Saliva puts it right again in time, if it’s left alone.'},
-wisdom:{ref:'EXO-5',text:'A tooth that’s hard to get out can be cut into pieces first. Each piece asks less of the bone than the whole tooth would.'},
-gumboil:{ref:'PA-1',text:'A gum abscess is pus shut in the wall of a pocket beside a tooth. Most start in a pocket that was already there.'},
-groove:{ref:'CPG-2',text:'Nine in ten cavities are in the permanent molars. Two years after a sealant covers the grooves, it has prevented more than 80% of them.'},
-brokenfile:{ref:'EN-108',text:'A file can break inside a root canal. If it can be taken out or passed by, the tooth does just as well as any other.'},
-highspot:{ref:'OCC-20',text:'Reshaping where teeth meet is called occlusal adjustment. The cusps that hold the bite are left alone.'},
-blister:{ref:'SGL-1',text:'A mucocele is a soft, bluish bump, usually on the lower lip after a bite. It doesn’t hurt. It can burst and fill up again until it’s taken out.'},
-drysocket:{ref:'DSO-1',text:'After a tooth comes out, a blood clot covers the socket. If the clot is lost, bad pain can start two or three days later. That’s a dry socket.'},
-clot:{ref:'GHE-12',text:'Blood is likelier to clot where it stands still, where a vessel is hurt, or when it clots too easily. Those three have a name: Virchow’s triad.'},
-jawbreaker:{ref:'OMI-2',text:'Bacteria split table sugar into glucose and fructose. Some of the glucose goes into the sticky stuff that holds plaque together.'},
-};
-const WORDS=[['echo','come'],['papilla','and'],['canals','see'],['redline','me'],['fair','I'],['gumwood','kept'],['enamel','your'],['bridgeworks','seat']];
-module.exports={TRUE,WORDS};
-});
-def("world/flood.js",function(module,require){
-'use strict';
-const DEEP=[[.66,.33,.5],[.55,.25,.44],[.45,.19,.39],[.36,.145,.34],[.28,.11,.29],[.21,.08,.24]],FOAM=[.93,.72,.78],GLINT=[.95,.62,.74],RIM=[.98,.74,.82],GOLD=[1,.76,.4];
-module.exports=(w,{X,Y,shore=-30,top=-4,z=0,lamps=[],still=false})=>{
-const E=w.E,t=still?0:w.time,right=E.vw + 12,low=E.vh + 4,y0=Math.round(Y(top)),rect=(a,b,y,h,c,k,n)=>{if(b>a)E.fx(0,(a + b)/ 2,y,z + n,(b - a)/ 2,h / 2,0,0,c,k,false);};
-const edge=d=>Math.round(X(shore)- Math.sqrt(d)*5.4 + Math.sin(d*.32 + 1)*1.6 + Math.sin(t*.8 + d*.2)*1.2);
-for(let d=0,y=y0;y<low;y += 2,d += 2){const a=edge(d),c=DEEP[Math.min(5,Math.floor(Math.sqrt(d)/ 1.9))];rect(a,right,y,2,c,1,0);rect(a - 2,a + 2,y,2,FOAM,.85,2);if(d % 4===0)rect(a + 2,a + 5,y,2,GLINT,.6,1);}
-rect(edge(0),right,y0 - 1,1,RIM,1,1);
-for(let r=0;r<9;r++){const y=y0 + 4 + Math.round(r*r*.9 + r*3.2),a=edge(y - y0),gap=46 + r*11,long=7 + r*2.4,go=Math.round((t*(3 + r*.9)*(r % 2?1:-1)+ r*37)% gap);if(y>low)break;for(let x=Math.round(X(0))- 420 + go;x<right;x += gap){const l=Math.round(long*(.7 + .3*Math.sin(t*1.1 + x*.05 + r)));if(x - l>a + 4){rect(x - l,x + l,y,1,GLINT,.55,1);rect(x - l + 4,x + l - 3,y + 1,1,RIM,.5,1);}}}
-for(const[x,k]of lamps)for(let r=0;r<8;r++){const y=y0 + 5 + r*5,l=9 - Math.abs(r - 3)*1.4 +(still?0:Math.round(Math.sin(t*2.3 + r*1.9)*2)),s=still?0:Math.round(Math.sin(t*1.4 + r*1.3)*2);if(y<low)rect(Math.round(X(x))- l + s,Math.round(X(x))+ l + s,y,1.5,GOLD,.5*k*(1 - r*.09),1);}
-};
-module.exports.ring=(w,x,y,wide,z,still)=>{const E=w.E,t=still?0:w.time;for(let i=0;i<2;i++){const k=still?.5*i + .2:(t*.42 + i*.5)% 1,a=Math.round(wide + k*13);for(const s of[-1,1]){E.fx(0,Math.round(x)+ s*a,Math.round(y)+ i,z,5,.5,0,0,FOAM,.7*(1 - k),false);E.fx(0,Math.round(x)+ s*(a - 7),Math.round(y - 2)+ i,z,4,.5,0,0,FOAM,.5*(1 - k),false);}}E.fx(0,Math.round(x),Math.round(y)+ 1,z,wide,1,0,0,FOAM,.8,false);};
-});
-def("world/ending.js",function(module,require){
-'use strict';
-const{PI,clamp,lerp,C}=require("world/kit.js"),M=require("world/atlas.js").mat,flood=require("world/flood.js"),looks=require("world/looks.js"),{STORY}=require("data/story.js"),{STAFF,REGULARS}=require("data/town.js"),{WORDS}=require("data/almanac.js"),PLACES=require("world/places.js");
-const said=(r,i,ms,more)=>{const[who,,say]=STORY[r].nights[2].after[i];return{s:'chair',who:who==='you'?'Timmy':STORY[r].name,say,ms,...more};};
-const R2=Math.SQRT1_2,look=(x,y,z)=>[(x - z)*R2,y*.866 -(x + z)*R2*.5];
-const person=(p,x,z,set,dir,more)=>({n:p.n,look:p.map,x,z,y:0,set,dir,p:0,room:1,...more}),tim=(x,z,set,dir)=>person({n:'tims',map:null},x,z,set,dir),BED={x:27,y:0,z:184,set:'bed',dir:0};
-const LETTERS={A:[2,5,7,5,5],B:[6,5,6,5,6],C:[3,4,4,4,3],D:[6,5,5,5,6],E:[7,4,6,4,7],F:[7,4,6,4,4],G:[3,4,5,5,3],H:[5,5,7,5,5],I:[7,2,2,2,7],J:[1,1,1,5,2],K:[5,5,6,5,5],L:[4,4,4,4,7],M:[5,7,7,5,5],N:[6,5,5,5,5],O:[2,5,5,5,2],P:[6,5,6,4,4],R:[6,5,6,5,5],S:[3,4,2,1,6],T:[7,2,2,2,2],U:[5,5,5,5,7],V:[5,5,5,5,2],W:[5,5,7,7,5],Y:[5,5,2,2,2],'.':[0,0,0,0,4],'’':[2,2,4,0,0],',':[0,0,0,2,4]};
-const word=(k,l,x,y,z,c,s=1)=>[...l].forEach((ch,n)=>(LETTERS[ch]||[]).forEach((row,q)=>{for(let m=0;m<3;m++)if(row & 4 >> m)k.box(x +(n*4 + m)*s,y - q*s,z,s / 2,s / 2,c,1);}));
-const note=(k,x0,y0,z,gold,o)=>{const x=Math.round(x0)+ .5,y=Math.round(y0)+ .5;for(const[c,g]of[[[.2,.1,.24],1],[gold?[1,.87,.5]:[1,.98,.9],0]]){k.box(x,y,z - g,2.5 + g,1.5 + g,c,o);k.box(x + 2,y + 5,z - g,.5 + g,5 + g,c,o);k.box(x + 4,y + 8.5,z - g,1.5 + g,1 + g,c,o);}};
-const PIN={DARKER:[.04,.04,.1],PEN:[.33,.29,.47],CORAL:[.93,.42,.42],WOOD:[[.16,.09,.13],[.27,.15,.17],[.42,.25,.2],[.6,.38,.27]]},ROWS=[WORDS.slice(0,3),WORDS.slice(3,6),WORDS.slice(6)],WIDE=l=>l.length*2 + 4;
-const PINS=ROWS.flatMap((row,n)=>{let x=-row.reduce((a,[,l])=>a + WIDE(l)*2 + 9,-9)/ 2;return row.map(([r,l])=>{const a=WIDE(l),c=x + a;x += a*2 + 9;return[r,l,c,98 - n*20,a];});});
-const desk=(k,sweep,o,past)=>{
-const{E,X,Y,box,put,light,stars,lamp,WARM,MOON}=k,{DARKER,PEN,CORAL,WOOD}=PIN,has=k.has||(()=>false),flick=i=>1 +(k.still?0:.07*Math.sin(k.w.time*9 + i*7)*Math.sin(k.w.time*5.3 + i*3));
-const disc=(x,y,z,r,c)=>{for(let q=-r + .5;q<r;q++)box(x,y + q,z,Math.round(Math.sqrt(r*r - q*q)),.5,c,1);};
-stars(.8);put('harbor',0,118,40,-300,{bias:-.1,sx:.6,sy:.6},.7);lamp(150,92,.7,.8);if(past)past();
-for(const[x,y,a,b]of[[-140,60,210,200],[270,60,110,200],[115,-60,45,100],[115,190,45,60]])box(x,y,-60,a,b,[.2,.13,.26],1);for(let x=-340;x<380;x += 18)if(x<70||x>160)box(x,100,-59,.5,160,[.17,.1,.22],1);for(const x of[71,115,159])box(x,85,-57,2,46,WOOD[2],1);for(const y of[41,85,129])box(115,y,-56,45,1.5,WOOD[2],1);box(115,39,-55,50,2,WOOD[3],1);
-box(1,77,-52,56,35,DARKER,.5);box(0,78,-50,56,35,WOOD[2],1);box(0,112.5,-49,56,.5,WOOD[3],1);box(0,78,-48,53,32,[.62,.42,.3],1);for(let q=0;q<60;q++)box(-51 + q*37 % 103,48 + q*23 % 61,-47,.5,.5,q % 2?[.72,.52,.38]:[.5,.32,.24],1);
-for(const[r,l,c,y,a]of PINS){if(has('wrap:' + r)){for(const d of[-1,1])for(let q=0;q<4;q++)box(c + d*(a + 1 + q),y,-44,.5,1.5 + q,q % 2?[.93,.56,.54]:[1,.96,.88],1);box(c + 1,y - 1,-45,a,5.5,DARKER,.4);box(c,y,-44,a,5.5,[1,.96,.88],1);for(const e of[-1,1]){box(c,y + e*5,-43,a,.5,[.93,.56,.54],1);}word(k,l.toUpperCase(),Math.round(c - l.length*2)+ .5,y + 2.5,-42,[.36,.16,.26]);}const p=Math.round(c);if(!has('wrap:' + r))for(const d of[-1,1]){for(let q=-a;q<a;q += 4)box(p + q + 1,y + d*5,-45,1,.5,[.86,.66,.5],1);box(p + d*a,y,-45,.5,2,[.86,.66,.5],1);}disc(p + 1,y + 6.5,-41,1.5,DARKER);disc(p,y + 7.5,-40,2,CORAL);box(p - .5,y + 8,-39,.5,.5,[1,.9,.86],1);}
-disc(-100,96,-50,15,WOOD[1]);disc(-100,96,-49,13.5,WOOD[3]);disc(-100,96,-48,12,[.95,.92,.84]);for(let q=0;q<12;q++)box(-100 + Math.round(Math.sin(q*PI / 6)*10),96 + Math.round(Math.cos(q*PI / 6)*10),-47,.5,.5,PEN,1);for(const[ang,l]of[[2.18,6],[PI / 3,9]])for(let d=0;d<=l;d++)box(-100 + Math.round(Math.sin(ang)*d),96 + Math.round(Math.cos(ang)*d),-46,.5,.5,PEN,1);
-for(const x of[-98,-80])for(let q=0;q<8;q++)box(x,2 + q,70,[4,4,5,6,6,7,7,7][q],.5,q>6?[.8,.88,.95]:q===4?[.93,.93,.98]:[.36,.5,.7],1);
-box(0,-42,60,400,42,WOOD[1],1);box(0,0,61,400,2,WOOD[3],1);box(0,-3,61,400,1,WOOD[2],1);
-light(0,104,30,120,.55*flick(2),WARM,.05);light(110,90,0,90,.4,MOON);E.fx(1,X(sweep),Y(78),-38,34,26,0,0,C.gold,.34*o,true);light(sweep,78,10,60,.7*o,[1.4,1.2,.8]);
-};
-const KIDS=[['redtan',22,0],['redcomplex',60,2],['redtrep',98,1]],ROSA=[28,192],RAIL=[.16,.13,.24],RIM=[.42,.36,.56],SEA=[[M.WATER,M.ASPH]];
-const gumwood={
-song:'story',heard:{raft:null,away:'uneasy',chair:'funny',desk:'sad',rail:null,lamp:null},air:{raft:'gumwood',away:'gumwood',chair:'practice',desk:'practice',rail:null,lamp:null},
-turns:{raft:['burrow','gumwood','opening'],away:['burrow','gumwood','opening'],chair:['rooms','people','decor'],desk:['rooms','people','decor'],rail:['gumwood','opening'],lamp:['gumwood','opening']},wide:{raft:250},
-beats:[
-{s:'raft',ms:3000,fx:[[.5,'splash']],alt:'Gumwood at night, with its lamps lit and flowers on the path. Three small germs are on their raft, packed to go. Timmy is on the bank.'},
-{s:'raft',who:'Timmy',say:'Where will you go?',ms:2800},
-{s:'raft',who:'All three',say:'Away from the sweet.',ms:3400,fx:[[2.1,'rocks']]},
-{s:'away',ms:4600,fx:[[.3,'splash']],alt:'The raft slides away over dark water, with its lantern lit. The smallest one waves.'},
-said('gumwood',0,4800,{alt:'The practice, in the evening. Marlo is in the chair, and Timmy is beside him.'}),said('gumwood',1,3000),said('gumwood',2,4800),said('gumwood',3,5000),
-{s:'desk',who:'Rosa',say:'This was in with the old mail. It smells of bread.',ms:4600,fx:[[.5,'page']],alt:'The front desk. Rosa holds an old envelope that nobody has opened.'},
-{s:'desk',who:'Rosa',say:'That one isn’t ours to open.',ms:4000,fx:[[2.2,'lock']]},
-{s:'desk',who:'Timmy',say:'Is that fur on your soup bowl?',ms:3600},
-{s:'desk',who:'Rosa',say:'Good night, Doctor.',ms:3400,still:1,fx:[[1.4,'cat']]},
-{...said('gumwood',5,5200),s:'rail',alt:'Marlo is at the rail of the lighthouse, over the sea.'},
-{s:'lamp',ms:5600,still:3.1,fx:[[.4,'light']],alt:'The light goes around over the water, and passes a very small raft.'},
-],
-sets(k){
-const{w,E,put,light,X,Y,ease,now,stars,NIGHT,WARM,MOON}=k,inside=(folk,cat)=>w.practice(0,{folk,cat}),flick=i=>1 +(k.still?0:.07*Math.sin(w.time*9 + i*7)*Math.sin(w.time*5.3 + i*3)),bob=p=>k.still?0:Math.round(Math.sin(w.time*1.35 + p)*1.4);
-const crew=(x,y,z,n,wave)=>{const up=bob(0)*n;put('raft',k.still?0:Math.floor(w.time*3)% 4,x,y + up,z,{sx:n,sy:n});for(const[id,dx,p]of KIDS){const L=looks.of(id),hop=wave===id&&!k.still?Math.abs(Math.sin(w.time*7))*4:0;put(L.small,k.still?0:Math.floor(w.time*(wave===id?6:2.2)+ p)% 4,x +(dx - 60)*n,y +(7 + hop)*n + up,z + 2 + p,{map:L.map,sx:-n,sy:n});}light(x + 50*n,y + 84*n,z + 58,130*n,.6*flick(3),C.warm,.16);};
-const BELOW={...NIGHT,amb:[.26,.12,0,0],moon:[.35,.72,-.6,.34],moonC:[.55,.85,1.45,1],fog:[-60,520,.74,0],fogC:[.46,.32,.44,1],bg0:[.13,.055,.16],bg1:[.12,.05,.15],warm:[1.06,1.05,1],vig:.34};
-const water=(map,up=0)=>{const f=k.still?0:Math.floor(w.time*2.4);for(let i=-2;i<3;i++){put('sea',(f + 1)% 4,i*320 + 60 -(now()*4)% 320,up - 6,-200,{bias:-.14,map},.5);put('sea',f % 4,i*320 -(now()*11)% 320,up - 26,40,{map});}for(const[y,a]of[[-46,.5],[-54,.6],[-64,1]])k.box(w.V.x,y - 140,125,E.vw,140,map?[.055,.05,.14]:[.1,.05,.17],a);};
-const bowl=(x,y,z)=>{const[a,b]=look(x,y,z),at=(dx,dy,hw,hh,c,n)=>E.fx(0,Math.round(X(a))+ dx,Math.round(Y(b))- dy,900 + n,hw,hh,0,0,c,1,false);at(0,3,5,.5,[.8,.86,.92],1);at(0,2,5,.5,[.46,.6,.76],1);at(0,1,4,.5,[.38,.5,.68],1);at(0,0,3,.5,[.3,.4,.58],1);at(0,3,3.5,.5,[.36,.2,.2],2);at(-4,4,.5,1,[1,.62,.28],3);at(3,4,.5,1.5,[1,.7,.36],3);at(4,5,1,.5,[.95,.55,.22],3);};
-return{
-raft(t,i){
-w.raft=null;const gum=w.land('gumwood');gum.reset();gum.well(3,24);gum.draw({X,Y,dt:k.still?0:1 / 60,heal:0,fl:flick,wet:true});flood(w,{X,Y,z:76,still:k.still,lamps:[[110,1]]});flood.ring(w,X(60),Y(-13),66,79,k.still);
-const wave=i===2&&t>1.7;crew(60,-11,80,1,i===2&&t<1.8?'redcomplex':null);k.timmy(wave?'timC':'timA',wave?13 +(k.still?1:Math.floor(t*7)% 4):k.still?0:Math.floor(t*5)% 3,-54,0,84);light(-38,46,96,120,.3,[1.25,1.1,.85],.04);
-const to=i===2?ease(0,1,t):0;return{who:i?lerp(-54,60,to):lerp(-40,60,ease(.4,2.6,t)),cam:[i?lerp(-30,34,to):lerp(20,34,ease(0,3,t)),50,i?164:lerp(204,168,ease(0,3,t))],env:BELOW};
-},
-away(t){
-const x=-24 + 14*t + 7*t*t;
-const gum=w.land('gumwood');gum.reset();gum.well(3,24);gum.draw({X:(v,p=1)=>X(v,p*.5),Y:(v,p=1)=>Y(v + 26,p),dt:k.still?0:1 / 60,heal:0,fl:flick,wet:true});flood(w,{X,Y,z:90,shore:-420,top:6,still:k.still,lamps:[[x + 50,1]]});flood.ring(w,X(x),Y(-16),66,93,k.still);crew(x,-14,96,1,'redtan');light(x + 40,-20,90,90,.5*flick(5),C.warm,.1);
-return{who:Math.min(x,90),cam:[lerp(0,70,ease(0,4.6,t)),40,lerp(168,196,ease(0,4.6,t))],env:{...BELOW,vig:.5}};
-},
-chair(t,i){
-const laugh=i===4&&t<2.2&&!k.still,tell=i===5||i===6,env=inside([person(REGULARS.marlo,46,50,'lie',0,{y:3 +(laugh?Math.abs(Math.sin(t*9))*1.2:0)}),tim(32,69,i===5?'wave':i>5?'idle':'work',i>4?1:2)],BED),[x,y]=look(42,16,56),n=i - 4 + clamp(t / 6,0,1);
-return{who:x,cam:[x,y,lerp(128,100,n / 4)],env};
-},
-desk(t,i){
-const shut=i>9||i===9&&t>2.2,down=i===9?ease(1.3,2.2,t):0,off=i===11?ease(1.5,2.1,t,'lin'):0,cat=i<11?{x:14,y:13,z:199,set:'sit',dir:1}:off<1?{x:lerp(14,2,off),y:lerp(13,20,off)+ Math.sin(off*PI)*9,z:lerp(199,205,off),set:off?'walk':'sit',dir:3}:{set:'gone'};
-const env=inside([person(STAFF.rosa,...ROSA,i===9&&t>1.2&&t<2.6?'work':'idle',0),tim(56,176,i===11&&t>.8?'wave':'idle',0)],cat);
-if(!shut){const[x,y]=look(ROSA[0]+ 4,15 - down*9,ROSA[1]+ 4);put('thanks',0,x + 5,y,800,{bias:.1});}bowl(30,13,206);
-const[x,y]=look(34,14,196);return{who:x,cam:[x,y,i===8?lerp(120,96,ease(0,4,t)):96],env};
-},
-rail(t){
-const a=k.still?.4:Math.sin(t*1.1 - .9),talk=t<3.6&&!k.still&&Math.floor(t*7.4)% 2;stars(.9);put('harbor',0,120,26,-300,{bias:-.1,sx:.6,sy:.6},.6);water(SEA,24);put('marlo',talk?1:t>3.6?5:0,-8,42,60);
-for(let x=-180;x<200;x += 36){k.box(x,11,92,1.5,9,RAIL,1);k.box(x - 1,11,93,.5,9,RIM,1);}for(const y of[20,11]){k.box(0,y,94,260,1.5,RAIL,1);k.box(0,y + 1,95,260,.5,RIM,1);}
-k.box(0,2 - 3,96,260,3,[.52,.47,.6],1);k.box(0,1.5,97,260,.5,[.8,.74,.82],1);k.box(0,-4 - 8,96,260,8,[.34,.1,.18],1);k.box(0,-20 - 90,96,260,90,[.2,.06,.14],1);
-light(-8 + a*120,110,120,170,.9,C.warm,.1);light(-60,60,80,120,.4,MOON);
-return{who:-8,cam:[lerp(-4,8,ease(0,5,t)),63,lerp(144,132,ease(0,5,t))],env:NIGHT};
-},
-lamp(t){
-const x=60 +(k.still?0:t*1.6),u=k.still?t:Math.min(t,7),sx=x +(u - 3.1)*92,sy=2,on=Math.max(0,1 - Math.abs(sx - x)/ 90),show=clamp(1.4 - Math.abs(sx - x)/ 260,0,1);stars(1);put('harbor',0,-170,-6,-300,{bias:-.08});water(SEA);
-light(6,80,-280,130,.7,C.warm,.5);const a=Math.atan2(-(sy - 80),sx - 6),d=Math.hypot(sx - 6,sy - 80);for(let j=0;j<14;j++){const q=(j + .5)/ 14;E.fx(1,X(6 +(sx - 6)*q),Y(80 +(sy - 80)*q),-190,d / 14*1.7,3 + q*13,a,0,C.gold,(.3 - q*.15)*show,true);}
-E.fx(1,X(sx),Y(-8),60,52,15,0,0,C.gold,.32*show,true);light(sx,14,90,110,.5*show,WARM,.05);
-crew(x,-10,30,.3,on>.5?'redtan':null);light(x,12,80,70,.15 + .5*on,WARM,.1*on);return{who:44,cam:[lerp(16,40,ease(0,5,t)),44,lerp(150,190,ease(0,5,t))],env:NIGHT};
-},
-};
-},
-};
-const IRON=[.2,.15,.14],TOOLS={said,look,person,tim,BED,word,note,ROSA,SEA,IRON,desk,PIN,PINS},made={gumwood};
-module.exports=id=>made[id]||(PLACES[id]&&PLACES[id].film?made[id]=PLACES[id].film(TOOLS):null);
-});
-def("ui/board.js",function(module,require){
-'use strict';
-const back=require("ui/back.js");
-const{esc,pic,count}=require("ui/kit.js"),G=require("rules/goals.js"),{SHELVES,METAL,METALS,HAD}=require("data/milestones.js"),{TRUE,WORDS}=require("data/almanac.js"),{REGIONS}=require("data/regions.js"),{STORY}=require("data/story.js"),ENDINGS=require("world/ending.js"),{DEF,FAMILIES,say}=require("data/instruments.js"),CHARMS=require("data/charms.js"),GERM=require("data/germs.js"),WEAR=require("world/wear.js"),{does}=require("ui/pack.js"),T=require("rules/talk.js"),F=require("rules/friends.js"),{STAFF,REGULARS}=require("data/town.js"),JOBS=require("data/staff.js");
-const SURE='boards-pocket-v1:sure',SIDES=['Jobs','Milestones','Almanac'],PAGES={germs:'Germs',people:'People',tools:'Instruments',charms:'Charms',ideas:'Ideas',sure:'How sure?',stories:'Stories',letters:'Letters',wraps:'Wrappers',radio:'Radio'};
-const FILMS=[['home1','Across the street','finale'],['home2','The mail','finale'],['home3','The way home','finale'],['home4','Ten past four','every'],['home5','Every window','every']],NOTE=['I’m fine, Abe. I was never angry.','It was one tooth. You looked after all the others.','Come and see me. I kept your seat, by the oven.','You’ll be thin by now. Eat something.'];
-const TOWN=['Dear Doctor.','Our dentist locked his door one winter. We all have toothache now. Please come.','Love, Crown Harbor (all of it).'];
-const JOBPIC={charms:'loupes',healthy:'ibuprofen',tough:'tough',meet:'encounter',buy:'peddler',deep:'boss',read:'textbook',see:'mirror',seen:'mirror',well:'stars',whole:'perfect',pet:'duck',right:'textbook',streak:'beam',back:'recall',bloom:'living',nights:'thermos'};
-const CSS=`
-@media(max-aspect-ratio:1/1){.dp-game[data-phase=board] #dp-panel{max-height:82%;height:82%}}.dp-game [hidden].dp-new{display:none}
-@media(max-width:379px){.dp-game[data-phase=board] .dp-money h2{font-size:26px;white-space:nowrap}.dp-game[data-phase=board] .dp-tabs{grid-template-columns:.8fr 1.15fr 1fr;gap:9px}.dp-game[data-phase=board] .dp-tabs button{padding:5px 3px 7px;font-size:21px}}
-.dp-game .dp-cork{display:grid;gap:22px;margin:16px 0 4px;padding:24px 16px 20px;background:radial-gradient(#a4693f 1.4px,transparent 1.6px) 0 0/11px 9px,radial-gradient(#dba873 1.3px,transparent 1.5px) 5px 6px/13px 11px,#c48c5a;box-shadow:inset 0 0 0 5px var(--wood),inset 0 0 0 8px var(--wood2)}
-.dp-game .dp-slip{position:relative;padding:17px 14px 13px;background:#fffaf0;box-shadow:3px 4px 0 #5d344055}
-.dp-game .dp-slip:nth-child(3n+1){transform:rotate(-.7deg)}.dp-game .dp-slip:nth-child(3n+2){background:#fff0c2;transform:rotate(.6deg)}.dp-game .dp-slip:nth-child(3n){background:#e2f3ec;transform:rotate(-.3deg)}
-.dp-game .dp-slip::before{content:"";position:absolute;left:50%;top:-8px;width:15px;height:15px;margin-left:-8px;background:var(--coral);box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark),inset 4px 4px 0 #ff9c8c}
-.dp-game .dp-slipTop{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center}.dp-game .dp-slipTop .dp-pic{height:60px;display:grid;place-items:center;overflow:hidden;background:#64234a}.dp-game .dp-slipTop .dp-pic img{width:56px;height:52px;object-fit:contain;image-rendering:pixelated}.dp-game .dp-slipTop .dp-him{position:relative}
-.dp-game .dp-slip h3{margin:0;font:400 25px/1.05 var(--pix);color:var(--plum)}.dp-game .dp-slip small{display:block;margin-top:4px;font-size:14px;color:var(--soft)}
-.dp-game .dp-slipEnd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px}.dp-game .dp-slipEnd strong{font:400 30px/1 var(--pix);color:var(--teal)}
-.dp-game .dp-slipEnd button{width:auto;min-height:44px;margin:0 3px;padding:5px 14px 8px;font-size:23px}
-.dp-game .dp-tally{flex:1;display:grid;gap:4px;font-size:14px;font-weight:800;color:var(--soft)}
-.dp-game .dp-far{display:block;height:9px;background:#e8cfa6;box-shadow:inset 0 0 0 2px #b58f66}.dp-game .dp-far i{display:block;height:100%;background:var(--teal)}
-.dp-game .dp-goal{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:center;padding:8px 10px 10px 8px;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--line)}
-.dp-game .dp-goal .dp-pic{width:66px;height:66px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#5a4a86 0 72%,#43366c 72%)}.dp-game .dp-goal .dp-pic img{width:68px;height:72px;image-rendering:pixelated;object-fit:contain}.dp-game .dp-goal .dp-pic.dp-tool{background:#64234a}
-.dp-game .dp-not :is(img,.dp-ico){filter:brightness(0) opacity(.42)}
-.dp-game .dp-goal b{font:400 24px/1 var(--pix);color:var(--plum)}.dp-game .dp-goal p{margin:2px 0 6px;font-size:15px;line-height:1.3}.dp-game .dp-goal small{display:block;margin-top:4px;font-size:14px;font-weight:700;color:var(--soft)}
-.dp-game .dp-goalH{display:flex;align-items:center;justify-content:space-between;gap:8px}.dp-game .dp-pips{display:flex;gap:6px}.dp-game .dp-pips i{width:12px;height:12px;background:#e8cfa6;box-shadow:inset 0 0 0 2px #b58f66}.dp-game .dp-pips i.dp-on{background:var(--m);box-shadow:inset 0 0 0 2px var(--dark)}
-.dp-game .dp-fresh{box-shadow:inset 0 0 0 3px var(--teal);background:#d8f5e4}
-.dp-game .dp-wall{display:grid;gap:10px;margin:13px 0 4px}
-.dp-game .dp-bits{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:11px;margin:11px 3px 6px}
-.dp-game .dp-bits button{display:grid;justify-items:center;align-content:start;gap:5px;min-height:92px;padding:7px 4px 8px;border:0;background:#fffaf0;color:var(--plum);font:400 19px/1 var(--pix);cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
-.dp-game .dp-tunes{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.dp-game .dp-tunes button{min-height:58px;align-content:center;font-size:22px}.dp-game .dp-tunes small{font:700 14px/1.1 var(--read)}
-.dp-game .dp-bits button .dp-pic{width:54px;height:54px;display:grid;place-items:center;overflow:hidden;background:#64234a}.dp-game .dp-bits button:disabled{cursor:default;color:var(--soft);background:var(--paper2)}.dp-game .dp-bits button[aria-pressed=true]{--c:var(--teal);background:#d8f5e4}
-.dp-game .dp-about2{max-height:40vh;overflow:auto;position:sticky;top:0;z-index:2;margin:13px 0 0;padding:10px 12px;min-height:66px;background:var(--plum);color:#fff7e6;font-size:15px;line-height:1.35;box-shadow:0 0 0 3px var(--dark)}.dp-game .dp-about2 b{display:block;font:400 24px/1.05 var(--pix);color:var(--amber)}
-.dp-game .dp-big.dp-germ{align-items:start}.dp-game .dp-big.dp-germ .dp-pic{height:72px}.dp-game .dp-big.dp-germ .dp-pic img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.dp-game .dp-big.dp-germ em{display:block;margin:0 0 3px;padding:0;background:none;font:italic 700 14px/1.3 var(--read);color:var(--soft)}.dp-game .dp-big.dp-germ .dp-true{margin-top:6px;padding-left:9px;border-left:4px solid var(--teal)}
-.dp-game .dp-marks{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.dp-game .dp-marks i{padding:2px 8px 4px;background:var(--teal);color:#fff;font:400 18px/1 var(--pix)}
-.dp-game .dp-page details{margin:10px 0 0;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--line);padding:2px 12px 4px}.dp-game .dp-page summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;font-weight:800}.dp-game .dp-page summary span{color:var(--soft);font-size:14px;white-space:nowrap}
-.dp-game .dp-cues{margin:0 0 10px;padding:0;list-style:none;display:grid;gap:8px}.dp-game .dp-cues li{padding-top:8px;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
-.dp-game .dp-tale p{margin:0 0 9px;font-size:15.5px;line-height:1.45}.dp-game .dp-tale b{color:var(--plum)}.dp-game .dp-tale .dp-beat{font-style:italic;color:var(--soft)}
-.dp-game .dp-gaps{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;margin:20px 0 14px;padding:24px 12px;list-style:none;background:repeating-linear-gradient(115deg,#fff6e4 0 26px,#f7c7bd 26px 36px)}.dp-game .dp-gaps li{min-width:62px;padding:2px 10px 7px;background:#fff6e4;box-shadow:inset 0 0 0 2px #cf9a90;text-align:center;font:400 34px/1.05 var(--pix);color:#5b2a3f}.dp-game .dp-gaps .dp-low{translate:0 9px;rotate:-1.4deg}.dp-game .dp-leaf{position:relative}.dp-game .dp-maggie{margin:6px 14px 16px;padding:14px 16px 16px 30px;background:#fffaf0;box-shadow:3px 4px 0 #5d344055;rotate:.5deg}.dp-game .dp-maggie p{margin:4px 0;font:400 23px/1.15 var(--pix);color:#3b3f7a}.dp-game .dp-maggie b{font-weight:400}.dp-game .dp-pencil{position:absolute;left:0;top:0;pointer-events:none}.dp-game .dp-pencil path{fill:none;stroke:#6b6472;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.dp-game .dp-gaps .dp-gap{background:#fff6e499;box-shadow:inset 0 -4px 0 #a8776f;color:#8a5a55}
-.dp-game .dp-soul{margin-top:12px;padding:0 0 10px;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--line)}.dp-game .dp-soul>.dp-big{margin:0;background:none;box-shadow:none}.dp-game .dp-soul>.dp-big .dp-pic{overflow:hidden}.dp-game .dp-soul>.dp-big .dp-pic img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.dp-game .dp-soul .dp-pips{display:flex;margin-top:8px}.dp-game .dp-soul>.dp-big .dp-pic.dp-not img{filter:brightness(0) opacity(.42)}.dp-game .dp-soul .dp-tale{padding-top:9px}.dp-game .dp-soul details{margin:0 12px;padding:0;background:none;box-shadow:none;border-top:1px solid var(--line)}
-.dp-game .dp-post{margin:14px 4px 0;padding:13px 16px 14px;background:#fffaf0;box-shadow:3px 4px 0 #5d344055}.dp-game .dp-post p{margin:4px 0;font-size:15.5px;line-height:1.45}.dp-game .dp-post.dp-hand p{font:400 23px/1.15 var(--pix);color:#3b3f7a}
-.dp-game .dp-says{margin:15px 0 0;font:400 30px/1.1 var(--pix);color:var(--plum)}
-.dp-game .dp-chart2{display:grid;gap:14px;margin:18px 0 6px}.dp-game .dp-sureBar{display:grid;gap:5px}.dp-game .dp-sureBar p{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;font-size:15px}.dp-game .dp-sureBar p b{font:400 27px/1 var(--pix);color:var(--ink)}
-.dp-game .dp-track{position:relative;display:block;height:16px;background:#f0d9b2}.dp-game .dp-track i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--k)}.dp-game .dp-track::after{content:"";position:absolute;top:-3px;bottom:-3px;left:85%;width:2px;background:var(--soft)}
-.dp-game .dp-key{font-size:14px;color:var(--soft)}
-.dp-game .dp-perUnit{width:100%;margin-top:10px;border-collapse:collapse;font-size:15px}.dp-game .dp-perUnit :is(th,td){padding:9px 6px;border-top:1px solid var(--line);text-align:right;vertical-align:top}.dp-game .dp-perUnit :is(th,td):first-child{text-align:left;padding-left:0}.dp-game .dp-perUnit thead th{border:0;font-size:14px;color:var(--soft)}.dp-game .dp-perUnit tbody th{font-weight:800}.dp-game .dp-perUnit :is(thead th,small){white-space:nowrap}.dp-game .dp-perUnit small{display:block;color:var(--soft);font-size:13.5px}
-@media(min-width:681px){.dp-game .dp-big.dp-germ{grid-template-columns:92px 1fr auto}.dp-game .dp-big.dp-germ .dp-pic{height:86px}}
-`;
-module.exports=function board(g){
-const{page,save,sync,sound,engine}=g,W=()=>g.world(),dollars=n=>'$' + n.toLocaleString('en-US');let side=0,leaf='germs',fresh=new Set(),box=null,held={},paidAt=-1e9,eye=null;
-const seen=id=>{const a=(engine.state.seen||{})[id];return !!a&&a.n>0;};
-function round(){try{const by={};for(const l of engine.lectures)if(l.group)by[l.group]=by[l.group]||/Solid|Board-ready/.test(engine.readiness(l.id).band);return Object.keys(by).length>1&&Object.values(by).every(Boolean);}catch(e){return false;}}
-const inbde=()=>{const x=(engine.state.exams||{}).full;return !!x&&Array.isArray(x.secs)&&Array.isArray(x.done)&&x.secs.length>0&&x.done.length>=x.secs.length;};
-function hub(){
-const met=new Set();for(const q of engine.questions)if(q.concept&&seen(q.id))met.add(q.concept);const day=g.day(),weak=engine.lectures.map(l=>{let r=0;try{r=engine.readiness(l.id).likely;}catch(e){}return[r,l.id];}).sort((a,b)=>a[0]- b[0]).slice(0,4).map(x=>x[1]);
-return{ideas:met.size,inbde:inbde(),round:round(),kits:g.kits(),pals:g.pals(),units:[...new Set([...g.units(),...weak])],waiting:day.units,cases:!!day.list(),night:g.teach(),deep:g.deep(),read:!!save.levels.library,name:g.unit,day:engine.day(0)};
-}
-const still=(s,i)=>{const S=W().here('people')&&W().sprite('award'),m=METAL[i];return S?W().still('award',S.a[s.keep][0],{amb:.12,tag:s.keep +(i||0),...(m?{map:m}:{})}):'';};
-const won=m=>m.tool?m.had?`${m.text} You had the ${DEF[m.tool][0].name} already, so here’s ${dollars(HAD)}.`:`${m.text} It can turn up from tomorrow night.`:`${m.text} ${m.i?`It’s ${METALS[m.i + 1]} now.`:'It’s in your box of things, to put up wherever you like.'}`;
-const named=m=>m.tool?DEF[m.tool][0].name:`${m.shelf.name}, in ${METALS[m.i + 1]}`;
-const card=m=>({sort:m.tool?'Milestone: an instrument':'Milestone',art:m.tool?pic(m.tool):`<img src="${still(m.shelf,m.i + 1)}" alt="">`,name:named(m),text:won(m)});
-function look(){const got=G.check(save,hub());got.forEach(m=>fresh.add(m.shelf.id));if(got.length)sync.soon();return got;}
-function cards(){const got=look(),l=got.slice().sort((a,b)=>b.i - a.i).slice(0,3).map(card);l.more=got.length>3?`And ${count(got.length - 3,'more milestone')}, on the notice board.`:'';return l;}
-function night(n,asked,missed){const right={},no=new Set(missed);for(const q of engine.questions)if(asked.includes(q.id)&&!no.has(q.id))right[q.lec]=(right[q.lec]||0)+ 1;G.night(save,n,right);return cards();}
-function visit(units,rows){const right={};rows.forEach(r=>{if(r.ok)right[r.q.lec]=(right[r.q.lec]||0)+ 1;});G.visit(save,{units,right,ok:rows.filter(r=>r.ok).length,of:rows.length});}
-function came(){const got=look();if(!got.length)return;sound.play('built');page.shout(got.length>1?`${got.length} milestones!`:`${named(got[0])}!`,'gold');page.say(got.length>1?`${got.length} milestones reached. They’re on the notice board.`:`Milestone: ${named(got[0])}. ${won(got[0])}`);if(got.some(m=>m.shelf.keep))g.things();}
-const ready=()=>G.ready(save,hub()),pinned=()=>{const h=hub();return((save.board||{}).jobs||[]).filter(Boolean).map(j=>G.job(save,h,j));};
-function show(){
-side=0;g.stand();W().wide(false);const text=g.lesson('board');
-const p=page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Notice board</h2><strong id="dp-purse"></strong></div><div class="dp-tabs" role="group" aria-label="What to look at">${SIDES.map((t,i)=>`<button type="button" id="dp-side${i}">${t}</button>`).join('')}</div>${text?`<p class="dp-new" id="dp-newJobs"><b>New</b>${esc(text)}</p>`:''}<div class="dp-page"></div></div>
-<div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`,'Notice board');
-box=p.querySelector('.dp-page');g.to('board');page.$('toPrac').onclick=()=>{if(on())g.home();};SIDES.forEach((t,i)=>{page.$('side' + i).onclick=()=>{if(!on())return;sound.play('page');side=i;draw(true);};});draw();
-}
-const show2=()=>{show();side=2;leaf='stories';draw(true);};
-const on=()=>g.phase()==='board';
-function draw(top){page.$('purse').textContent=dollars(save.money);SIDES.forEach((t,i)=>page.$('side' + i).setAttribute('aria-pressed',i===side));{const x=page.$('newJobs');if(x)x.hidden=!!side;}[jobs,shelves,almanac][side]();if(top)box.parentElement.scrollTop=0;}
-function art([id,x]){
-if(id==='use')return pic(x);if(id==='family')return pic(Object.keys(DEF).find(k=>DEF[k][0].family===x));if(id==='kit')return `<i class="dp-ico2">${WEAR.portrait(W(),x)}</i>`;
-if(id==='pal'||id==='befriend')return `<img src="${WEAR.face(W(),x||'gingi')}" alt="">`;if(id==='pet'&&W().here('people'))return `<img src="${W().still('floss',W().sprite('floss').a.sit[0],{amb:.4})}" alt="">`;return pic(JOBPIC[id]);
-}
-const far=(n,of,words)=>`<div class="dp-tally"><span>${words}</span><span class="dp-far" aria-hidden="true"><i style="width:${n / of*100}%"></i></span></div>`,tally=j=>j.of>1?far(j.n,j.of,`${j.n} of ${j.of}`):j.best&&j.tried?far(...j.best,`Best night: ${j.best[0]} of ${j.best[1]}`):`<div class="dp-tally"><span>${j.what==='day'?'Counts when the visit’s over':j.clear?'Counts when a night is won':'Counts when the night’s over'}</span></div>`;
-function jobs(){
-const h=hub(),b=G.board(save,h),can=G.canSwap(save,h),l=b.jobs.map(j=>G.job(save,h,j));
-box.innerHTML=`<div class="dp-cork">${l.map(j=>`<article class="dp-slip ${j.done?'dp-done':''}"><div class="dp-slipTop"><div class="dp-pic ${j.art[0]==='kit'?'dp-him':''}">${art(j.art)}</div><div><h3>${esc(j.text)}</h3><small>${esc(j.says)}</small></div></div><div class="dp-slipEnd"><strong>${dollars(j.pay)}</strong>${j.done?'':tally(j)}${j.done?`<button type="button" class="dp-go" data-paid="${esc(j.id)}" aria-label="Done. Collect ${dollars(j.pay)}: ${esc(j.text)}">Done! Collect</button>`:can?`<button type="button" class="dp-plain" data-swap="${esc(j.id)}" aria-label="Swap this one: ${esc(j.text)}">Swap</button>`:''}</div></article>`).join('')}</div>
-<p class="dp-lead">${can?'They stay up until you’ve done them. You can swap one a day.':'They stay up until you’ve done them. You’ve swapped one today.'}</p>`;
-const after=k=>{const n=[...box.querySelectorAll('[data-paid],[data-swap]')];(n[Math.min(k,n.length - 1)]||page.$('side0')).focus({preventScroll:true});};
-box.querySelectorAll('[data-paid]').forEach(x=>{x.onclick=ev=>{if(!on())return;const k=l.findIndex(j=>j.id===x.dataset.paid),paid=G.collect(save,hub(),x.dataset.paid);if(paid){paidAt=ev.timeStamp;sync.soon();sound.play('spend');page.shout('+' + dollars(paid),'gold');const got=look();page.say(`${dollars(paid)} earned. ${got.length?`Milestone: ${named(got[0])}. `:''}Another one is up.`);}draw();after(k);};});
-box.querySelectorAll('[data-swap]').forEach(x=>{x.onclick=ev=>{if(!on()||ev.detail>1||ev.timeStamp - paidAt<600)return;const k=l.findIndex(j=>j.id===x.dataset.swap);if(G.swap(save,hub(),x.dataset.swap)){sync.soon();sound.play('page');page.say('Swapped for another one.');}draw();after(k);};});
-}
-const COLORS=['#c97a4a','#b9c6d8','#ffc861'];
-function shelves(){
-look();const h=hub(),l=G.all(save,h),n=G.reached(save),row=s=>{
-const{shelf,tier,now,next}=s,tool=shelf.tools&&shelf.tools[Math.min(2,tier)],name=tool?`${tier>2?'Has given you':'Next:'} ${DEF[tool][0].name}`:shelf.name,honest=shelf.of==='honest'&&save.tallied('sure')?` Right ${Math.round(save.tallied('right')/ save.tallied('sure')*100)}% of the time so far.`:'';
-return `<article class="dp-goal ${fresh.has(shelf.id)?'dp-fresh':''}" data-shelf="${shelf.id}"><div class="dp-pic ${tool?'dp-tool':''} ${tier&&!tool||tier>2?'':'dp-not'}">${tool?pic(tool):`<img src="${still(shelf,tier||3)}" alt="">`}</div><div><div class="dp-goalH"><b>${esc(name)}</b><span class="dp-pips" role="img" aria-label="${tier} of 3 reached">${COLORS.map((c,i)=>`<i ${i<tier?`class="dp-on" style="--m:${c}"`:''}></i>`).join('')}</span></div>
-${next?`<p>${esc(next.text)}</p><span class="dp-far" aria-hidden="true"><i style="width:${Math.min(1,now / next.n)*100}%"></i></span><small>${next.waits?`Waits for ${esc(next.waits)}. `:''}${Math.min(now,next.n)} of ${next.n}.${esc(honest)}</small>`:`<p>${esc(G.words(shelf,2))}</p><small>All three.</small>`}</div></article>`;};
-box.innerHTML=`<p class="dp-says">${n} of 60</p><p class="dp-lead">What’s reached stays reached. Each shelf goes from copper to silver to gold, or finds you an instrument.</p><div class="dp-wall">${l.map(row).join('')}</div>`;fresh=new Set();
-}
-function almanac(){
-box.innerHTML=`<div class="dp-sets" role="group" aria-label="Pages">${Object.keys(PAGES).map(k=>`<button type="button" data-leaf="${k}">${PAGES[k]}</button>`).join('')}</div><div class="dp-leaf"></div>`;
-box.querySelectorAll('[data-leaf]').forEach(b=>{b.onclick=()=>{if(!on())return;sound.play('page');leaf=b.dataset.leaf;turn();{const r=b.parentElement;r.scrollLeft=b.offsetLeft - r.offsetLeft -(r.clientWidth - b.offsetWidth)/ 2;}};});turn();
-}
-function turn(){box.querySelectorAll('[data-leaf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.leaf===leaf));LEAF[leaf](box.querySelector('.dp-leaf'));}
-function bits(groups,key){
-const all=groups.flatMap(x=>x[1]),first=all.find(x=>x.id===held[key]&&x.has)||all.find(x=>x.has);
-return{html:`<div class="dp-about2" aria-live="polite"></div>${groups.map(([h,l])=>`${h?`<h3>${h}</h3>`:''}<div class="dp-bits">${l.map(x=>`<button type="button" data-bit="${x.id}" ${x.has?'':'disabled'}><span class="dp-pic ${x.has?'':'dp-not'}">${pic(x.id)}</span>${x.has?esc(x.name):x.no||'Not yet'}</button>`).join('')}</div>`).join('')}`,
-wire(el){const tell=x=>{held[key]=x&&x.id;el.querySelector('.dp-about2').innerHTML=x?`<b>${esc(x.name)}</b>${esc(x.text)}${key==='tools'?back(x.id,engine.refsHTML,g.chat.words):''}`:'Nothing found yet. The first ones turn up on the way down.';el.querySelectorAll('[data-bit]').forEach(b=>b.setAttribute('aria-pressed',!!x&&b.dataset.bit===x.id));};el.querySelectorAll('[data-bit]').forEach(b=>{b.onclick=()=>{sound.play('pick');tell(all.find(x=>x.id===b.dataset.bit));};});tell(first);}};
-}
-const LEAF={
-germs(el){
-const here=Object.keys(GERM.GERMS).filter(id=>G.BUILT.includes(GERM.GERMS[id].region)),more=Object.keys(GERM.GERMS).length - here.length;
-G.BUILT.filter(r=>!W().here(r)&&here.some(id=>GERM.GERMS[id].region===r&&save.has('met:' + id))).slice(0,1).forEach(r=>g.fetched(r).then(()=>{if(on()&&el.isConnected&&leaf==='germs')LEAF.germs(el);},()=>{}));
-const one=id=>{const x=GERM.GERMS[id],ok=G.cured(save,id),pal=save.far('friend:' + id),met=ok||pal||save.has('met:' + id),face=id==='gingi'||W().here(x.region)?W().face(id):'';if(!met)return `<div class="dp-big dp-show dp-germ"><div class="dp-pic dp-not">${face?`<img src="${face}" alt="">`:''}</div><div><b>Not met yet</b><span>${{small:'It’s about, somewhere on the way down.',tough:'Something heavy, behind a tough stop.',boss:'At the very bottom.'}[x.role]}</span></div></div>`;
-return `<div class="dp-big dp-show dp-germ" data-germ="${id}"><div class="dp-pic">${face?`<img src="${face}" alt="">`:''}</div><div><b>${esc(x.name)}</b>${x.latin?`<em>${esc(x.latin)}</em>`:''}<span>${esc(x.habit)}</span>${TRUE[id]?`<span class="dp-true">${esc(TRUE[id].text)}</span>`:''}${pal?`<span>As a friend: ${esc(does(id,save.far('with:' + id)))}</span>`:''}<div class="dp-marks">${ok?'<i>Settled</i>':'<i>Met</i>'}${pal?`<i>Friends, ${count(pal,'night')}</i>`:''}</div></div></div>`;};
-el.innerHTML=`${G.BUILT.map(r=>`<h3>${REGIONS.find(x=>x.id===r).name}</h3><div class="dp-cards3">${here.filter(id=>GERM.GERMS[id].region===r).map(one).join('')}</div>`).join('')}${more?`<p class="dp-lead">${more} more live in places Timmy hasn’t been.</p>`:''}`;
-},
-tools(el){
-const has=id=>DEF[id][0].first||save.has('tool:' + id),goal=new Set(SHELVES.flatMap(s=>s.tools||[])),all=Object.keys(DEF),b=bits(Object.keys(FAMILIES).map(f=>[FAMILIES[f],all.filter(id=>DEF[id][0].family===f).map(id=>({id,name:DEF[id][0].name,text:say(id),has:has(id),no:goal.has(id)?'A milestone':'Not yet'}))]),'tools');
-el.innerHTML=`<p class="dp-says">${all.filter(has).length} of ${all.length} found</p>${b.html}`;b.wire(el);
-},
-charms(el){const all=Object.keys(CHARMS),b=bits([['',all.map(id=>({id,name:CHARMS[id].name,text:CHARMS[id].text,has:G.carried(save,id)}))]],'charms');el.innerHTML=`<p class="dp-says">${all.filter(id=>G.carried(save,id)).length} of ${all.length} carried</p>${b.html}`;b.wire(el);},
-ideas(el){
-const by=new Map(),all=new Set();for(const q of engine.questions)if(q.concept){all.add(q.concept);if(seen(q.id)&&q.cue&&!by.has(q.concept))by.set(q.concept,q);}const units=engine.lectures.map(l=>[l,[...by.values()].filter(q=>q.lec===l.id)]).filter(x=>x[1].length);
-el.innerHTML=`<p class="dp-says">${count(by.size,'idea').replace(/^\d+/,by.size.toLocaleString('en-US'))} met</p><p class="dp-lead">${by.size?`Here and in the Question Bank, which has ${all.size.toLocaleString('en-US')} today. Each one, in a line.`:'Every idea you’re asked about is written down here, in a line.'}</p>${units.map(([l,qs])=>`<details data-unit="${esc(l.id)}"><summary>${esc(g.unit(l.id))}<span>${qs.length}</span></summary><ul class="dp-cues"></ul></details>`).join('')}`;
-el.querySelectorAll('[data-unit]').forEach(d=>{d.ontoggle=()=>{const ul=d.querySelector('ul');if(d.open&&!ul.children.length)ul.innerHTML=units.find(x=>x[0].id===d.dataset.unit)[1].map(q=>`<li>${esc(q.cue)}</li>`).join('');};});
-},
-sure(el){
-const h=G.honest(['sure','right','maybe','well'].map(k=>save.tallied(k))),bar=(name,x,k)=>`<div class="dp-sureBar" style="--k:${k}"><p><span>${name}</span><b>${x.enough?x.pc + '%':'Not yet'}</b></p><span class="dp-track"><i style="width:${x.enough?x.pc:0}%"></i></span><p class="dp-key"><span>${x.enough?`${x.right.toLocaleString('en-US')} right of ${x.n.toLocaleString('en-US')}`:`${x.n} so far. It shows from ${G.FEW}.`}</span></p></div>`,u=perUnit(),rows=Object.keys(u).filter(k=>u[k][0]+ u[k][2]>4).sort((a,b)=>u[b][0]- u[a][0]),cell=(n,r)=>n?`${Math.round(r / n*100)}%<small>${r} of ${n}</small>`:'–';
-el.innerHTML=`<h3 class="dp-says">${esc(h.says)}</h3><p class="dp-lead">${esc(h.tip)}</p><div class="dp-chart2">${bar('“I’m sure”',h.sure,'#0b8f6b')}${bar('“Not sure”',h.not,'#b85f1e')}</div><p class="dp-key">How often each was right. The line is 85%. It counts the answers you give in this game.</p>
-${rows.length?`<h3>By subject</h3><table class="dp-perUnit"><thead><tr><th scope="col">On this device</th><th scope="col">Sure</th><th scope="col">Not sure</th></tr></thead><tbody>${rows.map(k=>`<tr><th scope="row">${esc(g.unit(k))}</th><td>${cell(u[k][0],u[k][1])}</td><td>${cell(u[k][2],u[k][3])}</td></tr>`).join('')}</tbody></table>`:''}`;
-},
-stories(el){
-const film=g.film&&g.film(),play=g.replay&&g.replay(),first=film?'<h3>How it started</h3><p class="dp-lead">Graduation, a letter, a ferry and a door handle.</p><button type="button" class="dp-go" id="dp-again" style="margin:10px 0 18px">Watch the opening</button>':'';
-const who=(S,w)=>w===S.who?S.name:w==='you'?'Timmy':'',lines=(S,l)=>`<div class="dp-tale">${l.map(([w,,t])=>w?`<p><b>${esc(who(S,w))}</b> ${esc(t)}</p>`:`<p class="dp-beat">${esc(t)}</p>`).join('')}</div>`;
-const reels=play&&save.has('home1')?`<h3>Across the street</h3>${FILMS.filter(([k])=>save.has(k)).map(([k,t])=>`<button type="button" class="dp-go" data-end="${k}" style="display:block;margin:9px 0">Watch “${t}”</button>`).join('')}${save.has('home5')?'':'<p class="dp-lead">There’s more of this one to come.</p>'}`:'';
-const has=(r,k,when)=>save.has(`told:${r}:${k}:${when}`),any=G.BUILT.filter(r=>has(r,1,'before'));
-el.innerHTML=first +(any.length?any.map(r=>{const S=STORY[r];return `<h3>${esc(S.name)}, of ${REGIONS.find(x=>x.id===r).name}</h3>${S.nights.flatMap((n,i)=>[['before','on the way in'],['after','afterward']].filter(([w])=>has(r,i + 1,w)).map(([w,t])=>`<details><summary>The ${['first','second','third'][i]} night, ${t}</summary>${lines(S,n[w])}</details>`)).join('')}${has(r,3,'after')?play&&!S.tune?`<button type="button" class="dp-go" data-end="${r}" style="margin:12px 0 18px">Watch how it ended</button>`:'':'<p class="dp-lead">There’s more of this one to come.</p>'}`;}).join(''):'<p class="dp-lead">Nobody has told you theirs yet. Marlo is on his way up from the lighthouse.</p>')+ reels;if(film)page.$('again').onclick=()=>{sound.play('page');film(show2);};el.querySelectorAll('[data-end]').forEach(b=>{b.onclick=async()=>{const k=b.dataset.end,of=FILMS.find(f=>f[0]===k),r=of?of[2]:k;b.disabled=true;sound.play('page');try{if(of)await g.fetched('finale');await g.fetched(r);}catch(e){b.disabled=false;b.textContent='It couldn’t load. Try again';return;}if(b.isConnected)play(of?ENDINGS(r).find(f=>f.id===k):ENDINGS(r),r,show2);};});
-},
-people(el){
-const{chat}=g,L=chat.words,all=[...Object.keys(STAFF),...Object.keys(REGULARS),...['linwood','sweet'].filter((id,i)=>save.has(['seat','mat'][i]))],near=T.known(save.levels,save.data.best),knows=id=>STAFF[id]?save.staff.includes(id):!REGULARS[id]||near.includes(id)||save.has(`told:${F.WHERE[id]}:1:before`),face=id=>id==='sweet'?chat.face(id):chat.pic(id);
-const tale=(id,{l})=>`<div class="dp-tale">${l.map(([w,t])=>w?`<p><b>${esc(w==='you'?'Timmy':chat.name(w))}</b> ${esc(t)}</p>`:`<p class="dp-beat">${esc(t)}</p>`).join('')}</div>`;
-const one=id=>{const met=knows(id),five=met&&F.IDS.includes(id),had=five?[1,2,3,4,5].filter(n=>F.kept(save,id,n)):[],pic=face(id);
-return `<article class="dp-soul" ${met?`data-soul="${id}"`:''}><div class="dp-big dp-show dp-person"><div class="dp-pic dp-room ${met?'':'dp-not'}"><img data-face="${id}" alt="" ${pic?`src="${pic}"`:'hidden'}></div><div><b>${met?esc(chat.name(id)):'Not met yet'}</b>${met&&STAFF[id]?`<em>${esc(JOBS[id].job)}</em>`:''}<span>${met?esc(STAFF[id]?JOBS[id].text:chat.look(id).about):STAFF[id]?'Somebody in town who’d like to work here.':'Somebody with a sore tooth, further on.'}</span>${five?`<span class="dp-pips" role="img" aria-label="${had.length} of 5 told">${[1,2,3,4,5].map(n=>`<i ${had.includes(n)?'class="dp-on" style="--m:var(--teal)"':''}></i>`).join('')}</span>`:''}</div></div>${L&&L.friends?had.map(n=>`<details data-told="${id}:${n}"><summary>${esc(L.friends[id][n - 1].t)}</summary>${tale(id,L.friends[id][n - 1])}</details>`).join(''):''}</article>`;};
-const n=F.IDS.reduce((n,id)=>n +(knows(id)?[1,2,3,4,5].filter(k=>F.kept(save,id,k)).length:0),0),told=all.filter(knows);
-el.innerHTML=`<p class="dp-says">${count(told.length,'person','people')}</p><p class="dp-lead">${n?`${count(n,'thing')} they’ve told you, to read again.`:'They come by when they come by. What they tell you is kept here.'}</p>${[...told,...all.filter(id=>!knows(id))].map(one).join('')}`;
-if(!W().here('people'))W().people().then(()=>{if(el.isConnected)el.querySelectorAll('[data-face]').forEach(i=>{const x=face(i.dataset.face);if(x){i.src=x;i.hidden=false;}});},()=>{});
-},
-letters(el){
-const L=g.chat.words,l=L?L.back.filter(x=>x[0]==='letter'):[],had=save.said('m:letter2').filter(i=>l[i]),t=g.chat.facts(),more=l.some((x,i)=>!had.includes(i)&&T.fits(x[1],t)),post=(h,ps,hand)=>`<h3>${h}</h3><div class="dp-post ${hand?'dp-hand':''}">${ps.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`;
-el.innerHTML=`<p class="dp-says">${count(had.length + 1 + save.has('home2'),'letter')}</p><p class="dp-lead">${more?'There’s another in the post. The Harbor Molar prints them, one an issue.':'When somebody writes, The Harbor Molar prints it, and it’s kept here.'}</p>${post('The one with a key in it',TOWN,true)}${save.has('home2')?post('Eleven years in the mail',[...NOTE,'Maggie'],true):''}${had.length?`<h3>To the practice</h3>${had.slice().reverse().map(i=>`<div class="dp-post"><p>${esc(T.fill(l[i][2],save))}</p></div>`).join('')}`:''}`;
-},
-radio(el){
-el.innerHTML='<p class="dp-lead">Tuning in…</p>';W().decor().then(sets=>{
-if(!on()||!el.isConnected||leaf!=='radio')return;const l=Object.keys(sets).map(k=>{const all=[...sets[k].things,sets[k].paper,sets[k].floor],n=all.filter(t=>save.goods[t[0]]).length;return{id:'radio_' + k,name:sets[k].name,n,of:all.length};}),has=l.filter(x=>x.n===x.of);
-el.innerHTML=`<p class="dp-says">${has.length} of ${l.length} tunes</p><p class="dp-lead" aria-live="polite">${has.length?'They take turns with the practice’s own songs. Pick one to hear it next.':'Finish a set of decorations, and its own tune joins the radio.'}</p><div class="dp-bits dp-tunes">${l.map(x=>`<button type="button" data-tune="${x.id}" ${x.n===x.of?'aria-pressed="false"':'disabled'}>${esc(x.name)}<small>${x.n===x.of?'Yours':`${x.n} of ${x.of}`}</small></button>`).join('')}</div>`;
-el.querySelectorAll('[data-tune]').forEach(b=>{b.onclick=()=>{const x=has.find(x=>x.id===b.dataset.tune),ok=sound.doing!=='off';if(ok)sound.radio(has.map(x=>x.id),x.id);el.querySelectorAll('[data-tune]').forEach(y=>{if(!y.disabled)y.setAttribute('aria-pressed',ok&&y===b);});el.querySelector('.dp-lead').textContent=ok?`${x.name} is on next.`:'The sound is off. The speaker at the top turns it on.';};});
-},()=>{if(on()&&el.isConnected&&leaf==='radio')el.innerHTML='<p class="dp-lead">Only static. It didn’t load: try this page again in a moment.</p>';});
-},
-wraps(el){
-const n=WORDS.filter(([r])=>save.has('wrap:' + r)).length,all=save.has('steps'),li=([r,w],i)=>save.has('wrap:' + r)||all?`<li class="${save.has('wrap:' + r)?'':'dp-low'}${all&&i<4?' dp-same':''}">${w}</li>`:'<li class="dp-gap"><span role="img" aria-label="a word that’s missing">…</span></li>';
-el.innerHTML=`<ol class="dp-gaps">${WORDS.map(li).join('')}</ol>${all?`<div class="dp-maggie">${NOTE.map((l,i)=>`<p>${i===2?l.replace('Come and see me','<b>$&</b>'):l}</p>`).join('')}</div>`:''}<p class="dp-lead">${n?`${n===1?'One wrapper with a word inside':`${n} wrappers with a word inside`}. ${n<8?all?'Sweet has pinned up the rest.':'Somebody meant them to go together.':'That’s all of them.'}`:all?'Sweet has pinned them all up.':'Striped candy, on every doorstep in town. Nobody has looked closely at a wrapper yet.'}${all?' Somebody has drawn a line, in pencil, from “come and see me” to “come and see me”.':''}</p>`;
-if(all){join(el);if(eye)eye.disconnect();eye=new ResizeObserver(()=>{if(el.isConnected&&leaf==='wraps')join(el);});eye.observe(el);}
-},
-};
-function join(el){
-const old=el.querySelector('.dp-pencil'),box=el.getBoundingClientRect(),four=[...el.querySelectorAll('.dp-same')],to=el.querySelector('.dp-maggie b').getClientRects()[0];if(old)old.remove();if(!to||!four.length)return;
-const x=v=>(v - box.left).toFixed(1),y=v=>(v - box.top).toFixed(1),rows=[];for(const li of four){const w=li.getBoundingClientRect(),r=rows.at(-1);if(r&&Math.abs(r[0].top - w.top)<22)r.push(w);else rows.push([w]);}
-const base=r=>Math.max(...r.map(w=>w.bottom))+ 4,line=rows.map(r=>`M${x(r[0].left + 3)} ${y(base(r)- 2)}Q${x((r[0].left + r.at(-1).right)/ 2)} ${y(base(r)+ 4)} ${x(r.at(-1).right - 3)} ${y(base(r)- 1)}`).join(''),last=rows.at(-1),x0=last[0].left + 3,y0=base(last)- 2,side=box.left + 5,ty=to.top + to.height / 2;
-el.insertAdjacentHTML('beforeend',`<svg class="dp-pencil" width="${box.width}" height="${box.height}" aria-hidden="true"><path d="${line}M${x(x0)} ${y(y0)}C${x(side - 2)} ${y(y0 + 10)} ${x(side + 3)} ${y(y0 + 40)} ${x(side)} ${y((y0 + ty)/ 2)}S${x(side - 3)} ${y(ty + 2)} ${x(to.left - 6)} ${y(ty)}m-9 -5l9 5l-8 7M${x(to.left)} ${y(to.bottom + 1)}Q${x((to.left + to.right)/ 2)} ${y(to.bottom + 4)} ${x(to.right)} ${y(to.bottom)}"/></svg>`);
-}
-const born=()=>Object.values(save.data.born).reduce((a,b)=>a + b,0),perUnit=()=>{try{const x=JSON.parse(localStorage.getItem(SURE));return x&&x.b===born()&&x.u&&typeof x.u==='object'?Object.fromEntries(Object.entries(x.u).filter(([,v])=>Array.isArray(v)&&v.length===4&&v.every(Number.isFinite))):{};}catch(e){return{};}};
-function said(unit,sure,ok){const u=perUnit(),v=u[unit]||(u[unit]=[0,0,0,0]),i=sure?0:2;v[i]++;if(ok)v[i + 1]++;try{localStorage.setItem(SURE,JSON.stringify({b:born(),u}));}catch(e){}}
-return{pinned,show,came,night,visit,said,ready,look,hub};
-};
-module.exports.CSS=CSS;
-});
-def("ui/library.js",function(module,require){
-'use strict';
-const{esc,count}=require("ui/kit.js"),{worth}=require("learn/notes.js");
-const line=(at,name,text,cls='')=>`<button type="button" class="dp-shelf ${cls}" ${at}><b>${esc(name)}</b><span>${esc(text)}</span></button>`;
-const foot=(...b)=>`<div class="dp-foot">${b.join('')}</div>`,plain=(id,t)=>`<button type="button" class="dp-plain" id="dp-${id}">${esc(t)}</button>`;
-const each=(p,key,f)=>p.querySelectorAll(`[data-${key}]`).forEach(b=>{b.onclick=()=>f(b.dataset[key]);});
-const CSS=`
-.dp-game .dp-shelves{display:grid;gap:8px;margin:10px 0 16px}
-.dp-game .dp-shelf{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 12px;background:#fffaf0;text-align:left;box-shadow:inset 0 0 0 2px var(--line);font-size:15px}
-.dp-game .dp-shelf b{font-weight:800;line-height:1.25}.dp-game .dp-shelf span{flex:none;color:var(--soft);font-size:14px}
-.dp-game .dp-shelf.dp-done{background:#d8f5e4;box-shadow:inset 0 0 0 2px var(--teal)}
-@media(hover:hover){.dp-game .dp-shelf:hover{background:#fff;box-shadow:inset 0 0 0 2px var(--dark)}}
-.dp-game .dp-read{font-size:16px;line-height:1.5}.dp-game .dp-read h2{margin-bottom:8px}.dp-game .dp-read h3{margin:18px 0 4px}.dp-game .dp-read p{margin:0 0 11px}.dp-game .dp-read .dp-from{margin:0 0 2px;color:var(--soft);font-size:14px;font-weight:800}
-.dp-game .dp-read :is(ul,ol){margin:0 0 11px;padding-left:20px}
-.dp-game .dp-read table{display:block;overflow-x:auto;margin:12px 0 16px;border-collapse:collapse;font-size:14px;line-height:1.35}.dp-game .dp-read caption{padding-bottom:5px;text-align:left;font-weight:800;color:var(--plum)}
-.dp-game .dp-read :is(th,td){padding:6px 7px;border:2px solid var(--line);text-align:left;vertical-align:top;overflow-wrap:break-word;hyphens:auto}.dp-game .dp-read th{background:var(--paper2)}
-`;
-function shelves(page,{shelves:all,place,back,onOpen,onBack,...now}){
-const rows=near=>all.filter(s=>s.near===near).map(s=>line(`data-unit="${esc(s.id)}"`,s.name,s.read?'Read for tonight':count(s.n,'section'),s.read?'dp-done':'')).join(''),near=rows(true),far=rows(false);
-const p=page.sheet(`<div class="dp-body"><h2>The library</h2><p class="dp-lead">${esc(worth(now))}</p>${near?`<h3>${esc(place)} asks about</h3><div class="dp-shelves">${near}</div>`:''}${far?`<h3>${near?'Everything else':'Your notes'}</h3><div class="dp-shelves">${far}</div>`:''}</div>${foot(plain('toBack',back))}`,'The library');
-each(p,'unit',onOpen);page.$('toBack').onclick=onBack;
-}
-function unit(page,{name,list,onRead,onBack}){
-const p=page.sheet(`<div class="dp-body"><h2>${esc(name)}</h2><p class="dp-lead">Which section?</p><div class="dp-shelves">${list.map((s,i)=>line(`data-sec="${i}"`,s.title,count(s.minutes,'minute'))).join('')}</div></div>${foot(plain('toBack','Back to the shelves'))}`,name);
-each(p,'sec',i=>onRead(+i));page.$('toBack').onclick=onBack;
-}
-function read(page,{name,section,counts,onDone,onBack}){
-page.sheet(`<div class="dp-body dp-read"><p class="dp-from">${esc(name)}</p><h2>${esc(section.title)}</h2>${section.html}<div class="dp-foot dp-inline"><button type="button" class="dp-go" id="dp-readIt">${counts?'I’ve read it':'Close the book'}</button></div></div>${foot(plain('toBack','Pick another'))}`,section.title);
-page.$('readIt').onclick=onDone;page.$('toBack').onclick=onBack;
-}
-module.exports={shelves,unit,read,CSS};
-});
-def("ui/tabs.js",function(module,require){
-'use strict';
-const{esc}=require("ui/kit.js");
-const tabs=(on,save,to)=>`<div class="dp-tabs" role="group" aria-label="What to buy">${['Rooms','Decor','People','Town'].slice(0,to.town()?4:3).map((t,i)=>`<button type="button" id="dp-side${i}" aria-pressed="${i===on}">${t}</button>`).join('')}</div>${save.lent?`<p class="dp-lent"><span>Just bought: <b>${esc(save.lent.name)}</b></span><button type="button" class="dp-plain" id="dp-return">Give it back for $${save.lent.cost.toLocaleString('en-US')}</button></p>`:''}`;
-const wire=(page,on,to)=>{to.forEach((f,i)=>{const b=page.$('side' + i);if(b&&i!==on)b.onclick=f;});if(page.$('return'))page.$('return').onclick=to.back;};
-const CSS=`
-.dp-game .dp-tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px;margin:12px 3px 4px}
-.dp-game .dp-lent{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin-top:12px;padding:6px 6px 6px 12px;background:#fff3cf;font-size:15px;font-weight:700;box-shadow:inset 4px 0 0 #d99a2b}
-.dp-game .dp-lent button{min-height:44px;padding:4px 14px 7px;font-size:21px}
-`;
-module.exports={tabs,wire,CSS};
-});
-def("ui/decorate.js",function(module,require){
-'use strict';
-const{esc}=require("ui/kit.js"),{tabs,wire}=require("ui/tabs.js");
-const CSS=`
-.dp-game #dp-setName{margin:18px 0 0;outline:0}
-.dp-game #dp-catalog svg{height:30px}@media(max-width:680px),(max-height:500px){.dp-game #dp-setName{margin-top:10px}}
-.dp-game .dp-goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px;margin:12px 3px 8px}
-.dp-game .dp-goods button{display:grid;align-content:start;justify-items:center;gap:2px;padding:6px 6px 9px;border:0;background:#fffaf0;color:var(--ink);text-align:center;cursor:pointer;--c:var(--line);box-shadow:-3px 0 0 var(--c),3px 0 0 var(--c),0 -3px 0 var(--c),0 3px 0 var(--c)}
-@media(hover:hover){.dp-game .dp-goods button:not(:disabled):hover{--c:var(--dark);background:#fff}}
-.dp-game .dp-goods :disabled{cursor:default}.dp-game .dp-goods .dp-got{--c:var(--teal);background:#d8f5e4}
-.dp-game .dp-shot{width:100%;height:92px;margin-bottom:5px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#8f6f74 0 62%,#6e4d56 62%);box-shadow:inset 0 0 0 3px rgba(255,225,170,.28)}
-.dp-game .dp-shot img{zoom:2;image-rendering:pixelated;display:block}.dp-game .dp-shot:is(.dp-paper,.dp-floor) img{zoom:1;width:100%;height:92px;object-fit:cover}.dp-game .dp-shot.dp-floor img{object-fit:contain}
-.dp-game .dp-goods b{font:400 22px/1 var(--pix);color:var(--plum)}.dp-game .dp-goods small{font:700 14px/1.2 var(--read);color:var(--soft)}.dp-game .dp-goods em{font:400 26px/1 var(--pix);color:var(--teal)}.dp-game .dp-goods .dp-poor em{color:#80604f}
-`;
-const dollars=n=>'$' + n.toLocaleString('en-US');
-const inside=s=>[...s.things.map(([id,name,price,,,,most])=>({id,name,price,most,part:'things'})),...['paper','floor'].map(part=>({id:s[part][0],name:s[part][1],price:s[part][2],most:1,part}))];
-function shop(page,sets,{save,still,lost,text,at,last,to,onSet,onBuy,onBack}){
-const p=page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong id="dp-purse"></strong></div>${tabs(1,save,to)}${text?`<p class="dp-new"><b>New</b>${esc(text)}</p>`:'<p class="dp-lead">Just for looks. Put it anywhere, and move it whenever you like.</p>'}
-${sets?`<div class="dp-sets" role="group" aria-label="Sets">${Object.keys(sets).map(k=>`<button type="button" data-set="${k}">${esc(sets[k].name)}</button>`).join('')}</div><h3 id="dp-setName" tabindex="-1"></h3><div class="dp-goods"></div>`:`<p class="dp-lead" role="status">${lost?'The catalog didn’t arrive. Check your connection and open this again.':'Getting the catalog…'}</p>`}</div>
-<div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`,'Decor');
-page.$('toPrac').onclick=onBack;wire(page,1,to);page.$('purse').textContent=dollars(save.money);if(!sets)return;
-const goods=save.goods,set=p.querySelector('.dp-goods');
-function show(k){
-const l=inside(sets[k]),got=l.filter(t=>goods[t.id]).length;p.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===k));page.$('setName').textContent=`${sets[k].name}: ${got===l.length?'all 12':`${got} of ${l.length}`}`;
-set.innerHTML=l.map(t=>{const n=goods[t.id]||0,all=n>=t.most,roll=t.part!=='things',ok=roll&&all||!all&&save.money>=t.price;
-return `<button type="button" class="${all?'dp-got':ok?'':'dp-poor'}" data-good="${t.id}" ${ok?'':'disabled'}><span class="dp-shot dp-${t.part}"><img src="${still('d_' + t.id)}" alt=""></span><b>${esc(t.name)}</b><small>${roll?all?'Yours. Pick rooms':t.part==='paper'?'Wallpaper':'Floor':n?`${n} of ${t.most} yours`:t.most>1?`Up to ${t.most}`:'One of a kind'}</small>${all?'':`<em>${dollars(t.price)}</em>`}</button>`;}).join('');
-set.querySelectorAll('[data-good]').forEach((b,i)=>{b.onclick=()=>onBuy(k,l[i]);});
-}
-p.querySelectorAll('[data-set]').forEach(b=>{b.onclick=()=>{onSet(b.dataset.set);show(b.dataset.set);b.scrollIntoView({block:'nearest',inline:'center'});};});show(at);
-const b=last&&p.querySelector(`[data-good="${last}"]`);if(b){b.scrollIntoView({block:'center'});if(!b.disabled)b.focus({preventScroll:true});}
-p.querySelector(`[data-set="${at}"]`).scrollIntoView({block:'nearest',inline:'center'});
-}
-module.exports={shop,CSS};
-});
-def("ui/rooms.js",function(module,require){
-'use strict';
-const{esc}=require("ui/kit.js"),{tabs,wire}=require("ui/tabs.js"),{foot,plain,lesson,twice,each}=require("ui/screens.js"),ROOMS=require("data/rooms.js");
-function rooms(page,art,save,{text,at,to,onBuild,onErase,onBack}){
-const on=save.levels,ids=Object.keys(ROOMS),fresh=ids.filter(k=>!on[k]),more=ids.filter(k=>on[k]&&on[k]<3),done=ids.filter(k=>on[k]>2),can=[...fresh,...more].some(k=>save.money>=save.next(k).cost);
-const line=!fresh.length&&!more.length?'Every room, as good as it gets. People come from three towns over.':!fresh.length?'Every room is open. They could all be better.':save.rooms.length?'Word is getting around. What’s next?':can?'One chair, one cat, and room on the lawn for twelve more. You can afford your first one.':'One chair, one cat, and room on the lawn for twelve more. Clear a pocket to afford your first one.';
-const one=k=>{const n=save.next(k),l=on[k]||0,ok=n&&save.money>=n.cost;return `<button type="button" class="dp-big ${!n?'dp-built':ok?'':'dp-poor'}" data-room="${k}" ${ok?'':'disabled'}><div class="dp-pic dp-room"><img src="${art(k,n?n.to:3)}" alt=""></div><div><b>${esc(ROOMS[k].name)}</b>${n&&l?`<em>Level ${n.to}</em>`:''}<span>${esc(ROOMS[k].text[n?n.to - 1:2])}</span></div><div class="dp-price">${n?'$' + n.cost.toLocaleString('en-US'):'Finished'}</div></button>`;};
-const part=(t,l)=>l.length?`${t?`<h3>${t}</h3>`:''}<div class="dp-cards3">${l.map(one).join('')}</div>`:'';
-const p=page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money.toLocaleString('en-US')}</strong></div>${tabs(0,save,to)}<p class="dp-lead">${line}</p>${lesson(text)}
-${part('',fresh)}${part('Make one better',more)}${part('Finished',done)}<div class="dp-foot dp-inline">${plain('erase','Start over from nothing')}</div></div>
-${foot(plain('toPrac','Back to the practice'))}`,'Build');
-each(p,'room',k=>onBuild(k,save.next(k).to));page.$('toPrac').onclick=onBack;wire(page,0,to);twice(page.$('erase'),'Click again to erase your money, rooms and finds. Your answers stay.',onErase);
-const b=at&&p.querySelector(`[data-room="${at}"]`);if(b){b.scrollIntoView({block:'center'});if(!b.disabled)b.focus({preventScroll:true});}
-}
-module.exports=rooms;
-});
-def("ui/people.js",function(module,require){
-'use strict';
-const STAFF=require("data/staff.js"),ROOMS=require("data/rooms.js"),{esc}=require("ui/kit.js"),{tabs,wire}=require("ui/tabs.js");
-const CSS=`
-.dp-game .dp-floss .dp-pic.dp-room img{object-fit:contain;object-position:50% 80%}
-.dp-game .dp-hi{align-self:center;padding:4px 9px 6px;background:var(--plum);color:#fff7e6;font:400 20px/1 var(--pix);white-space:nowrap}
-@media(max-width:350px){.dp-game .dp-hi{white-space:normal;width:48px;box-sizing:border-box;line-height:.9}}
-.dp-game .dp-told2 span{color:var(--ink);font-weight:700}
-`;
-module.exports=function people(g){
-const{page,save,sync,sound,name,face,long}=g,$=page.$,W=()=>g.world();
-const card=(at,id,title,more,text,side='',cls='')=>`<button type="button" class="dp-big dp-person ${cls}" ${at}><div class="dp-pic dp-room">${id&&face(id)?`<img src="${face(id)}" alt="">`:''}</div><div><b>${esc(title)}</b>${more?`<em>${esc(more)}</em>`:''}<span>${esc(text)}</span></div>${side}</button>`;
-const cost=id=>`<div class="dp-price">$${STAFF[id].cost.toLocaleString('en-US')}</div>`;
-const not=id=>!save.levels[STAFF[id].room]?`Needs the ${ROOMS[STAFF[id].room].name.toLowerCase().replace('x-ray','X-ray')} first.`:id==='rosa'&&save.far('story:gumwood')<3?'Rosa is keeping every night free for Marlo. Ask again once his pocket is clear.':'';
-function show(at){
-g.stand();W().wide(false);const mine=save.staff,left=Object.keys(STAFF).filter(id=>!mine.includes(id)),{regulars}=g.people(),open=g.taught(),new1=open&&g.words()?g.lesson('staff'):'';
-const p=page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money.toLocaleString('en-US')}</strong></div>${tabs(2,save,g.sides)}${new1?`<p class="dp-new"><b>New</b>${esc(new1)}</p>`:''}
-${open?left.length?`<h3>Who you could hire</h3><div class="dp-cards3">${left.map(id=>{const no=not(id),ok=!no&&save.money>=STAFF[id].cost;return card(`data-hire="${id}" ${ok?'':'disabled'}`,id,STAFF[id].name,STAFF[id].job,no||STAFF[id].text,cost(id),ok?'':'dp-poor');}).join('')}</div>`:'':'<p class="dp-lead">A few people in town would like to work here. Give it a few more nights, and they’ll ask.</p>'}
-<h3>Here today</h3><div class="dp-cards3">${[...mine,...regulars].map(id=>card(`data-chat="${id}"`,id,name(id),STAFF[id]?STAFF[id].job:'',STAFF[id]?STAFF[id].text:g.look(id).about,'<div class="dp-hi">Say hello</div>')).join('')}${W().about.includes('floss')?card('data-chat="floss"','','Mason','','The cat. Was here before you were. Timmy picked the name.','<div class="dp-hi">Pet</div>','dp-floss'):''}</div></div>
-<div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`,'People');g.to('people');
-if(W().sprite('floss')&&W().here('people')){const i=p.querySelector('.dp-floss .dp-pic'),s=W().sprite('floss');if(i)i.innerHTML=`<img src="${W().still('floss',s.a.sit[0],{amb:.4})}" alt="">`;}
-$('toPrac').onclick=g.home;wire(page,2,g.sides);p.querySelectorAll('[data-hire]').forEach(b=>{b.onclick=()=>hire(b.dataset.hire);});
-p.querySelectorAll('[data-chat]').forEach(b=>{b.onclick=()=>{if(g.phase()!=='people')return;const id=b.dataset.chat;let t;if(id==='floss')t=g.pet();else{sound.play('pick');W().greet(id);t=g.said(id);}page.hush();if(!t)return;const s=b.querySelector('span');s.textContent=id==='floss'?t:`“${t}”`;b.classList.add('dp-told2');page.say((id==='floss'?'':name(id)+ ': ')+ t);};});
-const b=at&&p.querySelector(`[data-chat="${at}"]`);if(b){b.scrollIntoView({block:'center'});b.focus({preventScroll:true});}
-}
-async function hire(id){
-if(g.phase()!=='people'||not(id)||!save.hire(id))return;sync.soon();g.to('act');sound.play('spend');$('panel').hidden=true;page.layout();g.refresh();const at=W().desk(id);if(at)W().closer(at,2.2);
-await W().wait(500);if(g.phase()!=='act')return;sound.play('built');W().greet(id);page.shout(`${name(id)} works here now!`,'gold');const L=g.words(),t=L&&L.staff[id].hello;if(t)await page.bubble(()=>W().over(id),t,long(t));else await W().wait(1300);if(g.phase()!=='act')return;W().rest();show(id);
-}
-return show;
-};
-module.exports.CSS=CSS;
-});
-def("ui/place.js",function(module,require){
-'use strict';
-const P=require("rules/place.js"),THINGS=require("data/things.js"),ROOMS=require("data/rooms.js"),{esc,icon}=require("ui/kit.js");
-const DIR={arrowleft:[-1,0],arrowright:[1,0],arrowup:[0,-1],arrowdown:[0,1]},room=id=>id==='yard'?'Front yard':ROOMS[id].name;
-module.exports=function placing(g,t0){
-const{page,save,sync,sound}=g,{$}=page;let from=null,roll=null,off=[0,0];
-const{refresh,pic}=t0,here=t=>({kind:t.kind,metal:t.metal,side:t.spot.side,turn:t.spot.turn,at:P.at(t.spot,t.kind)}),by=id=>t0.list.find(t=>t.id===id),name=t=>THINGS[t.kind].name,on=()=>g.phase()==='place',all=t=>P.open(t0.list,t.id,save.levels,t.turn);
-function bar(html,label){const b=$('place');b.innerHTML=html;b.setAttribute('aria-label',label);b.hidden=false;page.layout();return b;}
-function tray(at){
-const boxed=Object.keys(THINGS).map(k=>t0.list.filter(t=>t.kind===k&&!t.spot)).filter(l=>l.length),out=t0.list.filter(t=>t.spot),one=(t,where)=>`<button type="button" class="dp-plain" data-thing="${t.id}"><span aria-hidden="true">${pic(t.kind)}</span><b>${name(t)}</b><small>${esc(where)}</small></button>`;
-const b=bar(`<p>Click something to pick it up.</p><div class="dp-tray"><button type="button" class="dp-plain" id="dp-catalog"><span aria-hidden="true">${icon('bag')}</span><b>Catalog</b><small>Buy more</small></button>${boxed.map(l=>one(l[0],`${l.length} in the box`)).join('')}${out.map(t=>one(t,room(t.spot.room))).join('')}</div><button type="button" class="dp-go" id="dp-placed">${from?'Back to the catalog':'Done'}</button>`,'Your things');$('catalog').onclick=()=>{if(on()&&!t0.hand){sound.play('page');g.shop(from);}};
-b.querySelectorAll('[data-thing]').forEach(x=>{x.onclick=()=>{if(on()&&!t0.hand)pick(x.dataset.thing);};});$('placed').onclick=done1;
-const f=at&&(b.querySelector(`[data-thing="${at}"]`)||b.querySelector('[data-thing]'));if(f){f.focus({preventScroll:true});f.scrollIntoView({block:'nearest',inline:'center'});}
-}
-const done1=()=>{if(on()){sound.play('tap');g.leave(from);}};
-const fit=r=>save.levels[r]&&P.skin(r)[roll.part==='paper'?0:1];
-function rolls(at){
-const b=bar(`<p><b>${esc(roll.name)}</b> Pick its rooms. Click one again to take it off.</p><div class="dp-tray">${Object.keys(ROOMS).filter(fit).map(r=>`<button type="button" class="dp-plain" data-wear="${r}" aria-pressed="${save.wears(roll.part,r)===roll.id}"><b>${esc(ROOMS[r].name)}</b></button>`).join('')}</div><button type="button" class="dp-go" id="dp-placed">Back to the catalog</button>`,roll.name);
-b.querySelectorAll('[data-wear]').forEach(x=>{x.onclick=()=>wear(x.dataset.wear);});$('placed').onclick=done1;const f=b.querySelector(at?`[data-wear="${at}"]`:'button');if(f){f.focus({preventScroll:true});f.scrollIntoView({block:'nearest',inline:'center'});}
-}
-function wear(r){if(!on()||!roll||!fit(r))return;const off=save.wears(roll.part,r)===roll.id;save.dress(roll.part,r,off?'':roll.id);sync.soon();sound.play(off?'page':'set');refresh();g.world().closer(P.middle(r),1.7);rolls(r);page.say(`${roll.name}: ${off?'off':'on'}, ${ROOMS[r].name}.`);}
-function held(){
-const b=bar(`<p><b>${name(t0.hand)}</b> <span id="dp-placeAt"></span></p><div class="dp-hold"><button type="button" class="dp-go" id="dp-put">Put down</button>${THINGS[t0.hand.kind].turns>1?'<button type="button" class="dp-plain" id="dp-turn">Turn</button>':''}${t0.hand.was?'<button type="button" class="dp-plain" id="dp-stow">In the box</button>':''}<button type="button" class="dp-plain" id="dp-undo">${t0.hand.was?'Cancel':'Leave in the box'}</button></div>`,`${name(t0.hand)}, in your hand`);
-for(const[id,f]of[['put',put],['turn',turn],['stow',stow],['undo',undo]])if($(id))$(id).onclick=()=>{if(on()&&t0.hand)f();};b.querySelector('#dp-put').focus({preventScroll:true});where();
-}
-const where=()=>{$('placeAt').textContent=room(t0.hand.spot.room);};
-const tell=()=>{const{side,c,r}=t0.hand.spot;page.say(`${name(t0.hand)}: ${room(t0.hand.spot.room)}, ${side==='f'||side==='r'?`row ${r + 1}, square ${c + 1}`:`${side==='l'?'left':'back'} wall, ${r?'high':'low'}, square ${c + 1}`}.`);};
-function show(follow){const at=P.at(t0.hand.spot,t0.hand.kind);g.world().hold({id:t0.hand.id,kind:t0.hand.kind,metal:t0.hand.metal,side:t0.hand.spot.side,turn:t0.hand.turn,at,dots:t0.hand.all.map(s=>P.at(s,t0.hand.kind))});if(follow)g.world().keep(at);}
-function start(){t0.hand=roll=from=null;refresh();g.to('place');tray();const f=$('place').querySelector('button');if(f)f.focus({preventScroll:true});page.say('Your things. Pick one up to move it.');}
-function pick(id){
-const t=by(id),W=g.world();if(!t)return;t0.hand={id,kind:t.kind,metal:t.metal,turn:t.spot?t.spot.turn:0,was:t.spot};t0.hand.all=all(t0.hand);
-if(!t0.hand.all.length){t0.hand=null;page.say('There’s no room left for it.');page.shout('No room left for it');return;}
-t0.hand.spot=t.spot||t0.hand.all[W.middle(t0.hand.all.map(s=>P.at(s,t.kind)))];sound.play('pick');W.closer(P.at(t0.hand.spot,t0.hand.kind));show();held();tell();
-}
-function over(s){if(!t0.hand||P.same(s,t0.hand.spot))return false;const r=t0.hand.spot.room;t0.hand.spot=s;sound.play('tap');if(r!==s.room)where();return true;}
-const near=(x,y)=>{const i=g.world().near(t0.hand.all.map(s=>P.at(s,t0.hand.kind)),x,y);return t0.hand.all[i.i];};
-function turn(){if(THINGS[t0.hand.kind].turns<2)return;const n={...t0.hand,turn:(t0.hand.turn + 1)% THINGS[t0.hand.kind].turns},open=all(n);if(!open.length)return;t0.hand.turn=n.turn;t0.hand.all=open;const s={...t0.hand.spot,turn:n.turn};t0.hand.spot=open.find(p=>P.same(p,s))||open[g.world().nearest(open.map(p=>P.at(p,t0.hand.kind)),P.at(t0.hand.spot,t0.hand.kind))];sound.play('page');where();show();page.say('Turned.');}
-const pins=()=>Object.fromEntries(t0.list.filter(t=>!t.own&&t.spot&&t.id!==t0.hand.id).map(t=>[t.id,P.pack(t.spot)]));
-function done(v,words){const{id}=t0.hand;if(v){save.place(id,v,pins());sync.soon();}t0.hand=null;g.world().hold(null);refresh();tray(id);page.say(words);}
-function put(){const same=t0.hand.was&&P.same(t0.hand.was,t0.hand.spot),n=name(t0.hand),r=room(t0.hand.spot.room);sound.play('set');g.world().land(t0.hand.id);done(same?null:P.pack(t0.hand.spot),`${n} put down. ${r}.`);}
-function stow(){sound.play('page');done('box',`${name(t0.hand)} put in the box.`);}
-function undo(){sound.play('tap');done(null,`${name(t0.hand)} put back.`);}
-return{start,
-take(id,set){t0.hand=roll=null;from=set;refresh();g.to('place');tray(id);pick(id);},rolls(r,set){t0.hand=null;roll=r;from=set;refresh();g.to('place');rolls();},
-again(){if(roll){refresh();return rolls();}const id=t0.hand&&t0.hand.id;const f=document.activeElement;refresh();if(!id||!t0.hand)return tray(id||f&&f.dataset.thing);t0.hand.was=by(id).spot;t0.hand.all=all(t0.hand);const i=t0.hand.all.findIndex(s=>P.same(s,t0.hand.spot));if(i<0){if(!t0.hand.all.length)return undo();t0.hand.spot=t0.hand.all[g.world().nearest(t0.hand.all.map(s=>P.at(s,t0.hand.kind)),P.at(t0.hand.spot,t0.hand.kind))];}where();show();},
-tap(x,y){if(roll){const r=g.world().spot(x,y);if(r)wear(r);return;}if(t0.hand){if(over(near(x,y))){show();tell();}return;}const l=t0.list.filter(t=>t.spot),i=g.world().hit(l.map(here),x,y);if(i.i>=0&&i.far<22)pick(l[i.i].id);},
-grab(x,y){if(!t0.hand||g.world().hit([{...here(t0.hand),turn:t0.hand.turn}],x,y).far>26)return false;const[a,b]=g.world().onPage(P.at(t0.hand.spot,t0.hand.kind));off=[x - a,y - b];return true;},drag(x,y){if(t0.hand&&over(near(x - off[0],y - off[1]))){show();tell();}},
-key(k){
-if(k==='escape'){if(t0.hand)undo();else return false;return true;}if(!t0.hand)return false;if(DIR[k]){if(over(P.step(t0.hand.all,t0.hand.spot,t0.hand.kind,DIR[k]))){show(true);tell();}return true;}
-if(k==='r')turn();else if((k==='delete'||k==='backspace')&&t0.hand.was)stow();else return false;return true;
-},
-leave(){roll=null;},
-};
-};
-});
-def("world/weather.js",function(module,require){
-'use strict';
-const{rand,pick,lerp,hex,C}=require("world/kit.js"),col=a=>a.map(hex);
-const mix=(a,b,k)=>a.map((v,i)=>i<b.length?lerp(v,b[i],k):v),FAMILY={scaling:'#7fe0d0',handpiece:'#ffb35c',medicine:'#ff8fa3',prevention:'#8fc7ff',restoration:'#e6d3a3'};
-const PETAL=col(['#6f8a4a','#a9813f','#c46a3a']),SUGAR=col(['#ffd1e6','#fff4fa','#ff9ccb']),GRIT=col(['#cbb994','#a8926b','#e6d8b8']),HEART=col(['#ff8fa3','#ffc1cc']),SOAP=[.8,1,1.1],MIST=[.72,.66,.84];
-const air=(e,c,k)=>{e.fogC=[...mix(e.fogC,c,k).slice(0,3),1];};
-const LOOKS={
-fog(w,e,{X,Y,drift}){e.fog=[-120,260,.9,0];air(e,MIST,.55);e.ray[0]*= .4;for(let i=0;i<5;i++)w.E.fx(1,X(drift(i,9)),Y(14 + i % 3*16),100 - i*30,120,20,0,0,MIST,.22,false);},
-payday(w,e,{some}){air(e,[.62,.42,.16],.5);e.warm=[1.12,1.03,.84];some(9,()=>w.bit({k:7,x:rand(-160,175),y:rand(150,190),vy:rand(-70,-42),s:rand(2,3),life:3.2,c:C.gold,z:rand(-10,118)}));some(6,()=>w.bit({k:2,x:rand(-160,175),y:rand(20,150),s:rand(4,7),s1:.4,life:.7,c:C.gold,add:true,z:110}));},
-sugar(w,e,{some}){air(e,[.62,.28,.5],.5);e.warm=[1.1,.96,1.04];some(16,()=>w.bit({k:0,x:rand(-170,180),y:180,vy:rand(-95,-60),vx:rand(-12,12),s:pick([.6,1]),life:2.6,c:pick(SUGAR),z:rand(-30,120)}));},
-lowtide(w,e,{X,Y,some}){air(e,[.04,.34,.42],.8);e.moonC=[.3,1.05,1.25,1];e.warm=[.9,1.04,1.06];w.E.light(X(20),Y(6),80,220,.45,C.teal,.1);some(5,()=>w.bit({k:7,x:rand(-160,170),y:175,vy:-10,g:260,s:rand(1.6,2.4),life:1.15,c:[.55,.9,.95],z:rand(-20,116)}));},
-fullmoon(w,e){e.moon=[...e.moon.slice(0,3),.62];e.moonC=[.85,.98,1.35,1];e.ray[0]=.5;e.amb=[e.amb[0]+ .05,...e.amb.slice(1)];},
-tangled(w,e,{some}){air(e,[.16,.26,.14],.6);e.moonC=[.7,1.05,.8,1];some(1.6,()=>w.bit({k:5,x:rand(-160,170),y:175,vy:rand(-30,-18),vx:rand(-14,14),s:rand(1.6,2.8),life:5,vr:2,c:pick(PETAL),z:rand(-20,110)}));},
-echo(w,e,{X,Y,beat}){air(e,[.16,.3,.42],.6);for(let i=0;i<4;i++){const t=(w.time*.3 + i / 4)% 1;w.E.fx(3,X(10),Y(62),-40,24 + t*230,18 + t*150,0,.93,C.teal,(1 - t)*.5*beat,true);}},
-dry(w,e,{some}){air(e,[.5,.36,.22],.65);e.warm=[1.12,1,.84];e.ray[0]*= 1.6;some(7,()=>w.bit({k:0,x:rand(-190,120),y:rand(4,120),vx:rand(14,36),vy:rand(-3,5),s:.6,life:3.4,c:GRIT[2],a:.7,z:rand(-30,120)}));},
-visitors(w,e,{X,Y,calm}){air(e,[.12,.07,.2],.45);for(let i=0;i<8;i++){const t=calm?1:(w.time*.5 + i*1.37)% 4.6,x=X([-150,-112,-76,-30,26,74,120,160][i],.8),y=Y([74,118,92,132,112,138,98,126][i],.8);if(t>3.6||t % 1.9<.09)continue;for(const k of[-5,5]){w.E.fx(7,x + k,y,60,3.6,4.4,0,0,i % 2?C.gold:C.mint[1],1,false);w.E.fx(0,x + k + Math.sin(w.time*.8 + i),y,61,1,1.6,0,0,[.08,.04,.1],1,false);}}},
-cleaning(w,e,{some}){e.warm=[.98,1.04,1.06];air(e,[.28,.42,.5],.45);some(3.4,()=>w.bit({k:3,x:rand(-150,165),y:rand(0,40),vy:rand(16,30),vx:rand(-6,6),s:rand(2.5,5),s1:rand(5,7),life:rand(2.6,4),c:SOAP,add:true,a:.7,z:rand(-10,110)}));},
-lantern(w,e,{X,Y,fl}){air(e,[.5,.26,.2],.5);e.warm=[1.12,1,.86];for(let i=0;i<9;i++){const y=(w.time*(9 + i % 3*3)+ i*53)% 250 - 20,x=[-158,-120,-82,-44,-4,38,78,116,156][i]+ Math.sin(w.time*.5 + i*2)*9,a=X(x,.9),b=Y(y,.9),k=1 + i % 3*.25;w.E.fx(1,a,b,58,24*k,24*k,0,0,C.fire,.75*fl(i),true);w.E.fx(0,a,b,60,5*k,6.5*k,0,0,[.95,.5,.22],1,false);w.E.fx(0,a,b - 7*k,61,3.4*k,1,0,0,[.5,.2,.16],1,false);w.E.fx(0,a,b + 2,61,3*k,4*k,0,0,[1.2,.95,.5],1,false);if(i % 3===0)w.E.light(a,b,50,110,.3*fl(i),C.warm,.05);}},
-sleepy(w,e,{some}){e.amb=[e.amb[0]*.8,...e.amb.slice(1)];air(e,[.14,.13,.34],.7);e.vig=.72;e.warm=[.92,.95,1.1];some(1.3,()=>w.bit({k:1,x:rand(-140,150),y:rand(10,70),vy:rand(4,9),vx:rand(-4,4),s:5,s1:2,life:4,c:C.blue,a:.55,add:true,z:rand(0,110)}));},
-windy(w,e,{X,Y,some,calm}){air(e,[.36,.4,.5],.4);for(let i=0;i<11&&!calm;i++){const x=(w.time*(250 + i*31)+ i*131)% 680 - 340,y=14 + i*16 + Math.sin(x*.02 + i)*6;w.E.fx(0,X(x),Y(y),i % 2?108:-10,26 + i % 4*9,.5,0,0,C.snow[1],.34,true);}some(9,()=>w.bit({k:5,x:-200,y:rand(10,150),vx:rand(150,230),vy:rand(-18,18),s:rand(2.2,3.6),life:2.6,vr:6,c:pick(PETAL),z:rand(0,116)}));},
-friends(w,e,{some}){air(e,[.55,.22,.34],.5);e.warm=[1.08,.99,.99];some(7,()=>w.bit({k:8,x:rand(-155,165),y:rand(4,70),vy:rand(16,30),vx:rand(-6,6),s:rand(4.5,7),s1:3,life:rand(2.4,3.8),c:pick(HEART),z:rand(20,116)}));},
-family(w,e,{X,Y,some,family}){const c=hex(FAMILY[family]||FAMILY.scaling);air(e,c.map(v=>v*.5),.6);w.E.light(X(10),Y(120),60,260,.5,c.map(v=>v*1.3),.08);some(9,()=>w.bit({k:2,x:rand(-160,170),y:rand(10,150),vy:rand(4,14),s:rand(3.5,6.5),s1:.3,life:rand(1.2,2.2),c,add:true,z:rand(0,116)}));},
-tartar(w,e,{some}){air(e,[.42,.37,.28],.65);e.warm=[1.05,1,.9];some(9,()=>w.bit({k:0,x:rand(-170,175),y:178,vy:rand(-60,-34),s:pick([.6,1,1.5]),life:4,c:pick(GRIT),z:rand(-30,118)}));},
-};
-const weather=(mood,family)=>LOOKS[mood]?w=>(e,at)=>{
-const calm=w.calm,some=(n,f)=>{for(let k=calm?0:n*at.dt;k>0;k--)if(Math.random()<k)f();},drift=(i,v)=>((calm?0:w.time*v)+ i*118 + 400)% 560 - 280;
-LOOKS[mood](w,e,{...at,calm,some,drift,family,beat:calm?.6:1});return e;
-}:null;
-module.exports={weather,LOOKS};
-});
 def("ui/lamp.js",function(module,require){
 'use strict';
 const CSS=`.dp-game .dp-lamp{margin:8px 0 2px;display:flex;align-items:center;gap:12px;padding:0;background:#151b3a;color:#ffe6b0;box-shadow:inset 0 0 0 2px #0c1026}.dp-game .dp-lamp img{display:block;width:192px;height:80px;flex:none;image-rendering:pixelated}.dp-game .dp-lamp figcaption{padding:6px 10px 6px 0;font:400 20px/1.05 var(--pix)}
@@ -1307,6 +730,16 @@ if(up)pop(up>0?`+${up}`:`−${-up}`,up>0?'heal':'me');else if(k==='tip')pop('+$4
 return SAYS[k]&&(c||k==='tip'||k==='rest')?`<p class="dp-new" id="dp-gave"><b>${esc(scene(n.met.at(-1)).name)}</b>${esc(SAYS[k](n,up,c))}</p>`:'';
 }
 module.exports={gave,CSS};
+});
+def("ui/back.js",function(module,require){
+'use strict';
+const{esc}=require("ui/kit.js");
+module.exports=function back(id,refsHTML,words){
+if(!words||!words.backs)return '';
+const backs=words.backs;
+const{text,ref}=backs[id];
+return `<details class="dp-study"><summary>In the clinic</summary>${esc(text)} <small>INBDE · ${esc(ref)}</small>${refsHTML?refsHTML([ref],'card'):''}</details>`;
+};
 });
 def("ui/bag.js",function(module,require){
 'use strict';
@@ -1448,6 +881,160 @@ const CSS=`
 @media(max-width:350px){.dp-game #dp-bagIn{grid-template-columns:118px minmax(0,1fr);gap:8px}.dp-game .dpb-hero{width:118px;height:104px}.dp-game .dpb-bag{left:-25px}.dp-game .dpb-kit p:not(.dpb-chips){font-size:13px;line-height:1.22}.dp-game .dpb-card{grid-template-columns:76px minmax(0,1fr)}.dp-game .dpb-art{--s:72px;min-height:96px}.dp-game .dpb-tool:not(.dpb-charm){width:77px}.dp-game .dpb-tool b{font-size:16px}.dp-game #dp-bag h2{font-size:30px}.dp-game .dpb-kit .dpb-chips{margin:27px 0 0}}`;
 module.exports={open,CSS};
 });
+def("world/flood.js",function(module,require){
+'use strict';
+const DEEP=[[.66,.33,.5],[.55,.25,.44],[.45,.19,.39],[.36,.145,.34],[.28,.11,.29],[.21,.08,.24]],FOAM=[.93,.72,.78],GLINT=[.95,.62,.74],RIM=[.98,.74,.82],GOLD=[1,.76,.4];
+module.exports=(w,{X,Y,shore=-30,top=-4,z=0,lamps=[],still=false})=>{
+const E=w.E,t=still?0:w.time,right=E.vw + 12,low=E.vh + 4,y0=Math.round(Y(top)),rect=(a,b,y,h,c,k,n)=>{if(b>a)E.fx(0,(a + b)/ 2,y,z + n,(b - a)/ 2,h / 2,0,0,c,k,false);};
+const edge=d=>Math.round(X(shore)- Math.sqrt(d)*5.4 + Math.sin(d*.32 + 1)*1.6 + Math.sin(t*.8 + d*.2)*1.2);
+for(let d=0,y=y0;y<low;y += 2,d += 2){const a=edge(d),c=DEEP[Math.min(5,Math.floor(Math.sqrt(d)/ 1.9))];rect(a,right,y,2,c,1,0);rect(a - 2,a + 2,y,2,FOAM,.85,2);if(d % 4===0)rect(a + 2,a + 5,y,2,GLINT,.6,1);}
+rect(edge(0),right,y0 - 1,1,RIM,1,1);
+for(let r=0;r<9;r++){const y=y0 + 4 + Math.round(r*r*.9 + r*3.2),a=edge(y - y0),gap=46 + r*11,long=7 + r*2.4,go=Math.round((t*(3 + r*.9)*(r % 2?1:-1)+ r*37)% gap);if(y>low)break;for(let x=Math.round(X(0))- 420 + go;x<right;x += gap){const l=Math.round(long*(.7 + .3*Math.sin(t*1.1 + x*.05 + r)));if(x - l>a + 4){rect(x - l,x + l,y,1,GLINT,.55,1);rect(x - l + 4,x + l - 3,y + 1,1,RIM,.5,1);}}}
+for(const[x,k]of lamps)for(let r=0;r<8;r++){const y=y0 + 5 + r*5,l=9 - Math.abs(r - 3)*1.4 +(still?0:Math.round(Math.sin(t*2.3 + r*1.9)*2)),s=still?0:Math.round(Math.sin(t*1.4 + r*1.3)*2);if(y<low)rect(Math.round(X(x))- l + s,Math.round(X(x))+ l + s,y,1.5,GOLD,.5*k*(1 - r*.09),1);}
+};
+module.exports.ring=(w,x,y,wide,z,still)=>{const E=w.E,t=still?0:w.time;for(let i=0;i<2;i++){const k=still?.5*i + .2:(t*.42 + i*.5)% 1,a=Math.round(wide + k*13);for(const s of[-1,1]){E.fx(0,Math.round(x)+ s*a,Math.round(y)+ i,z,5,.5,0,0,FOAM,.7*(1 - k),false);E.fx(0,Math.round(x)+ s*(a - 7),Math.round(y - 2)+ i,z,4,.5,0,0,FOAM,.5*(1 - k),false);}}E.fx(0,Math.round(x),Math.round(y)+ 1,z,wide,1,0,0,FOAM,.8,false);};
+});
+def("data/almanac.js",function(module,require){
+'use strict';
+const TRUE={
+gingi:{ref:'OBF-9',text:'Hundreds of kinds of bacteria can live in one mouth’s biofilm. Some use up the oxygen, and that suits the ones who can’t stand it.'},
+trep:{ref:'OBF-4',text:'The gap between gum and tooth is the gingival crevice. Its fluid carries antibodies and the cells that eat bacteria.'},
+fuso:{ref:'OBF-7',text:'Biofilm bacteria sit in a slime they make themselves, rich in sugars, with proteins, fats and nucleic acids in it.'},
+calculus:{ref:'BF-5',text:'Calculus is plaque that has mineralized. It’s rough, which gives the next bacteria a good place to hold on.'},
+redcomplex:{ref:'PSY-1',text:'About 42% of US adults aged 30 or older who still have teeth have periodontitis. The bone is lost to the body’s own answer to the plaque.'},
+mutans:{ref:'CAR-5',text:'After sugar, plaque pH can fall low enough to dissolve enamel in minutes. Saliva slowly raises the pH.'},
+lacto:{ref:'CAR-3',text:'Lactobacilli go with decay that has already reached the dentin, more than with the start of it.'},
+gremlin:{ref:'CAR-7',text:'How often you have sugar matters, as well as how much. Between meals, each time makes the acid last longer.'},
+whitespot:{ref:'EST-9',text:'A white spot looks chalky because enamel that has lost mineral bends light differently. Its pores hold air or saliva.'},
+cavity:{ref:'CAR-1',text:'Teeth lose and regain minerals. If loss keeps outpacing repair, a hole can form.'},
+wisp:{ref:'EN-4',text:'Inflamed pulp can cause pain that starts on its own, lingers after cold or seems to come from another spot.'},
+faecalis:{ref:'EN-95',text:'When a root canal treatment fails, it’s most often bacteria that stayed on in the canal, or got back in past a leak.'},
+raft:{ref:'EN-94',text:'Bacteria can settle in canals after the pulp dies. Root canal treatment aims to reduce them and prevent reinfection.'},
+fourthcanal:{ref:'EN-68',text:'Upper first molars often hide a second canal in one root, the mesiobuccal. Scans found it in about two out of three.'},
+lodger:{ref:'EN-91',text:'A tooth that still isn’t well after a root canal needn’t be lost. Cleaning the canals again is one of the choices.'},
+screw:{ref:'IMP-20',text:'A crown can be screwed on to an implant, so it can come off again for repairs. The usual trouble is the screw working loose.'},
+overbite:{ref:'MAL-7',text:'Overbite is how far the top front teeth overlap the bottom ones, up and down. Front to back is overjet.'},
+elastic:{ref:'OAP-1',text:'In braces it’s the wire that moves the teeth. Small elastics often tie it to the brackets.'},
+dentures:{ref:'RPD-24',text:'Brush a partial denture daily. After adjustment, it usually soaks overnight in water or denture solution. Never use hot water.'},
+bruxa:{ref:'CAR-13',text:'Teeth that rub on teeth wear down. That’s attrition, and it needs no bacteria at all.'},
+candida:{ref:'WRL-7',text:'Thrush can look like white patches that wipe off, leaving red areas underneath.'},
+fever:{ref:'ULV-9',text:'Herpes can recur on the lips or, with normal immunity, on the hard palate and attached gums. Canker sores favor softer sites.'},
+lacework:{ref:'WRL-11',text:'Lichen planus often makes a white lace inside the cheeks. It’s no plant, and it can stay for years, so a dentist keeps looking.'},
+crater:{ref:'ULV-4',text:'Most canker sores are small and round, with a red ring. They usually heal by themselves in about two weeks, without a scar.'},
+shaggy:{ref:'WRL-5',text:'Hairy tongue isn’t hair. Keratin builds up on tiny projections called filiform papillae, making them look long and fuzzy.'},
+echo:{ref:'RXQ-27',text:'One earring can show up twice in a panoramic x-ray: once where it is, and once as a ghost. That’s why they ask you to take it off.'},
+crack:{ref:'EN-43',text:'A cracked tooth can hurt when you bite, or when you let go. It can mind cold and sweets too, and still be alive inside.'},
+bats:{ref:'EN-51',text:'A bad upper tooth can upset the sinus above it, most often on one side only. The tooth itself often doesn’t hurt at all.'},
+nerve:{ref:'LA-68',text:'The nerve that runs through the lower jaw ends in two branches, the mental and the incisive.'},
+platelets:{ref:'GHE-1',text:'When a vessel is cut, platelets stick to what’s underneath it, and then to each other, and plug the hole.'},
+mixup:{ref:'RX-4',text:'Some pain medicines already contain acetaminophen. Count it from every product toward the daily limit.'},
+highlow:{ref:'DM-3',text:'Blood sugar below 70 mg/dL is low. It can make you shaky, sweaty, hungry, confused or irritable.'},
+gauge:{ref:'BP-3',text:'The ADA advises rechecking high blood pressure in adults. A confirmed high reading may mean delaying elective care and referring to a physician.'},
+storm:{ref:'END-2',text:'Thyroid storm is a life-threatening emergency. A trigger can set it off in untreated or poorly controlled Graves’ disease.'},
+toffee:{ref:'CAR-7',text:'How often you eat sugar matters too. Each sugary snack between meals starts another acid attack.'},
+ticket:{ref:'MEA-12',text:'Odds are the chance that something happens over the chance that it doesn’t. Three times in four is three to one.'},
+firsttooth:{ref:'FLU-18',text:'The ADA recommends a rice-grain smear of fluoride toothpaste from the first tooth until age three, then a pea-sized amount through age six.'},
+mirrormaze:{ref:'COM-4',text:'Ask somebody to tell it back in their own words. It shows how well you explained it, not how well they remember.'},
+ringmaster:{ref:'CAR-5',text:'After something sugary, plaque turns acid in minutes. Saliva puts it right again in time, if it’s left alone.'},
+wisdom:{ref:'EXO-5',text:'A tooth that’s hard to get out can be cut into pieces first. Each piece asks less of the bone than the whole tooth would.'},
+gumboil:{ref:'PA-1',text:'A gum abscess is pus shut in the wall of a pocket beside a tooth. Most start in a pocket that was already there.'},
+groove:{ref:'CPG-2',text:'Nine in ten cavities are in the permanent molars. Two years after a sealant covers the grooves, it has prevented more than 80% of them.'},
+brokenfile:{ref:'EN-108',text:'A file can break inside a root canal. If it can be taken out or passed by, the tooth does just as well as any other.'},
+highspot:{ref:'OCC-20',text:'Reshaping where teeth meet is called occlusal adjustment. The cusps that hold the bite are left alone.'},
+blister:{ref:'SGL-1',text:'A mucocele is a soft, bluish bump, usually on the lower lip after a bite. It doesn’t hurt. It can burst and fill up again until it’s taken out.'},
+drysocket:{ref:'DSO-1',text:'After a tooth comes out, a blood clot covers the socket. If the clot is lost, bad pain can start two or three days later. That’s a dry socket.'},
+clot:{ref:'GHE-12',text:'Blood is likelier to clot where it stands still, where a vessel is hurt, or when it clots too easily. Those three have a name: Virchow’s triad.'},
+jawbreaker:{ref:'OMI-2',text:'Bacteria split table sugar into glucose and fructose. Some of the glucose goes into the sticky stuff that holds plaque together.'},
+};
+const WORDS=[['echo','come'],['papilla','and'],['canals','see'],['redline','me'],['fair','I'],['gumwood','kept'],['enamel','your'],['bridgeworks','seat']];
+module.exports={TRUE,WORDS};
+});
+def("world/ending.js",function(module,require){
+'use strict';
+const{PI,clamp,lerp,C}=require("world/kit.js"),M=require("world/atlas.js").mat,flood=require("world/flood.js"),looks=require("world/looks.js"),{STORY}=require("data/story.js"),{STAFF,REGULARS}=require("data/town.js"),{WORDS}=require("data/almanac.js"),PLACES=require("world/places.js");
+const said=(r,i,ms,more)=>{const[who,,say]=STORY[r].nights[2].after[i];return{s:'chair',who:who==='you'?'Timmy':STORY[r].name,say,ms,...more};};
+const R2=Math.SQRT1_2,look=(x,y,z)=>[(x - z)*R2,y*.866 -(x + z)*R2*.5];
+const person=(p,x,z,set,dir,more)=>({n:p.n,look:p.map,x,z,y:0,set,dir,p:0,room:1,...more}),tim=(x,z,set,dir)=>person({n:'tims',map:null},x,z,set,dir),BED={x:27,y:0,z:184,set:'bed',dir:0};
+const LETTERS={A:[2,5,7,5,5],B:[6,5,6,5,6],C:[3,4,4,4,3],D:[6,5,5,5,6],E:[7,4,6,4,7],F:[7,4,6,4,4],G:[3,4,5,5,3],H:[5,5,7,5,5],I:[7,2,2,2,7],J:[1,1,1,5,2],K:[5,5,6,5,5],L:[4,4,4,4,7],M:[5,7,7,5,5],N:[6,5,5,5,5],O:[2,5,5,5,2],P:[6,5,6,4,4],R:[6,5,6,5,5],S:[3,4,2,1,6],T:[7,2,2,2,2],U:[5,5,5,5,7],V:[5,5,5,5,2],W:[5,5,7,7,5],Y:[5,5,2,2,2],'.':[0,0,0,0,4],'’':[2,2,4,0,0],',':[0,0,0,2,4]};
+const word=(k,l,x,y,z,c,s=1)=>[...l].forEach((ch,n)=>(LETTERS[ch]||[]).forEach((row,q)=>{for(let m=0;m<3;m++)if(row & 4 >> m)k.box(x +(n*4 + m)*s,y - q*s,z,s / 2,s / 2,c,1);}));
+const note=(k,x0,y0,z,gold,o)=>{const x=Math.round(x0)+ .5,y=Math.round(y0)+ .5;for(const[c,g]of[[[.2,.1,.24],1],[gold?[1,.87,.5]:[1,.98,.9],0]]){k.box(x,y,z - g,2.5 + g,1.5 + g,c,o);k.box(x + 2,y + 5,z - g,.5 + g,5 + g,c,o);k.box(x + 4,y + 8.5,z - g,1.5 + g,1 + g,c,o);}};
+const PIN={DARKER:[.04,.04,.1],PEN:[.33,.29,.47],CORAL:[.93,.42,.42],WOOD:[[.16,.09,.13],[.27,.15,.17],[.42,.25,.2],[.6,.38,.27]]},ROWS=[WORDS.slice(0,3),WORDS.slice(3,6),WORDS.slice(6)],WIDE=l=>l.length*2 + 4;
+const PINS=ROWS.flatMap((row,n)=>{let x=-row.reduce((a,[,l])=>a + WIDE(l)*2 + 9,-9)/ 2;return row.map(([r,l])=>{const a=WIDE(l),c=x + a;x += a*2 + 9;return[r,l,c,98 - n*20,a];});});
+const desk=(k,sweep,o,past)=>{
+const{E,X,Y,box,put,light,stars,lamp,WARM,MOON}=k,{DARKER,PEN,CORAL,WOOD}=PIN,has=k.has||(()=>false),flick=i=>1 +(k.still?0:.07*Math.sin(k.w.time*9 + i*7)*Math.sin(k.w.time*5.3 + i*3));
+const disc=(x,y,z,r,c)=>{for(let q=-r + .5;q<r;q++)box(x,y + q,z,Math.round(Math.sqrt(r*r - q*q)),.5,c,1);};
+stars(.8);put('harbor',0,118,40,-300,{bias:-.1,sx:.6,sy:.6},.7);lamp(150,92,.7,.8);if(past)past();
+for(const[x,y,a,b]of[[-140,60,210,200],[270,60,110,200],[115,-60,45,100],[115,190,45,60]])box(x,y,-60,a,b,[.2,.13,.26],1);for(let x=-340;x<380;x += 18)if(x<70||x>160)box(x,100,-59,.5,160,[.17,.1,.22],1);for(const x of[71,115,159])box(x,85,-57,2,46,WOOD[2],1);for(const y of[41,85,129])box(115,y,-56,45,1.5,WOOD[2],1);box(115,39,-55,50,2,WOOD[3],1);
+box(1,77,-52,56,35,DARKER,.5);box(0,78,-50,56,35,WOOD[2],1);box(0,112.5,-49,56,.5,WOOD[3],1);box(0,78,-48,53,32,[.62,.42,.3],1);for(let q=0;q<60;q++)box(-51 + q*37 % 103,48 + q*23 % 61,-47,.5,.5,q % 2?[.72,.52,.38]:[.5,.32,.24],1);
+for(const[r,l,c,y,a]of PINS){if(has('wrap:' + r)){for(const d of[-1,1])for(let q=0;q<4;q++)box(c + d*(a + 1 + q),y,-44,.5,1.5 + q,q % 2?[.93,.56,.54]:[1,.96,.88],1);box(c + 1,y - 1,-45,a,5.5,DARKER,.4);box(c,y,-44,a,5.5,[1,.96,.88],1);for(const e of[-1,1]){box(c,y + e*5,-43,a,.5,[.93,.56,.54],1);}word(k,l.toUpperCase(),Math.round(c - l.length*2)+ .5,y + 2.5,-42,[.36,.16,.26]);}const p=Math.round(c);if(!has('wrap:' + r))for(const d of[-1,1]){for(let q=-a;q<a;q += 4)box(p + q + 1,y + d*5,-45,1,.5,[.86,.66,.5],1);box(p + d*a,y,-45,.5,2,[.86,.66,.5],1);}disc(p + 1,y + 6.5,-41,1.5,DARKER);disc(p,y + 7.5,-40,2,CORAL);box(p - .5,y + 8,-39,.5,.5,[1,.9,.86],1);}
+disc(-100,96,-50,15,WOOD[1]);disc(-100,96,-49,13.5,WOOD[3]);disc(-100,96,-48,12,[.95,.92,.84]);for(let q=0;q<12;q++)box(-100 + Math.round(Math.sin(q*PI / 6)*10),96 + Math.round(Math.cos(q*PI / 6)*10),-47,.5,.5,PEN,1);for(const[ang,l]of[[2.18,6],[PI / 3,9]])for(let d=0;d<=l;d++)box(-100 + Math.round(Math.sin(ang)*d),96 + Math.round(Math.cos(ang)*d),-46,.5,.5,PEN,1);
+for(const x of[-98,-80])for(let q=0;q<8;q++)box(x,2 + q,70,[4,4,5,6,6,7,7,7][q],.5,q>6?[.8,.88,.95]:q===4?[.93,.93,.98]:[.36,.5,.7],1);
+box(0,-42,60,400,42,WOOD[1],1);box(0,0,61,400,2,WOOD[3],1);box(0,-3,61,400,1,WOOD[2],1);
+light(0,104,30,120,.55*flick(2),WARM,.05);light(110,90,0,90,.4,MOON);E.fx(1,X(sweep),Y(78),-38,34,26,0,0,C.gold,.34*o,true);light(sweep,78,10,60,.7*o,[1.4,1.2,.8]);
+};
+const KIDS=[['redtan',22,0],['redcomplex',60,2],['redtrep',98,1]],ROSA=[28,192],RAIL=[.16,.13,.24],RIM=[.42,.36,.56],SEA=[[M.WATER,M.ASPH]];
+const gumwood={
+song:'story',heard:{raft:null,away:'uneasy',chair:'funny',desk:'sad',rail:null,lamp:null},air:{raft:'gumwood',away:'gumwood',chair:'practice',desk:'practice',rail:null,lamp:null},
+turns:{raft:['burrow','gumwood','opening'],away:['burrow','gumwood','opening'],chair:['rooms','people','decor'],desk:['rooms','people','decor'],rail:['gumwood','opening'],lamp:['gumwood','opening']},wide:{raft:250},
+beats:[
+{s:'raft',ms:3000,fx:[[.5,'splash']],alt:'Gumwood at night, with its lamps lit and flowers on the path. Three small germs are on their raft, packed to go. Timmy is on the bank.'},
+{s:'raft',who:'Timmy',say:'Where will you go?',ms:2800},
+{s:'raft',who:'All three',say:'Away from the sweet.',ms:3400,fx:[[2.1,'rocks']]},
+{s:'away',ms:4600,fx:[[.3,'splash']],alt:'The raft slides away over dark water, with its lantern lit. The smallest one waves.'},
+said('gumwood',0,4800,{alt:'The practice, in the evening. Marlo is in the chair, and Timmy is beside him.'}),said('gumwood',1,3000),said('gumwood',2,4800),said('gumwood',3,5000),
+{s:'desk',who:'Rosa',say:'This was in with the old mail. It smells of bread.',ms:4600,fx:[[.5,'page']],alt:'The front desk. Rosa holds an old envelope that nobody has opened.'},
+{s:'desk',who:'Rosa',say:'That one isn’t ours to open.',ms:4000,fx:[[2.2,'lock']]},
+{s:'desk',who:'Timmy',say:'Is that fur on your soup bowl?',ms:3600},
+{s:'desk',who:'Rosa',say:'Good night, Doctor.',ms:3400,still:1,fx:[[1.4,'cat']]},
+{...said('gumwood',5,5200),s:'rail',alt:'Marlo is at the rail of the lighthouse, over the sea.'},
+{s:'lamp',ms:5600,still:3.1,fx:[[.4,'light']],alt:'The light goes around over the water, and passes a very small raft.'},
+],
+sets(k){
+const{w,E,put,light,X,Y,ease,now,stars,NIGHT,WARM,MOON}=k,inside=(folk,cat)=>w.practice(0,{folk,cat}),flick=i=>1 +(k.still?0:.07*Math.sin(w.time*9 + i*7)*Math.sin(w.time*5.3 + i*3)),bob=p=>k.still?0:Math.round(Math.sin(w.time*1.35 + p)*1.4);
+const crew=(x,y,z,n,wave)=>{const up=bob(0)*n;put('raft',k.still?0:Math.floor(w.time*3)% 4,x,y + up,z,{sx:n,sy:n});for(const[id,dx,p]of KIDS){const L=looks.of(id),hop=wave===id&&!k.still?Math.abs(Math.sin(w.time*7))*4:0;put(L.small,k.still?0:Math.floor(w.time*(wave===id?6:2.2)+ p)% 4,x +(dx - 60)*n,y +(7 + hop)*n + up,z + 2 + p,{map:L.map,sx:-n,sy:n});}light(x + 50*n,y + 84*n,z + 58,130*n,.6*flick(3),C.warm,.16);};
+const BELOW={...NIGHT,amb:[.26,.12,0,0],moon:[.35,.72,-.6,.34],moonC:[.55,.85,1.45,1],fog:[-60,520,.74,0],fogC:[.46,.32,.44,1],bg0:[.13,.055,.16],bg1:[.12,.05,.15],warm:[1.06,1.05,1],vig:.34};
+const water=(map,up=0)=>{const f=k.still?0:Math.floor(w.time*2.4);for(let i=-2;i<3;i++){put('sea',(f + 1)% 4,i*320 + 60 -(now()*4)% 320,up - 6,-200,{bias:-.14,map},.5);put('sea',f % 4,i*320 -(now()*11)% 320,up - 26,40,{map});}for(const[y,a]of[[-46,.5],[-54,.6],[-64,1]])k.box(w.V.x,y - 140,125,E.vw,140,map?[.055,.05,.14]:[.1,.05,.17],a);};
+const bowl=(x,y,z)=>{const[a,b]=look(x,y,z),at=(dx,dy,hw,hh,c,n)=>E.fx(0,Math.round(X(a))+ dx,Math.round(Y(b))- dy,900 + n,hw,hh,0,0,c,1,false);at(0,3,5,.5,[.8,.86,.92],1);at(0,2,5,.5,[.46,.6,.76],1);at(0,1,4,.5,[.38,.5,.68],1);at(0,0,3,.5,[.3,.4,.58],1);at(0,3,3.5,.5,[.36,.2,.2],2);at(-4,4,.5,1,[1,.62,.28],3);at(3,4,.5,1.5,[1,.7,.36],3);at(4,5,1,.5,[.95,.55,.22],3);};
+return{
+raft(t,i){
+w.raft=null;const gum=w.land('gumwood');gum.reset();gum.well(3,24);gum.draw({X,Y,dt:k.still?0:1 / 60,heal:0,fl:flick,wet:true});flood(w,{X,Y,z:76,still:k.still,lamps:[[110,1]]});flood.ring(w,X(60),Y(-13),66,79,k.still);
+const wave=i===2&&t>1.7;crew(60,-11,80,1,i===2&&t<1.8?'redcomplex':null);k.timmy(wave?'timC':'timA',wave?13 +(k.still?1:Math.floor(t*7)% 4):k.still?0:Math.floor(t*5)% 3,-54,0,84);light(-38,46,96,120,.3,[1.25,1.1,.85],.04);
+const to=i===2?ease(0,1,t):0;return{who:i?lerp(-54,60,to):lerp(-40,60,ease(.4,2.6,t)),cam:[i?lerp(-30,34,to):lerp(20,34,ease(0,3,t)),50,i?164:lerp(204,168,ease(0,3,t))],env:BELOW};
+},
+away(t){
+const x=-24 + 14*t + 7*t*t;
+const gum=w.land('gumwood');gum.reset();gum.well(3,24);gum.draw({X:(v,p=1)=>X(v,p*.5),Y:(v,p=1)=>Y(v + 26,p),dt:k.still?0:1 / 60,heal:0,fl:flick,wet:true});flood(w,{X,Y,z:90,shore:-420,top:6,still:k.still,lamps:[[x + 50,1]]});flood.ring(w,X(x),Y(-16),66,93,k.still);crew(x,-14,96,1,'redtan');light(x + 40,-20,90,90,.5*flick(5),C.warm,.1);
+return{who:Math.min(x,90),cam:[lerp(0,70,ease(0,4.6,t)),40,lerp(168,196,ease(0,4.6,t))],env:{...BELOW,vig:.5}};
+},
+chair(t,i){
+const laugh=i===4&&t<2.2&&!k.still,tell=i===5||i===6,env=inside([person(REGULARS.marlo,46,50,'lie',0,{y:3 +(laugh?Math.abs(Math.sin(t*9))*1.2:0)}),tim(32,69,i===5?'wave':i>5?'idle':'work',i>4?1:2)],BED),[x,y]=look(42,16,56),n=i - 4 + clamp(t / 6,0,1);
+return{who:x,cam:[x,y,lerp(128,100,n / 4)],env};
+},
+desk(t,i){
+const shut=i>9||i===9&&t>2.2,down=i===9?ease(1.3,2.2,t):0,off=i===11?ease(1.5,2.1,t,'lin'):0,cat=i<11?{x:14,y:13,z:199,set:'sit',dir:1}:off<1?{x:lerp(14,2,off),y:lerp(13,20,off)+ Math.sin(off*PI)*9,z:lerp(199,205,off),set:off?'walk':'sit',dir:3}:{set:'gone'};
+const env=inside([person(STAFF.rosa,...ROSA,i===9&&t>1.2&&t<2.6?'work':'idle',0),tim(56,176,i===11&&t>.8?'wave':'idle',0)],cat);
+if(!shut){const[x,y]=look(ROSA[0]+ 4,15 - down*9,ROSA[1]+ 4);put('thanks',0,x + 5,y,800,{bias:.1});}bowl(30,13,206);
+const[x,y]=look(34,14,196);return{who:x,cam:[x,y,i===8?lerp(120,96,ease(0,4,t)):96],env};
+},
+rail(t){
+const a=k.still?.4:Math.sin(t*1.1 - .9),talk=t<3.6&&!k.still&&Math.floor(t*7.4)% 2;stars(.9);put('harbor',0,120,26,-300,{bias:-.1,sx:.6,sy:.6},.6);water(SEA,24);put('marlo',talk?1:t>3.6?5:0,-8,42,60);
+for(let x=-180;x<200;x += 36){k.box(x,11,92,1.5,9,RAIL,1);k.box(x - 1,11,93,.5,9,RIM,1);}for(const y of[20,11]){k.box(0,y,94,260,1.5,RAIL,1);k.box(0,y + 1,95,260,.5,RIM,1);}
+k.box(0,2 - 3,96,260,3,[.52,.47,.6],1);k.box(0,1.5,97,260,.5,[.8,.74,.82],1);k.box(0,-4 - 8,96,260,8,[.34,.1,.18],1);k.box(0,-20 - 90,96,260,90,[.2,.06,.14],1);
+light(-8 + a*120,110,120,170,.9,C.warm,.1);light(-60,60,80,120,.4,MOON);
+return{who:-8,cam:[lerp(-4,8,ease(0,5,t)),63,lerp(144,132,ease(0,5,t))],env:NIGHT};
+},
+lamp(t){
+const x=60 +(k.still?0:t*1.6),u=k.still?t:Math.min(t,7),sx=x +(u - 3.1)*92,sy=2,on=Math.max(0,1 - Math.abs(sx - x)/ 90),show=clamp(1.4 - Math.abs(sx - x)/ 260,0,1);stars(1);put('harbor',0,-170,-6,-300,{bias:-.08});water(SEA);
+light(6,80,-280,130,.7,C.warm,.5);const a=Math.atan2(-(sy - 80),sx - 6),d=Math.hypot(sx - 6,sy - 80);for(let j=0;j<14;j++){const q=(j + .5)/ 14;E.fx(1,X(6 +(sx - 6)*q),Y(80 +(sy - 80)*q),-190,d / 14*1.7,3 + q*13,a,0,C.gold,(.3 - q*.15)*show,true);}
+E.fx(1,X(sx),Y(-8),60,52,15,0,0,C.gold,.32*show,true);light(sx,14,90,110,.5*show,WARM,.05);
+crew(x,-10,30,.3,on>.5?'redtan':null);light(x,12,80,70,.15 + .5*on,WARM,.1*on);return{who:44,cam:[lerp(16,40,ease(0,5,t)),44,lerp(150,190,ease(0,5,t))],env:NIGHT};
+},
+};
+},
+};
+const IRON=[.2,.15,.14],TOOLS={said,look,person,tim,BED,word,note,ROSA,SEA,IRON,desk,PIN,PINS},made={gumwood};
+module.exports=id=>made[id]||(PLACES[id]&&PLACES[id].film?made[id]=PLACES[id].film(TOOLS):null);
+});
 def("data/fund.js",function(module,require){
 'use strict';
 const TOWN={
@@ -1480,46 +1067,6 @@ if(lamp&&sky.lamp>.2){const q=P(x,y + lamp[0],z);E.light(q[0],q[1],q[2]+ near + 
 if(done.includes('lens')&&sky.lamp>.3){const q=P(-20,51,554),a=calm?.5:t*.4;for(const b of[a,a + PI]){const c=Math.cos(b),d=Math.sin(b)*.4;E.fx(1,q[0]+ c*62,q[1]+ d*62,q[2]+ 20 + d*90,70*Math.hypot(c,d),10,Math.atan2(d,c),0,C.warm,.7*sky.lamp,true);}}
 }
 module.exports={town,pic};
-});
-def("data/fund-words.js",function(module,require){
-'use strict';
-const WORDS={
-lamps:['Lamps along the quay','nell','So the last ones home can see where the edge is.','Everybody off the last train walked home dry. That’s a record.'],
-boats:['Moorings for two more boats','juno','Two more boats would like to come home. There’s nothing to tie them to.','They came in at four this morning. I know, because I was awake.'],
-stall:['A bread stall by the water','dot','People tell me they’d eat better if I were closer.','Sold out by nine. You’re too thin, by the way.'],
-trees:['Trees for the empty lot','fern','It’s a very nice empty lot. It would be a nicer full one.','They’re settling in. One of them is shy. Give it a week.'],
-benches:['Benches, three of them','gus','I’ve timed how long I can stand up. It isn’t long.','I’ve tested all three. I tested the middle one until Thursday.'],
-telescope:['A telescope on the landing','quill','I’ve described the stars on the radio for years. I’d like to check.','I was wrong about nearly all of them. It’s wonderful.'],
-play:['Somewhere to climb','pip','It has to have a slide. It’s for everybody. I’m just first.','Forty times so far. A shark could do it, if you helped.'],
-lens:['A new lens for the lighthouse','marlo','The old one’s cracked. I’ve counted who’s mentioned it. Nobody.','I rowed out to look at it from the sea. Then I had to row back.'],
-fountain:['A fountain','rosa','There was a vote. It’s going to be a tooth. I’m sorry.','It’s a very good tooth. People throw coins in. I put them back in the jar.'],
-};
-const MENDS=['A gutter on Barnacle Row.','The third step down to the landing. Everybody knew about the third step.','New wicks for the ferry’s lamps.','A roof for the henhouse. The hens had written in.','The school bell. It rings now, and Pip is furious.','A window at the bakery. Nobody’s saying whose ball it was.',
-'Mittens, forty pairs. No two match.','The station clock. Gus says it was only sulking.','A new rope for the well.','The bus shelter. There’s no bus, but people like waiting there.','Paint for a fence on Mill Lane. They couldn’t agree, so it’s two colors.','The library ladder. It was nine rungs and a crate.',
-'A stove for the net shed.','Somebody’s glasses. They’d like you to know they can see you.','The weathervane. It’s right now, and nobody trusts it.','Soup, all week, for anybody who wants it.'];
-module.exports={WORDS,MENDS};
-});
-def("ui/fund.js",function(module,require){
-'use strict';
-const{esc}=require("ui/kit.js"),{tabs,wire}=require("ui/tabs.js"),{TOWN}=require("data/fund.js"),{WORDS,MENDS}=require("data/fund-words.js"),{GIFT}=require("save.js");
-const dollars=n=>'$' + n.toLocaleString('en-US');
-function fund(page,{save,pic,name,to,at,onFund,onGive,onBack}){
-const has=save.town,ids=Object.keys(TOWN),left=ids.filter(k=>!has.includes(k)),done=ids.filter(k=>has.includes(k)),n=save.far('jar');
-const card=(k,ok,title,who,text,price,cls='')=>`<button type="button" class="dp-big ${cls}" data-fund="${k}" ${ok?'':'disabled'}><div class="dp-pic dp-room dp-shows">${pic(k)?`<img src="${pic(k)}" alt="">`:''}</div><div><b>${esc(title)}</b>${who?`<em>${esc(who)}</em>`:''}<span>${esc(text)}</span></div><div class="dp-price">${price}</div></button>`;
-const part=(t,l,f)=>l.length?`<h3>${t}</h3><div class="dp-cards3">${l.map(f).join('')}</div>`:'',poor=c=>save.money<c?'dp-poor':'';
-const p=page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>${dollars(save.money)}</strong></div>${tabs(3,save,to)}<p class="dp-lead">The harbor fund. It’s a jar on Rosa’s desk, and it’s for the town. None of it helps at night.</p>
-${part('What the town could use',left,k=>card(k,save.money>=TOWN[k].cost,WORDS[k][0],name(WORDS[k][1]),`“${WORDS[k][2]}”`,dollars(TOWN[k].cost),poor(TOWN[k].cost)))}
-<h3>Whoever’s next</h3><p class="dp-lead" id="dp-mends">${n?`${n===1?'One repair':n.toLocaleString('en-US')+ ' repairs'} so far. The last one: ${esc(MENDS[(n - 1)% MENDS.length])}`:'Small repairs, as they come up. There’s always another one.'}</p><div class="dp-cards3">${card('gift',save.money>=GIFT,'One more repair','',MENDS[n % MENDS.length],dollars(GIFT),poor(GIFT))}</div>
-${part('Done',done,k=>card(k,false,WORDS[k][0],name(WORDS[k][1]),`“${WORDS[k][3]}”`,'Done','dp-built'))}</div>
-<div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`,'The harbor fund');
-wire(page,3,to);page.$('toPrac').onclick=onBack;p.querySelectorAll('[data-fund]').forEach(b=>{b.onclick=()=>b.dataset.fund==='gift'?onGive():onFund(b.dataset.fund);});
-const b=at&&p.querySelector(`[data-fund="${at}"]`);if(b){b.scrollIntoView({block:'center'});if(!b.disabled)b.focus({preventScroll:true});}if(at==='gift')page.say(page.$('mends').textContent);
-}
-const CSS=`
-.dp-game .dp-big .dp-pic.dp-room.dp-shows{position:relative}.dp-game .dp-big .dp-pic.dp-room.dp-shows img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain}
-@media(max-width:379px){.dp-game .dp-tabs:has(#dp-side3){gap:9px}.dp-game .dp-tabs:has(#dp-side3) button{padding:5px 0 7px;font-size:20px}}
-`;
-module.exports={fund,CSS};
 });
 def("ui/cards.js",function(module,require){
 'use strict';
@@ -2240,9 +1787,10 @@ module.exports=town;
 });
 def("more.js",function(module,require){
 'use strict';
-const paper=require("rules/molar.js"),molar=require("ui/molar.js"),notice=require("ui/notice.js"),packing=require("ui/pack.js"),board=require("ui/board.js"),books=require("ui/library.js"),decorate=require("ui/decorate.js"),rooms=require("ui/rooms.js"),people=require("ui/people.js"),build=require("ui/tabs.js"),placing=require("ui/place.js"),{wear,face}=require("world/wear.js"),{weather}=require("world/weather.js"),tale=require("data/story.js"),light=require("ui/lamp.js"),given=require("ui/gave.js"),bag=require("ui/bag.js"),endings=require("world/ending.js"),{town,pic:townPic}=require("world/town.js"),{TOWN}=require("data/fund.js"),harbor=require("ui/fund.js"),evening=require("ui/tonight.js"),purse=require("ui/pay.js");
-{const s=document.createElement('style');s.textContent=molar.CSS + packing.CSS + board.CSS + books.CSS + decorate.CSS + light.CSS + build.CSS + people.CSS + harbor.CSS + given.CSS + bag.CSS + evening.CSS + purse.CSS;document.head.append(s);}
-module.exports={trail:require("ui/trail.js"),classmates:require("ui/classmates.js"),classTown:require("ui/town.js"),issue:paper.issue,placing,print:molar.print,notice,packing,board,books,rooms,people,shop:decorate.shop,wear,face,weather,tale,endings,town,townPic,TOWN,fund:harbor.fund,lamp:light.lamp,bag,gave:given.gave,tonight:evening.tonight,dive:evening.dive,pay:purse.pay};
+const paper=require("rules/molar.js"),molar=require("ui/molar.js"),notice=require("ui/notice.js"),packing=require("ui/pack.js"),placing=require("ui/place.js"),{wear,face}=require("world/wear.js"),{weather}=require("world/weather.js"),tale=require("data/story.js"),light=require("ui/lamp.js"),given=require("ui/gave.js"),bag=require("ui/bag.js"),endings=require("world/ending.js"),{town,pic:townPic}=require("world/town.js"),evening=require("ui/tonight.js"),purse=require("ui/pay.js");
+{const s=document.createElement('style');s.textContent=molar.CSS + packing.CSS + light.CSS + given.CSS + bag.CSS + evening.CSS + purse.CSS;document.head.append(s);}
+module.exports={trail:require("ui/trail.js"),classmates:require("ui/classmates.js"),classTown:require("ui/town.js"),issue:paper.issue,placing,print:molar.print,notice,packing,wear,face,weather,tale,endings,town,townPic,lamp:light.lamp,bag,gave:given.gave,tonight:evening.tonight,dive:evening.dive,pay:purse.pay};
 });
 window.BoardsPocketMore=require("more.js");
+window.BoardsPocketMoreParts=function(k){return made[k];};
 })();

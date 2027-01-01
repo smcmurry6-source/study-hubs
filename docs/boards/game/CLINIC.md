@@ -165,6 +165,8 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 - **What it costs to download:** 79 KB, once, the first time the practice opens. Until it's here, or if it never comes, the practice stands without them and nothing is lost.
 - **The radio** (DP-10c): a finished set's tune comes on the radio at once, then takes turns with the practice's songs. The almanac's Radio page lists the ten and how far along each set is; a tap plays one next.
 
+**Looked at, then bought** (2027-01-01): a click on a thing, a room, a person or a postcard shows it on the card beside it, and the button there buys it ([how it looks](ART_AND_SOUND.md)).
+
 **As built** (DP-09a, 2026-12-24), keepsakes: one from the end of Gumwood's story, one for each season with a night won in it, and a clay figure of every small germ you've made friends with. Each is a line in `data/things.js` with
 `needs`: what the save has to have counted, and how far. They hang on a wall like anything else, some over the room's own pictures, and the pay sheet says when there's a new one. There is no price and nothing to buy one with.
 Each later region adds one for its boss; Depth 12's wait for Depths.

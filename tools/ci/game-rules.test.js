@@ -403,6 +403,13 @@ test('the targets hold', async t => {
   // two differences, so twice the luck: 8,000 nights each (within about a point and a half)
   await t.test('knowing more helps about as much as playing well (not yet more)', async () => { const [less, more, plain] = (await sim.all([{ p: .55 }, { p: .7 }, { p: .55, wits: 0, picks: 'sensible' }].map(who => ({ n: 8000, opts: {}, who })))).map(sim.pc), know = more - less, wits = less - plain; ok(know > 12 && know > wits - 5, `${know.toFixed(1)} against ${wits.toFixed(1)}`); });
 });
+test('how hard it is: the same night with germs that take more or fewer questions, and pay that goes the other way', () => {
+  const B = require(src + 'data/balance.js'), first = mode => { const n = N.create({ seed: 9, mode }); N.go(n, N.ways(n)[0]); return n; }, plain = first(null), hp = n => n.fight.foes.reduce((a, f) => a + f.hp, 0);
+  for (const odd of ['normal', 'wild', undefined]) eq(first(odd), plain, 'a night with no such line is the night it always was');
+  for (const [k, M] of Object.entries(B.mode)) { const n = first(k); eq([n.mode, n.fight.foes.map(f => f.id)], [k, plain.fight.foes.map(f => f.id)]); ok(M.hp < 1 === hp(n) < hp(plain), k); ok(M.pay > 1 === M.hp < 1, `${k}: easier pays more`); }
+  const cleared = mode => { const n = first(mode); n.fight.over = 'win'; n.fight.right = 6; N.settle(n); return n; }, paid = Object.fromEntries(['easy', null, 'hard', 'super'].map(k => [k, N.pay(cleared(k)).total])); ok(paid.easy > paid.null && paid.null > paid.hard && paid.hard > paid.super, JSON.stringify(paid));
+  ok(N.pay(cleared('super')).lines.some(l => /Super hard pays less/.test(l[0]))); ok(!N.pay(cleared(null)).lines.some(l => /pays (more|less)/.test(l[0])));
+});
 test('honesty pays with every charm, no pair runs away, and the practice adds only so much', async () => {
   const c = keys(CHARMS), n = 480, best = [['loupes', 'coin'], ['razor', 'beam'], ['bib', 'coin'], ['textbook', 'living'], ['molar', 'beam']], rooms = l => Object.fromEntries(keys(ROOM).map(k => [k, l]));
   const got = await sim.all([...c.flatMap(id => ['honest', 'always', 'never'].map(sure => ({ n, opts: { wear: [id] }, who: { p: .6, sure } }))), ...best.map(wear => ({ n, opts: { depth: 6, wear }, who: { p: .7 } })), { n: 3 * NIGHTS, opts: {}, who: { p: .6 } }, { n: 3 * NIGHTS, opts: { rooms: rooms(1) }, who: { p: .6 } }, { n: 3 * NIGHTS, opts: { rooms: rooms(3) }, who: { p: .6 } }, { n: 3 * NIGHTS, opts: { staff: ['kit', 'amara', 'theo', 'ines', 'wes'] }, who: { p: .6 } }]), pc = i => sim.pc(got[i]);

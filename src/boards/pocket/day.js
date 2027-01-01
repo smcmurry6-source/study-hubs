@@ -50,7 +50,7 @@ module.exports = function days(g) {
   }
   /* the last answer: all of it is kept in one go, then every answer goes in the hub's record in order, once */
   function finish() {
-    const p = people.get(v.case), rows = cases.finish(v, ctx, p.gift, cases.rates(save.levels)); if (v.case && !d.seen.includes(v.case)) d.seen.push(v.case); save.visited({ chair: v, day: d, pay: v.end.pay, gift: v.end.gift }); sync.soon();
+    const p = people.get(v.case), rows = cases.finish(v, ctx, p.gift, cases.rates(save.levels, save.mode)); if (v.case && !d.seen.includes(v.case)) d.seen.push(v.case); save.visited({ chair: v, day: d, pay: v.end.pay, gift: v.end.gift }); sync.soon();
     rows.forEach(r => g.record(r.q, r.pick, r.sure)); if (v.case) { keep(rows); g.seen(caseOf(v.case).units, rows); } show();
   }
   /* the hub's own Cases set (widget/case-sets.js) shows it as done, with these answers */

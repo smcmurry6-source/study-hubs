@@ -118,12 +118,12 @@ probably more parts of the game that aren't really explained as you unlock them.
 
 - **Tips** (`data/guide.js` `TIPS`, drawn by `ui/coach.js`): a card with Timmy on it and a ring around the real thing, the first time that thing is on the screen. One at a time, one a visit to a screen and one a turn in a fight, in one to three steps,
   never timed. It is a modal dialog, so nothing under it can be played by mistake; Enter goes on, Escape or Skip closes it, and a click on the lit thing goes on too. It waits until the sheet has settled and nobody is talking.
-- **The first fight** is taught on itself: the question and the germ's next move; how sure you are, once an answer is picked; energy, instruments and End turn with the first hand; health and the ? button on the second turn. Then each
+- **The first fight** is taught on itself: the question and the germ's next move; how sure you are, once an answer is picked; energy, instruments and End turn with the first hand; health and the gear on the second turn. Then each
   word (Tartar, Block, Charged, Exposed and the rest) the first time it's on somebody.
 - **`until`** keeps the basics from anyone with that many nights behind them. **`lesson`** ties a tip to a line of `data/lessons.js`: `lesson()` in `main.js` hands it over, so the line isn't on the sheet as well. **`calm`** ones, by day,
   come one a night.
-- **Seen** is a bit in the save, `met.tip`, by the tip's place in the list: **a new tip goes at the end, and none is moved or taken out** (`game-data.test.js`). Off, and "Show me the tips again", are this device's (`boards-pocket-tips`, `boards-pocket-tips-again`).
+- **Seen** is a bit in the save, `met.tip`, by the tip's place in the list: **a new tip goes at the end, and none is moved or taken out** (`game-data.test.js`). On or off is the Tips switch in Settings, in the save (`save.tips`), so it follows somebody to their other devices. "Show me the tips again", under it, is this device's (`boards-pocket-tips-again`), and `boards-pocket-tips` at `0` turns them off on one device whatever the save says (the tests' way).
 - **Labels** (`HELP`): what a chip, a health bar, energy, a germ's move or a small button is, on hover, with the keyboard, or by holding it on a phone; a card says what the special words on it mean. A held card isn't played.
-- **The guide itself** (`TOPICS`) is the ? page: how everything works, in five parts. What hasn't been found yet is only counted, never named.
+- **The guide itself** (`TOPICS`) is Settings' How to play page (`tips.book()`): how everything works, in five parts. What hasn't been found yet is only counted, never named.
 - **Anything new in the game gets a tip** at the end of `TIPS`, and a page in `TOPICS`, in the same change. Short, kind, "click" or "pick" (never "tap"), and nothing that says an answer.
 - **To look at it:** `node tools/ci/game-play.js --only tips --region fight --size 390 --shots <dir>` (or `down`, `home`): a picture of every one. Every other test sets `boards-pocket-tips` to `0`.

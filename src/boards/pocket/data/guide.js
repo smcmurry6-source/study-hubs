@@ -8,7 +8,7 @@
              calm    it can wait: one of these a visit to the practice
              show    its steps: [what it points at, its name, what it says]. Every piece on screen that matches has a ring. A list of them is the first that's there. A step whose thing isn't there is left out
    HELP    what a small thing on the screen is, when it's pointed at, held or reached with the keyboard
-   TOPICS  the guide book behind the ? button. need(save): hasn't been met yet, so only that there's more to find is said */
+   TOPICS  the guide book: Settings, How to play. need(save): hasn't been met yet, so only that there's more to find is said */
 'use strict';
 const at = (...p) => p;
 const TIPS = [
@@ -25,7 +25,7 @@ const TIPS = [
   { id: 'health', at: at('question'), until: 3, when: c => c.S && c.S.turn > 1, show: [
     ['.dp-plate.dp-me .dp-bar', 'Timmy’s health', 'If it runs out, the night’s over and he goes home for a nap. You keep everything you earned.'],
     ['.dp-plate.dp-foe .dp-bar', 'And the germ’s', 'Empty this one and you’ve won the fight.'],
-    ['#dp-helpBtn', 'It’s all in here', 'The guide has everything you’ve been shown so far. You can turn these tips off in it, too.']] },
+    ['#dp-gear', 'It’s all in here', 'How to play has everything you’ve been shown so far. Settings can turn these tips off, and make the game easier or harder.']] },
   /* ---- the words, as each first shows up ---- */
   { id: 'exposed', at: at('play'), until: 12, when: c => c.sees('.dp-me .dp-chip.dp-r'), show: [['.dp-me .dp-chip.dp-r', 'Exposed', 'You were sure, and it wasn’t that one. The front germ’s next attack does double, so this is a good turn for Block.']] },
   { id: 'charged', at: at('play'), until: 12, when: c => c.S && c.S.charged, show: [['.dp-card.dp-hot', 'Charged', 'The next instrument you use does double: damage, Block or healing. Spend it on a big one.']] },
@@ -81,20 +81,23 @@ const TIPS = [
     ['#dp-panel .dp-case', 'The patient box', 'Read this first. It stays with you while you answer.'],
     ['#dp-first', 'Then the questions', 'You answer all of them before you hear how you did, the same as on the exam. Then you go over them together.']] },
   { id: 'room', at: at('rooms'), lesson: 'room', show: [
-    ['#dp-panel .dp-cards3', 'Build a room', 'Your pay buys rooms, and every room helps: most of them help Timmy at night. Each can be made better twice.'],
-    ['.dp-tabs', 'More than rooms', 'Decorations and people to hire are in here too.']] },
-  { id: 'decor', at: at('decor'), lesson: 'decor', show: [['.dp-goods', 'Make it yours', 'Buy something, then drag it where you want it. For wallpaper and floors, pick the rooms. It’s only for looks.']] },
-  { id: 'staff', at: at('people'), lesson: 'staff', show: [['#dp-panel .dp-cards3', 'People who’d like to work here', 'You hire each of them once. They stay for good, and every one of them helps at night.']] },
-  { id: 'fund', at: at('fund'), show: [['#dp-panel .dp-cards3', 'The harbor fund', 'Your practice is doing well, so now you can fix up the town. What you pay for goes up outside for good.']] },
+    ['.dk-sheet', 'Build a room', 'Click a room on the plan to see what it does and what it costs. Most of them help Timmy at night, and each can be made better twice.'],
+    ['.dk-side .dk-act', 'Then pay for it here', 'Nothing is bought until you click this. Changed your mind? You can give back the last thing you bought.'],
+    ['.dk-tabs', 'More than rooms', 'Decorations and people to hire are in here too.']] },
+  { id: 'decor', at: at('decor'), lesson: 'decor', show: [['.dk-goods', 'Make it yours', 'Click something to see it up close. Buy it, then drag it where you want it. For wallpaper and floors, pick the rooms. It’s only for looks.']] },
+  { id: 'staff', at: at('people'), lesson: 'staff', show: [['.dk-crew .dk-rail', 'People who’d like to work here', 'You hire each of them once. They stay for good, and every one of them helps at night.']] },
+  { id: 'fund', at: at('fund'), show: [['.dk-town', 'The harbor fund', 'Your practice is doing well, so now you can fix up the town. What you pay for goes up outside for good.']] },
   { id: 'place', at: at('place'), show: [['#dp-place', 'Arranging your things', 'Pick one up, then drag it or click a square. You can turn it, put it down or put it away in the box. Nothing is ever lost.']] },
-  { id: 'library', at: at('library'), show: [['.dp-shelves', 'Read before you go', 'Read a section of your notes here, and right answers in that subject pay more tonight.']] },
+  { id: 'library', at: at('library'), show: [['.dk-case0', 'Read before you go', 'Read a section of your notes here, and right answers in that subject pay more tonight.']] },
   { id: 'board', at: at('board'), lesson: 'board', show: [
-    ['.dp-cork', 'Jobs', 'There’s no hurry about any of them. Come back here to collect, and swap one a day if you don’t like it.'],
-    ['.dp-tabs', 'Milestones and the almanac', 'The long goals, and everything you’ve met and found so far.']] },
+    ['.dk-jobs', 'Jobs', 'There’s no hurry about any of them. Come back here to collect, and swap one a day if you don’t like it.'],
+    ['.dk-tabs', 'Milestones and the almanac', 'The long goals, and everything you’ve met and found so far.']] },
   { id: 'town', at: at('class'), when: c => c.sees('#dp-round'), show: [
     ['#dp-round', 'The weekly challenge', 'The same questions for everybody, once a week. Your first answer to each one is the one that counts.'],
     ['#dp-giant', 'The class boss', 'One huge germ for the whole class. Every right answer anywhere in the INBDE Hub wears it down.'],
     ['#dp-doors', 'Go and see', 'Walk through a classmate’s practice and leave something nice on the doorstep.']] },
+  /* ---- new since. Only ever added to, at the end ---- */
+  { id: 'hard', at: at('home'), calm: 1, when: c => c.nights > 1, show: [['#dp-gear', 'Easier or harder?', 'Settings has four difficulties. Harder means more questions a night and less money. Change it whenever you like.']] },
 ];
 
 /* [what it is, what it says]. Words first: they are data/words.js's own, with what to do about it */
@@ -109,7 +112,7 @@ const HELP = {
   about: ['About this germ', 'Its habit, and its moves in order.'],
   money: ['Your money', 'Spend it under Build.'],
   cost: ['What it costs', 'The energy it takes to use this.'],
-  bagBtn: ['Your bag', 'What Timmy’s carrying tonight.'], mute: ['Sound', 'On or off. How loud is in the guide.'], helpBtn: ['The guide', 'How everything works, and the settings.'], exit: ['Leave the game', 'It’s all saved. You carry on from here.'],
+  bagBtn: ['Your bag', 'What Timmy’s carrying tonight.'], mute: ['Sound', 'On or off. How loud is in Settings.'], gear: ['Settings', 'How hard it is, sound, tips, and how to play.'], exit: ['Leave the game', 'It’s all saved. You carry on from here.'],
   'look-closer': ['Closer', 'Or scroll, pinch or press +'], 'look-further': ['Further away', 'Or scroll, pinch or press −'], 'look-pot': ['Move your things', 'Everything you own, and where it is.'], 'look-house': ['Back to how it was', 'The whole practice, or press 0'],
 };
 
@@ -140,6 +143,7 @@ const TOPICS = [
     ['The fair’s stalls', 'A small bet with tonight’s money, once at each stop, with the odds printed on it.', won('fair')],
   ]],
   ['Before you go', [
+    ['Easier or harder', 'Settings has four difficulties. On Easy germs give up sooner and everything pays more. On Super hard you see the most questions, for the least money. A night that’s started keeps the one it began with.'],
     ['Where to go', 'Finish a place’s three nights and others open. A finished place can be visited again for practice and money.', s => s.far('story:gumwood') > 2],
     ['Moods', 'Every visit to a healed place has a twist. It’s on the patient’s page before you go.', seen('mood')],
     ['Kits', 'Another bag to start with, and a rule of its own. Finishing places finds more of them.', seen('kit')],
