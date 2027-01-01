@@ -15,6 +15,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2027-01-01 | **Boards gets narration for its Core notes, a section at a time, once the notes settle**: "Yes add it to the to do", to the agent's pick after Sam asked whether narrating all the notes would slow the hub down (it wouldn't; space on the audio site is the limit). The launch doesn't wait for it. Deep dive is a later call, from how much Core is played. | boards, the audio site | [the task](tasks/2027-01-01-boards-narrate-core.md) |
 | 2026-12-30 | Describe 2,500 questions as the goal for Boards. | [Boards](hubs/boards.md), the dashboard’s Coming soon tab in `hubs.js` | Sam’s request for the dashboard copy |
 | 2026-12-14 | **Codex can work on shared engine features while Claude writes Boards content.** Sam said "Sounds good" to starting with T-12 while Claude works on T-21 part A for pros. Claude continues drafting and checking the clinical material. | Boards engineering | [Engine task](tasks/2026-11-22-boards-onto-the-engine.md) |
 | 2026-12-10 | **A "Coming soon" tab for boards on the dashboard**, while no hub is live: "You can put and design a coming soon tab for boards to fill that space". A hub on the way is an entry in `hubs.js`'s `soon` (its tab after the live hubs', a card of what's coming, no way in), and it goes by itself once a hub with its id is live; Sam also said "Merge when ready" for the PR it rode in. | the dashboard, the boards launch | the 2026-12-10 lessons audit |
