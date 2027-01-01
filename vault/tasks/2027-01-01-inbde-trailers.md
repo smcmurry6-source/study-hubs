@@ -66,5 +66,8 @@ same day: "Go ahead and start the videos. Do them in separate session". One sess
 - 2027-01-01 (Claude Code): read the tools and the sources above, then Sam paused it. No script, footage or video was made.
 - 2027-01-01 (Claude Code): Sam said what the hub trailer should say about the questions (in Context).
 - 2027-01-01 (Claude Code): Sam said go ahead, with the game updates merged. Started in two sessions.
+- 2027-01-01 (Claude Code): Sam: "Before you start recording, send me the scripts and outline of the video". The Crown Harbor
+  trailer's are [written](../../tools/pocket/trailer/outline.md) and sent; its recorder works. Nothing more is recorded until Sam
+  says the script is good.
 
 ## Outcome

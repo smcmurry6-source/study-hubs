@@ -47,4 +47,4 @@ it, any later boss, or anything from the ending.
 - The practice growing in shot 9 is sped up: weeks of play in a few seconds.
 - The weekly challenge shows made-up numbers, and no classmate's name.
 - Buttons and menus are hidden in the story shots, and the game's story lines are redrawn larger so they can be read. Marlo's candy line and
-  Rosa's bread line are each the second half of what they say in the game.
+  Rosa's bread line are each one sentence of a longer line in the game.
