@@ -1,0 +1,112 @@
+[
+  {
+    "id": "b-rad-0110",
+    "answer": "B",
+    "p": {
+      "A": 37,
+      "B": 61,
+      "C": 1,
+      "D": 1
+    },
+    "clue": "The upper incisor apices are often obscured by a dark palatoglossal air space when the tongue drops, though a raised chin can project the hard palate there."
+  },
+  {
+    "id": "b-rad-0147",
+    "answer": "A",
+    "p": {
+      "A": 42,
+      "B": 29,
+      "C": 17,
+      "D": 12
+    },
+    "clue": "The stem names no location or shape, so I favor the common panoramic error of leaving air between the tongue and palate."
+  },
+  {
+    "id": "b-rad-0156",
+    "answer": "C",
+    "p": {
+      "A": 28,
+      "B": 32,
+      "C": 33,
+      "D": 7
+    },
+    "clue": "An incidental posterior mandibular lesion in an adult with a caries-free molar makes me consider a keratocyst with possible multilocularity but little root resorption."
+  },
+  {
+    "id": "b-rad-0222",
+    "answer": "A",
+    "p": {
+      "A": 43,
+      "B": 23,
+      "C": 12,
+      "D": 22
+    },
+    "clue": "A developing premolar could appear at the lower edge of a film centered on primary molars, although the patient's age and dentition are missing."
+  },
+  {
+    "id": "b-oms-0184",
+    "answer": "D",
+    "p": {
+      "A": 5,
+      "B": 29,
+      "C": 2,
+      "D": 64
+    },
+    "clue": "The focus on canal proximity in a horizontal impaction suggests the roots may appear to reach the border, but a panoramic projection cannot establish contact."
+  },
+  {
+    "id": "b-opath-0160",
+    "answer": "B",
+    "p": {
+      "A": 17,
+      "B": 47,
+      "C": 23,
+      "D": 13
+    },
+    "clue": "A painless bump persisting for months in a middle-aged adult fits a common irritation fibroma, though the site and surface would help distinguish it."
+  },
+  {
+    "id": "b-endo-0202",
+    "answer": "A",
+    "p": {
+      "A": 63,
+      "B": 35,
+      "C": 1,
+      "D": 1
+    },
+    "clue": "Pain perceived at the normally responsive central incisor beside a likely necrotic lateral incisor suggests the neighboring lesion may extend to tooth 9, which merits retesting."
+  },
+  {
+    "id": "b-endo-0204",
+    "answer": "B",
+    "p": {
+      "A": 4,
+      "B": 70,
+      "C": 20,
+      "D": 6
+    },
+    "clue": "Trauma at age eight with subsequent pulp necrosis could have arrested lateral incisor root development, and there is no specific indication of a sharp bend."
+  },
+  {
+    "id": "b-opath-0266",
+    "answer": "B",
+    "p": {
+      "A": 32,
+      "B": 38,
+      "C": 19,
+      "D": 11
+    },
+    "clue": "A solitary change found incidentally at a cleaning favors a localized reaction where she holds a nicotine pouch, although inhaled fluticasone also raises candidiasis risk."
+  },
+  {
+    "id": "b-opath-0290",
+    "answer": "B",
+    "p": {
+      "A": 19,
+      "B": 70,
+      "C": 7,
+      "D": 4
+    },
+    "clue": "Her recurring cold sores and nine-day episode of localized soreness without fever suggest recurrent herpes simplex, which causes multinucleated ballooning epithelial cells."
+  }
+]

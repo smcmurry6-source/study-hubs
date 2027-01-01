@@ -1,0 +1,84 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RXQ-25 recommends closing the lips, but the quoted description of an air shadow concerns the tongue and upper apices. It does not describe the open-lip shadow over the anterior teeth in A's rationale.",
+        "suggestion": "Cite the open-lip artifact directly or limit A's explanation to why closing the lips cannot correct spinal superimposition."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The screen-reader description supplies both judgments tested by A. It explicitly says 'several rounded compartments' and 'the roots of the adjacent first molar look shortened.' A student can match both phrases to A without interpreting either feature.",
+        "suggestion": "Describe the visible lines and proportions instead. For example, describe thin curved white lines crossing the dark area and first molar roots extending about one crown height below the tooth neck. Leave classification of the spaces and root length to the student."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and B's rationale describe both root ends as blunt. The first molar roots look short, but the root toward the displaced molar tapers to a narrow point. The image source reports resorption without specifying blunt tips.",
+        "suggestion": "Use the short root length relative to the crown, as in C's rationale, and drop the claim about blunt tips."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D is a good choice for evaluating the apices, but B also uses an existing image with no added dose. 'Hard to read' leaves open whether display adjustment can help. RXS-3 and RXS-5 do not rank these two zero-dose steps by ALARA alone.",
+        "suggestion": "State that the apices remain obscured after display adjustment, then ask which step best evaluates them while avoiding unnecessary exposure. Phrase D as reviewing the prior periapicals for diagnostic adequacy."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B is the appropriate first method, but the explanation and A's rationale promise the pair can establish the side. Different horizontal angles alone do not establish that the tube-shift direction is known or that the tooth's movement relative to the incisors is discernible.",
+        "suggestion": "State that the shift direction is recorded and there is visible relative displacement, or make success conditional. Explain that displacement of the extra tooth relative to the incisors in the direction of tube movement indicates a palatal position."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "OSC-4 supports choosing parallax but does not give the same-direction versus opposite-direction rule in B's explanation. RXQ-11 describes the paralleling technique in D, not the two perpendicular projections used for localization in C.",
+        "suggestion": "Add support for the direction rule and the right-angle localization method, or confine the rationale to the documented indication for parallax and the available views."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The standalone cue 'skip the collar' omits the regulatory qualification included in the stem and RXS-6.",
+        "suggestion": "Keep the qualification in the cue, for example, 'Use rectangular collimation and follow local shielding rules.'"
+      }
+    ]
+  }
+]

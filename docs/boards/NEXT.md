@@ -8,6 +8,9 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 
 ## Question bank expansion (2026-12-29)
 
+[Image audit](bank/reports/image-audit.md), 2027-01-01. The image filter includes case images.
+Run `node tools/ci/boards-paths.js --only images` after changing how the bank finds or displays them.
+
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
 The 19 original units are built and every drafted question is settled: 2,495 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B to H](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [infection control](bank/reports/QB-14.md), [microbiology and immunity](bank/reports/QB-11.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md), [operative](bank/reports/QB-17.md), [oral surgery, perio, pediatrics and ortho](bank/reports/QB-18.md), [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). [QB-24](bank/reports/QB-24.md) is done: all 25 cases and 50 standalones we wanted need their image. The original launch checklist still applies.

@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2027-01-01 · Image questions
+
+The [image audit](bank/reports/image-audit.md) fixed a filter that missed 71 questions with shared patient images.
+All ten flagged questions now pass the text-only review. Eighteen items changed across four units, with 24 revised
+image descriptions. The bank still has 2,495 items. No student data or live site changed.
+
 ### 2026-12-31 · The bank recounted and handed off (QB-26)
 
 2,495 questions, 132 cases, "about 2,500" to students. **No person has read them.** Forty-seven had been reworded after their last reader saw them, so they were read again, with 83 whose explanations had gained a claim. No key was wrong.

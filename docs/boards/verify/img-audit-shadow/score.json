@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-rad-0110",
+  "key": "B",
+  "sure": [
+   16,
+   12
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A shadow crossing the front teeth suggests a superimposed cervical spine from slumping, though the wording gives neither the shadow's density nor its orientation.",
+   "A shadow crossing the front teeth without mention of the upper roots specifically suggests the cervical spine superimposed over the incisors when the patient slumps."
+  ]
+ }
+]
