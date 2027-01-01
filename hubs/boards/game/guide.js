@@ -238,7 +238,7 @@ card.style.left=p.x + 'px';card.style.top=p.y + 'px';card.dataset.side=p.side;ni
 const follow=()=>{if(!up)return;if(!el.isConnected){up=null;return;}lay();raf=requestAnimationFrame(follow);};
 const early=()=>!up||performance.now()- up.since<LULL;
 $('coachOn').onclick=()=>{if(!early())step(1);};$('coachSkip').onclick=()=>{if(early())return;sound.play('tap');done();};
-box.addEventListener('cancel',e=>{e.preventDefault();if(!early())done();});box.addEventListener('close',done);
+box.addEventListener('cancel',e=>{e.preventDefault();if(!early())done();});box.addEventListener('close',()=>{if(!box.open)done();});
 box.addEventListener('click',e=>{if(card.contains(e.target)||early())return;if([...rings.children].some(r=>{const q=r.getBoundingClientRect();return e.clientX>q.left&&e.clientX<q.right&&e.clientY>q.top&&e.clientY<q.bottom;}))step(1);});
 const what=$('what');let over=null,wait=0,held=null,eat=false;
 const CHIP={b:'Block',t:'Tartar',r:'Exposed',d:'Dose',n:'Numb',l:'Loose'},BAR={'dp-me':'me','dp-foe':'foe'};

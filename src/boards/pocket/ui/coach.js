@@ -92,7 +92,7 @@ module.exports = function guide({ page, save, sync, sound, world, phase, night, 
   /* a click that was meant for the game, a moment before this came up, isn't an answer to it */
   const early = () => !up || performance.now() - up.since < LULL;
   $('coachOn').onclick = () => { if (!early()) step(1); }; $('coachSkip').onclick = () => { if (early()) return; sound.play('tap'); done(); };
-  box.addEventListener('cancel', e => { e.preventDefault(); if (!early()) done(); }); box.addEventListener('close', done);
+  box.addEventListener('cancel', e => { e.preventDefault(); if (!early()) done(); }); box.addEventListener('close', () => { if (!box.open) done(); });      // it comes a frame late, and the next tip can be up by then
   box.addEventListener('click', e => { if (card.contains(e.target) || early()) return; if ([...rings.children].some(r => { const q = r.getBoundingClientRect(); return e.clientX > q.left && e.clientX < q.right && e.clientY > q.top && e.clientY < q.bottom; })) step(1); });
 
   /* ---------- what's this? ---------- */
