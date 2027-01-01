@@ -128,7 +128,7 @@ and each unit's High-yield box, has its own Kokoro recording on the audio site: 
 (`recOf()` and `listenTo()` in `hubs/boards/pages.js`), with Follow along. Deep dive reads in the device's voice. Narration stops at
 the end of its section.
 
-**When you change a section's Core text** (`src/boards/<unit>/notes`), record it again in the same pull request; the smoke test
+**When you change a section's Core text** (`src/boards/units/<unit>/notes.core.html`), record it again in the same pull request; the smoke test
 fails and names it until you do. A source marker isn't part of the text, so changing only a citation needs nothing.
 
 ```bash
@@ -137,7 +137,8 @@ python3 tools/narrate.py boards --level plain --lec <section id> --force
 node tools/audio/push.mjs boards --only <section id>-plain --wait
 ```
 
-How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/narrate-with-kokoro.md).
+How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/narrate-with-kokoro.md). Sizes and the plan:
+[the task](../tasks/2027-01-01-boards-narrate-core.md).
 
 ## Before you work on it
 
