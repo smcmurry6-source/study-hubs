@@ -1161,7 +1161,7 @@ async function tips(browser, { width, height, still, dark }, part) {
   let turns = 0;
   async function answer(id) {
     for (let i = 0; i < 9 && await up() === id; i++) {
-      await p.waitForTimeout(still ? 380 : 520); const key = ++turns % 3 === 0;
+      await p.waitForTimeout(still ? 380 : 520); await p.waitForFunction(() => !document.querySelector('#dp-coach').getAnimations({ subtree: true }).some(a => a.playState === 'running' && a.effect.getComputedTiming().endTime !== Infinity)); const key = ++turns % 3 === 0;
       const r = await get(() => { const c = document.querySelector('.dp-coached'), q = c.getBoundingClientRect(), rings = [...document.querySelectorAll('.dp-rings i')].map(x => x.getBoundingClientRect()), o = [], W = innerWidth, H = innerHeight, on = document.querySelector('#dp-coachOn').getBoundingClientRect();
         if (q.left < 0 || q.top < 0 || q.right > W || q.bottom > H) o.push(`the card is off the screen: ${[q.left, q.top, q.right, q.bottom].map(Math.round)}`); if ([...c.querySelectorAll('h2,p,button')].some(x => { const r = x.getBoundingClientRect(); return x.scrollWidth > x.clientWidth + 1 || r.width && (r.left < q.left || r.right > q.right || r.bottom > q.bottom); })) o.push('its words don’t fit'); if (!rings.length) o.push('it’s about nothing');
         for (const x of rings) { if (x.left < 0 || x.top < 0 || x.right > W || x.bottom > H) o.push('a ring is off the screen'); const a = Math.max(0, Math.min(q.right, x.right) - Math.max(q.left, x.left)) * Math.max(0, Math.min(q.bottom, x.bottom) - Math.max(q.top, x.top)); if (a > x.width * x.height * .5 && x.width * x.height < W * H * .2) o.push('the card is over what it’s about'); }

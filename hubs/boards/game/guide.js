@@ -280,7 +280,7 @@ $('help').addEventListener('close',()=>{if(!told)look();});
 return{at,book,lesson(id){if(!on||!TIPS.some(t=>t.lesson===id))return false;fresh.add(id);return true;},get on(){return on;},get now(){return up&&up.t.id;},TIPS};
 };
 const CSS=`
-.dp-game dialog#dp-coach{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;box-shadow:none;filter:none;overflow:hidden}
+.dp-game dialog#dp-coach{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;box-shadow:none;filter:none;overflow:hidden;animation:none} 
 .dp-game #dp-coach::backdrop{background:none}
 .dp-game #dp-coach .dp-dim{position:absolute;inset:0;background:rgba(18,10,38,.66)}
 .dp-game #dp-coach .dp-rings i{position:absolute;outline:3px solid #ffc861;box-shadow:0 0 0 6px #241430,0 0 22px 4px rgba(255,200,97,.55);animation:dp-ringed 1.6s ease-in-out infinite;cursor:pointer}
