@@ -17,7 +17,8 @@ for audio"; [the sustainability task](../tasks/2026-11-22-sustainable-for-years.
   each upload in, rewrites that one commit and deploys the site. Uploads are branches (`claude/...` from a cloud session,
   `upload/...` otherwise), never pull requests. Its README says the rest.
 - **The hub's manifest is `hubs/<hub>/content/audio.json`**, committed here with the text. Each recording has a key
-  (`<lecture>-full`, `-plain`, `-hy`, `guide`, `timmy-time`), its file on the site named by its content's hash
+  (`<lecture>-full`, `-plain`, `-hy`, `guide`, `timmy-time`; on a hub with `"recBy": "section"`, `<section>-plain`:
+  `tools/audio/texts.mjs`), its file on the site named by its content's hash
   (`<key>.<10 hex>`), its size and length, and `h`, which text it was spoken from (`tools/narrate.py`'s `text_hash`).
   `tools/audio/site.mjs` says where the site is and how the build reads it.
 - **The build offers what still matches.** `node tools/hub-next/build.mjs` writes `notes.json`'s `rec` (key to file) and
@@ -58,6 +59,10 @@ for audio"; [the sustainability task](../tasks/2026-11-22-sustainable-for-years.
 **Taking one off:** `node tools/audio/push.mjs <hub> --drop <key>` takes it out of the manifest; the file leaves the site
 two weeks after that merges. **Archiving a hub:** `"audio": "off"` in its `core.json`
 ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md)); its folder leaves the site that night.
+
+**On the boards hub's branch:** until it launches, Publish reads the hub's `core.json` and `audio.json` from `claude/boards-hub`,
+and a hub whose `core.json` there still says `"audio": "off"` loses its folder. So the pull request that takes the switch out
+merges first, then the recordings go up.
 
 ## A hub's video
 

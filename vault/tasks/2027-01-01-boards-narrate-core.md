@@ -1,11 +1,11 @@
 ---
 type: task
-status: blocked
+status: in-progress
 hub: boards
 created: 2027-01-01
 requested-by: Sam
 due:
-waiting-on: the boards notes settling (the open source checks in the boards audit's launch list)
+waiting-on:
 agent:
 pr:
 ---
@@ -53,17 +53,17 @@ the notes settle), Sam said: "Yes add it to the to do".
 
 ## Done when
 
-- [ ] The tools know a section's recording: a key per section (`<unit>-<section>-plain` fits `KEY` in `tools/audio/site.mjs`)
+- [x] The tools know a section's recording: a key per section (`<unit>-<section>-plain` fits `KEY` in `tools/audio/site.mjs`)
       in `tools/narrate.py`, `tools/audio/push.mjs`, `tools/hub-next/build.mjs` (`notes.json`'s `rec`) and
       `tools/ci/smoke.js`'s stale check, each hashed on that section's own HTML. Other hubs still record a whole lecture.
-- [ ] `hubs/boards/pages.js` gives Listen the open section's recording when there is one, and Follow along highlights it; the
+- [x] `hubs/boards/pages.js` gives Listen the open section's recording when there is one, and Follow along highlights it; the
       device's voice still reads Deep dive and any section without one.
-- [ ] `"audio": "off"` comes out of what `tools/build-boards.js` writes, and its build keeps `content/audio.json` and `rec`.
+- [x] `"audio": "off"` comes out of what `tools/build-boards.js` writes, and its build keeps `content/audio.json` and `rec`.
       (The audio site's Publish removes the hub's narration while the switch is there.)
-- [ ] A sample from a few units checked with `--text` and by ear for hard words (drug names, organisms, abbreviations) and
+- [x] A sample from a few units checked with `--text` and by ear for hard words (drug names, organisms, abbreviations) and
       added to `tools/podcast/lexicon.json`, before the full run.
 - [ ] The notes' source checks are closed, then all 216 are recorded and published, and the audio site stays under 750 MB.
-- [ ] The boards how-to for editing notes says to record the section again in the same PR.
+- [x] The boards how-to for editing notes says to record the section again in the same PR.
 - [ ] The About page says the INBDE Hub's Core notes are narrated.
 - [ ] CI passes (`node tools/ci/syntax.js`, `node tools/ci/vault.js`, `node tools/ci/smoke.js`, `node tools/audio/check.mjs`)
 - [ ] Vault written back (the boards hub note, this note's Outcome)
@@ -71,5 +71,9 @@ the notes settle), Sam said: "Yes add it to the to do".
 ## Log
 
 - 2027-01-01: written, with the sizes measured. Nothing recorded or built.
+- 2027-01-01: started the same day (Sam: "The notes should be done. Lets go ahead and start narration", then "just leave out
+  deep dive right now" and "Do an extra pass to make sure words are pronounced correctly"). The tools, the page and the
+  pronunciation pass are in the first pull request; recordings can only go up once it has merged, because Publish drops the
+  hub's folder while the branch's `core.json` says `"audio": "off"`. The second carries `content/audio.json`.
 
 ## Outcome
