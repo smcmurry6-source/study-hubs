@@ -17,7 +17,7 @@ import produce as pp
 
 SR = pp.SR
 BEAT = 60 / 108
-LEAD = 1.25                      # the guest alone at the microphone, before he speaks
+LEAD = 2.2                       # asleep, before he mumbles
 GAP = 0.26                       # between two captions of a shot
 AFTER = 0.27                     # the least quiet between a shot's last word and the cut
 IN = {"title": 0.62, "answer": 0.5, "checks": 0.3, "close": 0.5}   # from a cut to its first word

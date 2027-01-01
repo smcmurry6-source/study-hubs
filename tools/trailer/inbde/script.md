@@ -9,22 +9,28 @@ before the next line.
 Every claim here comes from a page or from the bank itself. inbde/story.mjs counts them again on every run and stops when a
 spoken number is no longer true. Where each one is backed: inbde/README.md.
 Never say or suggest that a person checked the questions, and don't bring up that none has (Sam, 2027-01-01).
-Lore (tools/podcast/LORE.md): this isn't an episode, and he says so.
+Lore (tools/podcast/LORE.md): not an episode. The opening is Sam's (2027-01-01): asleep in his chair after a long New Year's Eve, then back to it.
 -->
 
-## 1. guest
+## 1. asleep
 
-This isn't Timmy Time, but I do have a guest.
+Four... three... two...
 
-So. Where do you come from?
+[pause 1.2]
 
-[pause 0.9]
+Happy New Year!
 
-It's shy. I'll explain.
+Oh. We did that already.
+
+[pause 0.4]
+
+Okay. New year. Time to get back to it.
 
 ## 2. title
 
-In the I N B D E Hub, every question shows its work.
+And we're starting with something new. The I N B D E Hub, where every question shows its work.
+
+Take this one.
 
 ## 3. balance
 
@@ -56,7 +62,7 @@ No recalled exam questions. No prep company's questions.
 
 Separate AI reviewers try to break it.
 
-The audit sent our guest back three times: too easy to guess.
+The audit sent this one back three times: too easy to guess.
 
 It was rewritten until it passed.
 
@@ -84,8 +90,6 @@ And Crown Harbor: a whole game, with the same questions.
 
 ## 12. close
 
-Thanks for coming in.
+It's open now.
 
-It's open for as long as you need it.
-
-I'm Timmy. Brush, floss, and check your sources.
+I'm Timmy. Happy New Year. Brush, floss, and check your sources.
