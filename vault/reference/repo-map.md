@@ -131,6 +131,7 @@ tags: [map]
   `content/core.json`'s `podcast`. Like narration, the episode must not drift from the notes: fix both in the same PR.
 - `tools/audio/` — the audio site (since 2026-12-01): every hub's recordings are on the Pages site of a second repo,
   `smcmurry6-source/study-hubs-audio`, whose `audio` branch is always one commit ([publish-recordings](../how-to/publish-recordings.md)).
+  `texts.mjs` (what each recording is spoken from: a lecture's levels, or each section's where `core.json` says `"recBy": "section"`),
   `site.mjs` (its address, and `recordings()`: what the build offers the page), `push.mjs` (publishes a hub's new
   recordings and writes its `content/audio.json`, the manifest that is committed), `check.mjs` (CI: every file a manifest
   names is on the site).

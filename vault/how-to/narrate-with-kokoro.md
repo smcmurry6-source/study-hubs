@@ -42,6 +42,30 @@ python3 tools/narrate.py occlusion --lec nccl --force
 `--text` prints what it would say (check a new hub's hard words with it first), `--level full|plain|hy` picks one level,
 `--jobs 4` runs lectures in parallel, and without `--force` it skips files that exist.
 
+**A hub recorded a section at a time** (`core.json`'s `"recBy": "section"`, since 2027-01-01: the boards hub, whose pages show
+one section of a unit) has one recording per section, `<section id>-<level>`, and one for each unit's High-yield box,
+`<unit>-high-yield-<level>`. `tools/audio/texts.mjs` lists what every recording is spoken from, for `narrate.py`, `push.mjs`, the
+build and the smoke test. `--lec anes-max-doses` is one section, `--lec anes` the whole unit:
+
+```bash
+python3 tools/narrate.py boards --level plain --lec anes-max-doses --force
+```
+
+**Getting words said right** (Sam, 2027-01-01: "Do an extra pass to make sure words are pronounced correctly"):
+
+- `say()` in `tools/narrate.py` turns written forms into spoken ones: fractions and formulas ("over", "times"), ratios ("1 to
+  100,000"), units, blood pressures, Roman numerals ("Class two", "cranial nerve seven"), slashes, hyphen-numbers ("MMP 8").
+  The page's own words still show in Follow along.
+- `heteronyms()` there settles words said two ways: espeak takes most for nouns, so "use the AED" and "record the depth" were
+  said as nouns. A verb is passed on with its last letter a capital (`usE`), which the lexicon's `_exact` gives its sound.
+- `tools/podcast/lexicon.json`: a word to its phonemes, case ignored, its `'s` form made by itself. `_letters` are acronyms
+  read letter by letter (INR, CEJ); `_exact` are ones said some other way, matched with their capitals (IgA, CoA, NSAIDs).
+- **To check a hub's words:** print them with `--text`, get Kokoro's phonemes for each distinct word (`to_phonemes` in
+  `tools/podcast/render_podcast.py`), and compare them with misaki's American dictionaries and CMUdict (pip packages `misaki` and
+  `cmudict`; don't add them here). Read through the words neither has. Then transcribe the recordings with Whisper
+  (`faster-whisper`, `small.en`) and compare with the script: a word it hears as another word is worth a listen, and one
+  it only spells its own way ("mepivacane") is fine.
+
 **High yield** (the third reading level, since 2026-11-12) is built into `hubs/<hub>/content/notes.json` (`hy`) by the
 content build, so record it after that build and run the build again after recording:
 

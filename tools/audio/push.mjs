@@ -27,7 +27,7 @@ import { tmpdir } from "node:os";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { AUDIO_REPO, AUDIO_SITE, KEY, textHash } from "./site.mjs";
-import { guideSpoken } from "../hub-next/guide.mjs";
+import { spokenTexts } from "./texts.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
@@ -61,9 +61,7 @@ if (has("--drop")) {
 if (core.audio === "off") die(`${hub}: core.json says "audio": "off" (archived, or a live hub with no recordings yet): an archived hub's recordings come off the site; for a live one, take the switch out first`);
 
 /* ---------- 1. what was recorded here ---------- */
-const texts = {};
-for (const level of ["full", "plain", "hy"]) for (const [lec, html] of Object.entries(notes[level] || {})) texts[`${lec}-${level}`] = html;
-if ((study.guide || []).length) texts.guide = guideSpoken(core.lectures, study.guide);
+const texts = spokenTexts(core, notes, study);
 const only = opt("--only") ? new Set(opt("--only").split(",")) : null;
 if (!existsSync(LOCAL)) die(`${hub}: nothing recorded (no hubs/${hub}/audio/; tools/narrate.py writes there)`);
 const found = readdirSync(LOCAL).filter((f) => f.endsWith(".mp3")).map((f) => f.slice(0, -4)).filter((k) => KEY.test(k) && (!only || only.has(k))).sort();
@@ -111,7 +109,7 @@ try {
   for (const u of up) { copyFileSync(u.mp3, join(to, u.entry.file + ".mp3")); if (u.wf) copyFileSync(u.wf, join(to, u.entry.file + ".words.json")); }
   g(["add", "-A"]);
   const who = ["-c", `user.name=${tryRun("git", ["-C", ROOT, "config", "user.name"]) || "study hubs"}`, "-c", `user.email=${tryRun("git", ["-C", ROOT, "config", "user.email"]) || "noreply@github.com"}`];
-  g([...who, "commit", "-q", "-m", `${hub}: ${up.map((u) => u.key).join(", ")}`]);
+  g([...who, "commit", "-q", "-m", up.length > 12 ? `${hub}: ${up.length} recordings` : `${hub}: ${up.map((u) => u.key).join(", ")}`]);
   if (!has("--dry")) {
     g(["-c", "push.negotiate=true", "push", "-q", "origin", `HEAD:refs/heads/${branch}`], { stdio: ["ignore", "inherit", "pipe"] });
     console.log(`pushed ${branch} to ${AUDIO_REPO}`);
