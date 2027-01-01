@@ -24,7 +24,7 @@ async function one(b, id) {
     if (/game\/pocket\.js$/.test(u.pathname)) { const s = fs.readFileSync(f, 'utf8'), t = s.replace(/(more: ?150, ?x: ?0 ?\}; ?T\.x ?= ?)-52/, '$1-2000'); if (t === s) throw new Error('postcard() in world/burrow.js has changed'); return r.fulfill({ contentType: 'text/javascript', body: t }); } return r.fulfill({ path: f });
   });
   const p = await ctx.newPage(); await p.clock.install(); p.on('pageerror', e => { console.error(id, e.message); process.exitCode = 1; });
-  await p.addInitScript(() => { window.DP_WHEN = { day: '2026-10-20', hour: 21 }; let m; Object.defineProperty(window, 'BoardsPocket', { get: () => m && ((r, e, u) => window.game = m(r, e, u)), set: f => { m = f; } }); });
+  await p.addInitScript(() => { window.DP_WHEN = { day: '2026-10-20', hour: 21 }; localStorage.setItem('boards-pocket-tips', '0'); let m; Object.defineProperty(window, 'BoardsPocket', { get: () => m && ((r, e, u) => window.game = m(r, e, u)), set: f => { m = f; } }); });
   await p.goto('http://127.0.0.1/hubs/boards/#harbor/play'); await p.waitForSelector('#dp-new', { state: 'attached', timeout: 60000 }); await p.addStyleTag({ content: '.dp-game>*:not(#dp-view),.dpl,.hx-toast{visibility:hidden!important}' });
   await p.evaluate(async id => { const g = window.game, W = g.world; await g.fetched(id); W.go(id); W.well(3, 0); W.scene('fight'); W.reset(); W.postcard(true); }, id); await p.waitForTimeout(4000);
   const GERM = { gumwood: 'trep', enamel: 'mutans', canals: 'wisp', bridgeworks: 'screw', papilla: 'candida', echo: 'echo', redline: 'platelets', fair: 'toffee' }, FOLK = { gumwood: 'gum', enamel: 'sno', canals: 'can', bridgeworks: 'bri', papilla: 'pap', echo: 'cav', redline: 'red', fair: 'fai' };

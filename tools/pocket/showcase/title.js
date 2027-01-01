@@ -29,6 +29,7 @@ async function shoot() {
     await p.addInitScript(()=>{
       localStorage.setItem('sh_pref_celebrate','off');
       localStorage.setItem('sh_pref_pet','off');
+      localStorage.setItem('boards-pocket-tips','0');
     });
     await p.goto('http://127.0.0.1/hubs/boards/#harbor/play');
     await p.waitForSelector('#dp-shade[data-region=gumwood]',{state:'attached',timeout:60000});
