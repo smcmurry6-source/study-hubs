@@ -85,7 +85,7 @@
   /* ---------- view fades: modes, tabs, lectures ---------- */
   var NAV_ATTRS = ["data-mode", "data-sub", "data-lec", "data-go", "data-qs", "data-view"];
   var NAV_SEL = NAV_ATTRS.map(function(a){ return "[" + a + "]"; }).join(", ") + ', [role="tab"]';
-  var NAV_SKIP = ".qcard, #shstat-root, .gm-stage, [data-overlay], .sh-mk, .sh-ru";
+  var NAV_SKIP = ".qcard, #shstat-root, .gm-stage, [data-overlay], .sh-mk, .sh-ru, .dp-game";   /* .dp-game: Crown Harbor moves its own (BUG-223) */
   var nav = null;
   function navClick(e){
     var b = e.target && e.target.closest ? e.target.closest(NAV_SEL) : null;

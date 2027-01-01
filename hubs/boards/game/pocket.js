@@ -4113,10 +4113,15 @@ if(closed)return;closed=true;sync.close();document.removeEventListener('keydown'
 if(trip)trip.drop();page.close();sound.close();if(W)W.close();
 }
 function stuck(text){
-n=S=null;if(trip)trip=trip.drop();if(W)W.close();sound.song(null);sound.air(null);url.loader?.drop();const l=$('load')||document.createElement('div');l.id='dp-load';l.innerHTML='<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>';l.querySelector('p').id='dp-error';l.querySelector('button').setAttribute('aria-describedby','dp-error');
+n=S=null;if(trip)trip=trip.drop();if(W)W.close();sound.song(null);sound.air(null);url.loader?.drop();const l=$('load')||document.createElement('div');l.id='dp-load';l.innerHTML='<div><p></p><button type="button" class="dp-go" data-back>Back to the hub</button></div>';l.querySelector('p').id='dp-error';l.querySelector('button').setAttribute('aria-describedby','dp-error');
 l.querySelector('p').textContent=save.saved?text:'The game stopped and this device couldn’t save your progress.';
 for(const child of page.el.children)if(child!==l&&child!==$('storage'))child.inert=true;page.el.append(l);setPhase('stuck');l.querySelector('button').focus();
 }
+{let tries=0,idle=0;const moved=()=>{tries=idle=0;},tried=()=>{tries++;},m=new MutationObserver(r=>{if(r.some(x=>x.target!==page.el&&x.target.id!=='dp-shade'))moved();});m.observe(page.el,{childList:true,subtree:true,characterData:true});
+page.el.addEventListener('pointerdown',tried,true);page.el.addEventListener('keydown',tried,true);let was=phase;
+const t=setInterval(()=>{if(closed){clearInterval(t);m.disconnect();return;}if(phase!==was||document.hidden||phase==='stuck'){was=phase;moved();return;}
+if(tries<3)return;if(page.all('button:not(:disabled)').some(b=>b.getClientRects().length&&!b.closest('[inert],#dp-tools'))){moved();return;}
+if(++idle>=15){console.error('Crown Harbor stopped in ' + phase);stuck('Crown Harbor stopped here. Your answers and money are saved. Open it again to carry on.');}},1000);}
 const titles=engine.loadScript(url('open.js'));titles.catch(()=>{});
 (async()=>{
 const step=k=>url.loader?.step(k);step('code');

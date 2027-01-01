@@ -681,6 +681,12 @@ html.hx-fz-open, html.hx-fz-open body { overflow: hidden; }
 .hx-figzoom .anima .iso-plate { overflow-x: auto; overscroll-behavior-x: contain; }
 .hx-figzoom .anima .am-svg { width: var(--fz-w, 100%) !important; max-width: none !important; }
 .hx-figzoom .anima .hx-fz-btn { display: none; }
+.hx-photo { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; }
+.hx-photo::backdrop { background: var(--ground); }
+.hx-photo .hx-fz-body { display: flex; overflow: auto; padding: 0; background: #000; }
+.hx-photo .hx-fz-body:focus-visible { outline: 2px solid var(--hub); outline-offset: -2px; }
+.hx-photo img { flex: none; display: block; height: auto; margin: auto; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+.hx-photo.is-in img { cursor: zoom-out; }
 .hx-fz-tip { margin: 0 0 10px; color: var(--muted); font-size: var(--fs-meta); }
 @media (orientation: landscape) { .hx-fz-tip { display: none; } }
 /* High yield, the third reading level (tools/hub-next/high-yield.mjs writes its HTML): each predicted topic a numbered

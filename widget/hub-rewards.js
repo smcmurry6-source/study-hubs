@@ -646,14 +646,15 @@
     return '<a class="today-plan" href="#questions/drill">' + icon(set && set.day === day(0) && set.done ? "check" : "drill", 22) +
       "<b>Today's " + fmt(plan.daily) + "</b><span>" + label + "</span></a>";
   }
-  /* today's [answers, right], without the sections of an exam still under way: their scores wait until it ends */
+  /* today's [answers, right, sections held], without the sections of an exam still under way: their scores wait until it
+     ends, and so do today's XP and crowns, which a right answer pays more of */
   function rightToday(t){
-    var n = t.n, r = t.r || 0, d = day(0), all = STATE.exams || {};
+    var n = t.n, r = t.r || 0, h = 0, d = day(0), all = STATE.exams || {};
     Object.keys(all).forEach(function(k){
       var x = all[k]; if (!x || x.end || !Array.isArray(x.done) || !Array.isArray(x.secs) || x.done.length >= x.secs.length) return;
-      x.done.forEach(function(m){ if (m.held && m.held[0] === d) { n -= m.held[1]; r -= m.held[2]; } });
+      x.done.forEach(function(m){ if (m.held && m.held[0] === d) { n -= m.held[1]; r -= m.held[2]; h++; } });
     });
-    return [Math.max(0, n), Math.max(0, r)];
+    return [Math.max(0, n), Math.max(0, r), h];
   }
   function todayPanel(){
     var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null, rt = rightToday(t);
@@ -666,13 +667,13 @@
       '<div class="big-ring"><div class="teeth-wrap">' + teethRing(dn, g) + '<p class="ring-num"><b class="num">' + fmt(dn) + '</b><span>of ' + g + '</span><span class="sr">' + (t.k ? " questions and flashcards today" : " questions today") + '</span></p></div><p class="ring-cap">' + esc(cap) + "</p></div>" +
       planLink() + '<ul class="today-stats">' +
         '<li class="ts-flame">' + flame(n, "ts-art") + '<span><b class="num">' + (n ? pl(n, "day") : "Not yet") + "</b><small>Streak</small></span></li>" +
-        '<li class="ts-xp">' + artSvg(A.xp, "0 0 24 24", "ts-art", "") + '<span><b class="num">+' + fmt(t.xp) + "</b><small>XP today</small></span></li>" +
+        '<li class="ts-xp">' + artSvg(A.xp, "0 0 24 24", "ts-art", "") + '<span><b class="num">' + (rt[2] ? "Held" : "+" + fmt(t.xp)) + "</b><small>" + (rt[2] ? "XP, until the exam ends" : "XP today") + "</small></span></li>" +
         '<li class="ts-right">' + icon("check", 26) + '<span><b class="num">' + fmt(rt[1]) + " of " + fmt(rt[0]) + "</b><small>Right today</small></span></li>" +
         (t.k ? '<li class="ts-cards">' + icon("cards", 26) + '<span><b class="num">' + fmt(t.k) + "</b><small>" + (t.k === 1 ? "Flashcard" : "Flashcards") + " today</small></span></li>" : "") +
         /* the Shiny Gold Crowns you have (Sam, 2026-11-17), from the page's bootstrap, the shop's replies and every paying
            reply (migration_v68), and what this page saw you earn today: a tap opens the shop */
         (w ? '<li class="ts-crowns"><a href="#more/shop"' + (w.earned ? ' title="' + fmt(w.earned) + ' Shiny Gold Crowns earned in all"' : "") + ">" + HX.shopCoin(30) + '<span><b class="num">' + fmt(w.balance) + "</b><small>" + (w.balance === 1 ? "Gold crown" : "Gold crowns") + '<span class="sr"> to spend in Timmy’s shop</span></small>' +
-          (t.c > 0 ? '<small class="ts-plus">+' + fmt(t.c) + " today</small>" : "") + "</span></a></li>" : "") +
+          (t.c > 0 && !rt[2] ? '<small class="ts-plus">+' + fmt(t.c) + " today</small>" : "") + "</span></a></li>" : "") +
       "</ul>" + weekRow() +
       (hp !== null ? '<p class="today-pet">' + icon("tooth", 18) + "<span>Timmy has <b class=\"num\">" + hp + " HP</b></span></p>" : "") + "</div>";
   }

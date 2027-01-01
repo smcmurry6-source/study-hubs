@@ -6,7 +6,7 @@
 //   3. the bank changes: the section, the exam, Today's set, the case and the saved night all go on without what was retired, and the new ones turn up
 //   4. the service worker: a changed bank shows on the second load, and the hub still opens with no connection
 // Desktop and phone, on the repo's own files behind the CI guard: nothing reaches the live site.
-//   node tools/ci/boards-paths.js [--only papers|change|cache] [--shots <folder>]
+//   node tools/ci/boards-paths.js [--only papers|change|cache|stuck] [--shots <folder>]
 'use strict';
 const assert = require('node:assert/strict'), fs = require('node:fs'), http = require('node:http'), path = require('node:path');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
@@ -103,6 +103,13 @@ async function change(browser, name, view) {
     for (const id of paper[0].slice(0, 3)) await p.click(`[data-qid="${id}"] [data-mock-pick="${Q.get(id).answer}"]`);
     assert.equal(await p.locator('#qlist .verdict,#qlist .is-right,#qlist .is-wrong').count(), 0, 'no answer shows in a timed section'); assert.equal(events.length, 0);
 
+    /* a photo opens large, over the page, and its keys stay off the questions behind it */
+    const seen1 = core.cases.find(c => (c.stim || []).some(k => k.startsWith('img-')) && !c.items.some(id => paper.flat().includes(id)));
+    await go('questions/cases/' + seen1.id); await p.click('.cs .bimg img'); await p.waitForSelector('dialog.hx-photo[open] img');
+    const wide = () => p.evaluate(() => { const r = document.querySelector('.hx-photo img').getBoundingClientRect(); return [r.width, r.height]; }), whole = await wide(); assert(whole[0] <= view.viewport.width + 1 && whole[1] <= view.viewport.height, 'the whole photo fits'); await shot('photo');
+    await p.click('.hx-photo img'); assert((await wide())[0] > whole[0] * 2, 'a tap zooms in'); await p.keyboard.press('1'); await p.keyboard.press('Escape'); await p.waitForSelector('.hx-photo', { state: 'detached' });
+    assert.equal(await p.evaluate(() => document.activeElement.matches('[data-photo]')), true, 'focus goes back to Enlarge'); assert.equal(await p.locator('.cs .ch[aria-checked="true"],.cs .ch.is-on').count(), 0, 'a key pressed over a photo picks nothing');
+
     /* 2. study. Today's set starts with what's due; an answer is recorded once, with its choice, and shows its sources */
     await go('questions/drill'); await p.waitForSelector('#qlist [data-qid]'); const set = await drill();
     assert(set.items.length && set.items.every(i => Q.has(i.id)) && set.items.some(i => i.why === 'due' || i.why === 'missed'), 'Today’s set has reviews'); assert(set.items.every(i => !srs[i.id] || srs[i.id].due <= day(0)), 'nothing comes back before it is due');
@@ -138,6 +145,7 @@ async function change(browser, name, view) {
     for (const id of left.slice(3)) await p.locator(`[data-qid="${id}"] [data-mock-pick="${Q.get(id).answer}"]`).click();
     await p.locator('.mock-foot [data-submit]').click(); await p.waitForSelector('.mk-exam-sec.is-next'); assert.deepEqual(events.map(e => e.qid), left, 'each answer recorded once');
     await p.waitForTimeout(300); assert.equal(await p.evaluate(() => /\d in a row/i.test(document.body.innerText) || !!document.querySelector('#sh-flame')), false, 'a cheer gives the section’s score away before the last section'); assert.match(await p.locator('.ts-right').first().textContent(), /^[0-5] of 5Right/, '“Right today” gives the section’s score away'); await shot('between-sections');
+    assert.match(await p.locator('.ts-xp').first().textContent(), /Held/, 'today’s XP gives the section’s score away before the last section');
     assert.deepEqual(await p.evaluate(() => window.finished), [['s1', left.length, left.length]], 'the section’s score counts a question that is gone');
     await p.click('.mk-exam [data-mkx="start"]'); await p.waitForSelector('[data-mock-pick]'); const next = paper[1].filter(id => !gone.includes(id)); assert.deepEqual(await p.locator('[data-ctx="mock"]').evaluateAll(l => l.map(c => c.dataset.qid)), next, 'and so does the next section'); await fits('a case section');
     await p.locator('.mock-foot [data-submit]').click(); await p.locator('.mock-foot [data-submit]').click(); await p.waitForSelector('.mk-exam-score'); assert.match(await p.locator('.mk-exam-score').innerText(), new RegExp(`${left.length} of ${left.length + next.length} questions right`)); assert(parseInt(await p.locator('.ts-right').first().textContent(), 10) >= left.length, 'and counts it once the exam is over'); await shot('exam-score');
@@ -153,6 +161,17 @@ async function change(browser, name, view) {
     const s = await state(); assert(gone.filter(id => seen[id]).every(id => s.seen[id].n === seen[id].n), 'what was answered before it was retired is kept'); assert.deepEqual(errors, []);
     console.log(`✓ ${name}: the report's own papers in the page, and a changed bank in study, a case, a timed exam, Today's set and Crown Harbor`);
   } catch (e) { await shot('failed'); if (errors.length) console.error(errors); throw e; } finally { await ctx.close(); site.close(); }
+}
+
+/* Crown Harbor with every button gone, whatever the cause: three clicks that change nothing bring a way out (BUG-224) */
+async function stuck(browser) {
+  const site = await serve(), { ctx, p } = await open(browser, { viewport: { width: 390, height: 844 } });
+  try {
+    await p.goto(site.url + '#harbor/play'); await p.waitForSelector('#dp-new'); await p.waitForTimeout(800);
+    await p.addStyleTag({ content: '.dp-game button:not(#dp-tools *,#dp-load *){display:none!important}' }); for (let i = 0; i < 4; i++) await p.mouse.click(200, 320 + i * 20);
+    await p.waitForSelector('#dp-load [data-back]', { timeout: 45000 }); assert.match(await p.locator('#dp-load').innerText(), /money are saved/); await p.click('#dp-load [data-back]'); await p.waitForSelector('.dp-game', { state: 'detached' });
+    console.log('✓ a game that stops answering says so and lets go');
+  } finally { await ctx.close(); site.close(); }
 }
 
 async function cache(browser) {
@@ -175,6 +194,7 @@ async function cache(browser) {
   if (!only || only === 'papers') jobs.push(papers(browser, 'full'), papers(browser, 'mini'));
   if (!only || only === 'change') jobs.push(change(browser, 'desktop', { viewport: { width: 1280, height: 900 } }), change(browser, 'phone', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }));
   if (!only || only === 'cache') jobs.push(cache(browser));
+  if (!only || only === 'stuck') jobs.push(stuck(browser));
   const done = await Promise.allSettled(jobs); await browser.close();
   done.filter(d => d.status === 'rejected').forEach(d => { console.error(d.reason); process.exitCode = 1; });
 })().catch(e => { console.error(e); process.exitCode = 1; });
