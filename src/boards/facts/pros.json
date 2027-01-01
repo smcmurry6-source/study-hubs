@@ -10739,6 +10739,126 @@
    ],
    "topic": "home-care-limited-dexterity",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "OCC-30",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "ovd-evaluation",
+   "claim": "When the bite is raised to restore worn teeth, a trial of the new height works best with fixed provisional restorations. A removable appliance makes chewing and speech harder and looks worse. A trial has not been proved to change the result, but it helps the dentist manage expectations and the order of treatment.",
+   "conditions": "A 2025 systematic review (one trial) and a 2012 review, read as abstracts. Patients with TMD are the exception: a removable appliance comes first. Do not key that a trial phase is required.",
+   "cites": [
+    {
+     "src": "ovd-evaluation-2025",
+     "loc": "Abstract",
+     "quote": "removable devices tended to cause chewing difficulties, unclear speech, and esthetic discomfort"
+    },
+    {
+     "src": "ovd-evaluation-2025",
+     "loc": "Abstract",
+     "quote": "there is lack of evidence that an evaluation period improves clinical and patient-reported outcomes"
+    },
+    {
+     "src": "ovd-increase-review-2012",
+     "loc": "Abstract",
+     "quote": "should be achieved with fixed restorations rather than a removable appliance, due to the predictable patient adaptation"
+    },
+    {
+     "src": "ovd-increase-review-2012",
+     "loc": "Abstract",
+     "quote": "The exception to this is for patients with TMD"
+    }
+   ],
+   "units": [
+    "pros"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "FXP-13",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "resin-bonded-abutment",
+   "claim": "A resin-bonded bridge holds on by its bond to enamel. An abutment with a large filling or a lot of exposed dentin gives a weaker bond, so choose another abutment or another kind of replacement.",
+   "conditions": "A 2025 case-based review. A small old filling with plenty of sound enamel around it did not rule the bridge out in its second case.",
+   "cites": [
+    {
+     "src": "rbb-cantilever-2025",
+     "loc": "Exclusion of Contraindications",
+     "quote": "abutment teeth with large restorations or significant dentin exposure offer reduced bonding potential"
+    }
+   ],
+   "units": [
+    "pros"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "CDN-45",
+   "status": "verified",
+   "risk": "low",
+   "topic": "gagging-training-base",
+   "claim": "A patient who gags on a denture can get used to it in steps. In one case the patient wore plain training bases for a week before the final dentures were finished, taking them out to eat and sleep.",
+   "conditions": "One case report. First check that the back border and thickness are right, because a poor fit can cause gagging (CDN-5).",
+   "cites": [
+    {
+     "src": "gagging-edentulous-2022",
+     "loc": "Discussion",
+     "quote": "The patient was given a training denture bases plate for a week before giving the final prosthesis to achieve better acceptance"
+    }
+   ],
+   "units": [
+    "pros"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "CDN-46",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "denture-resin-allergy",
+   "claim": "Soreness and burning under a new acrylic denture can be an allergy to leftover monomer. Poor fit and poor hygiene cause the same complaints and are more easily checked. Patch testing finds the delayed type of allergy.",
+   "conditions": "A 2015 review. Self-cured resin leaves more monomer than heat-cured.",
+   "cites": [
+    {
+     "src": "denture-resin-allergy-2015",
+     "loc": "Introduction",
+     "quote": "mouth soreness and burning sensation"
+    },
+    {
+     "src": "denture-resin-allergy-2015",
+     "loc": "The harmful effects",
+     "quote": "patch testing has proven to be a reliable and easy way to detect these potential reactions"
+    }
+   ],
+   "units": [
+    "pros"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "CDN-47",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "immediate-denture-sequence",
+   "claim": "For a conventional immediate denture the back teeth come out first and their sites heal while the front teeth stay. The front teeth come out on the day the denture goes in, so the patient is never without front teeth.",
+   "conditions": "A 2020 case report with a review. It needs at least two extraction visits, and a reline later as the ridge shrinks (CDN-26).",
+   "cites": [
+    {
+     "src": "immediate-denture-2020",
+     "loc": "Discussion",
+     "quote": "one to extract the posterior teeth and the other to extract the anterior teeth"
+    },
+    {
+     "src": "immediate-denture-2020",
+     "loc": "Discussion",
+     "quote": "deliver a satisfactory complete denture immediately after extraction of teeth"
+    }
+   ],
+   "units": [
+    "pros"
+   ],
+   "recorded": "2027-01-01"
   }
  ]
 }

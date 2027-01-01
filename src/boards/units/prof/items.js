@@ -3873,6 +3873,67 @@ const items = [
     sec: "prof-practice",
     added: "2026-12-31",
     checked: { on: '2026-12-31', by: 'verify', round: 1 } },
+  // Launch gaps (2027-01-01): one question for each plain decision on the topic map that had none.
+  { id: "b-prof-0275", lec: "prof", type: "mcq", phase: "prof",
+    stem: "An adult patient breaks out in hives and struggles to breathe. Two assistants, Maria and Dan, are in the room. Which order from the dentist is best?",
+    choices: ["\"Somebody get the epinephrine, 0.3 milligrams!\"","\"Maria, epinephrine, 0.3 milligrams. Say it back.\"","\"Maria, get me the epinephrine right now!\"","\"Epinephrine, 0.3 milligrams. Both of you, say it back.\""],
+    answer: 1,
+    ex: "An order in an emergency needs three things: one named person, the drug and dose, and a repeat-back. Without a name, both may run for it, or neither. Without the repeat-back, a wrong dose goes unnoticed. Naming Maria but leaving out the dose is the tempting one: it sounds quick and clear, yet she has to come back and ask.",
+    why: [
+      "\"Somebody\" is no one. Each may think that the other is going.",
+      "Correct. One person, one drug and dose, and a check that it was heard right.",
+      "Maria knows that it is her job, but not how much to bring, and nothing checks what she heard.",
+      "The dose is checked, but two people share the job and the other tasks wait."
+    ],
+    cue: "Emergency order: a name, a dose, and \"say it back\"",
+    refs: ["COM-22","EM-1"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC49", fk: "FK9", cog: 2, diff: 2,
+    concept: "named-order-repeated-back", sec: "prof-communication", added: "2027-01-01", checked: null },
+  { id: "b-prof-0276", lec: "prof", type: "mcq", phase: "prof",
+    stem: "At a first visit, before anyone has touched him, a patient snaps at the dentist: \"You people love to hurt me.\" Later he says that she sounds just like the harsh dentist he had as a boy. Which term best describes his reaction to her?",
+    choices: ["Countertransference","Rationalization","Transference","Regression"],
+    answer: 2,
+    ex: "He brings feelings that belong to someone from his past and puts them on the dentist in front of him. That is transference. Countertransference is the tempting mix-up: it runs the other way, from the clinician to the patient, and it would describe her getting angry back. Naming it helps her not to take it personally. She can say that he has had a bad time, and ask what would help today.",
+    why: [
+      "This is the clinician's own reaction to a patient. Here the feelings are the patient's.",
+      "This is giving a reasonable-sounding excuse for an act. He isn't excusing anything.",
+      "Correct. Feelings about a dentist from his childhood are aimed at a new one.",
+      "This is going back to childish behavior under stress. He is angry, not childlike."
+    ],
+    cue: "Transference: patient to clinician. Countertransference: clinician to patient",
+    refs: ["BEH-20","BEH-19"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC15", fk: "FK9", cog: 2, diff: 2,
+    concept: "transference", sec: "prof-behavior", added: "2027-01-01", checked: null },
+  { id: "b-prof-0277", lec: "prof", type: "mcq", phase: "prof",
+    stem: "A dentist is asked for the records of a missing patient, last seen 3 years ago. The remains are compared with them. The charting and radiographs are known to be accurate. Which finding argues most strongly that the remains are someone else's?",
+    choices: ["Tooth 3 has a crown; the record shows a filling","Tooth 14 is gone; the record shows it present","Tooth 30 is filled; the record shows it sound","Tooth 19 is present; the record shows it extracted"],
+    answer: 3,
+    ex: "Ask of each mismatch whether the 3 years could explain it. A filling can be placed, a filling can become a crown, and a tooth can be taken out. An extracted tooth can't come back. A missing tooth looks like the biggest difference, which makes it tempting, but it is an ordinary thing to happen in 3 years.",
+    why: [
+      "A filled tooth can be crowned later by another dentist.",
+      "It could have been extracted after the last visit.",
+      "It could have been filled after the last visit.",
+      "Correct. Time can't return a tooth that was extracted."
+    ],
+    cue: "Teeth can be lost or filled with time, but never come back",
+    refs: ["REC-6"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC11", fk: "FK10", cog: 3, diff: 2,
+    concept: "record-mismatch-time-explains", sec: "prof-records", added: "2027-01-01", checked: null },
+  { id: "b-prof-0278", lec: "prof", type: "mcq", phase: "prof",
+    pbox: { patient: "Male, 29 years old; his mother is with him", cc: "\"My tooth has a hole. You numb it and fix it.\" (1 week)",
+      hx: ["Intellectual disability; lives with his parents, works at a grocery store","No guardian has been appointed by a court"],
+      findings: ["Tooth 30: moderate cavity; needs a filling","He says in his own words what the filling is for, what could go wrong, and what happens if it is left","He says that he wants it done","Mother: \"I sign everything for him.\""] },
+    stem: "Whose consent does the filling need?",
+    choices: ["His own","His mother's, as his parent","His mother's, once he agrees","A court's, before any treatment"],
+    answer: 0,
+    ex: "He is an adult, and no court has named a guardian. He understands the filling, what could go wrong and what happens without it, and he makes a clear choice, so he can consent for himself. His mother's signature with his agreement is tempting because it seems to respect both, but it treats him like a child. With his permission, she can still help him talk it over.",
+    why: [
+      "Correct. He is an adult who understands the choice and can state it.",
+      "A parent's authority ends when the child becomes an adult, unless a court gives it back.",
+      "This is how it works for a child or an adult with a guardian. He is neither.",
+      "A court is for an adult who can't decide. He can."
+    ],
+    cue: "A diagnosis doesn't remove consent: ask who has legal authority, and whether he understands",
+    refs: ["ICR-13","ICR-24"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC14", fk: "FK9", cog: 2, diff: 2,
+    concept: "adult-disability-who-consents", sec: "prof-capacity", added: "2027-01-01", checked: null },
+  // End of the launch gaps.
 ];
 
 const cases = [

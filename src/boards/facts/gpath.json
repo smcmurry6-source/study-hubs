@@ -5452,6 +5452,185 @@
    ],
    "status": "verified",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-25",
+   "status": "verified",
+   "risk": "high",
+   "topic": "immune-thrombocytopenia",
+   "claim": "In immune thrombocytopenia the immune system destroys platelets and the marrow makes too few. Only the platelet count is low. Signs include petechiae, purpura, nosebleeds and bleeding gums.",
+   "conditions": "\"Only the platelet count\" describes typical disease; blood loss can add anemia. It is diagnosed by ruling out other causes, which is the physician's job. Platelet counts and dental surgery: LIV-3.",
+   "cites": [
+    {
+     "src": "ash-itp-2026",
+     "loc": "Introduction",
+     "quote": "low platelet count because of autoimmune-mediated platelet destruction and impaired platelet production"
+    },
+    {
+     "src": "nhlbi-itp",
+     "loc": "Symptoms",
+     "quote": "Petechiae, which are small, flat red spots under the skin caused by blood leaking from blood vessels"
+    },
+    {
+     "src": "nhlbi-itp",
+     "loc": "Symptoms",
+     "quote": "Nosebleeds or bleeding from your gums"
+    }
+   ],
+   "units": [
+    "gpath",
+    "medcx"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "GBC-26",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "bleeding-pattern",
+   "claim": "Where a patient bleeds points to the cause. Bleeding in the skin and mucous membranes suggests a problem with platelets or vessels. Bleeding into joints and muscles suggests missing clotting factors.",
+   "conditions": "Patterns overlap: von Willebrand disease can look like either. Lab tests make the diagnosis.",
+   "cites": [
+    {
+     "src": "merck-excessive-bleeding",
+     "loc": "Evaluation",
+     "quote": "Bleeding from superficial sites, including skin and mucous membranes, suggests a quantitative or qualitative defect in platelets"
+    },
+    {
+     "src": "merck-excessive-bleeding",
+     "loc": "Evaluation",
+     "quote": "Bleeding into deep tissues (eg, hemarthroses, muscle hematomas, retroperitoneal hemorrhage) suggests a defect in coagulation"
+    }
+   ],
+   "units": [
+    "gpath",
+    "medcx"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "GIM-29",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "crp",
+   "claim": "C-reactive protein shows how much inflammation is in the body, not where it is or what causes it.",
+   "conditions": "A high-sensitivity CRP is a different use of the test, for heart risk.",
+   "cites": [
+    {
+     "src": "medline-crp",
+     "loc": "What do the results mean?",
+     "quote": "Your CRP test results tell you how much inflammation you have in your body, but not what's causing it or where it is."
+    }
+   ],
+   "units": [
+    "gpath",
+    "perio"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "GIM-30",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "perio-heart-evidence",
+   "claim": "The American Heart Association found that gum disease and artery disease are linked even after shared risk factors are counted, but not that one causes the other. Treating the gums lowers inflammation for a while. There was no evidence that it prevents heart disease or changes its course.",
+   "conditions": "A 2012 statement, read as its abstract. Name the AHA in a stem that turns on it.",
+   "cites": [
+    {
+     "src": "aha-perio-asvd-2012",
+     "loc": "Abstract",
+     "quote": "Observational studies to date support an association between PD and ASVD independent of known confounders. They do not, however, support a causative relationship."
+    },
+    {
+     "src": "aha-perio-asvd-2012",
+     "loc": "Abstract",
+     "quote": "there is no evidence that they prevent ASVD or modify its outcomes"
+    }
+   ],
+   "units": [
+    "gpath",
+    "perio"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "GPR-9",
+   "status": "verified",
+   "risk": "high",
+   "topic": "antiangiogenic-healing",
+   "claim": "Bevacizumab blocks the growth of new blood vessels, which a wound needs to heal. Its label says to hold it for at least 28 days before elective surgery, and for at least 28 days after major surgery and until the wound has healed. The oncologist decides about holding it.",
+   "conditions": "US label. The label does not name dental extractions or implants. Jaw bone death with these drugs: MR-4.",
+   "cites": [
+    {
+     "src": "dm-avastin",
+     "loc": "2.1, Important Administration Information",
+     "quote": "Withhold for at least 28 days prior to elective surgery."
+    },
+    {
+     "src": "dm-avastin",
+     "loc": "2.1, Important Administration Information",
+     "quote": "until at least 28 days following major surgery and until adequate wound healing"
+    }
+   ],
+   "units": [
+    "gpath",
+    "medcx"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "GGD-35",
+   "status": "verified",
+   "risk": "high",
+   "topic": "down-syndrome-heart",
+   "claim": "Almost half of babies with Down syndrome have a heart defect from birth. Whether a dental patient needs antibiotic prophylaxis depends on the defect and its repair, not on Down syndrome itself (IE-2).",
+   "conditions": "The last sentence applies IE-2. Ask the cardiologist when the family does not know the details.",
+   "cites": [
+    {
+     "src": "nichd-down-associated",
+     "loc": "Heart anomalies",
+     "quote": "Almost one half of babies with Down syndrome have congenital heart disease"
+    }
+   ],
+   "units": [
+    "gpath",
+    "medcx"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "GPR-10",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "keloid-history",
+   "claim": "Someone who has had a keloid, or whose close relatives have, may form another after any new skin wound, piercings included. Skipping the piercing is the best prevention. Keloids can also form in the mouth. Elective surgery is put off, and the surgeon should know the history before any operation.",
+   "conditions": "Dermatology patient guidance and one dental case report. Do not teach that incisions inside the mouth are safe from keloids.",
+   "cites": [
+    {
+     "src": "aad-keloid-causes",
+     "loc": "Piercing",
+     "quote": "The best way to prevent a keloid is to skip getting a piercing on any part of your ears. Piercings in other areas of your skin can also cause a keloid."
+    },
+    {
+     "src": "aad-keloid-causes",
+     "loc": "Surgery, including dental surgery",
+     "quote": "A keloid can develop on your skin or inside your mouth."
+    },
+    {
+     "src": "aad-keloid-causes",
+     "loc": "Surgery, including dental surgery",
+     "quote": "Tell your surgeon before the surgery that you or a blood relative develop keloids."
+    },
+    {
+     "src": "keloid-dental-2021",
+     "loc": "Discussion",
+     "quote": "Elective surgeries should be postponed until when compulsory."
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "recorded": "2027-01-01"
   }
  ]
 }

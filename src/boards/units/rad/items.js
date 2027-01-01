@@ -3082,6 +3082,25 @@ const items = [
       'A cyst would be a dark area around the third molar\'s crown, in the bone. The dark hollow here is inside the second molar.'],
     cue: 'Impacted third molar against the second: check the second molar\'s root before deciding which tooth comes out.',
     refs: ['RXD-45'], cc: 'CC32', fk: 'FK4', cog: 3, diff: 2, concept: 'second-molar-pressure-damage', sec: 'rad-reading' },
+  // Launch gaps (2027-01-01): one question for each plain decision on the topic map that had none.
+  { id: "b-rad-0252", lec: "rad", type: "mcq", phase: "dx",
+    pbox: { patient: "Male, 26 years old", cc: "\"I can't have that in my mouth.\" (today)",
+      hx: ["Autism; comes with his brother","Did well in the panoramic machine last year"],
+      findings: ["Gags on every sensor, even the smallest one, after coaching, practice and a numbing rinse","Gray shadows under the ridges of several back teeth on both sides","No pain or swelling"] },
+    stem: "What is the best way to look for caries between his back teeth?",
+    choices: ["Extraoral bitewings","A CBCT scan of both jaws","Eye and explorer, with no images","Another try with the same sensor next week"],
+    answer: 0,
+    ex: "Extraoral bitewings are made in the machine that he already tolerates, with nothing in his mouth. They show the contacts between back teeth, though less accurately than a sensor in the mouth, so small lesions can be missed. Going without images is tempting because it spares him, but the shadows need an answer. A CBCT scan gives more radiation and is not meant for finding caries.",
+    why: [
+      "Correct. He can hold still for it, and it answers the question.",
+      "CBCT is not supported for finding caries.",
+      "The shadows suggest caries where eyes and explorers can't reach.",
+      "Coaching, practice, a small sensor and a numbing rinse have all been tried."
+    ],
+    cue: "Can't hold any sensor: extraoral bitewings beat no images, but a sensor is still first choice",
+    refs: ["RXS-32","RXS-23"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC14", fk: "FK9", cog: 2, diff: 2,
+    concept: "extraoral-bitewing-for-gagger", sec: "rad-selection", added: "2027-01-01", checked: null },
+  // End of the launch gaps.
 ];
 
 const cases = [

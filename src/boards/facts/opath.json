@@ -13762,6 +13762,26 @@
    ],
    "topic": "referral-tracking",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "OBR-10",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "lesion-record",
+   "claim": "Record a soft tissue abnormality by type, exact size measured with a probe or ruler, color, location, surface texture and consistency. Without the first measurements, no one can tell later whether it grew.",
+   "conditions": "A dental school examination guide. The last sentence is our reasoning. A lesion that looks suspicious or lasts past two weeks needs a diagnosis, not a longer watch.",
+   "cites": [
+    {
+     "src": "toronto-soft-tissue-exam",
+     "loc": "Introduction",
+     "quote": "measure exact size with a perio probe or ruler, color, location, surface texture"
+    }
+   ],
+   "units": [
+    "opath",
+    "prof"
+   ],
+   "recorded": "2027-01-01"
   }
  ]
 }

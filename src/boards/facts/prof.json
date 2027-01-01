@@ -7205,6 +7205,74 @@
     "prof"
    ],
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "COM-22",
+   "status": "verified",
+   "risk": "high",
+   "topic": "emergency-communication",
+   "claim": "In an emergency, the leader calls out each order to one person by name, and that person repeats it back so that the leader can confirm it was heard right.",
+   "conditions": "AHRQ TeamSTEPPS. Written for health care teams in general; it applies in a dental office.",
+   "cites": [
+    {
+     "src": "teamstepps-callout",
+     "loc": "Tool: Call-Out",
+     "quote": "One important aspect of a call-out is directing the information to a specific individual by name."
+    },
+    {
+     "src": "teamstepps-checkback",
+     "loc": "Tool: Check-Back",
+     "quote": "closed-loop communication strategy used to verify and validate exchanged information"
+    }
+   ],
+   "units": [
+    "prof",
+    "medcx"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "BEH-20",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "transference",
+   "claim": "In transference, a patient turns onto the clinician feelings that were first meant for someone important in the patient's past. Countertransference runs the other way: the clinician's own reactions to the patient (BEH-19).",
+   "conditions": "The dictionary describes therapy. A dentist uses the word by analogy, and one angry visit does not prove it: a real complaint has to be heard first.",
+   "cites": [
+    {
+     "src": "apa-transference",
+     "loc": "Definition",
+     "quote": "feelings and wishes originally directed toward important individuals, such as parents"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "REC-6",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "dental-identification",
+   "claim": "When remains are compared with dental records, time explains some mismatches: a tooth taken out or a filling placed after the last record. Other mismatches cannot be explained. A tooth that the record shows as gone but the remains still have rules the match out.",
+   "conditions": "A 2021 review. A charting error has to be excluded first. The dentist gives the original records and images; a forensic odontologist makes the comparison.",
+   "cites": [
+    {
+     "src": "forensic-id-2021",
+     "loc": "Comparative identification",
+     "quote": "Examples include teeth extracted or restorations placed or enlarged"
+    },
+    {
+     "src": "forensic-id-2021",
+     "loc": "Comparative identification",
+     "quote": "if a tooth is not present on the antemortem record but is present on the postmortem record, then an exclusion should be made"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2027-01-01"
   }
  ]
 }

@@ -2656,6 +2656,41 @@
    ],
    "topic": "perio-acute",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "PT-15",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "chlorhexidine-side-effects",
+   "claim": "Chlorhexidine rinse stains teeth, fillings and the tongue, adds to calculus and can change how food tastes. Stain shows within 4 to 6 weeks and is worse where plaque is left behind. The stain does not harm the gums, and most of it polishes off.",
+   "conditions": "US label and a 2017 Cochrane review. The label sets no longest time of use. The label says the change in taste fades for most people.",
+   "cites": [
+    {
+     "src": "dm-chlorhexidine-rinse",
+     "loc": "Precautions",
+     "quote": "can cause staining of oral surfaces, such as tooth surfaces, restorations, and the dorsum of the tongue"
+    },
+    {
+     "src": "dm-chlorhexidine-rinse",
+     "loc": "Precautions",
+     "quote": "Stain will be more pronounced in patients who have heavier accumulations of unremoved plaque."
+    },
+    {
+     "src": "dm-chlorhexidine-rinse",
+     "loc": "What to expect",
+     "quote": "can affect how foods and beverages taste"
+    },
+    {
+     "src": "cochrane-chx-rinse-2017",
+     "loc": "Abstract",
+     "quote": "There was a large increase in extrinsic tooth staining in participants using chlorhexidine mouthrinse at 4 to 6 weeks."
+    }
+   ],
+   "units": [
+    "perio",
+    "pharm"
+   ],
+   "recorded": "2027-01-01"
   }
  ]
 }
