@@ -28,11 +28,22 @@ updates to the game first." **Don't start until Sam says so**, so the footage sh
 ## Context
 
 - Hub note: [boards](../hubs/boards.md). Students see "INBDE Hub".
-- **What the first trailer may say about the questions.** AI wrote them from public sources and AI reviewers checked them.
-  **No dentist, professor or other person has read them, so it can't say or suggest one has**
-  ([QB-26](../../docs/boards/bank/reports/QB-26.md)); the About page's "How it was made" has the wording students see. What can
-  be shown: every question cites its sources, a reason for every choice, the source chips under an explanation, the
-  separate reviewers and the audit. Take the counts from the bank as it is then.
+- **What the first trailer says about the questions** (Sam, 2027-01-01: "Dont say that no dentist has looked over them. Just say
+  the stuff about how they were written and the sources used to determine question balance, type, topics etc."). Leave that line
+  out, and still never say or suggest a person checked them. What it can say, each from the page linked:
+  - **Balance:** the exam's own weights, from the JCNDE's candidate guide and test specifications, steer the mix of topics, and
+    the practice exams use the exam's split ([COVERAGE](../../docs/boards/bank/COVERAGE.md)). How many questions each subject gets
+    follows Bootcamp's proportions, so don't say the official documents set that. The bank is close to the exam's mix, not equal to it
+    ([QB-26](../../docs/boards/bank/reports/QB-26.md)).
+  - **Topics:** a map of over 1,800 decisions a general dentist makes, built from the JCNDE's Foundation Knowledge document, the
+    exam's 56 clinical content areas and the ADA's Oral Health Topics ([TOPICS](../../docs/boards/bank/TOPICS.md)).
+  - **Type:** the INBDE's own formats, standalone questions and patient cases
+    ([what the exam is](../../docs/boards/research/inbde.md)).
+  - **How they were written:** original, from fact records that each name their source, with a reason for every choice. No recalled
+    exam questions and no prep company's questions ([fact records](../../src/boards/facts/README.md)).
+  - **How they were checked:** separate AI reviewers who never saw the drafting, then an audit
+    ([REVIEW](../../docs/boards/bank/REVIEW.md)).
+  Take the counts from the bank as it is then.
 - **Timmy's trailer tools:** [tools/trailer](../../tools/trailer/README.md) (the studio, the voice, the recorder, the cut). `shots.mjs`
   and `record.mjs` still point at Occlusion, whose page is gone, so the footage scripts need writing for this hub.
 - **The game's footage and score:** [tools/pocket/showcase](../../tools/pocket/showcase/README.md) draws its films and fights a frame at a
@@ -44,12 +55,13 @@ updates to the game first." **Don't start until Sam says so**, so the footage sh
 ## Done when
 
 - [ ] Sam says the game updates are in and to go ahead
-- [ ] The INBDE Hub trailer is made, its claims match QB-26 and the About page, and Sam has said yes to it
+- [ ] The INBDE Hub trailer is made, each claim matches the pages linked above, and Sam has said yes to it
 - [ ] The Crown Harbor trailer is made from the updated game, without the ending, and Sam has said yes to it
 - [ ] Vault written back (hub note, decisions, this note's Outcome)
 
 ## Log
 
 - 2027-01-01 (Claude Code): read the tools and the sources above, then Sam paused it. No script, footage or video was made.
+- 2027-01-01 (Claude Code): Sam said what the hub trailer should say about the questions (in Context).
 
 ## Outcome

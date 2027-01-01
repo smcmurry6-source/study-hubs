@@ -9,6 +9,7 @@ Calls Sam made that an agent would otherwise get wrong: what was approved, skipp
 one line each, with where it applies and where it came from. Standing rules have their own notes in
 `vault/rules/` (listed in [home](home.md)); a call that becomes a rule moves there.
 
+- 2027-01-01. **The INBDE Hub trailer doesn't bring up that no dentist has read the questions.** Sam: "Just say the stuff about how they were written and the sources used to determine question balance, type, topics etc." (chat). It still never says or suggests a person did, and the About page keeps its line. [The task](tasks/2027-01-01-inbde-trailers.md), paused until Sam's next game updates.
 - 2027-01-01. **The INBDE Hub stays up indefinitely.** Sam: "Just leave up the INBDE indefinitely for right now" (chat). This replaces "through October 2028" (2026-12-05).
 - 2027-01-01. **The handover's other questions.** A new keeper may see all the data: "If there's ever a new keeper, they can see all the data". Who would take over and what happens to the class's data after graduation stay open ("Don't worry about it right now"), and so does who pays for Timmy after Sam (chat). Don't ask again until there is a keeper: [hand over the site](how-to/hand-over-the-site.md).
 - 2027-01-01. **Ask Timmy's daily cap is $50, and Sam raised it.** "I raised Timmy's cap" (chat). It was $10 as built. Leave it.
