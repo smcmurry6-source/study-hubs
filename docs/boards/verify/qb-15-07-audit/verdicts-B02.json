@@ -1,0 +1,30 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "A's why line says a root canal is needed 'only if it has reached the pulp'. The cited record's conditions say deep or wide lesions may need one, which is broader.",
+    "suggestion": "Write \"A root canal may be needed if the damage is deep or has reached the pulp.\""
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "'Its floor is hard and scratchy, and it bleeds': 'it' could mean the floor, the hollow or the gum.",
+    "suggestion": "Write \"The floor of the hollow feels hard and scratchy, and the hollow bleeds when probed.\""
+   }
+  ]
+ }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option D writes '22q11.2 deletion' while Option A writes '22q11.2 deletion syndrome', and the chief complaint phrase 'since birth four weeks ago' is slightly redundant for a 4-week-old.",
+        "suggestion": "Standardize Option D to '22q11.2 deletion syndrome' and trim the chief complaint to 'Formula leaks through her nose during every feeding since birth.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint ('Her new front teeth look crowded and we wanted an orthodontic checkup for the past six months') has awkward tense/duration syntax, and the Why D line uses 'OEE' and 'IEE' without spelling them out.",
+        "suggestion": "Revise the chief complaint to 'Her new front teeth have looked crowded for the past six months, and we wanted an orthodontic checkup,' and spell out outer and inner enamel epithelium on first mention in Why D."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "medium",
+        "detail": "Option A ('Lesser petrosal fibers from CN IX synapsing in the otic ganglion via the auriculotemporal nerve') reverses the anatomical sequence by implying lesser petrosal fibers travel via the auriculotemporal nerve to synapse in the otic ganglion; in reality, preganglionic lesser petrosal fibers synapse directly in the otic ganglion, and postganglionic fibers then travel via the auriculotemporal nerve (CN V3) to the parotid gland.",
+        "suggestion": "Reword Option A to 'CN IX lesser petrosal fibers synapsing in the otic ganglion with postganglionic relay via the auriculotemporal nerve' (and verify parallel phrasing with Option D)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem explicitly asks for an 'autonomic pathway', whereas Option B labels itself 'somatic motor branches', allowing test-wise students to eliminate Option B on terminology alone without knowing parotid innervation (and facial muscles are branchial motor/SVE rather than general somatic motor).",
+        "suggestion": "Replace Option B with a plausible autonomic distractor (e.g., greater petrosal fibers from CN VII synapsing in the pterygopalatine ganglion and continuing via CN V2), or remove 'autonomic' from the stem ('from which neural pathway') and refer to branchial motor CN VII fibers."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option D ('Thyroglossal duct tract; resecting the cyst, remnant tract, and central body of the hyoid bone') stands out as the lone non-branchial-cleft option against three branchial cleft options (A, B, C), echoes 'hyoid bone' and 'thyro-'/'thyroid' from Current Findings, and is paired with a finding that explicitly negates the chief distractor ('No lateral neck masses along the anterior border of the sternocleidomastoid'). Because no distractor pairs 'Thyroglossal duct tract' with an inadequate surgical step, the second half of the stem ('and what surgical step minimizes recurrence?') is never independently tested.",
+        "suggestion": "Restructure options into a 2x2 matrix (e.g., two thyroglossal duct options—Sistrunk central hyoid resection vs. simple cyst enucleation sparing the hyoid—and two second branchial cleft or dermoid cyst options) and remove the explicit negation of the anterior SCM border from Current Findings."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint ('swelled slightly during a cold over the past four months') slightly conflicts with History ('Mild viral upper respiratory infection 2 weeks ago'), making it sound as if the cold lasted four months.",
+        "suggestion": "Reword the chief complaint to 'He has had a painless lump in the front of his neck for four months, and it swelled slightly during a recent cold.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Multiple test-wise cues converge on Option A: A is the only option using hedged, quantitative wording ('Roughly 20%', 'most', 'over 2 mm'), while B and C use absolute dismissal terms ('exclude', 'consistently', 'rules out'). In addition, B and D are clinically weak distractors because both divert the workup to the parotid gland/Stensen's duct despite unmistakable physical exam localization to the right submandibular gland and sublingual caruncle, leaving A as the only option that evaluates the symptomatic gland.",
+        "suggestion": "Keep all four distractors focused on the right submandibular gland/floor of mouth (e.g., ordering a serum calcium/PTH workup, repeating plain radiographs, assuming a negative occlusal view excludes a stone without absolute phrasing, or performing incisional gland biopsy) and balance specificity and hedging across all options."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "In Option A, the causal connector 'so' ('Roughly 20%... are radiolucent..., so ultrasound can detect most calculi over 2 mm') is slightly imprecise because ultrasound sensitivity is not caused by plain-film radiolucency; also, pre-existing serum calcium and phosphate labs for a 3-week submandibular swelling feel contrived solely to set up Option B.",
+        "suggestion": "Reword Option A to 'Roughly 20% of submandibular stones are radiolucent on plain radiographs, so ultrasonography is indicated next and detects most calculi over 2 mm,' and move the systemic calcium clue to history alone (e.g., recent routine physical labs normal)."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks for 'which embryonic structures and genetic locus', but Option D ('Second pharyngeal pouch with mechanical tongue obstruction of palatal fusion') names a mechanical sequence rather than a genetic locus, allowing test-wise elimination of Option D without content knowledge. In addition, because 22q11.2 microdeletion appears only in C, knowing either the genetic locus or the pouch derivatives alone uniquely selects C.",
+        "suggestion": "Replace Option D with a genetic-locus option (for example, 'Second pharyngeal pouch with a 22q11.2 microdeletion' to test pouch localization independently of recognizing 22q11.2), or revise the stem to ask for 'embryonic structures and underlying cause'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'No history of hearing impairment or lower lip pits' places an objective physical exam finding (lower lip pits) under History rather than Current Findings.",
+        "suggestion": "Move 'No lower lip pits' to Current Findings and keep 'No history of hearing impairment' in History."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint ('several permanent teeth are missing on his radiograph over the past year') reads awkwardly for a parent's words, and the history bullet 'Diagnosed in infancy with a craniofacial anomaly involving impaired cranial neural crest cell survival' sounds like textbook phrasing rather than clinical chart history.",
+        "suggestion": "Reword the chief complaint to 'His lower jaw looks small, and his previous dentist told us several permanent teeth are missing,' and phrase the history clinically (e.g., 'Diagnosed in infancy with Treacher Collins syndrome' or 'Congenital zygomatic and mandibular hypoplasia')."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option C ('Outward dentinal fluid flow from cold activated TRPV1 heat receptors on deep C fibers...') labels TRPV1 as 'heat receptors' directly after 'from cold', creating an internal verbal contradiction that gives away why Option C is false without testing whether the student knows TRPV1 responds to noxious heat (>43°C), acidosis, or capsaicin.",
+        "suggestion": "Remove the word 'heat' from Option C so it reads 'Outward dentinal fluid flow from cold activated TRPV1 channels on deep C fibers without reaching the EPT excitation threshold.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Current Findings states 'Entering the pulp chamber without anesthesia provokes intense pain upon initial file insertion' in a patient presenting with active 'spontaneous, dull aching pain' for ten days. Beginning endodontic access and instrumentation without local anesthesia in a patient with active spontaneous pulpal pain is clinically inconsistent and models unsafe endodontic care, since spontaneous dull aching pain itself indicates viable C-fiber inflammation.",
+        "suggestion": "Adjust the presentation so active spontaneous pain has subsided (e.g., prior lingering thermal pain that resolved, now asymptomatic or mild percussion tenderness, prompting access without anesthesia on presumed complete necrosis after negative cold, CO2, and EPT tests) and note that local anesthesia is then administered."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Current Findings bullet 'Intact oral floor mucosa superior to the mylohyoid muscle' inserts an anatomic landmark that is unnatural in a routine clinical exam description, and Options C and D ('...fibers...') are slightly less parallel to the stem's 'which autonomic signal' than Options A and B.",
+        "suggestion": "Simplify the exam finding to 'Intact floor-of-mouth mucosa without masses or ulceration,' and change 'autonomic signal' in the stem to 'autonomic signaling pathway' for tighter parallelism across all four options."
+      }
+    ]
+  }
+]

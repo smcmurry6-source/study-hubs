@@ -1,0 +1,65 @@
+{
+ "R01": {
+  "item": "b-endo-0119",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-endo-0120",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-endo-0121",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R04": {
+  "item": "b-endo-0122",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": true
+ },
+ "R05": {
+  "item": "b-endo-0123",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R06": {
+  "item": "b-endo-0115",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": true
+ },
+ "R07": {
+  "item": "b-endo-0116",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R08": {
+  "item": "b-endo-0117",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": true
+ },
+ "R09": {
+  "item": "b-endo-0118",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ }
+}

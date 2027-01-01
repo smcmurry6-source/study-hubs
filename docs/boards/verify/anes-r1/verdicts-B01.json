@@ -1,0 +1,164 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "\"At this visit\" in the stem plus \"acute\" in option B point to the only time-limited condition in the box (asthma, fear and gag reflex are all long-standing), so a test-wise student can lean to B from the wording alone. The key itself is correct (AAPD lists a recent middle ear infection; asthma is not a contraindication; fear and gag reflex are indications).",
+        "suggestion": "Drop \"acute\" from option B (\"His otitis media\") or make another option time-limited too, e.g. A: \"His asthma flare 3 months ago\" if the box is edited to match. Note also R02's stem reveals this key (see R02)."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Case-set leak: R02's stem opens \"Three weeks later his ear has healed, and nitrous oxide/oxygen is started\", which names the exact reason R01 keys (the otitis media). A student who can see or scroll to R02 answers R01 without knowing the AAPD contraindication list.",
+        "suggestion": "Reword the opening to \"At a later visit, nitrous oxide/oxygen is started for the two restorations.\" (or \"Three weeks later, with nothing now arguing against the gas, ...\") so the ear is not named."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "R03's stem (\"Both mandibular blocks will use 2% lidocaine ... under the gas\") and R05's stem show that local anesthesia is still given under the gas, which eliminates option D here if the later items are visible. Options A and D are also direct opposites (pulpal sensitivity unchanged vs pulpal pain blocked), a mild cue that one of the pair is the key.",
+        "suggestion": "If the case set lets students move between items, present R02 before any stem mentions the blocks, or phrase R03 as \"The plan includes local anesthesia for both teeth\" only after R02 is locked. Consider replacing D with a non-opposite error, e.g. \"Calm him and lower his blood pressure enough to need monitoring\"."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option B (\"Exceed the usual maximum, since the gas clears in minutes\") is implausible: no student would plan to exceed a maximum dose, so it does no work as a distractor.",
+        "suggestion": "Replace with a plausible error, e.g. \"Use the adult 500-mg total as his limit\" or \"Plan a fixed number of cartridges without reference to his weight\"."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option D (use 7 mg/kg as his limit) is itself a weight-based maximum calculation, so it overlaps the key's action and is wrong only because of the rate (AAPD 4.4 mg/kg vs label 7 mg/kg), a second fact the stem does not ask about. C remains the single best answer under \"Following the AAPD\", but the item mixes two teaching points.",
+        "suggestion": "Either keep D and say in the stem that the AAPD's own mg/kg value is being asked about, or swap D for a non-weight-based plan (e.g. \"Use the adult 500-mg label total as his limit\")."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Convergence cue: the key B (100% oxygen, at least 5 minutes) is the only option that combines the two features each spread across the distractors: \"100% oxygen\" also appears only in C, and \"at least 5 minutes\" also appears only in D. A test-wise student picks the option sharing the most elements and gets B without knowing the AAPD recovery step. B also carries the extra hedge \"until back to baseline\".",
+        "suggestion": "Vary the features so the key is not the intersection, e.g. A: \"Room air right away, since the gas clears in 2 to 3 minutes\"; C: \"100% oxygen for 1 minute, then room air\"; D: \"50% oxygen for 10 minutes, then discharge home\"; or give two distractors 5-minute durations with different gases and two with 100% oxygen for different durations."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option D's \"50% oxygen\" does not say what the other 50% is; on a nitrous machine a 50% oxygen setting implies 50% nitrous oxide is still flowing, which conflicts with the stem's \"the nitrous oxide is turned off\".",
+        "suggestion": "Write \"oxygen-enriched room air (about 50% oxygen)\" or another unambiguous mix."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Two of the three distractors are implausible: B uses an absolute (\"any lip bite ... will need an antibiotic\") and D claims two blocks carry less risk than one, which no student believes. That leaves A vs C, and C is the generic safety-counseling answer, so the item can be answered by common sense without knowing the AAPD guidance.",
+        "suggestion": "Replace B and D with plausible misconceptions, e.g. \"Tell them that at 15 he is old enough that lip biting is no longer a concern\" and \"Tell them the numbness should be gone within an hour, so he can eat lunch right away\". Avoid phentolamine as an option (it is a defensible AAPD-supported step for this age and weight)."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key and the D why-line rest on a UK narrative review (Br Dent J 2025) whose first-line protocol also includes a lingual block and a 1:80,000 lidocaine formulation not sold in US cartridges; the explanation calls it only \"the 2025 review\". The key is still best among the options (US endodontic evidence also supports a supplemental articaine buccal infiltration after a failed IANB with lip numbness).",
+        "suggestion": "Name the source in the explanation (\"a 2025 UK review\") and add a US-oriented line, e.g. that supplemental articaine buccal infiltration and intraosseous injection are the standard rescues after a lip-numb IANB fails."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why-line argues only from the review's tiering. The stronger reason is clinical: his lip and tongue are numb, so the block reached the nerve, and repeating it adds little pulpal success.",
+        "suggestion": "Add to D's why: \"His numb lip shows the block reached the nerve; repeating it seldom adds pulpal anesthesia.\" Also tighten A's \"for this\" to \"for a tooth in acute pain\"."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option B (400 mg) is defensible by a route the why-line ignores: with 2% lidocaine and epinephrine 1:100,000 (the solution used in R06), the usual 0.2 mg epinephrine ceiling for a healthy adult is reached at 20 mL, which is exactly 400 mg of lidocaine. A knowledgeable student can argue 400 mg is his real per-visit limit; the why-line explains B only as the mepivacaine ceiling. \"Based on the label\" mostly protects the key, but the coincidence invites a challenge.",
+        "suggestion": "Replace B with a value that has no defensible derivation and tests a real confusion, e.g. 361 mg (4.4 mg/kg x 82 kg, the AAPD/older conventional rate) with a why-line explaining that 4.4 mg/kg is not the label figure."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "\"At this visit\" refers to the R06 visit, where R06 keys adding a 4% articaine infiltration; a second amide given at the same visit lowers the lidocaine that may still be given, so the question's single figure is slightly ill-defined.",
+        "suggestion": "Write \"what is the label's upper limit for lidocaine, in mg, for one visit at which lidocaine is the only local anesthetic?\""
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem adds one specific detail, \"He recalls an electric-shock feeling as the block went in\", and only the key (C) mentions it; meanwhile every distractor carries an absolute (A \"ruled out\", B \"does not count\", D \"cannot be called until ... at least a week\") and the key is the only hedged statement. A test-wise student picks C without knowing the AAPD paresthesia guidance.",
+        "suggestion": "Make the distractors engage the shock detail and remove the absolutes, e.g. A: \"The shock showed the needle was placed correctly, so the numbness should be read as normal\"; D: \"The shock means the numbness will clear within a day, so no follow-up is needed\"; keep B as the terminology trap without \"does not count\" phrasing (e.g. \"Numbness without tingling is a different problem from paresthesia\")."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The patient is 29, but the item asks what \"agrees with the AAPD's guidance\", and every cited fact comes from the AAPD's pediatric local anesthesia best practice. Anchoring an adult case to a pediatric guideline is a mismatch students will notice and may distrust.",
+        "suggestion": "Either move the item to a pediatric/adolescent case (e.g. the 15-year-old's case set) or re-source it to an adult local anesthesia reference and drop \"AAPD\" from the stem (\"Which statement is correct?\")."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Option B is true under standard neurologic terminology (paresthesia = altered sensation; persistent numbness = anesthesia/hypoesthesia). The item keys it false only because of the AAPD's (and much dental literature's) looser definition; the explanation says so, but the item tests a source-specific definition.",
+        "suggestion": "Keep the source anchor explicit in the stem if B stays, or replace B with a clinical misconception that is not absolute, e.g. \"Tongue numbness the next day is expected after a lidocaine block\"."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks what will \"help his anesthetic work at that visit\", so options A and B (drugs taken after the appointment) are eliminated by timing logic alone, and the stem's phrase \"With no reason for him to avoid an NSAID\" then points to ibuprofen over hydrocodone. A student can reach D without knowing the premedication evidence.",
+        "suggestion": "Use four pre-appointment options so the content decides, e.g. A: \"Acetaminophen 1,000 mg one hour before\"; B: \"Amoxicillin for 3 days before the visit\"; C: \"Hydrocodone with acetaminophen one hour before\"; D (key): \"Ibuprofen one hour before\". Replace the NSAID phrase in the stem with \"He has no medical reason to avoid any common analgesic.\""
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The set never says what was done for tooth 30 at the first visit. If the pulp was removed then, the next visit is no longer a symptomatic irreversible pulpitis case, and the cited evidence (premedication improves anesthesia in symptomatic irreversible pulpitis) applies less directly.",
+        "suggestion": "Add to the stem, e.g. \"The first visit ended before the pulp could be removed; his tooth still throbs, and treatment of tooth 30 continues at his next appointment.\""
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option A's \"after it ends\" has an unclear pronoun (\"it\" = the appointment) and is not parallel with B's \"as soon as the appointment ends\".",
+        "suggestion": "Write \"after the appointment ends\" (if the option is kept)."
+      }
+    ]
+  }
+]

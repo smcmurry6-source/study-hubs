@@ -1,0 +1,236 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Later stems in the same case use 'carcinoma in situ' (R02) and 'well differentiated... keratin' (R03). A student who looks ahead can drop both sarcomas (A, B) without using the biopsy line.",
+    "suggestion": "If students can move freely within a case, word R02's stem without 'carcinoma', for example 'from disease that is still in situ'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The patient box already says the malignant cells are 'extending into underlying connective tissue' and calls the tumor 'invading'. Choice D ('Tumor cells in the supporting connective tissue') repeats that line, and the stem's word 'invasive' means the same thing. A and C describe how cells look, not where they are, so D can be picked by matching words.",
+    "suggestion": "Make the student apply the idea. For example, ask which change in the report would make this carcinoma in situ, with choices such as 'malignant cells through the full epithelial thickness, none beneath it', 'well-differentiated cells in the connective tissue', 'no tumor in the regional nodes' and 'tumor beneath the epithelium but not in muscle'. At the least, take the connective tissue phrase out of the box, but R01 and R03 must then still work."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "NEO-8 supports grade as cellular abnormality, but no cited fact says that size variation or large dark nuclei occur in carcinoma in situ, as the why lines for A and C imply.",
+    "suggestion": "Add a source for cytologic atypia in carcinoma in situ, or tie those lines only to 'describes the cells, not their location'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'These cells still behave much like normal ones' is loose for cells that are invading, and the next sentence is about that invasion. The cited facts say the cells keep the appearance of normal cells, not their behavior.",
+    "suggestion": "Write 'so these cells still look much like normal ones and the tumor is well differentiated'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Each choice pairs the grade with a picture description. Only A mentions layers inside islands, so a student can match the picture to A without knowing what each grade means.",
+    "suggestion": "Consider making one wrong choice share the correct finding, for example 'Moderately differentiated: invasion lowers the grade despite the keratin', which also tests the point the explanation makes."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The descriptions in B, C and D (stray keratinizing cells, thin strands, loose sheets) are not in the cited facts, which describe only well-differentiated features and loss of normal appearance. NEO-11 and NEO-12 (TNM) do not support anything here.",
+    "suggestion": "Cite a source for moderate and poor differentiation in oral squamous cell carcinoma, and drop NEO-11 and NEO-12."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The choices are only T, N and M letters, and the wrong ones all put a separate deposit under T. 'Node under N' matches its own initial, which removes A and C, and no one would file a liver deposit as the primary tumor, which removes D. The realistic mistake, counting every metastasis as M, is never offered.",
+    "suggestion": "Use wrong choices that reflect real confusion: 'Node under M, liver under M', 'Node under N, liver under N', and 'Node under T, liver under M'. Keep B and rewrite the why lines to match."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation opens with direct extension beneath the ulcer, which the stem does not ask about, before it answers the question.",
+    "suggestion": "Open with 'The node contributes to N and the distant liver deposit contributes to M', then contrast with T."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R06's stem in the same case says 'Which pairing of Class II division...', which states this item's answer if students can look ahead. The finding also begins 'On both sides', so the asymmetric choice D falls without any knowledge of the classes.",
+    "suggestion": "In R06 ask 'Which division and incisor crown direction fits him?'. Replace D with something that survives 'on both sides', or give the relation for each side separately in the box."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'In a uniform division 2 pattern' and the cue's 'For a uniform upper incisor tilt' are source-condition wording that students will not follow.",
+    "suggestion": "Write 'In a typical division 2 pattern' and 'Upper incisors tipped outward: division 1. Tipped inward: division 2.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable without the material. The box says 'mandibular retrusion and a normally positioned maxilla', so B and C (upper jaw forward) contradict it outright. That leaves a cautious choice (A, 'his response is uncertain') against an overconfident one (D, 'predicts a good response'), and test sense picks the hedge.",
+    "suggestion": "State the jaw finding in the stem and test prognosis, for example 'What can the dentist tell them about how well growth modification will work?', with choices such as 'The amount of retrusion on the tracing predicts it', 'His age alone predicts it', 'A normal upper jaw predicts it' and 'No finding reliably predicts it'. Match the certainty of tone across the choices."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 3 is high for repeating the box's jaw finding and choosing the uncertain prognosis.",
+    "suggestion": "Tag level 2 unless the rewrite adds real analysis."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (2 mm) and D (4 mm) are only the difference and the sum of the two numbers. No student who knows either term would choose them, so this is really a choice between 1 mm and 3 mm.",
+    "suggestion": "Acceptable for a level 1 item. A stronger version asks for both values, for example 'overjet 3 mm, overbite 1 mm' against the reverse and against signs such as 'open bite 1 mm'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "At 300 px wide the septa are hard to see. What stands out is one round, dark, well-outlined chamber just behind and below the last premolar. The other compartments are faint gray and blend with the ramus. On a phone, D ('One chamber at the old extraction site: residual cyst') is a fair reading of the picture, and the history supports it.",
+    "suggestion": "Show a contrast-adjusted crop of the left posterior mandible and ramus, with the full panoramic available beside it or on enlarging, and check that at least two septa can be seen at 300 px."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only choice with several chambers, against two that say 'One chamber', and the explanation admits that an odontogenic keratocyst can also look this way. Anyone who sees a partition gets the diagnosis free. B is also weak, because the stem asks 'what should lead the list of possibilities'.",
+    "suggestion": "Replace B with a second multilocular choice that the picture or history argues against, or ask for the reading and the diagnosis separately."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for D and the explanation say a residual cyst is typically one defined chamber. RXD-4's quotes say only that it resembles a radicular cyst.",
+    "suggestion": "Add a quote that a residual or radicular cyst is typically unilocular."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The item asks whether tooth 19 is caught, although the image note says not to ask that. On the enlarged image the front edge of tooth 19 meets the back of tooth K just below its widest point, with no clear space, so choice A is partly defensible. The statements that it lies 'without overlapping' (explanation) and 'only needs time' (why D) cannot be confirmed from this film.",
+    "suggestion": "Ask only about the upper molar, for example 'What does the bitewing show about tooth 14?', with choices such as caught on the back of tooth J, tipped back with a gap, on a clear path, and blocked by an extra tooth. Remove every claim about tooth 19 from the explanation and why lines."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The history conflicts with the film. The mother cannot see the back teeth, and 'Gums over the first permanent molars look normal' says both are still covered. On the bitewing the lower molar's cusps are near the level of tooth K's chewing surface, and the image note says it is partway in.",
+    "suggestion": "Limit the complaint and finding to the upper left, for example 'I can't see her upper back tooth on the left yet' and 'Tooth 19 is partly erupted. Tooth 14 is not visible'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A (casts) is the only choice that is not a radiograph, and the stem asks for 'direct measurement'. A student who knows nothing about orthodontic records would still pick the physical model over three films. The why lines for B and D repeat the stem's 'measure' wording as the whole reason.",
+    "suggestion": "Mix the record types, for example 'Paired dental casts', 'Intraoral photographs', 'Panoramic radiograph' and 'Frontal cephalogram', and drop 'direct' from the stem: 'Which record best shows arch asymmetry and lets the dentist work out the space available for her teeth?'"
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "Many offices now take intraoral scans and measure digital models. The item reads as if only physical casts do this.",
+    "suggestion": "Write 'Dental casts or digital models' in the choice, or mention digital models in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is recall of a three-item guideline list, not application.",
+    "suggestion": "Tag cognitive level 1."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "This item jumps several years ahead and the next one says 'Go back to the first visit', which makes the case hard to follow.",
+    "suggestion": "Move this item to the end of the case and delete 'Go back to the first visit' from R13."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B and C name the diagnosis ('a functional shift') that the student should work out from the midlines at first contact and at full closure. R14 also says an orthodontist may choose expansion, which gives away the referral half.",
+    "suggestion": "Say 'refer now for correction' in B and C, and let the explanation name the functional shift. The side still has to be read from the photograph."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem's 'skeletal widening' sets aside both tooth socket choices (A and C), and 'palatal expansion' echoes 'midpalatal' in D. The real decision is between B and D.",
+    "suggestion": "Replace A with another suture or growth site near the maxilla, for example 'Along the zygomaticomaxillary suture' or 'Along the maxillary tuberosities', and adjust its why line."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The cue contrasts jaw widening with tooth movement but does not help recall the keyed site.",
+    "suggestion": "Write 'Expansion opens the midline suture, and new bone fills the gap.'"
+   }
+  ]
+ }
+]

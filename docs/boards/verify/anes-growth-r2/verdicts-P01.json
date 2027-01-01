@@ -1,0 +1,94 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D alone offers the routine safety advice to inject slowly and use the lowest effective dose. A advertises a “sole dose limit,” and B and C propose switches. A student can select D on general injection technique without identifying the interaction with nortriptyline.",
+        "suggestion": "Move slow injection and minimum effective dosing into the stem as precautions common to all plans. Ask which adjustment specifically addresses nortriptyline. Contrast limiting lidocaine, replacing lidocaine with articaine, replacing epinephrine with levonordefrin, and limiting epinephrine."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The last sentence calls the “palatal side” covered by a PSA block. That phrase could be read to include palatal soft tissue, although C and the stem concern pulpal anesthesia.",
+        "suggestion": "Say the PSA block usually anesthetizes the pulp in the palatal root. Keep the distinction from the mesiobuccal root explicit."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "R06 explicitly singles out resolution of the otitis media just before nitrous oxide is started. If students can see both stems or revisit R05, this identifies B as the barrier to treatment without requiring knowledge of the AAPD guidance.",
+        "suggestion": "Open R06 with “At a later visit, reassessment confirms he is a suitable candidate for nitrous oxide/oxygen.” Omit the name of the resolved condition."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D explains the adjustment correctly but stops short of showing the weight-based calculation for this patient.",
+        "suggestion": "Show 50 kg × 4.4 mg/kg = 220 mg before adjustment, then explicitly lower the ceiling below 220 mg for concurrent midazolam. Preserve the statement that the guidance specifies no percentage."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation and A–D repeatedly say the AAPD “gives” oxygen. The AAPD issues the recommendation and the clinician administers the gas.",
+        "suggestion": "Use “The AAPD recommends 100% oxygen for at least 5 minutes and until baseline status returns.” In the option feedback, refer directly to the gas and duration."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "From the vantage point of “the next afternoon,” “that evening” can momentarily sound like an event still to come.",
+        "suggestion": "Use “The afternoon after treatment, the left side of his tongue is still numb. All other numbness resolved the evening of treatment.”"
+      }
+    ]
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "peds",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-peds-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"Compare the teeth above the two gaps\" tells the student that there are teeth above both gaps, which weakens B and D (\"no lateral incisor is forming there\") before the image is opened. The image is still needed to choose between A and C, and it shows the finding clearly at 300 px.",
+          "suggestion": "Use neutral wording: \"Compare the areas above the two gaps beside her big front teeth.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0192",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B can be picked on tone alone. It is the only hedged reply (\"may be missing or just late\", \"we'll X-ray it again\", \"can stay\"), while C promises an outcome and A and D offer an implant to a child or remove a sound tooth. \"Which reply is most accurate?\" points at the hedge. No knowledge of late-forming premolars or of how long a primary molar lasts is needed. In addition, R04's stem in the same set (\"She is now 10, and a new radiograph still shows no premolar under tooth T\") shows that the tooth was kept and X-rayed again, which is this item's key, if a student can see both.",
+          "suggestion": "Give the replies the same tone and make them differ on the taught point. For example: key \"Keep it and X-ray again later. If no adult tooth forms, the baby tooth may last for years\"; \"Keep it and X-ray again later. If no adult tooth forms, we take it out at 12 and place an implant\"; \"Keep it. No later X-ray is needed, because a tooth not visible by 7 never forms\"; \"Take it out now, so that a late adult tooth has a clear path.\" Show R04 only after this item is answered."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item turns on a developmentally missing or late tooth and on jaw growth. FK9 (behavioral science, ethics) fits only the talking-to-the-family wrapper. R04, on the same tooth, is tagged FK4.",
+          "suggestion": "Change the foundation knowledge tag to FK4."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0193",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"Brushing twice a day and fewer sweet drinks matter as much as anything done in the office\" is a comparison of effect that none of the cited facts supports.",
+          "suggestion": "\"She also needs to brush twice a day and cut down on sweet drinks between meals.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem asks for the plan \"under the AAPD's care pathways\", but the quoted pathway text (CAR-12) covers only the fluoride interval and supplements. The sealant half of the key rests on the separate ADA/AAPD sealant guideline (NRT-8).",
+          "suggestion": "Change the stem to \"Under AAPD guidance, which plan best fits her risk of new decay?\", or add the pathway's own sealant line to the cited fact."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0194",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key's reason repeats the stem. The stem says that the tooth is below its neighbors and \"lower than last year\"; C says \"it will fall further behind as she grows.\" A student who doesn't recognize ankylosis can match the two. D is easy to drop (an implant \"right away\" at 10, already explained as wrong in R02's whys), and A clashes with the stem's own point that the tooth keeps sinking with nothing under it.",
+          "suggestion": "Make the key's reason the consequence that has to be known and that directly opposes B: \"Remove it or its crown soon, because keeping it whole can leave the bone too low there.\" Keep B as \"Keep it whole, because it saves the bone until she can have an implant.\" Replace D's reason with a more plausible one, such as \"because its roots will damage the first molar beside it.\" Update the whys to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and C's why line state that the tooth is fused but never say how the student should know. The sharp ring on tapping, the diagnostic clue in the stem, is not mentioned, and no cited fact covers it.",
+          "suggestion": "Open with \"A sharp, ringing sound when tapped and a growing step below its neighbors mean that tooth T is fused to the bone (ankylosis)\", and cite a fact for the percussion sign."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

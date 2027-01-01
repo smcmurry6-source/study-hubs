@@ -1,0 +1,14 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "Current AAP guidance allows short courses of doxycycline (up to 21 days) at any age without meaningful tooth staining; the card teaches the class rule without that exception.",
+    "suggestion": "Add one sentence to the explanation noting the doxycycline short-course exception."
+   }
+  ]
+ }
+]

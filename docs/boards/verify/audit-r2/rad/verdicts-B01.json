@@ -1,0 +1,14 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The item depends entirely on a radiograph that the box never mentions and that is not in the review file, so the keyed direction of the roots could not be checked against the image (the cited record says only that the roots are displaced).", "suggestion": "Confirm the image is displayed with the case and that divergence is unmistakable on it; add 'Periapical radiograph shown' under Current Findings."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The apical radiolucency the diagnosis rests on appears nowhere in the box text or this stem; it is available only if the case radiograph stays on screen.", "suggestion": "Keep the image with the shared box, or add 'radiolucency at the apices of the lower central incisors on the periapical view' to the stem."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "D has some real-world support: AAE/AAOMR advice favors limited-field CBCT for presurgical localization of root apices, and 'before referral' does not say what the referral is for. The stem's choice of ESE and ADA guidance keeps C best.", "suggestion": "Reword D so it is plainly not presurgical planning, e.g. 'The buccolingual position of an overlapping root tip is noted as a point of interest'."},
+    {"check": "style", "severity": "low", "detail": "The explanation ends with the unclear phrase 'can do that in the referral scenario'.", "suggestion": "'...but an angled periapical view can usually show which side the root tip lies on.'"}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []}
+]

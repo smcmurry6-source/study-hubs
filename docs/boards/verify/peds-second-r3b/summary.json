@@ -1,0 +1,138 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "peds",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-peds-0184",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0124",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Using the ADA and AAPD view of sugar exposure' has nothing to do with drawing out motivation, and it pushes students toward B (frequency), which is exactly the ADA/AAPD view of sugar exposure.",
+          "suggestion": "'He is unsure about cutting back on sports drinks. Which question best draws out his own motivation to change?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0170",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Tests the same telephone-consent point as R02, so whichever is seen first helps with the other.",
+          "suggestion": "Keep the two in different sets, or have this one test witnessing and charting."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (apical third only) and C (entire pulp) are implausible after a 'full coronal pulpotomy'.",
+          "suggestion": "Use the pulp horns or the chamber pulp alone as a distractor."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

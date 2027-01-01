@@ -1,0 +1,36 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "If the site displays source records immediately after R01, NEO-10 explicitly links the two biopsy features to well-differentiated carcinoma, revealing D before R03. The R01 explanation itself avoids naming the grade.",
+        "suggestion": "Show the source records after the entire case set is submitted."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "medium",
+        "detail": "The item is tagged phase plan and cognitive level 3. Selecting D requires mapping two confirmed sites to the definitions of N and M. The stem already identifies the node as regional and asks for no treatment decision or synthesis of findings to determine a stage group.",
+        "suggestion": "Tag this as diagnostic staging (phase dx) at cognitive level 2 and check the clinical content code against the diagnostic classification task."
+      }
+    ]
+  }
+]

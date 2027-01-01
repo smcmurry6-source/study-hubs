@@ -1,0 +1,31 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "tags", "severity": "low", "detail": "The item tests drug recognition, but FK5 is immune and non-immune host defense.", "suggestion": "Retag to FK8 (pharmacology)."},
+  {"check": "rationale", "severity": "low", "detail": "The explanation calls two choices (B and C) 'the tempting wrong answer', so it does not say which one a student is most likely to pick.", "suggestion": "Name one, or write 'The tempting wrong answers are B and C, which students overlook compared with phenytoin.'"}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": []},
+ {"id": "R03", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "Choice A is the only broad principle, while B, C and D each add a rigid trigger or wait, and A names the exact condition the findings describe. It also answers a general question rather than what to do for this patient.", "suggestion": "Ask what the guide supports for him and make all four choices patient-level decisions, e.g. A 'No periodontal images on the basis of these findings'."},
+  {"check": "ambiguity", "severity": "low", "detail": "'Generalized gingival redness' sits beside bleeding at 28% of sites, which is localized gingivitis under the 2018 classification (10% to 30% of sites). It does not change the key but may distract a careful student.", "suggestion": "Change bleeding to 38% of sites, or drop 'Generalized'."},
+  {"check": "tags", "severity": "low", "detail": "FK1 (normal development, structure and function) does not fit a radiograph-selection item.", "suggestion": "Retag to FK6 (disease-specific pathology) or FK3 (technologies)."}
+ ]},
+ {"id": "R04", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "The findings announce the answer: 'Overcontoured crown blocks brush and submarginal instrument access; screw accessible'. The stem then asks how the crown should be managed, so D ('Remove or modify the crown') follows from common sense. A and B both open with 'Keep the crown' and leave the stated obstruction in place, so they fall together, leaving only the timing in C to reject.", "suggestion": "Give raw findings instead of the conclusion (e.g. 'Screw-retained crown with a wide convex contour; interdental brush and probe reach the sulcus only at the distal') and drop 'screw accessible'. Replace A or B with a plausible crown-related choice, such as removing the crown only if surgery becomes necessary, so the item turns on when prosthesis modification belongs."},
+  {"check": "rationale", "severity": "low", "detail": "The explanation says the most tempting wrong answer 'keeps the crown and tries to work around it', which describes both A and B.", "suggestion": "Name one choice, e.g. keeping the crown and using submarginal air polishing."},
+  {"check": "tags", "severity": "low", "detail": "FK5 (host defense) does not fit a prosthesis-management item.", "suggestion": "Retag to FK6 (disease-specific pathology) or FK3 (technologies and materials)."}
+ ]},
+ {"id": "R05", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "The reassuring findings stack up (comfortable, acceptable crown, no mobility, no suppuration, stable bone, adequate hygiene), so a student can lean toward maintenance without knowing the endpoints. The 5 mm depth and one bleeding point still keep B and C in play.", "suggestion": "Replace the chief complaint 'My implant feels comfortable now' with a neutral one (e.g. 'I'm here to have my implant rechecked') so the choice rests on the depth and bleeding numbers."},
+  {"check": "tags", "severity": "low", "detail": "FK5 (host defense) does not fit an item on treatment endpoints.", "suggestion": "Retag to FK6 (disease-specific pathology)."}
+ ]},
+ {"id": "R06", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "The findings say 'Heavy generalized plaque; poor self-performed oral hygiene', nearly the guideline's own wording, and D is the only choice that corrects that finding before anything else. A ('drop further active treatment') is plainly wrong with 6 mm and 3 bleeding sites, and B undercuts itself by saying hygiene instruction only starts that week. A student who knows neither the endpoints nor the surgery rule can still choose D.", "suggestion": "Report the finding without the verdict (e.g. 'Plaque on most tooth surfaces and around implant 3; does not clean between teeth') and make the wrong choices more defensible: B 'Perform access flap surgery at implant 3', A 'Begin supportive peri-implant care every 3 months'."},
+  {"check": "rationale", "severity": "low", "detail": "The why line for C says only that antibiotics do not meet the hygiene prerequisite. It leaves open whether adding them would be right once hygiene improves.", "suggestion": "Add that endpoints still missed once hygiene is adequate lead to surgical therapy under the cited recommendation."},
+  {"check": "tags", "severity": "low", "detail": "FK5 (host defense) does not fit an item on sequencing treatment.", "suggestion": "Retag to FK6 (disease-specific pathology)."}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "C and D are defined by what they lack ('without surgery', 'without regenerative materials'), which points to A, the choice that has both.", "suggestion": "Shorten them to 'Repeat subgingival instrumentation' and 'Open flap debridement'."},
+  {"check": "rationale", "severity": "low", "detail": "The why lines for B, C and D all give the same reason, that the guideline names regenerative surgery. A student does not learn why each alternative falls short for this defect.", "suggestion": "Tie each line to the case, e.g. for C, the 6 mm bleeding pocket persists even though step 2 already included instrumentation; for D, the recommendation for mandibular Class II furcations is specifically regenerative, so access alone falls short."},
+  {"check": "copy", "severity": "low", "detail": "The cue ends with '(EFP S3 R3.11)'; the recommendation number is not worth memorizing.", "suggestion": "End the cue at 'regenerative surgery (EFP S3)'."}
+ ]}
+]

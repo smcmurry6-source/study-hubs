@@ -1,0 +1,110 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B is weak: the box already says tooth 19 is smooth and does not touch the ulcer. B and C also both end in 'review in 4 weeks', which leaves A as the visibly different option.",
+    "suggestion": "Vary the timing and type of the delaying options, e.g. B: 'Prescribe an antifungal rinse and review in 2 weeks'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "D names one node group while A, B and C each name two.",
+    "suggestion": "Change D to 'Submental and buccinator nodes' and adjust its why line, or leave as is."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B ('well-differentiated grade') and C ('clear surgical margins') are plainly reassuring findings, so neither can be what 'most raises the chance' of spread. A student can remove both without knowing anything about tongue cancer, leaving a two-way choice between A and D.",
+    "suggestion": "Replace B and C with findings that sound worrying but predict occult nodal spread less well, e.g. 'The raised, firm border of the ulcer' and 'The 7 weeks the sore was present before biopsy'. Drop 'well differentiated, margins clear' from the stem or keep it only as report detail, and rewrite the B and C why lines and the 'most tempting' sentence to match."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "All three distractors are implausible on their face: A says checks make stopping smoking nearly unnecessary, C says recurrence becomes more likely with every year, and D says lung spread is found by examining the mouth. B is the only sensible statement, so the item can be answered without knowing about second primary tumors.",
+    "suggestion": "Use plausible reasons, e.g. 'The first cancer most often returns at the same site after 5 years'; 'Her remaining oral lining is likely to scar into cancer after treatment'; 'Late spread to neck nodes usually first appears as a new mouth ulcer'. Better still: 'The risk of the first cancer returning stays just as high for life'. Update the why lines to match."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The C why line and the explanation say recurrence is highest in the first few years and then falls. That is correct, but the cited records (OBR-6, OCA-2) do not state it.",
+    "suggestion": "Add a source for the timing of recurrence or cite a fact record that covers it."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box spells out a negative for each distractor ('no white lines at their edges', 'no ring-shaped spots', 'eyes normal'), which makes elimination easier.",
+    "suggestion": "Consider shortening to 'no target lesions' or dropping one of these negatives."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that describes intact tissue, and D (a dried crust) is an easy discard, so the real choice is mostly between B and C.",
+    "suggestion": "Replace D with something more plausible, e.g. 'A piece from the red base of a freshly ruptured blister', with a matching why line."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D (no IgG, IgA or C3) is a weak filler: a negative result can hardly 'confirm' an autoimmune blistering disease, and its why line says as much.",
+    "suggestion": "Replace D with 'A shaggy band of fibrinogen along the basement membrane', which is the lichen planus pattern, with a source and a matching why line."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "R08, later in the same set, states the histology (suprabasal split with rounded cells), which would give away this answer and R05 if a student can go back to earlier items.",
+    "suggestion": "Confirm that the case set locks earlier answers; if it does not, move the histology item so it does not reveal them."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The C why line (inherited keratin 5/14 faults cause fragile skin) is correct but not supported by the cited records (ULV-12, ULV-14).",
+    "suggestion": "Add a source or accept it as standard background."
+   }
+  ]
+ }
+]

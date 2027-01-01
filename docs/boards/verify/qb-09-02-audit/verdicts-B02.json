@@ -1,0 +1,49 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Two of the three wrong choices fall to the stem alone. The stem says he can't close the right eye, so D ('ask him to blink hard every minute') asks for something he can't do, and C says outright that an eye that won't close 'needs no care'. Only B protects the eye, so common sense gets there without knowing how this complication is managed.",
+    "suggestion": "Replace D with a believable error, such as 'Send him to the hospital as a possible stroke, since half his face is weak' (the forehead is involved and his speech and limbs are normal). Reword C so it doesn't dismiss the eye: 'Reassure him that it will pass in hours, and check the eye if he is still weak tomorrow'. Don't use an eye patch as a wrong choice."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'A contact lens comes out first' isn't supported by any of the cited quotes.",
+    "suggestion": "Add a source for removing the contact lens, or cut the sentence."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The cue's 'No count of injections, no risk' can be read as 'there is no risk'.",
+    "suggestion": "Cue: 'Reports give only a numerator. Without a count of injections, you can't work out the risk.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue and why B ('his heart is now affected') tie lipid emulsion to heart signs. The cited record says that it is given early for seizures too, so a student could learn to wait for the blood pressure to fall.",
+    "suggestion": "Cue: 'Severe anesthetic toxicity (a seizure or heart signs): airway first, then 20% lipid emulsion early.' Add to the explanation that it could have been given at the seizure."
+   }
+  ]
+ }
+]

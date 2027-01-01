@@ -1,0 +1,125 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0214",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says that the 1.5 mm of remaining dentin given in the box is itself the insulator.",
+          "suggestion": "Add one sentence about remaining dentin thickness."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D both depend on a single increment, so rejecting bulk placement removes two at once.",
+          "suggestion": "Make C a layering-independent option, such as curing each thick layer at top irradiance."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0196",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Cleaning off leftover temporary cement before bonding is common sense; the three distractors (leave it, etch it away, rinse only) do not test any real decision, and cognitive level 3 overstates it.",
+          "suggestion": "Offer competing cleaning or pretreatment methods (e.g., pumice slurry vs. water rinse vs. phosphoric acid vs. hydrofluoric acid), or test why eugenol-free cement still needs cleaning."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0193",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem cites 'ADA principles' for taking the margins to hard dentin, but the cited ADA fact gives only the removal definitions; the peripheral-seal rule comes from the BDJ guide citing ESE/ICCC (RST-7, marked partial). The B why also credits the 'overtreatment' judgment to ADA definitions.",
+          "suggestion": "'Following current consensus on selective caries removal...' and drop the ADA attribution from the margin rule."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Dabbing' is an odd verb for tactile probing.",
+          "suggestion": "'Pressing a ball-ended probe into it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A counting item tests one cutoff in a contrived way; a student using 2 mm would pick 3.",
+          "suggestion": "Say 'critical (the threshold most associated with pulpitis)' or ask which teeth are at critical thickness."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

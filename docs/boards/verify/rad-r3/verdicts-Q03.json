@@ -1,0 +1,82 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation for D assumes the overlap makes the proximal surfaces unreadable. The box only says the images overlap at that contact. Slight overlap need not justify a repeat exposure.",
+        "suggestion": "Specify that the overlap obscures the proximal surfaces of teeth 18 and 19 enough to prevent assessment for caries."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The opening sentence about the historical guide concerns what to assess. It contributes little to interpreting the discrepancy in B, which rests on RAD-2.",
+        "suggestion": "Start the stem at 'At tooth 19' and keep the evidence about the limitations of two-dimensional imaging in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D is the only option that describes a surgical choice in a stem emphasizing unclear anatomy before surgery. A and C invoke routine practice, and R03 has already explained how to stage the disease in B. This makes the intended level-3 judgment unusually easy to bypass.",
+        "suggestion": "Offer competing surgical uses of the scan. For example, have one distractor propose confirming a resection already chosen regardless of the scan findings and another propose measuring a distal defect already delineated on conventional views. Keep D contingent on resolving the furcation anatomy."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, C and D all use 'after' followed by a new complication. B alone describes a 'stable, painless' implant. With LEAST in the stem, students can select the lone reassuring option without knowing when conventional views suffice.",
+        "suggestion": "Use parallel clinical questions after conventional imaging. Give B a plausible concern such as a small mesial crestal change clearly measurable on matched periapicals. Have A, C and D ask about unresolved anatomic relationships relevant to their respective complications. Keep B free of signs of an unresolved complication."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem supplies both parts of B in ordinary language. A photon that 'continues in a new direction' scatters and must retain energy. C and D pair the interaction names with physically incompatible energy losses, leaving little use for the outer-electron clue.",
+        "suggestion": "Describe an ejected outer electron and a lower-energy photon detected at an angle, leaving the identity of that photon for students to infer. Ask which process produced it and use physically plausible alternatives such as coherent scattering and characteristic radiation after photoelectric absorption. Add supporting fact records for any new mechanisms."
+      }
+    ]
+  }
+]

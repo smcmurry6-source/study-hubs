@@ -1,0 +1,73 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue says “Never a child,” contradicting the narrow emergency exception correctly described for B. COM-13 permits temporary reliance on a minor during an imminent threat if no qualified interpreter is immediately available.",
+        "suggestion": "Use “For this extraction discussion, offer a qualified interpreter at no charge.” If teaching the emergency exception, add that the qualified interpreter must then confirm or supplement the initial communication."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D is the required offer. C describes a private arrangement without saying the practice requires it. Under COM-12 and COM-13 the patient may decline the service, and the practice cannot require her to supply or pay for it.",
+        "suggestion": "Ask “Which interpretation arrangement must the practice offer under Section 1557?”"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, B and D each paraphrase something explicitly covered in the stem. C is the only unmentioned question. A reader can identify it by elimination without knowing which disclosures informed consent requires.",
+        "suggestion": "Keep C and replace at least one already-answered question with an unanswered question outside the required clinical disclosure, such as “How long have you been performing extractions?” Update its rationale to distinguish a reasonable patient question from a required disclosure element."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the longest option and the only one that names a specific clinical consequence to discuss.",
+        "suggestion": "Shorten A to “Ask her to explain in her own words why removal is recommended.”"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "C and the memory cue reduce the fourth ability to “choose.” ICR-13, the explanation and the rationale for C specify communicating a choice. Making a choice internally and being able to express it are distinct.",
+        "suggestion": "Use “Her ability to understand, appreciate, reason and communicate a choice” in C and retain “communicate a choice” in the cue."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "“After a full discussion” and the earlier discussion of no treatment in R03 suggest that the consequences in B have already been explained. B remains best because documentation is still needed.",
+        "suggestion": "Phrase B as “Review the consequences of refusing care and document her refusal.”"
+      }
+    ]
+  }
+]

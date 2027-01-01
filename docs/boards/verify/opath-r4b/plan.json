@@ -1,0 +1,42 @@
+{
+  "kind": "unit",
+  "unit": "opath",
+  "itemsFile": "src/boards/units/opath/items.js",
+  "highRisk": [
+    "b-opath-0101",
+    "b-opath-0103",
+    "b-opath-0104",
+    "b-opath-0105",
+    "b-opath-0109",
+    "b-opath-0110",
+    "b-opath-0124",
+    "b-opath-0137",
+    "b-opath-0138",
+    "b-opath-0167"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 10,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 12,
+  "prepared": "2026-12-22"
+}

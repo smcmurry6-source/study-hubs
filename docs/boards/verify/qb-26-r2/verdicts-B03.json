@@ -1,0 +1,167 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B now ends \"so there is nothing to ask the prescriber for.\" True of pausing the drug, but read alone it can sound like a reason never to contact the prescriber, and the fact record says decisions about the drug belong to that person.",
+    "suggestion": "End with: \"so there is no reason to ask for a pause.\""
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The added line \"Until you know, be careful with epinephrine, sedatives and opioids\" can be read as if the caution ends once the drug use is known. The ADA's caution applies to people who do use methamphetamine, so a yes calls for more care, not less.",
+    "suggestion": "\"Unless stimulant use has been ruled out, be careful with epinephrine, sedatives and opioids.\""
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The inserted sentence ends on her having an option that avoids the problem, and the next one begins \"That makes adding metronidazole the most tempting wrong answer.\" \"That\" now points at the wrong idea: metronidazole is tempting because the guideline lists it.",
+    "suggestion": "\"Adding metronidazole is the most tempting wrong answer, because the guideline lists it too.\""
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R17",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R20",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R21",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R22",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R23",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R24",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R25",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R26",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R27",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R28",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R29",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A was corrected to \"The liver step that matters here,\" but the explanation still says of the liver breaking the drugs down that \"for these two that step is what switches them on.\" Most codeine is cleared by other liver steps that don't activate it, so only the CYP2D6 step does this.",
+    "suggestion": "\"but the liver step that matters for these two, CYP2D6, is what switches them on.\""
+   }
+  ]
+ },
+ {
+  "id": "R30",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The new sentence says NICE \"advises a mental health assessment before cosmetic surgery\" without saying for whom. The quoted recommendation covers only people with suspected or diagnosed body dysmorphic disorder. The sentences before it imply this, but on its own it overstates the guideline.",
+    "suggestion": "\"For people who may have it, NICE, the British guideline body, advises a mental health assessment before cosmetic surgery, and the same reasoning fits elective crowns.\""
+   }
+  ]
+ },
+ {
+  "id": "R31",
+  "verdict": "pass",
+  "issues": []
+ }
+]

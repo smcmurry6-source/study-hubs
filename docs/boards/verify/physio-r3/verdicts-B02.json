@@ -1,0 +1,9 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"fix","issues":[
+    {"check":"ambiguity","severity":"medium","detail":"B assumes the tested bone formed under suppression and contains fewer matrix fibers at the time of comparison. The stem introduces two already formed, mineral-matched samples before describing suppression. Inhibiting new synthesis in existing bone need not deplete its deposited fibers or change its brittleness.","suggestion":"Specify the timing explicitly. For example, ‘Researchers suppress organic matrix production in one culture during bone formation. They then compare bone formed during this period with control bone of equal mineral content.’ Retain B."}
+  ]}
+]

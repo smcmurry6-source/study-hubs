@@ -1,0 +1,538 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "infect",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-infect-0140",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says 'empty-chamber spore test 1', and D is the only option that repeats 'empty-chamber'. The label '1' also signals that more tests follow, so B and C (full loads) and A drop out with little knowledge of the three-cycle rule.",
+          "suggestion": "Drop the '1', and use same-condition distractors such as 'Three more consecutive negative empty-chamber spore tests' and 'One more negative empty-chamber spore test'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says 'empty-chamber spore test 1', and C is the only option that says 'empty-chamber'; B and D say 'full loads'. The '1' also signals that more tests are coming. The key can be matched from the box.",
+          "suggestion": "Give two options the same chamber wording, e.g. D: 'One more negative empty-chamber spore test', and label the finding 'Post-repair spore test (empty chamber): negative' without the '1'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0146",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0142",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C ('flushed each morning to sterilize water') is barely coherent, and D is contradicted by the 60 CFU/mL reading, leaving mostly A against B.",
+          "suggestion": "Replace C with 'Anti-retraction valves cannot be used during surgery' or 'Chemical germicide residue makes the water nonsterile only at counts above 500 CFU/mL'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C is disproved by the box itself (60 CFU/mL from an independent bottle), and D ('flushed each morning to sterilize water') is nonsense, leaving only A and B as live choices.",
+          "suggestion": "Use plausible misconceptions, e.g. 'Surgical water must test below 10 CFU/mL before use' and 'Anti-retraction valves contaminate water during surgery'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D says 'no further testing' and the box gives no HIV or HBV source results; a student could read it as ending the whole exposure work-up.",
+          "suggestion": "Write 'No prophylaxis and no further hepatitis C testing' and note that the source still needs HIV testing."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No verbatim quote shows the point the key turns on (no follow-up when the source is anti-HCV positive but HCV RNA negative); only the fact record's condition line states it.",
+          "suggestion": "Add the CDC 2020 sentence on RNA-negative source patients to BE-4."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0144",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why A says Contact Precautions is 'the wrong tier'. Contact and Airborne Precautions are both in the same tier (Transmission-Based). CDC's isolation guidance also calls for Contact as well as Airborne Precautions for chickenpox, which the explanation omits.",
+          "suggestion": "Rewrite why A as 'Contact Precautions alone miss airborne spread; chickenpox needs Airborne plus Contact Precautions', and add Contact to the explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that does not proceed with an elective cleaning on a patient with active chickenpox, so common sense answers it.",
+          "suggestion": "Offer several deferral or handling variants, e.g. 'Reschedule once the fever resolves', 'Reschedule 24 hours after starting an antiviral', 'Reschedule after all lesions have crusted', 'Proceed at the end of the day with a surgical mask'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0137",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B (soap in the eye), C (bleach in the eye) and D (wait until the visit ends) are implausible or plainly dangerous, so the item is answered by common sense.",
+          "suggestion": "Use plausible alternatives, e.g. 'Instill an antiseptic ophthalmic solution', 'Draw baseline blood before any rinsing', 'Apply an antibiotic ointment and cover the eye', or ask about the whole first sequence."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A (wait until the visit ends), C (bleach in the eye) and D (soap in the eye) are all rejected by common sense; no knowledge of CDC exposure management is needed.",
+          "suggestion": "Rewrite around a real decision the box already supports, e.g. ask what HBV management is needed with anti-HBs 74 mIU/mL, or use credible distractors such as 'Instill an antiseptic eye solution', 'Apply antibiotic eye drops and observe', 'Start HIV prophylaxis before irrigating'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0143",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (stop testing once bottles hold distilled water) is weak, and C carries its own false premise in 'a fixed CDC interval'.",
+          "suggestion": "Replace D with 'Retest only if a patient develops an infection'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0141",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Dental implants are supplied sterile and are not normally sterilized chairside, so option C is an unrealistic scenario.",
+          "suggestion": "Use 'an implantable bone fixation screw'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue's 'never store criticals' drops the word 'unwrapped'.",
+          "suggestion": "Write 'never store critical items unwrapped'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The memory cue 'never store criticals' can be read as never storing critical instruments at all.",
+          "suggestion": "'never store critical items unwrapped, never flash implants'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0145",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that discards the vial; A, C and D all keep it. A test-wise student picks the discard option without knowing the operatory rule.",
+          "suggestion": "Add a competing discard option, e.g. replace A with 'Discard it only if it was punctured with a used needle' or 'Discard it on day 28, wherever it has been kept'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0139",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest and most complete option, and C (recall only that day's packs) is weak.",
+          "suggestion": "Shorten B to 'Retrieve them and reprocess or quarantine' and replace C with 'Recall only implantable items'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the longest and only fully cautious option; A, B and C are all lax.",
+          "suggestion": "Optional: add an over-reaction distractor, e.g. 'Discard every pack and instrument run since that test'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Unlike steam autoclaves, CDC always handles...' is a dangling comparison, and the steam exception is stated without noting that implantable items are still recalled.",
+          "suggestion": "'Unlike a first positive in a steam autoclave with normal indicators (non-implant loads), a positive in any non-steam sterilizer...'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0150",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only D says 'before reuse', echoing the stem's 'before its next clinical use'. A is also weak: it is the one option that skips cleaning.",
+          "suggestion": "Drop 'it before reuse' from D (\"Clean, then heat-sterilize\")."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A's 'HIV/HBV hospital wipe' is unclear shorthand for a low-level disinfectant with HIV and HBV label claims.",
+          "suggestion": "Reword A: \"Wipe with a low-level hospital disinfectant\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C is meant to be acceptable, but it leaves out 'cleaned' and 'leakproof', both of which the CDC transport recommendation requires. A careful student could fault C.",
+          "suggestion": "C: \"Sending it to a dental lab, cleaned and hydrated, in a leakproof biohazard container\"."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'the dentist separates it from gauze and cotton rolls' is filler that does not bear on any option.",
+          "suggestion": "Delete the clause and end the first sentence after 'amalgam restoration'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's acceptability (commercial metal recyclers) appears only in the WA-5 conditions note, with no verbatim quote.",
+          "suggestion": "Add the CDC 2003 sentence on metal-recycling companies to WA-5."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0152",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The keyed 90-day hold is correct, but no verbatim quote under the item supports it. It appears only in the BE-5 conditions note.",
+          "suggestion": "Add the 29 CFR 1910.1030(f)(3) sentence on preserving the baseline sample for at least 90 days to BE-5."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The 90-day retention rule appears only in BE-5's condition line; none of the quotes shows 1910.1030(f)(3)(iii)(B).",
+          "suggestion": "Add that regulation sentence as a quote."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0148",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B combines the feature it shares with A (removed in the work area) and the one it shares with C (employer laundering), so a test-wise student can converge on it. D is implausible.",
+          "suggestion": "Replace D with a plausible action, e.g. \"Cover the sleeve with a disposable gown and change after checkout\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key does not say 'immediately or as soon as feasible', which is the specific requirement for a blood-penetrated garment.",
+          "suggestion": "B: \"Remove it now, in the work area, for employer laundering\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Very easy: everyday English ranks 'Danger' above 'Warning', B and D are mirror images, and A and C are readily eliminated. The difficulty 1 tag is accurate, but the item discriminates little.",
+          "suggestion": "If kept, consider asking which label element conveys relative hazard severity (signal word vs product identifier, precautionary statement, supplier information)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0147",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "All three distractors are impossible on their face: B puts latex proteins inside nitrile gloves, C has uncured resin used during scaling, and D has glutaraldehyde vapor coming from a steam autoclave. A is the only physically possible option, so no knowledge of type IV allergy is needed.",
+          "suggestion": "Use exposures that could really occur, e.g. \"Natural rubber latex proteins from coworkers' powdered gloves\" (type I, not patch positive), \"Irritation from frequent hand washing and incomplete drying\" (nonallergic), and a third real chemical exposure that the history rules out. Keep the chemical accelerators key."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box says only 'Positive skin patch test' and names no test substance, yet the stem asks what explains 'this positive patch-test result'. A patch test is positive to a specific allergen or material.",
+          "suggestion": "State what was positive (e.g. a patch of the new glove material) and ask for the most likely causative agent."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0153",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that favors the employee without any condition or delay, so it is easy to guess.",
+          "suggestion": "Optionally replace A with a closer distractor, e.g. \"Provide the series free only after she is retrained\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B, C and D each add a barrier and only A is 'now at no cost' (echoing 'I want them now'), so the item is very easy.",
+          "suggestion": "Optional: make C 'Provide it at no cost after an antibody test shows she is nonimmune', a more tempting trap."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0151",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that names tap water during a boil-water advisory, so common sense largely gives the answer.",
+          "suggestion": "D: \"Washing visibly soiled hands with antimicrobial soap at the operatory sink\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Under CDC guidance' should name the dental guidance, since CDC's advice to the general public on handwashing during advisories differs. A's 'isolated water source' does not say isolated from what, and D says 'soiled' where B says 'visible soil'.",
+          "suggestion": "Use \"Under CDC dental infection-control guidance\", \"a water source isolated from the municipal system\" and \"visibly soiled hands\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that uses tap water during a boil-water advisory, so the exception is obvious from the stem alone.",
+          "suggestion": "Make the key a subtler trap, e.g. 'Supplying the dental unit with filtered municipal water', and keep the isolated-source, bottled-rinse and hand-rub options."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "CDC's general public advice on boil-water advisories usually allows handwashing with soap and tap water; only the dental infection-control guideline forbids it.",
+          "suggestion": "Write 'Under CDC dental infection-control guidance'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0155",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A and C (leaving a broken separator in place) are dismissed by common sense, and B and D are identical except 'business' vs 'calendar'. The item reduces to a coin flip on that one word, and the matched pair signals that the answer is B or D.",
+          "suggestion": "Offer four different actions or deadlines, e.g. within 5 business days; within 10 business days; within 30 calendar days; by June 14, 2027, because the unit is grandfathered."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B (leave it broken until 2027) and C (wait for the canister to fill) are implausible, and A and D are the same sentence apart from 'business' versus 'calendar'. The item reduces to a one-word trick, and an office following D would in fact still meet the 10-business-day limit.",
+          "suggestion": "Give four distinct plans, e.g. 'Repair or replace it within 10 business days', 'Repair or replace it by June 14, 2027', 'Replace only the retaining canister within 30 days', 'Report it to the sewer authority and replace within 90 days'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0149",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Each distractor announces that it is clean ('clean beneath an intact barrier', 'without visible dust or soil', 'Unsoiled'), while only the key describes contamination ('touched by gloved hands'). The answer can be picked without knowing the surface categories.",
+          "suggestion": "State once in the stem that nothing is visibly soiled, then use neutral options: \"Chairside keyboard used without a barrier\", \"Light handle whose barrier stayed intact\", \"Operatory wall beside the chair\", \"Blood pressure cuff used over intact skin\"."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D's why line reads 'unlike a visibly soiled one or blood-contaminated item'.",
+          "suggestion": "\"...unlike one that is visibly soiled or contaminated with blood.\""
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "All three distractors are described as clean ('without visible dust or soil', 'clean beneath an intact barrier', 'unsoiled'), while the key alone is described as contaminated ('uncovered', 'touched by gloved hands'). The item is answered without knowing the CDC categories.",
+          "suggestion": "State in the stem that nothing is visibly soiled and word the options neutrally: 'Operatory wall beside the chair', 'Light handle under an intact barrier', 'Chairside keyboard used without a barrier', 'Blood pressure cuff used on the patient's arm'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

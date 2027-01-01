@@ -1,0 +1,188 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The finding 'vertical separation with no overlap' nearly defines open bite and rules out A and C by itself, before the student has to interpret the measurement.",
+    "suggestion": "Drop 'with no overlap' and write 'Incisal edges are 2 mm apart vertically at full closure'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Measured parallel to the occlusal plane' stands as its own bullet with nothing to attach to; it belongs to the 3 mm horizontal finding.",
+    "suggestion": "Merge: 'Lower central incisors sit 3 mm anterior to upper central incisors, measured parallel to the occlusal plane'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The thumb-sucking history explains the open bite but usually goes with forward upper incisors (positive overjet), so it pulls against the negative overjet and the explanation never addresses it.",
+    "suggestion": "Remove the habit line, or say in the explanation that the measurements, not the history, decide the classification."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable from the complaint alone. The parent says the spacer presses into the gums; A (hygiene, wait) and B (recement a band the findings call secure) leave the wire in the tissue, and D gives up the space while the findings stress tooth 28 is still under bone. C is the only choice that both fixes the problem and keeps the space.",
+    "suggestion": "Replace A and B with choices that relieve the tissue but handle the space wrongly, such as 'Remove it, let the tissue heal, and reassess space in 6 months' and 'Trim the loop free of the tissue and end recall once the redness clears'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls recementing the most tempting wrong answer, but the findings state the band is secure with an intact seal, so few students would be drawn to B. Removal without a maintainer (D) is the real competitor.",
+    "suggestion": "Make D the discussed trap: removal relieves the tissue but ends space maintenance before tooth 28 is in position."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Choice C says early correction 'may lower' later TMD risk, a hedged statement, but its why line, the explanation and the cue all refute a promise ('should not be promised') that C never makes. A student who picked C is not told why the hedged claim is wrong, and with A worded the same way ('may improve') C looks defensible.",
+    "suggestion": "Rewrite the why line to answer the claim itself: 'Research does not support a bad bite as a cause of TMD, so lower TMD risk is not a reason to give for correcting it.' Match the explanation and cue, or reword C as 'Untreated, the crossbite is a likely cause of later TMD'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The findings say orthodontic records already confirm a narrow maxilla, yet the stem has the dentist only now recommending orthodontic assessment.",
+    "suggestion": "Change the finding to 'Maxillary arch appears narrow; growth remaining', or the stem to 'While discussing palatal expansion with the parent, which counseling point is most accurate?'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Choice C prints the hidden step: 'regaining 3 mm' does the 9 minus 6 subtraction for the student and announces that space is short, which is the whole point of a difficulty 3 item. It is also the only 'analyze first' choice against three commitments (A, B, D).",
+    "suggestion": "Take the number and the analysis wording out, for example 'Complete records and plan space regaining before exposure', and let another choice also begin with records, such as 'Take records and plan exposure with traction in the present space'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D ('observation alone for twelve more months') is weak: the total would be 22 months and the word 'alone' flags it as wrong.",
+    "suggestion": "Use 'Recheck with a radiograph at 12 months after removal', and explain that waiting does not address the 3 mm shortage."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The explanation is dense ('the prerequisite of sufficient space for spontaneous or assisted eruption is unmet') and goes beyond the source, which sets adequate space as a condition for exposure and traction, not for spontaneous eruption.",
+    "suggestion": "Write: 'Tooth 8 needs about 9 mm and has 6 mm, so the space condition for exposure and traction is not met.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and B are treatments offered for crowding the findings call mild with normal arch width, so 'examine before treating' leaves only C and D, and D is the broader one.",
+    "suggestion": "Swap one treatment for another examination choice, such as 'Defer space assessment until the lower canines erupt'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "B's why line says a holding appliance is considered after premature tooth loss, which can read as its only use; lingual arches are also used to preserve leeway space in the later mixed dentition.",
+    "suggestion": "Write: 'No tooth has been lost early, and mild crowding at this stage does not by itself call for a holding arch.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The phase tag 'prev' does not fit: the item asks for the examination step (palpation and arch length assessment).",
+    "suggestion": "Tag the phase as dx."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The key's name answers the question. 'Transpalatal' means across the palate, so C is plainly not unilateral, and it is also the odd one out as the only arch beside two 'loop' designs. No knowledge of the classification is needed.",
+    "suggestion": "Make the key 'Nance appliance', whose name does not reveal that it is bilateral, and update the explanation, why line C and the cue."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Distal shoe is a frequent distractor for students who forget...' is commentary on test-taking, not teaching, and is not supported by the cited fact.",
+    "suggestion": "Say: 'A distal shoe is also fixed and unilateral.'"
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The cue uses LLHA and TPA without spelling them out anywhere in the question.",
+    "suggestion": "Write 'lower lingual holding arch, Nance, transpalatal arch'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Asking for a 'retention endpoint' hints that the gain must be retained, which weakens B and D because 'remove once target width is reached' is no retention. The appliance half still needs knowledge.",
+    "suggestion": "Ask 'Which fixed appliance and follow-through best fit this plan?' and change B and D to a plausible short hold, such as 'hold gain for three months'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A and C say 'until adjacent permanent teeth erupt', but the source says until they have erupted completely; first emergence could be read as enough.",
+    "suggestion": "Use 'until adjacent permanent teeth fully erupt' in A and C."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives division 2 as uniformly retroclined upper incisors and never mentions the common picture of retroclined central incisors with flared lateral incisors, so a student could take uniform inclination as part of the definition.",
+    "suggestion": "Add that this patient has uniform inclination and that lateral incisors can be tipped forward in other division 2 cases (add a supporting citation)."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The vignette adds little: the diagnosis is given in the complaint, and the flute and cephalogram details do not affect the answer. 'Clear bilateral skeletal and dental Class II division 2' is awkward.",
+    "suggestion": "Trim to a short stem that states the diagnosis and the uniform incisor inclination, and drop the flute."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The findings announce the answer. 'Progressing closer to the crest' plus 'space equals width of tooth 9' make continued watching the common-sense choice: C is contradicted by the space finding, D is an obvious promise nobody can make, A says 'directly', and the key adds 'without immediate surgery'.",
+    "suggestion": "Give raw findings ('Tooth 8 was 6 mm from the crest at removal and is 3 mm now; 9 mm of space, tooth 9 is 9 mm wide'), shorten the key to 'Continue clinical and radiographic monitoring', and replace D with a plausible plan such as 'Place a space maintainer and expose at 9 months'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The key and explanation leave monitoring open-ended and do not say in the explanation when the plan changes; the 6 to 12 month limit appears only in why line A.",
+    "suggestion": "Add: 'If it has not erupted by 6 to 12 months after removal despite enough space, exposure and traction may be needed.'"
+   }
+  ]
+ }
+]

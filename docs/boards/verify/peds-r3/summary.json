@@ -1,0 +1,103 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "peds",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-peds-0136",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R03 is outside this case set, but its explanation and option A feedback explicitly give R06 answer A by defining what a full pulpotomy preserves. This matters if learners see immediate feedback in batch order.",
+          "suggestion": "Keep R03 and R06 on separate quizzes or withhold feedback until both have been answered."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "If learners receive feedback after each question in batch order, R02's explanation of option D explicitly gives the answer to R06 (A). The two items test the same distinction in reverse, although R02 is outside this case set.",
+          "suggestion": "Place R02 and R06 in separate practice sessions or withhold feedback until both are answered."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

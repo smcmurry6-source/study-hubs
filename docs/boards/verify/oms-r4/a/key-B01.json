@@ -1,0 +1,37 @@
+{
+ "R01": {
+  "item": "b-oms-0151",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-oms-0150",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": false,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-oms-0122",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": true
+ },
+ "R04": {
+  "item": "b-oms-0149",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": true
+ },
+ "R05": {
+  "item": "b-oms-0124",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": true
+ }
+}

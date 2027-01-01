@@ -1,0 +1,39 @@
+[
+ {"id": "R01", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "Option B ('Drainage works only to speed absorption of oral penicillins') is nonsense that no prepared student would choose, and it carries the absolute word 'only'; A is a blanket 'is ineffective' claim. The item collapses to C versus D, which can be picked by matching 'debridement' in the stem to 'canal' in C.", "suggestion": "Replace B with a plausible misconception, e.g. 'Acidic pus permanently inactivates all oral penicillins' rewritten without absolutes: 'Bacteria in the canal are usually resistant to oral penicillins' (then change A to a different idea, such as 'Oral antibiotics would raise pressure in the periapical tissues' or 'Blood levels take several days to become active')."},
+  {"check": "rationale", "severity": "low", "detail": "The stem attributes the reason to 'endodontic principles and the ADA guideline', but the avascular-canal mechanism comes from the AAE 2017 guidance (EN-20); the ADA records cited do not state it. Stem wording is also awkward ('asks for pills instead of opening tooth 14'; 'why is drainage and debridement required').", "suggestion": "'He asks for pills instead of having tooth 14 opened. Why must debridement and drainage come first?'"}
+ ]},
+ {"id": "R02", "verdict": "fix", "issues": [
+  {"check": "key", "severity": "high", "detail": "Fever, trismus, dysphagia and dyspnea with submandibular swelling is a possible airway-threatening deep space infection. The keyed 'immediate management plan' (B) is admission for IV antibiotics with culture only. It omits emergency transfer, airway assessment/protection and surgical drainage with source removal, and the explanation, why lines and memory cue repeat the omission. Students would learn that admission plus IV antibiotics is enough.", "suggestion": "Reword B to 'Emergency hospital referral: airway care, drainage, IV antibiotics' and update the explanation and memory cue to put airway first, then drainage/source control, IV antibiotics and culture (support with ODI-3 and AB-4)."},
+  {"check": "giveaway", "severity": "medium", "detail": "B is the only hospital option; A, C and D are all outpatient oral-antibiotic plans (A and D nearly duplicates). With dyspnea and dysphagia in the box, the key can be picked without knowing the content.", "suggestion": "Make at least one distractor hospital-level or urgent-surgical, e.g. 'Hospital admission, IV antibiotics, drainage only after culture results' or 'Same-day extraction under local anesthesia and discharge on oral clindamycin'."},
+  {"check": "distractor", "severity": "low", "detail": "C says metronidazole is 'added to penicillin VK', but the box says he takes no medications, so there is nothing to add it to; 'until opening improves' is odd.", "suggestion": "'Oral penicillin VK plus metronidazole and review in 3 days'."}
+ ]},
+ {"id": "R03", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "D ('Laser Doppler flowmetry checks C-fiber conduction') does not answer the question: no LDF was done and it cannot explain the pain. It is eliminated on sight.", "suggestion": "Replace with a relevant misconception, e.g. 'A-beta fibers take over pain conduction once the pulp dies' or 'Periapical nerves alone produce pain from the empty pulp chamber'."},
+  {"check": "ambiguity", "severity": "medium", "detail": "C ('A-delta fibers outlast deeper central pulp hypoxia') is garbled: it is unclear what outlasts what, and A-delta fibers are peripheral, not central. It reads as a broken mirror image of A, which also signals that A or C is the answer.", "suggestion": "Replace C with a clearly worded, non-mirrored idea, e.g. 'Reparative dentin blocks cold but lets instruments stimulate A-delta fibers'."},
+  {"check": "ambiguity", "severity": "low", "detail": "The box implies access into vital tissue but says nothing about local anesthesia, so a reader may wonder why access is causing pain at all.", "suggestion": "Add 'despite local anesthesia' or 'access begun without anesthesia'."}
+ ]},
+ {"id": "R04", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "After the box states that partial and full pulpotomy have failed to control bleeding, A is the only natural next step; the item is easy.", "suggestion": "Optional: make D a stronger competitor, e.g. 'Place calcium hydroxide, temporize, and repeat pulpotomy later'."}
+ ]},
+ {"id": "R05", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "The three distractors each carry a flawed reason clause ('because cold is negative', 'since the tooth feels comfortable', 'while the root apex stays open') and the key is the only clean option. C is a throwaway: no one ends follow-up 4 weeks after an avulsion.", "suggestion": "Make the options parallel without reason clauses, e.g. 'Start root canal treatment with calcium hydroxide now', 'Continue clinical and radiographic follow-up', 'Re-splint for 4 more weeks and retest', 'Begin apexification with an MTA apical plug'."}
+ ]},
+ {"id": "R06", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "D is the only fracture among three treatment-quality problems, so it can be spotted as the odd one out. Acceptable for a recall item.", "suggestion": "Optional: word D as 'Vertical root fracture' and keep the other options equally short."},
+  {"check": "citation", "severity": "low", "detail": "The only verbatim quote under EN-86 is 'missed canals', which is not one of the options; no shown quote supports incomplete treatment, poor obturation, coronal leakage or correction by retreatment (record is marked partial).", "suggestion": "Add the AAE summary sentence that lists the four causes and retreatment."}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "The stem asks for a 'regimen', but C gives no interval or daily maximum, and the box does not exclude liver disease or heavy alcohol use before full-dose acetaminophen.", "suggestion": "Add 'no liver disease; does not drink alcohol' to the history and state an interval and daily maximum in the explanation."}
+ ]},
+ {"id": "R08", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "The box reads 'Bitewing radiograph: ... normal apical tissues'. A bitewing does not show the apices, so it cannot establish normal apical tissues, a finding the reasoning relies on.", "suggestion": "'Bitewing: defective amalgam margin with moderate caries well short of the pulp. Periapical radiograph: normal apical tissues.'"},
+  {"check": "rationale", "severity": "low", "detail": "The explanation contrasts reversible with asymptomatic irreversible pulpitis, although this patient has symptoms; the useful contrast is symptomatic irreversible pulpitis (lingering or spontaneous pain).", "suggestion": "'...indicates reversible pulpitis rather than symptomatic irreversible pulpitis.'"}
+ ]},
+ {"id": "R09", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "D joins the two terms that each appear twice ('previously treated' in C and D, symptomatic apical periodontitis in B and D), so a test-wise student can find it by convergence.", "suggestion": "Optional: vary A, e.g. 'Previously initiated therapy; asymptomatic apical periodontitis'."}
+ ]},
+ {"id": "R10", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "Laterality contradiction: tooth 31 is the mandibular RIGHT second molar, but the box reports tender LEFT submandibular nodes.", "suggestion": "Change to 'Tender right submandibular nodes' (or change the tooth to 18)."}
+ ]}
+]

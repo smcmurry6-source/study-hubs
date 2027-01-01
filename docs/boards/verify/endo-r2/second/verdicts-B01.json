@@ -1,0 +1,119 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation rightly warns that a calcified canal after an old injury can also fail to respond, so the radiolucency and swelling confirm necrosis. But the memory cue and the D why line teach the shorter rule 'no response to cold or EPT against normal neighbors = necrosis', which leaves that warning out (EN-26: one negative test does not establish necrosis).",
+        "suggestion": "Memory cue: 'No response to cold or EPT against normal neighbors, plus a periapical lesion = necrosis (a calcified canal can also fail to respond); the pain is read in the apical diagnosis.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem never says what was done at the first visit, but the explanation and the B why line depend on 'once definitive care is done'. B is still the EXCEPTION whatever was done, because bite tenderness is never a systemic sign, but the rationale assumes the R03 key.",
+        "suggestion": "Write 'She returns 2 days after the first visit's treatment' (neutral, so it does not give away R03), or reword the B why line: 'Tenderness to biting is expected a few days after debridement and is not a sign of systemic involvement.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Spread into a fascial space calls for urgent referral (oral surgeon or emergency department, because of airway risk) as well as an antibiotic (AB-4). The D why line mentions only the antibiotic.",
+        "suggestion": "D why line: '...is systemic involvement: add an antibiotic with urgent treatment, and refer urgently if the swelling is spreading quickly or threatens the airway.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem says the same thing twice: 'each of the following ... EXCEPT one. Which is the EXCEPTION?'",
+        "suggestion": "'She returns 2 days later. Under the ADA's 2019 guideline, each of the following findings would call for adding a systemic antibiotic EXCEPT:'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item explains why antibiotics alone fail and source control is needed. That is treatment reasoning, not diagnosis, so 'phase dx' fits poorly.",
+        "suggestion": "Tag phase tx."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "In this case set, R05's stem ('why an antibiotic alone would not have cleared the infection') and R04's 'adding a systemic antibiotic' both signal that R03's D and A are wrong. That only matters if students can go back to R03 after reading later items.",
+        "suggestion": "Make sure the case-set player locks earlier answers once a student moves on. Otherwise rephrase R05 neutrally, e.g. 'She asks how antibiotics act on an infection inside tooth 8.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'Percussion pain without swelling = symptomatic apical periodontitis' is stated without limits. Percussion pain can also come from a cracked tooth, occlusal trauma or a periodontal source. The cue holds only once a pulpal cause has been set up.",
+        "suggestion": "'Percussion pain of pulpal origin without swelling = symptomatic apical periodontitis, whether the pulp is vital or not.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "In option D, 'which' has no clear antecedent: 'Pulp nerve fibers respond, which cannot tell an inflamed pulp from a healthy one' makes the fibers sound like they are doing the telling.",
+        "suggestion": "'Pulp nerve fibers respond, but the test cannot tell an inflamed pulp from a healthy one' (keep the length close to the other options)."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation cites ESE (EN-99) on treating the pulp at the emergency visit, yet the stem makes him wait 5 days on analgesics. Under the guideline the key is right. But students should hear that an emergency pulpotomy or pulpectomy at this visit, or a referral to someone who can do it sooner, is the better bridge when it is possible.",
+        "suggestion": "Add to the explanation: 'When possible, an emergency pulpotomy or pulpectomy at this visit (or referral for one) relieves the pain better than waiting; antibiotics are never the bridge.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Doses are given without an interval, so students learn the starting dose but not how often to take it.",
+        "suggestion": "Option B and the explanation: 'Ibuprofen 400 mg with acetaminophen 500 mg every 6 hours as needed' (add matching intervals to the other options so B is not the only one with a schedule)."
+      }
+    ]
+  }
+]

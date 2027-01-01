@@ -1,0 +1,142 @@
+{
+  "kind": "unit",
+  "unit": "pubh",
+  "itemsFile": "src/boards/units/pubh/items.js",
+  "highRisk": [
+    "b-pubh-0103",
+    "b-pubh-0105",
+    "b-pubh-0106",
+    "b-pubh-0108",
+    "b-pubh-0109",
+    "b-pubh-0159",
+    "b-pubh-0160",
+    "b-pubh-0161",
+    "b-pubh-0162",
+    "b-pubh-0167",
+    "b-pubh-0168",
+    "b-pubh-0169",
+    "b-pubh-0170",
+    "b-pubh-0171"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B03",
+      "pass": 1,
+      "batch": "batch-B03.md",
+      "key": "key-B03.json",
+      "prompt": "prompt-B03.md",
+      "verdicts": "verdicts-B03.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B04",
+      "pass": 1,
+      "batch": "batch-B04.md",
+      "key": "key-B04.json",
+      "prompt": "prompt-B04.md",
+      "verdicts": "verdicts-B04.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B05",
+      "pass": 1,
+      "batch": "batch-B05.md",
+      "key": "key-B05.json",
+      "prompt": "prompt-B05.md",
+      "verdicts": "verdicts-B05.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B06",
+      "pass": 1,
+      "batch": "batch-B06.md",
+      "key": "key-B06.json",
+      "prompt": "prompt-B06.md",
+      "verdicts": "verdicts-B06.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B07",
+      "pass": 1,
+      "batch": "batch-B07.md",
+      "key": "key-B07.json",
+      "prompt": "prompt-B07.md",
+      "verdicts": "verdicts-B07.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B08",
+      "pass": 1,
+      "batch": "batch-B08.md",
+      "key": "key-B08.json",
+      "prompt": "prompt-B08.md",
+      "verdicts": "verdicts-B08.json",
+      "items": 3,
+      "targets": null
+    },
+    {
+      "name": "P01",
+      "pass": 2,
+      "batch": "batch-P01.md",
+      "key": "key-P01.json",
+      "prompt": "prompt-P01.md",
+      "verdicts": "verdicts-P01.json",
+      "items": 14,
+      "targets": [
+        "b-pubh-0160",
+        "b-pubh-0161",
+        "b-pubh-0159",
+        "b-pubh-0103",
+        "b-pubh-0162",
+        "b-pubh-0167",
+        "b-pubh-0105",
+        "b-pubh-0106",
+        "b-pubh-0108",
+        "b-pubh-0109"
+      ]
+    },
+    {
+      "name": "P02",
+      "pass": 2,
+      "batch": "batch-P02.md",
+      "key": "key-P02.json",
+      "prompt": "prompt-P02.md",
+      "verdicts": "verdicts-P02.json",
+      "items": 4,
+      "targets": [
+        "b-pubh-0169",
+        "b-pubh-0170",
+        "b-pubh-0171",
+        "b-pubh-0168"
+      ]
+    }
+  ],
+  "passes": 2,
+  "batchSize": 10,
+  "prepared": "2026-12-11"
+}

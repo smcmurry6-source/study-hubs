@@ -1,0 +1,41 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's explanation discounts the relevance of crestal bone levels to a deep restorative margin. The margin's position relative to the crest can affect restorability, although C still omits pulp assessment and direct evaluation of remaining tooth structure.",
+        "suggestion": "Say that probing and bone levels inform periodontal support and margin planning but cannot establish the amount of sound tooth structure or the pulp's condition."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue for D mentions changes in depth and bone level but leaves out the inflammatory sign required by PI-3. The explanation correctly includes it.",
+        "suggestion": "Use “With prior records, look for bleeding or suppuration on gentle probing, increased depth and bone loss beyond remodeling.”"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  }
+]

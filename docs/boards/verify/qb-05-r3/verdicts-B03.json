@@ -1,0 +1,188 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for D (and B) is circular: it says crown angulation 'does not establish root maturity', which assumes root maturity is the answer. Angulation is a sensible thing to look at clinically; it is wrong here only because the AAPD space-maintenance factors do not list it.",
+    "suggestion": "D: 'Bone coverage is on the AAPD list, but crown angulation is not; the paired factor is root development.' Do the same for B, and credit root development as the correct half of C."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item is recall of two entries in the AAPD list; no patient data have to be interpreted.",
+    "suggestion": "Tag cognitive level 1."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "In the shared box, '(Parent, three months)' does not say what has lasted three months, and it sits beside an extraction eight months ago.",
+    "suggestion": "Clarify, for example '(Parent, noticed the gap closing three months ago)'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B is weak: it is the key with the obvious omission stated outright ('without retention'), so the choice between A and B needs little knowledge.",
+    "suggestion": "Consider a more plausible active option, for example 'Extract the primary mandibular canines to gain 2 mm'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The item can be answered without the patient box, and 'arch' in the appliance name hints at a two-sided design. Acceptable as a level 1 recall item.",
+    "suggestion": "Optional: ask which appliance is fixed and bilateral and list four appliances."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (varnish over the gap of a rocking band) is implausible and unlikely to attract anyone.",
+    "suggestion": "Consider 'Leave it in place, and recheck it at the next six-month recall'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The key is right, but nothing says why the nasal route is dangerous. The why line for A says the route is avoided because the midface is unstable, and the explanation moves from the maxilla and tongue falling back to 'the nasal route is avoided' without connecting them. Tongue fall-back is not a reason to avoid a nasal tube. The one teaching point of the item is left as an unexplained rule.",
+    "suggestion": "Add the reason to the explanation and to A: a midface fracture can extend to the skull base, so a blindly passed nasal tube can enter a false passage or the cranial cavity, and it can worsen bleeding or displacement. Label it standard teaching, since MFX-2 notes it is not quoted."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem asks about 'managing or monitoring the airway', but no option is a monitoring step, and neck-motion restriction (B) protects the spine rather than managing the airway. Read literally, the wording invites an argument for B.",
+    "suggestion": "Reword: 'During the airway step of the ATLS primary survey, which action is LEAST appropriate for this patient?'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "SpO2 93% is given without saying whether he is on room air or oxygen.",
+    "suggestion": "Write 'SpO2 93% on room air'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Phase is blank ('-') although the item is about immediate management.",
+    "suggestion": "Set the phase to tx if the tag scheme allows it."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say why loss of forehead wrinkling points to the facial nerve itself rather than a central lesion, although the box rules out stroke history for that reason.",
+    "suggestion": "Add: 'Loss of forehead movement is a peripheral (lower motor neuron) sign; a stroke usually spares the forehead.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for D cites 'severe pain', but the box gives only worsening pain with little relief from ibuprofen, and no severity.",
+    "suggestion": "Add a score to the box (for example 8/10), or write 'worsening pain' in the why line."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R09 option D states that she shows no signs of infection, which rules out option C here if students can look ahead in the case set.",
+    "suggestion": "Keep the items in order, or reword R09 option D."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Temperature is given only in Celsius for a US audience.",
+    "suggestion": "Write '98.4 °F (36.9 °C)'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Ibuprofen 400 mg every 6 hours is already failing, yet the key says only 'analgesia' and the explanation 'suitable analgesia'. The student is not told what to change.",
+    "suggestion": "Add one sentence: optimize the NSAID and add acetaminophen, if not contraindicated, before considering an opioid."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Lasting about 5 days' (why D) rests on one study (range 1-9 days, mean 4.8) but is stated as settled; the same figure is reused in R09.",
+    "suggestion": "Write 'about 5 days on average in one study (range 1-9)'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three options prescribe an antibiotic and only the key declines, and the stem's 'to be safe' signals that the request is unnecessary. A test-wise student can pick D on form.",
+    "suggestion": "Replace B with a second 'no' for a wrong reason that uses the box, for example 'No antibiotic, because it would make her oral contraceptive fail', and update its why line and the explanation."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The expected course of 'about 5 days on average' comes from a single study.",
+    "suggestion": "Add the range (1-9 days) or 'in one study'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Only the key gives a drug concentration and a two-part before-and-after regimen, so it looks the most specific.",
+    "suggestion": "Make D parallel: 'Hydrogen peroxide 1.5% before surgery and from 24 hours after'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The key does not name the form. The review covered both a rinse and an intrasocket gel, and the timing applies to the rinse.",
+    "suggestion": "'Chlorhexidine 0.12% rinse before surgery and from 24 hours after'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and why B present 0.2% gel in the socket as an equal option without the caution in the set's own record (DSO-5) that intra-alveolar chlorhexidine has been linked to fatal hypersensitivity reactions.",
+    "suggestion": "Add: 'Ask about chlorhexidine allergy; rare fatal reactions have followed use in the socket.'"
+   }
+  ]
+ }
+]

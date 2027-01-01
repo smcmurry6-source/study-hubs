@@ -1,0 +1,35 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Stem asks students to recall a named meta-analysis (Avila-Ortiz); the board tests the principle, not the author.","suggestion":"Rephrase as 'Compared with extraction alone, what does grafting the socket at extraction do to the ridge?' and keep the citation in the explanation."},
+ {"check":"distractor","severity":"low","detail":"B ('kept its full width and height') is an implausible absolute that few will pick.","suggestion":"Replace B with a plausible near-miss, e.g. 'More width was kept, but height loss was unchanged' (the mirror of A)."}
+]},
+{"id":"R02","verdict":"pass","issues":[]},
+{"id":"R03","verdict":"fix","issues":[
+ {"check":"current","severity":"medium","detail":"The item keys a 2000 UK NICE technology appraisal on a US board exam. US practice (AAOMS) also supports removing some asymptomatic teeth at high risk of disease, so the item teaches a UK-only frame that a general dentist in the US doesn't use, and the 26-year-old date isn't flagged as possibly out of date.","suggestion":"Either reframe around the principle shared by NICE and AAOMS (recurrent pericoronitis is an accepted indication for removal) without naming NICE, or keep NICE but say in the explanation that US guidance (AAOMS) differs for asymptomatic at-risk teeth."},
+ {"check":"tags","severity":"low","detail":"Testing a named foreign guideline's wording is low yield for the INBDE.","suggestion":"If NICE stays, lower its priority or tag it as background."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"B and C are exact mirror images (surface cells vs. below the epithelium), which tells test-wise students that one of the pair is the key.","suggestion":"Replace C with an unrelated plausible distractor, e.g. 'Its false-negative rate is too high to rule out cancer' (and fix that why line)."},
+ {"check":"rationale","severity":"low","detail":"Commercial brush systems claim 'transepithelial' sampling, so 'only surface cells' can be argued; the architecture point is what makes B right.","suggestion":"Word B as 'It yields dispersed epithelial cells without tissue architecture' so it holds whatever brush is used."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"A (a 5 mm punch removing a 2.5 x 1.5 cm patch in one core) is clearly impossible from the box and works as a throwaway.","suggestion":"Replace with 'A 5 mm punch from the center of the ulcer' paired with a why line on sampling the most suspicious margin, or 'Brush cytology first, biopsy if positive'."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Three options are 'Cutting the sample with ...' and C is the odd one out ('Holding'), which makes the set uneven.","suggestion":"Make every option parallel, e.g. C 'Grasping the sample with toothed forceps while cutting it free with a scalpel'."}
+]},
+{"id":"R07","verdict":"fix","issues":[
+ {"check":"style","severity":"medium","detail":"Only 3 options (A-C), but the format needs 4. Seddon has just three classes, so a fourth class can't be added as written.","suggestion":"Rewrite to give four options, e.g. 'Which describes neurotmesis?' with four structural descriptions, or use Sunderland grades, or a clinical scenario (a lingual nerve seen transected at third molar surgery: which class, and what management?) with four management choices."},
+ {"check":"ambiguity","severity":"medium","detail":"'LEAST likely to recover without surgical repair' is a negative stacked on a negative, which confuses more than it tests.","suggestion":"Ask positively: 'Which class has the poorest prognosis unless surgically repaired?'"}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The stem names a source ('Following Khandelwal 2017'), which tests a citation more than management; the 1.5 mm and 2 mm cutoff is still clear.","suggestion":"Drop the author from the stem ('What is the best management...') and cite it in the explanation."},
+ {"check":"ambiguity","severity":"low","detail":"Key B ('let it heal') leaves out the usual sinus precautions and protecting the clot (a suture over the socket, no nose-blowing), and the box reports a nose-blowing test, which is usually discouraged after an OAC.","suggestion":"Word B as 'Protect the clot (suture over the socket, sinus precautions) and let it heal' and make the finding a Valsalva test done once at the chair."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"B ('small... causing no symptoms') is plainly the odd one out; that fits the difficulty-1 tag but is easy.","suggestion":"Optional: make B 'A large mandibular torus causing no symptoms in a dentate patient with no prosthesis planned' so size doesn't give it away."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Between teeth 26 and 27' could be read as splitting the papilla; standard teaching puts the vertical release at a line angle (here the mesial line angle of the canine, tooth 27), not through the papilla.","suggestion":"Word B as 'At the mesial line angle of tooth 27 (the canine)'."}
+]}
+]

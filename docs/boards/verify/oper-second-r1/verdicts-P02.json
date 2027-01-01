@@ -1,0 +1,13 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "high", "detail": "Memory cue says peroxide 'bleaches enamel only'. This is false: it oxidizes chromogens in enamel and dentin, as option D's why-line and the cited record state. 'Peroxide = 1/3 of CP' is also garbled.", "suggestion": "'Carbamide peroxide releases about one-third as hydrogen peroxide; it reaches the pulp within 15 min; it whitens enamel and dentin, never restorations.'"},
+    {"check": "style", "severity": "low", "detail": "'...accurate EXCEPT one. Which is the EXCEPTION?' repeats itself.", "suggestion": "'According to the ADA, all of the following about peroxide bleaching are accurate EXCEPT:'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A (today) and D (6 months) are easy to drop.", "suggestion": "Consider 'in 24 hours' in place of 6 months."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "A, B and D each carry a source attribution ('cited by the ADA', 'The ADA reports', 'Fleisch et al. advise'); only C does not, and C is the key. 'Pure BPA is intentionally added' is also visibly loaded. The item can be answered without knowing the content.", "suggestion": "Remove all attributions from the options and word C like the others, e.g. 'BPA is a direct ingredient of most dental composites'."},
+    {"check": "style", "severity": "medium", "detail": "The stem cites 'Fleisch et al. (Pediatrics, 2010)', and A 'found baseline levels in 2-4 weeks' does not read as 'levels returned to baseline'.", "suggestion": "Stem: 'Which statement about BPA and dental resins is NOT accurate?' A: 'BPA levels return to baseline by 2-4 weeks after placement.'"}
+  ]}
+]

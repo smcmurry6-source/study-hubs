@@ -1,0 +1,44 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "No distractor is live: the stem's age (treated at 42) rules out B, C calls itself an 'element' rather than a timing rule, and D is unrelated, so matching 'learns ... from a new radiograph' to 'discovery' answers the item.",
+    "suggestion": "Replace C and D with plausible choices such as 'Res ipsa loquitur' (tempting for a retained fragment, but it concerns proof of negligence, not timing) and 'The statute of repose' (limits late suits rather than allowing them), with why lines and a cited record for each."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The claim that a federal limitation period applies to claims against federal providers is not supported by either cited record.",
+    "suggestion": "Drop it (it goes away if D is replaced) or cite the Federal Tort Claims Act."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem calls her 'Ms. Lopez', which signals that B is acceptable, and 'manages her own care and has named no health care agent' points straight at A; the other three are plainly good practice.",
+    "suggestion": "Name her without the title in the stem (e.g. 'Rosa Lopez, 78')."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that is not a subset of patients, and 'whatever their schooling or age' mirrors and negates C.",
+    "suggestion": "Shorten D to 'Every patient, at every visit' and replace A with a universal but wrong option, e.g. 'All patients, but only when a new treatment is first explained'."
+   }
+  ]
+ }
+]

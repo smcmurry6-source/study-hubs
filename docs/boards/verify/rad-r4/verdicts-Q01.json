@@ -1,0 +1,20 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[
+    {"check":"citation","severity":"low","detail":"C correctly prioritizes reviewing the existing images. RXS-3 supports justification generally, but the direct ADA statement on using earlier images appears in RXS-5 under R04.","suggestion":"Add RXS-5 to support reviewing the recent periapical image before ordering another exposure."}
+  ]},
+  {"id":"R03","verdict":"fix","issues":[
+    {"check":"ambiguity","severity":"medium","detail":"The case already includes a recent periapical image in R02 and the stem adds an unspecified supplemental image. If either is a usable first projection, B could describe the one additional view needed. C gives a count but omits the change in beam angulation that makes parallax possible. Two identical projections would fail.","suggestion":"Ask which complete set of images to compare, counting any suitable existing views. Specify two periapical views of the same region with a horizontal tube shift in C. A pair taken at the same angulation could serve as a distractor."},
+    {"check":"citation","severity":"medium","detail":"The shared patient is 59. OSC-4 describes management of developing dentition in pediatric dentistry. The geometry is applicable, but the cited guidance does not establish an adult imaging recommendation for this patient. RXQ-11 describes paralleling technique, which does not explain parallax.","suggestion":"Keep the adult case and ask about the localization technique using a dental radiography source that describes tube shift, or move the AAPD-specific question to a pediatric case."}
+  ]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[
+    {"check":"citation","severity":"low","detail":"The EN-27 excerpt only names percussion and palpation tests. It omits the pain criteria used to exclude D, although the reasoning is clinically sound.","suggestion":"Include the AAE definition of symptomatic apical periodontitis covering pain on biting, percussion or palpation."}
+  ]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"pass","issues":[]},
+  {"id":"R09","verdict":"pass","issues":[
+    {"check":"ambiguity","severity":"low","detail":"C specifies steam sterilization. RXS-11 establishes the need for heat sterilization, while the manufacturer's instructions determine compatibility with a specific cycle.","suggestion":"Use 'Clean it and heat-sterilize it according to the manufacturer’s instructions' in C, or specify a steam-compatible holder in the stem."}
+  ]}
+]

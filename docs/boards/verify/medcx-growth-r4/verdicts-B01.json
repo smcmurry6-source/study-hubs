@@ -1,0 +1,58 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D says 'latest blood counts.' The latest available counts could still be the three-day-old results in the box. The explanation and CH-7 emphasize whether the results reflect his current status.",
+        "suggestion": "Change D to 'His current blood counts and clinical status' and mention confirming with oncology whether repeat testing is needed."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 3 seems high. The history explicitly pairs each drug with its indication, and R05 reinforces the link between clopidogrel and the stent. Choosing D over B requires only one additional inference.",
+        "suggestion": "Consider difficulty 2 for this item in the shared case."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The AC-5 claim identifies tranexamic acid as an antifibrinolytic, which supports D. The printed quotation ends at 'antifibrinolytics' before naming the drug, so the drug-class link cannot be checked in the excerpt.",
+        "suggestion": "Include a quotation explicitly identifying tranexamic acid as an antifibrinolytic or describing its effect on fibrinolysis."
+      }
+    ]
+  }
+]

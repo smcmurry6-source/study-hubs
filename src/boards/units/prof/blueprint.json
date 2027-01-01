@@ -1,0 +1,1219 @@
+{
+  "unit": "prof",
+  "items_total": 72,
+  "case_items": 22,
+  "plan": {
+    "cog": {
+      "1": 7,
+      "2": 45,
+      "3": 20
+    },
+    "negatives": {
+      "count": 9,
+      "concepts": [
+        "patient-selection-discrimination",
+        "emergency-exception",
+        "behavior-guidance-consent",
+        "business-associate",
+        "deaf-patient-interpreter",
+        "older-patient-communication",
+        "npdb-queries",
+        "dea-prescription-rules",
+        "fee-splitting-advertising"
+      ]
+    },
+    "notes": [
+      "Level 3 is 20 of 72 (28%) and level 1 is 7 of 72 (10%), so the unit stays at or above 20% level 3 if up to three level-3 items are dropped in stage 4b (17 of 69, 25%). A concept's siblings count all its items, case uses included; its cog is for its standalone items, a case row's cog for that item.",
+      "Negatives (fmt except, not or least, in capitals): 9 of 72 (13%), all standalones, each on a concept with one item; the concept carrying one has fmt. EXCEPT/NOT/LEAST only, never 'Which statement is false'. No negative in any case item.",
+      "Lessons from earlier units: no key that is the one cautious option among confident ones; no second defensible answer (check every distractor against the fact's conditions); no mirror-pair options (one absolute against one 'case by case'); no hedge ('usually', 'may') only in the key; no case stem or box that names what a later item asks; INBDE format only (single best answer, 3-5 options, no all/none of the above).",
+      "Law, code and guidance are different things, and the line is itself tested: HIPAA, Section 1557, the Americans with Disabilities Act, CAPTA, DEA and NPDB rules are federal law; malpractice, consent law, reporting duties, record retention and delegation are state law; the ADA Code binds only American Dental Association members (never key it as a legal or licensing-board duty, ETH-1, ETH-2); AAPD, AMA, AHRQ, CDC, NIA, NIDCR, FDI and CLAS are guidance. Never key a guideline as 'required by law', and never key a state rule as national. Where the ADA Code and HIPAA differ (copies and fees: ETH-9 against HPA-12, HPA-13; sensitive information: ETH-10 against HPA-4), the stem names which one it asks about and the options never offer the other's answer as a distractor that is also right.",
+      "Key nothing past these records' conditions. The partial records, only within what is quoted: HPA-8 (don't key that treatment can't be refused over an unsigned acknowledgment; key the notice by the first service and the good-faith effort); HPA-20 (6 years only for HIPAA's own documentation, never as a chart-retention period); REC-3 (key the single line, initials and date and the separate electronic entry; 'never erase' is an inference, so never the sole basis of a key); REC-5 (copies free or nominal whatever the balance; never key who owns the original); ABU-3 (key 'suspicion, not proof' and reporting the facts; 'don't confront the caregiver' and any timing such as 'within 24 hours' are not keyed); ABU-4 (good-faith immunity only; no penalty for failing to report); ABU-10 (the definition, USPSTF grade B screening of women of reproductive age, the I statement, respecting a competent adult's wish where no law mandates a report; never 'document and offer resources', never a national IPV reporting duty); RM-16 (federal DEA registration only; no exemptions, no state registration); RM-18 (written signed Schedule II prescription, oral only in an emergency with the written one within 7 days; don't key e-prescribing or fax rules); QI-6 (peer review is protected in many settings, never 'always privileged'); QI-7 (CE and renewal vary by state; no hours or cycle).",
+      "Key nothing past these conditions either (verified records limited by state law, by which body speaks, or by law versus code versus guidance): ETH-9 (name the ADA Code for 'nominal cost' and 'whether or not paid'); ETH-13 and PM-1 (key only present throughout / in the office / not present; never which duty or level a state allows; PM-1 is FDI's wording); ETH-14 (the dental society's well-being committee; a board report is state law); ETH-15 (limit practice on qualified advice, not stop or tell every patient); ETH-16 (a patient exposed in the office; employee exposures are OSHA's, OS-2, not keyed here); ETH-17 (no number of days); ETH-19 and ABU-2 (the duty is state law; agency, timing and form vary; CAPTA conditions grants and does not itself require reporting); ETH-21 (inability to pay is not a listed category: the EXCEPT key, worded as not listed, never as 'ethical to refuse'); ETH-22 (referral only for skills the dentist lacks); ETH-24 (one difference of opinion is not gross or continual faulty treatment); ETH-27 (a flat advertising fee is permitted: the EXCEPT key); ETH-38 (false or misleading is the sole ethical standard; state boards also regulate); ICR-5 (written consent is not a federal requirement); ICR-6 (AAPD's form list); ICR-7 (which disclosure standard applies varies by state); ICR-8 and RM-8 (battery versus negligence as the general doctrine); ICR-9 (oral or written update is state law); ICR-12 (all three conditions; name AMA); ICR-15 (no national order of default surrogates; name AMA); ICR-16 (substituted judgment before best interest; name AMA); ICR-18 (foster caretakers vary by state); ICR-19 (assent is not a legal substitute); ICR-20 (never a single age or emancipation criterion); ICR-21 and ICR-22 (AAPD: communicative guidance needs no specific consent; everything else does); HPA-2 (a treating provider on referral is not a business associate: the EXCEPT key); HPA-4 (no signed form before sending records to a treating specialist); HPA-5 (not every use beyond TPO needs authorization); HPA-9 (no written authorization needed); HPA-10 (HIPAA permits the report; the duty is state law); HPA-12 (30 plus 30 days; never 15); HPA-13 (no search-and-retrieval fee); HPA-16 to HPA-18 (60 days is an outer limit; media for more than 500 residents of a state, HHS contemporaneously for 500 or more, HHS still told of a smaller breach); HPA-19 (no 'annual HIPAA training'); REC-4 (never a number of years); ABU-5 (a torn frenum is not proof; the mismatch is the key); ABU-6 (3.0 cm is a screening threshold); ABU-7 (severe caries alone is not neglect); ABU-8 and ABU-9 (no legal age for 'elder'; dentists are not keyed as national mandated reporters of elder abuse); COM-6 (one to three points is AHRQ's advice); COM-12 and COM-13 (bind covered entities, such as a practice taking Medicaid: the case box says so); COM-14 (title III; a minor never interprets at the patient's request); BEH-8 (key the five stages named); BEH-10 (Ask, Advise, Assess, Assist, Arrange in that order); LA-83 (no cutoff score); RM-1 (the set of four elements, never an order); RM-2 (no specialist standard, no locality rule); RM-3 (definition and the classic retained-object example only); RM-6 (no number of years); RM-9 (no dated-addendum key); RM-10 (the payer reports; no threshold either way); RM-12 (patients and the public cannot query); RM-14 (never 'HIV is automatically a disability' or 'the Court found the dentist liable'); RM-17 and RM-19 (which drug is in which schedule is not keyed from these); QI-1 (no 'QA is only retrospective'); QI-5 (Joint Commission rules bind accredited organizations, not every office).",
+      "Name the body in the stem as the records' stem_names say: 5 A's for BEH-10; 5 R's for BEH-11; AAPD for ABU-5, ABU-6, ABU-7, BEH-14, BEH-17, ICR-17, ICR-18, ICR-21, ICR-22, ICR-23, ICR-6, REC-1, REC-2, REC-3; ADA for ETH-1, ETH-14, ETH-17, ETH-2, ETH-21, ETH-30, ETH-38, ETH-9, QI-4; ADA (Americans with Disabilities Act) for COM-14; AHRQ for COM-3, COM-4, COM-5; AMA for ICR-12, ICR-15, ICR-16; Americans with Disabilities Act for RM-14; DEA for RM-16, RM-17, RM-19; FDI for PM-1; NIA for COM-15, COM-16, COM-17; NPDB for RM-10, RM-11, RM-12; Section 1557 for COM-12, COM-13. \"ADA\" in a stem means the American Dental Association (its Code); the disability law is always written out as the Americans with Disabilities Act, never abbreviated. No item keys a state-law number (an age of consent, a notice period, a retention period, a statute of limitations, CE hours, a reporting deadline).",
+      "Siblings: ethics-principles-and-code asks three different things (which principle a scenario applies, which principle a Code section sits under, and aspirational Principles versus the binding Code versus the law). abandonment-notice: the case asks what must happen before ending care; the standalone uses a different reason (a dentist relocating or retiring mid-treatment). prior-treatment-comments: the case is the comment to the patient (ETH-25); the standalone is gross or continual faulty treatment and the reviewing agency (ETH-24). battery-vs-negligence: one treats beyond the consent given (battery), one omits a material risk (negligence). tpo-minimum-necessary: one on sending the chart to a treating specialist without authorization, one on minimum necessary applying to front-desk or billing use but not to treatment disclosures. breach-notification: one on whether an incident is a breach (the presumption and the four-factor assessment), one on whom to notify and by when. abuse-red-flags: the case reads a 6-year-old's findings; the standalone is a torn frenum in an infant not yet walking, or bruising at the corners of the mouth. teach-back: the case asks how to check understanding; one standalone what to do when teach-back uncovers a misunderstanding, one universal precautions (everyone, not only those judged at risk). stages-of-change: the case reads contemplation; the standalone a different stage (preparation or action). mi-reflective-response: one picks the reflection to sustain talk, one names the righting reflex. dental-anxiety-management: the case is the stop signal; the standalone is measuring anxiety with the MDAS (no cutoff). negligence-four-elements: one finds the missing element (a bad result with no breach), one defines the standard of care. billing-honesty: one on waiving a copayment without telling the insurer, one on changing dates or upcoding. quality-improvement-tools: one sorts a measure into structure, process or outcome (fk FK10), one on root cause analysis looking for system (latent) errors rather than blame.",
+      "Overlaps: infect asks the employee's side of an exposure (OSHA, BE records); prof asks only the patient's side (ETH-16) and does not key OS-1 or OS-2, which are context for the law-versus-guidance line. anes owns sedation levels and dosing; prof cites LA-83 to LA-85 only for measuring anxiety and choosing behavioral tools first. pharm owns which drug is in which schedule and the cessation drugs (TOB-1); prof keys the 5 A's and 5 R's and the DEA refill rules, with TOB-1 as context for Assist. peds owns behavior guidance itself; prof asks only its consent (ICR-21, ICR-22).",
+      "Not covered by an item (in the notes only): ETH-8, ETH-10, ETH-12, ETH-18, ETH-20, ETH-26, ETH-28, ETH-29, ETH-32, ETH-35, ETH-36, ETH-37, ETH-39, ETH-40, ETH-41, ETH-42, ETH-43, ICR-3, ICR-7, ICR-11, ICR-24, HPA-1, HPA-3, HPA-6, HPA-8, HPA-11, HPA-14, HPA-15, HPA-19, HPA-21, REC-5, ABU-1, ABU-4, ABU-10, COM-1, COM-2, COM-6, COM-7, COM-8, COM-9, COM-10, COM-11, COM-18, COM-19, COM-20, COM-21, BEH-2, BEH-4, BEH-7, BEH-12, BEH-13, BEH-15, BEH-16, BEH-18, RM-5, RM-13, RM-15, RM-18, RM-20, PM-3, PM-4, QI-1, QI-6, QI-7.",
+      "Part B writes ids b-prof-0101 on; cases c-prof-0001 on."
+    ]
+  },
+  "sections": [
+    {
+      "sec": "prof-ethics",
+      "standalone": 6,
+      "in_cases": 3,
+      "fk": [
+        "FK9"
+      ],
+      "cc": [
+        "CC45"
+      ]
+    },
+    {
+      "sec": "prof-referral",
+      "standalone": 3,
+      "in_cases": 1,
+      "fk": [
+        "FK9"
+      ],
+      "cc": [
+        "CC42",
+        "CC50"
+      ]
+    },
+    {
+      "sec": "prof-consent",
+      "standalone": 5,
+      "in_cases": 3,
+      "fk": [
+        "FK9"
+      ],
+      "cc": [
+        "CC13"
+      ]
+    },
+    {
+      "sec": "prof-capacity",
+      "standalone": 3,
+      "in_cases": 3,
+      "fk": [
+        "FK9"
+      ],
+      "cc": [
+        "CC13"
+      ]
+    },
+    {
+      "sec": "prof-records",
+      "standalone": 3,
+      "in_cases": 1,
+      "fk": [
+        "FK9"
+      ],
+      "cc": [
+        "CC46"
+      ]
+    },
+    {
+      "sec": "prof-privacy",
+      "standalone": 6,
+      "in_cases": 3,
+      "fk": [
+        "FK9"
+      ],
+      "cc": [
+        "CC47",
+        "CC44"
+      ]
+    },
+    {
+      "sec": "prof-abuse",
+      "standalone": 3,
+      "in_cases": 3,
+      "fk": [
+        "FK9"
+      ],
+      "cc": [
+        "CC45"
+      ]
+    },
+    {
+      "sec": "prof-communication",
+      "standalone": 4,
+      "in_cases": 2,
+      "fk": [
+        "FK9"
+      ],
+      "cc": [
+        "CC15"
+      ]
+    },
+    {
+      "sec": "prof-behavior",
+      "standalone": 5,
+      "in_cases": 2,
+      "fk": [
+        "FK9"
+      ],
+      "cc": [
+        "CC15"
+      ]
+    },
+    {
+      "sec": "prof-risk",
+      "standalone": 6,
+      "in_cases": 1,
+      "fk": [
+        "FK9"
+      ],
+      "cc": [
+        "CC44"
+      ]
+    },
+    {
+      "sec": "prof-practice",
+      "standalone": 6,
+      "in_cases": 0,
+      "fk": [
+        "FK9",
+        "FK10"
+      ],
+      "cc": [
+        "CC47",
+        "CC49",
+        "CC55"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "concept": "ethics-principles-and-code",
+      "sec": "prof-ethics",
+      "refs": [
+        "ETH-1",
+        "ETH-2",
+        "ETH-3",
+        "ETH-4",
+        "ETH-5",
+        "ETH-6",
+        "ETH-7"
+      ],
+      "hy": "The five principles (autonomy, nonmaleficence, beneficence, justice, veracity) and which one a Code section sits under, plus aspirational Principles versus the binding Code versus the law, are the ethics core the exam returns to.",
+      "siblings": 3,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "patient-selection-discrimination",
+      "sec": "prof-ethics",
+      "refs": [
+        "ETH-21"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof",
+      "fmt": "except"
+    },
+    {
+      "concept": "emergency-care-arrangements",
+      "sec": "prof-ethics",
+      "refs": [
+        "ETH-23"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 1,
+      "phase": "prof"
+    },
+    {
+      "concept": "abandonment-notice",
+      "sec": "prof-ethics",
+      "refs": [
+        "ETH-17"
+      ],
+      "hy": "Ending care mid-treatment needs adequate notice, a chance to find another dentist and no harm to oral health in between; the classic abandonment item.",
+      "siblings": 2,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "hiv-patient-treatment",
+      "sec": "prof-ethics",
+      "refs": [
+        "ETH-22",
+        "ETH-21",
+        "RM-14"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "plan"
+    },
+    {
+      "concept": "patient-exposure-duty",
+      "sec": "prof-ethics",
+      "refs": [
+        "ETH-16"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "referral-and-return",
+      "sec": "prof-referral",
+      "refs": [
+        "ETH-11"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "impaired-colleague",
+      "sec": "prof-referral",
+      "refs": [
+        "ETH-14",
+        "ETH-15"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "prof"
+    },
+    {
+      "concept": "prior-treatment-comments",
+      "sec": "prof-referral",
+      "refs": [
+        "ETH-24",
+        "ETH-25"
+      ],
+      "hy": "Telling a patient about another dentist's work: truthful and justifiable, no disparaging, and only gross or continual faulty treatment goes to the reviewing agency.",
+      "siblings": 2,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "consent-is-a-process",
+      "sec": "prof-consent",
+      "refs": [
+        "ICR-1",
+        "ICR-5"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 1,
+      "phase": "prof"
+    },
+    {
+      "concept": "battery-vs-negligence",
+      "sec": "prof-consent",
+      "refs": [
+        "ICR-8",
+        "RM-8"
+      ],
+      "hy": "No consent (or treatment beyond it) is battery; consent without the needed disclosure is negligence: the legal split behind every consent question.",
+      "siblings": 2,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "consent-scope-change",
+      "sec": "prof-consent",
+      "refs": [
+        "ICR-9"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "tx"
+    },
+    {
+      "concept": "emergency-exception",
+      "sec": "prof-consent",
+      "refs": [
+        "ICR-12"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "tx",
+      "fmt": "except"
+    },
+    {
+      "concept": "blanket-consent-form",
+      "sec": "prof-consent",
+      "refs": [
+        "ICR-6",
+        "ICR-5"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "disclosure-elements",
+      "sec": "prof-consent",
+      "refs": [
+        "ICR-2",
+        "ICR-4"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "plan"
+    },
+    {
+      "concept": "informed-refusal",
+      "sec": "prof-consent",
+      "refs": [
+        "ICR-10"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "surrogate-substituted-judgment",
+      "sec": "prof-capacity",
+      "refs": [
+        "ICR-15",
+        "ICR-16"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "plan"
+    },
+    {
+      "concept": "emancipated-minor",
+      "sec": "prof-capacity",
+      "refs": [
+        "ICR-20",
+        "ICR-17"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "behavior-guidance-consent",
+      "sec": "prof-capacity",
+      "refs": [
+        "ICR-21",
+        "ICR-22",
+        "BEH-17"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof",
+      "fmt": "except"
+    },
+    {
+      "concept": "third-party-adult-authority",
+      "sec": "prof-capacity",
+      "refs": [
+        "ICR-18",
+        "ICR-17"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "prof"
+    },
+    {
+      "concept": "minor-assent",
+      "sec": "prof-capacity",
+      "refs": [
+        "ICR-19"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "capacity-four-abilities",
+      "sec": "prof-capacity",
+      "refs": [
+        "ICR-13",
+        "ICR-14"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "dx"
+    },
+    {
+      "concept": "record-correction",
+      "sec": "prof-records",
+      "refs": [
+        "REC-3",
+        "RM-9"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "record-components",
+      "sec": "prof-records",
+      "refs": [
+        "REC-1",
+        "REC-2"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 1,
+      "phase": "prof"
+    },
+    {
+      "concept": "record-retention",
+      "sec": "prof-records",
+      "refs": [
+        "REC-4",
+        "HPA-20"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "prof"
+    },
+    {
+      "concept": "records-copy-unpaid-balance",
+      "sec": "prof-records",
+      "refs": [
+        "ETH-9"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "business-associate",
+      "sec": "prof-privacy",
+      "refs": [
+        "HPA-2",
+        "HPA-4"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof",
+      "fmt": "except"
+    },
+    {
+      "concept": "tpo-minimum-necessary",
+      "sec": "prof-privacy",
+      "refs": [
+        "HPA-4",
+        "HPA-7"
+      ],
+      "hy": "Sharing PHI with a treating specialist needs no authorization and is not limited by minimum necessary: the HIPAA trap the exam sets most.",
+      "siblings": 2,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "family-involvement",
+      "sec": "prof-privacy",
+      "refs": [
+        "HPA-9"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "prof"
+    },
+    {
+      "concept": "breach-notification",
+      "sec": "prof-privacy",
+      "refs": [
+        "HPA-16",
+        "HPA-17",
+        "HPA-18"
+      ],
+      "hy": "A breach is presumed unless a risk assessment shows low probability; then individuals within 60 days, media for more than 500 in a state, HHS for every breach.",
+      "siblings": 2,
+      "cog": 3,
+      "phase": "prof"
+    },
+    {
+      "concept": "abuse-report-hipaa",
+      "sec": "prof-privacy",
+      "refs": [
+        "HPA-10",
+        "HPA-22"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "employer-request-authorization",
+      "sec": "prof-privacy",
+      "refs": [
+        "HPA-5",
+        "HPA-4"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "access-request-deadline",
+      "sec": "prof-privacy",
+      "refs": [
+        "HPA-12",
+        "HPA-13"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 1,
+      "phase": "prof"
+    },
+    {
+      "concept": "abuse-red-flags",
+      "sec": "prof-abuse",
+      "refs": [
+        "ABU-5"
+      ],
+      "hy": "Injuries in different stages of healing, or a history that does not fit the injury or the child's development, are what make a dentist suspect abuse.",
+      "siblings": 2,
+      "cog": 3,
+      "phase": "dx"
+    },
+    {
+      "concept": "dental-neglect-definition",
+      "sec": "prof-abuse",
+      "refs": [
+        "ABU-7",
+        "ICR-10"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "dx"
+    },
+    {
+      "concept": "elder-abuse-reporting",
+      "sec": "prof-abuse",
+      "refs": [
+        "ABU-8",
+        "ABU-9"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 1,
+      "phase": "prof"
+    },
+    {
+      "concept": "report-on-suspicion",
+      "sec": "prof-abuse",
+      "refs": [
+        "ABU-2",
+        "ABU-3",
+        "ETH-19"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "bite-mark-assessment",
+      "sec": "prof-abuse",
+      "refs": [
+        "ABU-6"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "dx"
+    },
+    {
+      "concept": "teach-back",
+      "sec": "prof-communication",
+      "refs": [
+        "COM-4",
+        "COM-5",
+        "COM-3"
+      ],
+      "hy": "Teach-back (the patient says it in his or her own words, not \"Do you understand?\") and universal precautions for everyone are the health-literacy items the exam expects.",
+      "siblings": 3,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "deaf-patient-interpreter",
+      "sec": "prof-communication",
+      "refs": [
+        "COM-14",
+        "COM-16"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "plan",
+      "fmt": "least"
+    },
+    {
+      "concept": "older-patient-communication",
+      "sec": "prof-communication",
+      "refs": [
+        "COM-15",
+        "COM-17"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof",
+      "fmt": "not"
+    },
+    {
+      "concept": "qualified-interpreter",
+      "sec": "prof-communication",
+      "refs": [
+        "COM-13",
+        "COM-12",
+        "ICR-23"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "plan"
+    },
+    {
+      "concept": "stages-of-change",
+      "sec": "prof-behavior",
+      "refs": [
+        "BEH-8",
+        "BEH-9"
+      ],
+      "hy": "Placing a patient in the Transtheoretical Model from what he or she says (precontemplation through maintenance, with the 6-month and 30-day cutoffs) decides how to counsel.",
+      "siblings": 2,
+      "cog": 2,
+      "phase": "dx"
+    },
+    {
+      "concept": "mi-reflective-response",
+      "sec": "prof-behavior",
+      "refs": [
+        "BEH-3",
+        "BEH-5",
+        "BEH-6",
+        "BEH-1"
+      ],
+      "hy": "Picking the motivational-interviewing reply (a reflection, not the righting reflex) to a patient's sustain talk is the behavioral item most often set.",
+      "siblings": 2,
+      "cog": 3,
+      "phase": "prof"
+    },
+    {
+      "concept": "tobacco-5as-5rs",
+      "sec": "prof-behavior",
+      "refs": [
+        "BEH-10",
+        "BEH-11",
+        "TOB-1"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "tx"
+    },
+    {
+      "concept": "dental-anxiety-management",
+      "sec": "prof-behavior",
+      "refs": [
+        "LA-83",
+        "LA-84",
+        "LA-85",
+        "BEH-14"
+      ],
+      "hy": "Measuring dental anxiety (MDAS) and the behavioral tools such as a stop signal, before sedation, are how anxious patients are handled.",
+      "siblings": 2,
+      "cog": 1,
+      "phase": "dx"
+    },
+    {
+      "concept": "negligence-four-elements",
+      "sec": "prof-risk",
+      "refs": [
+        "RM-1",
+        "RM-2",
+        "RM-4"
+      ],
+      "hy": "Duty, breach, causation and damages, with the reasonably prudent dentist as the standard: a bad result alone is never negligence.",
+      "siblings": 2,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "res-ipsa-loquitur",
+      "sec": "prof-risk",
+      "refs": [
+        "RM-3"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "statute-of-limitations-discovery",
+      "sec": "prof-risk",
+      "refs": [
+        "RM-6"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 3,
+      "phase": "prof"
+    },
+    {
+      "concept": "npdb-queries",
+      "sec": "prof-risk",
+      "refs": [
+        "RM-10",
+        "RM-11",
+        "RM-12"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof",
+      "fmt": "except"
+    },
+    {
+      "concept": "dea-prescription-rules",
+      "sec": "prof-risk",
+      "refs": [
+        "RM-17",
+        "RM-19",
+        "RM-16"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 1,
+      "phase": "prof",
+      "fmt": "not"
+    },
+    {
+      "concept": "secure-chart-after-claim",
+      "sec": "prof-risk",
+      "refs": [
+        "RM-9",
+        "REC-3"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "supervision-levels",
+      "sec": "prof-practice",
+      "refs": [
+        "PM-1",
+        "PM-2",
+        "ETH-13",
+        "RM-7"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "billing-honesty",
+      "sec": "prof-practice",
+      "refs": [
+        "ETH-30",
+        "ETH-31",
+        "ETH-33",
+        "ETH-34"
+      ],
+      "hy": "Waiving a copayment without telling the insurer, changing dates, upcoding and raising fees because of coverage are the billing frauds the exam names.",
+      "siblings": 2,
+      "cog": 2,
+      "phase": "prof"
+    },
+    {
+      "concept": "fee-splitting-advertising",
+      "sec": "prof-practice",
+      "refs": [
+        "ETH-27",
+        "ETH-38"
+      ],
+      "hy": null,
+      "siblings": 1,
+      "cog": 2,
+      "phase": "prof",
+      "fmt": "except"
+    },
+    {
+      "concept": "quality-improvement-tools",
+      "sec": "prof-practice",
+      "refs": [
+        "QI-3",
+        "QI-5",
+        "QI-2",
+        "QI-4"
+      ],
+      "hy": "Donabedian's structure, process and outcome, and root cause analysis that looks for system errors rather than blame, are the quality items (FK10 for the measures).",
+      "siblings": 2,
+      "cog": 2,
+      "phase": "prof",
+      "fk": "FK10"
+    }
+  ],
+  "cases": [
+    {
+      "id": "c-prof-0001",
+      "units": [
+        "prof"
+      ],
+      "outline": "A 15-year-old brought by her grandmother for the extraction of a nonrestorable tooth 19, with the mother (sole legal custody) at work: how the dentist can get valid permission today, why the general consent form the mother signed last year does not cover it, what the girl's own agreement counts for, and a behavioral way to help her through it. The box never says whether the grandmother can consent, never mentions the general form (item 2's stem brings it in) and never names a technique. Item 1's options must not include relying on the general form (item 2 asks that). Item 3's stem must not use the word \"assent\" in the stem; the options carry it. Item 4's options are behavioral or advanced techniques, with the stop signal keyed; none of its stems repeats the consent answer. No state age of consent is keyed anywhere (ICR-20).",
+      "box": {
+        "patient": "Female, 15 years old",
+        "cc": "Grandmother: \"Her back tooth on the bottom left has been killing her since the weekend.\" (4 days)",
+        "hx": [
+          "No medical conditions",
+          "Ibuprofen 400 mg as needed, bought over the counter, last dose this morning",
+          "Last dental visit 14 months ago at this office (new-patient examination)",
+          "No known drug allergies",
+          "Lives with her mother, who has sole legal custody after a divorce (copy of the custody order in the chart); 10th grade; plays club soccer",
+          "Brought today by her maternal grandmother, who drives her to most appointments"
+        ],
+        "findings": [
+          "BP 112/70, pulse 92, temperature 98.8 °F",
+          "Tooth 19: large carious lesion extending into the furcation; tender to percussion; no swelling",
+          "Periapical radiograph, tooth 19: caries reaching the pulp and the furcation; apical radiolucency on the mesial and distal roots",
+          "The dentist and the patient agree that tooth 19 is not restorable; the plan is extraction today",
+          "The mother is at work and can be reached by phone",
+          "The patient says she wants the tooth \"out today\", and that she cried through a filling at another office last year and \"hated every second\""
+        ]
+      },
+      "items": [
+        {
+          "phase": "prof",
+          "concept": "third-party-adult-authority",
+          "refs": [
+            "ICR-18",
+            "ICR-17"
+          ],
+          "cog": 3,
+          "stem": "Asks how the dentist can obtain valid permission for today's extraction (key: the mother's consent by telephone, with every element of informed consent presented, documented in the chart and ideally witnessed; the grandmother alone has no legal authority)."
+        },
+        {
+          "phase": "prof",
+          "concept": "blanket-consent-form",
+          "refs": [
+            "ICR-6",
+            "ICR-5"
+          ],
+          "cog": 2,
+          "stem": "The grandmother points out that the mother signed the practice's general consent form at the new-patient visit (\"any and all treatment deemed necessary\"); asks whether that form is enough for the extraction (key: no, consent must be procedure specific; blanket wording is too broad)."
+        },
+        {
+          "phase": "prof",
+          "concept": "minor-assent",
+          "refs": [
+            "ICR-19"
+          ],
+          "cog": 2,
+          "stem": "Asks what role the 15-year-old's own agreement plays in the decision (key: her assent is sought, but her parent is the one who consents)."
+        },
+        {
+          "phase": "plan",
+          "concept": "dental-anxiety-management",
+          "refs": [
+            "LA-84",
+            "BEH-14"
+          ],
+          "cog": 2,
+          "stem": "Asks which technique, practiced before the extraction begins, best helps her cope during it (key: a stop signal such as raising a hand, honored promptly)."
+        }
+      ]
+    },
+    {
+      "id": "c-prof-0002",
+      "units": [
+        "prof"
+      ],
+      "outline": "A 6-year-old with a displaced primary incisor, a torn frenum, bruises of different colors and a curved mark on the arm, whose mother's story changes: which finding most raises concern for abuse, what the arm mark's measurement suggests, the dentist's duty, and whether HIPAA lets the dentist share records with child protective services over the mother's objection. The box never uses the words abuse, suspicious, inflicted or bite; it reports the measurement as an intercanine distance only. Item 1's options are single findings from the box (the bruises in different stages of healing keyed; the torn frenum, the displaced incisor and the lip laceration are distractors that fit a fall in a mobile child, ABU-5), and the mismatched history is not offered as an option. Item 2's stem must not mention reporting; item 3's must not mention HIPAA or records; item 4's stem brings in the mother's objection. No reporting deadline, agency name or penalty from a state law is keyed (ABU-2, ABU-3, ABU-4).",
+      "box": {
+        "patient": "Male, 6 years old",
+        "cc": "Mother: \"He fell off the couch and hit his mouth.\" (yesterday evening)",
+        "hx": [
+          "Attention-deficit/hyperactivity disorder",
+          "Methylphenidate extended-release 18 mg each morning",
+          "Missed his last two recall appointments; last seen 11 months ago with no caries",
+          "No known drug allergies",
+          "Lives with his mother, her boyfriend and a 2-year-old sister; first grade"
+        ],
+        "findings": [
+          "Brought by his mother; her boyfriend waits in the reception area",
+          "Pulse 104; temperature 98.6 °F; quiet, looks at his mother before answering and does not say how he was hurt",
+          "Tooth E displaced palatally and mobile; tooth F intact; healing 1 cm laceration of the upper lip; torn maxillary labial frenum",
+          "Bruises on both cheeks: purple on the left, yellow-green on the right",
+          "Upper left arm, seen when he takes off his jacket: two opposing curved rows of small bruises forming an oval; intercanine distance measured at 3.5 cm",
+          "Asked again later, the mother says he fell at the playground"
+        ]
+      },
+      "items": [
+        {
+          "phase": "dx",
+          "concept": "abuse-red-flags",
+          "refs": [
+            "ABU-5"
+          ],
+          "cog": 3,
+          "stem": "Asks which finding most raises concern that the injuries were inflicted (key: bruises in different stages of healing)."
+        },
+        {
+          "phase": "dx",
+          "concept": "bite-mark-assessment",
+          "refs": [
+            "ABU-6"
+          ],
+          "cog": 2,
+          "stem": "Asks what the mark on his arm, with its 3.5 cm intercanine distance, most likely is (key: a bite by an adult human)."
+        },
+        {
+          "phase": "prof",
+          "concept": "report-on-suspicion",
+          "refs": [
+            "ABU-2",
+            "ABU-3",
+            "ETH-19"
+          ],
+          "cog": 2,
+          "stem": "Asks the dentist's responsibility now (key: report the suspicion to child protective services or law enforcement; proof is not needed)."
+        },
+        {
+          "phase": "prof",
+          "concept": "abuse-report-hipaa",
+          "refs": [
+            "HPA-10",
+            "HPA-22"
+          ],
+          "cog": 2,
+          "stem": "The mother says the dentist may not share her son's records with anyone without her written permission; asks what HIPAA allows (key: disclosure to the authority that receives child abuse reports, without her authorization)."
+        }
+      ]
+    },
+    {
+      "id": "c-prof-0003",
+      "units": [
+        "prof"
+      ],
+      "outline": "A 68-year-old Spanish-speaking woman with limited English and little schooling refuses the extraction of tooth 30 with a periapical abscess, at a practice that takes Medicaid (so Section 1557 binds it, COM-12): who interprets, what the consent discussion must cover, how to check she understood, whether she can decide for herself when her daughter phones to say she cannot, and what to do when she still refuses. The box says the grandson offers to translate and the receptionist \"speaks some Spanish\", never who should interpret. Item 2's options each leave out one element (no-treatment and its risks among them). Item 3's stem must not describe what she says back. Item 4's stem brings in the daughter's call and must not say whether she understood; the box shows she manages her own affairs. Item 5's stem says she still declines; the key is explaining the consequences and documenting the refusal (a signed refusal form ideally), never dismissal or the daughter's consent. No item keys that federal law requires a signed consent form (ICR-5).",
+      "box": {
+        "patient": "Female, 68 years old",
+        "cc": "\"I don't want you to pull my tooth.\" (in Spanish, as translated by her grandson; lower right pain for 2 weeks)",
+        "hx": [
+          "Type 2 diabetes; hypertension",
+          "Metformin 1,000 mg twice daily; amlodipine 5 mg daily",
+          "Last dental visit 6 years ago, in another country",
+          "Allergy: sulfa drugs (rash)",
+          "Speaks Spanish; reads and speaks little English; finished fourth grade",
+          "Lives alone, pays her own bills and takes the bus to her appointments; her daughter lives in another state"
+        ],
+        "findings": [
+          "BP 142/86, pulse 80, temperature 99.1 °F; random blood glucose by fingerstick 168 mg/dL",
+          "Tooth 30: fractured to the gingiva with recurrent caries; tender to percussion; localized buccal swelling, no fever",
+          "Periapical radiograph, tooth 30: caries into the pulp chamber; 5 mm apical radiolucency on the distal root",
+          "The dentist judges tooth 30 nonrestorable",
+          "The practice accepts Medicaid; the front-desk receptionist speaks some Spanish and has no interpreter training",
+          "Her 12-year-old grandson came with her and offers to translate"
+        ]
+      },
+      "items": [
+        {
+          "phase": "plan",
+          "concept": "qualified-interpreter",
+          "refs": [
+            "COM-13",
+            "COM-12",
+            "ICR-23"
+          ],
+          "cog": 3,
+          "stem": "Asks who should interpret the consent discussion (key: a qualified interpreter, at no cost to her; not the grandson or the receptionist)."
+        },
+        {
+          "phase": "plan",
+          "concept": "disclosure-elements",
+          "refs": [
+            "ICR-2",
+            "ICR-4"
+          ],
+          "cog": 2,
+          "stem": "Asks which set of information the dentist must give her (key: the diagnosis, the nature and purpose of the extraction, its risks and benefits, and the reasonable alternatives with their risks and benefits, no treatment included)."
+        },
+        {
+          "phase": "prof",
+          "concept": "teach-back",
+          "refs": [
+            "COM-4",
+            "COM-5"
+          ],
+          "cog": 2,
+          "stem": "Asks the best way to check that she has understood the explanation (key: ask her to say in her own words what could happen if the tooth stays)."
+        },
+        {
+          "phase": "dx",
+          "concept": "capacity-four-abilities",
+          "refs": [
+            "ICR-13",
+            "ICR-14"
+          ],
+          "cog": 3,
+          "stem": "Her daughter phones and says her mother \"can't decide for herself\" and the tooth should come out anyway; asks what decides whether the patient can make this choice (key: her abilities to understand, appreciate, reason and express a choice, judged by the dentist for this decision; refusing or speaking another language is not incapacity)."
+        },
+        {
+          "phase": "prof",
+          "concept": "informed-refusal",
+          "refs": [
+            "ICR-10"
+          ],
+          "cog": 2,
+          "stem": "After the discussion she still declines the extraction and any alternative; asks what the dentist should do (key: explain the consequences of refusing and document the refusal in the record, ideally with a refusal form she signs)."
+        }
+      ]
+    },
+    {
+      "id": "c-prof-0004",
+      "units": [
+        "prof"
+      ],
+      "outline": "A 44-year-old man with well-controlled HIV infection needs scaling and root planing: an associate wants to send him to a hospital clinic, his readiness to quit smoking, the dentist's duty when his own blood reaches the patient, and his employer's request for his records. The box's labs show nothing medical that needs another's skills, so referral rests on HIV status alone (ETH-22); it never says what anyone proposed. Item 1's stem brings in the associate's suggestion; the key names the American Dental Association's Code or the Americans with Disabilities Act, never both as \"ADA\" (write the law out). Item 2 reads his own words in the box. Item 3's stem says the dentist's glove tears and the dentist's cut finger bleeds into the patient's mouth (the dentist is the source; ETH-16 covers the patient, not an employee: no OSHA key here). Item 4's stem brings in the employer's call; its options must not include an ADA Code key on sensitive information (ETH-10), only HIPAA's rule.",
+      "box": {
+        "patient": "Male, 44 years old",
+        "cc": "\"My gums bleed when I brush, and my old dentist retired.\" (3 months)",
+        "hx": [
+          "HIV infection, diagnosed 2015; hyperlipidemia",
+          "Bictegravir/emtricitabine/tenofovir alafenamide (Biktarvy®) one tablet daily; atorvastatin 20 mg daily",
+          "Last dental cleaning 2 years ago",
+          "No known drug allergies",
+          "Smokes 1 pack a day for 25 years; says he has been \"thinking about quitting sometime in the next few months\" but has not picked a date",
+          "Warehouse shift supervisor; lives with his partner"
+        ],
+        "findings": [
+          "BP 128/82, pulse 76",
+          "Labs from his physician last month: HIV viral load undetectable; CD4 count 720 cells/µL; platelets 240,000/µL",
+          "Generalized 4-6 mm probing depths with bleeding on probing; heavy subgingival calculus",
+          "Radiographs: generalized horizontal bone loss to the middle third of the roots",
+          "Plan: scaling and root planing in four quadrants",
+          "He wrote his HIV status on the health history form and asks who will see it"
+        ]
+      },
+      "items": [
+        {
+          "phase": "plan",
+          "concept": "hiv-patient-treatment",
+          "refs": [
+            "ETH-22",
+            "ETH-21",
+            "RM-14"
+          ],
+          "cog": 3,
+          "stem": "A new associate suggests sending him to the hospital dental clinic for the scaling and root planing because of his HIV; asks the most appropriate course (key: treat him in the office as any other patient, with standard precautions)."
+        },
+        {
+          "phase": "dx",
+          "concept": "stages-of-change",
+          "refs": [
+            "BEH-8",
+            "BEH-9"
+          ],
+          "cog": 2,
+          "stem": "Asks his stage of change for smoking (key: contemplation)."
+        },
+        {
+          "phase": "prof",
+          "concept": "patient-exposure-duty",
+          "refs": [
+            "ETH-16"
+          ],
+          "cog": 2,
+          "stem": "During the second quadrant the dentist's glove tears and blood from the dentist's cut finger enters the patient's mouth; asks what the ADA Code requires of the dentist (key: tell the patient at once that he needs postexposure evaluation, refer him for it, and give the dentist's own status and submit to testing)."
+        },
+        {
+          "phase": "prof",
+          "concept": "employer-request-authorization",
+          "refs": [
+            "HPA-5",
+            "HPA-4"
+          ],
+          "cog": 2,
+          "stem": "His employer's human resources office calls for his visit dates and diagnosis for a leave form; asks what HIPAA requires before the office sends them (key: his written authorization)."
+        }
+      ]
+    },
+    {
+      "id": "c-prof-0005",
+      "units": [
+        "prof"
+      ],
+      "outline": "A 52-year-old with a provisional crown on tooth 3 and an unfinished root canal on tooth 14 disputes her balance and the dentist wants her out of the practice: what he must do before ending care, a new dentist's request for copies with the balance unpaid (ADA Code), the patient's own written request (HIPAA's deadline), how the new dentist answers her question about the earlier work, and what to do with the chart when an attorney's letter arrives. The box never says \"dismiss\" as decided or names a notice period; no item keys a number of days for notice (ETH-17). Item 2 names the ADA Code and keys \"whether or not the account is paid\" (ETH-9); item 3 names HIPAA and keys 30 days with one 30-day extension (HPA-12), never 15. Item 4's stem gives what the new dentist finds; the key is a truthful, justifiable comment, ideally after consulting the first dentist, not a report to the board (one open margin is not gross or continual faulty treatment, ETH-24). Item 5's stem brings in the attorney's letter and the office manager's idea of adding a note dated earlier; the key is securing the chart unaltered; no option is a dated addendum (RM-9).",
+      "box": {
+        "patient": "Female, 52 years old",
+        "cc": "\"My insurance didn't pay what you told me it would, and I'm not paying the rest.\" (2 weeks)",
+        "hx": [
+          "Hypertension",
+          "Lisinopril 10 mg daily",
+          "Tooth 3: crown preparation 3 weeks ago, provisional crown on temporary cement; tooth 14: pulpectomy and temporary restoration 2 weeks ago, canals not yet obturated",
+          "Allergy: penicillin (hives)",
+          "Nonsmoker; works as a paralegal"
+        ],
+        "findings": [
+          "Balance of $1,840 after her insurer paid less than the estimate; she told the front desk on the phone today that she will not pay it",
+          "She posted a one-star online review of the practice yesterday",
+          "Her next appointment, to finish tooth 14, is in 5 days; she reports no pain today",
+          "The dentist tells the office manager he no longer wants to treat her"
+        ]
+      },
+      "items": [
+        {
+          "phase": "prof",
+          "concept": "abandonment-notice",
+          "refs": [
+            "ETH-17"
+          ],
+          "cog": 2,
+          "stem": "Asks what the dentist must do before he stops treating her (key: give her adequate notice and the chance to find another dentist, and make sure her oral health is not jeopardized meanwhile)."
+        },
+        {
+          "phase": "prof",
+          "concept": "records-copy-unpaid-balance",
+          "refs": [
+            "ETH-9"
+          ],
+          "cog": 2,
+          "stem": "A month later her new dentist asks for copies of her radiographs and records; the balance is still unpaid; asks what the ADA Code requires (key: send the copies free or for a nominal cost, whether or not the account is paid)."
+        },
+        {
+          "phase": "prof",
+          "concept": "access-request-deadline",
+          "refs": [
+            "HPA-12"
+          ],
+          "cog": 1,
+          "stem": "She also asks in writing for a copy of her own record; asks how long HIPAA allows the practice to act on the request (key: 30 days, with one extension of up to 30 more days given in writing with the reason)."
+        },
+        {
+          "phase": "prof",
+          "concept": "prior-treatment-comments",
+          "refs": [
+            "ETH-25",
+            "ETH-24"
+          ],
+          "cog": 3,
+          "stem": "The new dentist finds an open margin on the provisional crown on tooth 3, and she asks whether the first dentist \"botched\" her care; asks the most appropriate response (key: a truthful, informed and justifiable account of her current condition, ideally after consulting the first dentist, without disparaging him)."
+        },
+        {
+          "phase": "prof",
+          "concept": "secure-chart-after-claim",
+          "refs": [
+            "RM-9",
+            "REC-3"
+          ],
+          "cog": 2,
+          "stem": "A letter from her attorney arrives, and the office manager wants to add a note about the fee discussion dated before the letter; asks what the practice should do with the chart (key: secure it and make no change to it)."
+        }
+      ]
+    }
+  ]
+}

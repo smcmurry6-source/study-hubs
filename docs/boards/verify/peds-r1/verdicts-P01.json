@@ -1,0 +1,179 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "D indicates a failed cement seal. OSP-6 distinguishes recementation from appliance repair, and the band itself may be sound.",
+        "suggestion": "Ask which finding most strongly indicates a need for corrective work on the appliance."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C assumes the sweet tea contains sugar. The CAR-7 threshold applies to sugar-containing drinks.",
+        "suggestion": "Specify sugar-sweetened tea in the patient history."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "B and C propose the same plan for this child, 5% sodium fluoride varnish on the same facial lesions. Only the reasons differ. This makes both easy to discard together and leaves A competing with waiting for decay to deepen.",
+        "suggestion": "Retain one varnish option and replace the other with a distinct plan, such as home fluoride toothpaste with surveillance alone. Explain why the arrest recommendation applies and give the twice-yearly 38% silver diamine fluoride schedule from NRT-2."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-119 states the crown-only handling rule that supports D, but the printed excerpts concern replantation and dry time. None documents where to hold the tooth.",
+        "suggestion": "Include the IADT first-aid passage on grasping the crown and avoiding the root in EN-119."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D allows retesting for new spontaneous pain, a reasonable addition to scheduled reviews. Its rationale assumes the dentist would wait for pain before retesting.",
+        "suggestion": "Reword D as 'Defer repeat testing until spontaneous pain develops.'"
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A and B could be parts of a single accident, such as a sibling collision that caused a fall on the stairs. The box gives the order in which the mother mentions them. The explanation for D assumes she replaced one account with an incompatible account.",
+        "suggestion": "Specify that she first attributes the cut to falling down stairs and later denies a fall, attributing the same cut to a collision on level ground. Keep the conclusion at suspicion."
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks what evidence triggers reporting. A definitive diagnosis (A) would also trigger it, and a direct disclosure (C) can suffice. The explanations rule those out on the basis of what is required at minimum.",
+        "suggestion": "Ask 'What is the usual minimum evidentiary threshold for a dentist to report suspected child abuse under state law?' Retain the qualification about variation across states."
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R16",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, C and D all explicitly describe unavailable rides. B alone mentions restored access and deliberate refusal, and echoes 'access' from the stem. A student can select the outlier without distinguishing a barrier to care from willful failure under ABU-7.",
+        "suggestion": "Give at least one distractor restored transportation as well. For example, replace C with 'After rides resume, the mother books the first available visit despite worsening decay.' Explain how seeking available care differs from refusal."
+      }
+    ]
+  },
+  {
+    "id": "R17",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C can be assembled from the repeated opening 'Keep his assistant' in A, C and D and the ending 'with brief cues' in B and C. It is the only option at their intersection.",
+        "suggestion": "Balance the choices by crossing familiar versus rotating staff with gradual versus single-visit sound exposure. Put the use of brief cues in the stem."
+      }
+    ]
+  },
+  {
+    "id": "R18",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The BEH-13 claim supports A, but the printed excerpts skip the description of 'show', the step tested here.",
+        "suggestion": "Include the AAPD sentence describing the sensory aspects of the demonstration. Ask which action illustrates the auditory part of 'show' to match A precisely."
+      }
+    ]
+  },
+  {
+    "id": "R19",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B is still best given the child's pain report, but the explanation and A's rationale assume the rehearsed signal specifically requests a break. Its meaning is unstated.",
+        "suggestion": "Call it the child's agreed stop signal in the stem."
+      }
+    ]
+  },
+  {
+    "id": "R20",
+    "verdict": "pass",
+    "issues": []
+  }
+]

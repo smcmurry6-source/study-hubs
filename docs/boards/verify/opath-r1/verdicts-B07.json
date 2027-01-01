@@ -1,0 +1,138 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (congenital epulis) is a newborn lesion, so the age of 46 removes it at once, and the box's 'no epithelial atypia' weakens A and D. B is also the only option naming a granular cell tumor.",
+    "suggestion": "Optionally replace C with another adult option, e.g. 'Reactive epithelial hyperplasia over a neurofibroma'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The explanation calls it a 'smooth pink dome'. The photograph shows an elongated, oval, apparently pedunculated nodule rather than a broad dome.",
+    "suggestion": "Write 'a smooth pink nodule'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The chief complaint ('I keep biting it') points straight at the only option named for irritation. The mucocele distractor is still defensible as a trap, so this is polish.",
+    "suggestion": "Optionally have the patient say 'I sometimes catch it between my teeth'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (laser vaporization) and B (replacing the amalgam) are easy to dismiss, so D is the only real competitor.",
+    "suggestion": "Optionally replace A with 'Brush cytology of the macule' or 'Reassure the patient that it is an amalgam tattoo'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box line 'Periapical radiograph: no metal fragments' shows that a radiograph is the first step, which answers R06 if the two are seen together.",
+    "suggestion": "Keep R04 and R06 apart in any fixed sequence."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The key, B 'Traumatic neuroma', states its own non-viral cause (trauma) in its name, and it is the only nerve lesion among three epithelial growths. A student can answer without knowing which lesions are linked to HPV. The explanation's claim that focal epithelial hyperplasia is the tempting pick does not hold up against a key called 'traumatic'.",
+    "suggestion": "Replace B with a non-HPV lesion whose name does not give it away, e.g. 'Granular cell tumor' (cite STM-10; its overlying epithelium can thicken, which makes it a real trap), and rewrite the B why, explanation and memory cue to match."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation says peripheral ossifying fibroma 'is common in pregnancy'. This rests on a single line in one case series. STM-4's claim does not assert it, and standard teaching ties POF to teenagers and young adult females, with pyogenic granuloma as the pregnancy lesion. Students would learn a doubtful association.",
+    "suggestion": "Write: 'A peripheral ossifying fibroma is the most tempting wrong answer, because it also grows on the gingiva and favors females, but it is a cellular fibrous lesion with calcified material and few vessels.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box's 'no calcified material, no giant cells' rules out B and C explicitly.",
+    "suggestion": "Optionally describe only what is present (ulcerated surface, granulation tissue, many small vessels)."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B, C and D each name a vascular lesion ('vascular', 'varix', 'hemangioma'), so the hematoma stands out. 'Vascular' in B is an unneeded cue.",
+    "suggestion": "Change B to 'Enlarged red gingiva in Sturge-Weber syndrome'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option with a severity adjective ('Aggressive').",
+    "suggestion": "Use 'Medullary thyroid carcinoma'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and why lines never mention pheochromocytoma, the other dangerous part of MEN2B (STM-15), which matters for dental care and before any surgery.",
+    "suggestion": "Add: 'MEN2B also carries a risk of pheochromocytoma, which the physician rules out before any surgery.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives no urgency, although new pigment with weight loss and BP 92/58 carries a risk of adrenal crisis. It also does not say that an ACTH (cosyntropin) stimulation test confirms the diagnosis.",
+    "suggestion": "Add: 'Refer promptly; the physician confirms with an ACTH stimulation test, and untreated disease risks adrenal crisis.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The B why says diabetes does not bring darkening skin. Hemochromatosis can cause both diabetes and pigmentation, though it is not the best fit here and glucose testing would not reveal it.",
+    "suggestion": "Write: 'Glucose testing may explain fatigue and weight loss in diabetes, but not the new diffuse pigment with low blood pressure.'"
+   }
+  ]
+ }
+]

@@ -1,0 +1,352 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The C rationale repeats the entire PR-6 sentence “Furcation involvement is no reason for extraction” verbatim without quotation marks.",
+          "suggestion": "Apply the principle to the case. For example, “This isolated furcation defect does not by itself warrant losing a stable molar.”"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "PT-4 supports B in its summary, but the quoted 4–5 mm recommendation ends midword at “we suggest repe”.",
+          "suggestion": "Restore the rest of the recommendation on repeated instrumentation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The PT-4 excerpt supporting A ends at “we suggest repe”. Its claim states the correct 4–5 mm recommendation, but the quoted text cuts off the intervention.",
+          "suggestion": "Complete the R3.1 quotation through the recommendation for repeated subgingival instrumentation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0119",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "If feedback is shown item by item, R01 explicitly labels this same non-through 4 mm defect Class II and gives the horizontal cutoff. That eliminates A and B before the learner interprets the horizontal measurement. The vertical subclass still distinguishes C from D.",
+          "suggestion": "Ask R02 before R01 or withhold R01 feedback until both answers have been submitted."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "If feedback is immediate, R01’s explanation explicitly classifies this same 4 mm horizontal finding as Class II. That eliminates A and B here, although the student still needs the vertical subclass.",
+          "suggestion": "Release the explanations for R01 and R02 after both responses are recorded."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and A–C call 5 mm the greatest interdental CAL. The box identifies only the greatest percentage of radiographic bone loss. Six other affected teeth have no CAL values reported. C still follows from the documented CAL of at least 5 mm and the 6 mm pocket.",
+          "suggestion": "Mark 5 mm as the maximum interdental CAL in the box, or state that the documented site already meets the severity threshold."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation categorically excludes every stage IV factor for D. The stable bite and lack of mobility are helpful, but chewing function is not reported and PS-5 separately lists masticatory dysfunction requiring complex rehabilitation.",
+          "suggestion": "Add normal chewing function to the box or say that no stage IV factor is reported."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation for C calls 5 mm the greatest interdental CAL. Only the radiographic percentage is explicitly identified as the maximum across the dentition. The known CAL already establishes at least stage III, so this does not change the key.",
+          "suggestion": "Identify the 5 mm measurement as the greatest interdental CAL or say that at least one site has CAL of 5 mm."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C alone gives a calculated ratio and addresses both modifiers together. A and B rely on categorical claims about individual risks, and D requires old records. Recognizing that bone loss relative to age matters singles out C without calculating the ratio or interpreting the two thresholds.",
+          "suggestion": "Give parallel grade, bone-loss-to-age ratio and modifier interpretations in the options. Include a Grade C distractor using 0.7 but incorrectly treating the two Grade B modifiers as additive, and a distractor using the less affected tooth."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A alone reports a calculated ratio and considers both modifier thresholds. B ignores smoking and bone loss, C uses the absolute “at any level,” and D requires records the box explicitly says are unavailable. A student can favor A on completeness without deciding where 0.7 falls or how the modifiers work.",
+          "suggestion": "Give the ratio in the stem and use parallel explanations. For example, contrast remaining at B with moving to C because of smoking, moving to C because of diabetes, or moving to C because the two B modifiers are mistakenly treated as cumulative. Update the option rationales."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B is supported by the upper bound of 8/28. The explanation and B rationale add a rule about counting teeth at stage-defining severity that the supplied PS-6 excerpt does not specify.",
+          "suggestion": "Keep the upper-bound argument without needing the extra rule. At most 8 of 28 teeth are involved, so the proportion cannot reach 30%."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0161",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B says to defer CBCT, while its rationale treats deferral as dismissing the probing finding. A dentist can accept a shallow clinical defect and defer CBCT when it would not change care. A remains the best general principle, but the rationale assumes a stronger claim than B makes.",
+          "suggestion": "Make the incorrect inference explicit in B, for example, “Defer CBCT because a negative periapical view rules out involvement.” Explain that a two-dimensional view can miss the defect and that the need for CBCT depends on its impact on care."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option offering a balanced clinical judgment. A, C and D each impose a single imaging rule, with “whenever” in D especially conspicuous. This cues B even without interpreting the discrepancy.",
+          "suggestion": "Use parallel options describing specific reasons to consider imaging. Have B identify a treatment decision that depends on the unresolved anatomy and warrants the exposure and cost. Contrast it with documenting baseline anatomy, confirming a clinically evident shallow lesion, or repeating information already sufficient for planning."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The rationale for A equates deferring CBCT with dismissing the probing finding. A clinician can accept shallow involvement, treat it and defer imaging when further detail would not change care. The problem with A is using a negative periapical image as the deciding factor.",
+          "suggestion": "Explain that a negative periapical view alone cannot determine the incremental value of CBCT. Deferral is reasonable if additional information would not affect management."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0166",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B and C refer to 'both sides of the margin' just after the stem discusses the crown. A reader could take this to mean the restorative margin. PI-9 concerns the mucosal margin.",
+          "suggestion": "Use 'above and below the mucosal margin' in B and C and 'above the mucosal margin only' in A and D."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A and C refer to 'both sides of the margin' immediately after discussing the crown. A crown margin and the peri-implant mucosal margin can be at different levels. Only the explanation specifies the landmark used in PI-9.",
+          "suggestion": "Use 'above and below the mucosal margin' in A and C and 'above the mucosal margin only' in B and D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B assumes the two points are separate probing sites on the same implant. 'After initial therapy' also leaves the intervention and reassessment implicit.",
+          "suggestion": "Ask about reevaluation of implant 14 after nonsurgical therapy and report each count as sites bleeding on gentle probing at that implant."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0179",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B identifies the best additional assessment, but 'finalize' and 'once' imply that evaluating remaining tooth structure is sufficient to settle the prognosis. Deep caries also raises a question about pulpal and periapical status. The box gives no endodontic findings, and PR-7 explicitly includes endodontic status alongside restorability.",
+          "suggestion": "Ask which additional assessment most directly addresses the effect of the newly identified caries on tooth survival. Phrase B as 'Assess restorability and pulpal and periapical status' and recast A, C and D as parallel assessment choices."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A identifies the necessary restorability assessment, but 'finalize' and 'once' imply that checking remaining structure suffices for an overall prognosis. The deep caries also raises a pulpal question. No endodontic findings are given, and PR-7 explicitly includes endodontic status.",
+          "suggestion": "Ask which additional assessment addresses the new threat to tooth survival, or add normal pulpal and periapical findings and identify A as assessment of restorability."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0172",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C contradicts a stated finding. The box establishes that the probe enters the furcation, while C says it probably followed a path outside it.",
+          "suggestion": "Report a reproducible 5 mm horizontal reading at the buccal furcation entrance so that probe direction remains a hypothesis the student can weigh."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

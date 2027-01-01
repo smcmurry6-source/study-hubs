@@ -1,0 +1,56 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B, C and D all run \"It ..., so ...\"; only A runs \"It ..., but ...\", so the key stands out by its form. \"Well-run, randomized\" in the stem also points to \"internally valid\". Neither replaces knowing external validity.",
+        "suggestion": "Give one distractor a \"but\" form, e.g. C: \"It has selection bias, but its safety result still applies to patients her age\"."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "\"Drugs are reviewed for safety and effectiveness before sale\" is too broad: many over-the-counter drugs are sold under a monograph without approval of the individual product.",
+        "suggestion": "Write \"New drugs are reviewed for safety and effectiveness before sale.\""
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "He takes sertraline from another prescriber, but the explanation does not say to involve that clinician in watching his mood.",
+        "suggestion": "Optional: add \"Let the clinician who treats his depression know.\""
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option that adds acetaminophen, the familiar standard next step, so some students can choose it from the second sentence without reading the graph.",
+        "suggestion": "Optional: end each option after its first sentence, or give one distractor the same acetaminophen advice with the wrong reading of the plateau."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "\"The extra dose brings only more risk\" is broader than the cited fact, which is about pain relief only.",
+        "suggestion": "Write \"for pain, the extra dose adds risk without more relief\"."
+      }
+    ]
+  }
+]

@@ -1,0 +1,140 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says a collar for both images is tempting 'since that was the habit for years'. That is true of intraoral images, but a thyroid collar was widely taught as something to leave off for panoramic images because it blocks the beam. No cited record supports the claim for panoramic images.",
+          "suggestion": "Change the last sentence to something like: 'A collar for both is the tempting choice, because collars were routine for years for images taken inside the mouth.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three of the four options (B, C, D) name the second molar, and C and D both name 'the dense area at the second molar roots', so the options locate the finding before the student looks. The halo and the fusion to the roots still have to be read from the image to choose between B, C and D.",
+          "suggestion": "Optional: write C and D as 'Removal of the dense area only, keeping the tooth' and 'Removal of the dense area together with the tooth'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation separates the mass from condensing osteitis only. Cemento-osseous dysplasia is the other common dense apical lesion and can also have a dark rim, and the cited facts (RXD-11, OTU-11) name it. The memory cue's dark rim alone doesn't rule it out; fusion to the root does.",
+          "suggestion": "Optional: add a short sentence such as 'Cemento-osseous dysplasia can also have a dark rim, but it doesn't fuse to the root.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0217",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A includes a correct protective step (cone close to the face) that the keyed option C doesn't mention, so a student can argue that A has something C lacks. C is still best, because tilting the unit moves the protected zone and the stem asks for the angle and the best protection together.",
+          "suggestion": "Optional: put 'With the cone close to the patient's face' in the stem and shorten A to 'Tilt the unit down and leave the patient's head level'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0216",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says only that the associate 'looked at their 2D images'. For B it isn't stated whether a second periapical from another angle was tried, and the explanation itself says two angled images can suggest the side. RXS-7 reserves CBCT for questions lower-exposure methods can't answer. B is still clearly the best of the four.",
+          "suggestion": "Optional: end B with a fact such as 'and 2D images don't show which side it is on', if the length stays in line with the other options."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Two images from different angles can suggest the side' is correct (tube shift), but none of the cited records says it.",
+          "suggestion": "Add a tube-shift localization fact record to the item, or drop the sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "Moving the beam up fixes the cone cut, but the sensor sits low: the biting plane is well above the middle of the image, and judging by the crown heights the upper bone crest would lie at or just past the top edge even with full coverage. The keyed step alone may not show the upper bone. The explanation and D's why line say so, and no other option is defensible, so the key stands.",
+          "suggestion": "Optional: change the key to 'Retake it with the sensor seated higher and the beam moved up', and give A the mirror wording ('sensor seated lower and the beam moved down') so the lengths still match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

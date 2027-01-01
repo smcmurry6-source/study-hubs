@@ -1,0 +1,16 @@
+{
+ "R01": {
+  "item": "b-rad-0185",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-rad-0181",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ }
+}

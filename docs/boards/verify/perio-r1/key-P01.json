@@ -1,0 +1,65 @@
+{
+ "R01": {
+  "item": "b-perio-0123",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": false
+ },
+ "R02": {
+  "item": "b-perio-0124",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": false
+ },
+ "R03": {
+  "item": "b-perio-0125",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": false
+ },
+ "R04": {
+  "item": "b-perio-0126",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": true
+ },
+ "R05": {
+  "item": "b-perio-0157",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ },
+ "R06": {
+  "item": "b-perio-0160",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ },
+ "R07": {
+  "item": "b-perio-0110",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": false
+ },
+ "R08": {
+  "item": "b-perio-0111",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": false
+ },
+ "R09": {
+  "item": "b-perio-0112",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ }
+}

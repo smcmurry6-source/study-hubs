@@ -1,0 +1,207 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'A second plain radiograph taken at right angles' does not say at right angles to what, or name the view.",
+          "suggestion": "'Add a posteroanterior mandible view' or 'a plain view at right angles to the panoramic'."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "With malocclusion, trismus and bruising and no CT on site, the patient also needs referral for CT and surgical care; the explanation never says so.",
+          "suggestion": "Add one sentence: refer for CT and definitive care even if the second view is inconclusive."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0179",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0168",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (outlining margins with a laser) is neither an anesthesia nor a stabilization step, so the lead-in itself removes it.",
+          "suggestion": "Widen the lead-in to 'which step best preserves specimen histology?'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0159",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The A why line adds 'though its name resembles Streptococcus', which is no reason for anything and may confuse.",
+          "suggestion": "Delete that clause."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The finding 'buccal bone removed mesially past that line angle' is nearly a restatement of C, and nothing in the box supports A, B or D.",
+          "suggestion": "Tag cognitive level 2, or state the bone removal less directly (for example a sketch of the trough extending 4 mm mesial to the line angle)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0173",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Ventral face' and 'dorsal face' of an elevator are one technical note's wording, not standard dental terms, so a student who knows the technique may not know which side is meant.",
+          "suggestion": "Use 'concave (working) face' for ventral and 'convex back' for dorsal in the options, explanation, why lines and cue, after checking that the source means this."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The lead-in says 'each finding, by itself', but D joins two findings.",
+          "suggestion": "D: 'Periapical radiolucency'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem says 'Based on Pickrell's review'. Students cannot be expected to know a review by its author, the INBDE does not ask this way, and the reasoning (bite pattern and clear retromolar areas) also rests on other sources.",
+          "suggestion": "Drop the phrase: 'Which additional fracture pattern is most likely?'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0180",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The complaint says the bumps have blocked a denture for 3 years, but the lower teeth came out only 6 months ago.",
+          "suggestion": "Change the duration to '(6 months)', or 'bumps for 3 years'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The A why line gives only 'the usual design' and no reason.",
+          "suggestion": "A: 'An incision over the torus puts thin mucosa and the suture line over the bony defect, where it tears or breaks down.' (verify against a source)"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

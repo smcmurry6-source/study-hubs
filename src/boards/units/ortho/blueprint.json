@@ -1,0 +1,957 @@
+{
+ "unit": "ortho",
+ "items_total": 48,
+ "case_items": 19,
+ "plan": {
+  "cog": {
+   "1": 4,
+   "2": 30,
+   "3": 14
+  },
+  "negatives": {
+   "count": 6,
+   "concepts": [
+    "sustained-habit",
+    "canine-surveillance",
+    "maintenance-assessment",
+    "ligament-response",
+    "pediatric-joint-imaging",
+    "painless-click"
+   ]
+  },
+  "notes": [
+   "Use b-ortho-0101 onward. Draft the four, three, four, four and four case decisions first. Sibling counts include the case allocation. Use separate clinical scenarios and angles for the remaining standalones. Negative formats are standalone EXCEPT, NOT or LEAST.",
+   "Name AAO for the visit by seven and AAPD for follow-up after removal. No automatic appliances, routine CBCT, guaranteed eruption dates or promises of growth response. Do not infer skeletal class from molar class alone.",
+   "Keep FGR-5 through FGR-7 within the Yi cohorts. DEV-4 supplies no percentage. Use MAL-4 only for clear skeletal and dental Class II with consistent incisor inclinations. Keep the pressure-tension model qualitative. No force thresholds, appliance wear durations or fixed movement rates.",
+   "For adult DC/TMD distinguish reproduction of familiar pain from incidental tenderness. Use pediatric AAPD guidance in children. TMD-10 and OFP-3 require two item reviews. No irreversible treatment for an isolated click. A trigger pattern alone cannot prove trigeminal neuralgia.",
+   "Choose only the refs needed for each actual question and all its explanations. Never use another question’s answer as a given. For the repeated concepts use the second angle, e.g. compression signals versus cell roles, localization versus detection, or painful splint versus initial self-care."
+  ]
+ },
+ "sections": [
+  {
+   "sec": "ortho-growth",
+   "standalone": 2,
+   "in_cases": 2,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC34"
+   ]
+  },
+  {
+   "sec": "ortho-development",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC34"
+   ]
+  },
+  {
+   "sec": "ortho-class",
+   "standalone": 4,
+   "in_cases": 3,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC34"
+   ]
+  },
+  {
+   "sec": "ortho-screen",
+   "standalone": 5,
+   "in_cases": 4,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC34"
+   ]
+  },
+  {
+   "sec": "ortho-space",
+   "standalone": 1,
+   "in_cases": 4,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC34"
+   ]
+  },
+  {
+   "sec": "ortho-movement",
+   "standalone": 5,
+   "in_cases": 1,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC34"
+   ]
+  },
+  {
+   "sec": "ortho-joint",
+   "standalone": 3,
+   "in_cases": 0,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC35"
+   ]
+  },
+  {
+   "sec": "ortho-tmd",
+   "standalone": 5,
+   "in_cases": 2,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC35"
+   ]
+  },
+  {
+   "sec": "ortho-pain",
+   "standalone": 1,
+   "in_cases": 2,
+   "fk": [
+    "FK1",
+    "FK4"
+   ],
+   "cc": [
+    "CC35"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "growth-record-selection",
+   "sec": "ortho-growth",
+   "refs": [
+    "FGR-1",
+    "FGR-2",
+    "FGR-3"
+   ],
+   "hy": "Match the clinical question to casts, eruption imaging or cephalometric comparison.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "growth-reference-frame",
+   "sec": "ortho-growth",
+   "refs": [
+    "FGR-4",
+    "FGR-5",
+    "FGR-6",
+    "FGR-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "growth-prognosis",
+   "sec": "ortho-growth",
+   "refs": [
+    "FGR-8",
+    "MAL-5",
+    "MAL-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "mixed-dentition-screen",
+   "sec": "ortho-development",
+   "refs": [
+    "DEV-1",
+    "DEV-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "terminal-plane",
+   "sec": "ortho-development",
+   "refs": [
+    "DEV-3",
+    "DEV-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "incisor-crowding-tradeoff",
+   "sec": "ortho-development",
+   "refs": [
+    "DEV-5",
+    "DEV-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "sustained-habit",
+   "sec": "ortho-development",
+   "refs": [
+    "DEV-7",
+    "DEV-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "angle-molar-landmarks",
+   "sec": "ortho-class",
+   "refs": [
+    "MAL-1",
+    "MAL-2",
+    "MAL-3"
+   ],
+   "hy": "Use the upper cusp relative to the lower groove on each side.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "class-two-division",
+   "sec": "ortho-class",
+   "refs": [
+    "MAL-2",
+    "MAL-4",
+    "MAL-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "class-three-origin",
+   "sec": "ortho-class",
+   "refs": [
+    "MAL-3",
+    "MAL-6",
+    "MAL-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "incisor-measurements",
+   "sec": "ortho-class",
+   "refs": [
+    "MAL-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "anterior-crossbite-origin",
+   "sec": "ortho-class",
+   "refs": [
+    "MAL-8",
+    "OSC-12",
+    "OSC-11"
+   ],
+   "hy": "Tooth inclination and jaw-base position call for different workups.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "evaluation-timing",
+   "sec": "ortho-screen",
+   "refs": [
+    "OSC-1",
+    "OSC-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "incisor-obstruction",
+   "sec": "ortho-screen",
+   "refs": [
+    "OSC-3",
+    "OSC-4"
+   ],
+   "hy": "Investigate a delayed central incisor and localize a possible obstruction.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "post-removal-eruption",
+   "sec": "ortho-screen",
+   "refs": [
+    "OSC-5",
+    "OSP-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "fu"
+  },
+  {
+   "concept": "ectopic-first-molar",
+   "sec": "ortho-screen",
+   "refs": [
+    "OSC-6",
+    "OSC-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "canine-surveillance",
+   "sec": "ortho-screen",
+   "refs": [
+    "OSC-8",
+    "DEV-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "functional-shift",
+   "sec": "ortho-screen",
+   "refs": [
+    "OSC-9",
+    "OSC-10",
+    "MAL-8"
+   ],
+   "hy": "A unilateral appearance can mask bilateral involvement. Follow closure to decide timing.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "maintenance-assessment",
+   "sec": "ortho-space",
+   "refs": [
+    "OSP-1",
+    "OSP-2",
+    "OSP-3",
+    "OSP-11"
+   ],
+   "hy": "Use the successor, time since loss and practical risks to individualize the plan.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "space-recovery",
+   "sec": "ortho-space",
+   "refs": [
+    "DEV-5",
+    "OSP-2",
+    "OSP-8",
+    "OSP-9",
+    "OSP-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "maintainer-design",
+   "sec": "ortho-space",
+   "refs": [
+    "OSP-4",
+    "OSP-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "tx"
+  },
+  {
+   "concept": "appliance-recall",
+   "sec": "ortho-space",
+   "refs": [
+    "OSP-5",
+    "OSP-6",
+    "OSP-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "fu"
+  },
+  {
+   "concept": "ligament-response",
+   "sec": "ortho-movement",
+   "refs": [
+    "OTM-1",
+    "OTM-2",
+    "OTM-3",
+    "OTM-4",
+    "OTM-9",
+    "OTM-10"
+   ],
+   "hy": "Connect force and local blood flow to the net change in bone.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "resorption-route",
+   "sec": "ortho-movement",
+   "refs": [
+    "OTM-5",
+    "OTM-6",
+    "OTM-7",
+    "OTM-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "fixed-appliance-parts",
+   "sec": "ortho-movement",
+   "refs": [
+    "OAP-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "tx"
+  },
+  {
+   "concept": "active-care-and-retention",
+   "sec": "ortho-movement",
+   "refs": [
+    "OAP-2",
+    "OAP-3",
+    "OTM-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "palatal-expansion",
+   "sec": "ortho-movement",
+   "refs": [
+    "OAP-4",
+    "OTM-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "joint-compartments",
+   "sec": "ortho-joint",
+   "refs": [
+    "TMJ-1",
+    "TMJ-2",
+    "TMJ-3",
+    "TMJ-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "opening-muscles",
+   "sec": "ortho-joint",
+   "refs": [
+    "TMJ-5",
+    "TMJ-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "disc-recapture",
+   "sec": "ortho-joint",
+   "refs": [
+    "TMJ-6",
+    "TMJ-7",
+    "TMD-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "painless-click",
+   "sec": "ortho-tmd",
+   "refs": [
+    "TMD-1",
+    "TMD-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "familiar-pain-location",
+   "sec": "ortho-tmd",
+   "refs": [
+    "TMD-4",
+    "TMD-5",
+    "TMD-6",
+    "OFP-2"
+   ],
+   "hy": "Use familiar pain and its location to distinguish joint and muscle pain.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "pediatric-joint-imaging",
+   "sec": "ortho-tmd",
+   "refs": [
+    "TMD-3",
+    "TMD-7",
+    "TMD-8",
+    "TMD-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "jia-imaging",
+   "sec": "ortho-tmd",
+   "refs": [
+    "TMD-10",
+    "TMD-8",
+    "TMD-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "reversible-care",
+   "sec": "ortho-tmd",
+   "refs": [
+    "TMD-11",
+    "TMD-12",
+    "TMD-13",
+    "TMD-14"
+   ],
+   "hy": "Choose a reversible first step and reassess painful appliances.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "pain-history",
+   "sec": "ortho-pain",
+   "refs": [
+    "OFP-1",
+    "OFP-7",
+    "TMD-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "atypical-findings",
+   "sec": "ortho-pain",
+   "refs": [
+    "OFP-1",
+    "OFP-3",
+    "TMD-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "shock-like-pain",
+   "sec": "ortho-pain",
+   "refs": [
+    "OFP-4",
+    "OFP-5",
+    "OFP-6",
+    "TMD-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "eruption-follow-up",
+   "sec": "ortho-screen",
+   "refs": [
+    "OSC-5"
+   ],
+   "cog": 2,
+   "phase": "fu",
+   "siblings": 1,
+   "hy": null
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-ortho-0001",
+   "units": [
+    "ortho"
+   ],
+   "outline": "Separate the affected dimension, records, treatment timing and mechanism. Keep the direction of shift out of later prompts.",
+   "box": {
+    "patient": "Female, 8 years old",
+    "cc": "“My teeth slide sideways when I bite.” (Four months)",
+    "hx": [
+     "Healthy, no regular medication or previous orthodontics.",
+     "No facial pain or locking."
+    ],
+    "findings": [
+     "Permanent incisors and first molars present with primary canines and molars.",
+     "At first contact the midlines coincide and posterior cusps meet edge to edge bilaterally. In full closure the lower midline moves right and the right upper posterior teeth sit lingual to their antagonists.",
+     "Growth assessment confirms remaining growth and a transversely narrow maxilla."
+    ]
+   },
+   "items": [
+    {
+     "phase": "plan",
+     "concept": "growth-record-selection",
+     "refs": [
+      "FGR-1",
+      "FGR-2",
+      "FGR-3"
+     ],
+     "cog": 2,
+     "stem": "Which existing records allow direct inspection of arch symmetry and space requirements?"
+    },
+    {
+     "phase": "prev",
+     "concept": "mixed-dentition-screen",
+     "refs": [
+      "DEV-1",
+      "DEV-2"
+     ],
+     "cog": 2,
+     "stem": "Which eruption and arch checks belong at this stage?"
+    },
+    {
+     "phase": "plan",
+     "concept": "functional-shift",
+     "refs": [
+      "OSC-9",
+      "OSC-10",
+      "MAL-8"
+     ],
+     "cog": 3,
+     "stem": "How does the change from first contact to full closure affect the timing of referral?"
+    },
+    {
+     "phase": "tx",
+     "concept": "palatal-expansion",
+     "refs": [
+      "OAP-4",
+      "OTM-4"
+     ],
+     "cog": 2,
+     "stem": "If orthopedic widening is selected, where would new bone form?"
+    }
+   ]
+  },
+  {
+   "id": "c-ortho-0002",
+   "units": [
+    "ortho"
+   ],
+   "outline": "Localize an obstruction, reassess after removal and consider the next step. Use hypothetical follow-up in the final prompt only.",
+   "box": {
+    "patient": "Male, 9 years old",
+    "cc": "“Only one front tooth has come in.” (Parent, eight months)",
+    "hx": [
+     "Healthy, no trauma or previous extractions."
+    ],
+    "findings": [
+     "Tooth 8 present, F retained, tooth 9 unerupted.",
+     "Periapical view shows a small extra tooth near the midline superimposed on the eruption path of 9.",
+     "The space available equals the width required for 9."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "incisor-obstruction",
+     "refs": [
+      "OSC-3",
+      "OSC-4"
+     ],
+     "cog": 2,
+     "stem": "What paired intraoral imaging approach can establish the position of the extra tooth?"
+    },
+    {
+     "phase": "fu",
+     "concept": "eruption-follow-up",
+     "refs": [
+      "OSC-5"
+     ],
+     "cog": 2,
+     "stem": "After removal, when and how does the AAPD advise checking eruptive progress?"
+    },
+    {
+     "phase": "fu",
+     "concept": "post-removal-eruption",
+     "refs": [
+      "OSC-5",
+      "OSP-8"
+     ],
+     "cog": 3,
+     "stem": "Under AAPD guidance, if the obstruction is gone and there is still no progress despite adequate room at one year, what option merits discussion?"
+    }
+   ]
+  },
+  {
+   "id": "c-ortho-0003",
+   "units": [
+    "ortho"
+   ],
+   "outline": "Work from space analysis to active recovery and subsequent retention. Do not prescribe a specific appliance from these measurements alone.",
+   "box": {
+    "patient": "Female, 10 years old",
+    "cc": "“Can we keep room for the new tooth?” (Parent, three months)",
+    "hx": [
+     "Lost K to caries eight months ago. Good oral hygiene, cooperative, healthy."
+    ],
+    "findings": [
+     "Tooth 19 has drifted mesially. Tooth 20 is present beneath bone and its roots are incomplete.",
+     "Records show 6 mm at the site and a predicted width of 8 mm for tooth 20. No other space deficit.",
+     "Tooth 30 and the primary mandibular canines are present."
+    ]
+   },
+   "items": [
+    {
+     "phase": "plan",
+     "concept": "maintenance-assessment",
+     "refs": [
+      "OSP-1",
+      "OSP-2",
+      "OSP-3",
+      "OSP-11"
+     ],
+     "cog": 2,
+     "stem": "Which features of the permanent successor should be assessed before choosing a space plan?"
+    },
+    {
+     "phase": "plan",
+     "concept": "space-recovery",
+     "refs": [
+      "DEV-5",
+      "OSP-2",
+      "OSP-8",
+      "OSP-9",
+      "OSP-10"
+     ],
+     "cog": 3,
+     "stem": "What does the site measurement imply for a passive holder used alone?"
+    },
+    {
+     "phase": "tx",
+     "concept": "maintainer-design",
+     "refs": [
+      "OSP-4",
+      "OSP-10"
+     ],
+     "cog": 1,
+     "stem": "Which listed design belongs to the fixed bilateral holding group?"
+    },
+    {
+     "phase": "fu",
+     "concept": "appliance-recall",
+     "refs": [
+      "OSP-5",
+      "OSP-6",
+      "OSP-7"
+     ],
+     "cog": 2,
+     "stem": "At a later visit with a cemented holder, which assessment checks both integrity and eruption?"
+    }
+   ]
+  },
+  {
+   "id": "c-ortho-0004",
+   "units": [
+    "ortho"
+   ],
+   "outline": "Test three distinct descriptions and counseling. Use division options without restating the previous molar key.",
+   "box": {
+    "patient": "Male, 12 years old",
+    "cc": "“My top teeth stick out.” (Two years)",
+    "hx": [
+     "Healthy, no prior treatment. Family asks whether growth will correct the problem."
+    ],
+    "findings": [
+     "On both sides the upper first permanent molar mesiobuccal cusp lies mesial to the lower first permanent molar mesiobuccal groove.",
+     "Upper incisors uniformly proclined. Upper incisors lie 7 mm anterior to lower incisors with 2 mm vertical overlap.",
+     "Cephalometric analysis shows a retruded mandible with a normally positioned maxilla."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "angle-molar-landmarks",
+     "refs": [
+      "MAL-1",
+      "MAL-2",
+      "MAL-3"
+     ],
+     "cog": 2,
+     "stem": "Which Angle relationship do the first molars show?"
+    },
+    {
+     "phase": "dx",
+     "concept": "class-two-division",
+     "refs": [
+      "MAL-2",
+      "MAL-4",
+      "MAL-5"
+     ],
+     "cog": 2,
+     "stem": "Choose the division associated with this axial inclination. Use paired division and incisor descriptions, with the molar class omitted throughout."
+    },
+    {
+     "phase": "dx",
+     "concept": "incisor-measurements",
+     "refs": [
+      "MAL-7"
+     ],
+     "cog": 1,
+     "stem": "Which value describes overbite?"
+    },
+    {
+     "phase": "plan",
+     "concept": "growth-prognosis",
+     "refs": [
+      "FGR-8",
+      "MAL-5",
+      "MAL-6"
+     ],
+     "cog": 3,
+     "stem": "How certain can the clinician be about the individual response to growth modification?"
+    }
+   ]
+  },
+  {
+   "id": "c-ortho-0005",
+   "units": [
+    "ortho"
+   ],
+   "outline": "Separate pain history, localization, initial care and a conditional change requiring reassessment. Avoid naming the working diagnosis in later prompts.",
+   "box": {
+    "patient": "Female, 31 years old",
+    "cc": "“My cheek aches when I chew.” (Three weeks)",
+    "hx": [
+     "No trauma, swelling, fever, numbness or weakness. No analgesics. Chews gum for hours daily.",
+     "No locking or change in bite."
+    ],
+    "findings": [
+     "Dental examination and indicated radiographs show no dental source.",
+     "Palpating the left masseter reproduces her usual ache, confined to that muscle. Left joint palpation produces only an unfamiliar pressure sensation.",
+     "No pain with joint loading, full opening."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "pain-history",
+     "refs": [
+      "OFP-1",
+      "OFP-7",
+      "TMD-4"
+     ],
+     "cog": 2,
+     "stem": "Which element of a pain history, missing here, would establish whether the symptoms extend into a different region?"
+    },
+    {
+     "phase": "dx",
+     "concept": "familiar-pain-location",
+     "refs": [
+      "TMD-4",
+      "TMD-5",
+      "TMD-6",
+      "OFP-2"
+     ],
+     "cog": 3,
+     "stem": "Which structure best accounts for the familiar pain under adult DC/TMD criteria?"
+    },
+    {
+     "phase": "tx",
+     "concept": "reversible-care",
+     "refs": [
+      "TMD-11",
+      "TMD-12",
+      "TMD-13",
+      "TMD-14"
+     ],
+     "cog": 2,
+     "stem": "Which initial change targets a modifiable behavior in her history?"
+    },
+    {
+     "phase": "dx",
+     "concept": "atypical-findings",
+     "refs": [
+      "OFP-1",
+      "OFP-3",
+      "TMD-1"
+     ],
+     "cog": 2,
+     "stem": "Which new finding would prompt evaluation for a different cause? Use new facial sensory loss against common jaw symptoms."
+    }
+   ]
+  }
+ ]
+}

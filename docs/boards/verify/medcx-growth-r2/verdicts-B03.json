@@ -1,0 +1,58 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Both the complaint and the extraction history mention two days, the exact duration in C. Time since extraction has no bearing on monitoring a proposed course.",
+        "suggestion": "Use a different postoperative interval and mention it only once."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D is a genuine AAPD scheduling milestone, though she has already passed it. Asking which milestone 'should guide' scheduling is broader than asking what is still required at day 120.",
+        "suggestion": "Ask which additional milestone the team should confirm before proceeding now that 120 days have elapsed."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RES-4 correctly summarizes the contraindication for C and D, but its quoted Contraindications sentence stops at aspirin. The quoted warning mentions other NSAIDs for bronchospasm without explicitly covering naproxen-associated lip swelling.",
+        "suggestion": "Extend the Contraindications quotation through the label's reference to other NSAIDs so it directly supports C as well."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  }
+]

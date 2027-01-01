@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-rad-0222",
+  "key": "B",
+  "sure": [
+   56,
+   60
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Saying that no baby teeth remain at age 13 suggests all the normal premolars are already in, so a tooth-like object in the bone by the premolars (the left edge of a tooth 19 film) would be an extra one, though an incidental finding with no complaint also fits dense bone.",
+   "The age of 13 and 'No baby teeth remain' suggest the normal premolars are already in, which argues against a late premolar, and the left edge of a tooth 19 film is the premolar area, where extra premolars form."
+  ]
+ },
+ {
+  "id": "b-rad-0223",
+  "key": "C",
+  "sure": [
+   17,
+   13
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A symptom-free adult with an incidental soft tissue calcification on a panoramic image is the classic setup for carotid plaque and a physician referral, but nothing in the words gives the location, so the other three stay possible.",
+   "A symptom-free adult with a chance soft tissue calcification on a panoramic image is the classic setup for carotid plaque and a physician referral, though 'no symptoms' also fits a tonsil stone, so the image would decide it."
+  ]
+ }
+]

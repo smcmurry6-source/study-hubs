@@ -1,0 +1,120 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option B is wrong because harmless dense bone would be small, but its why line rules out only condensing osteitis at the end of a tooth with a pulp problem. The more usual reason to leave dense bone alone is idiopathic osteosclerosis (a dense bone island), which needs no pulp disease and is never mentioned.",
+          "suggestion": "Add to why B: 'A small dense bone island, or a small dense area at the root end of a tooth with a pulp problem (condensing osteitis), needs no medical referral.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D is the only option that carries its own justification ('because she points to it') and is clearly the longest, which marks it as the trap.",
+          "suggestion": "Shorten D to 'Tap tooth 9 first, then the teeth on either side of it'. The explanation already covers why pointing is tempting."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks about teeth 8 and 9, but the keyed option D speaks only of tooth 9. The explanation says tooth 8 is also rechecked because of the fall, so the action in A (leave both, retest both) is also right and A fails only on the image reading. The item still has one best answer, because the dark area plainly meets the distal side of tooth 9's root and normal bone separates teeth 8 and 9.",
+          "suggestion": "Make the key cover both teeth, e.g. 'It reaches only tooth 9's root: leave that pulp alone and retest it later', and say in why A that retesting tooth 8 is reasonable but the reason given is wrong."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Shared box: she is 10 and fell two years ago, so tooth 10 was loose at age 8, right at the start of its usual eruption age (8 to 9). Possible, but a sharp student could wonder whether the loose tooth was the primary one.",
+          "suggestion": "Change the box to 'Fell off her bike last year' or 'her adult tooth 10 was loose for two weeks'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The open root end is the finding the item turns on, but it is subtle on this film: a gray haze lies over the last part of the canal, and at phone size the end can look simply blunt. The explanation states it is wide open without saying how to see it.",
+          "suggestion": "Add one sentence, e.g. 'The two walls of the root never meet at a tip; compare the pointed end of tooth 9.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The options overlap in a way that points to the key: 'Refer her' appears in C and D, and an open root end in B and C, so only C shares both repeated features.",
+          "suggestion": "Vary one distractor, e.g. change D to 'Treat it here: the root end is open, but a standard filling will still seal it' if the sharp-bend option is not needed."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited facts support that standard filling is not possible and that an apical plug or revitalization is considered, but none supports the 'refer' half of the key. Referral is sound practice for an open root end in an infolded tooth.",
+          "suggestion": "Add a fact record on case difficulty or referral (for example the AAE case difficulty assessment, which rates an open apex and anomalies such as dens invaginatus as high difficulty)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-rad-0247",
+  "key": "A",
+  "sure": [
+   42,
+   49
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A third of the crown is missing and unaccounted for with a cut lower lip, so the lip film most likely shows tooth; one large piece that can be bonded back fits slightly better than several chips, but the words don't settle the number of pieces.",
+   "A third of the crown is missing, the lip is cut and the image is of the lip alone, so a tooth piece in the lip is the classic finding, and one large piece fits the size of the loss, though several chips or an empty lip can't be ruled out from the words."
+  ]
+ },
+ {
+  "id": "b-rad-0248",
+  "key": "D",
+  "sure": [
+   22,
+   28
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "Being told to look at the edges of the filling, with a catch just under the gum, mild bleeding and a 4 mm pocket, suggests an overhang, though the mention of the roots keeps calculus and an enamel pearl in play.",
+   "Being told to look at the edges of the filling, with a catch just under the gum and mild bleeding, points to an overhang, but the mention of the roots leaves room for calculus or an enamel pearl."
+  ]
+ }
+]

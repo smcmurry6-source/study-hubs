@@ -1,0 +1,105 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B can be reached by convergence: 'lateral' opens B, C and D, 'loops beneath' is shared with A, and 'ascends medially' with D, so B is the option that collects the most shared parts.",
+    "suggestion": "Balance the parts, e.g. make C 'Passes medial to the duct, crosses above it, and ascends lateral to it'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Single-step recall (chorda tympani joins the lingual nerve); cognitive level 3 and difficulty 3 are overstated.",
+    "suggestion": "Tag cognitive level 2, difficulty 2."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D runs two things together: vagal 'taste afferents' are said to carry pharyngeal and laryngeal visceral sensation. Why C omits that the greater petrosal nerve also carries palatal taste.",
+    "suggestion": "D: 'CN X carries taste from the epiglottis; it does not send fibers with the lingual nerve.' C: 'it carries lacrimal, nasal and palatal secretomotor fibers and palatal taste, not tongue taste.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D assigns the foliate papillae wholly to CN IX; their anterior folds are also supplied by the chorda tympani.",
+    "suggestion": "Drop 'the lateral foliate papillae' or say 'most of the foliate papillae'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item stands alone (nothing in it uses the salivary-stone box), yet it carries phase 'fu'.",
+    "suggestion": "Set phase to '-' if it is meant to be standalone."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The key is the only hedged option ('It can lie...'), while A, B and D assert 'typically' or 'usually'. A test-wise student can pick C without knowing the anatomy.",
+    "suggestion": "Make the options parallel with no frequency words, e.g. A 'Its passage through the mylohyoid at the third molar apices', B 'Its course in a bony canal within the lingual plate', C 'Its contact with the lingual plate, at times at crest level', D 'Its crossing of the retromolar pad under the distal incision' (and keep the stem asking which best explains the risk)."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Trigeminal spinal nucleus' is not the usual name.",
+    "suggestion": "Use 'spinal trigeminal nucleus' in options, explanation and why lines."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "JNT-4 (TMJ sensory endings) is only marginally relevant to the corneal reflex.",
+    "suggestion": "Remove it if nothing else depends on it."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

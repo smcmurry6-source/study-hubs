@@ -1,0 +1,134 @@
+[
+  {
+    "id": "CNV-9",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "CNV-10",
+    "verdict": "fix",
+    "problem": "(1) Copy-guard violation: conditions copies 11 consecutive words ('the third molar, the lingual nerve curves away from the lingual') from anat-lingual-course-2025 quote [3]. (2) Claim bundles periodontal surgery, vertical bone augmentation, and lingually placed implants under the 'third molar and retromolar zone' sentence, whereas quote [3] locates those surgical injury risks more anteriorly in the first and second molar region where the nerve curves toward the tongue. (3) The pterygomandibular space boundaries ('bounded medially by the medial pterygoid and laterally by the medial mandibular ramus') and periosteal course in claim sit in Section 1 of anat-lingual-course-2025 outside the attached quotes.",
+    "fix": "Rephrase conditions to break the 11-word overlap with quote [3]; separate the first/second molar surgical risks (periodontal surgery, vertical bone augmentation, lingually placed implants) from the third molar/retromolar prevalence sentence in claim; and either attach the Section 1 pterygomandibular-boundary and periosteal-course sentences from anat-lingual-course-2025 or trim those unquoted details from claim."
+  },
+  {
+    "id": "CNV-11",
+    "verdict": "fix",
+    "problem": "Claim adds unsupported or unquoted details: (1) 'or running parallel' to the submandibular duct is not in anat-lingual-course-2025 (which instead reports the duct running deep with no relationship to the lingual nerve in 7.7%–11.8% of cadaveric specimens); (2) 'sublingual/submandibular gland surgery' alters quote [3]'s 'submandibular duct/calculi and/or sublingual gland removal surgery, and may also be affected by submandibular space infection'; (3) 'V3 touch sensation' narrows quote [2]'s 'V3 somatosensory fibres'; and (4) 'in the infratemporal fossa', 'preganglionic', 'Wharton's', 'above the mylohyoid in the floor of the mouth', and 'ranula' do not appear in the attached quotes (the latter two appear after quote [3]).",
+    "fix": "Remove 'or running parallel' (replace with the duct-deep/no-contact variant if quoting that passage), change 'sublingual/submandibular gland surgery' to 'submandibular duct/calculi or sublingual gland removal surgery' (extending quote [3] if keeping 'ranula' and 'above the mylohyoid'), replace 'V3 touch sensation' with 'V3 somatosensory fibers', and trim unquoted extras ('in the infratemporal fossa', 'preganglionic', 'Wharton's') or add supporting quotes."
+  },
+  {
+    "id": "CNV-12",
+    "verdict": "fix",
+    "problem": "(1) Claim states the 4% prilocaine (7.3x) and 4% articaine (3.6x) neurotoxicity multipliers without a comparator or study framing and omits quote [1]'s 'paucity of data' caveat on the 0.15%–3.65% local-anesthesia lingual nerve injury rate (while anat-trigeminal-2025 immediately before quote [0] gives 0.3–4% from dental anesthesia). (2) 'mental or mandibular block failure' includes 'mental' block failure, which is absent from attached quote [5] (Section 4.3.4 cites only 'mandibular dental anaesthesia' and a 15–20% failure rate, with 60% from a single Sihler-staining specimen study, Won et al.; mental block failure is in Section 7.6.3). (3) Quote [4] loc is mislabeled '3.6. Challenges in Diagnosing Communications of the Lingual Nerve' instead of '3.7. Challenges in Diagnosing the Lingual Nerve at the Gingiva Anteriorly and Tongue', and omits the adjacent caveat that lingual–mylohyoid recovery evidence is purely cadaveric/observational.",
+    "fix": "Qualify the 0.15%–3.65% local-anesthesia LN injury range as limited/variable literature data, frame the 7.3x/3.6x figures and unifascicular hypothesis as reported in the cited review/cadaveric literature (with conditions advising not to key exact multipliers without naming the source), either attach the Section 7.6.3 quote from anat-trigem-facial-2026 or restrict quote [5]'s claim to mandibular dental anesthesia failure (noting the 60% Sihler-staining specimen basis), and fix quote [4]'s loc to Section 3.7 while noting the cadaveric/observational caveat."
+  },
+  {
+    "id": "CNV-15",
+    "verdict": "fix",
+    "problem": "(1) Multiple assertions in claim are absent from the attached quotes: 'most consistently involving V3', 'intraparotid auriculotemporal–CN VII connections', the claim that trigeminal–facial connections 'provide major conduits for retrograde perineural tumor spread' (found in anat-trigem-facial-2026 Section 7.7, not quoted here), and intracranial extension 'into Meckel's cave' (found in anat-masticator-2013 immediately before quote [5], not quoted here). (2) Quote [2] loc is mislabeled '7.8. Numb Chin Syndrome and Malignancy' instead of '7.9. Trigeminal Neuropathy as a Sentinel Sign'.",
+    "fix": "Attach the supporting quotes from anat-trigem-facial-2026 (Section 4/7.4 for intraparotid auriculotemporal–CN VII connections and Section 7.7 for neural communications as PNTS conduits) and anat-masticator-2013 (MRI sentence citing cavernous sinus and Meckel's cave), trim or quote 'most consistently involving V3', and correct quote [2]'s loc to '7.9. Trigeminal Neuropathy as a Sentinel Sign'."
+  },
+  {
+    "id": "FAC-6",
+    "verdict": "fix",
+    "problem": "(1) Dangerous laterality ambiguity in claim: shifting the sentence subject to 'a central lesion' makes '(often accompanied by ipsilateral hemiparesis)' read as hemiparesis ipsilateral to the central brain lesion rather than ipsilateral to the facial weakness (contralateral to the lesion). Quote [0] says 'Central facial palsy predominates on the lower part of the face and is more often associated with ipsilateral hemiparesis' (i.e., same side as the palsy, opposite the UMN lesion). (2) 'drooping of the mouth corner' is absent from both quotes attached to FAC-6 (it appears in anat-facial-palsy-2022 outside quote [0]).",
+    "fix": "Rewrite claim unambiguously to state that a central (UMN) lesion above the pontine facial nucleus weakens the contralateral lower face, often accompanied by hemiparesis on the same (contralateral-to-lesion) side of the body; either remove 'drooping of the mouth corner' or attach the Section 1 symptom quote from anat-facial-palsy-2022."
+  },
+  {
+    "id": "FAC-7",
+    "verdict": "fix",
+    "problem": "(1) Missing stem_names despite explicitly contrasting guideline corticosteroid windows (within 48 hours per CMAJ vs within 72 hours per adult/AAO-HNSF guidelines) and warning item authors in conditions to specify the guideline. (2) Claim includes unquoted details: 'in the geniculate ganglion' for Ramsay Hunt syndrome (absent from both cited sources on this record), 'routine lab work and imaging are unwarranted unless atypical, recurrent, progressive, or unimproved' (quote [3] states only 'no tests are indicated unless the presentation is atypical', and 'recurrent' is not listed as a workup/imaging trigger in the attached quotes), and 'night patch' (quote [5] says 'eye patch').",
+    "fix": "Add stem_names (e.g., ['CMAJ', 'AAO-HNSF'] or ['CMAJ', 'adult guidelines']) to enforce guideline attribution for the 48-vs-72 h cutoff; either cite anat-trigem-facial-2026 for 'geniculate ganglion' and attach anat-bell-palsy-2022's follow-up investigation sentence ('new symptoms, progressive weakness or incomplete recovery') or trim those unquoted extras (removing 'recurrent' and 'night')."
+  },
+  {
+    "id": "FAC-8",
+    "verdict": "fix",
+    "problem": "(1) Claim adds unquoted details: 'the intraparotid plexus of five terminal branches' is absent from all attached quotes, and 'vestibular schwannoma resection, and cochlear implantation' plus 'helps localize and protect the nerve' lie outside the attached quotes in anat-facial-iatrogenic-2023. (2) Claim states EMG parotidectomy benefits (decreased permanent weakness, palsy severity, surgical duration, and recovery time) categorically without the adjacent limitations in anat-facial-iatrogenic-2023 (only 4 parotidectomy studies, 1 cited study [23] for duration/severity/recovery time, mostly retrospective designs, and Conclusions hedging that EMG 'may reduce' risk and requires additional studies for long-term benefit).",
+    "fix": "Remove 'the intraparotid plexus of five terminal branches' from claim (or cross-reference FAC-3 in conditions), attach the anat-facial-iatrogenic-2023 sentences covering vestibular schwannoma, cochlear implantation, and 'locating and protecting' if retaining them, and hedge the parotidectomy EMG outcomes while noting the small, predominantly retrospective evidence base in conditions."
+  },
+  {
+    "id": "FAC-9",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "CNX-4",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "CNX-8",
+    "verdict": "fix",
+    "problem": "(1) Claim misgroups 'tongue cancer' inside '(such as schwannomas, meningiomas, or tongue cancer)' as a tumor involving the jugular foramen or hypoglossal canal, whereas anat-cranial-nerves-2024 Section 13.2 lists tongue cancer separately as a cause of progressive unilateral hypoglossal neuropathy and restricts isolated hypoglossal canal lesions to schwannomas, synovial cysts, meningiomas, and juxta-articular cysts. (2) 'hypoglossal canal', 'schwannomas', 'meningiomas', 'tongue cancer', and 'neck dissection' are absent from all attached quotes (only in surrounding text of Section 13.2, except 'neck dissection' which does not appear there). (3) Quote [0] specifies involvement 'below the nuclear level' (infranuclear), whereas claim adds 'nuclear' without quoting nuclear lesions.",
+    "fix": "Attach the Section 13.2 sentences on tongue cancer and isolated hypoglossal canal lesions (or trim them from claim), separate tongue cancer from jugular-foramen/hypoglossal-canal tumors, remove unquoted 'neck dissection', and restrict the lesion level in claim to infranuclear ('below the nuclear level') to match quote [0]."
+  },
+  {
+    "id": "CNX-10",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "VAS-1",
+    "verdict": "fix",
+    "problem": "Claim overclaims beyond quote [3] by grouping facial and ascending pharyngeal artery hemorrhage with lingual artery hemorrhage as causes of lingual hematoma/tongue swelling and rapid upper-airway compromise. In anat-eca-branches-2024, facial artery hemorrhage (tonsillectomy) and ascending pharyngeal hemorrhage (post-UPPP) are discussed separately and are not quoted here, whereas quote [3] attributes tongue enlargement and upper-airway compromise specifically to traumatic lingual hematoma.",
+    "fix": "Restrict the airway-compromise clause in claim to traumatic lingual hematoma/lingual artery bleeding causing tongue enlargement (matching quote [3]); if retaining facial and ascending pharyngeal surgical hemorrhage risks (tonsillectomy/UPPP), state them separately and attach the corresponding quote from anat-eca-branches-2024."
+  },
+  {
+    "id": "VAS-2",
+    "verdict": "fix",
+    "problem": "(1) Missing stem_names despite giving modality- and study-dependent prevalences (79.6% meta-analysis vs 64.2% CTA lateral; 19.9% vs 29.6% medial, while anat-max-artery-pa-2025 cites 97% lateral). (2) Claim summarizes intramuscular passage as 'pierces the muscle fibers rarely', omitting the 6.2% CTA intramuscular prevalence reported in quote [2] alongside the other CTA figures (vs 0.01% pooled meta-analysis in quote [3]). (3) 'across 5,938 arteries', 'on CTA', 'TMJ operations', and 'maxillofacial surgery' appear outside the attached quotes in anat-max-artery-2025.",
+    "fix": "Add stem_names (e.g., ['meta-analysis', 'CTA']) when numeric prevalences are cited, report both the 0.01% pooled meta-analysis and 6.2% CTA intramuscular rates instead of unqualified 'rarely', and extend the anat-max-artery-2025 quotes to include '250 brain computed tomography angiographies (CTAs)', '5938 arteries', and the Abstract conclusion mentioning 'maxillofacial surgery, TMJ procedures, and regional anesthesia'."
+  },
+  {
+    "id": "VAS-3",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "VAS-4",
+    "verdict": "fix",
+    "problem": "(1) 'Passing through the pterygomaxillary fissure' and 'in close proximity to the pterygopalatine ganglion' in claim appear immediately before quote [2] in anat-max-artery-pa-2025 but are absent from the attached quotes (and 'entering the nasal cavity' is unquoted). (2) Conditions overclaims that trauma/surgical injury to terminal maxillary branches causes pseudoaneurysms '(especially the sphenopalatine artery)', whereas anat-max-artery-pa-2025 states head-and-neck pseudoaneurysms occur most commonly in the maxillary artery overall and describes sphenopalatine artery pseudoaneurysm only in a single case report.",
+    "fix": "Extend quote [2] in anat-max-artery-pa-2025 back one sentence to include 'enters the pterygopalatine fossa through the pterygomaxillary fissure. Subsequently it runs under the maxillary nerve and in front of the pterygopalatine ganglion', trim unquoted 'entering the nasal cavity' (or quote a source stating it), and revise conditions to refer to maxillary artery pseudoaneurysms generally (removing 'especially the sphenopalatine artery')."
+  },
+  {
+    "id": "VAS-5",
+    "verdict": "fix",
+    "problem": "Claim states that 'the lingual artery lies deep to the hyoglossus muscle within Lesser's, Pirogov's, and Béclard's triangles', which (1) cites only Lesser's triangle in cites (neither Pirogov's nor Béclard's is quoted), and (2) misstates the anatomical relationship in Béclard's triangle: in anat-neck-triangles-2019, the posterior border of the hyoglossus forms a boundary of Béclard's triangle rather than its floor overlying the lingual artery (deep-to-hyoglossus applies to Lesser's and Pirogov's triangles, whereas Béclard's triangle lies posterior to the hyoglossus border and contains both the lingual artery and hypoglossal nerve).",
+    "fix": "Restrict the 'deep to the hyoglossus muscle' statement to Lesser's triangle (and Pirogov's triangle, if attaching its quote from anat-neck-triangles-2019), and either drop Béclard's triangle or state separately with its quote that Béclard's triangle is bounded anteriorly by the posterior border of the hyoglossus and contains both the lingual artery and hypoglossal nerve."
+  },
+  {
+    "id": "VAS-6",
+    "verdict": "fix",
+    "problem": "Claim states that the inferior petrosal sinus drains 'to the jugular foramen', which is absent from all attached quotes (it appears only in the Figure 2C caption of anat-venous-dura-2024, outside quote [3]).",
+    "fix": "Attach the Figure 2C sentence from anat-venous-dura-2024 ('terminates at the anteromedial portion of the jugular foramen') to cites so the jugular-foramen destination is directly backed on the record."
+  },
+  {
+    "id": "LYM-2",
+    "verdict": "fix",
+    "problem": "(1) Claim overstates quote [2] ('Davies et al. suggested that an incision two fingers-breadth below the inferior border of the mandible would provide safer access... than the 2 cm line') as 'requiring extraoral incisions two fingerbreadths below the mandibular border'. (2) Quote [4] ('A jugulodigastric node was observed on eight sides.') omits the adjacent denominator from anat-neck-triangles-2019 (Tubbs et al.: Farabeuf's triangle present on 15/20 cadaveric sides, so 8/20 total sides or 8/15 present triangles in a single 10-cadaver study), which claim loosens to 'often within Farabeuf's triangle'. (3) No attached quote on LYM-2 actually states that the carotid triangle contains the carotid bifurcation or that Farabeuf's triangle lies within the carotid triangle.",
+    "fix": "Replace 'requiring' with language matching quote [2] (e.g., 'with a two-fingerbreadth-below-the-mandible incision suggested as safer than 2 cm to avoid MMB injury'); attach the anat-neck-triangles-2019 carotid-triangle quote (carotid bifurcation, IJV) and the sentence placing Farabeuf's triangle inside the carotid triangle; and extend quote [4] to include the 15/20 sides denominator while qualifying the 8/20-sides finding accurately rather than stating 'often'."
+  },
+  {
+    "id": "LYM-3",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "FSP-3",
+    "verdict": "fix",
+    "problem": "Claim flips/collapses the anterior boundary into a medial/lateral relation by writing '(medial to the parotid gland and medial pterygoid/pterygomandibular raphe)', whereas quote [0] explicitly states the parapharyngeal space is bounded 'anteriorly by the pterygomandibular raphe and medial pterygoid, posteriorly by the cervical vertebrae and paravertebral muscles, and laterally by the parotid gland'.",
+    "fix": "Correct the boundary wording in claim to match quote [0]: bounded superiorly by the skull base, inferiorly by the greater cornu of the hyoid, anteriorly by the pterygomandibular raphe and medial pterygoid, posteriorly by the cervical vertebrae/paravertebral muscles, and laterally by the parotid gland."
+  },
+  {
+    "id": "FSP-4",
+    "verdict": "fix",
+    "problem": "(1) Omitted adjacent qualifier: quote [3] stops at 'atrophy in puberty' and claim says 'which regress after puberty', omitting the immediately adjacent sentences in anat-danger-anat-2014 stating that small retropharyngeal nodes (<1 cm) may remain present and visible on imaging in two-thirds of asymptomatic adults. (2) Conditions asserts that on clinical imaging the true retropharyngeal space and danger space are 'typically indistinguishable in the suprahyoid neck because the alar fascia is very thin', which is not stated in either anat-danger-anat-2014 or anat-danger-space-2023.",
+    "fix": "Extend quote [3] to include 'Small nodes may be present in two-thirds of asymptomatic adults and, when present, can be visible on imaging. Normal retropharyngeal nodes should be less than 1 cm in diameter' and reflect that adult caveat in claim or conditions; remove the unsupported 'indistinguishable on clinical imaging' assertion from conditions (or cite a source that explicitly states it)."
+  }
+]

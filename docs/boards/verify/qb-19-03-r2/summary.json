@@ -1,0 +1,187 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation's last sentence (a cone beam CT measures the site directly and is often used when the canal is close) is sound, but neither cited record states it: RXI-24 covers magnification and IMP-9 covers the 2 mm distance.",
+          "suggestion": "Cite a CBCT implant-planning record for that sentence, or cut it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "On this image the biting plane sits above the middle of the sensor, so little sensor lies above the upper crowns. Moving the beam up clears the band, but may not by itself bring the upper bone crest into view. The explanation mentions sensor height only as an afterthought. The key still holds, because no other option uncovers the top.",
+          "suggestion": "Make the link explicit, for example: 'Moving the beam up uncovers the top of the sensor. The sensor must also sit high enough for the upper bone to land on it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0216",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 2D images 'can't show well' whether the canine lies in front or behind. Two periapicals taken at different angles (the tube-shift, or SLOB, rule) are a standard 2D way to tell this, so the line reads as if that method doesn't work. The key still holds: A is clearly the best of the four reasons, and root damage and exact position are where CBCT adds most.",
+          "suggestion": "Reword: 'One 2D image can't show whether it lies in front or behind. Two images at different angles can suggest the side, but a scan shows the exact position and any root damage better.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and C both name 'a growth at the second molar roots', so the options point to the site and type of finding before the image is read. The student still needs the image to confirm it and to see that the mass is fused to the roots, so this is only a partial cue.",
+          "suggestion": "Optional: name a different lesion or site in one more option (for example, removal of a growth at the first molar roots together with that tooth), so the repeated phrase doesn't mark the site."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A small round dark spot sits below the first molar root ends, most likely the mental foramen. A student could take it for infection and pick A. The why line for A says only that the bone at the root ends looks close to normal.",
+          "suggestion": "Add to why A: 'The small dark spot lower down is separate from the root ends and is most likely the mental foramen, a normal opening for a nerve.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'The image equals about how much time of natural background?' is awkward, since an image doesn't equal time.",
+          "suggestion": "Reword: 'About how many days or years of natural background give the same dose as this image?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0217",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the patient leans the head sideways for a back tooth but not which way, so the reader can't use the tip. The cited record gives the direction for an upper view: toward the unit.",
+          "suggestion": "Add the direction ('toward the unit for an upper back tooth'), or drop the sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 looks high. The stem states every condition of the guideline line (no disease, open contacts, all sides visible), so the item is mostly direct application, which also fits its difficulty of 1.",
+          "suggestion": "Consider cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says only 'bitewings'. Some panoramic units take extraoral bitewings, which this state rule would not cover. The explanation deals with this by saying 'standard bitewings', but the stem doesn't.",
+          "suggestion": "Say 'standard bitewings' in the stem too."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The question asks 'When should the patient wear a collar?' but the options name images, not times.",
+          "suggestion": "Ask 'For which images should the patient wear a collar?' and start the options without 'For'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "D is the best general term offered, but the explanation treats minor salivary gland epithelial origin alone as establishing adenocarcinoma. Other carcinomas, including mucoepidermoid carcinoma, arise from salivary gland epithelium. NEO-5 gives broad terminology without resolving salivary histology.",
+        "suggestion": "Describe invasive malignant epithelial cells forming glands and producing mucin. Ground D in that differentiation and avoid assigning a specific salivary subtype."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B is the best answer, but the finding of normal fibrinolysis and D's reference to a normal rate of breakdown conflate plasmin activity with clot susceptibility to lysis. Deficient factor XIII can leave fibrin more susceptible to breakdown even when plasmin activity is normal. GHE-17 supports impaired stabilization without establishing a normal lysis rate.",
+        "suggestion": "Specify normal initial fibrin formation and normal plasmin activity with poor fibrin stabilization. In D and the explanation, rule out excess plasmin on the measured activity alone."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Only C repeats the drug name from the infusion. A student can match 'heparin' to 'Heparin anti-Xa assay' without knowing how to monitor unfractionated heparin.",
+        "suggestion": "Use 'Anti–factor Xa activity' for C and specify calibration for unfractionated heparin in the explanation."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and B are closely linked because INR is a standardized expression of PT. They test essentially the same warfarin-monitoring misconception.",
+        "suggestion": "Keep INR and replace B with a distinct test such as a platelet count. Explain that platelet counts can help detect heparin-induced thrombocytopenia but do not measure anticoagulant intensity, with a supporting reference."
+      }
+    ]
+  }
+]

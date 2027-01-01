@@ -1,0 +1,95 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The radiograph shows an unerupted molar with its crown inside the lucency, the feature most likely to pull a student to option C. The explanation calls it only 'a displaced molar', and the why for C never says why this unerupted crown does not make it a dentigerous cyst.",
+    "suggestion": "In the explanation write 'an unerupted, displaced molar'. In why C add that the unerupted molar can suggest this cyst, but the lucency has several chambers and extends well beyond the crown."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option B, 'with surrounding bone', does not say that a margin of uninvolved bone is removed, which is the point being tested. Option A also begins with resection, so A and B differ only in wording about bone and radiation.",
+    "suggestion": "B: 'Resection with a margin of uninvolved bone'. A: 'Resection with a margin, then radiation therapy'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Option B says 'the tumor', which tells a student who is unsure about the earlier items that the lesion is a tumor and not one of the cysts.",
+    "suggestion": "Use 'lesion' in B."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A (smooth curved border), B (bony partitions) and C (displaced molar) are all plainly visible on this patient's radiograph. The stem asks what 'would have raised' concern instead, so D can be picked as the only feature not on the film, without knowing the signs of malignancy.",
+    "suggestion": "Use distractors that are benign features not obvious on this film (for example, a sclerotic rim around a single chamber, or a radiopaque mass within the lucency), or move the question out of the case set: 'Which radiographic feature of a jaw lesion most suggests malignancy?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cited fact OTU-2 says ameloblastoma itself can breach the cortex and extend into soft tissue. The explanation and why D present soft-tissue extension as a sign of malignancy without saying so; the ill-defined margin is what separates them here.",
+    "suggestion": "Add to the explanation: 'A large ameloblastoma can also break through the cortex into soft tissue, so the ragged, indistinct margin is the stronger warning.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C and D both end 'and review in 4 weeks', so they read as a pair of delay options and can be discarded together.",
+    "suggestion": "Vary one, for example D: 'Make a soft guard for tooth 19 and recheck the ulcer later'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Option D, 'Each year she may develop a new, separate cancer', can be read as a new cancer every year.",
+    "suggestion": "D: 'Her yearly risk of a new, separate cancer of the mouth, throat or airway continues'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A ('just as high, even if she stops'), B ('likely to return ... even after 5 clear years') and C ('the usual cause') are each overstated enough to be rejected by test-wise students.",
+    "suggestion": "Soften the distractors, for example A: 'Quitting now would do little to lower her risk of another cancer'."
+   }
+  ]
+ }
+]

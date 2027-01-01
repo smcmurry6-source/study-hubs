@@ -1,0 +1,42 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C (does the ache get in the way of your day) is also a core pain-history question: DC/TMD Axis II treats pain interference as core. A is keyed only because one patient-facing page lists 'spread'.",
+    "suggestion": "Replace C with a clearly non-core question (e.g., about whitening or a past filling), or ask which question finds out about pain radiation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for C says strengthening is not a listed initial measure, but the quoted source lists exercises to gently stretch and strengthen the jaw muscles.",
+    "suggestion": "'Forceful resistance work is not advised; early exercise is gentle.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (keep chewing gum on the other side) is implausible, so the item is very easy.",
+    "suggestion": "Use 'Wear a full-time repositioning splint'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ }
+]

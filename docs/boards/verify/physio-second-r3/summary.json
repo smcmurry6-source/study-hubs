@@ -1,0 +1,59 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "physio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-physio-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box mixes a patient's extraction visit with facts about an unnamed 'drug under study' that has no link to her.",
+          "suggestion": "Write the findings as 'A drug she may be given is completely absorbed...', or present the stem without a patient box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0139",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The setup is biochemically wrong: intact mitochondria do not take up externally added NADH (the inner membrane is impermeable to it), and FADH2 is an enzyme-bound cofactor that cannot be supplied. No ADP is mentioned either, so ATP synthase would not be making ATP even with oxygen.",
+          "suggestion": "Replace the finding with 'Abundant respiratory substrates (pyruvate, malate, succinate), ADP and phosphate supplied; oxygen removed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

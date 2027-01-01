@@ -1,0 +1,65 @@
+{
+ "R01": {
+  "item": "b-micro-0135",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-micro-0140",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-micro-0108",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R04": {
+  "item": "b-micro-0109",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": true
+ },
+ "R05": {
+  "item": "b-micro-0110",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": false
+ },
+ "R06": {
+  "item": "b-micro-0111",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": true
+ },
+ "R07": {
+  "item": "b-micro-0156",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ },
+ "R08": {
+  "item": "b-micro-0157",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R09": {
+  "item": "b-micro-0129",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ }
+}

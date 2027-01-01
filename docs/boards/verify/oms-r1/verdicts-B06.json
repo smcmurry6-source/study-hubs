@@ -1,0 +1,6 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The 2 mm margin is measured from the apex of the osteotomy, and twist drills commonly prepare up to about 0.5-1 mm deeper than the labeled implant length (drill-tip overpreparation). The item treats implant length as the full depth, which is the standard board convention but is not stated.", "suggestion": "Optionally add to the explanation: 'Remember that some drills prepare slightly deeper than the implant's labeled length, so check the system's drill-tip allowance.'"},
+    {"check": "distractor", "severity": "low", "detail": "Option A's why line says 10 mm applies the 4 mm anterior-loop margin, but that margin is a horizontal distance in front of the mental foramen, not a vertical one; a student is unlikely to confuse the two, so A is a weaker distractor than C.", "suggestion": "Keep as is, or reword A's why: '10 mm leaves 4 mm, more bone than the 2 mm margin requires; 4 mm is the horizontal margin in front of the mental foramen, not the vertical margin above the canal.'"}
+  ]}
+]

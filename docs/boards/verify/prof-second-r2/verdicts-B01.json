@@ -1,0 +1,106 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem names a 'sliding-scale' model and only B slides the requirement with the treatment (D says 'same'), so the term itself gives the answer.",
+        "suggestion": "Delete 'Under a sliding-scale model of capacity' and ask 'How should the dentist weigh her agreement to each?'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Choosing a free qualified interpreter over a child, a receptionist or a paid one is recall-level, not level 3.",
+        "suggestion": "Set cognitive level 2, difficulty 1."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem says that only one question is left to complete disclosure, but its list of what was explained omits the reasonable alternatives and their risks and benefits (and R06 says she declines 'every alternative'). Students are taught disclosure can be complete without them.",
+        "suggestion": "Add 'the other options, with their risks and benefits' to what the dentist has already explained."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Later stems in the set say 'through the interpreter', which narrows R02's answer.",
+        "suggestion": "Acceptable if the set is locked after each answer; otherwise drop the phrase in R03."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B ('without going over the risks of waiting') and C (dismissal the same day) are strawmen, so A is evident without knowing informed-refusal rules.",
+        "suggestion": "Make B 'Have her sign a refusal form and give her the written extraction information' and C 'Offer to see her again only if the swelling worsens'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "With a diabetic patient and a swollen, infected tooth, the explanation does not mention warning signs, emergency precautions or follow-up.",
+        "suggestion": "Add one sentence on return precautions and a recall date."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the overlap of the features shared among options (request made alone, qualified interpreter, agreement, charting), which a test-wise student can use.",
+        "suggestion": "Give one distractor both 'out of the room' and 'qualified interpreter present' but omit the husband's agreement."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the longest option and the only one that gives a developmental rather than a legal or procedural reason.",
+        "suggestion": "Shorten D to 'She is too young to take a real part in the discussion'."
+      }
+    ]
+  }
+]

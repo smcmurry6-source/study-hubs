@@ -1,0 +1,23 @@
+{
+ "R01": {
+  "item": "b-anat-0201",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-anat-0197",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": false,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-anat-0180",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ }
+}

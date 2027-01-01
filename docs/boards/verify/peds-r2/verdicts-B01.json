@@ -1,0 +1,83 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation contrasts B with C but leaves the priority of B over A implicit. The line for A only states the recommendation for moderate lesions.",
+        "suggestion": "Say that for an advanced lesion treated directly, the ADA conditionally prioritizes selective removal over both nonselective and stepwise removal."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem refers to ‘the appliance’ although the case only documents loss of tooth T. R01 assesses drift risk and never establishes that a banded space maintainer was placed. Students must infer this intervention from A and C.",
+        "suggestion": "Start R04 with ‘A banded space maintainer was placed at the site of tooth T. At recall, which finding most strongly indicates that the appliance itself needs correction?’ Keep the placement in this item so it does not cue R01."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "BEH-13 summarizes the sensory demonstration supporting A, but the quoted technique passages cover tell and do and omit the show step being tested.",
+        "suggestion": "Include the AAPD passage on demonstrating the sensory aspects of the procedure in BEH-13 so the distinction between A and B can be verified directly."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": []
+  }
+]

@@ -1,0 +1,120 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In the photograph the mucosa around and between the white areas is distinctly red, most on the right of the image, where a red notch cuts into the patch. A student could read it as a mixed red-and-white lesion, while the case treats it as evenly white. The key (C, Leukoplakia) holds either way.",
+          "suggestion": "Add a finding to the box, for example 'The patch is evenly white; the surrounding mucosa has its usual color'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and D each commit to a specific histologic expectation; keyed C is the only noncommittal option ('No set finding is implied'), which a test-wise student may pick.",
+          "suggestion": "Optionally make one distractor noncommittal but wrong, e.g. 'No set finding is implied; invasive cancer has been ruled out by its flat surface'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (recheck in 6 months) is an easy discard: no one would defend a 6-month interval for a 4-month unexplained patch, so the item works mostly as a three-option question.",
+          "suggestion": "Use a more tempting delay, e.g. 'Photograph the patch and recheck it in 2 weeks before deciding on a biopsy', with a why line saying it has already persisted for months and failed an antifungal."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that stops tobacco and the only one worded as supported care ('with help from a cessation program'), so it is easy. This fits the tagged difficulty of 1.",
+          "suggestion": "Optionally drop 'with help from a cessation program' from the option and keep it in the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B says tobacco is a known cause of patches like this one. The cited records support 'stop the cause' and tobacco as a cancer risk factor, but no quoted claim states that tobacco causes leukoplakia. The statement is clinically correct.",
+          "suggestion": "Add a record that states the tobacco-leukoplakia link, or leave as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says the patch is 'evenly white today with no red areas in it', and only keyed D brings up red areas ('New speckled red areas'). The stem announces the feature whose appearance is the answer, so a student can match 'red areas' to D without knowing that non-homogeneous leukoplakia carries the higher risk.",
+          "suggestion": "Cut the clause: 'Suppose testing of the patch finds no dysplasia or cancer, and he returns for regular checks. Compared with today, which change at a later visit would raise the most concern for cancer?' State the baseline 'evenly white' in the case box or an earlier finding, not in this stem."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photograph shows quite red mucosa bordering the white patch, including a red notch on the right of the image. The baseline 'no red areas' depends on the student reading that redness as normal mucosa outside the patch.",
+          "suggestion": "State in the box that the surrounding mucosa has its usual color, so that D is clearly a new change within the patch."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

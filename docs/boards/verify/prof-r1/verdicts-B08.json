@@ -1,0 +1,12 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem states the dentist acts 'without telling the insurer', and only option D ('Misleading the insurer') picks that phrase up. A student can match stem to key without knowing Advisory Opinion 5.B.1.", "suggestion": "Describe the act neutrally, e.g. 'submits a claim listing the full fee, accepts the insurer's payment as payment in full and does not collect the patient's 20% copayment', so the student has to recognize that the claim misrepresents the fee."},
+    {"check": "rationale", "severity": "low", "detail": "The memory cue 'fine if the insurer is told' could be read as a blanket permission. Insurer contracts and state or federal fraud laws may still forbid routine copay waivers. The cited record limits itself to the ethics rule.", "suggestion": "Change the cue to 'Copay waiver: not an ethics problem under the Code if disclosed; overbilling if hidden'. Optionally note that contracts and laws may still restrict it."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option A (share of hygienists trained to place sealants) is correctly structure, but a student might read training as an activity. The why line handles it well.", "suggestion": "Optional: say 'certified' instead of 'trained' to make it clearer that A is a resource of care."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []}
+]

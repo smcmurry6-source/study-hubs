@@ -1,0 +1,187 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box states 'not bony hard', which removes option A outright, and option C (front of palate, midline) is ruled out by location alone, so only D has to be weighed against the key.",
+    "suggestion": "Describe the consistency as 'firm and rubbery' without the 'not bony hard' phrase. Consider replacing C with a posterior-palate alternative such as a lymphoid or other soft-tissue swelling that the findings can exclude."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls it a 'firm, painless lump', but the box never says it is painless and reports tingling and reduced light touch.",
+    "suggestion": "Say 'this firm lump'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is recall of a single NCI percentage that does not use the patient box, yet it is tagged cognitive level 2.",
+    "suggestion": "Tag cognitive level 1."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Polymorphous adenocarcinoma, a main palatal candidate that can also show cribriform areas and perineural invasion, is not mentioned. The explanation and memory cue suggest these two features alone settle the diagnosis. It is not an option, so the key stands.",
+    "suggestion": "Add one sentence saying polymorphous adenocarcinoma can look similar and the pathologist separates the two."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Why her checkups must go on' after 5 years points to the options with late events (C or D) and removes A without tumor knowledge.",
+    "suggestion": "Drop that clause and ask only which pattern after treatment is typical."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C ('not only the neck') suggests that late neck-node spread is also a real feature, although nodal spread is uncommon in this tumor. 'Return' is also looser than 'local recurrence'.",
+    "suggestion": "Say the late danger is distant spread, mainly blood-borne rather than to neck nodes, and use 'recurrence'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The findings ('do not rub off and do not fade on stretching') directly remove options C and D. This is acceptable at difficulty 1.",
+    "suggestion": "No change required."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph shows dark areas on the upper right molars that could be read as restorations, but the box lists only the tooth 29 amalgam on that side.",
+    "suggestion": "Add that no other restoration contacts the right cheek."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option C (spicy food brings on burning) has no bearing on a contact reaction and is easy to discard.",
+    "suggestion": "Replace it with a more competitive finding, such as the absence of gingival or skin changes."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "No corticosteroid is named (generic agent and strength), and 'nystatin suspension, held over the erosions' is unusual wording.",
+    "suggestion": "Use for example 'Fluocinonide 0.05% gel' and 'Nystatin suspension, swished and swallowed'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The keyed plan does not tell her to return sooner if soreness or erosions come back. Only the explanation says so.",
+    "suggestion": "Option B: 'Stop the gel; examine yearly, sooner if sores return', with matching wording in the other options."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph shows vivid red areas bordering and notching into the white patch. A student could read it as mixed red and white, while the box only says there are no 'other' white or red changes. The key still holds.",
+    "suggestion": "State in the findings that the patch is evenly white and that the surrounding mucosa is not a red component of the lesion, or confirm that from the image source."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Distractors C and D both use a 'would have made the patch ...' clause, so the key is the only option without a causal claim.",
+    "suggestion": "Make the distractors plain statements of the same shape as the key."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The added conditions (accepts any test, surgeon in the same building) and the weak 6-month option make A easy to pick.",
+    "suggestion": "Shorten the recheck interval in B to make it more tempting, for example 'recheck in 3 months'."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Quitting with help is plainly the best advice; the other three are weak. This is acceptable at difficulty 1.",
+    "suggestion": "No change required."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The reasoning depends on the patch being homogeneous at baseline (why lines A to C say it 'would still be the homogeneous type'; D is 'new' red), but neither the box nor the stem says so. The photograph shows sharply red areas bordering and notching into the white, so a student could think a red component is already present.",
+    "suggestion": "Add to the stem: 'At baseline the patch was evenly white, with no red areas within it.' Also state this in the box findings."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "An author name (Pimenta-Barros) in student-facing text is unnecessary, and the size risk ratio it compares uses a size cutoff, not growth over time.",
+    "suggestion": "Say 'in pooled studies, the non-homogeneous type carries a higher risk than large size'."
+   }
+  ]
+ }
+]

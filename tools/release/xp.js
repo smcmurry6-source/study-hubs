@@ -812,7 +812,7 @@ try {
   // the catalog is exactly tools/figures/site/sets.mjs (an ES module, and this file is CommonJS: read it in a child process)
   const setsUrl = require('url').pathToFileURL(path.join(ROOT, 'tools/figures/site/sets.mjs')).href;
   const SETS = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e',
-    `import { SEASONS, RANKS, COLLECTIONS, COSTUMES, allSetItems, allCollectionItems } from ${JSON.stringify(setsUrl)}; process.stdout.write(JSON.stringify({ seasons: SEASONS.map(s => s.k), gifts: SEASONS.filter(s => s.gift).map(s => s.k), ranks: RANKS.map(r => r.gtier), items: allSetItems(), colls: COLLECTIONS.map(c => c.k), coll: allCollectionItems(), costumes: COSTUMES.map(c => ({ id: c[0], name: c[1], rarity: c[2], price: c[3] })) }));`], { encoding: 'utf8' }));
+    `import { SEASONS, RANKS, COLLECTIONS, CROWN_HARBOR, COSTUMES, allSetItems, allCollectionItems } from ${JSON.stringify(setsUrl)}; process.stdout.write(JSON.stringify({ harbor: CROWN_HARBOR, seasons: SEASONS.map(s => s.k), gifts: SEASONS.filter(s => s.gift).map(s => s.k), ranks: RANKS.map(r => r.gtier), items: allSetItems(), colls: COLLECTIONS.map(c => c.k), coll: allCollectionItems(), costumes: COSTUMES.map(c => ({ id: c[0], name: c[1], rarity: c[2], price: c[3] })) }));`], { encoding: 'utf8' }));
   const byId = a => Object.fromEntries(a.map(r => [r.id, JSON.stringify(r)]));
   const wantSets = byId(SETS.items.map(i => ({ id: i.id, name: i.n, kind: i.kind, rarity: i.rarity, price: i.price, season: i.season || null, gift: !!i.gift, rank_tier: i.rank == null ? null : i.rank })));
   const gotSets = byId(rows(`select id, name, kind, rarity, price, season, gift, rank_tier from shop_items where season is not null or gift or rank_tier is not null`));
@@ -827,7 +827,7 @@ try {
   const collDiff = Object.keys(wantColl).filter(id => wantColl[id] !== gotColl[id]).sort();
   ok(collDiff.length === 0 && SETS.coll.length === 160 && SETS.colls.length === 20, `the catalog's collection rows are exactly allCollectionItems() of sets.mjs, all in the rotation (${SETS.coll.length} items in ${SETS.colls.length} collections; ${collDiff.length} differ${collDiff.length ? ': ' + collDiff.slice(0, 5).map(id => `${id} ${gotColl[id] || 'missing'} vs ${wantColl[id]}`).join('; ') : ''})`);
   eq(rows(`select id, name, rarity, price from shop_items where kind = 'costume' order by id`), SETS.costumes.slice().sort((a, b) => a.id < b.id ? -1 : 1), 'the catalog\'s rare costumes are exactly COSTUMES of sets.mjs (ten, with their names, rarities and prices)');
-  eq(num(`select count(*) from shop_items where id <> 'lab-goggles'`), 68 + SETS.coll.length + SETS.items.length, `the catalog has ${68 + SETS.coll.length + SETS.items.length} rows: 68 everyday ones (the rotation, the always-shelf, the ten rare costumes), ${SETS.coll.length} in the ${SETS.colls.length} collections, 112 seasonal and ${SETS.items.length - 112} rank`);
+  eq(num(`select count(*) from shop_items where id <> 'lab-goggles'`), 68 + SETS.harbor.items.length + SETS.coll.length + SETS.items.length, `the catalog has ${68 + SETS.harbor.items.length + SETS.coll.length + SETS.items.length} rows: 68 everyday ones (the rotation, the always-shelf, the ten rare costumes), ${SETS.coll.length} in the ${SETS.colls.length} collections, 112 seasonal and ${SETS.items.length - 112} rank`);
   const perSeason = rows(`select season, count(*)::int as n, count(*) filter (where kind = 'home' and rarity = 'legendary')::int as h, count(*) filter (where kind = 'scene' and rarity = 'legendary')::int as s,
       string_agg(rarity, ',' order by price) filter (where kind = 'outfit') as o, string_agg(rarity, ',' order by price) filter (where kind = 'yard') as y, bool_or(rotates or shelf) as r, bool_and(gift) as g
     from shop_items where season is not null group by 1 order by 1`);
@@ -1580,7 +1580,7 @@ try {
   if (one(`select to_regprocedure('claim_collections_v2(text)') is not null`) === 't') {
     // the catalog's collection column is exactly allCollectionItems() of sets.mjs
     const wantC = Object.fromEntries(SETS.coll.map(i => [i.id, i.collection]));
-    const gotC = Object.fromEntries(rows(`select id, collection from shop_items where collection is not null`).map(r => [r.id, r.collection]));
+    const gotC = Object.fromEntries(rows(`select id, collection from shop_items where collection is not null and not earned`).map(r => [r.id, r.collection]));
     const cDiff = [...new Set([...Object.keys(wantC), ...Object.keys(gotC)])].filter(id => wantC[id] !== gotC[id]);
     ok(cDiff.length === 0 && Object.keys(gotC).length === 160, `shop_items.collection is exactly allCollectionItems() of sets.mjs (${Object.keys(gotC).length} rows; ${cDiff.length} differ${cDiff.length ? ': ' + cDiff.slice(0, 5).join(', ') : ''})`);
     raises(() => sql(`update shop_items set collection = 'dino' where id = 'pirate'`), '23514', 'a costume can\'t also be in a year-round collection');
@@ -1588,7 +1588,7 @@ try {
     const C = v => anonJson(`get_my_collections(${q(v)})`), claim = v => anonJson(`claim_collections_v2(${q(v)})`);
     const of = (r, k) => (r.collections || []).find(c => c.k === k) || {};
     const c0 = C('xp-CL');
-    eq([c0.ok, c0.pays, c0.collections.length], [true, 1000, SETS.seasons.length + SETS.colls.length + 1], 'every collection: the fourteen seasons\' sets, the year-round collections and the rare costumes');
+    eq([c0.ok, c0.pays, c0.collections.length], [true, 1000, SETS.seasons.length + SETS.colls.length + 2], 'every collection: the fourteen seasons\' sets, the year-round collections and the rare costumes');
     eq(c0.collections.map(c => c.kind).filter((x, i, a) => a.indexOf(x) === i), ['season', 'collection', 'costumes'], 'the seasons first, then the year-round collections, then the costumes');
     eq([of(c0, 'costumes').n, of(c0, 'dino').n, of(c0, 'thanksgiving').n], [10, 8, 8], 'the costumes are ten, a set or a collection eight');
     eq([of(c0, 'halloween').have, of(c0, 'halloween').done, of(c0, 'halloween').pays], [8, true, false], 'Halloween 2026\'s set: everyone\'s, complete, and it pays nothing');
@@ -1628,7 +1628,7 @@ try {
     eq([C('').error, claim('x'.repeat(81)).error], ['bad', 'bad'], 'a bad visitor id is refused');
     for (const f of [`sh_collections('xp-CL')`, `sh_collections_json('xp-CL')`]) raises(() => anon(`select ${f}`), '42501', `anon runs ${f.split('(')[0]}`);
     ok(!/xp-/.test(JSON.stringify(C('xp-CL'))) && !/xp-/.test(JSON.stringify(claim('xp-CL'))), 'neither reply carries a visitor id');
-    notes.push('collections (migration_v75): 35 (14 sets, 20 year-round, the costumes), a finished one 1,000 XP and crowns once, Halloween\'s gift never, two at once, the rebuild and Link my devices');
+    notes.push('collections (migration_v75, v112): 36 (14 sets, 20 year-round, Crown Harbor, the costumes), a finished one 1,000 XP and crowns once, Halloween\'s gift never, two at once, the rebuild and Link my devices');
   }
 
   /* ---------- 14e. more ways to earn crowns (migration_v92; Sam, 2026-11-20: "Yes and backpay"): the first Tooth Fairy
@@ -2052,6 +2052,10 @@ try {
 
   /* ---------- 16. an archived hub's answers packed away (migration_v96) ---------- */
   {
+    // the bank the suites above answered from may be a rolling hub's (boards), which is never packed (section 22 checks the
+    // refusal): on this copy it stands in for an archived hub, so it's off that list until the section is done
+    const rolling = json(`(select coalesce(json_agg(r), '[]') from rolling_hubs r where r.hub = ${q(BANK_HUB)})`);
+    sql(`delete from rolling_hubs where hub = ${q(BANK_HUB)}`);
     // every made-up visitor of the suites above, and everything a page or a board shows them; before and after the pack
     const ids = `(select visitor_id as v from xp_visitors union select visitor_id from personal_answers union select visitor_id from correct_streaks union select visitor_id from xp_awards)`;
     const snapSql = `json_build_object(
@@ -2083,7 +2087,8 @@ try {
     const linked0 = linked();
     const s0 = snap(), r0 = rebuilt();
     // the admin page: the Insights tab, the retries report, the drift check, the check-ins against each person's answers
-    const admin = () => json(`json_build_array(sh_insights('{}'::jsonb) - 'generated_at', sh_insight_retries(), sh_data_quality()->'stats_drift', sh_exam_debriefs())`);
+    // (the retries report lists hubs by first tries, and two with as many can come back either way round, so its hubs are put in order of their name before they're compared: BUG-227)
+    const admin = () => { const a = json(`json_build_array(sh_insights('{}'::jsonb) - 'generated_at', sh_insight_retries(), sh_data_quality()->'stats_drift', sh_exam_debriefs())`); a[1].by_hub.sort((x, y) => x.hub < y.hub ? -1 : 1); return a; };
     sql(`insert into exam_debriefs (hub, exam, visitor_id, answers) select hub, '2030-03-01', visitor_id, '{}'::jsonb from (select distinct hub, visitor_id from personal_answers order by 1, 2 limit 6) x`);
     const a0 = admin();
     sql(`insert into hubs_down (hub, day) select h, '2000-01-01' from unnest(array[${hubs.map(q).join(',')}]::text[]) h on conflict (hub) do nothing`);
@@ -2124,6 +2129,7 @@ try {
     raises(() => one(`select sh_pack_answers('xp-not-down', '2031-01-01', 10, true)`), null, 'a hub whose page is up is refused');
     for (const f of [`sh_pack_answers('xh', now(), 1, false)`, `sh_pack_due('xh', now())`, `sh_pack_merge('{}', '{}')`]) raises(() => anon(`select ${f}`), '42501', `anon runs ${f.split('(')[0]}`);
     raises(() => anon(`select count(*) from public.answers_packed`), '42501', 'anon reads answers_packed directly');
+    sql(`insert into rolling_hubs select * from json_populate_recordset(null::rolling_hubs, ${q(JSON.stringify(rolling))}::json)`);
     notes.push(`an archived hub's answers packed (migration_v96): ${n0} answers of ${s0.people.length} made-up visitors into ${num(`select count(*) from answers_packed`)} summaries, every total the same, after a rebuild too, and a second run packs nothing`);
   }
 
@@ -2495,6 +2501,8 @@ try {
     notes.push(`the rolling answer store (migration_v105): ${nDue} of ${nAll} answers folded into ${num(`select count(*) from item_state where hub = ${q(HUB)}`)} question rows and ${num(`select count(*) from xp_daily where hub = ${q(HUB)}`)} day rows; every number, a device's history and the answer save the same after, a rebuild and a second run too; Link my devices moves both`);
   } else problems.push('migration_v105 (the rolling answer store) is not in the schema or the pending list');
 
+  require('./boards-rewards')({ sql,q,anon,anonJson,json,num,one,ok,eq,raises,S,harbor:SETS.harbor });
+  notes.push('Crown Harbor: bank, exam, packed saves, 26 pieces, 15 boards trophies, two case trophies, device link and visits');
   /* ---------- 15. the private parts stay private ---------- */
   for (const t of ['xp_awards', 'xp_award_totals', 'xp_boosts', 'xp_sessions', 'answer_xp', 'question_keys', 'game_baseline', 'pet_purchases', 'pet_inventory', 'pet_equipped', 'ideas', 'idea_votes', 'shop_items', 'visit_secret', 'card_reviews'])
     raises(() => anon(`select count(*) from public.${t}`), '42501', `anon reads ${t} directly`);

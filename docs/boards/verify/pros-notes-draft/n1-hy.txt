@@ -1,0 +1,4 @@
+In the ACP's PDI, the single most complex criterion sets the patient's class, and treatment planned for later never changes it. <span class="ref" data-ref="PDX-1"></span>
+A crown-root ratio of 2:3 is optimal for a bridge abutment and 1:1 is the minimum, given a healthy periodontium and controlled occlusion. <span class="ref" data-ref="PDX-10"></span>
+A nonworking-side contact is an interference on natural teeth or fixed work but a goal when balancing complete dentures. <span class="ref" data-ref="OCC-10"></span>
+Hanau's formula estimates lateral condylar guidance from the protrusive record: L = H/8 + 12 degrees. <span class="ref" data-ref="OCC-23"></span>

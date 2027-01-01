@@ -1,0 +1,10 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[]},
+{"id":"R03","verdict":"pass","issues":[{"check":"style","severity":"low","detail":"Stem says 'EXCEPT one. Which is the EXCEPTION?', redundant. Item is also a pure recall item that does not use the patient box.","suggestion":"Shorten to 'Each of the following is a first-line medicine to help him quit smoking EXCEPT:'"}]},
+{"id":"R04","verdict":"pass","issues":[{"check":"rationale","severity":"low","detail":"Explanation says denosumab's risk is 'several times' the bisphosphonates'; the cited fact says almost an order of magnitude higher (0.3% vs <=0.05%).","suggestion":"Say 'several times to about tenfold higher' or just '0.3% at 10 years, still far below cancer-dose risk'."}]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"Regular acetaminophen use can also raise the INR on warfarin; the item does not mention that a short course at full dose is the accepted choice.","suggestion":"Optionally add 'short course' to the rationale."}]},
+{"id":"R07","verdict":"pass","issues":[]},
+{"id":"R08","verdict":"pass","issues":[{"check":"citation","severity":"low","detail":"No verbatim quote for clindamycin 300 mg four times a day is among the cited quotes (only azithromycin's); the key rests on the AB-5 claim.","suggestion":"Add a clindamycin quote from the guideline's Table 2 footnotes."}]}
+]

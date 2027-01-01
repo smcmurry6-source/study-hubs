@@ -1,0 +1,113 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The cue 'Never a child' contradicts the explanation for B and the narrow emergency exception in COM-13. The explanation also omits the qualified interpreter's subsequent confirmation or supplementation.",
+        "suggestion": "Use 'For this routine discussion, offer a qualified interpreter at no charge.' Explain that a minor can bridge an imminent safety or welfare emergency only while a qualified interpreter is sought and none is immediately available. The arriving interpreter must confirm or supplement the exchange."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A is the required offer, but 'who should interpret' and D leave open whether she voluntarily chose to arrange her own qualified interpreter. The D rationale addresses requiring her to do so. COM-12 expressly permits declining assistance.",
+        "suggestion": "Ask 'What interpretation service must this practice offer for the extraction discussion?' Rephrase D as 'A referral to a qualified interpreter she must arrange and pay for.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the longest response and the only one to mention a specific consequence of the tooth decision.",
+        "suggestion": "Shorten C to 'Ask her to explain in her own words why removal matters.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "medium",
+        "detail": "C and the cue shorten the fourth ability to 'choose.' ICR-13 requires the ability to communicate a choice. Making an internal choice and expressing it are distinct, especially in a case involving language access. The explanation already states the criterion accurately.",
+        "suggestion": "Use 'Her ability to understand, appreciate, reason and express a choice' in C and 'express a choice' in the cue."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A 'full discussion' would already cover the consequences of no treatment, as R03 specifies. B still uniquely addresses documentation, but its first action sounds like an omitted disclosure.",
+        "suggestion": "Start B with 'Review the consequences of declining treatment' and retain the documentation step."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A says to present the discussion and document the call without explicitly obtaining the mother's authorization. The stem asks about valid permission for surgery today. ICR-18 describes a telephone option, while ICR-5 in this case set notes that written-consent requirements vary by state. The cue makes telephone documentation sound sufficient everywhere.",
+        "suggestion": "Specify that applicable law permits documented telephone consent for this extraction. Write A as 'Call her mother, discuss the extraction fully, obtain her consent and document it.' Keep witness confirmation advisable in the cue."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The shared chief complaint for R07 through R10 quotes the grandmother despite the 15-year-old being able to describe her symptoms.",
+        "suggestion": "Use the patient's words, for example 'My lower left back tooth has been killing me for four days.' Keep the grandmother's role in the history."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "B correctly identifies the defect in blanket consent, but 'one procedure, one discussion, one form' teaches a separate written form is always necessary. ICR-6 recommends specificity and ICR-5 allows documented oral discussion in some states. Neither establishes a one-form-per-procedure rule.",
+        "suggestion": "Replace the cue with 'Discuss and document the specific procedure. A blanket signature alone is insufficient.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A fits the custody facts, but the explanation and cue generalize the rule to all minors and parents without accounting for legally authorized exceptions or limits on parental authority.",
+        "suggestion": "Anchor the cue and D rationale to this case, for example 'Seek her assent. Obtain consent from her mother, who holds sole legal custody.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

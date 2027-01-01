@@ -1,0 +1,176 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PI-5's quotes support severe periodontitis (strong) and smoking/diabetes (inconclusive), but the strong evidence for poor plaque control (C) and no regular maintenance (D) sits only in the claim text. The quoted fragment begins mid-sentence and leaves out that part of the same consensus sentence.",
+        "suggestion": "Quote the whole consensus sentence: 'strong evidence ... increased risk ... in patients who have a history of severe periodontitis, poor plaque control and no regular maintenance care', so the why lines for C and D are sourced."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Pure recall of a consensus finding is tagged cognitive level 2. Phase 'dx' fits a risk-factor item less well than prevention.",
+        "suggestion": "Consider cognitive level 1 and phase 'prev'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The case details (alendronate, occupation, BOP 7%) do no work: the item is recall of the EFP supportive-care list. That is acceptable, but the box adds reading load without testing application.",
+        "suggestion": "Optional: keep the box but make one finding matter (e.g., the interproximal molar plaque supports A), or drop the box and ask it as a stand-alone item."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option C ('Only once bleeding is first noticed') is implausible and carries the absolute 'Only', so few students will choose it.",
+        "suggestion": "Replace C with a believable timing, e.g., 'After 3 months of loading, once the soft tissue has matured'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The findings already report 'no bleeding on gentle probing' at the newly restored implant today, and the box says the crown was seated today. That leans the student toward 'Now'.",
+        "suggestion": "Report the peri-implant tissues by inspection only (e.g., 'firm and pink'), and take out the probing result."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PS-11's only quote covers the renaming of 'biologic width'. The claim that the key depends on (margins within the supracrestal connective tissue attachment are associated with inflammation and/or loss of support) is not quoted.",
+        "suggestion": "Add the workgroup 3 sentence on restoration margins within the supracrestal connective tissue attachment being associated with inflammation and/or loss of periodontal supporting tissue."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The why line for C says 'Nothing shows attachment loss at tooth 9', but the box gives only a 4 mm probing depth. It records no CAL and no crestal bone level, so the student cannot actually rule attachment loss out from the findings.",
+        "suggestion": "Add 'no clinical attachment loss; crestal bone at a normal level' to tooth 9's findings."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The history line 'its margin was placed deep below the gingiva', together with the radiograph note, points straight at A. The item is easy, but its difficulty is tagged 2.",
+        "suggestion": "Shorten the history to 'Crown on tooth 9 placed 6 months ago after a fracture' and let the radiograph carry the margin finding."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient box has no allergy line, which the other boxes in the batch include.",
+        "suggestion": "Add 'No known drug allergies'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Two options (B and D) both answer 'Grade A', while Grade B and Grade C appear once each. This convergence cue tells a test-wise student the grade is A, and leaves only a choice between reasons. The choice is also muddied because the AAP chart's modifier row lists 'non-smoker' and 'normoglycemic/no diabetes' under the Grade A column (PS-10), so D's reason is partly defensible from the chart.",
+        "suggestion": "Make the duplicated grade a wrong one. For example, change D to 'Grade B, because her destruction is in line with her deposits' (a misread phenotype). Then Grade B appears twice and the cue points away from the key, and only B gives Grade A."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem assumes periodontitis, but the box gives only one site with 2 mm interdental CAL. The 2017 case definition needs interdental CAL of 2 mm or more at two or more non-adjacent teeth (or buccal/oral CAL of 3 mm or more with probing depths over 3 mm at two or more teeth).",
+        "suggestion": "Add 'interdental CAL 1-2 mm at several non-adjacent teeth' (keeping tooth 14 mesial as the worst site)."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key rests on the 0.25 cutoff for % bone loss/age, but PS-9's conditions say that quote has not been added yet. The only quote given is a scrambled fragment of the grid.",
+        "suggestion": "Add a readable source quote for the <0.25 / 0.25-1.0 / >1.0 cutoffs (e.g., from Tonetti, Greenwell and Kornman 2018)."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Options A and B contradict each other. If 'many teeth labeled hopeless were still retained', then 'predictions that a tooth would be lost were rarely wrong' cannot also be true. So exactly one of A and B is the exception, and a student with no content knowledge is down to a 50/50 between them.",
+        "suggestion": "Replace A with a true finding that does not negate B, e.g., 'Predictions of loss failed more often for questionable teeth than for hopeless ones' (37-74% vs 19.6-38%, PR-2), or 'Specificity was good for every system tested'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A says the prediction of loss for hopeless teeth was wrong in 'about a fifth to a third of cases', but the source range is 19.6% to 38%, which is nearer two-fifths at the top.",
+        "suggestion": "Write 'about a fifth to two-fifths of cases' or give the numbers."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem's first sentence, 'tested tooth prognosis systems ... against which teeth were later lost', is awkward to parse.",
+        "suggestion": "Reword: 'Studies have compared the prognoses assigned by tooth prognosis systems with which teeth were actually lost during supportive periodontal care.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests sensitivity, specificity and predictive values of a prognostic test, which fits research methodology (FK10) at least as well as FK6.",
+        "suggestion": "Consider adding FK10 as a secondary tag."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is a recall item tagged cognitive level 2 and phase 'dx'. The patient-counseling frame doesn't change what is being tested.",
+        "suggestion": "Consider cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item is about drug adjuncts (doxycycline, chlorhexidine, statins, probiotics) but is tagged FK7 (+FK6). Pharmacology (FK8) is the better fit.",
+        "suggestion": "Tag FK8 as primary, with FK7 secondary if wanted."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Two options (A and C) both answer 'RT2', while RT1 and RT3 appear once each. The convergence cue points to RT2, and C's reason ('no more than 4 mm') is plainly arbitrary, so a student who doesn't know the Cairo rule can still reach A.",
+        "suggestion": "Make the duplicated type a wrong one. For example, change C to 'RT3, because its interproximal loss (4 mm) is more than its probing depth (2 mm)'. Then RT3 appears twice (C, D) and each RT3 option has a plausible wrong comparison."
+      }
+    ]
+  }
+]

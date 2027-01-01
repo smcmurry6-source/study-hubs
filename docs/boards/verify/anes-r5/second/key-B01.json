@@ -1,0 +1,16 @@
+{
+ "R01": {
+  "item": "b-anes-0111",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-anes-0112",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": true
+ }
+}

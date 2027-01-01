@@ -175,6 +175,10 @@ const GLYPH = {
     ["f", "M8.8 2.2H15.2Q16.2 2.2 16.2 3.2V6.6H7.8V3.2Q7.8 2.2 8.8 2.2Z"],
     ["c", "M7.2 11.2l1.5 1.5 2.6-2.8M7.2 17.2l1.5 1.5 2.6-2.8", 1.5], ["c", "M13.2 11.6H16.8M13.2 17.6H16.8", 1.4]
   ],
+  "boards": [ // a license: the sheet, two lines on it, and its seal with ribbon tails
+    ["f", "M3.6 4.4H20.4Q21.8 4.4 21.8 5.8V16.4Q21.8 17.8 20.4 17.8H3.6Q2.2 17.8 2.2 16.4V5.8Q2.2 4.4 3.6 4.4Z"], ["c", "M5.6 8.4H14.6M5.6 12.2H10.4", 1.5],
+    ["f", "M13.8 15.4L12.6 22.6 16 20.8 19.4 22.6 18.2 15.4Z"], ["c", "M16 9.4a4.2 4.2 0 1 0 .01 0Z", 2.2], ["f", "M16 9.8a3.8 3.8 0 1 0 .01 0Z"]
+  ],
   "generic": [["f", tx(TOOTH, 12, 2.8, .1)]]
 };
 const MET = {
@@ -540,8 +544,70 @@ S["mock-perfect"] = () => {
   return parts;
 };
 
-const KEYS = ["answers-100", "answers-1000", "days-7", "days-30", "run-25", "run-100", "mock90", "arcade-25", "golden", "fairy", "fairy-5", "boss",
-  "owl", "konami", "floss", "prof", "rootcanal", "mirror", "fullarch", "flosschain", "cavity", "holiday", "pet-perfect", "pet-revive", "seen-all", "mock-perfect"];
+/* Crown Harbor. The two lights in the main case and the keepsakes on the Boards shelf. */
+const disc = (x, y, r, color) => F(blob(x,y,r,r), color, { shade: crescent(x,y,r), hi: arc(x,y,r-4,-158,-107) });
+const glint = (x,y,r) => F(sparkle(x,y,r), C.yellow, { w: 1.8 });
+S["night-shift"] = () => [
+  F("M36 6C-3 6 -2 58 32 58Q50 58 57 40C33 52 18 19 36 6Z",C.gold,
+    { shade:"M10 31Q18 56 50 43L57 40Q51 58 32 58Q13 56 10 31",hi:"M15 25Q18 16 25 14" }),
+  glint(44,18,10),glint(33,30,5)];
+S["lights-on"] = () => [
+  F("M24 46C24 35 13 36 13 23A19 19 0 0 1 51 23C51 35 40 36 40 46Z",C.yellow,
+    {shade:"M42 9Q53 24 36 37L35 46H40C40 35 60 28 42 9",hi:"M19 23Q19 15 26 12"}),
+  L("M30 45L25 24L32 29L39 24L34 45",2), F("M23 44H41V53L36 59H28L23 53Z",C.metal),L("M24 51L40 47M26 55L39 52"),
+  L("M7 15L3 12M7 29L3 31M57 15L61 12M57 29L61 31",3,C.goldShade)];
+S["dp-first"] = () => [
+  T("M24 19V13Q32 1 40 13V19",4,C.metal),F("M16 22H48L44 53H20Z",C.yellow,{hi:"M22 27L23 39"}),
+  F("M11 23Q14 14 32 14T53 23Z M16 52H48L51 58H13Z",C.green),
+  L("M16 23L22 52M48 23L42 52",3),glint(32,37,10)];
+S["dp-hats"] = () => [
+  F("M13 41Q16 9 26 12L33 15L41 11Q48 10 51 41Z",C.gold,{shade:"M41 12Q45 19 38 40H51Q47 9 41 12",hi:"M21 26L24 19"}),
+  F("M15 31Q31 37 49 30L51 40H13Z",C.red),F("M5 37Q31 45 59 36Q60 53 32 53Q3 53 5 37Z",C.yellow,{hi:"M12 43L19 46"})];
+S["dp-neighbor"] = () => [
+  ...[[-1,C.green],[1,C.sky]].flatMap(([side,color])=>{
+    const x=32+side*13;
+    return [T('M'+x+' 30l'+side*7+' -14',3,color),disc(x+side*7,14,4,color),disc(x,38,16,color),
+      L('M'+(x-4)+' 35v2m8-2v2M'+(x-3)+' 41q3 4 6 0',2.6)];
+  }),F("M32 21C16 10 30 3 32 10C36 3 47 10 32 21Z",C.red,{w:1.8})];
+S["dp-house"] = () => [
+  F("M12 26H52V55H12Z",C.yellow,{shade:"M43 27H52V55H43Z"}),F("M6 27L32 6L58 27L53 33L32 17L11 33Z",C.red,{hi:"M15 23L30 11"}),
+  F("M25 55V40Q32 32 39 40V55Z",C.wood),L("M34 46h1",3),disc(32,28,4,C.sky)];
+S["dp-chair"] = () => [
+  F("M27 40H38L41 52L52 54V59H13V54L24 52Z",C.metal),
+  T("M11 11L22 37H51",10,C.blue),T("M8 10L11 17",14,C.sky),T("M23 34L28 25H40",4,C.metal),L("M29 34H49",2,C.paper)];
+S["dp-comeback"] = () => [
+  F("M26 5L5 21L26 39V28C49 25 52 47 27 56C68 57 69 12 26 14Z",C.green,
+    {shade:"M6 21L26 32V39ZM47 20Q63 40 28 56C55 56 68 34 47 20",hi:"M15 20L22 15M31 19Q39 18 44 22"})];
+S["dp-honest"] = () => [disc(32,32,26,C.gold),F(blob(32,32,19,19),C.enamel,{w:1.6}),T("M21 32L29 41L44 23",7,C.green)];
+function depthPin(deep){
+  return [F("M11 9H53V39L32 58L11 39Z",deep?C.plum:C.blue,{shade:"M44 9H53V39L32 58V49L44 36Z",hi:"M16 22V14H23"}),
+    ...[0,1,...(deep?[2]:[])].map(i=>T('M20 '+((deep?17:23)+i*10)+'l12 9 12-9',5,deep?C.gold:C.paper))];
+}
+S["dp-six"] = () => depthPin(false);
+S["dp-bottom"] = () => depthPin(true);
+S["dp-regular"] = () => [
+  F("M9 14H55V54Q33 59 9 54Z",C.enamel,{shade:"M47 15H55V54Q39 58 14 55Q48 53 47 44Z"}),
+  F("M9 12H55V25H9Z",C.red),T("M20 7V17M44 7V17",5,C.metal),F(star(32,40,12,6),C.gold,{w:2})];
+S["dp-full"] = () => [
+  F("M9 10L42 6L49 51L14 55Z",C.sky),F("M16 12L49 15L45 58L12 55Z",C.paper,{shade:"M44 15H49L45 58L12 55L40 52Z"}),
+  L("M22 22L39 24M21 30L38 32M20 38L31 39M19 46L27 47",2),F("M32 50L34 39L53 12L60 17L41 45Z",C.gold),L("M34 39L41 45M50 17L56 21",2)];
+S["dp-round"] = () => [
+  disc(32,32,24,C.metal),F(blob(32,32,19,19),C.sky,{w:1.6}),
+  F("M32 5L38 26L59 32L38 38L32 59L26 38L5 32L26 26Z",C.red,{shade:"M32 5L38 26L32 32L59 32L38 38L32 32V59L26 38L32 32H5L26 26L32 32Z"}),
+  disc(32,32,5,C.gold)];
+S["dp-clean"] = () => [
+  F("M8 14L32 5L56 14Q57 44 32 59Q7 45 8 14Z",C.metal,{shade:"M32 6L56 14Q57 44 32 59Z",hi:"M14 23V18L24 14"}),
+  F("M16 20L32 13L48 20Q46 40 32 49Q18 40 16 20Z",C.blue,{w:1.8}),glint(32,30,13),glint(51,12,8)];
+S["dp-cat"] = () => [
+  F("M9 27L10 7L25 17Q32 15 39 17L54 7L55 26C72 64 -6 65 9 27Z",C.orange,
+    {shade:"M49 12L54 7L55 26Q66 53 28 55Q57 50 49 12",hi:"M14 23V15"}),
+  L("M16 34Q20 29 24 34M40 34Q44 29 48 34M26 42Q29 45 32 40Q35 45 38 42M13 39L4 37M14 43L5 46M51 39L60 37M50 43L59 46",2),
+  F("M28 36H36L32 40Z",C.gum,{w:1.6})];
+S["dp-again"] = () => [
+  T("M14 56L20 46M50 56L44 46",5,C.metal),F("M6 24Q2 2 25 7Z M39 7Q62 2 58 24Z",C.red),
+  disc(32,33,22,C.gold),F(blob(32,33,17,17),C.paper,{w:1.8}),L("M32 21V33L40 38",3),disc(32,33,3,C.red)];
+
+const KEYS = Object.keys(S);
 export const TROPHIES = {};
 const PARTS = {};
 KEYS.forEach((k) => { PARTS[k] = S[k](); TROPHIES[k] = { body: body(PARTS[k]) }; });

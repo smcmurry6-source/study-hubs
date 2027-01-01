@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests how to read survival statistics from systematic reviews. In the INBDE domain list, as I recall it (the batch file does not define the codes), FK1 is structure and function of the body and FK10 is research methodology and analysis, so FK1 looks like a misfile.",
+        "suggestion": "Check the code list and retag to FK10 if it matches; keep the CC tag if CC29 is the tooth-replacement area."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'both options last well over 5 years'. This can be read as 'last much longer than 5 years', which the 5-year figures do not show; the intended meaning is that both do well during the 5 years.",
+        "suggestion": "Write 'So most of both types are still in place at 5 years, and these figures, ...'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The chief complaint asks about 'each replacement', but the box never says which replacements she is considering, and '(4 months)' after a question about longevity does not say what has lasted 4 months.",
+        "suggestion": "Add to the history 'Mandibular left first molar extracted 4 months ago for fracture; considering an implant crown or a bridge' and drop or clarify the '(4 months)'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The point being keyed, that survival means still in place and not complication-free, appears only in PDX-16's Conditions note. None of the verbatim quotes states that definition; they support only the 98.3% and 94.4% figures. The definition itself is standard and correct.",
+        "suggestion": "Add a verbatim quote that defines survival (prosthesis in situ, with or without modification or complications) to the fact record."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and D share the opening 'Most of both types' and are near opposites on repairs, which hints that the key is one of the two. Option lengths are otherwise balanced and there is no grammatical cue.",
+        "suggestion": "Optional: reword A, for example 'About 95% of restorations needed no repair during the 5 years'."
+      }
+    ]
+  }
+]

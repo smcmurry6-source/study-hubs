@@ -1,0 +1,234 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0137",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The history explicitly says the needle went in before any solution was injected. C alone names the needle. A, B and D all require exposure to the solution, so a student can select C without recognizing a vasovagal prodrome.",
+          "suggestion": "Keep the timing as clinically useful evidence. Replace D with another cause possible before injection, such as anxiety-induced hyperventilation. Add evidence and a rationale distinguishing the pallor, nausea and rapid recovery on reclining from that alternative."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C all depend on exposure to cartridge contents. The explicit absence of any injection leaves D as the sole preinjection possibility, even without interpreting the pallor, nausea and rapid recovery.",
+          "suggestion": "Consider replacing C with anxiety-induced hyperventilation and explaining why pallor, sweating and improvement on reclining favor vasovagal presyncope."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0111",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor",
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "C and the memory cue present minimizing epinephrine and injecting slowly as sufficient precautions with nortriptyline. VC-3 advises avoiding concurrent use where possible and close monitoring if unavoidable because severe prolonged hypertension can occur. The stem establishes only that the dentist wants a vasoconstrictor.",
+          "suggestion": "Ask about the plan if a vasoconstrictor is clinically necessary after considering alternatives. Include close monitoring of blood pressure and pulse with the lowest effective epinephrine dose and slow injection. State the avoidance precaution in the explanation and cue."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A says to stay within the label maximum, which is compatible with the minimal dose in C. Its rationale assumes administration of about 12 cartridges, a quantity A never proposes.",
+          "suggestion": "Make A explicitly use the weight-based lidocaine ceiling as the sole dosing constraint without adjusting for the vasoconstrictor. Explain that the ceiling alone does not address the interaction. If retaining the numerical example, specify 2% lidocaine in 1.7 mL cartridges and label it as an illustration."
+        },
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "D minimizes epinephrine as VC-5 advises, but the stem establishes only a preference for a vasoconstrictor. VC-3 advises avoiding concurrent use with a tricyclic when possible and close monitoring if unavoidable. Neither D nor the teaching text includes those precautions despite the risk of severe prolonged hypertension.",
+          "suggestion": "Establish that a vasoconstrictor is clinically necessary after considering alternatives and that blood pressure and pulse will be monitored closely. Retain the minimum effective dose and slow injection in D and explain when to avoid concurrent use."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A and D can describe the same injection. Staying within the weight-based lidocaine maximum includes giving the smallest effective dose. The rationale treats A as though it called for giving all 12 cartridges.",
+          "suggestion": "Make A explicitly use the weight-based lidocaine ceiling as the sole dosing constraint with no additional precaution for epinephrine. Describe the 12-cartridge figure as an illustration of why that ceiling alone is inadequate."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D matches the anatomic exception in LA-29. Asking where the bur will elicit sensitivity implies that residual pulpal innervation can be localized to a specific crown surface during preparation.",
+          "suggestion": "Ask which aspect of tooth 14 is least reliably anesthetized by the posterior superior alveolar block alone. Keep the existing options."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C matches the anatomic exception in LA-29. Asking where the bur will cause sensitivity implies precise localization to a crown surface beyond what the cited block coverage establishes.",
+          "suggestion": "Ask which aspect of tooth 14 is most likely to escape pulpal anesthesia from the PSA block alone."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue generalizes D to any recent ear infection. LA-53 specifies the middle ear. The cue also loses the mild, controlled asthma context of A.",
+          "suggestion": "Use “Recent middle ear infection may argue against nitrous oxide. Mild, well-controlled asthma alone does not.”"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue broadens B from a recent middle ear infection to any ear infection. LA-53 specifies the middle ear.",
+          "suggestion": "Keep “recent middle ear infection” in the cue and refer to his mild, controlled asthma."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The later visit at which nitrous oxide is started leaves the status of the recent otitis media in R05 unspecified. This does not change C but leaves the reason for proceeding unclear.",
+          "suggestion": "Begin with “At a later visit, after the middle ear infection has resolved and the dentist has reassessed him, …”"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "“At a later visit” leaves the status of the recent otitis media in R05 open when nitrous oxide is started. The pharmacologic answer D is unaffected.",
+          "suggestion": "State that his otitis media has resolved and he has been reassessed for nitrous oxide use."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0136",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R06 and R08 describe nitrous oxide at the restorative visit. “A sedative that depresses the CNS” leaves it unclear whether the case introduces another drug. D follows the general recommendation in LA-25.",
+          "suggestion": "Frame this as a separate hypothetical, for example, “If the dentist planned sedation with midazolam for the restorations, how should the maximum total dose of mepivacaine be calculated according to the AAPD?”"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "R06 and R08 frame this same restorative visit around nitrous oxide. R07 introduces an unnamed CNS depressant without saying whether it is the gas, an additional medication or a different sedation plan. Students could read D as specific advice for nitrous oxide alone, while LA-25 gives a general recommendation and no nitrous-specific adjustment.",
+          "suggestion": "Frame R07 as an alternative plan using a named CNS depressant such as midazolam instead of nitrous oxide. This also keeps R08’s nitrous recovery guidance separate from recovery after other sedatives."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The rationale for A says it uses a broader meaning of paresthesia, but A specifically requires tingling to distinguish it from numbness. The broader definition in LA-41 does not require tingling either.",
+          "suggestion": "Explain directly that A incorrectly requires tingling. Under the AAPD definition, persistent numbness beyond the expected duration qualifies on its own."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

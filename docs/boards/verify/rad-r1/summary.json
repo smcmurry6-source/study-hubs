@@ -1,0 +1,986 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0106",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem asks which answer 'best integrates' the findings. B alone says 'combined findings', while A and D explicitly rely on one sign each and C says 'tests alone'. A student can match the reasoning format without identifying an AAE diagnosis.",
+          "suggestion": "Ask for the most likely working apical diagnosis. Use four parallel apical diagnoses, replacing C's pulpal diagnosis with a plausible apical alternative such as chronic apical abscess. Include the absence of drainage or a sinus tract in the examination and support the revised distractor with a source."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D fits the hypothetical pattern, but marked root displacement in the actual image is atypical for periapical cemento-osseous dysplasia. The explanation does not distinguish the hypothetical pattern from the patient's presentation.",
+          "suggestion": "Add that the displacement in this patient warrants further evaluation even if repeat sensibility testing is normal."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0108",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem supplies the imaging modality by describing cross sections, explicitly rules out lower-exposure alternatives and states that the result could change care. A is the sole option to use cross-sectional imaging for the current question. B repeats views already declared adequate, and C and D introduce unrelated timing conditions.",
+          "suggestion": "Describe the actual unresolved issue, such as whether the lesion has perforated the facial cortex and how that affects surgical planning after additional adequate views. Omit the wording about cross sections and offer plausible imaging approaches for that same immediate decision."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C alone repeats 'heat' from 'heat-tolerant'. The material property is clinically relevant, but the repetition makes this recall item easier.",
+          "suggestion": "Retain 'heat-tolerant' in the stem and phrase C as 'Clean it and steam sterilize it' if the holder is compatible with steam."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The term 'heat-tolerant' echoes A alone. Compatibility matters here, but this makes the keyed process especially easy to spot.",
+          "suggestion": "Keep the compatibility information. Replace C with a second heat-based protocol that skips cleaning, then explain why sterilization requires prior cleaning."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem invokes Cochrane's diagnostic accuracy review of early enamel lesions to frame D. Its sensitivity estimate concerns missed early lesions. It does not address how to decide whether to restore a visible lesion or establish the depth of this particular lesion. The management criteria come from RST-9.",
+          "suggestion": "Remove the Cochrane lead-in and the sentence on missed early lesions. Ask which clinical findings should guide management of the visible proximal lesion and attribute D to the management consensus in RST-9."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0103",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A is directly cued away by 'level', and B and D describe opposite vertical imbalances preempted by 'centered between the arches'. C is the sole remaining option and the only one repeating 'contacts'. The student can solve the item without knowing what a horizontal angulation error does.",
+          "suggestion": "Ask what happens when the central ray is directed too far mesially on a bitewing. Omit the level and centering cues and replace one of B or D with a distinct plausible error such as vertical foreshortening."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R07's explanation explicitly gives A, the high-risk 3-month recall and 6-month imaging schedule. This creates a cue if the two separate cases are served together with immediate feedback.",
+          "suggestion": "Keep the two schedules in different practice forms or release explanations after both questions."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0114",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0115",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A is unlikely, but an even width describes uniformity alone. A space can be uniformly widened. The explanation treats those properties as mutually exclusive.",
+          "suggestion": "Specify a periodontal ligament space of normal, uniform width and refer to normal width when ruling out A."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The rationale for B treats even width as proof against widening. A space can be uniformly wide. C remains favored by the total findings.",
+          "suggestion": "Specify that a focused periapical view confirms an intact lamina dura and a space of uniform, normal width compared with adjacent teeth. Explain that no widening is demonstrated."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0116",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "If the site shows feedback after each question, R01 identifies the lower-lip sensory pathway and R03 explicitly links CBCT to canal localization. Together they closely cue C.",
+          "suggestion": "Show the explanations after the case set or let students submit all four answers together."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0110",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The rationale for B describes closed lips with a low tongue. It never explains the radiographic effect of the proposed error, open lips. RXQ-25 supports closing the lips and identifies the palatoglossal band, but gives no location for the open-lip artifact.",
+          "suggestion": "Explain that air between parted lips typically creates a radiolucency over the anterior crowns, whereas the broad band across the maxillary apices reflects air above the tongue. Cite a positioning reference that describes the open-lip artifact."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXS-3 supports justification of exposure. RXS-5, printed under R08, more directly supports D's use of an earlier radiograph.",
+          "suggestion": "Add RXS-5 to R06 and specify that the recent periapical image covers the upper incisors."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0124",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Only A uses a hedge (“may”). B and C claim that the difference establishes a cause, and D imposes a hard limit. The difference in certainty favors A independently of knowledge of furcation imaging.",
+          "suggestion": "Ask which interpretation is best supported and use parallel statements about what is most likely. For A, use “The bitewing most likely understates the extent of the furcation defect.”"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C says “excessive probing depth,” which can describe an actual deep pocket, already reported in the case. Its rationale instead assumes a probing error. Pocket depth and horizontal furcation penetration are different measurements.",
+          "suggestion": "Specify repeat horizontal furcation probing in the stem. Change C to “The probe most likely overestimated the extent of the furcation defect.”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0125",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C explicitly states that the benefit “justifies the risk and cost” in a question asking what justifies obtaining CBCT. A student can select the option that supplies the conclusion without assessing how the scan would affect treatment.",
+          "suggestion": "Replace C with a concrete consequence, such as “The surgeon would choose between regeneration and resection based on the defect anatomy.” Keep the risk and cost judgment in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and C test the same coverage error. The box explicitly excludes the apices, and C promises identical coverage, making it especially weak.",
+          "suggestion": "Consider replacing C with a panoramic survey to test the choice between broad coverage and a targeted periapical view. Update the rationale and source support if changed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "CAR-12 states that both age tables agree, but the excerpts show only Table 3. The patient is 9, so the older-child row is the most useful evidence for C.",
+          "suggestion": "Include the moderate-risk recall and radiograph entries from the AAPD pathway for children aged 6 and older."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0135",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem scopes the decision to historical periodontal guidance. Under that narrow reading A is defensible for the periodontal assessment. B addresses an independent caries question, and its affirmative indication is supported here by CDX-3 rather than the cited 2012 periodontal passage.",
+          "suggestion": "Ask which plan best addresses both periodontal and caries needs at recall. If retaining the historical framing, cite the 2012 caries selection guidance alongside RAD-1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0132",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "A and D both identify Compton scattering. RXP-7 supports partial energy transfer and a lower-energy photon but does not explicitly establish why a photon that loses energy cannot continue straight ahead. The angle is the entire distinction between A and D.",
+          "suggestion": "Add a reference or diagram linking nonzero Compton energy loss to nonzero deflection in the usual free-electron model. Drop RXP-5, which addresses penetration."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0128",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only tentative inference ('may be'). A and C assert definite anatomy or pathology, and D imposes a prerequisite with 'unless'. This makes the key conspicuous even to students unfamiliar with the signs.",
+          "suggestion": "Use parallel risk interpretations. For example, contrast increased injury risk with unchanged risk, a likely interradicular course, and likely existing compression, using comparable qualifiers throughout."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The shared report also describes an earring projection, so 'the two panoramic findings' leaves the intended pair implicit.",
+          "suggestion": "Specify 'the two findings at the third molar'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D restates the planning goal in the stem, while A claims a 'proven reduction' and B proposes solving the localization question with the views already described as inconclusive.",
+          "suggestion": "Keep the management-changing indication in the stem and make the options parallel imaging plans, with each giving a plausible reason."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0133",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The culture comparison is unnecessary to select C. Claiming a population risk model can identify exactly which cells will become malignant makes the unsupported statement conspicuous through ordinary reasoning about prediction.",
+          "suggestion": "Use a more plausible misconception about the linear no-threshold model, such as a threshold below which it predicts no excess risk. Revise B to avoid having two directly opposite options, and update the rationale and cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0136",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The reason B is least appropriate is defaulting to an adult setting without assessing size. Its why line says 'by default', but B itself does not. An appropriate time for a large adolescent could coincide with an adult setting.",
+          "suggestion": "Write B as 'Use the adult exposure time by default with a narrower field.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The rationale rejects B for using the adult setting by default. B leaves that assumption implicit. An individually selected time could coincide with the adult setting for a larger adolescent.",
+          "suggestion": "Write B as 'Use the adult exposure preset as the pediatric default.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A is correct for observed characteristic peaks, but 70 kV barely exceeds the tungsten K-shell threshold. Prominent K peaks should not be assumed for a typical filtered dental beam at this voltage.",
+          "suggestion": "Frame the peaks as an observed feature of a supplied spectrum, or omit the voltage and describe C as the endpoint mechanism without specifying 70 keV."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0148",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The last finding states that the ADA criterion for inadequate lower-dose imaging has already been met. B and C rely on the panoramic study the box already declares inadequate. A says crepitation alone determines the method, leaving D as the only choice that uses the additional finding. A student can pick D without knowing the limitations of panoramic imaging.",
+          "suggestion": "Replace the last finding with a clinical decision, such as whether suspected condylar surface erosion would change management. Make A a competing modality with a plausible indication, such as MRI to evaluate disc position. Let students decide which study can answer the osseous question."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B alone echoes 'previous' from the last sentence. Matching the earlier incisor is a useful diagnostic clue, but there is no need to repeat the timing in B.",
+          "suggestion": "Keep the image comparison and word B as 'The plate underwent an incomplete erasure cycle.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0146",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A follows directly from recognizing the typical ghost image and recalling where it forms. The unusual real projection is discussed only in the explanation. Cognitive level 3 seems high for this task.",
+          "suggestion": "Consider cognitive level 2 for application of the standard projection geometry."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0138",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only adjustment tied to an alignment guide, which makes it sound more professionally controlled than its direct opposite, B, 'toward the chest.'",
+          "suggestion": "Make B and D parallel, for example 'Lower the chin slightly' and 'Raise the chin slightly.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0143",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "In img-rad-0006 the vertical opacity is clear, but the midline inferior border falls outside the bottom of the crop. The stem invites students to trace to a landmark they cannot fully see.",
+          "suggestion": "Ask students to examine the area over the lower incisors and mandibular symphysis."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0140",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A is the only categorical assertion ('confirms'). B, C and D all use 'can.' With a NOT stem, this three-to-one wording pattern identifies A without testing exposure or processing knowledge.",
+          "suggestion": "Use parallel declarative claims of similar strength. For example, A could read 'Display brightness is a reliable indicator of exposure after processing,' B 'Phosphor plates tolerate a range of exposures,' C 'Higher exposures tend to reduce visible quantum noise,' and D 'Contrast adjustments alter the displayed differences between gray levels.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0159",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0153",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0155",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A is a broader term for the inflammatory cyst that D describes after extraction. The stem asks which lesion ranks highest, although A and D can refer to the same process. D remains the more precise label given the extraction history.",
+          "suggestion": "Ask which term most specifically describes the suspected cyst at the former apex, and explain that a residual cyst is a radicular cyst retained after extraction."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0150",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0157",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0149",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The finding that conventional imaging can show everything needed effectively endorses A, B and D as a group. C is the only option outside that group, so the question does little to test the postoperative indication for CBCT.",
+          "suggestion": "Replace the final finding with the clinical objective of comparing marginal bone levels with baseline films. Retain the stable implants and normal sensation, then explain the adequacy of conventional views after the answer."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0154",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, C and D each say that one isolated result ‘establishes’ a diagnosis. Only B weighs ‘the findings’ and uses ‘support,’ matching the stem’s request to reconcile the evidence. Students can spot B from the wording alone.",
+          "suggestion": "Use a shared lead-in asking which diagnosis the findings best support and parallel options. For an apical diagnosis question, use acute apical abscess, symptomatic apical periodontitis, asymptomatic apical periodontitis and normal apical tissues. Revise A’s rationale and add the corresponding abscess criteria to the cited facts."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-27’s quoted fragment ‘percussion or palpation testing’ does not itself document the distinction between apical response and pulp sensibility used in A’s rationale. EN-9 and EN-21 do support B.",
+          "suggestion": "If retaining the discussion of pulp sensibility, include the source sentence describing what percussion assesses."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0158",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The manufacturer sentence explicitly permits the exact procedure in A and prohibits B. A is the only method singled out as permissible, making word matching a shortcut around the CDC processing rule tested by D.",
+          "suggestion": "State that the heat-sensitive sensor is compatible with both intermediate-level and high-level disinfection. Ask which level CDC requires after cleaning despite an intact barrier, and keep both levels among the options."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem singles out high-level disinfection as permitted and heat as prohibited. A repeats the only positively named method. A learner can match words without knowing when CDC allows intermediate-level disinfection in B.",
+          "suggestion": "Say the sensor tolerates both intermediate- and high-level disinfection under the manufacturer's instructions but cannot be heat sterilized. Ask which is the minimum acceptable process for this sensor under CDC guidance."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0151",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue traces nerve entry at the mandibular foramen and exit at the mental foramen. In that order it recalls D, while the first landmark in C is the median lingual foramen, which is outside that nerve route.",
+          "suggestion": "Use a cue tied to both keyed landmarks, such as ‘Look for the median lingual foramen below the central incisors and the mental foramen near the premolars.’"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C alone combines the most repeated first and second entries. ‘Midline’ also strongly cues ‘median’ in A and C.",
+          "suggestion": "Balance how often each landmark appears in each position. For example, use the mandibular foramen as the first entry in B and D, and the same alternative to the mental foramen as the second entry in A and B. Update the rationales accordingly."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0160",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is clinically correct, but B and C are mirror-image substitutions using ‘in place of,’ and A limits both measures with ‘only during the first trimester.’ D stands out as the sole unrestricted combination of the two precautions. This pattern rewards choosing the most inclusive answer without distinguishing patient from operator guidance.",
+          "suggestion": "Use parallel options that vary the shielding plan and the monitoring method independently. For example, pair either facility shielding procedures or the clinic’s revised patient shielding policy with either personal dosimetry or an area monitor. Keep D as facility procedures plus personal dosimetry and update the explanations to distinguish individual from area monitoring."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The first sentence announces the answer to the shielding portion of R09 if both cases appear together. The patient shielding policy is unnecessary to decide D.",
+          "suggestion": "Ask directly about the pregnant operator after written notification and reserve the contrast with patient shielding for the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

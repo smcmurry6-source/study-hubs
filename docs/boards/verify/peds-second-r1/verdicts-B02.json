@@ -1,0 +1,40 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "Keyed option C is telegraphic and not a sentence a dentist would say ('what's next and any worries?'). It also drops the teach-back framing that the dentist is checking their own explanation.", "suggestion": "C: 'Tell me in your own words the plan, and what worries you.'"},
+  {"check": "distractor", "severity": "low", "detail": "D ('repeat every technical term') is a strawman that almost no student will choose.", "suggestion": "Use a plausible near miss, e.g. 'Do you have any questions about what I said?'"}
+ ]},
+ {"id": "R02", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "The stem 'which statement does NOT apply?' does not say apply to what. Option C ('less risk of major failure') has no comparator, so as written it cannot be judged true or false.", "suggestion": "Stem: 'Which statement about this plan is NOT accurate?' C: 'Limited data show less major failure than fillings'."},
+  {"check": "ambiguity", "severity": "medium", "detail": "A Hall crown is planned for an advanced lesion with no radiographic findings. Hall eligibility needs a radiograph excluding pulpal or furcation involvement, so the box models planning it on symptoms alone.", "suggestion": "Add to Findings: 'Radiograph shows a clear dentin band over the pulp; no furcation radiolucency'."}
+ ]},
+ {"id": "R03", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "The box has cavitated lesions, for which ADA 2018 prioritizes 38% SDF to arrest. The stem does not say the question is about preventing new lesions; only the chief complaint implies it.", "suggestion": "'...does the ADA recommend to prevent new caries lesions?'"},
+  {"check": "rationale", "severity": "low", "detail": "The why line for A says it 'omits the minimum twice-yearly varnish frequency', but A is a gel option. The explanation also omits that ADA 2013 words the interval as every 3 to 6 months.", "suggestion": "A: 'Uses gel under age 6, and once a year is too infrequent.' Mention the 3 to 6 month interval."},
+  {"check": "style", "severity": "low", "detail": "'No known allergies' is listed under Current Findings instead of History.", "suggestion": "Move it to History."}
+ ]},
+ {"id": "R04", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "The exception B contains its own refutation ('before she agrees') and is the only coercive option beside three supportive ones. It can be picked by common sense without knowing motivational interviewing.", "suggestion": "Use a subtler non-MI move, e.g. 'Argue the soccer risks until she commits to quit', and reword A, C and D so they are not all obviously kind."}
+ ]},
+ {"id": "R05", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "A is the only defensible-sounding option. B overrides a refusal, C is plainly false, and D is the literal negation of A, so no consent knowledge is needed.", "suggestion": "Use plausible errors, e.g. 'Have him sign the refusal; no further discussion needed', 'Dismiss the family from the practice now', 'Report neglect to authorities today'."},
+  {"check": "rationale", "severity": "low", "detail": "A 6-year-old with night pain in a nonrestorable tooth is left untreated, yet the explanation says nothing about pain or infection safety-netting, follow-up, a second opinion or possible neglect.", "suggestion": "Add one sentence on follow-up, warning signs and reporting if neglect is suspected."},
+  {"check": "tags", "severity": "low", "detail": "A consent and refusal item is tagged FK4, while the other consent item (R06) is FK9.", "suggestion": "Use FK9 if that is the ethics and communication code."}
+ ]},
+ {"id": "R06", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "B ('Rule out phone consent under AAPD policy') is not a next step. It is the awkward negation of the key and echoes the stem's 'Under AAPD', so it works as no distractor and highlights A.", "suggestion": "B: 'Reschedule until her mother can consent in person'."}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "'Without excising any coronal pulp' removes both pulpotomies, and a traumatic fracture with no caries removes the indirect cap, so the item is nearly definitional.", "suggestion": "Acceptable for a definitions item; consider difficulty 1."},
+  {"check": "key", "severity": "low", "detail": "The stem asks for the 'primary aim', but the AAE goal is both reparative dentin and maintained vitality, which allows continued root development.", "suggestion": "B: 'Direct pulp cap; keep vitality via reparative dentin'."}
+ ]},
+ {"id": "R08", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "The item is form-label trivia that turns entirely on a birthday edge (ADA '0-6' vs 'over 6' on the sixth birthday). It tests no caries-risk reasoning, and many readers would call a child who has turned 6 'over 6' once past the day itself.", "suggestion": "Retarget to risk assessment itself for this child (e.g. which finding is protective, or what risk level a listed factor gives under a named organization's form)."}
+ ]},
+ {"id": "R09", "verdict": "pass", "issues": [
+  {"check": "distractor", "severity": "low", "detail": "B and D are flagged by absolute wording ('all decay', 'a full year'), which makes A easier to pick.", "suggestion": "B: 'Excavate J to firm dentin before reapplying SDF'. D: 'Recheck J at the next annual recall'."}
+ ]},
+ {"id": "R10", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "The stem asks for praise and D is the only option that praises at all. A, B and C are other techniques (tell-show-do, voice control, distraction), so it is answerable without knowing what descriptive praise is.", "suggestion": "Make all four praise or reinforcement statements: 'Tell her she did great today', 'Call her the bravest girl here', 'Promise a prize for good behavior', 'Thank her for keeping her mouth open'."},
+  {"check": "style", "severity": "low", "detail": "'Stayed wide open during the mirror exam on tooth 19' never says her mouth.", "suggestion": "'Kept her mouth wide open during the mirror exam of tooth 19'."}
+ ]}
+]

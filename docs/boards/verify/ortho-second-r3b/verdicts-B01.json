@@ -1,0 +1,23 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "C (regain, then remove the appliance without retention) is a throwaway, and with 6 mm against 8 mm the keyed plan is obvious; difficulty 2 is generous.", "suggestion": "Replace C with a plausible alternative such as disking the adjacent primary tooth, or retag as difficulty 1."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "A Nance is a maxillary appliance, but the case concerns a lower left space, so the item sits oddly in this set.", "suggestion": "Ask about the lower lingual holding arch or band and loop, or move the item out of the case."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "No maintainer has been placed or described in the case or stem, yet the key depends on it being a cemented banded appliance ('band seal'); for a removable appliance C does not apply.", "suggestion": "Open the stem with 'A cemented band-and-loop (or banded lingual arch) has been placed' and name its type."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation calls cement failure and an obstructed path 'the main risks', but the cited text lists complications without ranking them.", "suggestion": "Say these are the two checks the AAPD singles out for periodic review."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "First molars have long since erupted by late mixed dentition, so C and D can be discarded without knowing the AAPD list.", "suggestion": "Use another late-erupting tooth, such as third molars, in place of first molars."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The item jumps back to the initial visit after R06 moved years ahead, and R08 (palatal expansion) signals that a referral was made.", "suggestion": "Place R07 before R05 or R06."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The expansion claim rests on a patient-education web article.", "suggestion": "Cite a textbook or peer-reviewed source on rapid maxillary expansion."}
+  ]}
+]

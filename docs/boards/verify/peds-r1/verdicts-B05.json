@@ -1,0 +1,26 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"fix","issues":[
+    {"check":"ambiguity","severity":"medium","detail":"C and the rebuttal of A assume that the father described pulling to stand. 'Pulled herself up' could also describe pulling up to a supported sitting position, which need not involve bearing weight on the legs. The proposed developmental mismatch depends on which movement occurred.","suggestion":"Have the father say, 'She pulled herself up to stand in the crib, then fell against the rail.' Keep the history that she has yet to bear weight."}
+  ]},
+  {"id":"R03","verdict":"fix","issues":[
+    {"check":"current","severity":"high","detail":"D correctly recalls the general under-2 warning in LA-23, but the stem specifically asks about gel sold for teething. The FDA advises against oral benzocaine for teething at any age. The explanation and second-birthday cue risk implying this use becomes appropriate at 24 months.","suggestion":"Ask about the age warning for OTC oral benzocaine for temporary relief of minor mouth pain. Keep D and state separately in the explanation and cue that benzocaine should never be used for teething because of the risk of methemoglobinemia."}
+  ]},
+  {"id":"R04","verdict":"pass","issues":[
+    {"check":"rationale","severity":"low","detail":"The memory cue treats helping the child and restricting movement as mutually exclusive. Protective stabilization can itself help prevent injury.","suggestion":"Focus the cue on the exception tested by C, such as 'A cooperative child can use a mouth prop without being immobilized.'"}
+  ]},
+  {"id":"R05","verdict":"pass","issues":[
+    {"check":"rationale","severity":"low","detail":"A is −42 mg, but its why line computes 132 − 90 = +42 mg, the value in D. This misses the specific error that produces A.","suggestion":"For A, show that 90 − 132 = −42 mg omits the proposed 54 mg. Keep D for the positive amount remaining before the injection."}
+  ]},
+  {"id":"R06","verdict":"pass","issues":[]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"medium","detail":"In a negative stem, A is the only instruction to stop, and it leaves the object of 'stop' unspecified. B, C and D all call for ongoing checks. A student can single out A by form without distinguishing removal of the appliance from ending eruption surveillance.","suggestion":"Make A an explicit appliance decision, for example 'Remove the band and loop when the first cusp appears.' Include a second active management choice among B–D, such as 'Adjust the loop if it begins to obstruct eruption,' and update its why line."}
+  ]},
+  {"id":"R09","verdict":"pass","issues":[]},
+  {"id":"R10","verdict":"pass","issues":[]},
+  {"id":"R11","verdict":"pass","issues":[
+    {"check":"giveaway","severity":"low","detail":"D is the sole dietary update among three ear, nose or throat problems. The normal B12 result also points directly to D, making the difficulty-3 rating ambitious.","suggestion":"Consider replacing C with a different potential contraindication from LA-53, such as current bleomycin treatment, and revising the why line to reduce the grouping cue."}
+  ]},
+  {"id":"R12","verdict":"pass","issues":[]}
+]

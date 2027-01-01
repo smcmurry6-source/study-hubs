@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0002",
+  "file": "img-opath-0002.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Inside of the right cheek, held open with wooden tongue blades, with upper and lower back teeth visible at the top and bottom. Fine, raised white lines interlace in a lacy, net-like pattern across the pink-red cheek lining toward the back of the mouth.",
+  "shows": "Reticular oral lichen planus with Wickham striae on the right buccal (jugal) mucosa.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6894913/",
+  "figure": "Figure 2A: \"Clinical aspects of reticular oral lichen planus at multiple symmetric bilateral sites. (A, B) Interlaced white lines forming striae (Wickham striae) located in the right and left jugal mucosa...\"",
+  "title": "Clinicopathologic data of individuals with oral lichen planus: A Brazilian case series",
+  "author": "de Lima SLG, de Arruda JAA, Abreu LG, et al.",
+  "date": "2019",
+  "license": {
+    "name": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "changes": "Cropped to panel A of a four-panel figure; the top strip carrying the panel letter A was cropped away; not resized (374 x 222 px, the panel's native size); converted to WebP.",
+  "credit": "de Lima SLG et al., CC BY 2.5",
+  "sha256": "528c7d8e7b429ef09f60ddcea15708d665f547dd7ccd6cf219d8fc22beea9eec",
+  "width": 374,
+  "height": 222
+}

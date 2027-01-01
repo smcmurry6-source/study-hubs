@@ -1,0 +1,39 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "Only D says 'before reuse', echoing the stem's 'before its next clinical use'. A is also weak: it is the one option that skips cleaning.", "suggestion": "Drop 'it before reuse' from D (\"Clean, then heat-sterilize\")."},
+  {"check": "style", "severity": "low", "detail": "A's 'HIV/HBV hospital wipe' is unclear shorthand for a low-level disinfectant with HIV and HBV label claims.", "suggestion": "Reword A: \"Wipe with a low-level hospital disinfectant\"."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "distractor", "severity": "low", "detail": "C is meant to be acceptable, but it leaves out 'cleaned' and 'leakproof', both of which the CDC transport recommendation requires. A careful student could fault C.", "suggestion": "C: \"Sending it to a dental lab, cleaned and hydrated, in a leakproof biohazard container\"."},
+  {"check": "style", "severity": "low", "detail": "'the dentist separates it from gauze and cotton rolls' is filler that does not bear on any option.", "suggestion": "Delete the clause and end the first sentence after 'amalgam restoration'."},
+  {"check": "citation", "severity": "low", "detail": "B's acceptability (commercial metal recyclers) appears only in the WA-5 conditions note, with no verbatim quote.", "suggestion": "Add the CDC 2003 sentence on metal-recycling companies to WA-5."}
+ ]},
+ {"id": "R03", "verdict": "pass", "issues": [
+  {"check": "citation", "severity": "low", "detail": "The keyed 90-day hold is correct, but no verbatim quote under the item supports it. It appears only in the BE-5 conditions note.", "suggestion": "Add the 29 CFR 1910.1030(f)(3) sentence on preserving the baseline sample for at least 90 days to BE-5."}
+ ]},
+ {"id": "R04", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "B combines the feature it shares with A (removed in the work area) and the one it shares with C (employer laundering), so a test-wise student can converge on it. D is implausible.", "suggestion": "Replace D with a plausible action, e.g. \"Cover the sleeve with a disposable gown and change after checkout\"."},
+  {"check": "ambiguity", "severity": "low", "detail": "The key does not say 'immediately or as soon as feasible', which is the specific requirement for a blood-penetrated garment.", "suggestion": "B: \"Remove it now, in the work area, for employer laundering\"."}
+ ]},
+ {"id": "R05", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "Very easy: everyday English ranks 'Danger' above 'Warning', B and D are mirror images, and A and C are readily eliminated. The difficulty 1 tag is accurate, but the item discriminates little.", "suggestion": "If kept, consider asking which label element conveys relative hazard severity (signal word vs product identifier, precautionary statement, supplier information)."}
+ ]},
+ {"id": "R06", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "All three distractors are impossible on their face: B puts latex proteins inside nitrile gloves, C has uncured resin used during scaling, and D has glutaraldehyde vapor coming from a steam autoclave. A is the only physically possible option, so no knowledge of type IV allergy is needed.", "suggestion": "Use exposures that could really occur, e.g. \"Natural rubber latex proteins from coworkers' powdered gloves\" (type I, not patch positive), \"Irritation from frequent hand washing and incomplete drying\" (nonallergic), and a third real chemical exposure that the history rules out. Keep the chemical accelerators key."},
+  {"check": "ambiguity", "severity": "medium", "detail": "The box says only 'Positive skin patch test' and names no test substance, yet the stem asks what explains 'this positive patch-test result'. A patch test is positive to a specific allergen or material.", "suggestion": "State what was positive (e.g. a patch of the new glove material) and ask for the most likely causative agent."}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "C is the only option that favors the employee without any condition or delay, so it is easy to guess.", "suggestion": "Optionally replace A with a closer distractor, e.g. \"Provide the series free only after she is retrained\"."}
+ ]},
+ {"id": "R08", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "D is the only option that names tap water during a boil-water advisory, so common sense largely gives the answer.", "suggestion": "D: \"Washing visibly soiled hands with antimicrobial soap at the operatory sink\"."},
+  {"check": "ambiguity", "severity": "low", "detail": "'Under CDC guidance' should name the dental guidance, since CDC's advice to the general public on handwashing during advisories differs. A's 'isolated water source' does not say isolated from what, and D says 'soiled' where B says 'visible soil'.", "suggestion": "Use \"Under CDC dental infection-control guidance\", \"a water source isolated from the municipal system\" and \"visibly soiled hands\"."}
+ ]},
+ {"id": "R09", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "A and C (leaving a broken separator in place) are dismissed by common sense, and B and D are identical except 'business' vs 'calendar'. The item reduces to a coin flip on that one word, and the matched pair signals that the answer is B or D.", "suggestion": "Offer four different actions or deadlines, e.g. within 5 business days; within 10 business days; within 30 calendar days; by June 14, 2027, because the unit is grandfathered."}
+ ]},
+ {"id": "R10", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "Each distractor announces that it is clean ('clean beneath an intact barrier', 'without visible dust or soil', 'Unsoiled'), while only the key describes contamination ('touched by gloved hands'). The answer can be picked without knowing the surface categories.", "suggestion": "State once in the stem that nothing is visibly soiled, then use neutral options: \"Chairside keyboard used without a barrier\", \"Light handle whose barrier stayed intact\", \"Operatory wall beside the chair\", \"Blood pressure cuff used over intact skin\"."},
+  {"check": "style", "severity": "low", "detail": "D's why line reads 'unlike a visibly soiled one or blood-contaminated item'.", "suggestion": "\"...unlike one that is visibly soiled or contaminated with blood.\""}
+ ]}
+]

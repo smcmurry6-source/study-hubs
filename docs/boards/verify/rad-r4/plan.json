@@ -1,0 +1,98 @@
+{
+  "kind": "unit",
+  "unit": "rad",
+  "itemsFile": "src/boards/units/rad/items.js",
+  "highRisk": [
+    "b-rad-0109",
+    "b-rad-0114",
+    "b-rad-0115",
+    "b-rad-0116"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 9,
+      "targets": [
+        "b-rad-0112",
+        "b-rad-0161",
+        "b-rad-0109"
+      ]
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 11,
+      "targets": [
+        "b-rad-0163",
+        "b-rad-0125",
+        "b-rad-0162",
+        "b-rad-0117"
+      ]
+    },
+    {
+      "name": "B03",
+      "pass": 1,
+      "batch": "batch-B03.md",
+      "key": "key-B03.json",
+      "prompt": "prompt-B03.md",
+      "verdicts": "verdicts-B03.json",
+      "items": 1,
+      "targets": [
+        "b-rad-0164"
+      ]
+    },
+    {
+      "name": "Q01",
+      "pass": 2,
+      "batch": "batch-Q01.md",
+      "key": "key-Q01.json",
+      "prompt": "prompt-Q01.md",
+      "verdicts": "verdicts-Q01.json",
+      "items": 9,
+      "targets": [
+        "b-rad-0112",
+        "b-rad-0161",
+        "b-rad-0109"
+      ]
+    },
+    {
+      "name": "Q02",
+      "pass": 2,
+      "batch": "batch-Q02.md",
+      "key": "key-Q02.json",
+      "prompt": "prompt-Q02.md",
+      "verdicts": "verdicts-Q02.json",
+      "items": 11,
+      "targets": [
+        "b-rad-0163",
+        "b-rad-0125",
+        "b-rad-0162",
+        "b-rad-0117"
+      ]
+    },
+    {
+      "name": "Q03",
+      "pass": 2,
+      "batch": "batch-Q03.md",
+      "key": "key-Q03.json",
+      "prompt": "prompt-Q03.md",
+      "verdicts": "verdicts-Q03.json",
+      "items": 1,
+      "targets": [
+        "b-rad-0164"
+      ]
+    }
+  ],
+  "passes": 2,
+  "batchSize": 11,
+  "prepared": "2026-12-20"
+}

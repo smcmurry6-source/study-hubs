@@ -1,0 +1,11 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem of R04 in the same set (extraoral drainage below the left inferior mandibular border, next to the major salivary gland there) points back to the submandibular space keyed here. It only matters if students can see or revisit earlier items after reading later ones.","suggestion":"Keep R01 ahead of R04 and locked in that order; no wording change needed."}]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The why line for B places the superficial temporal artery in the parotid region. The printed quotes say only that its transverse facial branch supplies the parotid gland, and that the facial nerve runs through the gland. The statement is anatomically correct but not directly quoted.","suggestion":"Reword to 'the facial nerve runs through the parotid gland, and the superficial temporal artery gives the branch that supplies it', or add a supporting quote."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The why lines for B ('the described conduit') and D ('the deeper conduit behind the alar fascia') refer to a 'conduit' that the stem never mentions, so the reader has to work out that it means the danger space.","suggestion":"Replace both phrases with 'the danger space'."}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The why line for D lists unrelated facts (minor lingual supply, bleeding after uvulopalatopharyngoplasty) and does not say where the ascending pharyngeal artery runs, which is why it is wrong.","suggestion":"Say that it ascends deep, along the pharynx toward the skull base, and never reaches the submandibular gland or the lower mandibular border."},
+ {"check":"distractor","severity":"low","detail":"C is a branch of the keyed artery given off close to the gland. The why line denies that it pierces the capsule, but does not state the clearest separation: the parent facial artery is the vessel that goes through the capsule and then over the border, while the submental branch runs forward to the chin.","suggestion":"Add that contrast to the why line for C."}]}
+]

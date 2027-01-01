@@ -1,0 +1,265 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0262",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem gives fit, borders and bite but never says what the palate looks like. A dry mouth under a denture predisposes to candidal denture stomatitis, which would need treatment before or with adhesive. The key still stands without it.",
+          "suggestion": "Add a short finding such as 'The palate looks healthy.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0268",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D share their first half, and A's timing ('after healing') is correct by its own wording while B and D give fixed times. A test-wise student can pick A from the wording.",
+          "suggestion": "Give A a time too, e.g. 'final impressions once the site has healed, often 2 to 3 months', if the source supports it, or reword D as 'final impressions as soon as the stitches are out'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C has a published precedent: CDN-37's conditions note a case that made the denture first on a trimmed cast. The why line covers this ('a guess at the healed shape') and the stem asks for the best order, so the key is safe.",
+          "suggestion": "Keep the 'usual order' wording in the explanation; don't harden it to a rule."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0264",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'...EXCEPT one. Which is the EXCEPTION?' says the negative twice and makes the stem longer than it needs to be.",
+          "suggestion": "Use one sentence: 'Each of these design choices helps protect the gums around the remaining teeth EXCEPT:'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0260",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'If it won't seat passively in the mouth, the scan is probably wrong' leaves out an error in making the jig itself (print or milling distortion), which also gives a poor seat.",
+          "suggestion": "Say 'the scan or the jig made from it is wrong, and the bridge shouldn't be made until that is sorted out'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0266",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the longest option, and the only one that treats both jaws now with something removable.",
+          "suggestion": "Trim B, e.g. 'An upper denture over the two teeth and a lower denture now, remade with growth'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem doesn't say whether the two cone-shaped teeth are primary or permanent. It doesn't change the key, but it affects how long they can support an overdenture.",
+          "suggestion": "Say 'two cone-shaped upper primary front teeth' (or whichever is meant)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0259",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The bone-support half of the item (the reason A and D are wrong, and half of the reason C is right) has no cited fact: PDX-21 and TPR-2 cover only the neighbors' need for crowns and tooth removal. The teaching is standard, so the key isn't in doubt.",
+          "suggestion": "Add a fact record on abutment bone support / crown-to-root ratio for fixed bridges and cite it here."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0265",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Sounds nasal' can mean too much nasal air (hypernasal) or a blocked nose (hyponasal). The palate findings make the meaning clear, but the symptom should too.",
+          "suggestion": "Write 'has speech that sounds too nasal, with air escaping through the nose'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0263",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The options say implants 'survive about as well' with no time frame, and the only evidence is 18 months in 12 + 12 patients. The stem's 'small amount of evidence' hedges this, but the time limit appears only in the explanation.",
+          "suggestion": "Add it to the stem: 'What does the small amount of evidence, over about 18 months, suggest?'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item mostly tests recall of the two findings of one small study, so level 2 is generous.",
+          "suggestion": "Consider cognitive level 1, or ask what to tell the patient to expect."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0267",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The onlays stop the wear' (D's why line) is stronger than the source, which says that onlays 'help to minimise tooth wear and maintain' the bite height.",
+          "suggestion": "Say 'The onlays limit the wear and help hold the bite height'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The first molars' in a 12-year-old should be named as permanent, which is what the source covers.",
+          "suggestion": "Write 'The first permanent molars'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0261",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The keyed change adds a second serotonergic drug, but the stem doesn't say whether the patient takes anything else (a triptan, tramadol, an MAO inhibitor). The explanation does give the serotonin syndrome warning.",
+          "suggestion": "Add 'The patient takes no other medicines.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "OCC-29 says that sertraline's label names buspirone, but the quote printed for section 5.2 says only 'other serotonergic drugs'.",
+          "suggestion": "Add the part of the label's list that names buspirone to the quote."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0270",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0269",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation goes from 'suggest body dysmorphic disorder' to 'So the assessment comes before any new crowns' as if it were stated for dentistry. The NICE recommendation behind it covers cosmetic surgery and skin treatment, as the fact's own conditions note.",
+          "suggestion": "Add a clause: 'NICE advises this before cosmetic surgery, and the same reasoning fits elective crowns.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

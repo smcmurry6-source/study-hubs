@@ -1,0 +1,21 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The 'no recall after a single positive' teaching in the explanation and why line A only holds for non-implant items (CDC: items other than implantable devices need not necessarily be recalled). The box does not say whether any implant loads went through autoclave B this week.","suggestion":"Add 'no implantable devices were processed this week' to the box, or say 'items other than implantables' in the explanation."},
+ {"check":"style","severity":"low","detail":"The patient box describes a staff member and an office problem, not a patient, so 'Patient' and 'Chief Complaint' are a stretch. This is acceptable for the infection-control format.","suggestion":"None needed, or relabel the box as a scenario if the format allows."}]},
+{"id":"R02","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"The options converge on the key. A and D are word for word the same up to the last clause. C and D share 'three empty-chamber spore tests'. D is exactly A's recall clause plus C's testing clause, so a test-wise student picks the overlap without knowing the CDC sequence.","suggestion":"Make the options differ on more than one element each, e.g. A: recall since the last negative and pass one negative spore test in a routine load; C: no recall, have it serviced and pass three empty-chamber tests. Keep D as is."},
+ {"check":"ambiguity","severity":"medium","detail":"In the case set, this stem ('the staff stops stacking pouches and corrects how the trays are loaded, but the repeat spore test ... also grows') gives away R01's key (C: review loading, correct and retest) to anyone who sees R02 before answering R01.","suggestion":"Shorten the stem to 'Autoclave B's repeat spore test also grows' and let the explanation describe the corrected loading. Or make sure R01 is locked before R02 is shown."},
+ {"check":"rationale","severity":"low","detail":"The explanation's last sentence says this is 'the same conservative handling CDC applies to any positive test from a method other than steam'. CDC's non-steam approach is to treat items as nonsterile and recall them after the first positive. It does not include the three empty-chamber rechallenge, so the equivalence is overstated.","suggestion":"Change it to 'Recall is what CDC does after the first positive for methods other than steam.' or delete the sentence."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Why line D says implants are 'never' sterilized unwrapped. CDC's wording is 'not recommended'.","suggestion":"Say 'CDC does not recommend unwrapped (flash) sterilization of implantable devices'."}]},
+{"id":"R04","verdict":"pass","issues":[]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"For bone removal with a handpiece, the usual CDC-compliant delivery is sterile tubing on a surgical handpiece that bypasses the unit. A bulb syringe alone is the textbook example but clinically awkward. The key is still the only acceptable option.","suggestion":"Optionally word B as 'sterile saline through a sterile delivery device that bypasses the unit (e.g., bulb syringe)'."}]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"fix","issues":[
+ {"check":"style","severity":"medium","detail":"This item sits in the waterline case set but uses nothing from that patient box (injection practices in 'a dental office'). A case-set item should depend on the shared box.","suggestion":"Move it out of the case set as a standalone item, or tie the stem to the box's practice (e.g., this practice's injection routines)."},
+ {"check":"giveaway","severity":"low","detail":"Option B is the only one that names a practice everyone knows is unsafe, so the item is very easy (difficulty 1 fits).","suggestion":"Optionally replace B with a subtler violation, e.g. a multidose vial kept in the operatory and used for the next patient."}]},
+{"id":"R08","verdict":"pass","issues":[]},
+{"id":"R09","verdict":"pass","issues":[]},
+{"id":"R10","verdict":"pass","issues":[]}
+]

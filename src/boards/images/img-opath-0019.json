@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0019",
+  "file": "img-opath-0019.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Lower lip pulled down by gloved fingers. On the inner lip, to the viewer's right, is one large oval raised area with a raw red surface partly covered by a yellow-white film.",
+  "shows": "Ulcer of the lower lip with a firm edge, from syphilis, in a 25-year-old woman (article's caption for Fig. 1).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7641852/",
+  "figure": "Fig. 1: A photograph of the lower lip lesion of a 25-year-old woman with syphilis",
+  "title": "Sonographic appearance of syphilitic induration mimicking squamous cell carcinoma in the lower lip: a case report",
+  "author": "Asai S, Kaneko A, Matsuda T, et al.",
+  "date": "2020",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the lip and lower front teeth; not resized; converted to WebP.",
+  "credit": "Asai S et al., CC BY 4.0",
+  "sha256": "28a516e72663bf2b0ce76a891ae71f8fcfbedc973c1060eaf92d2c4d53fd0906",
+  "width": 639,
+  "height": 450
+}

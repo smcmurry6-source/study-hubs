@@ -1,0 +1,113 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "C is the only option mentioning pain and repeats the box's exact pairing of reproduced pain and the mesiopalatal cusp. A student can match the stem's 'chewing pain' to that line without understanding which test localizes a crack.",
+        "suggestion": "Ask which finding best localizes the suspected defect. Include the patient's left-sided pain on release among the distractors and phrase C as a positive bite test confined to one cusp."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation's 'A pulp test says nothing about a crack' is broader than A's accurate why line. Sensibility testing can help assess pulpal involvement in a cracked tooth.",
+        "suggestion": "Say that EPT assesses nerve response and cannot visualize the fracture."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A, B and C all repeat 'tooth 14' from the stem, making D visually distinct.",
+        "suggestion": "Remove the repeated tooth number from A through C."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The task is recognizing a diagnostic sign of a possible split, with no treatment planning decision.",
+        "suggestion": "Use phase dx and consider cognitive level 2."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B's link between percussion tenderness and apical inflammation is not directly covered by the cited facts. EN-4 also notes that percussion pain can accompany pulpitis.",
+        "suggestion": "Add EN-14 for the apical interpretation of percussion tenderness."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation generalizes from B and C to the materials themselves. Composite and amalgam can be used for cusp replacement. The conventional intracoronal MOD designs are the concern here.",
+        "suggestion": "Specify intracoronal MOD restorations in B and C and refer to those designs in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue and B equate negative sensibility tests against normal controls with necrosis. C also treats a detectable response as mandatory in a vital inflamed pulp. EN-26 and EN-34 allow false negatives in a calcified tooth even when its neighbors respond. The explanation acknowledges this, then the cue drops the corroborating evidence.",
+        "suggestion": "Say that repeated nonresponse raises suspicion and that the apical radiolucency and fluctuant swelling strongly support necrosis here. Describe lingering thermal pain as typical of C and avoid requiring a positive sensibility test."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "D's claim about the usual cold response in asymptomatic irreversible pulpitis is absent from EN-13 and the other listed records.",
+        "suggestion": "Cite a record describing that diagnosis or contrast a vital inflamed pulp with the combined findings favoring necrosis here."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "B's explanation says 'no route' reaches the necrotic canal, and the cue says 'no antibiotic inside it.' EN-20 concerns bloodborne delivery in advanced necrosis. Direct intracanal delivery does not rely on pulp perfusion.",
+        "suggestion": "Specify a systemic antibiotic in the stem and cue. Explain that changing from oral to IV delivery cannot restore perfusion or reliably disinfect necrotic canal contents."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The question asks for a patient explanation of treatment efficacy, with no diagnosis to make.",
+        "suggestion": "Use phase tx."
+      }
+    ]
+  }
+]

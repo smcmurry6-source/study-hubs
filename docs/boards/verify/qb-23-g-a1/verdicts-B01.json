@@ -1,0 +1,68 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only hedged choice (\"leaves open whether they touch\"), against the absolute C (\"shows that they touch\"), and B argues against itself (\"Bone separates them... but nerve injury is still likely\"). R02 in the same set also says the roots \"look close to the nerve\" and asks for a scan \"to see how close the nerve is\", which hints that they are close and that contact is unknown. The image is still needed to rule out D, and C is a real misconception, so this is polish.",
+    "suggestion": "Make B a coherent misreading, for example \"Bone separates them from the canal, but a 3D scan is needed to prove it\", so that A is not the only choice that admits uncertainty. In R02's stem, change \"to see how close the nerve is\" to \"to look at the nerve\"."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The screen-reader text says the roots point left and a white line runs to the upper left, but never says where the root ends lie relative to that line. A student who relies on it can't choose between A/C and B/D.",
+    "suggestion": "Add a neutral description of the finding, for example \"The root ends meet this line, with no gap visible between them.\""
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says a CBCT is justified if it will affect treatment \"or the judgment of risk\", then answers only the treatment half. A student who chose C can object that the scan would refine the judgment of nerve risk, and that this could bear on keeping or removing the tooth. A is still best because she has already decided and no removal is planned, but the text doesn't close the gap.",
+    "suggestion": "Add to the explanation: \"The risk it would measure is the risk of taking the tooth out, and she has decided not to do that now.\" The stem could also say \"She has made up her mind to keep it for now\"."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem and the key do the reasoning for the student. The stem says tooth 1 is erupted with \"short, fused roots\", that the dentist is \"skilled with elevators and forceps\" and \"has never raised a flap\"; choice C then supplies the missing knowledge (tooth 32 \"can't come out without cutting bone or the tooth\"). Matching the easy tooth to the forceps dentist gives C by common sense. B (a tooth lying on its side \"can be lifted out\") and A (\"no tooth should come out\") are easy to discard. Difficulty 3 is therefore too high as written.",
+    "suggestion": "Make the student decide whether tooth 32 is surgical. Stem: \"This dentist takes out teeth with elevators and forceps and refers surgical extractions.\" Drop \"short, fused roots\" or give it as a plain radiograph finding. C: \"Tooth 1 only, because it is the one that elevators and forceps can deliver\". B: \"Both teeth, because the crown of tooth 32 is already partly through the gum\". A: \"Neither tooth today, because the gum around tooth 32 is still inflamed\". Update the why lines to match, or lower the difficulty to 2."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "In the explanation, \"This dentist has never done that, and she is past the age at which nerve injury becomes more likely\" reads as if \"she\" is the dentist.",
+    "suggestion": "Write \"This dentist has never done that, and the patient, now 28, is past the age (about 24) at which nerve injury becomes more likely.\""
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The item leaves out the earlier referral step in its own cited fact. NVI-6 says to refer for specialist evaluation when altered sensation lasts beyond about 4 to 6 weeks. Here she has complete loss of touch and pinprick at 6 weeks and is simply retested at 12, with no word on who is testing her. The explanation and the cue (\"Numb and unchanged at 3 months: assess for repair\") then teach 3 months as the first time to act, so a general dentist could hold such a patient too long.",
+    "suggestion": "Say in the stem that the specialist is following her (\"An oral surgeon tests them at 1, 6 and 12 weeks\"), and add to the explanation: \"A general dentist should refer a numb lip that lasts beyond about 4 to 6 weeks; the decision about repair comes at about 3 months.\" Cue: \"Still numb at 4 to 6 weeks: refer. No recovery at 3 months: assess for repair.\""
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key's reason (\"because no feeling has come back\") restates the stem's findings, while the other three reasons are general claims that must be judged, so B is the safest-looking choice.",
+    "suggestion": "Give B a reason of the same kind as the others, for example \"because repair works better before 6 months\"."
+   }
+  ]
+ }
+]

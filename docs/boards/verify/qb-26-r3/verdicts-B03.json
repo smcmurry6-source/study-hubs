@@ -1,0 +1,11 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Option D: the why line says a raised chin can flatten the occlusal curve but does not say that the curve in this image also looks fairly flat, which is the best argument a student has for D. The key still holds: the stem asks about the root tips, and what covers them is a dark band below the bright palate line.", "suggestion": "Optionally add to the D why line: 'The curve here is fairly flat too, but a raised chin alone does not make a dark band over the root tips.'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The explanation's direction rule (moves with the tube = palatal, moves opposite = labial) is correct, but the cited facts support only the use of two films with the parallax rule, not the direction of movement.", "suggestion": "Add a fact record that states the same-lingual, opposite-buccal rule, or leave as is, since the key does not depend on it."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []}
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation measures INR 2.8 only against the 3.5 extraction ceiling. It never says 2.8 is also where a mechanical mitral valve is normally kept (target about 3.0, range 2.5-3.5), which is the strongest reason option B (below 2.0) is unsafe.",
+        "suggestion": "In why-B add: 'and an INR below 2.0 would leave a mechanical mitral valve under-anticoagulated.' Cite it, or mark it as teaching: the printed facts do not give the valve target."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The keyed dose (azithromycin 500 mg) and the 30-60 minute timing are in the IE-5 claim but in none of its quotes; the record itself says the ADA quotes confirm only the drug choices.",
+        "suggestion": "Keep the key (it matches the 2021 AHA table), but have a person confirm the dose and timing against AHA Table 5 and note that on the record."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option D repeats the stem's words ('premedication', 'before the extraction') and is worded unlike the three drug options.",
+        "suggestion": "Shorten D to 'No antibiotic premedication is needed'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "'He has put no pressure on it yet' names the missing step, and A is the only option that applies pressure. A student can answer from that sentence without knowing first-line care, more so because B ('vigorously') and C ('lie flat') are easy to dismiss.",
+        "suggestion": "Replace the sentence with 'He has not tried anything to stop it yet.' This keeps the qualifier that makes D premature without naming pressure."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Why-D and the explanation rest on the rule for patients who take an anticoagulant (emergency care if one round of pressure fails or bleeding restarts). PXB-2 states it only in its conditions; the printed quote covers patients NOT on these drugs, and that quote and its claim sentence are each printed twice.",
+        "suggestion": "Replace the duplicate quote with the SDCEP sentence for patients who do take anticoagulant or antiplatelet drugs, and delete the repeated claim sentence."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B's 'Rinse vigorously' is wrong on its face, so it tests little.",
+        "suggestion": "Use 'Rinse gently with warm salt water until the oozing stops' and adjust why-B: rinsing in the first 24 hours can disturb the clot and applies no pressure."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key's 'avoid nose blowing' is supported only by OAC-5, whose instructions follow surgical closure; the record says applying them to an opening left to heal by itself is not quoted. The advice is standard and correct.",
+        "suggestion": "Keep the key; add a source for sinus precautions in small openings managed without surgery, or mark that part as standard teaching."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Recheck' has no time frame, and the explanation does not say what should bring her back sooner.",
+        "suggestion": "Add to the explanation: recheck in about 1-2 weeks, sooner for fluid through the nose, foul discharge or facial pain."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "D names a tracheotomy inside a stem that specifies the ATLS primary survey. ATLS prefers a surgical cricothyroidotomy to a tracheotomy for most emergency surgical airways, so a well-prepared student can argue D is also inappropriate here, and why-D teaches tracheotomy as the emergency step. C is still the best answer. The memory cue already says 'surgical airway', which does not match the option.",
+        "suggestion": "Change D to 'Preparing for a possible surgical airway'. In why-D and the explanation say severe facial fractures can require a surgical airway (cricothyroidotomy in an emergency; tracheotomy may follow)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Managing or monitoring the airway' fits poorly: no option is a monitoring step, and B (neck restriction) protects the spine rather than managing the airway, so B can be picked for being off-topic.",
+        "suggestion": "Reword: 'During the airway step of the ATLS primary survey, which action is LEAST appropriate for him?'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Bilateral anterior mandibular steps' is shorthand that the explanation turns into 'bilateral anterior mandible fracture'; students may not read it as a fracture sign.",
+        "suggestion": "Write 'Step deformities of the anterior mandible on both sides, with mobile segments'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Why-C (emergency care after one failed attempt for patients on anticoagulants or antiplatelets) is only in PXB-2's conditions; its printed quote is the sentence for patients not on them, shown twice.",
+        "suggestion": "Replace the duplicate quote with the SDCEP sentence for patients who take these drugs."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box line 'Bit firmly on moistened gauze for 20 minutes once' is nearly the wording of key D. The fact is needed, but the echo and 'once' point to 'Repeat'.",
+        "suggestion": "Box: 'Has already held gauze pressure as instructed; oozing persists'. Leave the 20 minutes to the option."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The Chief Complaint ('The tooth socket is still slowly oozing blood.') sounds like a chart note, not a patient.",
+        "suggestion": "Use 'It's still bleeding a little where you pulled the tooth.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Temperature is given only in Celsius (36.9 °C), while R04 in the same bank gives °F with °C.",
+        "suggestion": "Write '98.4 °F (36.9 °C)'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The box makes ibuprofen failure a point and the key says 'analgesia', but the item never says what the analgesia should be, so the student who picked A for that reason does not learn the alternative.",
+        "suggestion": "Add one sentence with a cited analgesic fact, e.g. ibuprofen plus acetaminophen on a schedule before any opioid."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "DSO-5's conditions say to name the source when an item keys the antibiotic stance (Ghosh 2022 scoping review). The explanation states it as settled without naming it. The key itself is sound.",
+        "suggestion": "Begin the explanation with 'A 2022 scoping review advises against antibiotics for dry socket without signs of infection...'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation reassures her that pain for a few more days is expected but does not say when to come back.",
+        "suggestion": "Add: 'She should return if she develops fever, swelling or pus, or if the pain is not settling.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Key A says 'before and after the extraction' with no timing for the postoperative rinse. DSO-4's conditions give Cochrane's regimen as before and/or from 24 hours after extraction, and EXO-10 says no vigorous rinsing for 24 hours. As written the key can be read as rinsing straight after surgery, the same fault why-D uses against saltwater rinses 'the first evening', so the item contradicts itself and teaches an unclear regimen.",
+        "suggestion": "Change A to 'Chlorhexidine 0.12% rinses before surgery and from 24 hours after it', and repeat that timing in the explanation, why-A and memory cue."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why-A offer 0.2% gel placed in the socket with no caution, though DSO-4's conditions and DSO-5 note rare fatal hypersensitivity reactions linked to intra-alveolar chlorhexidine.",
+        "suggestion": "Drop the gel (the option is a rinse) or add: 'rare fatal allergic reactions have been reported with chlorhexidine placed in the socket; ask about chlorhexidine allergy.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option with a drug concentration, which makes it look like the studied measure.",
+        "suggestion": "Remove '0.12%' from A and keep it in the explanation, or give peroxide a concentration too ('Hydrogen peroxide 1.5% rinses...')."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which measure did a Cochrane review find probably lowers her risk' is hard to parse.",
+        "suggestion": "'According to a 2022 Cochrane review, which measure probably lowers her risk of the same complication at that socket?'"
+      }
+    ]
+  }
+]

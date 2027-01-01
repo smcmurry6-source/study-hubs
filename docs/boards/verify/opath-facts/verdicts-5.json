@@ -1,0 +1,250 @@
+[
+ {
+  "id": "LSN-2",
+  "verdict": "fix",
+  "problem": "The conditions say the review never defines pedunculated or sessile, but it does so in passing for the fibroepithelial polyp: narrow stalk = pedunculated, broad base = sessile.",
+  "set": {
+   "conditions": "Mortazavi 2017 decision-tree review. Pedunculated (on a narrow stalk) versus sessile (on a broad base): the review equates these when describing the fibroepithelial polyp. Endophytic (growing inward, often as an indurated ulcer) is not defined in this source."
+  },
+  "add_cites": [
+   {
+    "src": "mortazavi-exophytic-2017",
+    "loc": "3.1. Reactive Hyperplastic Lesions (fibroepithelial polyp)",
+    "quote": "attached to the palate by a narrow stalk or a broad base (pedunculated or sessile)"
+   }
+  ],
+  "fix": "Apply set, add_cites and drop_quotes."
+ },
+ {
+  "id": "LSN-3",
+  "verdict": "pass"
+ },
+ {
+  "id": "LSN-5",
+  "verdict": "pass"
+ },
+ {
+  "id": "LSN-6",
+  "verdict": "pass"
+ },
+ {
+  "id": "LSN-7",
+  "verdict": "pass"
+ },
+ {
+  "id": "LSN-8",
+  "verdict": "fix",
+  "problem": "The claim says a ranula needs minor salivary glands and that a mucocele is not expected on the hard palate for lack of them. Ranulas arise mainly from the sublingual gland (Souza 2024; SGL-2), and the hard palate does have minor salivary glands (Souza 2024), so an item keyed on either would be wrong; Mortazavi's sentence is an error on this point. The malignancy statement also has no quote.",
+  "set": {
+   "claim": "Site narrows the differential of a smooth, dome-shaped swelling. On the lower lip it usually suggests a mucocele; the same swelling on the upper lip should raise a salivary neoplasm. A mucocele in the floor of the mouth is called a ranula. A slow-growing, soft to firm, dome-shaped or nodular mass on the posterolateral hard palate raises a benign salivary neoplasm such as pleomorphic adenoma, and pain raises the possibility of a malignant one (adenoid cystic or mucoepidermoid carcinoma).",
+   "conditions": "Mortazavi 2017. Do not key its statement that a mucocele cannot occur on the hard palate because the site lacks salivary glands: the hard palate has minor salivary glands (Souza 2024), and a ranula comes mainly from the sublingual gland, a major gland (SGL-2). Salivary lesions themselves are SGL-1 onward; this record only illustrates using site and consistency."
+  },
+  "add_cites": [
+   {
+    "src": "mortazavi-exophytic-2017",
+    "loc": "4. Discussion",
+    "quote": "While a dome-shaped lesion on the lower lip is usually suggestive of a mucocele, such lesion in the upper lip should be suspected as a salivary neoplasm"
+   },
+   {
+    "src": "mortazavi-exophytic-2017",
+    "loc": "4. Discussion",
+    "quote": "accompanying pain raises the possibility of a malignant counterpart like adenoid cystic carcinoma or mucoepidermoid tumor"
+   },
+   {
+    "src": "mortazavi-exophytic-2017",
+    "loc": "3.2.1. Mucocele and Ranula",
+    "quote": "When a mucocele occurs in the floor of the mouth it is called ranula"
+   },
+   {
+    "src": "souza-oral-variations-2024",
+    "loc": "Mucocele and ranula",
+    "quote": "Ranulas are mucoceles that occur on the floor of the mouth, involving the major salivary glands (sublingual and rarely submandibular)."
+   },
+   {
+    "src": "souza-oral-variations-2024",
+    "loc": "Necrotizing sialometaplasia",
+    "quote": "It most commonly occurs in the minor salivary glands located on the hard palate."
+   }
+  ],
+  "drop_quotes": [
+   "mucocele and ranula appear as soft and fluctuant dome-shaped lesions on oral mucosa containing salivary minor glands with a history of periodic rupture and release of fluid content. Therefore, they should not be suspected when a lesion is located on the hard palate or gingivae due to lack of submucosal salivary glands."
+  ],
+  "fix": "Apply set, add_cites and drop_quotes."
+ },
+ {
+  "id": "DVC-1",
+  "verdict": "fix",
+  "problem": "The 'most often on the upper lip' superlative has no quote and would make buccal mucosa (the other classic site) a wrong answer in an item. The 'needs only reassurance' quote is about 'some' unnamed oral variations, not Fordyce granules.",
+  "set": {
+   "claim": "Fordyce granules are ectopic sebaceous glands in the lip semimucosa (vermilion) and oral mucosa: yellowish, round or polygonal granules, single or grouped and usually many, usually appearing in adulthood. Histology shows sebaceous glands like those of skin. They are an extremely common anatomic variation, and recognizing them avoids unnecessary treatment or investigation.",
+   "conditions": "Souza 2024 review. Do not key a single most common site, and never offer upper lip and buccal mucosa as competing choices: this source names the upper lip semimucosa as the most affected region, while buccal mucosa is the other classic site. The advice against unnecessary treatment is the review's general statement on normal oral variations."
+  },
+  "add_cites": [
+   {
+    "src": "souza-oral-variations-2024",
+    "loc": "Fordyce granules",
+    "quote": "They are an extremely common anatomical variation."
+   },
+   {
+    "src": "souza-oral-variations-2024",
+    "loc": "Fordyce granules",
+    "quote": "True whitening of the upper lip semi mucosa, the most affected region, is common, due to a large number of grouped sebaceous glands"
+   },
+   {
+    "src": "souza-oral-variations-2024",
+    "loc": "Introduction",
+    "quote": "Recognizing its clinical aspects is essential to avoid unnecessary treatments or investigations."
+   }
+  ],
+  "drop_quotes": [
+   "Some of them are present in more than 80% of the population 1 and only require patient guidance."
+  ],
+  "fix": "Apply set, add_cites and drop_quotes."
+ },
+ {
+  "id": "DVC-3",
+  "verdict": "pass"
+ },
+ {
+  "id": "DVC-4",
+  "verdict": "pass"
+ },
+ {
+  "id": "DVC-9",
+  "verdict": "pass"
+ },
+ {
+  "id": "DVC-10",
+  "verdict": "pass"
+ },
+ {
+  "id": "DVC-14",
+  "verdict": "pass"
+ },
+ {
+  "id": "DVC-15",
+  "verdict": "pass"
+ },
+ {
+  "id": "WRL-1",
+  "verdict": "pass"
+ },
+ {
+  "id": "WRL-2",
+  "verdict": "pass"
+ },
+ {
+  "id": "WRL-4",
+  "verdict": "fix",
+  "problem": "The conditions wrongly say the source does not carry the premalignancy point. Dashti 2024 states that nicotine stomatitis is generally not associated with dysplastic or neoplastic change, and that reverse smoking raises the risk.",
+  "set": {
+   "claim": "Nicotine stomatitis (smoker's palate) is an inflammatory response of the palate, usually the hard palate, to heat and chemical irritation from smoking: gray-white thickened (hyperkeratotic) mucosa with many slightly raised papules, each with a punctate red center, which is an inflamed minor salivary gland and its duct orifice. It is most often seen in pipe smokers and reverse smokers, and has been reported in non-smokers who drink extremely hot beverages. It is reversible once the irritant is removed and is generally not associated with dysplasia or malignancy, except that in reverse smokers the concentrated heat and chemicals raise the risk of malignant change.",
+   "conditions": "Dashti 2024 (Kuwait waterpipe study; these points are from its background and discussion). It is still a sign of heavy tobacco use, so the rest of the mouth needs a thorough examination. That it spares a denture-covered palate is classic teaching not carried by this source."
+  },
+  "add_cites": [
+   {
+    "src": "dashti-nicotine-stomatitis-2024",
+    "loc": "Discussion",
+    "quote": "NS is reversible and has an excellent prognosis after the irritant is eliminated"
+   },
+   {
+    "src": "dashti-nicotine-stomatitis-2024",
+    "loc": "Discussion",
+    "quote": "Despite the fact that tobacco smoking causes NS, it is generally not associated with dysplastic or neoplastic alterations"
+   },
+   {
+    "src": "dashti-nicotine-stomatitis-2024",
+    "loc": "Discussion",
+    "quote": "in reverse smokers, the concentrated heat and chemicals raise the risk for malignant changes"
+   },
+   {
+    "src": "dashti-nicotine-stomatitis-2024",
+    "loc": "Introduction",
+    "quote": "Nicotine stomatitis (NS) is an oral lesion usually located in the hard palate"
+   }
+  ],
+  "drop_quotes": [
+   "As NS is a reversible condition"
+  ],
+  "fix": "Apply set, add_cites and drop_quotes."
+ },
+ {
+  "id": "WRL-5",
+  "verdict": "pass"
+ },
+ {
+  "id": "WRL-6",
+  "verdict": "pass"
+ },
+ {
+  "id": "WRL-7",
+  "verdict": "pass"
+ },
+ {
+  "id": "WRL-10",
+  "verdict": "fix",
+  "problem": "'Sagging commissures that hold saliva' is in neither source: Souza says only that poor dentition can lead to fallen commissures. The painful fissures, crusts and ulceration and the non-infective causes are in the sources but have no quotes.",
+  "set": {
+   "claim": "Angular cheilitis is erythema and maceration at the corners of the mouth, with possible fissures (usually painful), crusts and ulceration, more often bilateral than unilateral. A significant proportion is due to Candida, alone or with Staphylococcus aureus, though non-infective causes exist. Predisposing factors include older age and poor dentition, which can lead to fallen commissures. Angular cheilitis and atrophic glossitis are the most common oral signs of hematinic deficiency (such as iron, vitamin B12 or folate), which warrants blood tests.",
+   "conditions": "Souza 2024 and Lu 2021. Saliva pooling in the folds and loss of vertical dimension are the classic denture-related mechanism, not stated in these terms by either source."
+  },
+  "add_cites": [
+   {
+    "src": "souza-oral-variations-2024",
+    "loc": "Angular cheilitis",
+    "quote": "There may be fissures, usually painful ones, as well as crusts, desquamation, and even ulcerations."
+   },
+   {
+    "src": "lu-oral-candidosis-2021",
+    "loc": "5. Classification",
+    "quote": "angular cheilitis could either be due to infective or non-infective etiology"
+   }
+  ],
+  "fix": "Apply set, add_cites and drop_quotes."
+ },
+ {
+  "id": "WRL-12",
+  "verdict": "pass"
+ },
+ {
+  "id": "WRL-13",
+  "verdict": "pass"
+ },
+ {
+  "id": "WRL-16",
+  "verdict": "fix",
+  "problem": "The claim presents unilateral ulcers and a deeper mixed infiltrate as reliably separating drug reactions from OLP, but the same Mortazavi review says neither clinical nor histologic features discriminate between lichenoid reactions, and that these can look quite similar to OLP. 'Switch the drug with the physician' is not in the source either.",
+  "set": {
+   "claim": "Drug-induced lichenoid reactions are related to a delayed hypersensitivity reaction, thought to be precipitated by a drug or its metabolites, notably NSAIDs and ACE inhibitors, and also antimalarials, other antihypertensives, diuretics, oral hypoglycemics, gold salts, penicillamine and beta blockers. They can look very like OLP; pointers to a drug cause are a history of drug intake with onset usually several months after a new drug is started, and a mostly unilateral, ulcerative pattern. Histology tends to show a more diffuse lymphocytic infiltrate mixed with plasma cells and eosinophils that extends deeper, with a deep perivascular infiltrate. For serious symptoms, withdrawal of the drug and a topical steroid are often recommended.",
+   "conditions": "Mortazavi 2019 (clinical) and Gururaj 2021 (histology). The clinical and histologic differences are pointers, not proof: Mortazavi says neither clinical nor histopathologic features discriminate between the lichenoid reactions, so a stem must give the drug history and timing. Withdrawing a drug is done with the prescriber (practice point, not in the sources)."
+  },
+  "add_cites": [
+   {
+    "src": "mortazavi-white-lesions-2019",
+    "loc": "5.1. Lichenoid Reactions",
+    "quote": "Neither clinical nor histopathologic features enable the clinicians to discriminate between different lichenoid reactions"
+   },
+   {
+    "src": "mortazavi-white-lesions-2019",
+    "loc": "5.5. Drug-Induced Lichenoid Reactions",
+    "quote": "Drug-Induced Lichenoid Reactions (DILRs) are related to a delayed hypersensitivity reaction. It has been suggested that drugs or their metabolites precipitate the lichenoid reaction."
+   },
+   {
+    "src": "mortazavi-white-lesions-2019",
+    "loc": "5.5. Drug-Induced Lichenoid Reactions",
+    "quote": "Other medications, such as anti-malarial and antihypertensive drugs, diuretics, oral hypoglycemic agents, gold salts, penicillamine, and beta blockers are also related to the evolution of DILRs"
+   },
+   {
+    "src": "gururaj-olp-review-2021",
+    "loc": "Differential diagnosis",
+    "quote": "Lichenoid drug reactions are generally associated with a history of drug intake and usually present with unilateral distribution."
+   },
+   {
+    "src": "gururaj-olp-review-2021",
+    "loc": "Differential diagnosis",
+    "quote": "increased Civatte bodies and characteristic deep perivascular infiltrate"
+   }
+  ],
+  "fix": "Apply set, add_cites and drop_quotes."
+ }
+]

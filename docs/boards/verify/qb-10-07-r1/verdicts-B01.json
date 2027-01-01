@@ -1,0 +1,22 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The explanation and why A say teeth in osteogenesis imperfecta are 'discolored and brittle'. The statement is true (dentinogenesis imperfecta), but the cited records (GGD-31, GEN-8) support only brittle teeth, blue sclerae and hearing loss, not discoloration.","suggestion":"Cite a record that covers the blue-gray or yellow-brown teeth of dentinogenesis imperfecta, or say only 'brittle'."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The box says 'small bump of skin in front of the left ear', but the explanation and why D call it a skin tag. A 'bump' could also be read as a cyst, scar or other acquired lesion, which weakens D as proof of a prenatal origin.","suggestion":"In the box write 'Small, soft skin tag in front of the left ear' and make option D 'The skin tag in front of his ear'."},
+ {"check":"giveaway","severity":"low","detail":"D is the only option that is not a jaw finding, so it stands out as the odd one.","suggestion":"Optional: replace B or C with another non-jaw finding that does not date the problem, such as the scar on his chin."}]},
+{"id":"R04","verdict":"pass","issues":[]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"GIM-28 supports the key, but no cited record supports why B (HIV is not spread by air or by sitting nearby).","suggestion":"Add a record on HIV transmission."}]},
+{"id":"R06","verdict":"fix","issues":[
+ {"check":"rationale","severity":"medium","detail":"The key is right, but the follow-up advice is incomplete on the safety point the item teaches. It gives the next steps as a repeat test and an HBV DNA level, then only asks that the rheumatologist has seen the result. The cited label (GIM-22) says to consult a physician who manages hepatitis B when anti-HBc is positive, and hepatology guidance advises preventive antiviral medicine for anti-HBc-positive patients starting an anti-CD20 drug even when HBsAg is negative. With the cue 'check for hidden hepatitis B', a student could conclude that an undetectable DNA level makes rituximab safe.","suggestion":"Replace the rheumatologist sentence with: 'Call his rheumatologist before the first dose. He needs a physician who manages hepatitis B, who may start an antiviral to prevent a flare even if no virus DNA is found.' Add a cited record for the antiviral advice."}]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The patient is a girl, but the clinical-picture quote in GIM-26 is from a page on X-linked SCID, which affects almost only boys. The GIM-26 condition also refers to vaccines 'due at 4 months', while this baby is 3 months old and getting her first doses. The teaching is still correct, since other forms of SCID affect girls and IDF-6 is general.","suggestion":"Add a source on SCID in general and reword the record's condition to 'the other vaccines in this item', or make the patient a boy."}]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The key is the only option with a parenthetical technical term, 'Chromosome count (karyotype)'.","suggestion":"Use 'Chromosome count' in the option and introduce 'karyotype' in the explanation."}]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Option D says 'similar patients' but not that they were assigned at random, so the comparison is good but not airtight. It is still clearly the best of the four.","suggestion":"Optional: say in the stem that the later results come from a randomized trial, or note in the explanation that random assignment is what makes the groups similar."},
+ {"check":"style","severity":"low","detail":"Why B, 'People can live no longer in the end', is hard to parse.","suggestion":"Write 'Tumors can pause without anyone living longer.'"}]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The stem says only 'one wrong amino acid'. The severe pattern in GGD-28 is mainly for a swapped glycine, and the record notes that even some of those are mild. 'Most likely' keeps the key safe.","suggestion":"Optional: write 'a chain with one glycine swapped for another amino acid'."}]}
+]

@@ -1,0 +1,14 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[
+    {"check":"giveaway","severity":"low","detail":"The finding 'normal plasmin activity' directly negates C, 'Excessive plasmin activity.' Students can discard C without knowing what plasmin does, although they still need to identify the stabilizing factor.","suggestion":"Describe normal fibrin breakdown in the clot study and keep C. This tests whether students link plasmin to fibrinolysis."}
+  ]},
+  {"id":"R04","verdict":"pass","issues":[
+    {"check":"style","severity":"low","detail":"D omits 'functional' from 'Reduced synthesis of vitamin K-dependent factors.' The explanation and GHE-11 correctly qualify the warfarin effect, since undercarboxylated proteins can still be synthesized.","suggestion":"Word D as 'Reduced production of functional vitamin K-dependent factors.'"}
+  ]},
+  {"id":"R05","verdict":"pass","issues":[
+    {"check":"rationale","severity":"low","detail":"A is correct for continuous unfractionated heparin, but the explanation leaves assay calibration implicit. Anti-Xa assays can also be calibrated for other anticoagulants.","suggestion":"Specify an anti-Xa assay calibrated for unfractionated heparin in the explanation. Keep the option concise."}
+  ]},
+  {"id":"R06","verdict":"pass","issues":[]}
+]

@@ -1,0 +1,31 @@
+[
+ {"id": "R01", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "The box says she uses an insulin pump, but never says it was suspended or disconnected, and no option addresses it. For an unresponsive patient with severe hypoglycemia, stopping the insulin infusion is an immediate safety step, so the item teaches redosing while insulin may still be running.", "suggestion": "Add \"Insulin pump suspended\" to Current Findings, or remove the pump from the history."},
+  {"check": "distractor", "severity": "low", "detail": "C names a '1 mg intranasal' dose that is not a marketed nasal presentation, so it is weak.", "suggestion": "C: \"Give 1 mg of glucagon intravenously\" or another plausible wrong step."},
+  {"check": "citation", "severity": "low", "detail": "The repeat dose after 15 minutes is stated in the DM-5 claim, but no verbatim quote shown supports it.", "suggestion": "Add the Baqsimi label sentence about an additional 3 mg dose from a new device."}
+ ]},
+ {"id": "R02", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "All three distractors are self-evidently unsafe: A uses electrosurgery (not even debridement) near a pacemaker, B holds a powered cord over the chest, and C says precautions are 'unnecessary'. D is the only sensible choice without any knowledge of scaler types.", "suggestion": "Use plausible alternatives, e.g. \"Favor a magnetostrictive over a piezoelectric scaler\", \"Place a magnet over the generator while scaling\", \"Give antibiotic prophylaxis before powered scaling\"."}
+ ]},
+ {"id": "R03", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "D is the only nonsurgical procedure among three plainly invasive ones, so the item is easy.", "suggestion": "Optionally replace one surgical option with a less obviously invasive one that still qualifies, such as periodontal probing."},
+  {"check": "citation", "severity": "low", "detail": "The exemption for placing orthodontic brackets is in the IE-4 claim, but the only quote shown is the positive 'recommended for all dental procedures that involve...' sentence.", "suggestion": "Add the verbatim exemption list to IE-4."}
+ ]},
+ {"id": "R04", "verdict": "pass", "issues": []},
+ {"id": "R05", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "B is the only option that defers, and it repeats 'crisis' from the chief complaint. A, C and D all proceed with an elective crown during a pain crisis, so common sense answers it.", "suggestion": "Offer competing deferrals or conditions, e.g. \"Delay until the crisis resolves\", \"Proceed today once her physician is notified\", \"Proceed today with nitrous oxide to limit stress\", \"Delay until hydroxyurea is stopped\"."},
+  {"check": "rationale", "severity": "low", "detail": "Nothing says an active pain crisis also warrants contacting her physician or sending her for medical care.", "suggestion": "Add one sentence on medical referral to the explanation."}
+ ]},
+ {"id": "R06", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "The stem's 'routine' extraction visit rules out C (IIIE) by itself. The class also describes the patient, not the visit.", "suggestion": "\"Which ASA class best describes this patient at today's extraction visit?\""}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": []},
+ {"id": "R08", "verdict": "pass", "issues": [
+  {"check": "current", "severity": "low", "detail": "The 2025 AHA/ACC high blood pressure guideline replaced the 2017 document. The categories are unchanged, so the key holds.", "suggestion": "Say \"2025 AHA/ACC (unchanged from 2017) categories\" or add a note in the explanation."}
+ ]},
+ {"id": "R09", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "B is the only two-symptom option and is plainly non-neurologic, so the item is very easy (difficulty 1).", "suggestion": "Use a single symptom in B, e.g. \"Sudden shakiness with sweating\", or give every option a pair."},
+  {"check": "style", "severity": "low", "detail": "'Loss of walking balance' and 'trouble with clear vision' are awkward.", "suggestion": "\"Sudden loss of balance\" and \"Sudden trouble seeing\"."}
+ ]},
+ {"id": "R10", "verdict": "pass", "issues": []}
+]

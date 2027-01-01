@@ -12,7 +12,7 @@
 // Bytes and requests are exact, so they fail at their budget; timings wobble on shared CI machines, so they fail only
 // past 1.5x their budget and warn before that. Budgets: tools/release/budgets.json (--update sets them from this run
 // with headroom: use it when a deliberate change, approved in its PR, moves a number).
-//   node tools/release/perf.js [--update] [--page hubs/review-of-systems/]
+//   node tools/release/perf.js [--update] [--page hubs/boards/]
 'use strict';
 const fs = require('fs'), path = require('path');
 const L = require('./lib');
@@ -26,8 +26,18 @@ async function measure(browser, url){
   const ctx = await browser.newContext({ viewport: { width: 412, height: 823 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.75, serviceWorkers: 'block' });
   await L.guard(ctx);
   await ctx.addInitScript(() => {
-    window.__perf = { lcp: 0, tbt: 0 };
-    try { new PerformanceObserver(l => l.getEntries().forEach(e => { window.__perf.lcp = e.startTime; })).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
+    /* what counts as the largest paint: the first screen's, not a near-tie much later (2027-01-01: the same page measured
+       2.8 or 10.6 seconds). About 10 seconds in, a hub's Home redraws with what the server knows ("Start reading" becomes
+       "Keep reading"), and when the first one was drawn before the web font arrived, the new one is 1% larger and takes its
+       place. So a later paint counts only when it is at least 10% larger than the one already counted: content that really
+       comes late still does. Two pop-ups over the finished page never count: Timmy's line (dealt at random) and the test
+       account's reply to a report. What was left out is printed */
+    window.__perf = { lcp: 0, size: 0, tbt: 0, late: '' };
+    try { new PerformanceObserver(l => l.getEntries().forEach(e => {
+      const P = window.__perf, pop = e.element && e.element.closest('.shpet-say, .sh-reply');
+      if (!pop && e.size >= P.size * 1.1) { P.lcp = e.startTime; P.size = e.size; P.late = ''; }
+      else P.late = `${Math.round(e.startTime)} ms (${pop ? 'a pop-up' : Math.round((e.size / P.size - 1) * 100) + '% larger'}: "${((e.element || {}).textContent || '').trim().slice(0, 40)}")`;
+    })).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
     try { new PerformanceObserver(l => l.getEntries().forEach(e => { window.__perf.tbt += Math.max(0, e.duration - 50); })).observe({ type: 'longtask', buffered: true }); } catch (e) {}
     try { localStorage.setItem('sh_tour', 'no'); localStorage.setItem('sh_tour_hub', 'no'); } catch (e) {}
   });
@@ -63,11 +73,11 @@ async function measure(browser, url){
   for (const end = Date.now() + 60000; Date.now() < end && (inFlight.size || Date.now() - quietSince < 2000);) await page.waitForTimeout(250);
   const m = await page.evaluate(() => {
     const nav = performance.getEntriesByType('navigation')[0] || {}, fcp = performance.getEntriesByName('first-contentful-paint')[0];
-    return { fcp: fcp ? fcp.startTime : null, lcp: window.__perf.lcp || null, tbt: window.__perf.tbt, dcl: nav.domContentLoadedEventEnd, load: nav.loadEventEnd,
+    return { fcp: fcp ? fcp.startTime : null, lcp: window.__perf.lcp || null, tbt: window.__perf.tbt, late: window.__perf.late, dcl: nav.domContentLoadedEventEnd, load: nav.loadEventEnd,
       heap: performance.memory ? performance.memory.usedJSHeapSize : null };
   });
   await ctx.close();
-  return { kb: Math.round(bytes / 1024), firstKb: Math.round(firstBytes / 1024), htmlKb: Math.round(Math.max(0, html) / 1024), requests, fcp: Math.round(m.fcp || 0), lcp: Math.round(m.lcp || 0), tbt: Math.round(m.tbt || 0),
+  return { kb: Math.round(bytes / 1024), firstKb: Math.round(firstBytes / 1024), htmlKb: Math.round(Math.max(0, html) / 1024), requests, fcp: Math.round(m.fcp || 0), lcp: Math.round(m.lcp || 0), tbt: Math.round(m.tbt || 0), late: m.late || '',
     load: Math.round(m.load || loadWall), heapMb: m.heap ? Math.round(m.heap / 1048576) : null };
 }
 
@@ -83,7 +93,7 @@ async function measure(browser, url){
   for (const p of pages) {
     results[p] = await measure(browser, srv.url + p + (p.startsWith('hubs/') || p === 'index.html' ? '?persona=returning' : ''));
     const r = results[p];
-    notes.push(`${p.padEnd(32)} ${String(r.kb).padStart(5)} KB (${r.htmlKb} KB page, ${r.firstKb} KB by the load event) ${String(r.requests).padStart(3)} requests · FCP ${r.fcp} ms · LCP ${r.lcp} ms · TBT ${r.tbt} ms · load ${r.load} ms${r.heapMb ? ' · heap ' + r.heapMb + ' MB' : ''}`);
+    notes.push(`${p.padEnd(32)} ${String(r.kb).padStart(5)} KB (${r.htmlKb} KB page, ${r.firstKb} KB by the load event) ${String(r.requests).padStart(3)} requests · FCP ${r.fcp} ms · LCP ${r.lcp} ms · TBT ${r.tbt} ms · load ${r.load} ms${r.heapMb ? ' · heap ' + r.heapMb + ' MB' : ''}${r.late ? ` · not counted: a paint at ${r.late}` : ''}`);
   }
   await browser.close(); srv.server.close();
   if (UPDATE) {

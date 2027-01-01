@@ -1,0 +1,211 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box gives 'Generalized stage III periodontitis' with no grade; a complete 2017 AAP/EFP diagnosis has stage, extent and grade. It does not affect the key.",
+        "suggestion": "Add the grade, e.g. 'generalized stage III, grade B periodontitis'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation names option B (necrotizing periodontitis) as the tempting wrong answer, but a deep draining furcation pocket makes option A (endo-periodontal lesion) at least as tempting.",
+        "suggestion": "Name the endo-periodontal lesion as the tempting answer, ruled out by the normal cold response and lack of caries or a large restoration."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option D is the longest option (71 characters against 60 to 64).",
+        "suggestion": "Shorten it, e.g. 'Hold off: the label advises against an acutely infected site', or lengthen A slightly."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Option D says 'acutely infected pocket'; the label's wording is 'acutely abscessed periodontal pocket', and the stem asks what matches the label. The explanation and why lines use 'abscessed'. The looser wording does avoid giving away R01.",
+        "suggestion": "Keep the option if it is meant to protect R01, and say in the explanation that the label's term is 'acutely abscessed'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue says 'never into an acute abscess'; the label says only that this use has not been studied and is not recommended.",
+        "suggestion": "Change to 'not recommended in an acute abscess'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem already states the treatment and the pulp status and asks for one term in a glossary definition, so the patient box is not needed to answer. That is recall, not cognitive level 2 / difficulty 3.",
+        "suggestion": "Retag as level 1, difficulty 2, or ask which cells form the new hard tissue at the exposure so the biology has to be applied."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why C rejects reactionary dentin partly because it is 'not the dentin named in the AAE glossary', which teaches no reason.",
+        "suggestion": "Say that the original odontoblasts at the exposure are lost, so new odontoblast-like cells must form the bridge, which makes it reparative."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Why B puts '(atubular dentin from newly differentiated odontoblast-like cells)' inside 'The AAE glossary states'; the glossary quote says only reparative dentin and a vital pulp. The histology comes from EDP-6. The explanation also says 'restorative material' where the glossary says 'dental material'.",
+        "suggestion": "Split the histology into its own sentence and write 'dental material'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'of the whole lesion' in option B is redundant with 'excisional' and restates the rationale (examining the whole lesion).",
+        "suggestion": "Shorten to 'Excisional biopsy' and trim C to 'Deeper incisional biopsy'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A surgical next step is asked for, but allergies are not listed and the diabetes has no control value.",
+        "suggestion": "Add 'No drug allergies' and a recent HbA1c, e.g. 6.8%."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says this 'represents reactionary bleeding'. The box describes oozing that never stopped ('still slowly oozing', 'oozing persists'), which fits failure to secure initial hemostasis (primary) in PXB-1; reactionary bleeding starts again within a few hours after initial control. PXB-1 also calls bleeding abnormal only beyond 8 to 12 hours, so the label is not supported at 4 hours.",
+        "suggestion": "Delete the first sentence, or replace it with 'Slow oozing 4 hours after an extraction is first managed with direct pressure.' Or change the box so the bleeding stopped and then restarted."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The setting is missing. 'Slow ooze described' implies a phone call, but the box never says so, and 'Alert' and 'speaks normally' read like a chairside exam. If he is in the office, the next step is to inspect the socket and use local hemostatic measures (suture, hemostatic dressing), not to send him off with gauze.",
+        "suggestion": "State it in the stem or box: 'He phones the office 4 hours after the extraction', and label the findings 'by phone'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key depends on no anticoagulant AND no antiplatelet drug, but the box says only 'no blood thinners', which many patients do not take to include aspirin or clopidogrel.",
+        "suggestion": "Write 'takes no anticoagulant or antiplatelet drug, including aspirin'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the ADA 'recommends against light-based adjuncts' without saying the recommendation is conditional and rests on very low certainty evidence (BX-3), although it does say so for cytology.",
+        "suggestion": "Write 'conditionally recommends against'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The negative autofluorescence scan is the box's main trap and the memory cue's point, yet no option acts on it (e.g. reassurance or routine recall because the scan was negative).",
+        "suggestion": "Consider replacing A with 'Return to routine recall, since the light scan was negative'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box does not list allergies or a blood pressure for a patient with hypertension who is about to have a biopsy.",
+        "suggestion": "Add both in one short line."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Options A and C are a direct opposite pair (defer flap closure / close with a flap within 24 hours), which points a test-wise student to one of the two.",
+        "suggestion": "Reword A to another plausible plan, e.g. 'Prescribe antibiotics and recheck in 2 to 3 weeks'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The item does not say who does the closure; many general dentists would refer an 8 mm opening to an oral surgeon the same day.",
+        "suggestion": "Add to the explanation: 'by the dentist or by same-day referral to an oral surgeon'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Cold response sharp and brief' can be read as dentin hypersensitivity, which implies open tubules and lends some support to option A; sclerotic dentin is usually less sensitive. The glossy, hard surface still settles the key.",
+        "suggestion": "Change to 'responds normally to cold'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The cue 'sclerotic shield + plugged tubule casts' is garbled: the casts do the plugging.",
+        "suggestion": "Write 'Glossy cervical dentin = sclerotic: a hypermineralized surface and tubule casts resist phosphoric acid.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option D is partly defensible as a LEAST appropriate step. The patient already has the signs D would watch for (28 breaths/min, cannot finish sentences, agitated, SpO2 93%), so 'watching' reads as delaying a needed airway. The explanation has to argue against this reading. B is still worse, but the item should not rest on that wording.",
+        "suggestion": "Replace D with a clearly appropriate step, e.g. 'Preparing for an oral or surgical airway' or 'Giving high-flow oxygen by mask', and update its why line and the explanation."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why B say the airway is secured 'another way' but never name it.",
+        "suggestion": "Add 'by oral intubation with the neck stabilized, or by a surgical airway if that fails'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Rules out' and 'must be avoided' are absolute; the cited chapter says the nasal route 'should not be chosen', and ATLS teaching treats facial fracture as a relative contraindication.",
+        "suggestion": "Write 'the nasal route should be avoided'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "SpO2 93% has no oxygen source, and the missing partial denture is never explained as a possible airway foreign body.",
+        "suggestion": "Write 'SpO2 93% on room air' and mention in why A that the missing partial may be in the airway."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box uses 'mmHg'; the other items use 'mm Hg'.",
+        "suggestion": "Change to 'mm Hg'."
+      }
+    ]
+  }
+]

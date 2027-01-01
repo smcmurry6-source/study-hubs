@@ -1,0 +1,325 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 18,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box already reports him awake, talking in full sentences, with normal pulse, respirations and oxygen saturation, so a student can defend B by arguing that the primary survey is effectively done and the jaw exam is next. The rewind in the stem removes only the radiograph, not these findings.",
+          "suggestion": "Say in the stem that nothing has been checked yet, e.g. '...and nothing has been examined or measured yet. Which step comes first?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D opens with 'The airway is not first when there is heavy outside bleeding', but the explanation says he has no heavy bleeding, and the cited record says the airway then comes first. The decisive error in D is the head tilt.",
+          "suggestion": "Lead with the head tilt: 'Tilting the head back moves a neck that may be injured. The airway is opened with a jaw thrust, and a quick look for heavy bleeding comes before it.'"
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Bleeding-first is the ATLS 11 order (xABCDE); the two textbook quotes shown give ABCDE. The explanation says only 'ATLS', so a student taught ABCDE may think the item is wrong.",
+          "suggestion": "Add one clause: 'the current (11th) edition puts heavy outside bleeding ahead of the airway'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The two quotes meant to support the opposite-condyle pairing are cut before the words that matter ('...body of the mandible on one side'; '...at the site of impact and at the'), so as printed they do not show 'contralateral condyle'. The teaching itself is correct.",
+          "suggestion": "Extend one quote so it includes the contralateral condyle."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B is hard to parse: 'the fallback when CT is not available, which it is here' can be read as saying CT is unavailable here, the opposite of the stem.",
+          "suggestion": "Write: 'A panoramic radiograph is the fallback when there is no CT, but this hospital has CT.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation rules out blocked reduction with 'nothing suggests that they block reduction', but neither the box nor the stem gives that fact, although it is one of the cited reasons for removal.",
+          "suggestion": "Add to the stem that the teeth do not get in the way of bringing the bone ends together."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The line runs along the whole mesial root of tooth 20 to its apex. Some older surgical criteria list a root exposed from gingival margin to apex as a reason for extraction, so a well-read student may defend B. The cited 2021 review and the reason written into B ('raises the infection risk') still make D best.",
+          "suggestion": "Optional: add that older teaching removed more of these teeth and that current reviews keep a firm, healthy one."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks two questions at once (where the line starts and what to do); either half alone removes two options.",
+          "suggestion": "Acceptable for an image-dependent item; no change needed if the format is intended."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Two questions in one stem with a 2 x 2 option grid, so knowing either half removes two options.",
+          "suggestion": "Acceptable, because the first half makes the image necessary."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Two unrelated questions in one stem (tip direction on the image, then the tube-shift rule); it is long to hold in mind on a phone.",
+          "suggestion": "Optional: shorten to 'Which way does its tip point, and if it is palatal, which way will it seem to move when the tube is shifted to one side?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of one guideline interval plus 'with a radiograph'; nothing in the case is needed to answer it. Cognitive level 2 is generous.",
+          "suggestion": "Tag it cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B says the ADA living guideline 'recommends against' vital staining without saying that the recommendation is conditional, on very low certainty evidence.",
+          "suggestion": "Write 'conditionally recommends against'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0318",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Two questions in one stem with a 2 x 2 option grid; the photograph settles one half at once.",
+          "suggestion": "Acceptable, because it makes the photograph necessary."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for B and C state that a fading edge and a denser white are 'not one of the known higher-risk features'. The cited records only list the features that do raise risk; they do not name these two as neutral.",
+          "suggestion": "Soften to 'is not among the higher-risk features listed in the cited reviews'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three options let the visits stop (A, B, C) and only D keeps them going, so a test-wise student can choose the cautious odd one out.",
+          "suggestion": "Change one distractor to a continuing but wrong plan, e.g. 'They go on for one year, then stop if the site stays clear'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B says patches can also come back in people who have quit; no cited record states recurrence after quitting.",
+          "suggestion": "Use the supported point: the need for follow-up holds whatever the treatment, and quitting lowers the cancer risk only over years."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

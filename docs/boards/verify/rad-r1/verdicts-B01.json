@@ -1,0 +1,89 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem asks which answer 'best integrates' the findings. B alone says 'combined findings', while A and D explicitly rely on one sign each and C says 'tests alone'. A student can match the reasoning format without identifying an AAE diagnosis.",
+        "suggestion": "Ask for the most likely working apical diagnosis. Use four parallel apical diagnoses, replacing C's pulpal diagnosis with a plausible apical alternative such as chronic apical abscess. Include the absence of drainage or a sinus tract in the examination and support the revised distractor with a source."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D fits the hypothetical pattern, but marked root displacement in the actual image is atypical for periapical cemento-osseous dysplasia. The explanation does not distinguish the hypothetical pattern from the patient's presentation.",
+        "suggestion": "Add that the displacement in this patient warrants further evaluation even if repeat sensibility testing is normal."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem supplies the imaging modality by describing cross sections, explicitly rules out lower-exposure alternatives and states that the result could change care. A is the sole option to use cross-sectional imaging for the current question. B repeats views already declared adequate, and C and D introduce unrelated timing conditions.",
+        "suggestion": "Describe the actual unresolved issue, such as whether the lesion has perforated the facial cortex and how that affects surgical planning after additional adequate views. Omit the wording about cross sections and offer plausible imaging approaches for that same immediate decision."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C alone repeats 'heat' from 'heat-tolerant'. The material property is clinically relevant, but the repetition makes this recall item easier.",
+        "suggestion": "Retain 'heat-tolerant' in the stem and phrase C as 'Clean it and steam sterilize it' if the holder is compatible with steam."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The stem invokes Cochrane's diagnostic accuracy review of early enamel lesions to frame D. Its sensitivity estimate concerns missed early lesions. It does not address how to decide whether to restore a visible lesion or establish the depth of this particular lesion. The management criteria come from RST-9.",
+        "suggestion": "Remove the Cochrane lead-in and the sentence on missed early lesions. Ask which clinical findings should guide management of the visible proximal lesion and attribute D to the management consensus in RST-9."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A is directly cued away by 'level', and B and D describe opposite vertical imbalances preempted by 'centered between the arches'. C is the sole remaining option and the only one repeating 'contacts'. The student can solve the item without knowing what a horizontal angulation error does.",
+        "suggestion": "Ask what happens when the central ray is directed too far mesially on a bitewing. Omit the level and centering cues and replace one of B or D with a distinct plausible error such as vertical foreshortening."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

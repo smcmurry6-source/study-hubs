@@ -1,0 +1,30 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem says 'The ADA Code' without spelling out American Dental Association; the next case set uses 'ADA' for both the Code and the Americans with Disabilities Act, so the acronym is ambiguous across the batch.", "suggestion": "Write 'The American Dental Association (ADA) Code of Professional Conduct' at first use."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem 'Under the ADA Code and the Americans with Disabilities Act' uses 'ADA' for the American Dental Association right next to the Americans with Disabilities Act (usually also abbreviated ADA), which can confuse readers.", "suggestion": "Write 'Under the American Dental Association Code and the Americans with Disabilities Act'."},
+    {"check": "giveaway", "severity": "low", "detail": "Option A ('like any other patient') is the clearly egalitarian choice that test-wise students pick on ethics items without knowing AO 4.A.1's referral test.", "suggestion": "Consider making one distractor a defensible-sounding referral based on a real need (e.g., 'consult his physician before any treatment because of his HIV infection') so the item tests the 'needs another's skills' criterion."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The memory cue 'Pre: not this year' contradicts the model and the D rationale. Precontemplation conventionally means no intention to act within the next 6 months ('foreseeable future'), so someone intending to quit in 8 months would be precontemplation, but the cue would place that person in contemplation.", "suggestion": "Change the cue to 'Precontemplation: no plan within 6 months. Contemplation: within 6 months. Preparation: within 30 days. Action: changed less than 6 months ago.'"}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem says the ADA Code 'requires', but Code 2.E states an ethical obligation binding ADA members, not a legal duty. The explanation is fine, but students could read 'require' as legal.", "suggestion": "Write 'what does the ADA Code of Professional Conduct obligate the dentist to do?' or add 'ethically'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation reasons 'not TPO, therefore authorization required'. HPA-5's own condition warns against keying that every use beyond TPO needs authorization (164.510/164.512 permit many). The conclusion is right for a personal leave form, but the reasoning skips the step.", "suggestion": "Add a clause: 'and no other permitted disclosure (e.g., workers' compensation or one required by law) applies to a personal leave form, so...'"}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Convergence cue: each distractor is option B with exactly one element swapped (A swaps the extraction's risks/benefits for cost/time, C swaps the alternatives' risks/benefits for the dentist's preference, D drops 'no treatment'). B shares the most elements with every other option, so a test-wise student picks the 'centroid' list without knowing the informed-consent elements.", "suggestion": "Break the pattern so B is not the common core. For example, have one distractor differ from B in two elements, or give each distractor a different wrong element while also dropping a different correct one, so no single option is the overlap of the others."},
+    {"check": "citation", "severity": "low", "detail": "ICR-2's claim lists 'the diagnosis', but neither quoted source sentence mentions diagnosis, and all four options begin with it.", "suggestion": "Add a quote that names the diagnosis, or note that it is common to all options and not tested."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only option that names a clinical framework (four abilities). A, C and D are recognizably wrong to most students, so the item is easier than difficulty 2.", "suggestion": "Consider a stronger distractor, e.g., 'Whether a court has declared her legally competent' (it tests capacity versus competence, ICR-14), in place of A or C."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Declines the extraction and every alternative' is self-contradictory given R07's teaching that no treatment is itself an alternative: declining every alternative would include declining no treatment.", "suggestion": "Write 'declines the extraction and every other treatment offered'."}
+  ]}
+]

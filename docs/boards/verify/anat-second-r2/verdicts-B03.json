@@ -1,0 +1,115 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint ('looks different on my radiograph') is not something a 13-year-old would plausibly say on their own; difficulty 3 also looks high for this stem.",
+        "suggestion": "Use e.g. \"The dentist said my front tooth looks different on the X-ray.\" and consider difficulty 2."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem refers to 'throat-and-ear pain', but the box records only pain into the left ear on swallowing; throat pain is never stated.",
+        "suggestion": "Change the chief complaint to 'Stabbing pain in my left throat shoots into my ear when I swallow' or say 'the ear pain' in the stem."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and C are exact mirror images, which signals that one of the two is the key; A is implausible on its face (C fibers described as superficial with low thresholds).",
+        "suggestion": "Reword B or C so they are not word-for-word opposites, and make A a more credible alternative."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A complaint of a gritty sensation sits awkwardly with an anesthetic left cornea (absent afferent limb), which would not normally be felt as grit.",
+        "suggestion": "Change the chief complaint to something compatible with corneal numbness, e.g. 'My left eye has been red since I was hit, but it does not hurt.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "Thoracoscopic (VATS) drainage is now a common alternative to open thoracotomy for descending necrotizing mediastinitis, and the need depends on how low the infection extends; the explanation presents thoracotomy as the only usual chest approach.",
+        "suggestion": "Add 'extending below the carina' to the CT finding and note in the explanation that thoracoscopic drainage is an accepted alternative."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Under adult guidelines' is awkward wording, and A is the only option that gives treatment without delay.",
+        "suggestion": "Delete 'Under adult guidelines' (the patient is 32) or write 'According to current guidelines for adults'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The mylohyoid nerve arises from the inferior alveolar nerve, not directly from the posterior division; the why line does not say so. The explanation also opens with cross-sectional areas that do not help answer the question.",
+        "suggestion": "Write 'one motor branch, the nerve to mylohyoid (via the inferior alveolar nerve)' and trim the area figures."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Right pharyngeal touch: no sensation or gag bilaterally' can be read as bilateral sensory loss.",
+        "suggestion": "Write 'Right pharyngeal touch: not felt; no gag on either side'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the longest option and the only one that echoes 'pulp' from the stem; C and D are weak distractors.",
+        "suggestion": "Shorten B (e.g. 'Less enamel and dentin over higher pulp horns') and add 'pulp' to another option."
+      }
+    ]
+  }
+]

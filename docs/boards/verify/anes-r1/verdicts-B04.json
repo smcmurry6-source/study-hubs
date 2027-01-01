@@ -1,0 +1,116 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "History lists 'Allergy: codeine (nausea)'. Nausea is an expected side effect (an intolerance), not an allergy, so the box models a common charting error without saying so.",
+        "suggestion": "Write 'Intolerance: codeine (nausea)' or 'No known drug allergies; codeine causes nausea', or give a true allergic reaction (for example 'codeine (hives)')."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Key A answers itself: 'an anxious adult who does well with tell-show-do' is the only patient whose problem is already solved, so a student who knows nothing about the indications for pharmacologic anxiety control still picks A. The item cannot tell apart students who know the review's indications (cannot cooperate, unwilling, phobic) from those who do not.",
+        "suggestion": "Make the key turn on the indications themselves, for example A: 'A moderately anxious adult who has not yet been offered behavioral methods' set against D: 'An adult who refuses to try behavioral methods'. That tests the real distinction (unwilling = indication; untried = not yet indicated) instead of common sense."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why lines cite 'the review' without naming it, so a student cannot tell what source or how authoritative it is (a 2016 literature review, not a guideline).",
+        "suggestion": "Name it once, for example 'a 2016 literature review on dental anxiety and phobia (Appukuttan)', then 'the review'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The stem and key turn on what 'the prilocaine label lists', but the only printed quote naming G6PD deficiency is the AAPD guideline's (pp. 407-408). The Citanest label's own risk-factor sentence (G6PD deficiency, congenital or idiopathic methemoglobinemia, cardiac or pulmonary compromise, infants under 6 months, oxidizing agents) is in the claim but not quoted.",
+        "suggestion": "Add the Citanest Warnings and Precautions / Methemoglobinemia quote naming 'glucose-6-phosphate dehydrogenase deficiency' to LA-9's quotes."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The case shows prilocaine given to a patient with known G6PD deficiency (AAPD: relatively contraindicated) and the explanation never says that was a poor choice. LA-9 also lists IV methylene blue as treatment without the caveat that it can cause hemolysis and may not work in G6PD deficiency, which matters for exactly this patient if a later item or the notes reuse the case.",
+        "suggestion": "Add one sentence: 'With known G6PD deficiency, avoid prilocaine and benzocaine; if treatment is needed, methylene blue may be ineffective and can cause hemolysis in G6PD deficiency, so stop the drug, give oxygen and get emergency care.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Two cartridges of 4% prilocaine (about 144 mg) is a low dose for visible cyanosis in an adult, and no SpO2 is given, so the picture rests on skin color alone.",
+        "suggestion": "Consider adding 'SpO2 86%, unchanged on oxygen' (the classic pulse-oximetry clue) or a weight with a somewhat larger dose still within the label maximum."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Chief complaint 'but not while awake' suggests she wants to be unconscious, while the plan is moderate sedation, in which she stays conscious and responsive. It does not change the answer (the same ASA table applies) but it is an internal mismatch.",
+        "suggestion": "Use 'I want these broken teeth out, but I'm too nervous to sit through it.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box labels the food 'a light meal (dry toast)', doing the classification for the student and making D (fatty meal, 8 h) an easy eliminate.",
+        "suggestion": "Write 'two slices of dry toast at 6:00 am' and let the student classify it as a light meal."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says one oral dose within the MRD 'keeps sedation at the ADA's minimal level'. The MRD rule decides which guideline applies; it does not guarantee the patient stays minimally sedated (the level is defined by response, and the ADA says to stop if the patient goes deeper).",
+        "suggestion": "Reword to 'counts as minimal sedation under the ADA's dosing rule, as long as the patient keeps a normal response to verbal command'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Findings say the Modified Dental Anxiety Scale was completed but give no score. A dangling test result invites the question whether a high score would change the plan (toward sedation), and the explanation's use of it ('a validated anxiety questionnaire') adds nothing.",
+        "suggestion": "Give a score (for example 'MDAS 14 of 25') without keying a cutoff, or drop the line."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "As in R02, the why lines lean on 'the review' without naming it.",
+        "suggestion": "Name the 2016 dental-anxiety literature review once in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The stem, options' context, explanation, why lines and memory cue use only the brand name 'OraVerse'; house style requires generic drug names in stems and options. Students who know the drug as phentolamine mesylate (as the INBDE would name it) are disadvantaged.",
+        "suggestion": "Stem: '...a dentist considers phentolamine mesylate (OraVerse) for an adult's lingering lip numbness. Each of the following is supported by its FDA label EXCEPT one.' Use 'phentolamine' in the explanation, why lines and memory cue ('Phentolamine wakes the lip and tongue, not the tooth')."
+      }
+    ]
+  }
+]

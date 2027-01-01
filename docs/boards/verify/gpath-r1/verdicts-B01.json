@@ -1,0 +1,98 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The biopsy explicitly says 'arising from squamous epithelium.' Only D contains 'squamous,' so a student can match the word without distinguishing carcinoma from sarcoma or even interpreting the microscopic findings.",
+        "suggestion": "Describe malignant nests continuous with the stratified surface lining and extending into the underlying connective tissue. Keep the keratin and intercellular bridges for R03. Remove 'squamous' from the box and explain the inferred lineage in the rationale."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B is best, but the extent of resemblance and keratinization is unspecified. Moderately differentiated tumors can retain some of both features. Invasion itself gives no support to C.",
+        "suggestion": "Say that most tumor cells closely resemble mature surface cells and that keratin formation is abundant, or ask which degree of differentiation the findings most strongly favor."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem already identifies the deposit as regional and nodal. Selecting N in B requires a direct mapping to the TNM definition, making cognitive level 3 unusually high.",
+        "suggestion": "Use cognitive level 2 for this application of a definition. Consider the diagnosis phase for a staging question that asks for no treatment decision."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The phrase 'Despite the platelet count' draws attention to a three-against-one option pattern. A, C and D all name platelets, and B is the only alternative without them. This cues B even though a normal count is compatible with impaired platelet function.",
+        "suggestion": "Ask which mechanism explains warfarin's contribution to the bleeding. Replace D with a second nonplatelet mechanism such as 'By accelerating breakdown of the fibrin clot.' Explain why reduced production of functional factors differs from increased fibrinolysis and cite a fact for that distinction."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Selecting B requires only recall of warfarin's mechanism. Neither the INR trend nor the clinical findings are needed for the answer, so level 3 and difficulty 3 overstate the task.",
+        "suggestion": "Use a lower cognitive level and difficulty, or require students to interpret the INR trend and normal count together."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem gives the definition of angiogenesis and asks students to name it. B can be selected without interpreting the case or the timing of repair.",
+        "suggestion": "Consider cognitive level 1 and difficulty 1 for direct terminology recall."
+      }
+    ]
+  }
+]

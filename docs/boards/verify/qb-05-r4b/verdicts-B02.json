@@ -1,0 +1,101 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The masseter appears in three of the four options, so a test-wise student can drop B without reading the findings.",
+        "suggestion": "Optional: replace A or D with 'Temporalis and jaw joint'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option A (chew the same gum on the other side) is weak and few students will choose it.",
+        "suggestion": "Optional: replace it with a more tempting irreversible or premature step, such as a permanent occlusal reconstruction or joint surgery referral."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The cited AAPD list comes from its space maintenance section, while the stem says 'space management' for a site that has already lost space.",
+        "suggestion": "Use 'when planning space maintenance' in the stem."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'With no shortage elsewhere' could be read as spare room elsewhere in the arch that might offset the 2 mm.",
+        "suggestion": "'The rest of the arch has just enough space.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "R08's stem ('After the lost space is regained, a band-and-loop space maintainer is cemented') states this item's keyed plan. It comes later, so it matters only if students can go back and change an answer.",
+        "suggestion": "Keep R06 before R08 and, if the set allows going back, lock earlier answers."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box never says which tooth in front of the space the loop rests on (primary first molar or first premolar), and R07 was considering a lingual arch, so the change to a band and loop is unexplained.",
+        "suggestion": "Add to the stem that the loop rests against a sound, erupted tooth in front of the space."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only option with a check and a condition ('if sound'), which marks it as the careful answer.",
+        "suggestion": "Optional: add a similar clinical step to another option, such as 'Leave it in place, and recheck the band in 3 months'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The skull base reason for avoiding a nasal tube is standard teaching without a quoted source. The explanation labels it that way, and the midface reason is directly quoted, so the key is supported.",
+        "suggestion": "No change needed, or add a source for the skull base point."
+      }
+    ]
+  }
+]

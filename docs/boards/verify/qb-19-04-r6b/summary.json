@@ -1,0 +1,43 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says of the styloid process and the stylohyoid ligament, \"The two can calcify into one long band.\" The styloid process is already bone, so it is elongated, not calcified. Only the ligament calcifies or ossifies. The cited image fact (RXI-26) and its source caption call the finding an elongated styloid process, but the explanation never uses that name, so a student who knows it by that name may not connect it to option C.",
+          "suggestion": "Reword to: \"The process can be longer than usual, and the ligament below it can calcify, so the two show as one long band. It is also called an elongated styloid process.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C (\"follows the line from the skull base to the hyoid bone\") and the memory cue (\"Long band from the skull base\") describe two ends that can't be seen here. The first neck bone hides the upper end, and the hyoid bone is not in the crop. The explanation says the upper part is hidden, but the why line and the cue read as if the whole course is visible.",
+          "suggestion": "In the why line for C, say: \"The part you can see lies on the line from the skull base to the hyoid bone, which is below this picture.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for D says the pale streaks at the lower left edge \"are inside a neck bone.\" On the enlarged image this holds: they sit well behind the faint front edge of the vertebra below C2. But no cited fact supports it, and the streaks are at about the level where the item says carotid plaque appears. In the why line for A, \"usually a round or oval lump\" is also not in the cited records (RXD-20 gives the position of submandibular stones, not their shape). It is correct standard teaching.",
+          "suggestion": "Give the visible reason: \"The pale streaks at the lower left edge lie behind the front edge of a neck bone, so they are part of the bone, not beside it.\" Add a source for the shape of salivary stones, or mark it as standard teaching in the fact record."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

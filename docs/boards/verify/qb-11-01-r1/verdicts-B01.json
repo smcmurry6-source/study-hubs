@@ -1,0 +1,158 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B and D: at 58 he is past the licensed age range for the nasal spray flu vaccine (2 through 49 years), so both options are wrong for a second reason the why lines don't mention. A student can drop them on age alone, without using the live-vaccine point.",
+        "suggestion": "Make him 49 or younger, e.g. 'A 44-year-old man'. The key does not change."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C is tempting because students fear the wife could pass the live vaccine virus to him. The explanation calls C tempting but never answers that fear; it gives only the benefit of vaccinating her.",
+        "suggestion": "Add a sentence to the explanation or to C's why line, with a supporting source: people who get MMR are not known to pass the vaccine measles virus to the people they live with."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B's why line says he still needs wound cleaning and an antibiotic. That is correct care, but none of the printed quotes (TTN-1, BCT-7, VAX-6) supports it.",
+        "suggestion": "Add the wound care and antibiotic quote from CDC's Clinical Care of Tetanus page to TTN-1, or shorten the line to 'It acts on the toxin, not the bacteria.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The question is reversed and applied to two products at once: 'Used alone, when would each one protect the assistant least?' The lowercase 'least' at the very end is easy to miss, and a student who knows the content but reads it as 'most' picks A, the exact mirror of the key. The item then tests reading, not passive versus active immunity. A negative also has to be in capitals under the style rules.",
+        "suggestion": "Ask it in the positive: 'Used alone, when would each one protect the assistant best?' and key A (HBIG: this week. Vaccine series: next year), then rewrite the why lines to match. If the reversed form stays, capitalize LEAST."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The feedback answers the opposite question. C's why line says 'Correct. HBIG covers the first weeks, and the vaccine covers the years after', which is when each protects MOST, while option C reads 'HBIG: next year. Vaccine: this week'. A's why line ('This is backward. HBIG works now and fades...') describes the very pairing printed in A. A student checking the answer would think the key is wrong.",
+        "suggestion": "Turning the stem positive fixes this. Otherwise write C as 'Correct. HBIG is gone by next year, and the vaccine has not had time to work this week', and say in A that those are the times each protects MOST."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Protect' does not say against what. Hepatitis B vaccine started promptly gives some protection against this same exposure even without HBIG, so 'this week' is weakest only in terms of antibody present. The key still holds.",
+        "suggestion": "Say 'When would the assistant have the most antibody from each one used alone?' or 'protect against a new exposure', and state that the series is completed."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A opens with 'Neither', but the stem never names two things, so the word has nothing to refer to until B is read.",
+        "suggestion": "Write A as 'Nothing, until 10 years after the latest shot', or name vaccine and immune globulin in the stem."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line says immune globulin is for people without a finished series, which leaves out the HIV or severe immune deficiency group that the explanation and VAX-2 include.",
+        "suggestion": "'...is for people without that base, or with HIV or severe immune deficiency.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation says 'CDC wants more than 95% of a community vaccinated'. The printed quote says most people are protected once coverage is above 95%; it does not state a goal.",
+        "suggestion": "'CDC says most people are protected once more than 95% of a community is vaccinated.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D says 'everyone around her has had their MMR doses', but some contacts may be too young or unable to have MMR.",
+        "suggestion": "'Make sure everyone around her who can have MMR is up to date.' Check the option lengths afterward."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option joined by 'and'; B, C and D all use 'but'. That sets the key apart a little and hints that both halves are reasons.",
+        "suggestion": "Use the same neutral link in every option, e.g. a semicolon or 'and'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The phase tag is dx, but the question asks who counts as exposed after airborne spread, which is infection control. The diagnosis is only a step toward it.",
+        "suggestion": "Consider phase prev."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says measles spreads from 4 days before the rash but does not say why this boy is inside that window when no rash has appeared.",
+        "suggestion": "Add that Koplik spots usually show up a day or two before the rash, so he is already contagious (add a source for the timing)."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem uses only the brand name Shingrix, against the generic-name rule. Adding 'recombinant' would hint at the key, so there is a reason for it.",
+        "suggestion": "Leave the stem if that was deliberate, and give the generic name (recombinant zoster vaccine) in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation says Minnesota lets trained dentists give 'only the flu vaccine'. The printed quotes show flu vaccine is allowed and set the age limit, but none says other vaccines are excluded. The location rule itself is quoted only from a teledentistry policy.",
+        "suggestion": "Write 'Minnesota, for one, lets trained dentists give flu vaccine to patients 16 and older', or add a quote that supports 'only'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation says flu 'can be severe in pregnancy'. That is true, but no printed quote under VAX-3 supports it.",
+        "suggestion": "Add a CDC quote on flu risk in pregnancy to VAX-3, or drop the clause."
+      }
+    ]
+  }
+]

@@ -1,0 +1,114 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable by common sense, without knowing that stain raises laser readings. The stem asks what to do about 'the high laser readings' and D is the only choice that deals with the reading at all ('measure it again'). It is also the mildest step and names the obvious culprit in the box (brown surface stain). The box rules out the rest by itself: closed, hard edges, a clear bitewing and no new decay in 3 years leave no reason to replace (A), seal (B) or take another image (C).",
+    "suggestion": "Make the wrong choices compete as ways to handle the reading. For example, replace C with 'Recalibrate the laser, then measure the filling again' (wrong because the enamel reads low, so the device isn't reading high everywhere) and replace B with 'Treat the edge reading as decay and ignore the center one'. Rewrite those two why lines. Don't add a 'record it and recheck later' choice: with these findings it would be defensible."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'By chance' appears only in A and B, so C and D drop out on wording. The stem's 'help patients' then points to the only result a patient would notice, teeth lost.",
+    "suggestion": "Give a third choice the same design with a lower-step result, for example change D to 'Assign patients to scans or periapicals by chance and compare how often the dentist changes the plan', or give C the same parallel form, so the outcome measured has to be judged each time."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C and D both keep relying on software whose label the stem has just limited to permanent teeth, so the real choice is only A or B. The item still needs the student to know that tooth S is a primary molar, which keeps it from being a giveaway.",
+    "suggestion": "Optional: replace D with a closer choice, such as 'Trust the missing mark only if the shadow stays in enamel, and examine the tooth'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Tagged CC39 with phase dx, while R08 (also caries software) is CC39 with phase prof. The same content area sits in two sections.",
+    "suggestion": "Check which section CC39 belongs to and use it for both, or give this item a diagnosis content area if it is meant to count as dx."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem doesn't say where to look. At 300 px the band is visible but gray, and the dark slanting line across the ramus and the bright neck bones catch the eye first. The key and the explanation do match the image: a long narrow band comes out from behind the upper neck bones, runs behind the ramus and ends at the jaw angle.",
+    "suggestion": "Optional: say 'A long structure in the soft tissue has calcified' only if students miss it; otherwise crop the picture tighter around the ramus and neck bones so the band is larger on a phone."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Even a smaller saving per image would leave patients ahead' is true only when each image saves more than about 21% (19/24 = 0.79). As written it sounds true of any saving.",
+    "suggestion": "Give the number: 'Even if each image gave half the old dose, the series would give about 63% of it.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem can be solved by logic alone. It says the added fillings are nearly all for enamel lesions with unbroken surfaces, which names the fault. A repeats that fault (still fillings). C is ruled out by the stem's own last sentence, since an outside review already confirmed the lesions. D throws away finds the stem has just called real. B is the only choice left that stops the fillings and keeps the finds, so a student needn't know how an unbroken enamel lesion is managed.",
+    "suggestion": "Use wrong choices that a student who doesn't know the management would pick. For example, replace A with 'Fill these lesions only in patients at high risk of decay' (wrong: high risk calls for more prevention, not a filling in an unbroken surface) and replace C with 'Take new bitewings in 6 months and fill the lesions that still show' (wrong: an arrested lesion can still show; fill for progression or a broken surface). Rewrite their why lines and add a cited fact for each."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C is refuted by the stem (the crown is whole in the mouth, and the root end hasn't changed), and it is the only choice that carries a 'because' clause, so it stands out and few will pick it.",
+    "suggestion": "Drop the reason or use a more tempting shortcut, such as 'Use 20 mm, the average of the two images', with a why line that says averaging a distorted image with a true one gives a wrong length."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "CC10 looks off. As I recall the INBDE list (it isn't printed in the batch), CC10 is about selecting diagnostic tools. This item is about explaining radiation risk to a patient.",
+    "suggestion": "Check the list and consider the content area for discussing risks and options with patients."
+   }
+  ]
+ }
+]

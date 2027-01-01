@@ -1,0 +1,30 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The explanation and memory cue ('Check all five pain-history items') present a patient-web-page list as a complete pain history. Onset, quality and intensity are also standard items, and none is in the record.", "suggestion": "Say other pain conditions are the best remaining question among these four, and drop the claim that there are only five items."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "C, 'can usually stop after a few months of alignment', is muddled.", "suggestion": "'Retainer wear can usually stop a few months after the braces come off.'"}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "C (does the ache get in the way of your day) is defensible as core: pain-related interference is part of standard pain assessment and of DC/TMD Axis II. Why C teaches that it is not core.", "suggestion": "Replace C with a clearly non-core question (e.g., family history of jaw surgery or favorite sleep position), and remove the claim that daily impact is not core."},
+    {"check": "giveaway", "severity": "low", "detail": "R01's explanation lists the same five history items, including spread, so seeing R01 first answers this.", "suggestion": "Keep only one of the two pain-history items."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Why C says strengthening is not a listed initial measure, but the cited source lists 'exercises to gently stretch and strengthen the jaw muscles'.", "suggestion": "Say that gentle exercises are listed, but loading against resistance would add to an overuse pattern."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The AAO age-seven advice is cited to a patient-education web article rather than to the AAO itself.", "suggestion": "Cite the AAO's own page."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "No time frame is given. Long-term studies of untreated patients show lower incisor crowding tending to increase through adolescence and adulthood, so B is defensible as written, and counseling a mother that it often lessens 'with time' can mislead.", "suggestion": "Ask what often happens 'over the next few years of the mixed dentition', and note in the explanation that late lower incisor crowding commonly increases."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A concerns tooth 10 although the stem asks about tooth 11, so it is easy to discard.", "suggestion": "Replace A with a step aimed at tooth 11, such as observing until tooth H exfoliates."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Key B is the only cautiously hedged statement ('may still be needed'); A, C and D assert 'likely', 'usually' and 'usually', so B can be picked by test-taking habit.", "suggestion": "Give all four the same strength of wording, e.g. each beginning 'Surgery may...'."},
+    {"check": "tags", "severity": "low", "detail": "Difficulty 3 overstates the item.", "suggestion": "Retag as difficulty 2."}
+  ]}
+]

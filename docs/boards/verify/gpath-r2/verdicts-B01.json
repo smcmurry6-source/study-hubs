@@ -1,0 +1,101 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B combines the most frequent first term (increased blood flow in B and C) with the most frequent second term (nerve sensitization in A and B). D reverses both terms and leaves B as the only choice supported by this pattern.",
+        "suggestion": "Replace D with “Greater vascular permeability and greater vascular permeability” phrased as “Greater vascular permeability for both findings.” Use the same two-by-two layout for all options, ideally with separate redness and pain columns. Explain why leakage best accounts for swelling."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The explanation for A treats a prosthetic mandibular bridge as a possible clue to a bone malignancy. The location of the prosthesis has no diagnostic bearing on the tissue of origin.",
+        "suggestion": "Explain directly that a primary bone sarcoma originates in bone, whereas this malignancy arises in the surface lining."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D is the best interpretation, but the box does not say how extensively the tumor resembles normal epithelium. Focal keratinization and bridges can also occur in moderately differentiated tumors.",
+        "suggestion": "Ask which interpretation the findings “most strongly favor,” as the explanation already does, or describe close resemblance and abundant keratin throughout most of the sampled tumor."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem already identifies the node as regional. Choosing D requires a direct match to the definition of N, with little evidence of level 3 reasoning.",
+        "suggestion": "Use cognitive level 2, or add separate primary and distant findings and ask students to classify all three."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A says “DNA damage distinguishes necrosis from apoptosis,” while the explanation specifically rejects inferring necrosis from the mere presence of DNA damage. The unqualified wording could include the pattern of DNA fragmentation, which can help differentiate the processes.",
+        "suggestion": "Write A as “The observed DNA damage establishes necrosis as the mode of death.” This tests the inference from the observations provided."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "GPJ-2 links free radicals separately to DNA injury and apoptosis. GPJ-3 and GPJ-4 compare inflammation. None directly establishes that the presence of DNA injury fails to discriminate the two modes of death, the decisive claim in A.",
+        "suggestion": "Add a pathology source documenting DNA damage in both modes of death, or make A directly contradict GPJ-2 by saying that oxidative stress rules out apoptosis."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "If answers are shown as students progress, R08 explicitly teaches that the higher INR means clotting takes longer. The box itself excludes A and B by giving a normal platelet count. That leaves C as the only delayed-formation answer, substantially reducing the intended reasoning.",
+        "suggestion": "Defer R08 feedback until the case is submitted or replace R09 with a question about which coagulation factor changes explain the trend."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The GHE-4 quotation calls factor II thrombin. Factor II is prothrombin and its activated form IIa is thrombin. The keyed answer and explanation are sound and do not need this erroneous source wording.",
+        "suggestion": "Omit GHE-4 from this item. GHE-2 supports the fibrin endpoint, and GHE-11 supports the warfarin mechanism."
+      }
+    ]
+  }
+]

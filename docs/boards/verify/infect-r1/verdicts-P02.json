@@ -1,0 +1,30 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A and D are identical except monthly vs weekly, so the item reduces to one fact (spore-test frequency); B and C are easy to rule out for anyone who knows chemical indicators go in every pack.","suggestion":"Optional: make one distractor 'Mechanical and chemical every load; a spore test every 2 weeks' so the frequency is tested against a closer figure."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Option A and D say 'the lines', while the CDC text covers all incoming lines (faucets, waterlines and dental equipment). Readable, but slightly vague.","suggestion":"Write 'Flush faucets and dental waterlines as the utility directs, then disinfect the dental waterlines'."}
+]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"B is the only range and the only moderate interval; A (2 weeks) and D (5 years) are easy to eliminate.","suggestion":"Optional: use '3 to 4 months after the third dose' for A so that two plausible windows compete."}
+]},
+{"id":"R05","verdict":"fix","issues":[
+ {"check":"distractor","severity":"medium","detail":"Option C ('Arranging a confidential medical evaluation within the next 7 days') can be defended as true: an evaluation made available immediately is also arranged 'within the next 7 days'. The why line rests on reading 'within 7 days' as 'a week-long wait', which the wording does not say. A careful student could pick C or D.","suggestion":"Make the delay explicit, e.g. 'Scheduling a confidential medical evaluation for next week' or 'Offering a confidential evaluation once 7 days have passed'."},
+ {"check":"giveaway","severity":"low","detail":"D is the only option with a hedge that matches the regulation's wording ('with consent'), which reads as the most carefully qualified choice.","suggestion":"Give one distractor a comparable qualifier (e.g. A '...with her written consent first')."}
+]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem asks which monitor 'tests directly whether the cycle killed microorganisms'; that is close to the textbook definition of a biological indicator, so the item is pure recall (difficulty 1 is accurate).","suggestion":"Optional: raise the level by asking which result would prove a failed cycle despite correct readings and indicator color change."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation calls C the 'tempting wrong answer' for students who remember 'calendar days', but C already says '10 working days', which is correct. So the trap described does not exist in the option as written.","suggestion":"Rewrite that sentence: 'The tempting wrong answer is B, because some assume a refusal needs no paperwork; the standard requires the signed declination.' Or change C to the ADA wording ('within ten days') and explain that it is still the required offer."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"Option A ('Purging training records older than one year') is implausible; few students would pick it.","suggestion":"Replace it with 'Updating each employee's medical record summary' or 'Reviewing the sharps injury log with OSHA', which are not yearly duties under the standard."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"Phase 'dx' does not fit a waterline-quality standard (prevention), and cognitive level 2 is high for a source-recall item.","suggestion":"Tag phase 'prev' and cognitive level 1."},
+ {"check":"citation","severity":"low","detail":"The CDC 2003 discussion credits the limit to 'EPA and APHA/AWWA'; the item and the why lines name only the EPA. That does not make the key wrong, since none of the options is APHA/AWWA.","suggestion":"Optional: mention APHA/AWWA in the explanation for completeness."}
+]}
+]

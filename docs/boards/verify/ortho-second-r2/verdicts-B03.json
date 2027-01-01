@@ -1,0 +1,72 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A ('Investigate the position of tooth 11 further') is the only cautious, non-committal option: B and D act on an unproven problem and C is plain delay. It can be picked without knowing anything about canines, and it does not say how to investigate.", "suggestion": "Name the step ('Obtain 3D or second-angle radiographs to localize tooth 11 and arrange orthodontic assessment') and replace D with another specific, believable action such as 'Extract tooth H and recheck in a year without further imaging'."},
+      {"check": "style", "severity": "low", "detail": "The chief complaint speaks of 'Her' tooth but does not say who is talking.", "suggestion": "Add '(mother)' or put it in the patient's own words."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "The two 'Not yet' options fall to the premise that damage can be silent, and 'rule it out' is an absolute that marks D.", "suggestion": "Reword D to 'a panoramic radiograph is enough to check for it'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "C's 'after a few months of alignment' can be read as a few months of treatment rather than a few months after the braces come off.", "suggestion": "Write 'Retainer wear can usually stop a few months after the braces come off'."},
+      {"check": "tags", "severity": "low", "detail": "C is obviously false to any student, so difficulty 2 is high.", "suggestion": "Tag difficulty 1."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "'Brief swallowing contact' in the box and 'Tongue contact on swallowing' in C do not say what the tongue touches.", "suggestion": "Write 'tongue briefly presses between the incisors when swallowing'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "citation", "severity": "medium", "detail": "The stem asks what best reflects 'AAPD guidance', but every supporting record (no treatment for a painless click, bite not a proven cause, limited splint evidence) comes from the general TMD page, not from AAPD. Nothing shown says AAPD holds this view on occlusion.", "suggestion": "Ask which statement 'best reflects current evidence', or cite the NIDCR guidance by name."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "B is the only hedged, two-sided statement ('often lessens ... though in some children it increases'). A, C and D each make one flat claim, and D does not really answer what to expect, so B can be picked on form alone.", "suggestion": "Give the distractors the same shape, for example 'It often worsens with time, though in some children it eases', and replace D with a believable forecast."},
+      {"check": "ambiguity", "severity": "low", "detail": "No time span is given. Crowding that eases in the mixed dentition can still increase in late adolescence, so 'lessens with time' is open-ended.", "suggestion": "Add 'over the mixed dentition years' to the stem."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "'Usually enough' marks A as the false statement, and R02's wrong option about a panoramic radiograph ruling damage out teaches the same point.", "suggestion": "Reword A as 'A panoramic radiograph shows early condylar change as well as cone-beam CT does'."},
+      {"check": "style", "severity": "low", "detail": "The box says 'Normal dental exam' beside a history of a chipped tooth 8.", "suggestion": "Write 'Tooth 8 restored; otherwise normal dental exam'."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "B and C both make him wait until age seven, so they fall together, and D (full fixed appliances in a 5-year-old with only primary teeth) is not believable. A is left without needing the guidance.", "suggestion": "Make the other distractors plausible and different, for example 'Recheck yearly until the first molars erupt, then refer' and 'Reassure, because shifts in the primary dentition usually correct themselves'."}
+    ]
+  }
+]

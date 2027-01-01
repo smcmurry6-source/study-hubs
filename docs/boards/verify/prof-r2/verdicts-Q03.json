@@ -1,0 +1,26 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem implies but never states that the insurer is not told the copayment is waived; the whole key (deception) rests on that nondisclosure.", "suggestion": "Add 'without telling the insurer' after 'does not collect the patient's 20% copayment'."},
+    {"check": "giveaway", "severity": "low", "detail": "A ('collecting less than the usual fee') and B ('a discount the plan does not cover') are near-synonyms for 'the waiver itself is the problem', so a student can drop both as a pair.", "suggestion": "Replace B with a different plausible error, e.g. 'Failing to obtain the patient's written consent to the waiver' or 'Violating the patient's confidentiality by billing the insurer'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem's 'no earlier sign or radiograph could have shown it' points straight at the discovery rule, and D (causation element) is plainly not a timing rule, so the item is easy to answer by elimination.", "suggestion": "Replace D with a timing-related distractor, e.g. 'The continuous-treatment rule' or 'The statute of repose', and keep the why line tied to RM-6."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "C's why line and the explanation teach that HIPAA's 6 years does not cover the clinical chart; HPA-20 marks that as an inference (partial) and REC-4 says items must not key on it. The key (A) rests on REC-4 alone, so this is a rationale-support gap, not a key error (the point is correct in practice).", "suggestion": "Phrase C's why line on the sourced part only: 'HIPAA's 6 years is quoted for the documentation its Privacy Rule requires (notices, acknowledgments); AAPD ties child-record retention to the jurisdiction.' Or cite the HHS FAQ once it can be verified."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'What actually constitutes' signals that the obvious document answer (the signed form) is wrong, and D is implausible for anyone who knows the word 'consent'.", "suggestion": "Drop 'actually'; replace D with a more plausible distractor, e.g. 'A verbal agreement to treatment obtained after the procedure is explained to the assistant' or 'A signed form witnessed by a staff member'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation says the review 'sets none' as a cutoff, but a score of 19 or more on the MDAS is widely used in the literature to flag high anxiety/phobia; a student who knows that may doubt D. D is still wrong (no score requires sedation).", "suggestion": "In D's why line, add: 'A high score (often 19 or more) flags high anxiety, but no score by itself requires sedation.' Do not key the number."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "C says the mother 'never booked' after the pediatrician's explanation, yet the box shows the mother has brought the child to this dental visit today. The key contradicts the case: she did eventually seek care, so 'willful failure to seek care' is muddied.", "suggestion": "Reword C to fit the visit, e.g. 'A covered mother who waited 8 months to book, after her pediatrician explained the decay, the treatment and where to get it, until the swelling appeared.' Or reword the stem to 'which added fact would meet the AAPD definition' of neglect for the delay before this visit."},
+    {"check": "ambiguity", "severity": "low", "detail": "'Would make this situation dental neglect' overstates what a dentist decides; AAPD/AAP frame it as meeting the definition and prompting a report when neglect is suspected. C also does not exclude other barriers (transportation) that AAPD says must be distinguished.", "suggestion": "Use 'would meet the AAPD definition of dental neglect' and add 'with no transportation or cost barrier' to C."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "Every option repeats 'Urgent care is needed; ... no surrogate is available'; the shared parts belong in the stem so the options test only the patient's capacity.", "suggestion": "Stem: 'Urgent care is needed and no surrogate is available. Under AMA Opinion 2.1.1, treatment may begin without prior informed consent in each of the following patients EXCEPT one...'; options: just the patient's state."}
+  ]}
+]

@@ -1,0 +1,25 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The explanation says the smoking effect 'truly differs' (1.5 vs 4.0), but the stem gives no confidence intervals or heterogeneity test, so a reader could argue the difference might be chance and a pooled estimate (A) is acceptable. Effect modification is also scale-dependent (ratio vs difference), which the item leaves unstated.", "suggestion": "Add to the stem 'the difference between strata is statistically significant (test for heterogeneity P < 0.01)' or give nonoverlapping CIs for each stratum."},
+    {"check": "style", "severity": "low", "detail": "The stem asks how to 'report diabetes's role', but A to C describe how to report the smoking risk ratio, not diabetes's role.", "suggestion": "Reword: 'How should the investigators report the smoking-periodontitis association?'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Numbers check out: survival from diagnosis 66 - 60 = 6 years screened vs 66 - 63 = 3 years unscreened; the 3-year gain equals the 3-year lead time. No disagreement.", "suggestion": "None needed."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "copy", "severity": "low", "detail": "Coffee confounded by smoking is the stock textbook example (the cited source's own example), transplanted to attachment loss; recognizable to students who have seen the classic prep question.", "suggestion": "Optionally swap the exposure (e.g. alcohol or energy drinks) to test the concept rather than recall of the classic pairing."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B (recall bias) and C (interviewer bias) are weak for a registry mortality study, and D is ruled out word for word by 'No technician is lost to follow-up', leaving A with little competition.", "suggestion": "Replace one weak distractor with a more plausible design-related bias (e.g. misclassification of exposure, or confounding by smoking) so the item tests recognition of the worker-versus-population comparison."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'is told its plaque will be scored at every monthly visit' strongly cues the Hawthorne effect, and A (healthy worker effect) and D (recall bias) are implausible in a trial measuring plaque by examiners. Regression to the mean, the real competing explanation for control-group improvement, is neither offered nor excluded.", "suggestion": "Replace A or D with 'Regression to the mean' and add to the stem that participants were not selected for high baseline plaque, so the item discriminates."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": []},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Cognitive level 3 is generous: the stem states outright that the worry is unidentified factors, making this a recall of 'only randomization handles unknown confounders'.", "suggestion": "Tag cognitive level 2."}
+  ]}
+]

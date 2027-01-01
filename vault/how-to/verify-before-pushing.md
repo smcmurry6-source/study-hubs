@@ -22,7 +22,8 @@ Since 2026-11-04 it also runs `node tools/release/secrets.js` (no keys, course m
 data files, and since 2026-11-22 no narration or Timmy Time recording: [no-narration-in-the-repo](../rules/no-narration-in-the-repo.md)), `node tools/release/rls.js` (database permissions on a throwaway copy of `supabase/schema.sql`; needs
 PostgreSQL's server binaries), `node tools/release/admin-ops.js` (the admin page's database functions on the same kind of
 throwaway copy: who's studying now, archive overrides, newest-first check-ins), `node tools/release/retention.js` (the
-nightly retention job's deletes on the same kind of copy: the hourly totals, device linking and the recap survive them), `node tools/release/xp.js`
+nightly retention job's deletes on the same kind of copy: the hourly totals, device linking and the recap survive them), `node tools/release/game.js`
+(Deep Pocket's server, since 2026-12-23), `node tools/release/backup.js` (the database backup, saved and restored on made-up rows, since 2027-01-01), `node tools/release/xp.js`
 (the game layer's server, [game-server](../reference/game-server.md): XP, a replayed call, a double tap, a linked device, the
 shop and the idea board; all four database suites apply `supabase/pending-migrations.txt` on top of the schema), `node tools/ci/archive.js` (the hub archive
 rules against the old date logic), `node tools/ci/size.js` (the published site against GitHub Pages' 1 GB limit: warns
@@ -34,7 +35,8 @@ try, still agrees with its key, and Ask Timmy's copy renumbers it the same way) 
 `node tools/ci/cases.js` (every drawn Patient Box case, in an engine hub's `core.json` or an old hub's page, has realistic numbers that agree with its key,
 [how-to](draw-a-patient-box-case.md)) and, since 2026-11-30, `node tools/ci/card.js` (the question card's `refs` chips,
 `fixed`, `pin`, NOT/LEAST and `cue` on a made-up hub served from memory, and the answer keys unchanged by them; needs
-Playwright, under a minute; `--shots <dir>` saves pictures of it), and
+Playwright, under a minute; `--shots <dir>` saves pictures of it), and, for the boards hub since 2026-12-31, `node tools/boards/exam-forms.mjs` (practice exams
+drawn from recorded seeds) and `node tools/ci/boards-paths.js` (the hub on its whole bank, with a bank that changes; needs Playwright, under a minute), and
 a second workflow, "Release tests", runs accessibility, performance and the device matrix when a PR changes shared code
 (the dashboard, `widget/`, the service worker, the admin page, the database...) or has the `full-tests` label (since
 2026-11-06: hub content and notes skip it; the label is only for when someone wants them anyway, and no change needs it
@@ -84,7 +86,8 @@ change would). Run them locally before pushing; the smoke test needs Playwright
   `release.yml`'s Playwright image for Firefox and WebKit), check the a11y and perf
   results against their baselines, and go back to `ubuntu-latest`.
 - If CI's runner can't reach Ubuntu's package mirror, both workflows install the test browsers without their system
-  packages and say so in a warning on the run's page (2026-11-11). A "Check hubs" that still fails at "Install headless
+  packages and say so in a warning on the run's page (2026-11-11). "Check hubs" does the same
+  when the mirror takes over three minutes (2026-12-31). A "Check hubs" that still fails at "Install headless
   Chromium" is the browser download itself: re-run it once, then say so in the PR.
 - The smoke test runs once on the finished code (on every hub when shared files changed); the release suites are CI's.
   After that, and after bringing `main` in, CI is the check ([long-tests-once](../rules/long-tests-once.md)).

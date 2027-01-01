@@ -1,0 +1,38 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem's 'heavy incisal biting forces' is echoed only in option A's 'weakening it under load'; B and C are about polish and wear, not load, so a test-savvy student can match stem to key without knowing filler loading.","suggestion":"Give one distractor a load-related claim, e.g. 'Its high filler loading makes it brittle, so the incisal edge chips under load'."},
+ {"check":"distractor","severity":"low","detail":"Option B ('particles too coarse') clashes with the name 'microfill', so it is easy to rule out on vocabulary alone.","suggestion":"Swap in something more plausible, e.g. 'It shrinks more than a hybrid, so the incisal margins open'. That claim is also true-ish (a lower filler load means more shrinkage), so check that its why line holds."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The absolute words are only in distractors: C 'refills fully for its whole life', D 'constant ... one steady rate'.","suggestion":"Soften C to 'A reservoir that fluoride toothpaste keeps recharging at its original level' so the absolutes don't flag it."},
+ {"check":"ambiguity","severity":"low","detail":"The 'high caries risk' context plays no part in the reasoning.","suggestion":"Leave it as context, or drop it to shorten the stem."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"This is pure recall of a definition (count the bottles), so cognitive level 1 fits better than 2.","suggestion":"Set cognitive level 1."},
+ {"check":"rationale","severity":"low","detail":"D's why line only describes one-step self-etch degradation. It never says why D isn't the answer: it has no separate etch-and-rinse step and is one step, not three.","suggestion":"Start D's why with 'A single unrinsed step is a one-step self-etch adhesive, not etch-and-rinse; ...'."}
+]},
+{"id":"R04","verdict":"pass","issues":[]},
+{"id":"R05","verdict":"fix","issues":[
+ {"check":"key","severity":"medium","detail":"The stem asks which option does NOT 'lower a patient's exposure to BPA from a resin sealant'. Withholding the sealant (B) removes that exposure entirely, so read literally the keyed EXCEPTION does lower exposure and the logic fails. The intended point is that it is not an ADA-recommended step.","suggestion":"Reword the stem: 'Each of the following is a step the ADA recommends to reduce a patient's BPA exposure during sealant placement EXCEPT one. Which is the EXCEPTION?'"},
+ {"check":"giveaway","severity":"medium","detail":"B is the only option that isn't a placement technique (it is a policy of not treating), so a student can pick it as the odd one out without knowing the ADA list.","suggestion":"Make the key a technique too, e.g. 'Leaving the oxygen-inhibited surface layer intact so the sealant bonds to the next layer', or 'Placing the sealant with a slow-speed handpiece pre-rinse of hydrogen peroxide'. Rewrite the why lines to match."},
+ {"check":"ambiguity","severity":"low","detail":"'because of their BPA content' implies BPA is an ingredient; CMP-14 says it is not (sealants hold BPA-derived monomers and trace residual BPA).","suggestion":"If B stays, say 'because of their BPA-derived monomers'."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Option A, 'Cure the one increment ...', assumes a single increment that the stem never sets up, so it reads awkwardly.","suggestion":"'Cure each increment at the light's highest irradiance setting'."},
+ {"check":"copy","severity":"low","detail":"'broadly recommended' in the stem is lifted from the source sentence ('this technique has been broadly recommended').","suggestion":"Paraphrase: 'Which technique is widely advised to reduce ...'."}
+]},
+{"id":"R07","verdict":"fix","issues":[
+ {"check":"style","severity":"medium","detail":"The item has only three options; the format requires four single-best-answer options.","suggestion":"Add a fourth distractor that is clearly wrong, e.g. 'Apply it in self-etch mode, then add a second coat to the enamel only' or 'Etch enamel with hydrofluoric acid, then apply it'. Don't add a total-etch option: it would also etch the enamel and be co-correct."},
+ {"check":"distractor","severity":"low","detail":"C, 'Etch only the dentin, leaving the enamel unetched', is clinically implausible, so it gets few takers.","suggestion":"Replace it with a plausible error, e.g. 'Apply it in self-etch mode but scrub the enamel actively for 20 s'. Its why line: active scrubbing helps dentin, but enamel still bonds less well than after phosphoric acid."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Units are written 'mW/cm2' and 'J/cm2' instead of using a superscript 2.","suggestion":"Use mW/cm² and J/cm²."},
+ {"check":"tags","severity":"low","detail":"One-step division (20 / 0.8) is application, not analysis, so cognitive level 3 is generous.","suggestion":"Set cognitive level 2."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Without a bonding agent' could leave students wondering whether a polyacrylic acid conditioner was used. It doesn't change the answer, but the bond mechanism is the same either way.","suggestion":"Optionally: 'placed after polyacrylic acid conditioning, with no resin adhesive'."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The clause about the tertiary amine co-initiator adds length but nothing the answer needs.","suggestion":"Trim to 'According to the ADA, camphorquinone, the most common photoinitiator in light-cured composites, absorbs light most strongly at about which wavelength?'"}
+]}
+]

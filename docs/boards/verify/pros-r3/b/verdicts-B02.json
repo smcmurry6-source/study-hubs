@@ -1,0 +1,41 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"The stem already says the gap is far wider than McLean's limit, which points to the open margin before the student reads the box. C is ruled out by the box itself ('soft dentin'), so it is a weak distractor.","suggestion":"Drop the McLean clause from the stem (or move it to the explanation) so the student has to read the open margin from the findings. Make C harder, e.g. 'Cement washout with dentin hypersensitivity at the gap'."},
+  {"check":"distractor","severity":"low","detail":"B: amlodipine and metoprolol can cause some dry mouth, but the box records none, and a lesion under a crown margin is secondary caries by definition. The why line handles this.","suggestion":"None needed. Optionally add 'no dry mouth reported' to the box to close the point."}
+ ]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"D: some would argue that ferric sulfate's stronger hemostasis is better for a sulcus that is actively bleeding, and that the distal gingiva of a premolar barely shows. The key holds only because the box says tooth 12 shows when he smiles and the stem says the meeting is tomorrow.","suggestion":"Make the box finding 'distal papilla of tooth 12 visible in his smile' so the esthetic-zone reasoning is explicit."},
+  {"check":"rationale","severity":"low","detail":"The explanation does not use the beta-blocker point from the cited source (metoprolol is in the box). Metoprolol is cardioselective, so the interaction risk is lower than with a nonselective beta-blocker. Hypertension alone carries the key, which is fine.","suggestion":"Optionally add 'and he takes a beta-blocker' to the A why line, noting that the concern is greatest with nonselective agents."}
+ ]},
+ {"id":"R03","verdict":"fix","issues":[
+  {"check":"ambiguity","severity":"medium","detail":"A can be defended. Hemostatic residue would also inhibit the set only on the preparation and in the sulcus, not on the neighboring teeth. The stem says only 'rinsed with water and lightly air-dried', while the explanation and why line A rely on a 'thorough' rinse, which the stem never states. The cited 2011 study also found no inhibition from cords handled with latex gloves.","suggestion":"Say in the stem that the sulcus was 'rinsed thoroughly with water for 15 seconds', and make the latex contact direct and explicit (the assistant's latex-gloved finger touched the preparation). Then match the explanation's wording to the stem."},
+  {"check":"giveaway","severity":"low","detail":"The stem's 'latex gloves' is echoed only in the key ('Sulfur from the gloves'), which points test-wise students to B.","suggestion":"Reword B as 'Sulfur compounds poisoning the platinum catalyst' without naming the gloves."},
+  {"check":"style","severity":"low","detail":"'PVS' is never spelled out.","suggestion":"On first use, write 'polyvinyl siloxane (PVS)'."}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"The value-first order is the Munsell teaching. Some VITA classical instructions pick the hue group first. The stem names no shade guide or system.","suggestion":"Add 'Following the Munsell-based sequence' or name a value-ordered guide in the stem."},
+  {"check":"distractor","severity":"low","detail":"D (translucency) is not a dimension of color, so it is easy to rule out. The lighting details in the stem are padding that the item doesn't test.","suggestion":"Accept as is, or swap D for 'Metamerism check under a second light source'. Optionally trim the lighting detail."}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"B ('shared equally ... settled by phone') is implausible. The key's 'as the prescriber' echoes the stem's 'prescription'.","suggestion":"Reword B as 'The laboratory owner's, as the fabricator who warrants the materials' and drop 'as the prescriber' from A."}
+ ]},
+ {"id":"R06","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"Forced eruption pulls bone and gingiva along with the tooth unless a supracrestal fiberotomy is done, and some gingival recontouring is often still needed. The explanation does not say this.","suggestion":"Add one clause: 'with circumferential supracrestal fiberotomy, so the bone and gingiva stay behind.'"},
+  {"check":"tags","severity":"low","detail":"Tagged fk FK1. The item is restorative and periodontal treatment planning, so FK3 may fit better.","suggestion":"Check the FK tag against the other items in the set."}
+ ]},
+ {"id":"R07","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The explanation says retention is 'the post's only job', an absolute that the key does not need.","suggestion":"Change it to 'the post's main job'."},
+  {"check":"distractor","severity":"low","detail":"D (the post provides the ferrule) is easy to rule out.","suggestion":"Consider 'To transfer occlusal load down the root to the apex' as a more tempting misconception."}
+ ]},
+ {"id":"R08","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"B and D are direct opposites ('well above' vs 'near' dentin's modulus), so a test-wise student narrows to those two.","suggestion":"Reword B, e.g. 'A cast gold post and core for maximum rigidity', so the options are not mirror images."}
+ ]},
+ {"id":"R09","verdict":"pass","issues":[
+  {"check":"current","severity":"low","detail":"Many board sources teach 4-5 mm. The key's 3-5 mm range includes that figure, so it is not wrong, but the item depends on one source's range.","suggestion":"Consider keying 'About 4-5 mm (never less than 3 mm)' to match the more common teaching, as the record's conditions allow."},
+  {"check":"ambiguity","severity":"low","detail":"In the case set, R06 keys forced eruption, which would shorten the root in bone. The numbers in D's why line assume the original 15 mm.","suggestion":"Say 'about 7 mm' only loosely, or drop the specific number from the D why line."}
+ ]},
+ {"id":"R10","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"The B why line is a sentence fragment ('Trusting a self-adhesive cement to bond on its own: ...').","suggestion":"Rewrite as 'A self-adhesive cement alone does not bond durably to glass ceramic: it still needs the HF etch and silane.'"},
+  {"check":"rationale","severity":"low","detail":"The C why line could also say that airborne-particle abrasion can damage lithium disilicate.","suggestion":"Add 'and abrasion can create flaws in lithium disilicate'."}
+ ]}
+]

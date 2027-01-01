@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-rad-0212",
+  "key": "D",
+  "sure": [
+   63,
+   68
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": false,
+  "clues": [
+   "A 19-year-old with weeks of pain and swelling in the lower molar region fits a cementoblastoma, which is fused to the roots, and the recent root canal on the first molar reads like a decoy for a lesion on the second molar.",
+   "A teenager with pain and swelling in the lower molar region that persists after root canal treatment of the first molar suggests a cementoblastoma, which is fused to the roots and is removed with the tooth."
+  ]
+ },
+ {
+  "id": "b-rad-0213",
+  "key": "B",
+  "sure": [
+   29,
+   39
+  ],
+  "picked": [
+   "C",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Stressing the bone level in both jaws suggests one jaw's crest is cut off by a vertical beam error, but the words don't say which jaw, so B and C are nearly a coin flip.",
+   "Stressing bone level in both jaws, with two mirror-image vertical-angle choices, suggests one jaw's crest is cut off; too steep a downward beam losing the lower crest seems the commoner error, so aim higher, but the words barely separate B from C."
+  ]
+ }
+]

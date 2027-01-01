@@ -1,0 +1,49 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Key B holds for the ADA page as quoted, and the stem names the ADA, but other widely taught guidance (national consensus statement on oral health in pregnancy) allows nitrous oxide after consulting the prenatal provider. Students may have learned that.",
+          "suggestion": "Add one sentence to the explanation saying some obstetric guidance allows nitrous oxide after consultation, while the ADA page advises avoiding it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key A carries its own justification ('with no added isolation measures needed'), while the other three options all add something.",
+          "suggestion": "Shorten A to 'Standard precautions, as used for every patient' or just 'Standard precautions only'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

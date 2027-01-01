@@ -1,0 +1,107 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A describes a risk category the AAPD form does recognize. The problem is checking it for this child, who has exactly three reported between-meal sugar exposures.",
+        "suggestion": "Ask which entry is NOT supported for this child on the AAPD form. Specify that the candy occasions are her only between-meal sugar exposures."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A alone mentions assessing the injury and leaves the tooth out. All three distractors replant it, and B can be combined with C by rinsing immediately at the playground. The options make A stand out on two grounds.",
+        "suggestion": "Pair tooth handling with assessment timing in each option. Replace B with leaving the tooth out and waiting for routine recall to evaluate the injury. Specify prompt assessment in A, C and D. Cite IADT primary dentition guidance on prompt assessment for the new rationale."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B alone repeats the stem's verb 'rank' while A, C and D all start with 'prioritize'. B also refers to 'both removal methods' without naming them anywhere in the stem. A student must use the distractors to identify the methods, especially since RST-4 also mentions stepwise removal.",
+        "suggestion": "Name selective removal, nonselective removal and sealing without excavation under the indicated crown in the stem. Ask which approach the ADA favors. Offer 'Nonselective removal alone', 'All three equally', 'Selective removal alone' and 'Selective removal or sealing'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The cue 'before the six-month mark' includes A at one week and would also allow a first check at five months. Both fall outside the two-week to four-month interval in NRT-13. B and the explanation are correct.",
+        "suggestion": "Use 'Check for dark, hard dentin 2 weeks to 4 months after the first application.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D appropriately limits arrest therapy to tooth A. The explanation excludes the spontaneously painful tooth J from this regimen but leaves its immediate management unaddressed.",
+        "suggestion": "Add that tooth J needs prompt evaluation and definitive care for suspected pulpal disease, separately from tooth A’s arrest schedule."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R13",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R14",
+    "verdict": "pass",
+    "issues": []
+  }
+]

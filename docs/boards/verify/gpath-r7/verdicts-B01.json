@@ -1,0 +1,8 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"pass","issues":[
+    {"check":"distractor","severity":"low","detail":"A, B and C all assign at least one separate deposit to T. A student who knows only what T represents can select D without distinguishing N from M. A is particularly weak because it assigns both deposits to T.","suggestion":"Replace A with “Node under M, liver under N” to test whether the student can distinguish regional nodal involvement from distant spread. Revise A’s rationale to explain the reversal."}
+  ]}
+]

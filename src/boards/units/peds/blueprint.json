@@ -1,0 +1,1036 @@
+{
+ "unit": "peds",
+ "items_total": 60,
+ "case_items": 24,
+ "plan": {
+  "cog": {
+   "1": 6,
+   "2": 34,
+   "3": 20
+  },
+  "negatives": {
+   "count": 8,
+   "concepts": [
+    "specific-praise",
+    "office-fluoride",
+    "interim-restoration",
+    "space-follow-up",
+    "stabilization-record",
+    "soft-tissue-risk",
+    "nitrous-screen",
+    "risk-evidence"
+   ]
+  },
+  "notes": [
+   "Begin at b-peds-0101. Draft six cases of four decisions each, then 36 standalones. Focus lines are prompts for the writer. Give each sibling a distinct decision. Use the eight negatives only on standalones.",
+   "Use the AAPD risk forms and pathways by name. Use ADA for toothpaste amounts and primary restorative rankings. Separate the AAPD review of an SDF lesion from ADA twice-yearly application. Spell out any stem_names in the actual stem.",
+   "Tag high-risk items for two reads. Use AAPD mepivacaine 4.4 mg/kg for healthy schoolchildren, with separate calculation and excess-dose scenarios. Use no adult sedation protocols. Do not infer a nitrous contraindication from dietary preference alone.",
+   "ABU-3 is partial. Use suspicion, the facts leading to it and the lack of a proof requirement. Do not key a reporting deadline, confrontation, a uniform state rule or an age of self-consent. Separate access barriers from willful failure.",
+   "Keep pulp terms within AAE definitions. EN-53 concerns immature permanent teeth. Do not prescribe a primary pulp medicament, compare pulp horn dimensions or infer a procedure from exposure size. OSP-4 classifies appliances only. No routine space maintainer or exact eruption age.",
+   "For the other avulsion scenarios contrast a confirmed primary incisor with a permanent one at the scene. No indication against replantation based on time alone. Keep EN-120 splint timing specific to avulsion. Do not key mouthguard design or concussion management."
+  ]
+ },
+ "sections": [
+  {
+   "sec": "peds-behavior",
+   "standalone": 3,
+   "in_cases": 2,
+   "fk": [
+    "FK9"
+   ],
+   "cc": [
+    "CC14"
+   ]
+  },
+  {
+   "sec": "peds-prevention",
+   "standalone": 5,
+   "in_cases": 4,
+   "fk": [
+    "FK4",
+    "FK9"
+   ],
+   "cc": [
+    "CC21",
+    "CC14"
+   ]
+  },
+  {
+   "sec": "peds-pulp",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK4"
+   ],
+   "cc": [
+    "CC21",
+    "CC14"
+   ]
+  },
+  {
+   "sec": "peds-restoration",
+   "standalone": 6,
+   "in_cases": 2,
+   "fk": [
+    "FK4"
+   ],
+   "cc": [
+    "CC21",
+    "CC14"
+   ]
+  },
+  {
+   "sec": "peds-trauma",
+   "standalone": 2,
+   "in_cases": 4,
+   "fk": [
+    "FK4"
+   ],
+   "cc": [
+    "CC17",
+    "CC14"
+   ]
+  },
+  {
+   "sec": "peds-space",
+   "standalone": 6,
+   "in_cases": 2,
+   "fk": [
+    "FK4"
+   ],
+   "cc": [
+    "CC34",
+    "CC14"
+   ]
+  },
+  {
+   "sec": "peds-protection",
+   "standalone": 2,
+   "in_cases": 4,
+   "fk": [
+    "FK9"
+   ],
+   "cc": [
+    "CC24",
+    "CC14"
+   ]
+  },
+  {
+   "sec": "peds-access",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK9"
+   ],
+   "cc": [
+    "CC14"
+   ]
+  },
+  {
+   "sec": "peds-anesthesia",
+   "standalone": 6,
+   "in_cases": 1,
+   "fk": [
+    "FK8"
+   ],
+   "cc": [
+    "CC14",
+    "CC17"
+   ]
+  },
+  {
+   "sec": "peds-adolescents",
+   "standalone": 0,
+   "in_cases": 3,
+   "fk": [
+    "FK9"
+   ],
+   "cc": [
+    "CC14"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "show-before-doing",
+   "sec": "peds-behavior",
+   "refs": [
+    "BEH-13",
+    "COM-19"
+   ],
+   "hy": "Distinguish a sensory rehearsal from a discussion with the child.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "pause-and-listen",
+   "sec": "peds-behavior",
+   "refs": [
+    "BEH-14",
+    "BEH-18"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx"
+  },
+  {
+   "concept": "specific-praise",
+   "sec": "peds-behavior",
+   "refs": [
+    "BEH-15"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "ask-tell-ask",
+   "sec": "peds-behavior",
+   "refs": [
+    "COM-19"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "plan"
+  },
+  {
+   "concept": "risk-evidence",
+   "sec": "peds-prevention",
+   "refs": [
+    "CAR-7",
+    "CAR-11"
+   ],
+   "hy": "Separate exposures from disease indicators and weigh protection.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "risk-form-age",
+   "sec": "peds-prevention",
+   "refs": [
+    "CAR-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "risk-pathway",
+   "sec": "peds-prevention",
+   "refs": [
+    "CAR-12"
+   ],
+   "hy": "Distinguish the intervals for recall, imaging and topical fluoride.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "home-fluoride",
+   "sec": "peds-prevention",
+   "refs": [
+    "FLU-18"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "office-fluoride",
+   "sec": "peds-prevention",
+   "refs": [
+    "FLU-19"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "sealant-selection",
+   "sec": "peds-prevention",
+   "refs": [
+    "NRT-8",
+    "NRT-9"
+   ],
+   "hy": "Integrate lesion integrity and the ability to keep the surface dry.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "prev"
+  },
+  {
+   "concept": "pulpotomy-extent",
+   "sec": "peds-pulp",
+   "refs": [
+    "EN-55"
+   ],
+   "hy": "Identify the tissue preserved by a partial or full pulpotomy.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "cap-location",
+   "sec": "peds-pulp",
+   "refs": [
+    "EN-53",
+    "EN-54"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "tx"
+  },
+  {
+   "concept": "changed-treatment",
+   "sec": "peds-pulp",
+   "refs": [
+    "ICR-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "silver-selection",
+   "sec": "peds-restoration",
+   "refs": [
+    "NRT-12",
+    "NRT-14",
+    "NRT-2"
+   ],
+   "hy": "Screen the tooth and the child separately before silver diamine fluoride.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "silver-review",
+   "sec": "peds-restoration",
+   "refs": [
+    "NRT-13"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "fu"
+  },
+  {
+   "concept": "removal-depth",
+   "sec": "peds-restoration",
+   "refs": [
+    "RST-4",
+    "RST-11"
+   ],
+   "hy": "Distinguish advanced from moderate lesions in vital primary teeth.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "hall-procedure",
+   "sec": "peds-restoration",
+   "refs": [
+    "RST-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "primary-materials",
+   "sec": "peds-restoration",
+   "refs": [
+    "RST-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "interim-restoration",
+   "sec": "peds-restoration",
+   "refs": [
+    "RST-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "avulsion-dentition",
+   "sec": "peds-trauma",
+   "refs": [
+    "EN-119"
+   ],
+   "hy": "Identify the dentition before deciding about replantation.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "avulsion-transport",
+   "sec": "peds-trauma",
+   "refs": [
+    "EN-119"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "dry-time",
+   "sec": "peds-trauma",
+   "refs": [
+    "EN-119"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "splint-injury",
+   "sec": "peds-trauma",
+   "refs": [
+    "EN-120"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx"
+  },
+  {
+   "concept": "pulp-after-trauma",
+   "sec": "peds-trauma",
+   "refs": [
+    "EN-82",
+    "EN-118"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "fu"
+  },
+  {
+   "concept": "dentition-stage",
+   "sec": "peds-space",
+   "refs": [
+    "DEV-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx"
+  },
+  {
+   "concept": "terminal-plane",
+   "sec": "peds-space",
+   "refs": [
+    "DEV-3",
+    "DEV-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "ectopic-molar",
+   "sec": "peds-space",
+   "refs": [
+    "OSC-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "space-assessment",
+   "sec": "peds-space",
+   "refs": [
+    "OSP-1",
+    "OSP-2",
+    "OSP-3",
+    "OSP-8"
+   ],
+   "hy": "Compare remaining space with what is needed and assess the successor.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "appliance-type",
+   "sec": "peds-space",
+   "refs": [
+    "OSP-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "plan"
+  },
+  {
+   "concept": "space-follow-up",
+   "sec": "peds-space",
+   "refs": [
+    "OSP-5",
+    "OSP-6",
+    "OSP-7"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "fu"
+  },
+  {
+   "concept": "injury-context",
+   "sec": "peds-protection",
+   "refs": [
+    "ABU-5"
+   ],
+   "hy": "Judge the explanation against development and the pattern of injuries.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "report-threshold",
+   "sec": "peds-protection",
+   "refs": [
+    "ABU-2",
+    "ABU-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "permitted-disclosure",
+   "sec": "peds-protection",
+   "refs": [
+    "HPA-10",
+    "ABU-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "neglect-access",
+   "sec": "peds-protection",
+   "refs": [
+    "ABU-7"
+   ],
+   "hy": "Distinguish access barriers from failure to pursue care after counseling.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "familiar-visit",
+   "sec": "peds-access",
+   "refs": [
+    "COM-18",
+    "BEH-16"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "accessible-consent",
+   "sec": "peds-access",
+   "refs": [
+    "ICR-23"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "stabilization-record",
+   "sec": "peds-access",
+   "refs": [
+    "ICR-21",
+    "ICR-22"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "pediatric-maximum",
+   "sec": "peds-anesthesia",
+   "refs": [
+    "LA-5"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "plan"
+  },
+  {
+   "concept": "soft-tissue-risk",
+   "sec": "peds-anesthesia",
+   "refs": [
+    "LA-24",
+    "LA-73"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  },
+  {
+   "concept": "teething-warning",
+   "sec": "peds-anesthesia",
+   "refs": [
+    "LA-23"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prev"
+  },
+  {
+   "concept": "nitrous-screen",
+   "sec": "peds-anesthesia",
+   "refs": [
+    "LA-53",
+    "LA-56",
+    "LA-76"
+   ],
+   "hy": "Weigh an indication against breathing and medical history.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "clear"
+  },
+  {
+   "concept": "nitrous-recovery",
+   "sec": "peds-anesthesia",
+   "refs": [
+    "LA-52",
+    "LA-75"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "fu"
+  },
+  {
+   "concept": "proxy-permission",
+   "sec": "peds-adolescents",
+   "refs": [
+    "ICR-17",
+    "ICR-18"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "clear"
+  },
+  {
+   "concept": "assent-and-authority",
+   "sec": "peds-adolescents",
+   "refs": [
+    "ICR-17",
+    "ICR-19",
+    "ICR-20"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prof"
+  },
+  {
+   "concept": "teen-motivation",
+   "sec": "peds-adolescents",
+   "refs": [
+    "BEH-1",
+    "CAR-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev"
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-peds-0001",
+   "units": [
+    "peds"
+   ],
+   "outline": "Distinguish risk assessment, arrest and prevention. Keep the recall pathway separate from a lesion review.",
+   "box": {
+    "patient": "Female, 4 years old",
+    "cc": "Mother says, “I noticed holes near her gums last week.”",
+    "hx": [
+     "Healthy. No allergies. Tolerates a brief exam only.",
+     "Fluoridated water. Sweet tea between meals four times daily. Brushes with fluoride toothpaste."
+    ],
+    "findings": [
+     "Two new facial cavities on primary incisors, clear of the pulp. No pain, swelling or sinus tract."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "risk-evidence",
+     "refs": [
+      "CAR-7",
+      "CAR-11"
+     ],
+     "cog": 3,
+     "focus": "Classify the new disease indicator among protective factors and exposures under the AAPD framework."
+    },
+    {
+     "phase": "plan",
+     "concept": "silver-selection",
+     "refs": [
+      "NRT-12",
+      "NRT-14",
+      "NRT-2"
+     ],
+     "cog": 3,
+     "focus": "Weigh cooperation, pulp status and the allergy history for an arrest option under AAPD guidance."
+    },
+    {
+     "phase": "prev",
+     "concept": "home-fluoride",
+     "refs": [
+      "FLU-18"
+     ],
+     "cog": 2,
+     "focus": "Counsel her mother on the ADA amount to dispense at home."
+    },
+    {
+     "phase": "prev",
+     "concept": "risk-pathway",
+     "refs": [
+      "CAR-12"
+     ],
+     "cog": 2,
+     "focus": "Supply the high-risk rating in this stem and ask about the AAPD interval for a preventive visit."
+    }
+   ]
+  },
+  {
+   "id": "c-peds-0002",
+   "units": [
+    "peds"
+   ],
+   "outline": "Make each behavior decision about a different moment. Avoid revealing a named technique in another stem.",
+   "box": {
+    "patient": "Male, 8 years old",
+    "cc": "Father says, “The noises have bothered him since his first visit two years ago.”",
+    "hx": [
+     "Autism. Uses short phrases and hand gestures. No medications.",
+     "Previous exam stopped at suction. Comfortable with a familiar assistant."
+    ],
+    "findings": [
+     "Tooth 30 partly erupted. Gingiva overlaps a sound occlusal groove and moisture control is poor."
+    ]
+   },
+   "items": [
+    {
+     "phase": "plan",
+     "concept": "familiar-visit",
+     "refs": [
+      "COM-18",
+      "BEH-16"
+     ],
+     "cog": 3,
+     "focus": "Choose a plan for gradual familiarization using his communication strengths and sensory history."
+    },
+    {
+     "phase": "tx",
+     "concept": "show-before-doing",
+     "refs": [
+      "BEH-13",
+      "COM-19"
+     ],
+     "cog": 2,
+     "focus": "Using AAPD guidance, complete a sensory demonstration of the suction tip after explaining it."
+    },
+    {
+     "phase": "tx",
+     "concept": "pause-and-listen",
+     "refs": [
+      "BEH-14",
+      "BEH-18"
+     ],
+     "cog": 3,
+     "focus": "He uses a rehearsed hand signal and reports pain while sitting still. Apply AAPD guidance."
+    },
+    {
+     "phase": "prev",
+     "concept": "sealant-selection",
+     "refs": [
+      "NRT-8",
+      "NRT-9"
+     ],
+     "cog": 3,
+     "focus": "Use ADA/AAPD guidance to select a sealant for the isolation conditions if treatment goes ahead."
+    }
+   ]
+  },
+  {
+   "id": "c-peds-0003",
+   "units": [
+    "peds"
+   ],
+   "outline": "Use opposite sides for lesion and space decisions. Read the earlier operative note for A separately from the current diagnosis of K.",
+   "box": {
+    "patient": "Female, 7 years old",
+    "cc": "Father says, “Food has caught on the lower left for a month.”",
+    "hx": [
+     "Healthy. Tooth T lost prematurely three months ago. A prior operative note documents a coronal pulpotomy on tooth A. No allergies."
+    ],
+    "findings": [
+     "Tooth K has an advanced cavitated lesion, a normal pulp diagnosis and adequate structure for a crown.",
+     "The space at T remains intact. Tooth 29 has little root formation and substantial bone cover. Mild lower crowding."
+    ]
+   },
+   "items": [
+    {
+     "phase": "plan",
+     "concept": "space-assessment",
+     "refs": [
+      "OSP-1",
+      "OSP-2",
+      "OSP-3",
+      "OSP-8"
+     ],
+     "cog": 3,
+     "focus": "Weigh dental age and crowding against the intact gap when planning for the missing tooth."
+    },
+    {
+     "phase": "plan",
+     "concept": "removal-depth",
+     "refs": [
+      "RST-4",
+      "RST-11"
+     ],
+     "cog": 3,
+     "focus": "Under ADA 2023, compare selective and stepwise removal for K if a direct restoration is planned."
+    },
+    {
+     "phase": "tx",
+     "concept": "pulpotomy-extent",
+     "refs": [
+      "EN-55"
+     ],
+     "cog": 2,
+     "focus": "Identify the tissue the previous procedure on A was intended to keep vital."
+    },
+    {
+     "phase": "fu",
+     "concept": "space-follow-up",
+     "refs": [
+      "OSP-5",
+      "OSP-6",
+      "OSP-7"
+     ],
+     "cog": 2,
+     "focus": "At recall assume a fixed maintainer was fitted. Identify a finding that merits repair or adjustment."
+    }
+   ]
+  },
+  {
+   "id": "c-peds-0004",
+   "units": [
+    "peds"
+   ],
+   "outline": "Apply IADT 2020. Ask for a handling detail distinct from dry time. Never use prolonged dryness alone to rule out replantation.",
+   "box": {
+    "patient": "Male, 12 years old",
+    "cc": "“My front tooth came out at practice an hour and a half ago.”",
+    "hx": [
+     "Healthy. Seasonal allergies. Tooth kept dry for 65 minutes, then submerged in milk for 25 minutes."
+    ],
+    "findings": [
+     "Tooth 8 out of its socket. Closed apex. No associated jaw or alveolar fracture. Tooth 9 tender after impact."
+    ]
+   },
+   "items": [
+    {
+     "phase": "tx",
+     "concept": "avulsion-transport",
+     "refs": [
+      "EN-119"
+     ],
+     "cog": 2,
+     "focus": "Identify the part to grasp when transferring the tooth out of the container."
+    },
+    {
+     "phase": "dx",
+     "concept": "dry-time",
+     "refs": [
+      "EN-119"
+     ],
+     "cog": 3,
+     "focus": "Use cumulative dry time and subsequent storage to estimate periodontal ligament cell viability."
+    },
+    {
+     "phase": "tx",
+     "concept": "splint-injury",
+     "refs": [
+      "EN-120"
+     ],
+     "cog": 2,
+     "focus": "If replanted, choose splint flexibility and duration from the fracture findings."
+    },
+    {
+     "phase": "fu",
+     "concept": "pulp-after-trauma",
+     "refs": [
+      "EN-82",
+      "EN-118"
+     ],
+     "cog": 3,
+     "focus": "Tooth 9 has no immediate cold response and a normal periapical image. Integrate timing, symptoms and the need for serial assessment."
+    }
+   ]
+  },
+  {
+   "id": "c-peds-0005",
+   "units": [
+    "peds"
+   ],
+   "outline": "Separate suspected physical injury from the barrier to dental care. Avoid a report deadline, state-specific law or a later stem announcing the earlier decision.",
+   "box": {
+    "patient": "Female, 5 years old",
+    "cc": "Mother says, “Her mouth started bleeding this morning.”",
+    "hx": [
+     "No medications. No known bleeding disorder.",
+     "A recommended restoration was delayed when the family lost transportation. The mother has asked for help."
+    ],
+    "findings": [
+     "Lip laceration and bruises in different stages of healing. The account of the injury changes during the visit. One cavitated primary molar."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "injury-context",
+     "refs": [
+      "ABU-5"
+     ],
+     "cog": 3,
+     "focus": "Use AAPD guidance to weigh the changing account and injuries of different ages against a common accidental injury."
+    },
+    {
+     "phase": "prof",
+     "concept": "report-threshold",
+     "refs": [
+      "ABU-2",
+      "ABU-3"
+     ],
+     "cog": 2,
+     "focus": "Identify what evidence a dentist generally needs under mandatory reporting laws."
+    },
+    {
+     "phase": "prof",
+     "concept": "permitted-disclosure",
+     "refs": [
+      "HPA-10",
+      "ABU-2"
+     ],
+     "cog": 2,
+     "focus": "Identify the recipient authorized under HIPAA to receive relevant information without family permission."
+    },
+    {
+     "phase": "dx",
+     "concept": "neglect-access",
+     "refs": [
+      "ABU-7"
+     ],
+     "cog": 3,
+     "focus": "Evaluate the missed dental care separately under the AAPD definition. Do not let the barrier discount the injuries."
+    }
+   ]
+  },
+  {
+   "id": "c-peds-0006",
+   "units": [
+    "peds"
+   ],
+   "outline": "Keep authority, participation, medical screening and behavior change independent. Do not presume authority from accompaniment.",
+   "box": {
+    "patient": "Male, 15 years old",
+    "cc": "“I have been worried about getting a filling for two weeks.”",
+    "hx": [
+     "Untreated vitamin B12 deficiency. No medications. No allergies.",
+     "Here with an aunt. Lives with his parents. Drinks sweetened sports drinks between meals and is unsure about cutting back."
+    ],
+    "findings": [
+     "Vital signs normal. Weight 54 kg. Strong gag reflex."
+    ]
+   },
+   "items": [
+    {
+     "phase": "clear",
+     "concept": "proxy-permission",
+     "refs": [
+      "ICR-17",
+      "ICR-18"
+     ],
+     "cog": 2,
+     "focus": "For elective care, with no proxy paperwork, verify who can give permission under applicable law."
+    },
+    {
+     "phase": "prof",
+     "concept": "assent-and-authority",
+     "refs": [
+      "ICR-17",
+      "ICR-19",
+      "ICR-20"
+     ],
+     "cog": 2,
+     "focus": "Assume no legal exception for the teen. Identify his role in the discussion."
+    },
+    {
+     "phase": "clear",
+     "concept": "nitrous-screen",
+     "refs": [
+      "LA-53",
+      "LA-56",
+      "LA-76"
+     ],
+     "cog": 3,
+     "focus": "Weigh gagging against the medical history under AAPD nitrous oxide guidance."
+    },
+    {
+     "phase": "prev",
+     "concept": "teen-motivation",
+     "refs": [
+      "BEH-1",
+      "CAR-7"
+     ],
+     "cog": 2,
+     "focus": "Select an opening that draws out his own reasons for changing beverage habits."
+    }
+   ]
+  }
+ ]
+}

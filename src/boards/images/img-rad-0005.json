@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0005",
+  "file": "img-rad-0005.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Full-jaw view with a steep V-shaped curve along the biting surfaces. The incisors sit well below the back teeth and look narrow. Several bright restorations are visible in the back teeth.",
+  "shows": "Exaggerated smile line with the head tipped forward and chin too low.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13802061/",
+  "figure": "Figure 1B, head tilted forward.",
+  "title": "Prevalence of Radiographic Errors and Assessment of Diagnostic Image Quality in Panoramic Radiographs: A Retrospective Study",
+  "author": "Can F, Kalabalık F, Haylaz E, Duman SB.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to panel B, excluding the panel letter and retaining the L marker. No resizing. Exported as WebP at quality 85.",
+  "credit": "Can F et al., CC BY 4.0",
+  "sha256": "422f4bd6b985e996ea301a9e90a0c71a70b2fba7ec00530a330e8161a8b03cee",
+  "width": 727,
+  "height": 438
+}

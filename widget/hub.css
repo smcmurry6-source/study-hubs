@@ -69,6 +69,7 @@
 /* each live hub's own tint (its ink, mid, light and dark in tools/figures/site/style.mjs); a hub with no line here draws in
    the default above. Review of Systems' ink is 5.35:1 on its light, and its dark 7.72:1 on the dark panel (BUG-198) */
 :root[data-hx-hub="review-of-systems"], .hx[data-hub="review-of-systems"] { --hub: #6b46a8; --hub-mid: #a58ad6; --hub-light: #e8e0f5; --hub-dark: #b9a2ec; }
+:root[data-hx-hub="boards"], .hx[data-hub="boards"] { --hub: #1d5c92; --hub-mid: #6ba1d6; --hub-light: #dceaf7; --hub-dark: #8cbdeb; }   /* a license's blue (2026-12-31) */
 /* the tint is on the page root too (hub.js sets data-hx-hub), so the shared widget's tokens below (--accent and the rest,
    declared on :root) resolve to this hub's color, not the default, in its panels and in the player (BUG-056) */
 :root { --hub-text: var(--hub); --hub-soft: var(--hub-light); }
@@ -680,6 +681,12 @@ html.hx-fz-open, html.hx-fz-open body { overflow: hidden; }
 .hx-figzoom .anima .iso-plate { overflow-x: auto; overscroll-behavior-x: contain; }
 .hx-figzoom .anima .am-svg { width: var(--fz-w, 100%) !important; max-width: none !important; }
 .hx-figzoom .anima .hx-fz-btn { display: none; }
+.hx-photo { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; }
+.hx-photo::backdrop { background: var(--ground); }
+.hx-photo .hx-fz-body { display: flex; overflow: auto; padding: 0; background: #000; }
+.hx-photo .hx-fz-body:focus-visible { outline: 2px solid var(--hub); outline-offset: -2px; }
+.hx-photo img { flex: none; display: block; height: auto; margin: auto; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+.hx-photo.is-in img { cursor: zoom-out; }
 .hx-fz-tip { margin: 0 0 10px; color: var(--muted); font-size: var(--fs-meta); }
 @media (orientation: landscape) { .hx-fz-tip { display: none; } }
 /* High yield, the third reading level (tools/hub-next/high-yield.mjs writes its HTML): each predicted topic a numbered
@@ -925,6 +932,8 @@ button.likely[aria-expanded="true"] .chev .ic { transform: rotate(90deg); }
 .pbox dl div { display: grid; grid-template-columns: 132px 1fr; gap: 12px; padding: 8px 0; font-size: var(--fs-label); }
 .pbox dl div + div { border-top: 1px solid var(--rule); }
 .pbox dt { color: var(--muted); }
+/* a long word with no break in it ("Hydrocodone/acetaminophen") breaks rather than widening the box past a phone (320px, largest text) */
+.pbox dd { overflow-wrap: anywhere; }
 .pbox-img { margin: 8px 0; }
 .pbox-img svg { max-width: 100%; height: auto; }
 .qfig { margin-top: 12px; display: grid; justify-items: center; padding: 12px; background: var(--row); border-radius: var(--r-row); border: 1px solid var(--border); }
@@ -1002,8 +1011,9 @@ button.likely[aria-expanded="true"] .chev .ic { transform: rotate(90deg); }
 .src-chip:hover { background: var(--active); }
 .src-chip:focus-visible { outline: 2px solid var(--hub-text); outline-offset: 2px; }
 /* in the notes, right after the sentence it supports */
-.src-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-left: 4px; vertical-align: baseline; }
-.src-refs .src-chip { min-height: 24px; padding: 0 8px; font-size: 12px; }
+.src-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; max-width: 100%; margin-left: 4px; vertical-align: baseline; }
+/* min-width 0: a long source name shortens to its ellipsis instead of pushing the line past a phone (320px, largest text) */
+.src-refs .src-chip { min-width: 0; min-height: 24px; padding: 0 8px; font-size: 12px; }
 .qc-order { margin-top: 10px; padding-left: 22px !important; list-style: decimal !important; display: grid; gap: 4px; font-size: var(--fs-label); }
 .qc-pairs { margin-top: 10px; display: grid; gap: 4px; font-size: var(--fs-label); }
 .qc-pairs div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; padding: 6px 0; }

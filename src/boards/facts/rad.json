@@ -1,0 +1,4330 @@
+{
+ "unit": "rad",
+ "facts": [
+  {
+   "id": "RXP-1",
+   "topic": "Radiation physics and biology",
+   "claim": "In an x-ray tube, high voltage accelerates electrons from the heated filament toward the anode. X-rays originate at the anode.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, opening paragraph",
+     "quote": "Electrons emitted from a hot filament are accelerated with a high voltage, gaining significant kinetic energy and striking the anode."
+    },
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, opening paragraph",
+     "quote": "There are two processes by which x rays are produced in the anode of an x-ray tube."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXP-2",
+   "topic": "Radiation physics and biology",
+   "claim": "Bremsstrahlung arises as electrons slow in the target. It forms the smooth continuum of the x-ray spectrum.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, opening paragraph and x-ray spectrum caption",
+     "quote": "the deceleration of electrons produces x rays, and these x rays are called bremsstrahlung"
+    },
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, opening paragraph and x-ray spectrum caption",
+     "quote": "The smooth part of the spectrum is bremsstrahlung radiation"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXP-3",
+   "topic": "Radiation physics and biology",
+   "claim": "An electron dropping into a vacant inner shell can generate a characteristic x-ray. The peaks depend on the target element.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, spectrum and energy-level diagram captions",
+     "quote": "A characteristic x ray is emitted when an electron fills an inner-shell vacancy"
+    },
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, spectrum and energy-level diagram captions",
+     "quote": "A different anode material would have characteristic x-ray peaks at different frequencies."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXP-4",
+   "topic": "Radiation physics and biology",
+   "claim": "The accelerating potential in kV sets the maximum photon energy in keV. The maximum corresponds to one electron giving all its kinetic energy to one photon. Most transfers are incomplete.",
+   "conditions": "An energy ceiling only. Do not infer the mean energy or the delivered dose.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, maximum photon energy",
+     "quote": "The highest-energy x ray produced is one for which all of the electron’s energy was converted to photon energy."
+    },
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, maximum photon energy",
+     "quote": "a 100-kV accelerating voltage produces x-ray photons with a maximum energy of 100 keV"
+    },
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, maximum photon energy",
+     "quote": "an incident electron’s energy is not usually converted entirely into photon energy."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19",
+   "data": {
+    "maxKeVPerKV": 1
+   }
+  },
+  {
+   "id": "RXP-5",
+   "topic": "Radiation physics and biology",
+   "claim": "More energetic x-rays generally penetrate farther in a given material. At fixed composition, thickness and incident beam, denser material transmits fewer photons.",
+   "conditions": "Compare like paths. The source describes shadows, so do not infer displayed grayscale polarity.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, x-ray shadows",
+     "quote": "The more energy an x-ray photon has, the more material it will penetrate."
+    },
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, x-ray shadows",
+     "quote": "The denser the material, the fewer x-ray photons get through"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXP-6",
+   "topic": "Radiation physics and biology",
+   "claim": "In photoelectric absorption, an electron takes the incident photon’s energy and leaves the material if it has enough energy. The incident photon is absorbed.",
+   "conditions": "Mechanism only. The excerpt does not identify a particular shell or exclude secondary radiation.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42558",
+     "loc": "29.2, properties of the photoelectric effect",
+     "quote": "individual photons of EM radiation are absorbed by individual electrons in a material, with the electron gaining the photon’s energy."
+    },
+    {
+     "src": "rxp-m42558",
+     "loc": "29.2, properties of the photoelectric effect",
+     "quote": "As soon as an individual photon of a sufficiently high frequency is absorbed by an individual electron, the electron is ejected."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXP-7",
+   "topic": "Radiation physics and biology",
+   "claim": "In Compton scattering an x-ray transfers some energy to an outer electron, ejecting it. The scattered photon carries less energy.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, Compton effect",
+     "quote": "the x ray scatters from an outer electron shell of the atom, giving the ejected electron some kinetic energy while losing energy itself."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXP-8",
+   "topic": "Radiation physics and biology",
+   "claim": "X-rays are ionizing radiation and can damage cells.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42599",
+     "loc": "30.4, x-ray shadows",
+     "quote": "Because of their high photon energy, x rays produce significant ionization in materials and damage cells in biological organisms."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXP-9",
+   "topic": "Radiation physics and biology",
+   "claim": "Ionizing radiation can damage DNA. Cells that divide rapidly tend to be especially sensitive.",
+   "conditions": "A tendency, not a ranking of all tissues.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, DNA and reproduction",
+     "quote": "Since ionizing radiation damages the DNA, which is critical in cell reproduction, it has its greatest effect on cells that rapidly reproduce"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXP-10",
+   "topic": "Radiation physics and biology",
+   "claim": "Following impairment of DNA repair, possible cellular outcomes include senescence, programmed death or uncontrolled proliferation that can lead to cancer.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, consequences of impaired DNA repair",
+     "quote": "A cell with a damaged ability to repair DNA, which could have been induced by ionizing radiation"
+    },
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, consequences of impaired DNA repair",
+     "quote": "The cell can go into an irreversible state of dormancy, known as senescence."
+    },
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, consequences of impaired DNA repair",
+     "quote": "The cell can initiate programmed cell death."
+    },
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, consequences of impaired DNA repair",
+     "quote": "The cell can go into unregulated cell division leading to tumors and cancers."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXP-11",
+   "topic": "Radiation physics and biology",
+   "claim": "Absorbed dose is the energy deposited per mass of the specified tissue. Its SI unit is the gray (Gy). One Gy equals one joule per kilogram or 100 rad.",
+   "conditions": "Physical quantity and unit conversions only. No clinical dose or exposure recommendation.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, dose definition and units table",
+     "quote": "you divide the energy absorbed by the mass of affected tissue."
+    },
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, dose definition and units table",
+     "quote": "Absorbed dose Gray (Gy)"
+    },
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, dose definition and units table",
+     "quote": "1 Gy = 1 J/kg = 100 rad."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19",
+   "data": {
+    "joulesPerKilogramPerGray": 1,
+    "radPerGray": 100
+   }
+  },
+  {
+   "id": "RXP-12",
+   "topic": "Radiation physics and biology",
+   "claim": "The biological impact of a given absorbed dose can vary with tissue and radiation type. Dose equivalent accounts for radiation quality and uses sieverts (Sv), with 100 rem per Sv.",
+   "conditions": "Introductory dose equivalent terminology. Avoid treating RBE as identical to modern protection weighting factors or inferring effective dose or patient risk.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, radiation type and units table",
+     "quote": "they also depend on the type of radiation and the type of tissue."
+    },
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, radiation type and units table",
+     "quote": "relative biological effectiveness (RBE) or quality factor (QF)"
+    },
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, radiation type and units table",
+     "quote": "Dose Equivalent Sievert (Sv) 1 J/kg × RBE rem Sv = 100 rem"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19",
+   "data": {
+    "remPerSievert": 100
+   }
+  },
+  {
+   "id": "RXP-13",
+   "topic": "Radiation physics and biology",
+   "claim": "Cancer can be a delayed outcome of exposure. A linear risk model extrapolates from high doses to low doses and assumes some cancer risk even at very small nonzero doses.",
+   "conditions": "Model assumption only. Do not infer individual cancer risk or attribute a cancer to a particular examination.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, long-term effects and the linear hypothesis",
+     "quote": "The two known long-term effects of radiation are cancer and genetic defects."
+    },
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, long-term effects and the linear hypothesis",
+     "quote": "The risk of a radiation-induced cancer for low and moderate doses is generally assumed to be proportional to the risk known for high doses."
+    },
+    {
+     "src": "rxp-m42652",
+     "loc": "32.2, long-term effects and the linear hypothesis",
+     "quote": "Under this assumption, any dose of radiation, no matter how small, involves a risk to human health. This is called the linear hypothesis"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-1",
+   "topic": "Patient Selection for Dental Radiographic Examinations",
+   "claim": "The 2026 recommendations update the 2012 ADA/FDA guide. Examine the patient before taking images and base the decision on individual findings and needs.",
+   "conditions": "Use the older guide only when explicitly identified.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Patient Selection for Dental Radiographic Examinations",
+     "quote": "As an update to the 2012 American Dental Association (ADA) and US Food and Drug Administration “Dental Radiographic Examinations: Recommendations for Patient Selection and Limiting Radiation Exposure,” 5 in 2026, the ADA"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Patient Selection for Dental Radiographic Examinations",
+     "quote": "performing a thorough clinical examination prior to taking images"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Patient Selection for Dental Radiographic Examinations",
+     "quote": "based on each individual patient’s needs"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-2",
+   "topic": "Patient Selection for Dental Radiographic Examinations",
+   "claim": "History and disease susceptibility inform the risk-benefit decision. The recommendations guide clinical judgment and do not function as regulations.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Patient Selection for Dental Radiographic Examinations",
+     "quote": "weigh the benefits of taking dental radiographs against the risk"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Patient Selection for Dental Radiographic Examinations",
+     "quote": "knowing the patient’s health history and vulnerability to oral disease"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Patient Selection for Dental Radiographic Examinations",
+     "quote": "not intended to be standards of care, nor requirements or regulations"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-3",
+   "topic": "ALARA",
+   "claim": "ALARA calls for justifying exposure against benefit and minimizing necessary exposure as far as reasonably achievable.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "ALARA",
+     "quote": "all X-ray exposures are justified in relation to their benefits"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "ALARA",
+     "quote": "necessary exposures are kept as low as reasonably achievable"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-4",
+   "topic": "Radiation Exposure in Dentistry and Dental Radiation in Context",
+   "claim": "Effective dose combines tissue doses using weights for radiation-sensitive tissues.",
+   "conditions": "No conversion from a single absorbed dose or prediction of individual risk.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Radiation Exposure in Dentistry and Dental Radiation in Context",
+     "quote": "effective dose, a term applied to the weighted sum of doses to tissues that are sensitive to radiation"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-5",
+   "topic": "Dental Imaging Safety",
+   "claim": "Try to use earlier images. Digital receptors and rectangular collimation, which confines the beam to the region being examined, help limit exposure.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "making a good-faith attempt to use radiographs acquired at from previous dental exams"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "Using digital receptors instead of conventional film for imaging"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "Restricting the x-ray beam’s size to the area that needs to be examined (an approach called rectangular collimation)"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-6",
+   "topic": "Dental Imaging Safety",
+   "claim": "The ADA no longer recommends thyroid collars for dental imaging. A collar or apron can obstruct the beam, prompting another exposure. Observe applicable rules.",
+   "conditions": "Patient guidance. Do not apply to operator protection.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "thyroid collars (shields) are no longer recommended for any imaging procedures in dentistry"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "Thyroid collars and other shielding, such as lead aprons, can block the primary X-ray beam, which may result in the need for additional radiographs being taken."
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "Adhering to all applicable federal, state and local regulations on radiation safety"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-7",
+   "topic": "Dental Imaging Safety",
+   "claim": "Consider CBCT only if methods with less exposure cannot answer the clinical question.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "Incorporating CBCT only when lower-exposure options will not provide the necessary diagnostic information"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-8",
+   "topic": "Image Gently Campaign",
+   "claim": "For children, tailor the exposure time to child size, limit the beam and select views for individual need.",
+   "conditions": "No numerical exposure prescription.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Image Gently Campaign",
+     "quote": "select X-rays for individual needs, not as a routine"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Image Gently Campaign",
+     "quote": "collimate the beam to the area of interest"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Image Gently Campaign",
+     "quote": "“child-size” the exposure time"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-9",
+   "topic": "Dental Radiographic Technology",
+   "claim": "Exposure creep can occur when an operator increases exposure to make digital noise less conspicuous.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Radiographic Technology",
+     "quote": "in an effort to diminish the appearance of image “noise,” the individual taking the radiograph may increase the dose of X-ray exposure"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Radiographic Technology",
+     "quote": "Sometimes termed “exposure creep,”"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-10",
+   "topic": "Dental Imaging Safety",
+   "claim": "Careful patient positioning helps limit unnecessary exposure.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "Patients can be more effectively protected from unnecessary radiation exposure"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "making sure patients are properly positioned so the best radiograph can be taken"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-11",
+   "topic": "Dental Radiology, B.1–2",
+   "claim": "Use gloves during radiography and additional PPE as appropriate when spatter is likely. Favor disposable or heat-tolerant intraoral devices and clean and heat-sterilize reusable heat-tolerant holders between patients.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Radiology, B.1–2",
+     "quote": "Wear gloves when exposing radiographs"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Radiology, B.1–2",
+     "quote": "Use other PPE (e.g., protective eyewear, mask, and gown) as appropriate if spattering of blood or other body fluids is likely"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Radiology, B.1–2",
+     "quote": "Use heat-tolerant or disposable intraoral devices whenever possible"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Radiology, B.1–2",
+     "quote": "Clean and heat-sterilize heat-tolerant devices between patients."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-12",
+   "topic": "Dental Radiology, B.4",
+   "claim": "For semicritical digital sensors use FDA-cleared barriers. Between patients clean and heat sterilize or high-level disinfect as compatible with manufacturer instructions.",
+   "conditions": "See RXS-13 for sensors intolerant of both processes.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Radiology, B.4",
+     "quote": "The following apply for digital radiography sensors: a. Use FDA-cleared barriers"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Radiology, B.4",
+     "quote": "Clean and heat-sterilize, or high-level disinfect, between patients, barrier-protected semicritical items."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Radiology, B.4",
+     "quote": "Consult with the manufacturer for methods of disinfection and sterilization of digital radiology sensors"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-13",
+   "topic": "Dental Radiology, B.4",
+   "claim": "CDC minimum if a sensor tolerates neither heat sterilization nor high-level disinfection is an FDA-cleared barrier plus cleaning and intermediate-level disinfection between patients with an EPA-registered hospital product carrying a tuberculocidal claim. Consult the manufacturer.",
+   "conditions": "Only the fallback to RXS-12. Never rely on a barrier alone.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Radiology, B.4",
+     "quote": "If the item cannot tolerate these procedures then, at a minimum, protect with an FDA-cleared barrier and clean and disinfect with an EPA-registered hospital disinfectant with intermediate-level (i.e., tuberculocidal claim) activity, between patients."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Dental Radiology, B.4",
+     "quote": "Consult with the manufacturer for methods of disinfection and sterilization of digital radiology sensors"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-1",
+   "topic": "Receptors and image quality",
+   "claim": "Conventional dental film requires chemical processing.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc8771371",
+     "loc": "Introduction",
+     "quote": "Conventional radiography uses dental films that require chemical solutions for processing"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-2",
+   "topic": "Receptors and image quality",
+   "claim": "Charge-coupled device (CCD) and complementary metal oxide semiconductor (CMOS) systems can send an image directly to a display in real time.",
+   "conditions": "The example uses a cable. Do not require all sensors to be wired.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc8771371",
+     "loc": "Introduction",
+     "quote": "A direct method using a charge-coupled device (CCD) or complementary metal oxide semiconductor (CMOS) sensors"
+    },
+    {
+     "src": "rad-pmc8771371",
+     "loc": "Introduction",
+     "quote": "transmit the signal of the exposed plate directly over a wire with a real-time image on the monitor"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-3",
+   "topic": "Receptors and image quality",
+   "claim": "A photostimulable phosphor storage plate (PSP) holds a latent image after exposure. A laser scanner reads the plate for display. The plate can be erased and reused.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc8771371",
+     "loc": "Introduction",
+     "quote": "photostimulable phosphor storage plate (PSP), which forms a latent image when exposed to radiation."
+    },
+    {
+     "src": "rad-pmc8771371",
+     "loc": "Introduction",
+     "quote": "The stored energy is then transported to a computer for display using a laser scanner"
+    },
+    {
+     "src": "rad-pmc8771371",
+     "loc": "Introduction",
+     "quote": "they are reusable after erasing the image"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-4",
+   "topic": "Receptors and image quality",
+   "claim": "The broad dynamic range of a PSP offers some latitude for correcting exposure errors.",
+   "conditions": "No guarantee of recovery from severe exposure errors.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Introduction",
+     "quote": "PSPs have a wide dynamic range that provides flexibility for correcting underexposed and overexposed images"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-5",
+   "topic": "Receptors and image quality",
+   "claim": "Leaving an exposed PSP unprotected in room light while delaying the scan can release stored electrons and yield a whiter, noisier image.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Discussion",
+     "quote": "If the scanning of an exposed PSP is delayed without protection from the ambient light, latent electrons in the image are released spontaneously."
+    },
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Discussion",
+     "quote": "These electrons cause noisy and whiter image views."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-6",
+   "topic": "Receptors and image quality",
+   "claim": "Bending or rough handling can permanently scratch a PSP. A bend can leave a line with local distortion and density changes.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Introduction and Results, Operator errors",
+     "quote": "PSP is susceptible to bending and damage during handling, which causes permanent scratching on the receptor."
+    },
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Introduction and Results, Operator errors",
+     "quote": "Bending the PSP to reduce the patient's discomfort causes a slight line on the bent area, and this also produces distortion and density differences"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-7",
+   "topic": "Receptors and image quality",
+   "claim": "Debris on the active plate surface can obstruct the scanning laser and produce a radiopaque artifact.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Discussion",
+     "quote": "Dirt on the active side of the plate blocks the laser light and causes radiopaque artifacts."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-8",
+   "topic": "Receptors and image quality",
+   "claim": "Incomplete erasure of a PSP can leave an image from its previous use on the next study.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Discussion",
+     "quote": "An inadequate erasing process causes a ghost image of the previous exposure to appear on the image."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-9",
+   "topic": "Receptors and image quality",
+   "claim": "Digital processing can change brightness and contrast after exposure.",
+   "conditions": "This applies to captured data. No claim that a display change restores missing anatomy.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc8771371",
+     "loc": "Introduction",
+     "quote": "digital radiography, which allows image manipulation to correct the visual characteristics of the image, such as contrast, brightness, and density"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-10",
+   "topic": "Receptors and image quality",
+   "claim": "Compared with direct CCD and CMOS sensors, the authors describe flexible, thin PSPs with lower spatial resolution and more steps before display.",
+   "conditions": "A general comparison in the study introduction, not a measured ranking of every current device.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Introduction",
+     "quote": "When compared to charge-coupled device (CCD) or complementary metal-oxide semiconductor (CMOS) direct digital sensors"
+    },
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Introduction",
+     "quote": "wireless connectivity, flexibility, and thin design"
+    },
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Introduction",
+     "quote": "PSP has a lower spatial resolution and a higher image acquisition time"
+    },
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Introduction",
+     "quote": "more steps are needed to visualize the images compared to CCD and CMOS sensors"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-11",
+   "topic": "Intraoral technique and errors",
+   "claim": "Use a receptor parallel to the tooth’s long axis in the paralleling technique. The central beam meets both at right angles. This arrangement aims to reduce distortion and improve reproducibility.",
+   "conditions": "The review describes the rationale. Do not claim superior results in every setting.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc10378420",
+     "loc": "Introduction",
+     "quote": "placing the film receptor parallel to the long axis of the target tooth such that the central x-ray beam is directed perpendicular to both the receptor and the tooth"
+    },
+    {
+     "src": "rad-pmc10378420",
+     "loc": "Introduction",
+     "quote": "P tech is more reproducible and produces less distortion"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-12",
+   "topic": "Intraoral technique and errors",
+   "claim": "For a bisecting-angle view the lingual receptor and long axis of the tooth form an angle. Direct the central ray perpendicular to the imaginary line that halves this angle to reproduce tooth length.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc11966014",
+     "loc": "Introduction",
+     "quote": "the X-ray receptor is positioned on the lingual surface of the tooth, angled relative to its long axis."
+    },
+    {
+     "src": "rad-pmc11966014",
+     "loc": "Introduction",
+     "quote": "An imaginary bisector then splits this angle, and the central ray is directed perpendicularly to it."
+    },
+    {
+     "src": "rad-pmc11966014",
+     "loc": "Introduction",
+     "quote": "This setup forms 2 congruent triangles, thereby ensuring an accurate representation of the tooth's length."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-13",
+   "topic": "Intraoral technique and errors",
+   "claim": "Tori or a shallow palate can impede parallel placement. The bisecting-angle technique offers an alternative when anatomy limits positioning.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc11966014",
+     "loc": "Introduction",
+     "quote": "challenges in achieving parallelism between the tooth and the image receptor, particularly in patients with anatomical variations such as shallow palates or tori"
+    },
+    {
+     "src": "rad-pmc11966014",
+     "loc": "Introduction",
+     "quote": "the BAT is advantageous in cases with anatomical constraints"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-14",
+   "topic": "Intraoral technique and errors",
+   "claim": "Overlapping proximal surfaces suggest a horizontal beam angulation error.",
+   "conditions": "An overlap does not prove that a single cause is responsible.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc12897439",
+     "loc": "2.5 Image Evaluation and Error Assessment",
+     "quote": "Proximal overlap was defined as superimposition of adjacent proximal tooth surfaces due to incorrect horizontal angulation."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-15",
+   "topic": "Intraoral technique and errors",
+   "claim": "Misalignment between beam and receptor can leave a sharply outlined, unexposed radiopaque region on a bitewing. A small cone cut can spare the area of interest.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc13734376",
+     "loc": "Methods, Cone Cutting Error",
+     "quote": "part of the image appears as a well‐defined, radiopaque, non‐exposed area due to improper alignment of the X‐ray beam with the receptor"
+    },
+    {
+     "src": "rad-pmc13734376",
+     "loc": "Methods, Cone Cutting Error",
+     "quote": "(Minimal) CCE that does not affect the ROI"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-16",
+   "topic": "Intraoral technique and errors",
+   "claim": "On a bitewing, aim to include upper and lower teeth evenly. The position of the occlusal plane helps assess receptor placement.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc13734376",
+     "loc": "Methods, Incorrect Receptor Placement",
+     "quote": "the receptor should be placed so that the upper and lower teeth are evenly captured in the image."
+    },
+    {
+     "src": "rad-pmc13734376",
+     "loc": "Methods, Incorrect Receptor Placement",
+     "quote": "the position of the occlusal plane can be used to evaluate receptor placement"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-17",
+   "topic": "Intraoral technique and errors",
+   "claim": "A software edge masking error can mimic a cone cut. Recurrence in the same region across successive PSP images warrants considering masking.",
+   "conditions": "A clue only. The investigators could not reliably distinguish the two retrospectively.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Results, Software artifacts",
+     "quote": "Defective edge masking causes part of an image to be missing, so that it resembles a cone-cut image"
+    },
+    {
+     "src": "rad-pmc6761057",
+     "loc": "Results, Software artifacts",
+     "quote": "the system gave the edge masking defect error for consecutive images that had a cone-cut appearance in the same region of images"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-18",
+   "topic": "Intraoral technique and errors",
+   "claim": "Too little vertical angulation can elongate a tooth image. Excessive vertical angulation can cause foreshortening.",
+   "conditions": "Assume receptor placement is otherwise appropriate. These are technical errors, not diagnoses of actual root length.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc12897439",
+     "loc": "2.5 Image Evaluation and Error Assessment",
+     "quote": "Elongation referred to an apparent increase in tooth height caused by insufficient vertical angulation, whereas foreshortening was defined as apparent shortening of the tooth resulting from excessive vertical angulation."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-19",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "The rotating tube and receptor form an arch-shaped image layer called the focal trough. Structures outside the layer may also appear.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc10985519",
+     "loc": "Introduction",
+     "quote": "the tube and image receptor rotate around the patient to form a focal trough that matches the shape of the dental arch"
+    },
+    {
+     "src": "rad-pmc10985519",
+     "loc": "Introduction",
+     "quote": "The focal trough is also called the image layer"
+    },
+    {
+     "src": "rad-pmc10985519",
+     "loc": "Introduction",
+     "quote": "structures other than those in the focal trough are often visible on the image"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-20",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "A head position too far forward can make anterior teeth look narrow and blurry.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Radiographic errors of positioning",
+     "quote": "the patient's head is positioned in front of the focus, which leads to an image with dental arches, particularly the front teeth, with a blurred, shortened, and narrowed appearance"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-21",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "Too far back, the anterior teeth can look broad and blurry.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Radiographic errors of positioning",
+     "quote": "When the patient's head is positioned behind the plane of focus, the dental arches, especially in the anterior teeth, appear blurred and expanded in the horizontal direction."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-22",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "With the chin elevated, the occlusal curve can flatten or invert and the hard palate may overlap maxillary roots.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Radiographic errors of positioning",
+     "quote": "If the chin was elevated, the occlusal plane on the radiograph will appear flat or inverted"
+    },
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Radiographic errors of positioning",
+     "quote": "the shadow of the radiopaque palate bone can overlap the roots of the maxillary teeth"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-23",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "Tipping the head forward with the chin down can exaggerate the occlusal curve and blur the lower incisor apices.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Radiographic errors of positioning",
+     "quote": "When the patient's head is tilted forward, the occlusal plane becomes excessively curved in panoramic radiographs."
+    },
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Radiographic errors of positioning",
+     "quote": "In this scenario, the apexes of the lower incisors also appear out of focus."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-24",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "Head rotation can cause apparent side-to-side differences in tooth, ramus and condyle size.",
+   "conditions": "Asymmetry alone is nonspecific. Do not assign a direction from this record.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Radiographic errors of positioning",
+     "quote": "When patients turn their head to one side, the teeth appear to be extended on one side of the midline"
+    },
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Radiographic errors of positioning",
+     "quote": "the teeth on the opposite side appear shortened"
+    },
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Radiographic errors of positioning",
+     "quote": "the ascending mandible on one side appears much larger than that of the other, and the condyles appear to be different sizes"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-25",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "With a bite block, have the patient bite, close the lips and press the tongue to the palate. An air gap above the tongue can obscure the upper root tips with a dark band.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Panoramic radiography and Radiographic errors of positioning",
+     "quote": "patients should be instructed to bite on the bite block, close their lips, and push their tongue against the roof of their mouth"
+    },
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Panoramic radiography and Radiographic errors of positioning",
+     "quote": "the presence of a radiolucent band at the apex of the upper teeth is an indication that tongue contact with the upper palate was not sufficient"
+    },
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Panoramic radiography and Radiographic errors of positioning",
+     "quote": "A dark air space between the dorsum of the tongue and the hard and soft palates (palatoglossal air spaces) obscure the apical region of the maxillary teeth."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-26",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "Slumping can create a shadow over the mandibular symphysis. Check for an upright back and extended neck before exposure.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc3534173",
+     "loc": "Discussion",
+     "quote": "A ghost shadow on the symphysis may be attributed to patient slumping"
+    },
+    {
+     "src": "rad-pmc3534173",
+     "loc": "Discussion",
+     "quote": "the patient's back and spine are erect with the neck extended"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-27",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "A single earring can yield a real and a ghost image. The typical ghost forms when the object lies between the tube and the rotation center.",
+   "conditions": "Additional projections can occur depending on equipment geometry.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc10985519",
+     "loc": "Introduction and Figure 4, R2",
+     "quote": "one real image and one ghost image may appear due to one earring"
+    },
+    {
+     "src": "rad-pmc10985519",
+     "loc": "Introduction and Figure 4, R2",
+     "quote": "R2 (typical ghost image): The right earring is located between the tube and the center of rotation."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-28",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "The earring projects a real image when it is on the receptor side of the rotation center. In the reported case even a real projection could look like a ghost.",
+   "conditions": "The additional pseudo-ghost projection was specific to the study geometry.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc10985519",
+     "loc": "Results, R0 and R1",
+     "quote": "the right earring was a real image located between the center of rotation and the image receptor"
+    },
+    {
+     "src": "rad-pmc10985519",
+     "loc": "Results, R0 and R1",
+     "quote": "the right earring was located between the center of rotation and the image receptor, so this image (R1) was a real image (ghost-like real image, pseudo-ghost image)"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-29",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "A ghost can appear on the opposite side, magnified, higher and less distinct than the source image.",
+   "conditions": "Earring case and marker experiment. These are clues, not invariant criteria.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc10985519",
+     "loc": "Panoramic radiograph with atypical ghost images and Results",
+     "quote": "the ghost images formed by the earrings expanded horizontally and vertically and appeared blurred and higher than their original positions"
+    },
+    {
+     "src": "rad-pmc10985519",
+     "loc": "Panoramic radiograph with atypical ghost images and Results",
+     "quote": "enlarged and faintly observed in the ghost images on the contralateral side"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-30",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "Patient motion or poor posture can cause blurring and a step in the lower mandibular border.",
+   "conditions": "A possible artifact. Do not exclude an actual injury from this finding.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc3972400",
+     "loc": "Radiographic errors of positioning",
+     "quote": "Incorrect patient posture and movement during radiography can produce a \"ghost image\" that appears as blurred areas in the image and forms large step defects in the inferior border of the mandible"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-31",
+   "topic": "Panoramic technique, ghost images and errors",
+   "claim": "Some panoramic positioning errors leave the image diagnostically usable. Others can distort the image through unequal vertical and horizontal magnification, blur or superimposition.",
+   "conditions": "Assess the diagnostic task. No rule to repeat every imperfect study.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc3534173",
+     "loc": "Results and Discussion",
+     "quote": "containing errors which did not detract from the diagnostic utility of the radiograph"
+    },
+    {
+     "src": "rad-pmc3534173",
+     "loc": "Results and Discussion",
+     "quote": "minor errors in positioning manifest as distortions due to unequal vertical and horizontal magnification, overlap of teeth, and a loss of image sharpness"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXQ-32",
+   "topic": "Intraoral technique and errors",
+   "claim": "A missing apex may reflect beam or receptor placement. Motion can cause blur.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rad-pmc12897439",
+     "loc": "2.5 Image Evaluation and Error Assessment",
+     "quote": "Apical cut referred to incomplete visualization of the apical region caused by improper receptor placement or beam positioning."
+    },
+    {
+     "src": "rad-pmc12897439",
+     "loc": "2.5 Image Evaluation and Error Assessment",
+     "quote": "Blur was defined as loss of image sharpness attributable to motion during exposure."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-1",
+   "topic": "Normal landmarks",
+   "claim": "A panoramic study found the mental foramen was often round, commonly between the lower premolars horizontally and below their apices vertically.",
+   "conditions": "Study population only. Position varies.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxd-11803076",
+     "loc": "Abstract, conclusions",
+     "quote": "The MF is most commonly situated horizontally between the lower premolars and vertically below the apices of these teeth."
+    },
+    {
+     "src": "rxd-11803076",
+     "loc": "Abstract, conclusions",
+     "quote": "The majority of MFs showed a round shape"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-2",
+   "topic": "Normal landmarks",
+   "claim": "On panoramic imaging the mental foramen can mimic a periapical radiolucent lesion.",
+   "conditions": "No prevalence estimate. Do not assume every lucency near the premolars is normal.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-11803076",
+     "loc": "Results, Table 8",
+     "quote": "the manifestation of the MF displayed similarities with periapical radiolucent lesions"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-3",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "A well-circumscribed, unilocular radiolucency with a sclerotic edge near the apex of a nonvital tooth suggests a radicular cyst.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-3948901",
+     "loc": "Radicular cyst, Fig. 1",
+     "quote": "Radicular cyst. a OPT. Unilocular radiolucent lesion with well-defined borders"
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Radicular cyst, Fig. 1",
+     "quote": "a unilocular periapical lesion with well-defined, sclerotic borders in close vicinity of the apical portion of the root of a non-vital tooth"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-4",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "A residual cyst is a periapical cyst left behind after removal of a nonvital tooth. It can look like a radicular cyst at the extraction site.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-3948901",
+     "loc": "Residual cyst, Fig. 2",
+     "quote": "Residual cysts are periapical cysts retained in the jaw after surgical removal of a non-vital tooth"
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Residual cyst, Fig. 2",
+     "quote": "Residual cysts are common and have similar clinical and radiological features as radicular cysts."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-5",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "A dentigerous cyst typically produces a defined, single-chamber lucency around an unerupted crown and attaches at the tooth neck. Small lesions can resemble a normal follicle.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-3948901",
+     "loc": "Dentigerous cyst, Fig. 3",
+     "quote": "a unilocular, well-defined radiolucent lesion with sclerotic borders around an unerupted tooth crown"
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Dentigerous cyst, Fig. 3",
+     "quote": "The cyst is attached at the level of the tooth neck and surrounds the crown."
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Dentigerous cyst, Fig. 3",
+     "quote": "Small follicular cysts may be difficult to differentiate from a normal dental follicle."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-6",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "An odontogenic keratocyst may have scalloped borders and one or several compartments. The posterior mandible and ramus are common sites. Adjacent root resorption is uncommon but can resemble ameloblastoma when present.",
+   "conditions": "The source uses the older name KCOT. Use the imaging findings only, without inferring classification or excluding other lesions.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-3948901",
+     "loc": "Keratocyst, Fig. 4",
+     "quote": "in the posterior body or in the ascending ramus of the mandible"
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Keratocyst, Fig. 4",
+     "quote": "Smaller lesions tend to be unilocular, while larger lesions tend to be multilocular."
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Keratocyst, Fig. 4",
+     "quote": "KCOTs show well-delineated, sclerotic or scalloped borders"
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Keratocyst, Fig. 4",
+     "quote": "The adjacent teeth are only rarely resorbed; however, when this is the case, differentiation from ameloblastoma may be very difficult"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-7",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "Ameloblastoma often involves the posterior mandible and may produce an expansile multilocular soap-bubble lucency with displaced teeth or root resorption. A single chamber is also possible.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-3948901",
+     "loc": "Ameloblastoma, Figs. 6 and 7",
+     "quote": "most lesions being located in the mandible (posterior body and ramus region)"
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Ameloblastoma, Figs. 6 and 7",
+     "quote": "unilocular or multilocular radiolucent lesions (“soap bubble” or “honeycomb” appearance) with sclerotic borders, displaced adjacent teeth with root resorption and/or extensive bone expansion"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-8",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "A simple bone cyst often appears as a single well-defined lucency with an upper margin scalloping between roots. Tooth displacement is uncommon.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-3948901",
+     "loc": "Simple bone cyst",
+     "quote": "most SBCs appear as unilocular, well-defined radiolucent lesions"
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Simple bone cyst",
+     "quote": "usually there is no tooth displacement"
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Simple bone cyst",
+     "quote": "The superior margins are irregular and scallop around teeth roots."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-9",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "A Stafne defect is often an incidental, oval, sharply outlined lucency in the lingual cortex of the posterior mandible.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-3948901",
+     "loc": "Stafne cyst, Fig. 16",
+     "quote": "Stafne cysts are often incidental findings"
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Stafne cyst, Fig. 16",
+     "quote": "ovoid, well-defined radiolucent cortical defects on the lingual surface of the posterior mandible"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-10",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "Periapical cemento-osseous dysplasia commonly lies near vital lower anterior teeth. An early lucency can develop internal sclerosis and retain a lucent rim. The lesion does not fuse to the root.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-8034399",
+     "loc": "Cemento-osseous dysplasia, Fig. 1",
+     "quote": "Periapical COD is seen adjacent to a tooth-bearing area associated with one or more vital mandibular anterior teeth"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Cemento-osseous dysplasia, Fig. 1",
+     "quote": "all three subtypes appear initially lytic and show progression to a heterogenous sclerotic lesion, often with a radiolucent rim"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Cemento-osseous dysplasia, Fig. 1",
+     "quote": "cemento-osseous dysplasia lesions do not fuse directly to the tooth root"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-11",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "A sharply outlined sclerotic apical mass fused to the root and surrounded by a lucent halo favors cementoblastoma. Root fusion helps separate it from condensing osteitis and cemento-osseous dysplasia.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-8034399",
+     "loc": "Cementoblastoma, Fig. 4",
+     "quote": "cementoblastomas appear as a periapical, sclerotic, sharply marginated lesion with a low-attenuation halo"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Cementoblastoma, Fig. 4",
+     "quote": "They directly fuse to the root of the tooth"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Cementoblastoma, Fig. 4",
+     "quote": "not seen in other periapical lesions such as cemento-osseous dysplasia and condensing osteitis"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-12",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "A defined, nonexpansile posterior alveolar opacity without a lucent rim, symptoms or inflammatory association fits idiopathic osteosclerosis.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-8034399",
+     "loc": "Idiopathic osteosclerosis, Fig. 6",
+     "quote": "Idiopathic osteosclerosis is an asymptomatic, nonexpansile, localized radiopaque lesion observed in the alveolar process in posterior regions"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Idiopathic osteosclerosis, Fig. 6",
+     "quote": "it is not associated with inflammation"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Idiopathic osteosclerosis, Fig. 6",
+     "quote": "a well-defined radiopaque, round, elliptical or spiculated mass"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Idiopathic osteosclerosis, Fig. 6",
+     "quote": "A low-attenuation rim is not seen."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-13",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "A compound odontoma forms small toothlike units and favors the anterior maxilla. A complex odontoma forms a dense irregular mass and favors the molar region. Odontomas can impede eruption.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-8034399",
+     "loc": "Odontoma",
+     "quote": "Compound odontomas consist of multiple small toothlike structures called denticles and most commonly arise in the anterior maxilla"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Odontoma",
+     "quote": "Complex odontomas appear as an amorphous hyperattenuating conglomerate mass of enamel and dentin most commonly in the molar regions"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Odontoma",
+     "quote": "may obstruct tooth eruption"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-14",
+   "topic": "Radiolucent and radiopaque differentials",
+   "claim": "Fibrous dysplasia can give bone a ground-glass opacity. It affects the maxilla more often than the mandible.",
+   "conditions": "A pattern for the differential. Imaging alone does not establish histology.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-8034399",
+     "loc": "Fibrous dysplasia, Fig. 8",
+     "quote": "The maxilla is involved more frequently than the mandible."
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Fibrous dysplasia, Fig. 8",
+     "quote": "Typically, the lesion is radiopaque with ground glass appearance"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-15",
+   "topic": "Normal landmarks",
+   "claim": "On CBCT the median lingual foramen can appear as a rounded or oval lucency with a defined opaque edge below the mandibular central incisor apices. Nearby opacities may represent the genial tubercles.",
+   "conditions": "The relationship to the tubercles varies.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxd-11994971",
+     "loc": "Introduction",
+     "quote": "round or ovoid radiolucent canal surrounded by a peripheral well-defined radiopaque border"
+    },
+    {
+     "src": "rxd-11994971",
+     "loc": "Introduction",
+     "quote": "in the midline commonly inferior to the level of the apices of the mandibular central incisors"
+    },
+    {
+     "src": "rxd-11994971",
+     "loc": "Introduction",
+     "quote": "The radiopacities near to or surrounding the foramen has been reported to be the genial tubercles."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXD-16",
+   "topic": "Normal landmarks",
+   "claim": "The median lingual foramen can lie above or below the genial tubercles.",
+   "conditions": "CBCT observations. Avoid population frequency claims.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "rxd-11994971",
+     "loc": "Results, Figs. 3 and 4",
+     "quote": "Medial lingual foramen above the genial tubercle."
+    },
+    {
+     "src": "rxd-11994971",
+     "loc": "Results, Figs. 3 and 4",
+     "quote": "Medial lingual foramen below the genial tubercle."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-19"
+  },
+  {
+   "id": "RXS-14",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "Clinical Contact Surfaces",
+   "claim": "Remove a used barrier while gloved. Inspect and address contamination, then remove gloves and perform hand hygiene before placing a fresh barrier.",
+   "conditions": "",
+   "units": [
+    "rad"
+   ],
+   "recorded": "2026-12-19",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Clinical Contact Surfaces",
+     "quote": "while DHCP are still gloved. After removing the barrier, examine the surface to make sure it did not become soiled inadvertently."
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Clinical Contact Surfaces",
+     "quote": "after removing gloves and performing hand hygiene, DHCP should place clean barriers on these surfaces before the next patient"
+    }
+   ]
+  },
+  {
+   "id": "RXS-15",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "Environmental Infection Control",
+   "claim": "Visible dirt can hinder disinfection of the surface.",
+   "conditions": "",
+   "units": [
+    "rad"
+   ],
+   "recorded": "2026-12-19",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Environmental Infection Control",
+     "quote": "removing organic matter, salts, and visible soils, all of which interfere with microbial inactivation"
+    }
+   ]
+  },
+  {
+   "id": "RXS-16",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "Imaging for postoperative implant care",
+   "claim": "For postoperative implant assessment the ACP recommends periapical or panoramic views, or both.",
+   "conditions": "",
+   "units": [
+    "rad"
+   ],
+   "recorded": "2026-12-19",
+   "cites": [
+    {
+     "src": "acp-implant-imaging",
+     "loc": "Imaging for postoperative implant care",
+     "quote": "Conventional periapical and/or panoramic radiographs for postoperative assessment of implants are recommended."
+    }
+   ]
+  },
+  {
+   "id": "RXS-17",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "Discussion",
+   "claim": "Multiple panoramic warning signs can suggest increased risk to the inferior alveolar nerve.",
+   "conditions": "",
+   "units": [
+    "rad"
+   ],
+   "recorded": "2026-12-19",
+   "cites": [
+    {
+     "src": "pmc-pano-signs-2018",
+     "loc": "Discussion",
+     "quote": "The presence of two or more signs on panoramic radiography may demonstrate an elevated risk of IAN exposure or injury"
+    }
+   ]
+  },
+  {
+   "id": "RXI-2",
+   "topic": "img-rad-0002",
+   "status": "verified",
+   "risk": "medium",
+   "units": [
+    "rad"
+   ],
+   "recorded": "2026-12-19",
+   "claim": "The bitewing shows the distal lesion of the upper right first premolar (FDI 14). The clinical panel documents cavitation after cleaning.",
+   "conditions": "This image only. No inference of laterality on an unmarked view, tissue diagnosis or cavitation from the image alone.",
+   "cites": [
+    {
+     "src": "rad-image-13099902",
+     "loc": "Figure 9a–b",
+     "quote": "Distal Cl II moderate preparation (tooth 14) on HCR patient"
+    },
+    {
+     "src": "rad-image-13099902",
+     "loc": "Figure 9a–b",
+     "quote": "Bitewing x-rays (b) Visible cavitation after air flow cleaning"
+    }
+   ]
+  },
+  {
+   "id": "RXI-3",
+   "topic": "img-rad-0003",
+   "status": "verified",
+   "risk": "medium",
+   "units": [
+    "rad"
+   ],
+   "recorded": "2026-12-19",
+   "claim": "The lower incisor periapical view shows a lucency at the apices with displacement of the incisor roots.",
+   "conditions": "This image only. No inference of laterality on an unmarked view, tissue diagnosis or cavitation from the image alone. Read from the published image on 2026-12-30, not stated in the source text: both central incisor roots keep their length and taper to narrow tips, the canals diverge toward the apices, and the lower edge of the image cuts off the lucency.",
+   "cites": [
+    {
+     "src": "rad-image-10777889",
+     "loc": "Figure 1",
+     "quote": "A large radiolucency was observed in the radiographic examination, extending from the left lateral incisor to the right lateral incisor, showing at the root apex and displacing the roots of both mandibular incisors."
+    }
+   ]
+  },
+  {
+   "id": "RXI-4",
+   "topic": "img-rad-0004",
+   "status": "verified",
+   "risk": "medium",
+   "units": [
+    "rad"
+   ],
+   "recorded": "2026-12-19",
+   "claim": "The dark band over the upper roots here reflects air between tongue and palate.",
+   "conditions": "This image only. No inference of laterality on an unmarked view, tissue diagnosis or cavitation from the image alone.",
+   "cites": [
+    {
+     "src": "rad-image-13802061",
+     "loc": "Figure 1A",
+     "quote": "a radiolucent area is superimposed over the apices of the maxillary teeth due to the palatoglossal airspace created by failure of the tongue dorsum to contact the palate"
+    }
+   ]
+  },
+  {
+   "id": "RXI-5",
+   "topic": "img-rad-0005",
+   "status": "verified",
+   "risk": "medium",
+   "units": [
+    "rad"
+   ],
+   "recorded": "2026-12-19",
+   "claim": "The exaggerated V-shaped occlusal curve in this image reflects forward head tilt.",
+   "conditions": "This image only. No inference of laterality on an unmarked view, tissue diagnosis or cavitation from the image alone.",
+   "cites": [
+    {
+     "src": "rad-image-13802061",
+     "loc": "Figure 1B",
+     "quote": "The patient tilts the head forward: a V-shaped smile line"
+    }
+   ]
+  },
+  {
+   "id": "RXI-6",
+   "topic": "img-rad-0006",
+   "status": "verified",
+   "risk": "medium",
+   "units": [
+    "rad"
+   ],
+   "recorded": "2026-12-19",
+   "claim": "The midline shadow here comes from the cervical spine in a slumped position.",
+   "conditions": "This image only. No inference of laterality on an unmarked view, tissue diagnosis or cavitation from the image alone.",
+   "cites": [
+    {
+     "src": "rad-image-13802061",
+     "loc": "Figure 1C",
+     "quote": "Slumped position: superimposition of the radiopaque shadow of the cervical vertebrae over the mandibular symphysis"
+    }
+   ]
+  },
+  {
+   "id": "RXI-7",
+   "topic": "img-rad-0008",
+   "claim": "This image shows a well-circumscribed lucency between the lower left lateral incisor and the unerupted canine, with the two roots pushed apart.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. It was a keratocyst on histology: never call it harmless.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0008-okc-2018",
+     "loc": "Figure 1B",
+     "quote": "a well-circumscribed radiolucent lesion displacing the roots of the mandibular left lateral incisor and non-erupted canine"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-8",
+   "topic": "img-rad-0009",
+   "claim": "This image shows a soap-bubble (multilocular) lucency with well-defined, non-sclerotic margins in the left mandibular body. Histology showed ameloblastoma.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. A keratocyst can look the same: ask for the next step, not the name.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0009-ameloblastoma",
+     "loc": "Figure legend, case 83",
+     "quote": "soap-bubble radiolucency with well-defined, without sclerotic margins in the left mandibular body"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-9",
+   "topic": "img-rad-0011",
+   "claim": "This occlusal image shows a well-defined lucency in the anterior maxilla. It was a nasopalatine duct cyst with vital incisors.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. That the pale band across the dark area is the nasal septum was read by eye.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0011-npdc-2013",
+     "loc": "Figure 2",
+     "quote": "Maxillary occlusal view showing well defined radiolucency in the anterior maxilla."
+    },
+    {
+     "src": "radi-0011-npdc-2013",
+     "loc": "Discussion",
+     "quote": "whereas a radicular cyst is associated with a pulpless tooth"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-10",
+   "topic": "img-rad-0014",
+   "claim": "This image shows retained primary teeth and many unerupted permanent and supernumerary teeth in a 15-year-old with cleidocranial dysplasia and an unusually mobile shoulder girdle.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Do not ask for a count or tooth numbers.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0014-ccd-2012",
+     "loc": "Case report",
+     "quote": "An orthopantomogram revealed multiple unerupted permanent teeth and supernumerary teeth in the mandibular anterior region"
+    },
+    {
+     "src": "radi-0014-ccd-2012",
+     "loc": "Case report",
+     "quote": "more than normal mobility of the shoulder girdle"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-11",
+   "topic": "img-rad-0015",
+   "claim": "This image shows large dense masses (osteomas) at both jaw angles with unerupted teeth in a patient with Gardner syndrome.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0015-gardner-2021",
+     "loc": "Case report",
+     "quote": "Bilateral mushroom-shaped osteomas affect the angle of the mandible"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-12",
+   "topic": "img-rad-0018",
+   "claim": "This image shows matching multilocular lucencies in both sides of the posterior mandible, thinned expanded cortices and displaced developing teeth in a child with cherubism.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0018-cherubism",
+     "loc": "Figure 3",
+     "quote": "bilateral multilocular radiolucent lesions involving the posterior mandible, with thinning and expansion of cortical plates and displacement of developing teeth"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-13",
+   "topic": "img-rad-0020",
+   "claim": "In this 11-year-old, the only premolar present among the second premolars is the lower right one. Nothing lies below the lower left primary second molar (tooth K).",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Upper premolars are also missing: never call the lower left one the only missing tooth.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0020-agenesis-2024",
+     "loc": "Figure 1",
+     "quote": "agenesis of the maxillary and mandibular premolars except the mandibular right second premolar"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-14",
+   "topic": "img-rad-0023",
+   "claim": "This image shows a calcified carotid artery as irregular vertical streaks beside the neck vertebrae, below and behind the jaw angle.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Do not claim narrowing. The thyroid and triticeous cartilages are not offered as choices.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0023-carotid-2019",
+     "loc": "Figure 2 (the image is a crop of it)",
+     "quote": "Panoramic radiograph illustrating bilateral vessel-outlining carotid artery calcifications"
+    },
+    {
+     "src": "radi-0023-carotid-2019",
+     "loc": "Discussion",
+     "quote": "Patients with CACs on PRs have an increased risk of vascular events compared to healthy controls without CACs"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-15",
+   "topic": "img-rad-0027",
+   "claim": "This image shows a dome-shaped antral pseudocyst on the floor of the right maxillary sinus.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. No teeth lie below it. No histology: ask for the most likely reading.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0027-pseudocyst-2024",
+     "loc": "Figure 1",
+     "quote": "A dome-shaped antral pseudocyst in the right maxillary sinus is shown"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-16",
+   "topic": "img-rad-0030",
+   "claim": "The source scored this bitewing as not diagnostic: the bone level was out of view at more than one site.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. A little bone shows between the last two lower teeth.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Figure 3",
+     "quote": "The bone level next to the teeth was not visible at more than one site"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-17",
+   "topic": "img-rad-0007",
+   "claim": "This left vertical bitewing shows root decay on the upper first molar, just past the restoration. It is largest on the distal side.",
+   "conditions": "This image only. The source also names the mesial sides of the upper teeth and the distal of the lower first molar: don't offer those as sound. That the distal area is the largest, and that the two root surfaces facing the lower premolar and molar gap look smooth, were read by eye.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0007-root-caries-2024",
+     "loc": "Figure 5",
+     "quote": "Note the extensive root caries involving the mesial and distal surfaces of the maxillary teeth and distal of the mandibular first molar."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-17",
+   "topic": "Reading lesion behavior",
+   "claim": "Displaced teeth generally point to a slow-growing lesion, and well-defined sclerotic borders are usually benign. Ill-defined margins, a wide transition zone and cortical breach point to malignancy.",
+   "conditions": "A pattern, not a diagnosis. Slow-growing lesions can still be aggressive locally or recur, so do not key \"harmless\" or \"no biopsy\" on it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Imaging approach",
+     "quote": "Displacement of teeth generally represents a slow-growing lesion."
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Conclusion or introduction",
+     "quote": "most radiolucent lesions with well-defined sclerotic borders are benign"
+    },
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Imaging approach",
+     "quote": "ill-defined margins, wide transition zone, cortical breach, periosteal reaction, and associated soft tissue"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-18",
+   "topic": "Reading lesion behavior",
+   "claim": "Imaging picks out the jaw lesions that need a biopsy; histology gives the definitive diagnosis.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-3948901",
+     "loc": "Introduction",
+     "quote": "crucial for the identification of those lesions, where biopsy is indicated for definitive histology"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-19",
+   "topic": "Soft tissue calcifications",
+   "claim": "A carotid calcification shows on a panoramic image as a vertical line or nodular mass beside the cervical vertebrae near C3-C4, below the jaw angle and separate from the hyoid bone. The dentist refers the patient to a physician for vascular risk review.",
+   "conditions": "It marks a higher risk of vascular events, largely explained by shared risk factors. It does not measure narrowing or predict a stroke. Not an emergency in a patient without symptoms.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Table 1",
+     "quote": "Adjacent to the cervical vertebrae at the level of the C3-C4 intervertebral junction"
+    },
+    {
+     "src": "carotid-pano-2015",
+     "loc": "Methods",
+     "quote": "independent of the hyoid bone"
+    },
+    {
+     "src": "carotid-pano-2015",
+     "loc": "Conclusion",
+     "quote": "A medical consultation should be requested for all patients who present with CCA on PRs."
+    },
+    {
+     "src": "carotid-referral-2023",
+     "loc": "Recommendations",
+     "quote": "referral to a general or internal medical physician should be initiated/recommended"
+    }
+   ],
+   "units": [
+    "rad",
+    "medcx"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-20",
+   "topic": "Soft tissue calcifications",
+   "claim": "Tonsil stones usually appear over the ramus, most often as clusters of small irregular opacities, and they usually cause no symptoms. Submandibular gland stones appear near the mandibular body or in front of the angle.",
+   "conditions": "Positions on a panoramic image vary with head position. Without symptoms they need no treatment (standard teaching).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Table 1",
+     "quote": "including along the inferior two-thirds of the mandibular ramus"
+    },
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Table 1",
+     "quote": "multiple clusters of irregular radiopacities"
+    },
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Table 1",
+     "quote": "above or below the mandibular body, as well as mesial to the mandibular angle"
+    },
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Discussion",
+     "quote": "Although tonsilloliths are usually asymptomatic"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-21",
+   "topic": "Maxillary sinus",
+   "claim": "A retention cyst or antral pseudocyst is a smooth dome on the sinus floor that does not expand or destroy bone. Without symptoms it normally needs no treatment.",
+   "conditions": "Imaging does not separate a retention cyst from a pseudocyst. A planned sinus lift changes the decision. Bone expansion or destruction points to another lesion.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "antral-cyst-2022",
+     "loc": "Discussion",
+     "quote": "are dome-shaped, nondestructive, and non-expansive and have a smooth margin"
+    },
+    {
+     "src": "radi-0027-pseudocyst-2024",
+     "loc": "Introduction",
+     "quote": "It is an asymptomatic benign lesion that does not require treatment under normal circumstances."
+    }
+   ],
+   "units": [
+    "rad",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-22",
+   "topic": "Maxillary sinus",
+   "claim": "A diseased sinus can show thickened mucosa, an air-fluid level or opacification. Lining over an upper tooth with periapical disease tends to thicken.",
+   "conditions": "Thickened lining alone is not a diagnosis of odontogenic sinusitis.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "odontogenic-sinusitis-consensus-2024",
+     "loc": "Imaging",
+     "quote": "image of sinus presents thickened mucosa, air-fluid level, or opacification"
+    },
+    {
+     "src": "odontogenic-sinusitis-consensus-2024",
+     "loc": "Etiology",
+     "quote": "When there is periapical lesions or severe periodontitis in upper dentition, the maxillary sinus mucosa has a tendency to thicken"
+    }
+   ],
+   "units": [
+    "rad",
+    "endo",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-23",
+   "topic": "Syndromes seen on a panoramic image",
+   "claim": "Several jaw osteomas suggest Gardner syndrome, whose bowel polyps can become cancer. Jaw and tooth findings like these call for a workup by a gastroenterologist.",
+   "conditions": "The \"more than three osteomas\" cutoff comes from one of the sources: do not key a count.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0015-gardner-2021",
+     "loc": "Discussion",
+     "quote": "The presence of multiple osteomas (more than three osteomas) is suggestive for Gardner syndrome"
+    },
+    {
+     "src": "gardner-gi-2024",
+     "loc": "Discussion",
+     "quote": "The presence of any of the dentofacial extracolonic feature(s) should raise the index of suspicion of GS."
+    },
+    {
+     "src": "gardner-gi-2024",
+     "loc": "Discussion",
+     "quote": "This would necessitate a diagnostic workup by a gastroenterologist."
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "medcx"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-24",
+   "topic": "Syndromes seen on a panoramic image",
+   "claim": "Cleidocranial dysplasia: underdeveloped or absent collarbones let the shoulders come together in front of the body. Primary teeth are lost late, permanent teeth erupt late and there are extra teeth.",
+   "conditions": "Findings vary within a family. A normal parent does not rule it out. Referral for genetic evaluation is standard teaching, not in the cited page.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-ccd",
+     "loc": "Description",
+     "quote": "usually have underdeveloped or absent collarbones"
+    },
+    {
+     "src": "medlineplus-ccd",
+     "loc": "Description",
+     "quote": "delayed loss of the primary (baby) teeth"
+    },
+    {
+     "src": "medlineplus-ccd",
+     "loc": "Description",
+     "quote": "extra teeth"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-25",
+   "topic": "Syndromes seen on a panoramic image",
+   "claim": "Hypohidrotic ectodermal dysplasia causes reduced sweating, sparse hair and missing (not extra) teeth.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "medlineplus-hed",
+     "loc": "Description",
+     "quote": "reduced ability to sweat"
+    },
+    {
+     "src": "medlineplus-hed",
+     "loc": "Description",
+     "quote": "several missing teeth (hypodontia)"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-26",
+   "topic": "Bilateral jaw lesions in children",
+   "claim": "Mild to moderate cherubism is usually managed conservatively, because the lesions often resolve with time.",
+   "conditions": "Surgery is considered for function or severe deformity.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0018-cherubism",
+     "loc": "Discussion",
+     "quote": "mild to moderate cases are generally managed conservatively, as the lesions often resolve spontaneously with time"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "peds",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-27",
+   "topic": "Missing premolars",
+   "claim": "A primary molar with no premolar below it may be kept, or removed as part of a space plan (prosthesis, orthodontic space closure or autotransplantation).",
+   "conditions": "AAPD best practice. No fixed age or prognosis for the kept tooth is given here.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "Congenitally missing teeth",
+     "quote": "the primary molar may either be maintained or extracted in conjunction with treatment options such as placement of a prosthesis, orthodontic space closure, or autotransplantation"
+    }
+   ],
+   "units": [
+    "rad",
+    "peds",
+    "ortho"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-33",
+   "topic": "Bitewings",
+   "claim": "Vertical bitewings are recommended over horizontal ones for patients with periodontal disease. They show more of the bone and the furcations.",
+   "conditions": "In the source trial the crest measurements did not differ between the two when both showed it; the furcation was seen more often on the vertical view.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "vertical-bitewing-2022",
+     "loc": "Discussion or conclusion",
+     "quote": "it is highly recommended to use vertical bitewing in caries and patients with periodontal disease rather than the conventional horizontal bitewing"
+    }
+   ],
+   "units": [
+    "rad",
+    "perio"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-28",
+   "topic": "Maxillary sinus",
+   "claim": "A cyst that starts in the upper jaw can grow into the maxillary sinus from below and fill much of it.",
+   "conditions": "The quote is about odontogenic keratocysts in the maxilla. That such a cyst carries the bony floor up ahead of it is standard teaching, used only to explain a wrong choice.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "maxilla-cysts-cbct-2019",
+     "loc": "Conclusion",
+     "quote": "tend to invaginate the maxillary sinus"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms",
+    "opath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-29",
+   "topic": "Maxillary sinus",
+   "claim": "Septa are walls of cortical bone inside the maxillary sinus that can divide it. They are a normal variation.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "sinus-septa-2023",
+     "loc": "Introduction",
+     "quote": "walls of cortical bone inside the maxillary sinus"
+    },
+    {
+     "src": "sinus-septa-2023",
+     "loc": "Introduction",
+     "quote": "they could even divide the sinus into two or more compartments"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-18",
+   "topic": "img-rad-0012",
+   "claim": "This axial slice shows a normal incisive foramen with a heart shape, in the midline behind the upper central incisors.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. The source gives no size. By our estimate the opening is about 4 mm wide if the canine roots are about 32 mm apart, center to center. Give that distance as a scale, not the opening's size (that gives the answer away), and don't compare it with a single root.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0012-foramen-2026",
+     "loc": "Figure 1",
+     "quote": "Incisive foramen shapes."
+    },
+    {
+     "src": "radi-0012-foramen-2026",
+     "loc": "Figure 1",
+     "quote": "(C) Heart shape."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-19",
+   "topic": "img-rad-0013",
+   "claim": "This image shows a severely taurodont lower left second molar, the one with the bright filling: its pulp chamber runs far down and the root divides near the tip.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Don't ask for the degree, and don't call the first molar sound.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0013-tauro-2023",
+     "loc": "Figure 4",
+     "quote": "hypertaurodontic teeth, with corresponding outlines shown below"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-22",
+   "topic": "img-rad-0022",
+   "claim": "This child's panoramic image shows a gap in the bone of the upper left front jaw, no upper left lateral incisor, and an unerupted canine beside the gap.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. The left cleft is read from the image and from Figure 1, which shows a repaired left cleft. Give the canine's root length in words.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0022-cleft-2018",
+     "loc": "Figure 2",
+     "quote": "Panoramic radiograph showing agenesis of the left lateral incisor"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-23",
+   "topic": "img-rad-0024",
+   "claim": "This image shows tonsil stones as a cluster of small white spots over the ramus.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. No CT confirms it, so ask for the most likely reading.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0024-tonsil-2022",
+     "loc": "Figure 3",
+     "quote": "tonsillar region ( B )"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-30",
+   "topic": "Normal landmarks",
+   "claim": "The incisive foramen opens in the midline of the palate just behind the upper central incisors. A duct cyst is traditionally suspected when it is wider than 6 mm, though normal width varies a lot.",
+   "conditions": "Don't key a size near 6 mm. A small, bordered opening with vital incisors and no symptoms needs no treatment (standard teaching).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0012-foramen-2026",
+     "loc": "Introduction",
+     "quote": "opens at the incisive foramen located near the maxillary central incisors on the palatal side"
+    },
+    {
+     "src": "npd-canal-2024",
+     "loc": "Introduction",
+     "quote": "should be suspected when the incisive foramen is wider than 6 mm on intraoral radiography"
+    },
+    {
+     "src": "npd-canal-2024",
+     "loc": "Introduction",
+     "quote": "high variability of the incisive foramen width in normal nasopalatine canals"
+    }
+   ],
+   "units": [
+    "rad",
+    "endo",
+    "anat"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-31",
+   "topic": "Developmental tooth shape",
+   "claim": "A taurodont tooth has a tall pulp chamber whose floor sits far down the root, and no narrowing at the neck. In root canal treatment the canal openings lie deep, so search for them with magnification and good light.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "tauro-review-2008",
+     "loc": "Abstract",
+     "quote": "An enlarged pulp chamber, apical displacement of the pulpal floor, and no constriction at the level of the cementoenamel junction are the characteristic features."
+    },
+    {
+     "src": "tauro-endo-2025",
+     "loc": "Abstract",
+     "quote": "deeply located orifices, and complex root canal system"
+    },
+    {
+     "src": "tauro-endo-2025",
+     "loc": "Discussion",
+     "quote": "Utilizing magnification lights and doing a thorough examination of the pulp chamber floor"
+    }
+   ],
+   "units": [
+    "rad",
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-32",
+   "topic": "Hereditary dentin disorders",
+   "claim": "In dentinogenesis imperfecta the crowns can look rounded with narrow necks, and the pulp chambers and canals are often partly or fully closed. If such a tooth develops an abscess, root canal treatment is difficult and sometimes impossible.",
+   "conditions": "The picture varies between teeth and patients. Dentin dysplasia can look similar.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dentin-disorders-2008",
+     "loc": "Clinical description",
+     "quote": "Crowns may appear bulbous with marked cervical constriction."
+    },
+    {
+     "src": "dentin-disorders-2008",
+     "loc": "Clinical description",
+     "quote": "or, more often, be partially or totally obliterated"
+    },
+    {
+     "src": "dentin-disorders-2008",
+     "loc": "Management",
+     "quote": "Obliteration of the pulp chambers and root canals in teeth that develop abscesses makes endodontic therapy difficult if not impossible."
+    }
+   ],
+   "units": [
+    "rad",
+    "endo",
+    "opath",
+    "peds",
+    "pros"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-33",
+   "topic": "Hereditary enamel disorders",
+   "claim": "Amelogenesis imperfecta affects all the teeth in one of two broad ways: too little enamel (hypoplastic), or enamel that is poorly mineralized. The contrast between enamel and dentin on an intraoral radiograph shows whether mineral is lacking.",
+   "conditions": "Mixed forms exist. In the hypoplastic form the thin enamel stays whiter than dentin; in a poorly mineralized form the two look alike (standard teaching, supported by the contrast quote).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "amelogenesis-imperfecta-2007",
+     "loc": "Abstract",
+     "quote": "The enamel may be hypoplastic, hypomineralised or both"
+    },
+    {
+     "src": "amelogenesis-imperfecta-2007",
+     "loc": "Diagnosis",
+     "quote": "Intra-oral radiographs will reveal the relative contrast between enamel and dentine in cases where mineralisation may have been affected."
+    },
+    {
+     "src": "amelogenesis-imperfecta-2007",
+     "loc": "Clinical description",
+     "quote": "or the enamel may be of normal thickness but poorly mineralised"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "oper",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-34",
+   "topic": "Alveolar cleft",
+   "claim": "A bone graft for a cleft through the upper alveolus is usually placed at about 8 to 11 years, before the canine erupts, when its root is about a quarter to two thirds formed. Grafting after the canine erupts succeeds less often.",
+   "conditions": "Some centers graft earlier, before the lateral incisor erupts. Grafting in infancy was mostly abandoned because it disturbed growth.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "alveolar-graft-2009",
+     "loc": "Timing",
+     "quote": "between the eighth and eleventh years when the root of the permanent canine has been formed about a quarter to two thirds its length"
+    },
+    {
+     "src": "alveolar-graft-2009",
+     "loc": "Late secondary bone grafting",
+     "quote": "Bone grafting has a lower success rate when performed after canine eruption compared to before the eruption."
+    },
+    {
+     "src": "alveolar-graft-2025",
+     "loc": "Introduction",
+     "quote": "ideally before the eruption of the permanent canines, and represents the current standard"
+    }
+   ],
+   "units": [
+    "rad",
+    "anat",
+    "ortho",
+    "oms",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-34",
+   "topic": "Laser caries detection",
+   "claim": "Stain, deep grooves and debris raise a laser fluorescence reading and cause false alarms. A stained groove can read higher than a clean one of the same depth, and cleaning may not remove the stain.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "laser-stain-2010",
+     "loc": "Discussion",
+     "quote": "The median DIAGNOdent score in a stained fissure can be 5 to 7 units higher"
+    },
+    {
+     "src": "laser-stain-2010",
+     "loc": "Discussion",
+     "quote": "Stains in fissures are unlikely to be removed by pumice or a rubber cup before DIAGNOdent assessment."
+    },
+    {
+     "src": "laser-stain-2010",
+     "loc": "Discussion",
+     "quote": "thereby increasing the rate of false-positives in caries assessment"
+    }
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-18",
+   "topic": "Cone beam CT",
+   "claim": "Whoever obtains a cone beam CT scan is responsible for interpreting it, which means the whole volume and not only the site of interest. A dentist who can't or won't review all of it sends it to a specialist, and a report goes in the record.",
+   "conditions": "AAOMR 2008 opinion statement. It says it doesn't set a legal standard of care.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "aaomr-cbct-2008",
+     "loc": "Practitioner responsibilities",
+     "quote": "It is the responsibility of the practitioner obtaining the CBCT images to interpret the findings of the examination"
+    },
+    {
+     "src": "aaomr-cbct-2008",
+     "loc": "Practitioner responsibilities",
+     "quote": "an imaging report must accompany a CBCT scan"
+    },
+    {
+     "src": "aaomr-cbct-2008",
+     "loc": "Practitioner responsibilities",
+     "quote": "Qualified specialist OMFRs may be able to assist diagnostically when practitioners are unwilling to accept the responsibility to review the whole exposed tissue volume"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-19",
+   "topic": "Refusing radiographs",
+   "claim": "When a patient refuses a radiograph the dentist believes is essential, the dentist explains the risks and records the refusal. The ADA uses this as its example of when to consider sending the patient to another dentist.",
+   "conditions": "Whether to keep the patient is the dentist's choice. ICR-10 covers why a signed form doesn't release the dentist.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-informed-refusal",
+     "loc": "Informed Consent/Refusal",
+     "quote": "carefully document the refusal and inform the patient of the potential health issues involved"
+    },
+    {
+     "src": "ada-informed-refusal",
+     "loc": "Informed Consent/Refusal",
+     "quote": "the patient who refuses a radiograph you believe essential to proper diagnosis and treatment"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-20",
+   "topic": "Holding a patient",
+   "claim": "Dental staff don't hold a sensor in a patient's mouth. If a patient must be steadied during the exposure, a relative or friend does it and wears a protective apron, with protective gloves if holding the sensor.",
+   "conditions": "EPA Federal Guidance Report 14 (2014). The apron is for the helper: the ADA no longer advises shielding the patient (RXS-6).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "epa-fgr14-2014",
+     "loc": "Dental procedures",
+     "quote": "Dental personnel should not hold image receptors in patients"
+    },
+    {
+     "src": "epa-fgr14-2014",
+     "loc": "Dental procedures",
+     "quote": "If a patient has to be restrained during exposure, a relative or friend of the patient should do so."
+    },
+    {
+     "src": "epa-fgr14-2014",
+     "loc": "Dental procedures",
+     "quote": "This individual should be provided with a radiation protective apron"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-21",
+   "topic": "Bitewing timing at recall",
+   "claim": "For an adult with no clinical decay and no raised risk, recall bitewings are due 24 to 36 months after the last ones. How often to take images depends on the patient's need, not on what insurance pays or on convenience.",
+   "conditions": "ADA and AAOMR, 2026 (Table 2; the same interval as 2012). With decay or raised risk the adult interval is 6 to 18 months. The intervals guide judgment; a new sign or symptom changes the answer.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Table 2, recall visit, no caries, adult",
+     "quote": "24- to 36-mo intervals"
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Recommendations for Imaging Frequency",
+     "quote": "The frequency of imaging should be determined on the basis of patient need and not insurance coverage or convenience."
+    }
+   ],
+   "units": [
+    "rad",
+    "oper",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-22",
+   "topic": "New child patient",
+   "claim": "A new child patient in the primary dentition with no evidence of disease and open contacts between the teeth may need no radiographs. Images are for proximal surfaces that can't be seen or probed.",
+   "conditions": "ADA and AAOMR, 2026 (Table 2). A sign, a symptom or closed contacts changes the answer.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Table 2, new patient, primary dentition",
+     "quote": "Patients without evidence of disease and with open proximal contacts may not require a radiographic examination."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Table 2, new patient, primary dentition",
+     "quote": "posterior bite-wing radiographs if proximal surfaces cannot be visualized or probed"
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Table 1, new patient, primary dentition",
+     "quote": "Patients without evidence of disease and with open proximal contacts may not require a radiographic exam at this time"
+    }
+   ],
+   "units": [
+    "rad",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-23",
+   "topic": "When a CBCT is justified",
+   "claim": "No image is taken before the clinical exam. CBCT is not supported for finding caries, and periodontal disease in general doesn't call for one. It may be considered when 2D images don't give enough information, for example to locate an impacted tooth. Third molars aren't screened with images without a clinical reason, and CBCT is considered for one only when a panoramic image suggests a raised risk to the inferior alveolar nerve.",
+   "conditions": "ADA and AAOMR, 2026 (Box 2, sections 1, 3 and 4).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 1.2",
+     "quote": "Radiographic screening shall not be performed before the clinical examination."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 4.1",
+     "quote": "The evidence does not support CBCT for caries detection."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 2.5",
+     "quote": "Management of periodontal disease, in general, does not warrant use of CBCT, although CBCT may be indicated for treatment planning of complex cases."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 4.2",
+     "quote": "When 2-dimensional imaging does not provide adequate information, such as during suspected pathosis, trauma, or localization of impacted teeth, CBCT may be considered."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Third molars",
+     "quote": "When panoramic radiography indicates an increased risk of developing an inferior alveolar nerve injury"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms",
+    "ortho",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-24",
+   "topic": "Handheld x-ray units",
+   "claim": "With a handheld unit the operator is best protected directly behind the backscatter shield, with the shield at the outer end of the cone, close to the patient, and the unit held level at mid-torso height. When an angle is needed, the patient tilts the head; the unit is not tilted. Tilting the unit, sliding the shield back or holding the unit away from the patient shrinks the protected zone. If the unit must be used without the shield, the operator wears a lead apron.",
+   "conditions": "Follow the maker's instructions and state rules. The maker's text says \"perpendicular to the operator\"; \"level\" is our wording for a standing operator. Which way the head tips is geometry. For front teeth the beam comes from the front, so the chin goes down for an upper view and up for a lower one. For back teeth the beam comes from the cheek, so the head leans sideways: toward the unit for an upper view (moving the head and not the unit is also taught in Bruhn and Lintag-Nguyen, Dimensions of Dental Hygiene 2018;5(10):30-31, a page that refuses scripts).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1 Radiation Safety",
+     "quote": "the operator remains within the cone-shaped backscatter protection zone immediately behind the backscatter shield"
+    },
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1 Radiation Safety",
+     "quote": "the backscatter shield is positioned at the outer end of the collimator cone"
+    },
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1 Radiation Safety",
+     "quote": "the patient tilts their head when needed to accommodate exposures"
+    },
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1 Radiation Safety",
+     "quote": "Operation outside the protection zone (or with a diminished protective zone) requires proper precautions such as the use of lead aprons."
+    },
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1, figure of positions that reduce protection",
+     "quote": "Shield slid back Non-perpendicular MINIMIZED PROTECTION"
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Hand-held X-ray Units",
+     "quote": "holding the device at mid-torso height"
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Hand-held X-ray Units",
+     "quote": "keeping the cone as close to the patient’s face as practical"
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Hand-held X-ray Units",
+     "quote": "If the hand-held device is operated without the ring shield in place, it is recommended that the operator wear a lead apron."
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-25",
+   "topic": "Natural background",
+   "claim": "People in the US get about 3.1 millisieverts a year from natural sources. That is about 8.5 microsieverts a day (3,100 divided by 365).",
+   "conditions": "A comparison for explaining a dose, not a statement about one person's risk. The total with man-made sources is about 6.2 mSv a year.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Radiation in Context",
+     "quote": "about half of this dose (i.e., 3.1 mSv) from natural sources (e.g., soil, radon)"
+    }
+   ],
+   "units": [
+    "rad",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-26",
+   "topic": "State rules on collars",
+   "claim": "The AAOMR (2023) and the ADA advise against thyroid collars for dental images, but some state rules still require one for certain images. A dentist follows the state rule until it changes. Where the rule doesn't reach, the profession's advice applies.",
+   "conditions": "Oregon is the example: its rule covers children and intraoral exposures, with an exemption for rectangular collimation. Give the rule in the stem; don't test which state has which rule.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "oregon-intraoral-xray-rule",
+     "loc": "(7)(d)",
+     "quote": "All pediatric patients shall wear a 0.25 millimeter lead equivalent thyroid collar to protect the thyroid during intraoral X-ray exposures."
+    },
+    {
+     "src": "aaomr-shielding-2023",
+     "loc": "Results",
+     "quote": "thyroid shielding not be used during intraoral, panoramic, cephalometric, and cone-beam computed tomographic imaging"
+    },
+    {
+     "src": "aaomr-shielding-2023",
+     "loc": "Practical implications",
+     "quote": "State and local authorities should be contacted to update regulations"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "Adhering to all applicable federal, state and local regulations on radiation safety"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-35",
+   "topic": "Cone cut that hides the target",
+   "claim": "A cone cut large enough to make the diagnostic area unreadable means the image is retaken. A small one that spares the area does not.",
+   "conditions": "The fix is to line the beam up with the receptor (RXQ-15: a cone cut is a beam and receptor that don't line up). The direction is geometry: the blank band is on the side the beam missed, so the beam moves toward it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Introduction",
+     "quote": "The occurrence of small cone cuttings does not necessarily affect the diagnostic quality."
+    },
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Introduction",
+     "quote": "it can make the diagnostic area of the radiograph unreadable. In this situation, the radiograph should be retaken"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-36",
+   "topic": "Two tests, positive if either is",
+   "claim": "When two tests are used together and either positive counts as disease, fewer cases are missed (sensitivity rises) and more healthy people or teeth are called diseased (specificity falls).",
+   "conditions": "Compared with one of the tests alone. The size of the change depends on how much the two tests agree.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "sequence-tests-2024",
+     "loc": "Discussion",
+     "quote": "could improve the sensitivity over and above a single FIT but it would be at the expense of the specificity"
+    },
+    {
+     "src": "parallel-testing-osu",
+     "loc": "Diagnostic Testing in Parallel",
+     "quote": "Parallel testing increases sensitivity and the negative predictive value, but reduces the specificity and the positive predictive value."
+    }
+   ],
+   "units": [
+    "rad",
+    "oper",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-24",
+   "topic": "Correcting panoramic magnification",
+   "claim": "A panoramic image enlarges what it shows, by an amount that differs from site to site. A metal ball of known size at the site gives the magnification: its image size divided by its true size. Dividing a measurement by that number gives the true length. This suits a first estimate: a panoramic image may be used for the first assessment before an implant, and CBCT is recommended for planning the surgery.",
+   "conditions": "Rate as the source defines it: (image size minus true size) divided by true size. The ball must sit at the site measured.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 7.1.1",
+     "quote": "Initial assessment before dental implants, panoramic radiography may be performed. However, for presurgical planning and placement of dental implants, CBCT is recommended"
+    },
+    {
+     "src": "opg-metal-balls-2013",
+     "loc": "Methods",
+     "quote": "dividing the radiological implant length by the implant's real length and the radiological ball height by the ball's real height"
+    },
+    {
+     "src": "opg-magnification-2017",
+     "loc": "Methods",
+     "quote": "magnification rate = (a1- a2)/a2 × 100%"
+    },
+    {
+     "src": "opg-magnification-2017",
+     "loc": "Background",
+     "quote": "estimate the real bone measurement based on the OPG measurement and the magnification rate"
+    },
+    {
+     "src": "opg-magnification-2017",
+     "loc": "Conclusion",
+     "quote": "The magnification rates of OPG at these teeth are different."
+    }
+   ],
+   "units": [
+    "rad",
+    "pros",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-35",
+   "topic": "Cementoblastoma treatment",
+   "claim": "A cementoblastoma can cause swelling and pain that root canal treatment does not help. It is removed completely together with the tooth it is fused to, which makes recurrence less likely.",
+   "conditions": "Imaging gives a likely diagnosis; the pathologist confirms it. OTU-11 has the tumor's other features.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cementoblastoma-3d-2021",
+     "loc": "Introduction",
+     "quote": "Management of cementoblastomas typically involves complete removal of the tumour and the associated tooth to reduce the likelihood of recurrence."
+    },
+    {
+     "src": "cementoblastoma-3d-2021",
+     "loc": "Case",
+     "quote": "root canal treatment had been performed, without any effect on the pain or swelling"
+    },
+    {
+     "src": "cementoblastoma-3d-2021",
+     "loc": "Fig. 1",
+     "quote": "a sclerotic, sharply delineated lesion with a low- attenuation halo, fused with the root of the adjacent mandibular molar tooth"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-25",
+   "topic": "img-rad-0034",
+   "claim": "This image shows the crown of an extra (supernumerary) premolar forming in the bone below the lower left premolars, inside its dark tooth sac, in a 13-year-old.",
+   "conditions": "This image only. The source checked the rest of the jaws with a panoramic image, found a second one on the right, and left both in place with rechecks every 6 months.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Fig. 2",
+     "quote": "Intraoral periapical radiograph showing developing supernumerary premolar close to the root of left mandibular first premolar"
+    },
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Case report",
+     "quote": "The calcified structure was surrounded by a radiolucent halo of the dental sac."
+    },
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Case report",
+     "quote": "was then advised to rule out presence of other supernumerary teeth elsewhere in the jaws"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-36",
+   "topic": "Extra premolars",
+   "claim": "Extra premolars often form after the normal ones and look like normal premolars. When several extra teeth are present without a syndrome, the lower premolar area is the most common site, so check the rest of the jaws. Most cause no symptoms and are found by chance. Remove one that causes problems such as displacement, a cyst or root resorption. If surgery risks more than it helps, leave it and follow it with images.",
+   "conditions": "A treatment choice, not a fixed rule: the sources say it depends on many factors.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Discussion",
+     "quote": "the most common site affected is the mandibular premolar region"
+    },
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Discussion",
+     "quote": "Supernumerary premolars are usually asymptomatic and most cases are diagnosed by chance during inspection of radiographs"
+    },
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Conclusion",
+     "quote": "If the risks of surgery outweigh the benefits of removal, the teeth may be left in situ and a regular radiographic monitoring should be made."
+    },
+    {
+     "src": "extra-premolars-2016",
+     "loc": "Introduction",
+     "quote": "often look like normal premolars and develop after the formation of the permanent teeth"
+    }
+   ],
+   "units": [
+    "rad",
+    "peds",
+    "ortho"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-26",
+   "topic": "img-rad-0035",
+   "claim": "This image shows an elongated styloid process (a calcified stylohyoid complex): a long, narrow band behind the ramus that ends at the inner side of the jaw angle.",
+   "conditions": "This image only. The source's patient had throat and neck pain, and the process was taken out. An item gives its own history, and the picture doesn't show whether there are symptoms.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0035-styloid-2020",
+     "loc": "Fig. 1",
+     "quote": "Cropped panoramic image showing pathologically elongated styloid process ending at the inner side of angle of mandible."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-37",
+   "topic": "Calcified stylohyoid ligament on a panoramic image",
+   "claim": "A calcified stylohyoid ligament is a common chance finding on a panoramic image. It looks like a long, thin, tapering band running from the mastoid region across the ramus toward the hyoid bone. Most cause no symptoms and need no treatment. A few cause trouble swallowing or neck and head pain, which is called Eagle syndrome.",
+   "conditions": "The no-treatment quote covers soft tissue calcifications in general, not this one alone. A carotid calcification is the exception that needs a physician.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "tmj-incidental-2018",
+     "loc": "Stylohyoid Ligament Calcification",
+     "quote": "Ossification of the stylohyoid ligament is a common condition which is found as an incidental finding in routine dental radiographic examination"
+    },
+    {
+     "src": "tmj-incidental-2018",
+     "loc": "Stylohyoid Ligament Calcification",
+     "quote": "It appears as long, tapering, thin, interrupted by a jointlike junction or a straight structure"
+    },
+    {
+     "src": "tmj-incidental-2018",
+     "loc": "Stylohyoid Ligament Calcification",
+     "quote": "ossification or elongation of this complex may lead some symptoms such as dysphagia and head-neck pain"
+    },
+    {
+     "src": "tmj-incidental-2018",
+     "loc": "Summary",
+     "quote": "Although most of the calcifications require no treatment, correct identification will reduce further diagnostic assessments."
+    },
+    {
+     "src": "calcifications-panoramic-2023",
+     "loc": "Discussion",
+     "quote": "In most of the instances this condition is asymptomatic"
+    },
+    {
+     "src": "radi-0035-styloid-2020",
+     "loc": "Introduction",
+     "quote": "it is still clinically important to differentiate the true symptomatic Eagle’s syndrome and the asymptomatic elongated and calcified stylohyoid complex."
+    }
+   ],
+   "units": [
+    "rad",
+    "anat"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-38",
+   "topic": "Airway shadows across the lower jaw on a panoramic image",
+   "claim": "Air in the mouth and throat shows as a dark band on a panoramic image. Where it crosses the ramus it can be mistaken for a fracture, and over the jaw angle it can be mistaken for a lesion.",
+   "conditions": "A dark line after an injury still needs an examination and a second view.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "airway-shadows-2025",
+     "loc": "Background",
+     "quote": "If it overlaps the mandibular ramus or the roots of the anterior teeth, it may be misinterpreted as a fracture or an apical lesion, respectively."
+    },
+    {
+     "src": "airway-shadows-2025",
+     "loc": "Background",
+     "quote": "the oropharyngeal airway can be mistaken for a lesion when superimposed over the mandibular angle"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXP-14",
+   "topic": "Threshold effects and chance effects",
+   "claim": "Radiation effects are of two kinds. Tissue effects such as a cataract or skin reddening (deterministic) need a dose above a threshold, and get worse with more dose. Cancer (stochastic) is a chance effect with no assumed threshold: more dose makes it more likely, not more severe, so half the dose is taken to mean half the risk. Dental imaging doses are generally far below the threshold for tissue effects.",
+   "conditions": "The halving comes from the linear no-threshold model, which is an assumption used for protection. Don't predict one person's cancer.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "nrc-deterministic",
+     "loc": "Definition",
+     "quote": "The health effects of radiation, the severity of which varies with the dose and for which a threshold is believed to exist. Radiation-induced cataract formation is an example of a deterministic effect"
+    },
+    {
+     "src": "nrc-stochastic",
+     "loc": "Definition",
+     "quote": "Effects that occur by chance, generally occurring without a threshold level of dose, whose probability is proportional to the dose and whose severity is independent of the dose."
+    },
+    {
+     "src": "epa-radiation-health",
+     "loc": "Limiting Cancer Risk from Radiation in the Environment",
+     "quote": "In other words, cutting the dose in half cuts the risk in half."
+    },
+    {
+     "src": "radiation-awareness-2025",
+     "loc": "Background",
+     "quote": "Although the dose levels used for radiographic imaging in dentistry generally remain far below this threshold"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-37",
+   "topic": "Laser fluorescence over fillings",
+   "claim": "Clean filling materials read well below the laser's cutoff for decay in dentin. A stained composite, sealant or resin-modified glass ionomer can read above it with no decay there. Polishing brought the stained readings back down, except on a filled sealant, so polish a filling before measuring.",
+   "conditions": "A laboratory study of disks stained with red wine, one laser device.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "laser-materials-2008",
+     "loc": "Results",
+     "quote": "baseline DIAGNOdent values, as well as the values of aged and bleached samples, were considerably lower than the dentinal caries threshold"
+    },
+    {
+     "src": "laser-materials-2008",
+     "loc": "Results",
+     "quote": "Polishing reduced these DIAGNOdent values to below the dentinal caries threshold, except for the filled resin fissure sealant specimen."
+    },
+    {
+     "src": "laser-materials-2008",
+     "loc": "Conclusions",
+     "quote": "Dental fillings should be polished prior to DIAGNOdent measurement."
+    }
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-38",
+   "topic": "AI caries software: what it changes",
+   "claim": "In a randomized trial, dentists who read bitewings with AI support found more lesions (higher sensitivity) with no significant change in specificity. The gain was in enamel lesions, not dentin ones. They also chose more treatment, both non-invasive and invasive.",
+   "conditions": "22 dentists, 20 bitewings each, one product. It measured reading and treatment choices, not patient outcomes.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ai-caries-rct-2021",
+     "loc": "Results",
+     "quote": "This increase in sensitivity was found for enamel, but not early or advanced dentin lesions."
+    },
+    {
+     "src": "ai-caries-rct-2021",
+     "loc": "Results",
+     "quote": "Higher sensitivity came with an increase in non-invasive, but also invasive treatment decisions"
+    },
+    {
+     "src": "ai-caries-rct-2021",
+     "loc": "Conclusion",
+     "quote": "AI can increase dentists' diagnostic accuracy but may also increase invasive treatment decisions."
+    }
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-39",
+   "topic": "AI imaging software: who it was cleared for",
+   "claim": "AI caries software is cleared for a stated kind of image and patient. One product was cleared for bitewing and periapical radiographs of permanent teeth at age 12 and up, as a second reader. Versions for younger children were cleared separately. Results in the cleared group don't show how the software does outside it.",
+   "conditions": "The last sentence follows from the first three. Labels change, so an item states the label it uses.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "fda-k210365",
+     "loc": "Indications for use",
+     "quote": "review bitewing and periapical radiographs of permanent teeth in patients 12 years of age or older as a second reader"
+    },
+    {
+     "src": "ai-fda-review-2026",
+     "loc": "Results",
+     "quote": "platforms including Overjet Caries Assist-Pediatric (ages 4-11)"
+    }
+   ],
+   "units": [
+    "rad",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-27",
+   "topic": "Full-mouth series dose by collimator",
+   "claim": "A full-mouth series with F-speed film or phosphor plates gives about 171 microsieverts with a round collimator and about 35 with a rectangular one, close to one fifth.",
+   "conditions": "Effective dose by the 2007 tissue weights, on a head phantom, 18 images. Other studies and settings give other numbers.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ludlow-dose-2008",
+     "loc": "Results",
+     "quote": "rectangular collimation, 34.9 microSv"
+    },
+    {
+     "src": "ludlow-dose-2008",
+     "loc": "Results",
+     "quote": "FMX using PSP or F-speed film with round collimation, 170.7 microSv"
+    },
+    {
+     "src": "ludlow-dose-2008",
+     "loc": "Clinical implications",
+     "quote": "rectangular collimation instead of round collimation"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-40",
+   "topic": "Repeat analysis",
+   "claim": "Counting rejected and repeated images shows which problems keep coming back, so the fix can fit the person or the place. Repeat the count from time to time.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "reject-rates-2021",
+     "loc": "Discussion",
+     "quote": "Reject analysis can identify recurring problems leading to unacceptable diagnostic value of radiographic images and devise person- or institution-specific remedies accordingly"
+    },
+    {
+     "src": "repeat-analysis-2017",
+     "loc": "Conclusion",
+     "quote": "Repeat analysis should be performed from time to time to enhance quality assurance"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-41",
+   "topic": "Compare within groups to remove a confounder",
+   "claim": "To check whether a third factor explains a difference, split the data into groups in which that factor doesn't vary and compare within each group. If the difference goes away, the factor explained it.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "confounding-2012",
+     "loc": "Stratification",
+     "quote": "Objective of stratification is to fix the level of the confounders and produce groups within which the confounder does not vary."
+    },
+    {
+     "src": "confounding-2012",
+     "loc": "Stratification",
+     "quote": "If there is difference between Crude result and adjusted result (produced from strata) confounding is likely."
+    }
+   ],
+   "units": [
+    "rad",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-42",
+   "topic": "Levels of evidence for an imaging test",
+   "claim": "An imaging test is judged in steps: image quality, accuracy, effect on the diagnosis, effect on the treatment plan, effect on patient outcomes, and value to society. Doing well at a lower step is needed but doesn't prove the next. For CBCT in endodontics a 2015 review found most studies stopped at image quality and accuracy, and the benefit to patients was unclear.",
+   "conditions": "The review is from 2015; later studies may add to it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "imaging-efficacy-1991",
+     "loc": "Abstract",
+     "quote": "Demonstration of efficacy at each lower level in this hierarchy is logically necessary, but not sufficient, to assure efficacy at higher levels."
+    },
+    {
+     "src": "imaging-efficacy-1991",
+     "loc": "Abstract",
+     "quote": "Level 5 efficacy studies measure (or compute) effect of the information on patient outcomes."
+    },
+    {
+     "src": "cbct-endo-efficacy-2015",
+     "loc": "Conclusions",
+     "quote": "The expected ultimate benefit of CBCT imaging to the endodontic patient as evaluated by its level of diagnostic efficacy is unclear and is mainly limited to its technical and diagnostic accuracy efficacies."
+    }
+   ],
+   "units": [
+    "rad",
+    "endo",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-39",
+   "topic": "Odontoma in the way of a tooth",
+   "claim": "An odontoma can hold back a tooth under it. It is a benign mass of dental tissue, often symptom-free and found on an image taken because a tooth didn't come in. A large one, or one that blocks a tooth, is removed.",
+   "conditions": "The 242-case series is from one institution. Most of its cases were confirmed under the microscope, not from the image alone.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "odontoma-242-2023",
+     "loc": "Results",
+     "quote": "The most common finding was tooth impaction"
+    },
+    {
+     "src": "odontoma-242-2023",
+     "loc": "Introduction",
+     "quote": "surgical removal is the treatment of choice for large odontomas"
+    },
+    {
+     "src": "odontoma-242-2023",
+     "loc": "Conclusions",
+     "quote": "our clinical recommendation to prevent these problems is for dentists be apt in the diagnose of odontomas to ensure that they are surgically removed in a timely manner"
+    },
+    {
+     "src": "odontoma-242-2023",
+     "loc": "Introduction",
+     "quote": "Odontomas are known to affect adjacent teeth by causing delayed eruption, impaction, displacement, over-retention, root resorption"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Odontoma",
+     "quote": "may obstruct tooth eruption"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-40",
+   "topic": "Stone in the floor of the mouth",
+   "claim": "A cross-sectional occlusal view of the lower jaw can show a stone in the duct of the submandibular gland, apart from the bone. The history (swelling with meals) and feeling the floor of the mouth from back to front come next.",
+   "conditions": "A single occlusal view doesn't show height.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "sialolith-occlusal-2023",
+     "loc": "Discussion",
+     "quote": "occlusal radiographs remain a valuable diagnostic tool for sialoliths"
+    },
+    {
+     "src": "sialolith-review-2022",
+     "loc": "Introduction",
+     "quote": "history of recurrent painful periprandial swelling of the involved gland"
+    },
+    {
+     "src": "sialolith-review-2022",
+     "loc": "Introduction",
+     "quote": "palpation of the floor of the mouth in a posterior-to-anterior direction may allow the sialolith to be seen at the opening of Wharton’s duct or palpated along its course"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-28",
+   "topic": "Distance and the operator",
+   "claim": "X-ray intensity falls with the square of the distance from the source: twice as far is one quarter. An operator with no barrier stands at least 6 feet away and out of the beam.",
+   "conditions": "The rule holds except at short distances. For scatter from a patient it is an estimate. The 6-foot minimum is quoted from one state's rule; check the local rule.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "epa-fgr14-2014",
+     "loc": "Distance",
+     "quote": "x-ray intensity is inversely proportional to the square of the distance from the source"
+    },
+    {
+     "src": "az-r9-7-610",
+     "loc": "Operating procedures",
+     "quote": "stand at least 1.82 meters (6 feet) from the patient or behind a protective barrier"
+    },
+    {
+     "src": "az-r9-7-610",
+     "loc": "Operating procedures",
+     "quote": "only the patient is in the useful beam"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-29",
+   "topic": "Smallest scan that answers the question",
+   "claim": "When a CBCT is needed, use the smallest field that covers the question. To find a narrow canal the scan also needs small voxels, about 0.1 mm or less. A small field lowers the dose.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Endodontics",
+     "quote": "If CBCT is indicated, the smallest field of view consistent with the needed information should be used."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Endodontics",
+     "quote": "0.1 mm was found to improve diagnostic accuracy in certain situations"
+    },
+    {
+     "src": "endo-imaging-2025",
+     "loc": "CBCT",
+     "quote": "A small FOV reduces the level of radiation exposure"
+    },
+    {
+     "src": "endo-imaging-2025",
+     "loc": "CBCT",
+     "quote": "The limit to which a canal can be detected depends on the resolution of the scan"
+    }
+   ],
+   "units": [
+    "rad",
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-43",
+   "topic": "Phantom test against a baseline",
+   "claim": "A test image of a phantom is compared with the baseline made with the same settings, and it shouldn't differ. If it does, find and correct the cause and log it.",
+   "conditions": "AAPM 2016. How often to test depends on the office and the physicist.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "aapm-175-2016",
+     "loc": "Table 2",
+     "quote": "No deviation from baseline"
+    },
+    {
+     "src": "aapm-175-2016",
+     "loc": "3.11",
+     "quote": "Quality control for digital radiography ensures optimal system functionality and image quality"
+    },
+    {
+     "src": "aapm-175-2016",
+     "loc": "3.11",
+     "quote": "overexposures may result in increased radiation dose to patients and staff"
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Quality assurance",
+     "quote": "All quality assurance procedures, including date, procedure, results, and corrective action, should be logged"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-44",
+   "topic": "Severe cases inflate accuracy",
+   "claim": "A test studied on severe cases and clearly healthy ones looks more accurate than it is in everyday patients. Severe disease is easier to detect, so sensitivity comes out too high.",
+   "conditions": "This is a change in the kind of cases, not in how common the disease is.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "bias-catalog-spectrum",
+     "loc": "Impact",
+     "quote": "Severe cases would be easier to detect, therefore increasing the estimated sensitivity"
+    },
+    {
+     "src": "bias-catalog-spectrum",
+     "loc": "Impact",
+     "quote": "healthy controls would mean there are less false positive results"
+    }
+   ],
+   "units": [
+    "rad",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-45",
+   "topic": "Limits of near-infrared light for decay",
+   "claim": "Near-infrared light can show decay between back teeth without x-rays, but it doesn't show the pulp or reliably show decay close to it, and light passes poorly through a thick filling. A bitewing shows the pulp and the bone level.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "nilt-ddr-2019",
+     "loc": "Discussion",
+     "quote": "while DDR affords very precise visualization of the pulp chamber, in the case of NILT carious lesions at this level cannot be reliably diagnosed"
+    },
+    {
+     "src": "nilt-learning-2019",
+     "loc": "Methods",
+     "quote": "due to the impaired transmission of light through the bulk of the thick filling material"
+    },
+    {
+     "src": "orca-efcd-detection-2024",
+     "loc": "Table",
+     "quote": "Optimal geometry for alveolar bone level assessment"
+    },
+    {
+     "src": "orca-efcd-detection-2024",
+     "loc": "Consensus recommendations",
+     "quote": "may be preferred if radiography is not feasible"
+    }
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-30",
+   "topic": "Panoramic image for an unerupted third molar",
+   "claim": "When there is a clinical reason to look at a third molar or an extra tooth, a panoramic image is recommended for assessment and planning. Routine screening isn't.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Third molars",
+     "quote": "When there is a clinical indication for radiographic evaluation of third molars, supernumerary teeth, and supplemental teeth, panoramic radiography is recommended for assessment and treatment planning"
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Third molars",
+     "quote": "Routine radiographic screening for third molars, supernumerary teeth, and supplemental teeth without a clinical indication is not recommended"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-41",
+   "topic": "A traced tract that ends partway up the root",
+   "claim": "Trace a draining tract with a gutta-percha point and take an image. A point that stops partway up a root, short of the tip, points to an opening in the side of the root there, such as a perforation. Find that opening and seal it as well as treating the canal.",
+   "conditions": "The image shows where the tract starts. A side canal, resorption or a crack can start one in the same place, so look at the root directly before sealing. In the source case the canal was treated and the opening sealed in the same course of care.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "perf-facial-2015",
+     "loc": "Case presentation",
+     "quote": "tracing the sinus tract demonstrated the origin of the coronal sinus being a large buccal midroot perforation"
+    },
+    {
+     "src": "perf-facial-2015",
+     "loc": "Case presentation",
+     "quote": "Upon direct examination of the root defect, the diagnosis of buccal root perforation was confirmed"
+    },
+    {
+     "src": "perf-post-2017",
+     "loc": "Introduction",
+     "quote": "cause formation of a sinus tract or periodontal pocket"
+    }
+   ],
+   "units": [
+    "rad",
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-42",
+   "topic": "A missing piece of tooth in the lip",
+   "claim": "When a piece of a broken tooth is missing and the lip or cheek is injured, take an image of the soft tissue to look for it. Remove a piece found there and check that it fits the broken tooth. A piece in good condition may be bonded back.",
+   "conditions": "In the source case the piece had stayed in the lip for 8 months.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table: uncomplicated crown fracture",
+     "quote": "If fragment is missing and there are soft tissue injuries, radiographs of the lip and/or cheek are indicated to search for tooth fragments and/or foreign materials"
+    },
+    {
+     "src": "lip-fragment-2019",
+     "loc": "Case presentation",
+     "quote": "The retrieved fragment was checked for approximation with the fractured tooth"
+    },
+    {
+     "src": "lip-fragment-2019",
+     "loc": "Case presentation",
+     "quote": "A nontender mass was palpable underneath the scar"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms",
+    "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-43",
+   "topic": "Enamel pearl at a furcation",
+   "claim": "A smooth, round, very white spot on the root near a molar furcation fits an enamel pearl. It is part of the tooth, so scaling will not remove it, and it can be mistaken for calculus. Most need no treatment, but fibers do not attach to enamel, so the site is prone to attachment loss and is worth watching.",
+   "conditions": "A second image from another angle helps tell a pearl from a pulp stone. A pearl in a site that is already losing attachment may be reshaped or removed.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "enamel-pearl-2013",
+     "loc": "Discussion",
+     "quote": "may be mistaken as dental calculus"
+    },
+    {
+     "src": "enamel-pearl-2013",
+     "loc": "Discussion",
+     "quote": "The identification of enamel pearls is an incidental finding and usually requires no intervention"
+    },
+    {
+     "src": "enamel-pearl-2013",
+     "loc": "Discussion",
+     "quote": "Both enamel pearls and cervical enamel projections in furcations predispose to attachment loss"
+    },
+    {
+     "src": "enamel-pearl-2012",
+     "loc": "Introduction",
+     "quote": "radiopaque round masses"
+    }
+   ],
+   "units": [
+    "rad",
+    "perio"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-44",
+   "topic": "Bone loss that reaches a root tip",
+   "claim": "When bone loss from the gum side reaches the tip of a root, test the pulp before planning periodontal treatment, because the pulp and the periodontium may both be diseased.",
+   "conditions": "Testing before planning is our inference: the source lists the pulp test among the signs that define a lesion of both. One image cannot say which disease came first.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "wws-herrera-2018",
+     "loc": "Endo-periodontal lesions",
+     "quote": "deep periodontal pockets reaching or close to the apex and negative or altered response to pulp vitality tests"
+    }
+   ],
+   "units": [
+    "rad",
+    "perio",
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-45",
+   "topic": "Second molar damaged by an impacted third molar",
+   "claim": "An impacted third molar can press on the second molar and cause it to lose root. It often gives no symptoms until the pulp is reached. One of the two teeth is removed, and sometimes both, depending on how deep the damage is.",
+   "conditions": "Decay on the back of the second molar can look much the same. Either way, how deep it goes decides whether the tooth can be kept.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "resorption-class-2022",
+     "loc": "6.5 External pressure resorption",
+     "quote": "If the resorption is caused by an impacted tooth then either the impacted tooth or the tooth that is resorbing should be extracted. In some cases, both teeth will need extraction"
+    },
+    {
+     "src": "resorption-class-2022",
+     "loc": "6.5 External pressure resorption",
+     "quote": "there are usually no symptoms associated with the tooth that is undergoing the pressure resorption, especially in the early stages"
+    },
+    {
+     "src": "resorption-class-2022",
+     "loc": "6.5 External pressure resorption",
+     "quote": "there will be loss of tooth structure with an adjacent impacted tooth impinging on the tooth undergoing resorption"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-27",
+   "topic": "Same lingual, opposite buccal",
+   "claim": "Take two views with the tube at different horizontal angles. An object that shifts the same way as the tube is on the tongue or palate side of the reference teeth. One that shifts against the tube is on the cheek or lip side.",
+   "conditions": "The shift is judged against teeth that show on both views.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "extra-tooth-parallax-2025",
+     "loc": "Introduction",
+     "quote": "The interpretation principle “SLOB” (Same Lingual Opposite Buccal) rule is the most commonly used one when applying the concept of parallax"
+    },
+    {
+     "src": "extra-tooth-cbct-2016",
+     "loc": "Discussion",
+     "quote": "the object is lingual if the object movement on the second radiograph is on the \"same\" direction as the source of the X-ray beam"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-28",
+   "topic": "What a cone beam DICOM file holds",
+   "claim": "The DICOM files of a cone beam scan hold the whole scanned volume, so viewer software can slice it in any direction. A picture of the screen holds one view. An STL file holds only the outer surface of what was modeled.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "cbct-files-2025",
+     "loc": "Introduction",
+     "quote": "creates a multiplanar reconstruction of the entire scanned volume allowing the visualization of data in multiple orientations"
+    },
+    {
+     "src": "adanews-dicom-2023",
+     "loc": "Article",
+     "quote": "files that can be exchanged with verifiable metadata indicating all parties are viewing the original, unaltered image"
+    },
+    {
+     "src": "stl-implant-2026",
+     "loc": "STL file format",
+     "quote": "The STL file is a representation of boundary surfaces"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-46",
+   "topic": "Checking only the positive results",
+   "claim": "If only the teeth a test marks get the reference test, the disease it missed is never counted. Sensitivity then looks too high. Checking a sample of the unmarked teeth the same way shows the misses.",
+   "conditions": "The Catalogue says the size and direction of the bias are hard to predict in general. The direction is certain only for this design, where unmarked teeth are recorded as sound.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "bias-catalog-verification",
+     "loc": "Background",
+     "quote": "partial verification , where only those with a positive test receive the reference standard"
+    },
+    {
+     "src": "bias-catalog-verification",
+     "loc": "Impact",
+     "quote": "the pooled sensitivity of FOBT without verification bias was significantly lower"
+    },
+    {
+     "src": "bias-catalog-verification",
+     "loc": "Preventive steps",
+     "quote": "perform the reference test in a random sample of study participants"
+    }
+   ],
+   "units": [
+    "rad",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-47",
+   "topic": "Framing a question about a test",
+   "claim": "Frame a question about how well a test works as the patients, the test, the reference standard and the condition being looked for. The reference standard is the best available way to tell who has the condition. It takes the place of a comparison treatment.",
+   "conditions": "Agreement between two imperfect tests is not accuracy.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "periapical-ai-pird-2026",
+     "loc": "2.2. Eligibility Criteria",
+     "quote": "PIRD framework (Population, Index test, Reference standard, Diagnosis of interest) recommended for diagnostic test accuracy reviews"
+    },
+    {
+     "src": "reference-standard-2019",
+     "loc": "Glossary",
+     "quote": "the best available method of categorizing participants in a study of diagnostic test accuracy as having or not having a target condition"
+    }
+   ],
+   "units": [
+    "rad",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In this child, an extra unerupted tooth lies beside the upper right lateral incisor, and no lower right second premolar is forming under the primary second molar (tooth T). One lateral incisor is on its way down on the upper left, and the lower left second premolar is forming.",
+   "conditions": "This image only. The caption names the extra tooth and the missing premolar. It does not say which of the two small upper right teeth is the extra one, so never key that. That the upper left lateral incisor and the lower left second premolar are present is our reading of the same film.",
+   "cites": [
+    {
+     "src": "radi-hypohyperdontia-2025",
+     "loc": "Figure 2 caption",
+     "quote": "congenitally missing right mandibular second premolar, 1 supernumerary tooth located in right maxillary lateral incisor region"
+    }
+   ],
+   "see": [
+    "OSC-3",
+    "OSC-4"
+   ],
+   "units": [
+    "rad",
+    "peds"
+   ],
+   "topic": "img-peds-0001",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RXS-31",
+   "status": "verified",
+   "risk": "high",
+   "claim": "For an adult with decay or a raised risk of decay, recall bitewings are due 6 to 18 months after the last ones. Risk is judged again at each recall, so a change in risk changes the interval.",
+   "conditions": "ADA and AAOMR, 2026 (Table 2). The low-risk adult interval, 24 to 36 months, is RXS-21. That a change in risk changes the interval follows from the two rows of the table.",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Table 2, recall visit, caries or increased risk, adult",
+     "quote": "Posterior bite-wing examination at 6- to 18-mo intervals."
+    }
+   ],
+   "see": [
+    "RXS-21",
+    "CAR-10"
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "topic": "bitewing-interval-raised-risk",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RXQ-48",
+   "status": "verified",
+   "risk": "low",
+   "claim": "On a periapical image of the back teeth, a cone cut that hides a root tip, a whole crown or the bone level beside the teeth makes the image unusable. A cone cut that hides none of these leaves it usable.",
+   "conditions": "Scoring rules from one study of phosphor plate images. They judge the cone cut only, not other faults. The study's Fig. 2 shows a lower molar periapical with the crown of the last tooth partly hidden, scored usable (img-rad-0044).",
+   "cites": [
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Methods",
+     "quote": "The apex was not visible due to cone cut"
+    },
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Methods",
+     "quote": "The entire crown was missing due to cone cut"
+    },
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Methods",
+     "quote": "The bone level next to the teeth was not visible due to cone cut"
+    },
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Fig. 2 caption",
+     "quote": "Score 1: cone cutting that does not affect diagnostic value."
+    }
+   ],
+   "see": [
+    "RXQ-35",
+    "RXQ-15"
+   ],
+   "units": [
+    "rad"
+   ],
+   "topic": "img-rad-0044",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RXS-32",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "extraoral-bitewing",
+   "claim": "An extraoral bitewing is taken on a panoramic machine with nothing inside the mouth, so a patient who gags on a sensor can have one. It finds caries between teeth less accurately than an intraoral bitewing, which stays the first choice for everyone who can hold it.",
+   "conditions": "A 2025 laboratory study on extracted teeth. Both kinds were poor for very small enamel lesions.",
+   "cites": [
+    {
+     "src": "extraoral-bitewing-2025",
+     "loc": "Discussion",
+     "quote": "patients with strong gag reflex or narrow anatomical conditions would benefit from extraoral imaging"
+    },
+    {
+     "src": "extraoral-bitewing-2025",
+     "loc": "Conclusions",
+     "quote": "higher diagnostic accuracy for intraoral bitewing radiography as compared to its extraoral counterpart"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "recorded": "2027-01-01"
+  }
+ ]
+}

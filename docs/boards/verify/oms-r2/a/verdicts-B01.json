@@ -1,0 +1,39 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The shared box puts the step between teeth 22 and 23 (left canine and lateral incisor, a parasymphysis fracture mesial to the mental foramen, which sits near teeth 20/21) yet lists numbness of the left lower lip and chin. Lip and chin anesthesia classically points to a fracture between the mandibular and mental foramina (the cited MFX-6 quote: 'injury to the inferior alveolar nerve distal to the mandibular foramen'). Option C's why line ('Lip numbness is a sign of the mandible injury (inferior alveolar nerve)') then teaches a location-sign link the box contradicts.", "suggestion": "Either move the step to between teeth 20 and 21 (body, at/behind the mental foramen; rename tooth 22 to tooth 21 in R02/R04) or drop the lip and chin numbness from the box and rewrite option C around another fracture sign."},
+    {"check": "giveaway", "severity": "low", "detail": "A, B and C are all jaw-examination steps and D is the only option of a different category (and the only one naming a protocol), so it stands out as the odd one out.", "suggestion": "Make one distractor a non-jaw general step (e.g. 'Record a full set of vital signs and a medical history' or 'Assess his Glasgow Coma Scale score') so D is not the lone systemic option."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Why lines A and D imply the absence of retromolar ecchymosis rules out an angle fracture; it lowers the likelihood but does not exclude one. The contralateral angle is also a classic partner of a parasymphysis fracture, so the key rests on the right preauricular tenderness.", "suggestion": "Reword A/D: 'he has no retromolar ecchymosis, and his tender spot and limited opening are preauricular, which points to the condyle rather than the angle.'"},
+    {"check": "ambiguity", "severity": "low", "detail": "See R01: the 22/23 fracture site sits mesial to the mental foramen, which strains the box's lip numbness.", "suggestion": "Follow the R01 fix (tooth numbers) if the box is changed."},
+    {"check": "tags", "severity": "low", "detail": "With 'tenderness in front of the right ear' printed in the box, the item is closer to cognitive level 2 than 3.", "suggestion": "Tag cognitive level 2, or add deviation of the chin on opening toward the right as the condylar sign instead of stating the tender spot directly."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'where every kind of imaging is available' strongly cues the most advanced modality; B (MRI) and C (periapicals of 21-24) are weak distractors.", "suggestion": "Keep the availability clause (it excludes the panoramic fallback) but consider replacing C with 'A panoramic radiograph plus a reverse Towne view' to make the plain-film option more defensible-looking."},
+    {"check": "rationale", "severity": "low", "detail": "With neck soreness after an alcohol-related assault, the ED would image the cervical spine as well; the explanation does not mention it.", "suggestion": "Add one clause: the cervical spine is cleared (clinically or with CT) at the same visit."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem's list of healthy findings is echoed by the word 'healthy' only in the key D.", "suggestion": "Reword D: 'Keep it, as it may help stabilize the fracture.'"},
+    {"check": "rationale", "severity": "low", "detail": "The explanation does not mention that a tooth kept in the line is followed with pulp testing, since it can become nonvital later.", "suggestion": "Add: 'and its pulp is retested during follow-up.'"}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C and D are mirror images ('aerobes dominating' vs 'anaerobes dominating'), so students narrow to two by form, and A and B are weak.", "suggestion": "Replace one weak distractor with a plausible bacterial one, e.g. 'Mostly anaerobes from the start, with no aerobic species'."},
+    {"check": "ambiguity", "severity": "low", "detail": "Viridans streptococci are facultative, not strictly aerobic; 'aerobic streptococci' in C is loose, and early cellulitis is classically streptococcus-predominant, which a student may know.", "suggestion": "Write 'Mostly streptococci, with them dominating more as it spreads' and keep the why line about anaerobes taking over."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "citation", "severity": "medium", "detail": "The explanation says the ADA 2019 guideline 'likewise sends airway risk to the emergency department', but the printed AB-4 quote only gives urgent conservative treatment plus amoxicillin for systemic involvement (fascial space involvement included), which reads closer to options A/D than to the key; no quote supports the ED referral claim.", "suggestion": "Add the ADA guideline's verbatim sentence on referring rapidly spreading infection or airway risk to urgent care/ED, or delete the ADA sentence from the explanation."},
+    {"check": "style", "severity": "low", "detail": "A US board item keys a Scottish guideline (SDCEP, whose source says 999) and the key says 911, mixing jurisdictions.", "suggestion": "Drop 'According to SDCEP guidance' from the stem (e.g. 'Which is the most appropriate action for him now?') and keep SDCEP as a citation."},
+    {"check": "rationale", "severity": "low", "detail": "He meets SIRS/sepsis criteria (39.1 °C, pulse 112, respirations 22) with hyperglycemia, another SDCEP trigger for calling emergency services, which the explanation does not mention.", "suggestion": "Add: 'his fever, tachycardia and tachypnea also suggest sepsis.'"}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The box gives the brand name 'Zometa®'.", "suggestion": "Use the generic name alone: 'Zoledronic acid 4 mg IV every 4 weeks'."},
+    {"check": "giveaway", "severity": "low", "detail": "The box states 'no radiation to the head or neck' and 'no lesion suggesting metastasis in the jaws', lining up exactly with the AAOMS exclusions, which makes C and D easy to drop.", "suggestion": "Acceptable for a dx item; optionally state the radiation site only ('radiation to the lumbar spine') and let the student infer."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The key C is the longest option, and the box's 'roots and periodontium sound; canals treatable' lists exactly what root retention needs.", "suggestion": "Shorten C ('Root canal treatment of tooth 3, then decoronate and keep the roots') or lengthen A/D slightly."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only 'avoid' option against three 'place one' options.", "suggestion": "Optionally make one distractor another non-placement plan (e.g. 'Stop zoledronic acid for 3 months, then place one')."}
+  ]}
+]

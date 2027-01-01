@@ -1,0 +1,63 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "R04 has only A–C. B is correct, but the three major gland types exhaust the eligible answers, so adding a minor gland as D would give students an easy elimination.",
+        "suggestion": "Ask students to identify two samples in order, one watery with amylase and the other the thickest with the least starch digestion. Use A parotid/submandibular, B parotid/sublingual, C submandibular/sublingual, D sublingual/parotid. Update the explanations for each pair."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B is the expected fasting response, but a slight glucose decrease within the normal range need not trigger a measurable glucagon rise. The comparison point for more and less is implicit.",
+        "suggestion": "Ask how insulin and glucagon secretion change from baseline as fasting glucose falls into the hypoglycemic range."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A–D label the gas variable as CO₂, which can also denote total CO₂ on a chemistry panel. D is correct for arterial partial pressure.",
+        "suggestion": "Use PaCO₂ consistently in the four options to specify the arterial blood gas measurement."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

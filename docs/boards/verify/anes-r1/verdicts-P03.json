@@ -1,0 +1,97 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The drug is named only by its brand, OraVerse, in the stem (and the rationale and memory cue). The style rule calls for generic drug names in stems and options, and the INBDE names drugs generically.",
+        "suggestion": "Name it as \"phentolamine mesylate (OraVerse)\" at first mention in the stem, e.g. \"...considers phentolamine mesylate (OraVerse) for an adult's lingering lip numbness. Each of the following is supported by its label EXCEPT one.\" Use the generic name in the explanation and the memory cue as well."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item recalls label facts. The vignette (lidocaine with epinephrine, an adult, lip numbness) doesn't change the answer, so cognitive level 2 overstates it. The patient is an adult, but option B is about children, so the case adds nothing to the reasoning.",
+        "suggestion": "Retag it as cognitive level 1, or drop the vignette and ask about the label directly."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's \"lip numbness\" points toward soft tissue, and D is the only option about the teeth (pulpal). This is a mild cue toward D as the odd one out.",
+        "suggestion": "Use \"lingering numbness after a restoration\" instead of \"lip numbness\"."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The history lists \"Allergy: codeine (nausea)\". Nausea is an intolerance or side effect, not an allergy, so the box teaches the wrong label (R07 in this batch correctly writes \"Codeine intolerance (nausea)\").",
+        "suggestion": "Change it to \"Codeine intolerance (nausea); no known drug allergies\"."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The stem and the key depend on the prilocaine label listing G6PD deficiency as a risk factor, and the D why line quotes the label's whole risk-factor list. But the only verbatim G6PD quote in the cited facts is from the AAPD best practice, not the Citanest label. The label does say this (its methemoglobinemia warning), but the quote that would support it isn't printed.",
+        "suggestion": "Add the Citanest Warnings quote to LA-9: \"patients with glucose-6-phosphate dehydrogenase deficiency, congenital or idiopathic methemoglobinemia, cardiac or pulmonary compromise, infants under 6 months of age, or concurrent exposure to oxidizing agents or their metabolites are more susceptible\"."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The answer is a recalled rule (24 hours after the last stimulant use) placed in a case, so cognitive level 3 is generous.",
+        "suggestion": "Retag it as cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Option A's why line explains 10:00 am only as using the 4-hour breast-milk minimum, which is an unlikely mistake for an adult. It leaves out the plainer reason 10:00 fails: it comes 1 hour after the 9:00 am water, so it also misses the 2-hour clear-liquid minimum.",
+        "suggestion": "Change it to: \"10:00 am is only 1 hour after the water (clear liquids need 2 hours) and 4 hours after the toast (a light meal needs 6); 4 hours is the minimum after breast milk.\""
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "She is alert and talking, so \"secure her airway and ventilation\" can read as intubation or bag-mask ventilation, which a conscious patient doesn't need. What is meant is stopping the injection, giving oxygen and supporting and monitoring her airway and breathing.",
+        "suggestion": "Change C to \"Stop injecting, give oxygen and support her airway and breathing\", and match the explanation's wording."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Option A's why line doesn't say why someone might pick epinephrine or why it is wrong here. Intramuscular epinephrine treats anaphylaxis, and she has no hives, wheeze, swelling or hypotension.",
+        "suggestion": "Change it to: \"Intramuscular epinephrine treats anaphylaxis (hives, wheeze, hypotension), which she does not have; perioral tingling, tinnitus and twitching after an overdose are anesthetic toxicity, which starts with stopping the drug and supporting the airway.\""
+      }
+    ]
+  }
+]

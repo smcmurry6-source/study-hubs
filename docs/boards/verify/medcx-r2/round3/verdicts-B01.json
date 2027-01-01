@@ -1,0 +1,176 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "medium",
+        "detail": "The item keys a cutoff (platelets under 75,000/mm3) taken from a document the item itself calls archived, and the explanation admits the ADA now sets no single number. The B why line also admits that 50,000/mm3, the line most current dental texts and board-prep sources teach, is used by 'some other sources'. So under the 50,000 line B would be right, and only the phrase 'archived NIDCR guide' in the stem makes D the key. A student who learned the more common line is marked wrong for current knowledge, and the item teaches recall of one superseded source's number rather than what a general dentist does today, which is to consult the oncology team about counts, timing and platelet support. That option is missing.",
+        "suggestion": "Make the item hold under every source: set the platelets at a value below all published lines (e.g., 40,000/mm3) so that postponing is right whichever source is used, and drop 'archived NIDCR guide' from the stem. Or rebuild it around the current ADA position, keyed 'Postpone and coordinate timing (and platelet support) with the oncology team', with distractors such as 'Extract today because the ANC is above 1,000/mm3'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Tooth 30 is symptomatic with a periapical lesion in a patient on myelosuppressive chemotherapy, so it is an infection source. 'Postpone it' with nothing about managing the acute problem (oncology consult, pain and infection control, extracting when counts recover) is a thin answer for this clinical picture.",
+        "suggestion": "Word the key as 'Postpone it and consult the oncologist: the platelet count is below 75,000/mm3' (or the rebuilt key above), and say in the explanation that the infected tooth is managed with the oncology team in the meantime."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks 'how should the extraction ... proceed?' while two options answer 'Postpone it', which is awkward.",
+        "suggestion": "Ask 'What should be done about extracting tooth 30 today?'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The first sentence of the stem ('His counts in the box come from today's blood draw') plays no part in a pure recall question, and the box also stresses 'today's blood draw'. Both point at the shortest window, so a student who knows nothing about the guide picks A, 'Within 24 hours', because it matches 'today'. The item also only tests whether today's draw falls inside the window, which the stem has already settled.",
+        "suggestion": "Turn it into an application item: give a box count drawn 3 days ago and ask what the guide calls for before the extraction (key: new counts within 24 hours of the procedure; distractors: proceed on the 3-day-old counts, repeat within 7 days, no counts needed if he is asymptomatic). Or delete the first stem sentence and keep the item as plain recall."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "This is another number recalled from an archived guide, at cognitive level 1. The 24-hour timing is less disputed than the platelet line in R01, but the item still rests on a document the site calls archived.",
+        "suggestion": "Pair the 24-hour rule with the current ADA advice to consult the oncology team about current hematologic status, in the explanation or the memory cue."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The source says blood work '24 hours before oral surgery'; the item says 'within 24 hours'. This is close but not the same.",
+        "suggestion": "Keep 'within 24 hours' and quote the guide's wording in the explanation, or change the option to 'In the 24 hours before the procedure'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "At an eGFR of 38 (G3b), older KDIGO guidance advised against NSAIDs mainly for prolonged use at GFR under 60 and avoided them outright under 30, so a student could defend a 3-day low-dose ibuprofen course (B). The key is still the best answer, and the box gives a second reason against every NSAID option that the explanation never uses: platelets of 68,000/mm3 during chemotherapy (NSAIDs impair platelet function and raise GI bleeding risk).",
+        "suggestion": "Add one sentence to the explanation and to the B and D why lines: his thrombocytopenia during chemotherapy is a further reason to avoid NSAIDs."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Three of the four options contain an NSAID and only the key does not, so the odd one out is visible. This is acceptable here because knowing that NSAIDs are nephrotoxic is the content being tested.",
+        "suggestion": "Optionally replace one NSAID distractor with a non-NSAID that is also wrong for him (e.g., 'Acetaminophen with hydrocodone around the clock for 7 days')."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "172 systolic and 98 diastolic are each stage 2, so the 'use the more severe component' rule in the explanation and memory cue is never actually tested.",
+        "suggestion": "If the item is meant to test that rule, use values that disagree (e.g., 136/94 mm Hg, which is stage 2 only by its diastolic value), or drop the rule from the memory cue."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The 2025 AHA/ACC hypertension guideline replaced the 2017 one. It keeps the same categories but uses 'severe hypertension' rather than 'hypertensive crisis' for readings above 180 and/or 120. The key is unaffected.",
+        "suggestion": "Add a note to the explanation that the 2025 update keeps these categories."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue says 'gingival, periapical or mucosal manipulation'; the AHA wording is manipulation of gingiva or the periapical region, or perforation of the oral mucosa.",
+        "suggestion": "Change the cue to 'gingival or periapical manipulation, or mucosal perforation'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box gives a confirmed 172/98 mm Hg. Under the ADA guide the site teaches in R08, that means no elective care, and a routine cleaning is elective. This item (and R05) assume the cleaning goes ahead, which may confuse a student who has just learned the 160/100 rule. None of the options offers to postpone, so the key is still clear.",
+        "suggestion": "Either lower the case BP below 160/100 for this set (R04 still works with, e.g., 152/94, stage 2), or add a line saying the physician's written guidance covers today's reading."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The A and B why lines rest on the ASA III example 'history (>3 months) of MI, CVA, TIA or CAD/stents', but the quote printed under ASA-3 stops at 'moderate reduction in ejection fraction' and doesn't contain it. The fact is true, but the evidence shown doesn't support those two lines.",
+        "suggestion": "Add the ASA Table A1 quote for the more-than-3-months history example to ASA-3."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box says 'Reports no limitation in routine daily activities', while the ASA III definition is severe systemic disease with substantive functional limitation. The stem settles this by giving the physician's ASA III, and poorly controlled hypertension is a listed ASA III example, but the box reads slightly against it.",
+        "suggestion": "Leave as is, or add a phrase to the explanation saying she is ASA III for poorly controlled hypertension (166/96 mm Hg)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Matching one event against a 3-month window is closer to cognitive level 2 than 3.",
+        "suggestion": "Retag as cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The cardiologist's letter, added to the stem, covers her reading (170/100 against 166/96). A student who knows nothing about the ADA guide simply follows the cardiologist and picks A. Only a student who knows the 160/100 rule but not its written-guidance exception is drawn to B, so the item rewards ignorance as much as knowledge and cannot tell the two apart.",
+        "suggestion": "Make the letter not cover the reading, so the student has to know both the rule and the limit of the exception: e.g., letter 'up to 160/100' with today's confirmed 166/96, keyed B (no elective extraction, refer). Or keep this version and add a fourth option that tempts the naive reader, such as 'Proceed, since the ADA guide allows elective care up to 180/110 mm Hg'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Proceed with the scheduled extraction today' doesn't mention that she needs endocarditis prophylaxis first (transcatheter aortic valve). R09 covers that, but the key as written could read as an unconditioned go-ahead.",
+        "suggestion": "Leave as is, or say in the explanation that she proceeds after her amoxicillin dose (R09)."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Fits her history' is vague: cephalexin and azithromycin are also drugs on the AHA list, just for a patient with a penicillin allergy. The 'no medication allergies' line in the box decides it, but the stem should ask for the recommended choice.",
+        "suggestion": "Change the stem to '...which oral drug does the AHA recommend for her...' and consider adding the dose to the key ('Amoxicillin 2 g') so the item teaches the full regimen."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Within the case set, 'before the extraction' assumes the extraction goes ahead, which mildly cues R08's key (proceed). The cue is weak, because prophylaxis would apply whenever the extraction is done.",
+        "suggestion": "Change the stem to 'before a dental extraction' or 'before the extraction, whenever it is done'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'C. difficile' is not italicized in the A why line.",
+        "suggestion": "Italicize the organism name if the renderer supports it."
+      }
+    ]
+  }
+]

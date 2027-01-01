@@ -1,0 +1,11 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A and C are exact opposites (the shadow is more likely false / more likely real), so a test-wise student can narrow to that pair. Choosing between them still needs the concept, and B and D are the real sensitivity and specificity misreadings.", "suggestion": "Acceptable as is."},
+    {"check": "citation", "severity": "low", "detail": "The explanation's last sentence, that a shadow in enamel alone doesn't mean a filling is needed, is correct, but none of the printed records states it directly. CDX-3 only warns of overtreatment from false positives when prevalence is low.", "suggestion": "Cite a record on nonsurgical care of enamel-only proximal lesions, or drop the sentence."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The two printed quotes support the report and the referral when a dentist won't review the whole volume. The central duty (whoever obtains the scan is responsible for all of it) and the point that a dentist may do the reading appear only in the claim, not in a quote. Both are correct.", "suggestion": "Add the statement's sentence on the practitioner's responsibility for interpreting the whole volume to RXS-18."},
+    {"check": "giveaway", "severity": "low", "detail": "Option A carries its own false reason ('because a dentist may not'), which makes it easier to dismiss than the others. Without that reason it would overlap with B, so some qualifier is needed.", "suggestion": "Optional: 'An oral radiologist must read it, whatever the dentist's training'."},
+    {"check": "rationale", "severity": "low", "detail": "A scan from the chin to the base of the skull is larger than a single implant at tooth 19 normally needs. The item passes over this, so a student could take the field size as routine.", "suggestion": "Optional: add to the explanation that a smaller field would usually do for one implant site."}
+  ]}
+]

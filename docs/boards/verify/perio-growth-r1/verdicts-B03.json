@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A alone permits hand scaling, the patient's stated preference. B, C and D all repeat a requirement for a powered scaler. A student can pick the sole permissive answer by matching the preference and avoiding the three absolutes.",
+        "suggestion": "Ask which schedules allow hand instrumentation alone. Offer both schedules, full-mouth only, quadrant only, and a requirement for powered instrumentation on both schedules. Remove the preference or put it in the stem as the reason for asking."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation for D says 'Requiring both changes' and invokes the availability of full-mouth treatment. D requires just one thing, powered scaling, under either schedule. Allowing full-mouth treatment does not refute D.",
+        "suggestion": "Explain that EFP recommendation 2.2 permits hand instruments alone, powered instruments alone or a combination. Neither schedule requires powered instrumentation."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C alone echoes the explicit finding 'Restorability remains uncertain' and offers a process for reassessment. A, B and D instead commit to a rating, with A and B both upgrading it. That structure points to C before the student weighs the competing findings.",
+        "suggestion": "Keep the deep caries finding and omit the explicit statement about restorability. Make all choices parallel decisions about when to change the rating, with C deferring a final rating until the remaining tooth structure is assessed."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "B tests recall of a specified probing force. The initial force and bleeding percentage do not enter the selection, so cognitive level 2 appears generous.",
+        "suggestion": "Consider cognitive level 1 for direct recall, or ask how to interpret the 12% bleeding score obtained with excess force."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "For B, 'two spots of bleeding' does not specify two distinct probing sites. The rationale assumes two sites, and PI-7 uses the number of bleeding sites per implant as the retreatment threshold.",
+        "suggestion": "Specify 'At implant 14, two separate probing sites each show a single spot of bleeding.' In the memory cue, count bleeding sites per implant and check separately for profuse bleeding and suppuration."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

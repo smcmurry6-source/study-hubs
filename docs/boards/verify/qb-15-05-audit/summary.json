@@ -1,0 +1,316 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0256",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem says a dark area 'surrounds its distal root'. A radiolucency that wraps the whole root is the halo pattern the cited EN-46 lists for vertical root fracture, and with one narrow 9 mm buccal pocket the stem draws the classic fracture picture. The key and explanation rest on a draining pulp infection, and a negative dye check doesn't exclude a root fracture below the gum. A careful student is led to a fracture that no choice addresses.",
+          "suggestion": "Change to 'a dark area lies at the tip of its distal root', and say the deep point is beside that root ('A probe drops 9 mm at one buccal point beside that root')."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last line, 'look again for a crack and treat the gum', reads as doing both, but a cracked root would change the plan rather than lead to gum treatment.",
+          "suggestion": "'If the pocket is still deep 2 to 3 months later, look again for a crack; if there is none, treat the gum.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest choice and the only one that waits for the canals to be filled.",
+          "suggestion": "Shorten C: 'Probe it 2 to 3 months after the canals are filled, and treat it then if still deep', or lengthen A."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0262",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'Crown piece' means the crown plus the upper half of the root, but a student may read it as only the crown, which makes 'root canal from the crown down to the fracture line' harder to picture.",
+          "suggestion": "Define it once in the stem: 'the piece with the crown is loose and tender'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0258",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The masseter often sends pain to the lower molars' is stronger than EN-171, which says it can; the molar pattern itself rests on case reports.",
+          "suggestion": "'The masseter can send pain to the lower molars.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0254",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem announces the answer. It gives good marks to every other step (dam, hypochlorite, 'the right length') and then describes one visible fault, a temporary filling left 'often four months'. Choice A is the direct fix for that fault, so a student who knows nothing about the evidence on irrigation, visits or sealers still picks A. The explanation even calls it 'the weak step here'.",
+          "suggestion": "Give the workflow as neutral facts of equal weight, without the verdict words: 'It rinses with hypochlorite through a needle, fills the canals two weeks later with an epoxy-resin sealer, and places the crown and its filling at four months.' That way each choice changes one stated step and nothing is singled out."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Four months is long enough for bacteria to leak back in' and 'it cleans canals better in the laboratory' are not in any cited record.",
+          "suggestion": "Cite a source for each, or soften the first to 'The longer a temporary filling stays, the more chance bacteria have to leak back in'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0260",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only choice that moves the tooth. A, B and D all leave a visibly displaced tooth where it is ('let it come down', 'rest', 'leave it'). Common sense says a tooth knocked out of line an hour ago should be put back, so C can be chosen without knowing what lateral luxation is. The question 'What is holding it still' also points to 'caught' in C, since a bruised ligament in B can't hold a tooth still.",
+          "suggestion": "Pair each wrong diagnosis with an active treatment, for example A 'The root was driven deeper into its socket: draw it down and splint it', B 'The ligament is bruised and swollen: splint it as it is for 2 weeks', D 'The root has fused to the bone: loosen it and move it with braces'. Ask 'What happened to this tooth, and what should be done?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The radiograph shows 'a fully formed root with no fracture', but the keyed choice depends on 'broken bone'. A student may read 'no fracture' as ruling out a broken socket wall.",
+          "suggestion": "'A radiograph shows a fully formed root that isn't broken.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0253",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'This type of file' helps rule out A and C by wording alone: the second dentist already uses this type, so it can't be better than itself. That leaves B or D.",
+          "suggestion": "Ask 'For whom do studies in patients suggest more healing with the new files than with the files used now?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Both is tempting because a new design can do well in extracted teeth' and 'A new brand may have no patient studies' refer to a new design, but the stem never says the files are new.",
+          "suggestion": "Say in the stem that the dentists plan to buy 'a newly released' engine-driven nickel-titanium file, or drop those phrases."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0259",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem states the answer. She says 'no one told her that stopping was risky', and B is a letter 'about the risks of not finishing'. Matching the two phrases answers it with no knowledge of records or informed refusal; B is also the longest and most specific choice.",
+          "suggestion": "Ask for the action instead of the matching record: 'She missed two visits after the canals were cleaned and a temporary filling was placed. She feels fine. Besides charting the missed visits, what should the office do?' Key: tell her what can happen if it isn't finished, and record that. Wrong choices: keep leaving reminders to book; rely on the consent she signed; wait until the tooth hurts or she calls."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-172 warns that a letter as good proof is a practical reading, not a rule in the source. 'It shows what she was told' is also strong for a mailed letter, which shows what was sent.",
+          "suggestion": "'Correct. It shows what the office told her about stopping, and when it was sent.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0257",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is an obvious odd one out. The stem says one liquid was mistaken for another, and B, C and D all identify the liquid (read the label, write the contents, use a different syringe). A concerns needle position. Anyone who knows what aspirating means answers it by sorting the choices, with no knowledge of hypochlorite accidents.",
+          "suggestion": "Make the key a check that seems to identify the liquid but can't: A 'Checking that the liquid is clear before each injection', with the why 'Hypochlorite and anesthetic are both clear, so looking can't tell them apart'. Move the aspiration point to the explanation or drop it."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B works only if the syringe has a label, which is what C adds; as separate steps, B alone may do little.",
+          "suggestion": "'Reading the label on the syringe aloud before each injection', or say in the stem that the steps are used together."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0261",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'Driven 5 mm up into the gum' misplaces the injury: an intruded tooth is driven into the socket bone.",
+          "suggestion": "'Driven 5 mm up into its socket.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A shares 'let it come down by itself' with B and 'braces' with C, so the overlap of the choices leans toward A.",
+          "suggestion": "Reword one, for example C 'Pull it halfway down today, and let it do the rest by itself'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0255",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem lists three signs of healthy pulps in a row (no pain, normal cold test, normal bone) and A is the only choice that treats a pulp, so it leans toward the key. The unfamiliar hearing-loss choice still gives a student who doesn't know the condition something to weigh.",
+          "suggestion": "Drop 'No tooth hurts' or join the findings: 'The molars respond normally to cold, and the bone at the root tips looks normal.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0264",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B's 'full-strength' and A's 'anything stronger' are extreme wordings that hint both are wrong, since the student already knows the tip is wide open.",
+          "suggestion": "B: 'Sodium hypochlorite, because it dissolves the last of the old pulp', and A: 'Saline alone, because it is the gentlest on the stem cells'. If B is changed, its why line must say that hypochlorite is for the first visit."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cited protocol names 17% EDTA, but the strength is never given.",
+          "suggestion": "Say '17% EDTA' in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0263",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C contains its own answer: a post sits in the root canal, so 'needs a post' already means a root canal. Any student who knows what a post is can pick C without knowing how exposure size, time or root maturity affect a partial pulpotomy, which is what the item sets out to test. It is also the longest choice and the only one about the crown.",
+          "suggestion": "Give the finding and let the student reach the post: C 'Only 1 mm of crown is left above the gum'. Then explain that so little crown can't hold a restoration without a post, and the post needs the canal."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D adds nothing to the stem: tooth 8 in a 22-year-old already has a closed tip, so it can't be a new finding that changes the plan.",
+          "suggestion": "Drop the age to 'An adult' or replace D with another finding, such as 'The tooth is tender to tapping', with support cited."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 is too high while C names the post.",
+          "suggestion": "Use 2, or keep 3 after C is rewritten."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

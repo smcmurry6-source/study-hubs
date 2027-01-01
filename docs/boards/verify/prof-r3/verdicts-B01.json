@@ -1,0 +1,33 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation says color cannot date a bruise, yet the box gives colors (purple vs yellow-green) as the only evidence of 'different ages', and option B says 'appear to be of different ages'. The hedge is right but reads as if undercutting the key.", "suggestion": "Keep the hedge but phrase the key's reasoning around 'bruising on both cheeks, apparently at different stages of healing, which one fall onto the mouth does not explain'; consider adding 'cheeks are a protected site, rarely hurt in a fall' to the why line for B."},
+    {"check": "giveaway", "severity": "low", "detail": "Option B paraphrases the report's 'different stages of healing' trigger phrase, the only option carrying a time-course word. Knowing the phrase is the content being tested, so this is acceptable.", "suggestion": "Optional: no change needed."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B and C (cat, dog) are eliminated by the same single fact (animal bites tear/puncture), and the box's 'two opposing curved rows ... forming an oval' already rules them out, so the item is really a two-option choice (child vs adult) decided by one cutoff.", "suggestion": "Acceptable at difficulty 1. To make it harder, replace one animal option with 'An adolescent or adult cannot be distinguished; a forensic odontologist must decide' or 'A child with mixed dentition'."},
+    {"check": "style", "severity": "low", "detail": "Why line for B says 'Cat bites also tear', but B precedes C (dog), so 'also' refers forward.", "suggestion": "Change to 'Cat bites tear or puncture flesh rather than leaving opposing rows of compression bruises.'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The why line for A ('further questioning is for the agency that investigates') rests on the part of ABU-3 marked PARTIAL and unquoted (not investigating or confronting the caregiver).", "suggestion": "Reword A's why line to what is quoted: 'Once suspicion exists, the reporter reports the facts that led to it; investigation belongs to child protective services or law enforcement.'"},
+    {"check": "ambiguity", "severity": "low", "detail": "'Before he leaves the office' implies a timing requirement that ABU-3 says is not sourced. The key itself does not depend on timing.", "suggestion": "Change the stem to 'What is the dentist's responsibility regarding these findings?'"}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A and B both contain the restrictive word 'only' and D is an absolute 'No disclosure'; the key is the only unqualified option.", "suggestion": "Drop 'only' from A and B (e.g., 'Disclosure to the agency after a court order is obtained', 'Disclosure to the agency once she signs an authorization')."},
+    {"check": "style", "severity": "low", "detail": "'The reporting agency' is imprecise: the agency receives reports, it does not report.", "suggestion": "Use 'the agency authorized to receive child abuse reports' or 'child protective services'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The box line 'The mother is at work and can be reached by phone' exists only to enable the key.", "suggestion": "Acceptable because the fact is needed; optionally add a parallel line for the father (e.g., 'Her father lives nearby and could come in within the hour') so the box is not tailored to the key."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Key B is the longest option and the only one that addresses the quoted 'any and all' wording that the stem highlights.", "suggestion": "Shorten B ('No; consent must be specific to the procedure') or lengthen a distractor to match."},
+    {"check": "ambiguity", "severity": "low", "detail": "In the case set, R05's key ('present the full consent discussion') already signals that the old form is not enough, partly cueing R06.", "suggestion": "Place R06 before R05, or shorten R05's option D to 'Phone her mother for consent and document the call'."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "R05's options already establish that the mother must consent, which partly gives away R07.", "suggestion": "Order the set R07 before R05, or accept the overlap since R07 tests assent specifically."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "citation", "severity": "medium", "detail": "The stem says 'Under AAPD behavior guidance', but the why lines for A, C and D (pharmacological control only for patients who cannot cooperate; technique chosen by degree of anxiety) are cited to LA-84/LA-85, a 2016 literature review, not the AAPD guideline. Only the key (BEH-14) is AAPD-sourced.", "suggestion": "Either cite AAPD Behavior Guidance's own indications for sedation/general anesthesia and for desensitization in the distractor why lines, or drop 'Under AAPD behavior guidance' from the stem and name the sources generically."},
+    {"check": "distractor", "severity": "medium", "detail": "The box says she cried through a filling and 'hated every second', a prior traumatic experience that a reviewer could use to defend D (anxiolysis for an anxious adolescent with a bad prior visit). 'Nervous but answers questions and is ready to start' counters it, but the history pulls toward pharmacologic help and the key's single-best status rests on one sentence.", "suggestion": "Strengthen the stem: e.g., 'She is nervous but calm, answers questions, says she would rather stay awake and wants to be able to stop if it hurts.' Also make D's why line note that oral sedation needs fasting, planning and an escort, which a same-day visit for a cooperative patient does not justify."},
+    {"check": "rationale", "severity": "low", "detail": "BEH-14's claim says the stop signal 'reduces intraoperative pain', which is not in the quoted text.", "suggestion": "Remove that phrase from the fact record or add the supporting quote."}
+  ]}
+]

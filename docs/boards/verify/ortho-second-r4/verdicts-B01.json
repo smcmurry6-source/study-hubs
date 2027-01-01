@@ -1,0 +1,11 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Option C asks whether braces ever made his jaw ache, which is a past-symptom question, but its why line answers only the causation belief (braces do not cause TMD). The option is still clearly weaker than B, but the why line does not quite meet what was asked.", "suggestion": "Reword the why for C, e.g. 'Soreness during past braces says little about this ache, and research does not support the belief that braces cause TMD.'"},
+    {"check": "citation", "severity": "low", "detail": "The why line for A (a relative's jaw pain says less than his own other pain conditions) is sound, but no cited fact states it, and the TMD-2 quote lists genes among possible contributors. A student who knows that could defend A and find no answer to it here.", "suggestion": "Acknowledge it in the why for A, e.g. 'Genes may play a part in TMD, but his own other pain conditions are a standard part of the pain history and no one has asked about them.'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A and C both say surgery 'can be ruled out' while B and D say it 'may still be needed', so a test-wise student can drop the two absolute options and choose between B and D. The two pairs are balanced and B still needs content knowledge, so this is not disabling.", "suggestion": "Optional: soften A and C, e.g. 'Surgery becomes unlikely once she is past her growth spurt' and 'Surgery becomes unlikely once her overjet turns positive'. Check that the softer wording stays clearly wrong before using it."},
+    {"check": "rationale", "severity": "low", "detail": "In the explanation, 'the jaws tend to grow longer and less predictably' can be read as greater jaw length rather than a longer period of growth, which is the point that defeats A and C.", "suggestion": "Write 'growth tends to continue for longer and is less predictable'."}
+  ]}
+]

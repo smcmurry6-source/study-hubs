@@ -1,0 +1,56 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only beta-lactam among the options, so an amoxicillin allergy alone points to it, whether or not the student knows the hives rule.",
+        "suggestion": "Optionally ask which regimen is appropriate, with cephalexin 2 g as a tempting distractor beside azithromycin 500 mg."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A dental team drawing venous blood for this visit is unusual, and D is the only option that avoids the right arm altogether.",
+        "suggestion": "Frame it as 'blood pressure and IV access for sedation'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem itself rules out all three distractors: the platelet count is labeled normal (A), the hemoglobin is labeled normal (D) and the oozing predates heparin (C). B is what is left, with no knowledge of uremic platelet dysfunction needed.",
+        "suggestion": "Give the lab values without calling them normal, and replace D with a distractor the labs and timing do not directly exclude, e.g. 'Reduced clotting factor production from kidney disease'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is overstated for an elimination item.",
+        "suggestion": "Tag level 2 after the rewrite."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A weekend dental extraction (Saturday or Sunday) is unrealistic for most practices.",
+        "suggestion": "Use a Tuesday/Thursday/Saturday schedule, so that weekday days after dialysis and two days after can be offered."
+      }
+    ]
+  }
+]

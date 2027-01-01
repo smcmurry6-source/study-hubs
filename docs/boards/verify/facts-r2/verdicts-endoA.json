@@ -1,0 +1,247 @@
+[
+ {
+  "id": "EN-8",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Test normal teeth first as the patient's baseline. Percussion and palpation tenderness is not specific to endodontic disease.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-20",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Source (aae-antibiotics-2017.txt lines 166-175) says 'advanced endodontic infections' with liquefaction necrosis, not every necrotic canal; the old claim also said 'local canal debridement addresses the source', which the source states only as 'following adequate endodontic disinfection and abscess drainage' (lines 176-178)."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "In advanced endodontic infection the necrotic pulp has no blood supply, so orally given drugs cannot reach the canal; antibiotics reach only the surrounding tissues, and source control (disinfection and drainage) comes first.",
+  "conditions": "Source (AAE 2017 guidance, p. on efficacy) says this of advanced infections with liquefaction necrosis, and that pus in an abscess also limits blood supply and drug reach. It says antibiotics are only an adjunct, for systemic involvement (fever, malaise, cellulitis, lymphadenopathy) or immunocompromised/endocarditis-risk patients, after disinfection and drainage. Do not key an item on antibiotic choice, dose or prophylaxis from this record, and do not extend it to trauma or all odontogenic infections. 2017 guidance: check for newer guidance before keying prescribing.",
+  "quote_fixes": [],
+  "add_cites": [
+   {
+    "src": "aae-antibiotics-2017",
+    "loc": "Comparison of efficacy",
+    "quote": "antibiotics should only be used as adjuvant therapies in cases with evidence of systemic involvement"
+   }
+  ]
+ },
+ {
+  "id": "EN-21",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Old claim said early inflammation 'may produce periodontal ligament changes'; the source (aae-diagnosis-2013.layout.txt, Symptomatic Apical Periodontitis) says there may be NORMAL width of the ligament, i.e. no radiographic change."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "Symptomatic apical periodontitis may show a normal-width periodontal ligament space on the radiograph, or a periapical radiolucency, depending on the stage of disease; so a radiograph without a lesion does not rule it out.",
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). A normal-width ligament space is one possible finding of symptomatic apical periodontitis, depending on stage. Radiographic visibility also depends on projection and anatomy (the source notes limits of radiographic examination).",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-22",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "The endodontic history covers the chief complaint, duration, location, onset, stimuli, relief, referral, medications and past or recent treatment; the history guides a preliminary diagnosis that the exam and tests then confirm.",
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Patient descriptions can be imprecise; the source says diagnosis cannot come from one piece of information and findings are combined (history, clinical exam, tests, radiographs). History items are from the source's table of examination procedures.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-23",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Old claim put percussion under 'adjacent and contralateral' teeth; the source says that only for cold (Normal Pulp); for percussion it says 'normal teeth as a baseline'."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "Test adjacent and contralateral teeth first, so the patient knows a normal cold response; percussion and palpation testing likewise starts with normal teeth as a baseline.",
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source says to test adjacent and contralateral teeth first for cold, and that percussion and palpation testing also begins with normal teeth as a baseline. Use comparable control teeth and interpret with the full exam.",
+  "quote_fixes": [],
+  "add_cites": [
+   {
+    "src": "aae-diagnosis-2013",
+    "loc": "Normal Apical Tissues",
+    "quote": "comparative testing for percussion and palpation should always begin with normal teeth as a baseline"
+   }
+  ]
+ },
+ {
+  "id": "EN-27",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Percussion tenderness is not specific to endodontic disease. The source says severe pain to percussion or palpation is highly indicative of a degenerating pulp.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-29",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Old claim said bitewings help assess coronal disease: neither source says that (the AAE table only lists 'bitewing'). Removed. 'at least 2' is a count of periapicals in the AAE table (layout text, Radiographic analysis row); the multi-angle purpose is in the 2025 review (parallax view, line 11)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "The AAE lists new periapical radiographs (at least two), bitewing and CBCT as radiographic analysis in an endodontic diagnosis. Periapical films are the standard first-line image; CBCT is considered case by case, mainly for complex cases or when conventional images do not give enough information.",
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The first part is the AAE newsletter's table of examination procedures (radiographic analysis lists new periapicals, at least 2, bitewing, CBCT). The CBCT part is from a 2025 narrative review (European/UK authors), not a US guideline: it says periapicals are the standard first-line image and CBCT is considered case by case, mainly complex cases, with a small field of view. Do not key bitewing purpose (not stated in either source) or CBCT as routine.",
+  "quote_fixes": [],
+  "add_cites": [
+   {
+    "src": "endo-imaging-2025",
+    "loc": "Advanced imaging",
+    "quote": "Advanced imaging may be required when a diagnostic yield from a conventional dental radiograph does not provide sufficient useful information"
+   },
+   {
+    "src": "endo-imaging-2025",
+    "loc": "Abstract",
+    "quote": "CBCT is normally used for the more complex endodontic cases"
+   }
+  ]
+ },
+ {
+  "id": "EN-30",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Normal is a clinical category; the pulp may not be histologically normal. Compare with adjacent and contralateral teeth.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-31",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Reassess after the cause is managed; the source says the tooth needs further evaluation to see if it returned to normal. Dentinal sensitivity mimics reversible pulpitis.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-32",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says lingering pain is 'often 30 seconds or longer' but its own case examples with 8 and 12 seconds of lingering pain were still diagnosed symptomatic irreversible pulpitis, so do not key a fixed time cutoff. Teeth may be hard to diagnose because percussion is normal; history and thermal tests are the main tools.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-33",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source: 'usually' respond normally to thermal testing and 'may have had' trauma or deep caries likely to result in exposure. Absence of symptoms does not mean healthy pulp.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-34",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says necrotic pulp is also asymptomatic, that necrosis alone does not cause apical periodontitis unless the canal is infected, and that calcification, recent trauma or a tooth that is just not responding can give non-responsive results, so testing must be comparative. Cold and EPT are the source's listed pulp tests.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-35",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says previously treated teeth 'typically' do not respond to thermal or electric tests. Evaluate the apical status separately; a pulp test says nothing about the quality of the prior treatment (this last caution is ours, not the source's).",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-36",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source: depending on the level of therapy the tooth may or may not respond to pulp testing. Record the prior treatment.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-38",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Radiographic appearance depends on the stage of disease. The source says severe pain to percussion or palpation is highly indicative of a degenerating pulp.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-39",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Confirm the lesion is apical and of pulpal origin; the source defines it as pulpal origin. Nonendodontic radiolucent differentials are our caution, not the source's.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-40",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Old claim said 'early cases may lack a visible lesion'; the source says only 'There may be no radiographic signs of destruction' (no 'early'). It also left out the systemic signs and said 'tenderness' for 'extreme tenderness'."
+  ],
+  "status": "verified",
+  "risk": "high",
+  "claim": "Acute apical abscess is an inflammatory reaction to pulpal infection and necrosis with rapid onset, spontaneous pain, extreme tenderness of the tooth to pressure, pus formation and swelling; there may be no radiographic signs of destruction, and the patient often has malaise, fever and lymphadenopathy.",
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). Source adds malaise, fever and lymphadenopathy. Assess systemic involvement, airway risk and spread, and give urgent source control (our caution, not in this newsletter). Do not key antibiotic or drainage decisions from this record.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-41",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "Chronic apical abscess is an inflammatory reaction to pulpal infection and necrosis with gradual onset, little or no discomfort and an intermittent discharge of pus through a sinus tract; a gutta-percha cone placed through the tract opening and radiographed shows its source.",
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says radiographically there are typically signs of osseous destruction such as a radiolucency. A periodontal source can mimic an endodontic tract (our caution, not in the source); confirm the tract's origin.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-42",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says it is usually seen at the apex and gives a case where it accompanied pulp necrosis with symptomatic apical periodontitis. The radiopacity needs a differential and is not itself a pulpal diagnosis (our caution).",
+  "quote_fixes": []
+ }
+]

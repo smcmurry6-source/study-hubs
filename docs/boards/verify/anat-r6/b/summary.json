@@ -1,0 +1,115 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anat",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A names a landmark (pterygomandibular raphe) while B, C and D each name a cortex and a muscle attachment, so A does not match the others and is easier to discard.",
+          "suggestion": "Optional: reword A in the same form, e.g. 'Through the lingual cortex and medially past the medial pterygoid, into the parapharyngeal space'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B places the superficial temporal artery in the parotid region, but the cited records only say it is an external carotid branch that gives off the transverse facial artery. The statement is anatomically correct, just not directly supported.",
+          "suggestion": "Cite a record that places the terminal external carotid branches in the parotid region, or rest the why line on the facial nerve, which SAL-1 supports."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem already gives the muscles and the enclosing fascia, so the task is mostly recall of the masticator space's contents; cognitive level 3 is generous.",
+          "suggestion": "Consider cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Each option pairs an extent with a risk, and the risk half can settle the item without the fascial anatomy. A is the only option with a recognized life-threatening complication of descending neck infection, so 'descend' plus 'main risk' points to it. D is also internally inconsistent: the nodes of Rouvière are suprahyoid, so their suppuration is not a risk of descent to T1-T6. C stops at the hyoid, which the word 'descend' makes weak.",
+          "suggestion": "Ask only for the lower limit and use bare levels: A 'The diaphragm', B 'The coccyx', C 'The greater cornu of the hyoid bone', D 'The fascial fusion between T1 and T6'. Drop 'and with what main risk' from the stem and keep mediastinitis in the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B says the prevertebral space runs from the skull base to the coccyx. That is correct, but it appears only in FSP-5's conditions note, with no supporting quote.",
+          "suggestion": "Add a quote for the prevertebral space's lower limit to FSP-5."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The question line closely follows the cited sentence ('passes through the gland capsule before crossing the inferior border of the mandible').",
+          "suggestion": "Reword, e.g. 'Which artery runs through this gland's capsule and then curves over the lower border of the mandible onto the face?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D lists a minor tongue supply and a bleeding risk after uvulopalatopharyngoplasty but never says where the artery runs, so it does not really explain why D is wrong.",
+          "suggestion": "State the course: it ascends deep, along the pharynx toward the skull base, away from the submandibular gland and the mandibular border (add a supporting quote)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation calls the lingual artery 'the most tempting distractor', which is item-writer jargon in student-facing text.",
+          "suggestion": "Use 'the most tempting wrong choice', as R03 does."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

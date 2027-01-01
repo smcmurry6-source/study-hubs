@@ -1,0 +1,104 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The physician’s instruction to use “appointment timing alone” can be read as the entire bleeding-control plan. That wording endorses the very strategy rejected in R02 option D. The 8 a.m. key is correct for unchanged dosing.",
+        "suggestion": "Limit the instruction to the drug schedule. For example, “Her physician recommends keeping both medications on schedule and timing the extraction to minimize apixaban’s effect. Which slot best fits that plan?”"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The box explicitly pairs each drug with its indication, and R02 reinforces the link between clopidogrel and the stent. Identifying D is a fairly direct application for difficulty 3.",
+        "suggestion": "Consider difficulty 2 unless performance data suggest otherwise."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "IE-4 lists the exceptions supporting A, C and D, but its quotation only gives the general rule. The exception for C matters because the needle perforates mucosa and the explanation specifically cites AHA Table 4.",
+        "suggestion": "Include the Table 4 exception for routine injections through noninfected tissue in the source excerpts."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue treats past events as automatic ASA assignments. The rationale correctly describes them as examples, and B and D assume there is no current unstable disease.",
+        "suggestion": "Phrase the cue as “ASA examples for MI, stroke, TIA or coronary stenting are IV if less than 3 months ago and III if more than 3 months ago and otherwise stable.”"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "IE-3 names coronary stents and pacemakers, but the quoted footnote concerns congenital heart disease and does not substantiate B or D directly.",
+        "suggestion": "Add the AHA exclusion list covering coronary stents and implantable electronic devices to the supporting excerpts."
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The cue for D generalizes beyond this patient. Someone already taking amoxicillin for another infection may need a different antibiotic class for endocarditis prophylaxis despite having no allergy.",
+        "suggestion": "Keep the cue specific to the case or qualify the usual first-line choice with “if she is not already taking amoxicillin.”"
+      }
+    ]
+  }
+]

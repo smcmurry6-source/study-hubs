@@ -1,0 +1,114 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A student who has never studied orofacial pain can reach B by elimination. D asks for something the record already gives (tough foods worsen it), A is about relatives rather than the patient, and C is about a long-past treatment. B is the only choice that asks about his own current symptoms and isn't already answered. B is also the odd one out in wording: A, C and D all say 'ache' or 'aching'.",
+        "suggestion": "Replace A and C with questions about his current health that sound just as useful, such as 'Have you noticed your bite feels uneven?' (the malocclusion belief TMD-2 rejects) and a more specific version of a point already charted, such as 'Does the ache ever travel to your ear or temple?'. Word B to match, such as 'Do other parts of you ache, like your head or back?', and rewrite the why lines."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says other pain conditions matter 'when TMD is suspected', but neither the record nor the stem tells the student that TMD is suspected.",
+        "suggestion": "Say it outright: 'Cheek pain that worsens with chewing, with no dental cause, raises the question of TMD, so other pain conditions matter.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and C both leave a visible layer of temporary cement under a bonded crown, which many students will rule out by common sense, so the real choice is B or D. B is also flat ('keeps the resin from setting') while the key is hedged ('can still weaken').",
+        "suggestion": "Match the wording of B and D, such as B 'Remove it, since its residue can still stop the resin setting'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Cited fact OBR-2 says red-and-white lesions are treated as suspicious from the start, with biopsy or referral when recognized. The explanation and cue teach biopsy only after antifungals fail, so a student could conclude that treating first is the required order.",
+        "suggestion": "Add one sentence: 'A red-and-white plaque in a smoker is suspicious from the start, so a biopsy at the first visit would also have been reasonable; antifungal treatment never replaces it.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Finding hyphae doesn't explain a plaque that stays after antifungal treatment' is a little absolute. The cited fact says only that the presence of Candida does not prove infection, and hyperplastic candidosis is one of its listed forms.",
+        "suggestion": "Write 'finding hyphae doesn't by itself explain a plaque that stays after antifungal treatment'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B can be picked without knowing anything about Class III growth or reading the findings. A and D promise that surgery 'can be ruled out' for a 9-year-old, which test sense rejects, and C says early care rarely helps, an unlikely thing to tell parents who are asking about early care. B is the cautious, common-sense counseling line ('may still be needed... hard to forecast').",
+        "suggestion": "Make the choice turn on how Class III growth behaves, with every choice equally hedged. For example: A 'Surgery is unlikely, since this growth pattern tends to finish early'; B 'Surgery may still be needed, since this growth pattern tends to run long'; C 'Surgery may still be needed, since early care rarely lessens this bite'; D 'Surgery is unlikely, since this growth pattern tends to be predictable'. Update the why lines to match."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "'Mesiobuccal cusps distal to lower grooves' does not say which groove; lower first molars have more than one buccal groove.",
+        "suggestion": "Write 'Upper first-molar mesiobuccal cusps distal to the lower first-molar mesiobuccal grooves bilaterally'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK7 in the INBDE foundation knowledge list is the biology of microorganisms, as best I recall (the batch file has no tag key). A fluoride dose and toxicity calculation fits pharmacology, FK8.",
+        "suggestion": "Check the tag key and change fk to FK8."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation gives 11.3 mg without showing how the percentage becomes milligrams, the step a student is most likely to miss.",
+        "suggestion": "Add '2.26% is 22.6 mg of fluoride per mL, so 0.5 mL holds about 11.3 mg'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why line says taking the pulpal wall to hard dentin 'raises the risk of pulp exposure' without limits. The cited quote ties that risk particularly to deeper cavities, and this lesion is moderately deep.",
+        "suggestion": "Write 'and it can raise the risk of pulp exposure, particularly as the cavity gets deeper'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK3 covers the physics and chemistry of technologies and materials, as best I recall (the batch file has no tag key). This item is about how far to excavate carious dentin, not a material.",
+        "suggestion": "Check the tag key and consider FK6 (disease-specific pathology) or FK1 (structure and function)."
+      }
+    ]
+  }
+]

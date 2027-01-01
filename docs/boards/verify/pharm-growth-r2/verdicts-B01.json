@@ -1,0 +1,93 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The rationale for C calls 126/78 mm Hg normal. The 2017 ACC/AHA category for a systolic reading of 120–129 with diastolic below 80 is elevated. D remains the best answer about possible interactions.",
+        "suggestion": "Change C's rationale to 'Her resting reading of 126/78 mm Hg does not rule out an exaggerated pressor response to either agent.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D correctly describes a possible interaction. VC-5 identifies the evidence for enhancement of both agents as animal data and notes uncertainty with chronic tricyclic use.",
+        "suggestion": "Add that the interaction is a potential risk and its magnitude with long-term amitriptyline is uncertain."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D correctly identifies the drug class. Because the patient has asthma and is asking about treatment, students could mistake class identification for a recommendation to prescribe either drug.",
+        "suggestion": "Consider adding a counseling note with label support that both agents are contraindicated in uncontrolled asthma and require caution in controlled asthma."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The rationale for C says she took four doses. The history gives four tablets and leaves the number of administrations unspecified. The 30 MME total is correct either way.",
+        "suggestion": "Use 'Four tablets containing 5 mg each supply 20 mg of oxycodone, equivalent to 30 MME.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation of A shortens the CDC example to a stable benzodiazepine dose. OPI-6 describes long-term, stable, low-dose therapy. Her dose and treatment duration are unspecified.",
+        "suggestion": "Keep the qualifiers in the example and retain the decisive point that her pain is controlled with ibuprofen."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "IE-5 supports B's correct 2 g adult dose in the fact record, but the quoted ADA passage confirms only the choice of drug. The record flags the dose table as unavailable to the quote checker.",
+        "suggestion": "Add the adult oral cephalexin dose from AHA Table 5 or its prophylaxis wallet card to the source excerpts."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

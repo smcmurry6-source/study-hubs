@@ -1,0 +1,188 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation calls tooth 14's 6 mm interdental CAL 'his worst', but the box never says tooth 14 is the site of greatest loss (3 teeth have probing depths of 6 mm or more, CAL not given). The key does not change, because any CAL of 5 mm or more plus 5 teeth lost gives stage IV, but staging is defined at the worst site.",
+        "suggestion": "Add 'the greatest attachment and bone loss in the mouth' to the tooth 14 finding, or drop 'worst' from the explanation."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Two independent routes reach stage IV: 5 teeth lost and fewer than 20 teeth left. That weakens the stage III trap the explanation describes, since a student who misses the tooth-loss rule still reaches D through the tooth count.",
+        "suggestion": "Optional: leave as is, or raise the tooth count to 20 or more (for example fewer caries extractions) so that only the periodontitis tooth-loss rule separates III from IV."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option C: the box dates the five periodontal extractions to 2019-2024. Losing five teeth to periodontitis in five years can be read as a pattern of rapid progression (the grade C case phenotype). That is not a formal grading criterion, so D stays the single best answer, but the dates give option C an argument.",
+        "suggestion": "Drop the year range from the extraction history, or spread it over a longer span (for example 2010-2024)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says 'No earlier charts or radiographs exist', but the box says only 'No periodontal chart or radiograph from the past five years', which suggests older ones might exist. Option A's 46% is also not stated to be the worst-affected tooth, which the bone loss/age ratio needs.",
+        "suggestion": "Make the box and stem agree (for example 'No earlier periodontal charts or radiographs are available'), and mark tooth 14 as the site of greatest bone loss."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PS-9's bone loss/age cutoffs (<0.25, 0.25-1.0, >1.0), which option A's why line depends on, have no verbatim quote ('quote not yet added'). The numbers are correct.",
+        "suggestion": "Add the quote for the % bone loss/age row from the chart, or from Tonetti, Greenwell and Kornman 2018."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The only cited source is 'Treatment of stage I-III periodontitis: the EFP S3 level clinical practice guideline', but R01 (same case) keys this patient as stage IV. The teaching is still right, because the 2022 EFP S3 guideline for stage IV keeps the same steps 1-3 and endpoints, but the item cites a guideline that by its title excludes this patient. A student who checks the reference chip will see a contradiction.",
+        "suggestion": "Cite Herrera et al. 2022, 'Treatment of stage IV periodontitis: the EFP S3 level clinical practice guideline' (J Clin Periodontol 49 Suppl 24), or add a line to the explanation saying that stage IV periodontal therapy follows the same steps and endpoints, with that guideline as the source."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box lists 17 teeth present without naming them. Teeth 21 and 24 (options A and B) are never confirmed to be present; only 14 and 30 are.",
+        "suggestion": "Use teeth the box confirms are present (14, 30), or list the missing teeth in the box."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "fk FK7 (biology of microorganisms) as the primary foundation-knowledge tag does not fit an item on the endpoints of therapy at reevaluation.",
+        "suggestion": "Make FK6 primary (as on the other items in this set), with FK7 secondary at most."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem defines the answer ('tooth-level (local) and patient-level (general) factors'), and option A is the odd one out: three options are measurements taken at tooth 14 and one is a habit of the patient. Any student can pick A without knowing any prognosis system. The explanation's claimed trap (bone loss 'feels like a whole-mouth finding') is not really tempting.",
+        "suggestion": "Remove the definitional opening sentence and make the distractors patient-level findings that look tooth-like, for example: 'Which of his findings is a local (tooth-level) factor in the prognosis of tooth 14?' with A. Bleeding on probing at 26% of sites, B. Five teeth already lost to periodontitis, C. Class II furcation involvement, D. HbA1c of 7.2% (key C; full-mouth BOP and prior tooth loss are patient-level risk factors in periodontal risk assessment). Rewrite the why lines and explanation to match."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is overstated. As written, the item is a recall or classification task (level 1).",
+        "suggestion": "Re-tag after the rewrite. Level 2 suits the reworked version."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation lists furcation among Kwok and Caton's local factors, but the PR-1 quote names only PPD, attachment loss, anatomic plaque-retentive factors, trauma from occlusion and habits, and mobility.",
+        "suggestion": "Say 'anatomic factors such as furcations' or cite PR-3 (which names furcation involvement) for that point."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box says 'Attachment loss on 13 of the 17 teeth' without saying it is attachment loss from periodontitis. Some implementation papers count teeth involved at the stage-defining severity. Under that reading the box does not give enough to decide extent, because CAL per tooth is not given.",
+        "suggestion": "Write 'interdental attachment loss from periodontitis on 13 of the 17 teeth', and, if wanted, add how many teeth have CAL of 5 mm or more (keep it at 30% or more of teeth)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "R05 and R08 are near-duplicates in structure and distractors (molar/incisor at a molar, deepest pockets, sites that bleed versus share of teeth). A student who meets one first finds the other easy.",
+        "suggestion": "Vary one of them, for example make R08's distractors turn on the molar/incisor definition or on counting teeth present versus 32."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation calls tooth 3 'the worst interdental CAL', but the box does not say tooth 3 is the site of greatest loss among the 8 teeth with attachment loss. R07's bone loss/age ratio also relies on tooth 3 being the worst-affected tooth.",
+        "suggestion": "Add 'the greatest attachment and bone loss in the mouth' to the tooth 3 finding."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Key C is slightly the longest and the only option with a worked number (ratio 0.7). Distractor A carries the absolute 'at any level'.",
+        "suggestion": "Give the distractors comparable worked justifications (for example A: 'Grade C: a ratio of 0.7 plus two risk factors adds up to C'), and remove 'at any level'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option B ('Not gradable until records from 5 years apart are available') is weak. The case box and the chart's 'assume grade B' rule make it implausible for anyone who has seen grading.",
+        "suggestion": "Replace it with a plausible misreading, for example 'Grade C: 35% bone loss at age 50 exceeds the 0.25 cutoff' (confusing the A/B boundary with the B/C boundary)."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PS-9's bone loss/age cutoffs, which the key and option D's why line depend on, have no verbatim quote.",
+        "suggestion": "Add the chart's quote for the % bone loss/age row."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option A asserts 'teeth in both arches are involved', but the box names only the tooth types (molars, premolars and canines), not the arches. The two teeth described, 3 and 14, are both maxillary.",
+        "suggestion": "Add the arches to the box finding (for example 'in both arches'), or reword A to 'Generalized: teeth in three tooth types are involved'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "As in R05, 'attachment loss' is not stated to be from periodontitis. The key holds under either definition of teeth involved.",
+        "suggestion": "Write 'interdental attachment loss from periodontitis on 8 of the 28 teeth'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Every distractor carries an absolute ('always underestimate' in B, 'has become the standard' in C, 'no role anywhere' in D), and the key alone is hedged ('appear adequate', 'case by case'). A test-wise student picks A without knowing anything about periodontal imaging.",
+        "suggestion": "Rewrite the distractors as plausible, unhedged-in-tone clinical reasons, for example: B. 'Yes: her 6 mm pocket at tooth 3 needs 3D imaging to measure the bone loss for staging'; C. 'Yes: CBCT is needed to rule out furcation involvement at her molars before staging'; D. 'No: radiographs play no part in staging, which uses CAL alone' (wrong: radiographic bone loss is used when CAL is unavailable, and it sets the bone loss/age grade). Keep A's substance but phrase it with the same confidence as the others."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "Key A's 'appear adequate' and the why line's 'appear adequate for diagnosing periodontitis' echo the review's conclusion ('appear to have adequate diagnostic accuracy for periodontitis').",
+        "suggestion": "Paraphrase, for example 'No: standard periapical and bitewing images are accurate enough; CBCT is reserved for selected cases'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "fk FK1 (molecular, cellular and systems-level structure and function) does not fit an imaging-selection item based on a systematic review.",
+        "suggestion": "Tag FK3 (technologies) or FK10 (evidence-based dentistry)."
+      }
+    ]
+  }
+]

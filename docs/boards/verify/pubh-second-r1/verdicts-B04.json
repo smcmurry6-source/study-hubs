@@ -1,0 +1,66 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "'80% plan coinsurance' clashes with the ADA wording in FIN-10, where coinsurance is the patient's share.", "suggestion": "'Plan pays 80% after the deductible'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "The chief complaint 'My new state plan covers my kids, right?' is attributed to a 10-year-old patient, who has no kids. It is a parent's question with no 'Parent:' label.", "suggestion": "Parent: \"Does our new state plan cover her teeth?\""},
+      {"check": "ambiguity", "severity": "medium", "detail": "'Two newly erupted permanent first molars' is clinically wrong at age 10; first molars erupt at about age 6.", "suggestion": "'Two unsealed, sound permanent first molars with deep grooves', or make the patient 6."},
+      {"check": "giveaway", "severity": "medium", "detail": "The stem asks what the state 'must provide'. A ('Optional') contradicts that, B and C are limited by 'only', and D ('Required dental services') just echoes the question.", "suggestion": "State the content and keep options parallel, e.g. 'Full EPSDT dental benefits' / 'Preventive and emergency care, with fillings optional' / 'Preventive, restorative and emergency care, or a benchmark plan' / 'Whatever the state gives adults in Medicaid'."},
+      {"check": "style", "severity": "low", "detail": "B's 'as in Medicaid only' is garbled.", "suggestion": "'Full EPSDT benefits, as in Medicaid'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A loose tooth with furcation involvement and two deep sextants calls for a comprehensive exam on clinical grounds alone, and C and D are implausible as next steps. The IHS threshold is barely tested.", "suggestion": "Use real competing steps, e.g. 'Comprehensive exam of the lower right sextant only' / 'Scaling and root planing of the two code 3 sextants' / 'Prophylaxis and rescreening in 1 year' / 'Full-mouth comprehensive periodontal exam'. Consider a neutral chief complaint."},
+      {"check": "ambiguity", "severity": "medium", "detail": "The item mixes PSR with IHS CPI rules. The 'fewer than two teeth = X' rule in C's why line and the memory cue comes from the cited CPI guide; as conventionally taught, ADA/AAP PSR uses X for an edentulous sextant, so a sextant holding only tooth 19 would be scored.", "suggestion": "Frame the item as IHS CPI (drop 'PSR' and describe the asterisk separately), or remove the single-tooth sextant."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "The stem never says what OH-05 measures, so the item turns on memorizing a Healthy People objective number, not on judging whether two figures are comparable.", "suggestion": "Write 'the Healthy People 2030 objective on adults who have lost all their teeth (baseline 9.1%)' and make the flaw to be found the age range."},
+      {"check": "giveaway", "severity": "medium", "detail": "B and C can be ruled out from the stem: a 75-and-older figure would be higher than the 65-74 rate, not lower, and a mean tooth count would not be a percentage.", "suggestion": "Use flaws that fit the numbers, e.g. 'The objective includes adults from age 45' / 'The objective counts only dentate adults' / 'The objective counts loss of any one tooth' / 'The newer report excludes adults who smoke'."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "A ('Cochrane tracks only adults') and C ('zero benefit') contradict the stem, which reports smaller effects in primary teeth. B is also the only hedged, even-handed option beside 'only', 'proved', 'zero' and 'refute'. It can be answered without knowing either source.", "suggestion": "Use measured near misses, e.g. 'The newer review replaces CDC's estimate, so benefit is now unproven' / 'They rest on different evidence; fluoride toothpaste may narrow the gain' / 'CDC's figure is stronger because it comes from randomized trials' / 'They agree, since low certainty means the effect is the same size'."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "current", "severity": "low", "detail": "The 2011-2014 sealant figures are presented to lawmakers although CDC's 2024 report has newer survey data. The stem does name the source and years.", "suggestion": "Make clear the question is about what the 2016 report says, not today's prevalence."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {"check": "citation", "severity": "low", "detail": "The quoted regulation text shows only the population/5,000 formula; the /4,000 shortage formula rests on the record's summary claim.", "suggestion": "Add the Part I.D high-need formula quote to ACD-2."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

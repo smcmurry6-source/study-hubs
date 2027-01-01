@@ -1,0 +1,38 @@
+{
+  "kind": "unit",
+  "unit": "oms",
+  "itemsFile": "src/boards/units/oms/items.js",
+  "highRisk": [
+    "b-oms-0111",
+    "b-oms-0113",
+    "b-oms-0118",
+    "b-oms-0120",
+    "b-oms-0122",
+    "b-oms-0133"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 2,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-16"
+}

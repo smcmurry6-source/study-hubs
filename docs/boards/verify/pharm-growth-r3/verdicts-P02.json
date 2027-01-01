@@ -1,0 +1,19 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem already identifies exposure through breast milk. Selecting B only requires recalling the number of the lactation subsection, without interpreting the case.",
+        "suggestion": "Consider cognitive level 1 for this direct recall item."
+      }
+    ]
+  }
+]

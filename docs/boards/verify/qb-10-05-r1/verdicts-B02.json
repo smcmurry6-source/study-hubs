@@ -1,0 +1,80 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option B does not say when he can play. Read without the Saturday in the chief complaint, 'he can play if his physician examines his belly first' sounds like ordinary physician clearance, which the explanation itself requires, so a careful student can half-defend it.",
+        "suggestion": "Tie B to the date, as A is: 'He can play Saturday if his physician feels his belly first and finds no swollen spleen'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The cited advice is rest for 3 weeks, then light activity, with contact sports later. The explanation says so, but option C and the memory cue give only 'at least three weeks', so a student who remembers the cue may think tackling is fine on day 21.",
+        "suggestion": "Extend the cue: 'Mono: no contact sports for at least three weeks, even if he feels well, and then only when his physician clears him.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The point tested is spleen enlargement and rupture, which is disease pathology (FK6). FK5 (host defense) is a loose fit as the primary tag.",
+        "suggestion": "Use FK6 as primary, with FK7 or FK5 as secondary."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The rule is stated without a limit ('blocking the receptor above it does nothing', 'Blocking it just makes no difference'). It holds for cetuximab used without a RAS inhibitor. For KRAS G12C-mutant colorectal cancer, the FDA has approved adagrasib together with cetuximab, so a RAS mutation no longer rules the drug out in every regimen. The key is still the single best answer.",
+        "suggestion": "Add 'by itself' to the stem ('Why would cetuximab by itself fail against his sister's tumor?') and to the memory cue and why line D."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation says 'the receptor is normal here', but the box never describes her tumor's receptor. It only gives the RAS mutation.",
+        "suggestion": "Write 'a RAS mutation does not change the receptor, so the drug still attaches' in place of 'the receptor is normal here'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Cetuximab is treating my throat cancer' does not sound like a patient speaking.",
+        "suggestion": "Use 'I'm on cetuximab for my throat cancer. Why can't my sister take it for her colon cancer?'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Why lines C and D rule out rheumatoid nodules and gout because those come with swollen, stiff joints or years of painful attacks, but the box never says his joints are normal or that he has had no attacks. The only negative is that the lumps themselves don't hurt, which is also true of most tophi and rheumatoid nodules. The key is still best because of the tendon findings and the early death, but the reason given against the 'most tempting wrong answer' (D) rests on a fact the student was not given.",
+        "suggestion": "Add a history line such as 'No joint pain, stiffness or swelling, now or in the past'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Each of his children has about a 50% chance of having it' assumes he has children (the box does not say) and that he carries one copy of the variant.",
+        "suggestion": "Write 'It is usually passed on as a dominant trait, so any child of his would have about a 50% chance of having it, and his close relatives should be offered an LDL test.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "No cited fact supports why line A (high calcium, overactive parathyroid). GIM-13 describes the joint pattern of rheumatoid arthritis but says nothing about nodules, so why line C is only partly supported.",
+        "suggestion": "Cite a fact on hypercalcemia for A and one on rheumatoid nodules for C, or trim the lines to what the cited facts say."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem asks which test would confirm the suspected diagnosis. That matches the content area on selecting diagnostic tools (CC10) more closely than CC9 (links between oral health and systemic disease), since the item has no oral finding.",
+        "suggestion": "Retag to CC10."
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "img-peds-0001",
+  "file": "img-peds-0001.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph, upper front teeth",
+  "alt": "Upper front part of a child's panoramic radiograph. Two large central incisors are in the middle. Smaller unerupted teeth lie on each side of them, with developing canines high above.",
+  "shows": "An extra (supernumerary) unerupted tooth beside the upper right lateral incisor (image left): two small, pointed teeth lie side by side there. Which of the two is the extra one is not certain. On the upper left (image right) there is one normal lateral incisor on its way down. The source also reports a missing lower right second premolar (45 / #29), which is outside this crop.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12667131/",
+  "figure": "Fig. 2",
+  "title": "Hypohyperodontia in a sample of Chinese population: a retrospective study",
+  "author": "Li S, Zhou X, Yu G",
+  "date": "2025",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the upper front teeth; enlarged four times; converted to WebP.",
+  "credit": "Li S et al., CC BY 4.0",
+  "sha256": "7ce924ceaf700ca333e5ef53a5e2936493bcd7d837a442ee8f42c43333685034",
+  "width": 920,
+  "height": 664
+}

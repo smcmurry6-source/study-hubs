@@ -1,0 +1,156 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option A is only partly answered by the record: chewing is one aggravating factor, but others (yawning, clenching, waking) are not recorded. B is still clearly best because spread is wholly absent from the record.",
+        "suggestion": "Optional: in A's why line, say that the record already gives an aggravating factor, while nothing at all is recorded about spread."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem asks 'which left-sided structures are ... sources' (plural), but the key D and option C name one structure. The plural nudges students toward the paired options A and B.",
+        "suggestion": "Use 'which left-sided structure or structures are best supported as the source of her complaint?'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The key is 'reduced sensitivity to touch', but the explanation says 'loss of facial sensation' and the cue says 'loss of sensation', which can be read as complete anesthesia.",
+        "suggestion": "Use 'reduced facial sensation' in the explanation and 'reduced sensation' in the cue."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The reason in key D ('as saliva interferes with each bond') restates the result, while the reasons in A and B are specific. The explanation gives a proposed mechanism only for dentin, so a student does not learn why etched enamel is affected.",
+        "suggestion": "Add one supported clause on enamel, such as saliva coating the etched surface and hindering resin penetration, with a citation for it."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation ('how far its roots have formed') and the cue ('check its roots') use the plural, but a mandibular second premolar normally has one root.",
+        "suggestion": "Change to 'how far its root has formed' and 'check its root'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line rejects crown angulation because it 'does not establish root maturity'. That does not say why angulation is not the answer; it is clinically relevant to eruption, just not in the AAPD list the stem asks about.",
+        "suggestion": "Say that angulation can matter for eruption, but the AAPD's space-maintenance factors name root development and bone cover."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Shared box: the chief complaint's duration '(Parent, three months)' does not fit a question about saving room, and it sits unexplained beside an extraction eight months ago.",
+        "suggestion": "Drop the duration, or have the parent describe something that has lasted three months, such as noticing the gap closing."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option A is weak: 'without retention' announces its own flaw, so the choice between the two 'Regain 2 mm' options needs little knowledge.",
+        "suggestion": "Make the flaw less explicit, for example 'Regain 2 mm, then remove the appliance and recheck in six months'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation makes regaining conditional on reviewing the orthodontic records, but the stem does not say whether that has been done.",
+        "suggestion": "Add to the stem that the orthodontic records show no other problem."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "R09's stem opens 'After the space is regained, a band-and-loop space maintainer is cemented', which reveals this item's key if students can look ahead or return to it within the set.",
+        "suggestion": "Keep R07 before R09 and lock earlier answers, or open R09 with 'A band-and-loop space maintainer is later cemented on tooth 19.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Key A is the longest option and the only one with a conditional, multi-step action ('inspect ... recement it if sound').",
+        "suggestion": "Shorten it to 'Take it off, check the tooth and band, and recement it', or lengthen a distractor."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The condition for recementing differs: the option says 'if sound', the explanation says 'if the band still fits', and neither says what to do otherwise.",
+        "suggestion": "Say in the explanation that it is recemented if the tooth is sound and the band fits, and that decay is treated or the appliance repaired or remade if not."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation says the maintainer should work until tooth 20 is in place. OSP-5 and OSP-6 support monitoring eruption but do not state that endpoint; OSP-9, cited only under R07, is closer.",
+        "suggestion": "Cite OSP-9 here too."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A band and loop on tooth 19 needs a tooth in front of the space for the loop to rest on, but the shared box never says whether tooth L or tooth 21 is present.",
+        "suggestion": "Add tooth L (or tooth 21) to the teeth listed as present in the box."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'No earlier facial weakness' in the history hints that weakness is present now, which partly does the interpretation the brow finding is meant to test.",
+        "suggestion": "Use 'No history of Bell palsy, stroke or facial injury', which rules out old causes without the hint."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint uses straight quotation marks; the other patient boxes in the batch use curly ones.",
+        "suggestion": "Use curly quotation marks."
+      }
+    ]
+  }
+]

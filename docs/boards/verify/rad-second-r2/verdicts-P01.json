@@ -1,0 +1,132 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Very easy: B and D end in a motor branch and only A and C reach the chin, so difficulty 2 is high.",
+    "suggestion": "Tag difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is ruled out at once by the painless findings.",
+    "suggestion": "Replace A with 'Early periapical cemento-osseous dysplasia', which also has vital pulp."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that echoes 'site' from the stem ('planned implant site' against 'the mandible'), and D is already ruled out by the stem.",
+    "suggestion": "Word A to C in parallel ('... of the planned site')."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "CBCT for implant site assessment is basic recall; difficulty 3 overstates it.",
+    "suggestion": "Difficulty 1 or 2."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A ('keep the adult exposure time' for a child) is plainly wrong without any radiology knowledge, and it is the direct opposite of D, so the pair points to the answer.",
+    "suggestion": "Make every option sound reasonable, e.g., LEAST: 'Use the same preset view series for every child of that age'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "This standalone pediatric item is listed under the 57-year-old implant case box.",
+    "suggestion": "Make sure it is not published as part of that case set."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "high",
+    "detail": "Nothing in the box or stem says a radiograph is shown, and no image or description comes with the item. As given it cannot be answered, and I could not check the key against an image.",
+    "suggestion": "Attach the periapical view and open the stem with 'On the periapical radiograph shown, ...'. If the live item already shows it, confirm that and add the lead-in."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "high",
+    "detail": "Neither the box nor the stem reports an apical radiolucency, which the key depends on. Without it, painless nonresponsive teeth also fit D (normal apical tissues).",
+    "suggestion": "State 'A periapical radiograph shows a radiolucency at both central incisor apices' in the box or stem, or show the image here too."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "B's 'A root tip overlapping the lesion' does not say which root tip or why it is there.",
+    "suggestion": "'A retained root tip over the lesion must be localized before referral.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that states both persisting doubt and an effect on treatment.",
+    "suggestion": "Add an effect on care to one distractor as well."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Heat-tolerant' in the stem is echoed only by B ('heat sterilize').",
+    "suggestion": "Add a second heat option, e.g., 'Heat sterilize it without cleaning it first'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "This standalone item is listed under the 33-year-old case box.",
+    "suggestion": "Make sure it is not published as part of that case set."
+   }
+  ]
+ }
+]

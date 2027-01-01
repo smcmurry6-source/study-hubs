@@ -1,0 +1,96 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The image is very wide and short (818 x 310). At 300 px wide it is only about 114 px tall: both masses still show, but the unerupted teeth that the explanation relies on are hard to see.",
+    "suggestion": "Make sure this image can be enlarged on a phone, or crop the empty side margins."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation leaves out the shortened roots of tooth 30, which the image shows, its source reports and the cited records list as a sign of ameloblastoma. They also explain the loose tooth.",
+    "suggestion": "Add \"The roots of tooth 30 look shortened, which also fits.\""
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The lesion fills the body, angle and ramus, yet the findings list only slight mobility and say nothing about facial or bony swelling, which a dentist would check and record.",
+    "suggestion": "Add a finding such as \"Firm, painless swelling at the right jaw angle\"."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for D says that the image \"shows crowded teeth instead\". Crowding is not the finding; extra unerupted teeth and retained primary teeth are.",
+    "suggestion": "Write \"The image shows extra unerupted teeth, not several cysts.\""
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The choices meet on D: \"roots spread apart\" is in A, C and D, and \"broad radiolucency\" is in A and D. The chief complaint also says that the teeth moved.",
+    "suggestion": "Change C to \"Parallel roots beside a broad radiolucency\", so that the shared parts no longer single out D."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The screen-reader text describes \"a gap between the two central incisors\", while the explanation says that the crowns nearly touch. The image shows crowns almost in contact, with the gap widening below them.",
+    "suggestion": "Change the alt text to \"The crowns of the two central incisors nearly touch\"."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The choices label themselves. B (\"the only periapical view taken so far\") and C (\"the first periapical view\") say that a simpler view is untried, and D says that the source is already \"established\". A alone states doubt that persists after the simpler views and affects treatment, so common sense picks it without the guideline.",
+    "suggestion": "Put \"One periapical view has been taken\" in the stem and strip the clues: A \"Angled periapical views still leave the source unclear\"; B \"A root tip overlaps the lesion on the periapical view\"; C \"The lower border of the lesion is cut off on the periapical view\"; D \"A lesion volume is wanted before treatment starts\"."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem calls the holder \"reusable, heat-tolerant\", and C is the only choice that uses heat (an autoclave), so the stem announces the answer.",
+    "suggestion": "Test the holder against the sensor instead: \"The holder is marked safe for steam; the barrier-covered digital sensor's instructions allow only high-level disinfection. How should each be processed between patients?\" Offer four pairings, with \"holder: clean and heat-sterilize; sensor: clean, high-level disinfect, new barrier\" as the key."
+   }
+  ]
+ }
+]

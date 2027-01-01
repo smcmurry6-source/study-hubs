@@ -1,0 +1,74 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Only A uses a hedge (“may”). B and C claim that the difference establishes a cause, and D imposes a hard limit. The difference in certainty favors A independently of knowledge of furcation imaging.",
+        "suggestion": "Ask which interpretation is best supported and use parallel statements about what is most likely. For A, use “The bitewing most likely understates the extent of the furcation defect.”"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "C says “excessive probing depth,” which can describe an actual deep pocket, already reported in the case. Its rationale instead assumes a probing error. Pocket depth and horizontal furcation penetration are different measurements.",
+        "suggestion": "Specify repeat horizontal furcation probing in the stem. Change C to “The probe most likely overestimated the extent of the furcation defect.”"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "C explicitly states that the benefit “justifies the risk and cost” in a question asking what justifies obtaining CBCT. A student can select the option that supplies the conclusion without assessing how the scan would affect treatment.",
+        "suggestion": "Replace C with a concrete consequence, such as “The surgeon would choose between regeneration and resection based on the defect anatomy.” Keep the risk and cost judgment in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B and C test the same coverage error. The box explicitly excludes the apices, and C promises identical coverage, making it especially weak.",
+        "suggestion": "Consider replacing C with a panoramic survey to test the choice between broad coverage and a targeted periapical view. Update the rationale and source support if changed."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

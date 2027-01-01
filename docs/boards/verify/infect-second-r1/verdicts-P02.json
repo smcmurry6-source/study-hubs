@@ -1,0 +1,8 @@
+[
+ {"id": "R01", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "B (leave it broken until 2027) and C (wait for the canister to fill) are implausible, and A and D are the same sentence apart from 'business' versus 'calendar'. The item reduces to a one-word trick, and an office following D would in fact still meet the 10-business-day limit.", "suggestion": "Give four distinct plans, e.g. 'Repair or replace it within 10 business days', 'Repair or replace it by June 14, 2027', 'Replace only the retaining canister within 30 days', 'Report it to the sewer authority and replace within 90 days'."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "B, C and D each add a barrier and only A is 'now at no cost' (echoing 'I want them now'), so the item is very easy.", "suggestion": "Optional: make C 'Provide it at no cost after an antibody test shows she is nonimmune', a more tempting trap."}
+ ]}
+]

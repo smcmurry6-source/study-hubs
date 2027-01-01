@@ -1,0 +1,19 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[
+    {"check":"giveaway","severity":"low","detail":"B combines the most frequent first percentage (25% in B and C) with the most frequent second percentage (0% in A, B and D). This gives a test-wise guesser an advantage.","suggestion":"For a balanced set, use the four combinations of 25% or 50% for the first couple and 0% or 25% for the second. Update the corresponding explanations."}
+  ]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[]},
+  {"id":"R07","verdict":"pass","issues":[
+    {"check":"rationale","severity":"low","detail":"The explanation for C repeats A without addressing why a student might select the trigeminal nerve. Some salivary fibers do travel with trigeminal branches farther along their course.","suggestion":"With an anatomy citation, explain that salivary fibers join trigeminal branches peripherally and that the hypoglossal nerve supplies tongue muscles. Keep the stem’s brainstem qualifier."}
+  ]},
+  {"id":"R08","verdict":"fix","issues":[
+    {"check":"ambiguity","severity":"medium","detail":"C is correct for two generations. The parallel phrases ‘each daughter’ and ‘each son’ can sound like siblings, especially after the mention of the patient’s unaffected partner. B would describe transmission of the familial variant to the patient’s own daughters and sons through her.","suggestion":"Ask ‘What is the probability that the patient’s father transmits the variant to each of his daughters and that the patient transmits it to each of her sons, respectively?’ Use the same explicit relationships in the explanation for C."}
+  ]},
+  {"id":"R09","verdict":"pass","issues":[
+    {"check":"tags","severity":"low","detail":"The level 3 tag may overstate the reasoning required. Recognizing the familiar association between tubular creatinine secretion and higher clearance selects D without using the study definition or calculating a clearance.","suggestion":"Consider cognitive level 2, or provide measured excretion rates and plasma concentrations for students to interpret if level 3 is intended."}
+  ]}
+]

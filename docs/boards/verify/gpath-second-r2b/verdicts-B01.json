@@ -1,0 +1,101 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the longest and most specific option, and C and D are the only two about capillaries.",
+    "suggestion": "Shorten C to 'Regression of new capillaries'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the most cautious option ('cause is not established'), which test-wise students favor.",
+    "suggestion": "Optionally give one distractor a similar hedge."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which diagnosis best fits the tissue of origin?' reads awkwardly.",
+    "suggestion": "'Based on the tissue of origin, which diagnosis fits best?'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem never says it is asking about differentiation; 'Which interpretation' is vague until the options are read.",
+    "suggestion": "'Which statement about tumor differentiation does the biopsy most strongly favor?'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The A why line credits dilation and leakage only to mediators such as histamine, although nitric oxide is itself a free radical vasodilator and oxygen radicals can injure endothelium.",
+    "suggestion": "'Vessel dilation and leakage are the typical effects of mediators such as histamine; the hallmark harm of excess free radicals is cell injury.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The box rules out every distractor (normal plasmin activity removes A, normal initial fibrin formation removes B and C) and 'poor stabilization of the fibrin mesh' is the definition of factor XIII's job, so the answer needs almost no reasoning.",
+    "suggestion": "Remove 'normal plasmin activity' from the findings (and its explanation sentence) so A has to be reasoned out, or describe the result less directly, for example 'fibrin strands form on time but the clot dissolves in a solubility test'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C largely restates the biopsy finding.",
+    "suggestion": "Acceptable at this level."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

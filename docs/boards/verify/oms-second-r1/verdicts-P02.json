@@ -1,0 +1,31 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "style", "severity": "medium", "detail": "The stem opens 'Under Khandelwal 2017', an author-year attribution to one review. No board item or clinician works this way, and it is not needed: 6 mm exceeds every cutoff in the cited record (4 mm, and 3-5 mm), so the key does not depend on the source.", "suggestion": "Stem: 'What is the most appropriate management of this opening?' Keep the source and the differing cutoffs in the explanation only."},
+    {"check": "rationale", "severity": "low", "detail": "Explanation and why-lines A and D also lean on 'Khandelwal 2017's 4 mm threshold' as if it were a named standard.", "suggestion": "Say 'openings larger than about 4-5 mm are unlikely to close spontaneously'."}
+  ]},
+  {"id": "R02", "verdict": "reject", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The item tests recall of a secondary subgroup finding of one 2014 meta-analysis (Avila-Ortiz). It changes no clinical decision and is not general-dentist board knowledge; the record itself notes a later Cochrane review rated ARP technique evidence as very low certainty. Changing the wording cannot save the tested point.", "suggestion": "Replace with an item from the same record on what grafting achieves: compared with extraction alone it limits, but does not prevent, loss of ridge width and height."},
+    {"check": "distractor", "severity": "medium", "detail": "The stem asks 'which dimension', but B (density of radiographic fill) is not a dimension and C (palatal cortex thickness) is not an outcome anyone would pick, so the item is effectively A (height) versus D (width).", "suggestion": "In the replacement, make all four options the same kind of outcome."},
+    {"check": "rationale", "severity": "low", "detail": "Memory cue says 'height, not width'; the source says 'particularly' height, which does not show no width benefit.", "suggestion": "Say 'subgroup benefit was mainly in height'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only option that leaves the office, so the item is easy once the raised floor of mouth is noticed.", "suggestion": "Optionally replace A or C with a second referral-type option, e.g. 'Refer to an oral surgeon for a visit next week'."},
+    {"check": "style", "severity": "low", "detail": "Memory cue 'send to the hospital door' is awkward.", "suggestion": "'Fever, trismus, hard swallow, raised floor: airway risk, go to the hospital now.'"}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A is the only option that treats today (B, C and D all delay or hand off), and the stem says 'for tooth 30 today'.", "suggestion": "Replace B with a second treat-today option, e.g. 'Proceed now with no further BP checks'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'Potential autonomic heart-rate change' is stilted, and 'aligned floor' on CT is not usual radiology wording.", "suggestion": "Stem: 'Which gaze limitation and heart-rate change would you most expect?' Box: 'orbital floor appears nearly undisplaced; inferior rectus seen below it in the maxillary sinus'."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B is the only option that increases the safety margin (A, C and D keep or shrink it), so the most cautious choice wins without knowing the 4 mm figure. The stem also asks 'which change', which removes C ('Keep at 2 mm'). The built-in justifications add to it: 'panoramic views are unreliable' reads as the obviously sound reason.", "suggestion": "Use parallel options with no justifications and two that move farther from or nearer to the foramen in plausible steps; ask 'which plan is best'. Include at least one wrong option that also sounds cautious, e.g. 'Keep 2 mm and rely on a repeat panoramic film'."},
+    {"check": "current", "severity": "medium", "detail": "A general dentist today would get CBCT to measure the anterior loop before setting implant positions (AAOMR recommends cross-sectional imaging for implant sites). The item teaches that an unreliable panoramic film is handled by a fixed 4 mm offset, never mentions CBCT in the options, explanation or cue, and relies on 'Per the Juodzbalys 2010 review' to force the answer.", "suggestion": "Either key 'Obtain CBCT to locate the anterior loop before finalizing positions', or state in the stem that CBCT is unavailable and add to the explanation that CBCT is the usual way to assess the loop. Drop the author-year from the stem."},
+    {"check": "rationale", "severity": "low", "detail": "The last sentence of the explanation is ungrammatical ('because the ... rate at 1-2 mm measured distance from ...'), and why-line D says another source cited 1 mm anterior to the foramen, which tells the student D is supported.", "suggestion": "'Choosing 1 mm also fails: the 0% figure at 1-2 mm describes distance from the mandibular canal, not from the front of the mental foramen.' Delete the other-source remark."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "The stem asks for a 'cardiac history', but D (hemodialysis arteriovenous graft) is not cardiac and can be dropped on sight.", "suggestion": "Replace D with 'Coronary artery stent placed 3 months ago'."},
+    {"check": "style", "severity": "low", "detail": "C 'with native disease on routine cardiology care' is awkward.", "suggestion": "'Bicuspid aortic valve followed yearly by cardiology'."},
+    {"check": "citation", "severity": "low", "detail": "No verbatim quote under IE-2 carries the key (residual defect at a prosthetic patch), and none under IE-3 names hemodialysis grafts or bicuspid valve; only the record claims do.", "suggestion": "Add the supporting quotes to the fact records."}
+  ]}
+]

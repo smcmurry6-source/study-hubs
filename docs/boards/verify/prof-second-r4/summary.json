@@ -1,0 +1,58 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0216",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "key",
+        "ambiguity",
+        "style",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C is the strongest distractor: negligent training is a recognized direct claim against an employer, so 'held liable as the hygienist's employer' does not fully exclude it. D is still the single best answer, because the stem says the hygienist was the one found negligent and liability for that does not need any fault by the owner.",
+          "suggestion": "Tighten the stem's last sentence: 'Which question matters most to whether the owner, as employer, can be held liable for the hygienist's negligence?'"
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "Option D says 'assigned work', which is a little narrower than the legal test the explanation and RM-7 use ('scope of employment'). An act that was not specifically assigned can still fall within the scope of the job.",
+          "suggestion": "Reword D to 'Whether the act fell within the scope of the hygienist's job'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never says the laceration happened at the recall visit, or that the recall visit was 2 weeks ago. 'It' in option B and 'the act' in option D therefore have no stated referent. The reader can infer the link and the key does not depend on it.",
+          "suggestion": "Change the history line to: 'Gum cut during a recall visit 2 weeks ago with the practice's employed hygienist, authorized while the dentist-owner was off site'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Explanation, second sentence: the compound subject 'Authorizing the visit and being off site' takes a plural verb, not 'doesn't'.",
+          "suggestion": "'Authorizing the visit and being off site don't hand off responsibility for the patient.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RM-7's quotes support the key directly, though the source is a review about psilocybin treatment. PM-2's printed quotes support the dentist keeping responsibility, but neither one shows the 'every level of supervision' wording that option B's why line relies on. RM-7's claim also ends with a stray ',.'.",
+          "suggestion": "Add the FDI passage covering all supervision levels to PM-2, and fix the punctuation at the end of RM-7's claim."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

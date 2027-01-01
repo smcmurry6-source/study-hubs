@@ -1,0 +1,170 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The RXI-22 quote supports only the missing left lateral incisor. The bony cleft and its side rest on the image reading, and the record's own condition mentions a repaired left cleft, while the stem says never grafted. The gap is plain on the image (image right, between the central incisor and the first premolar), so the key holds.",
+        "suggestion": "If the source has a sentence naming the left alveolar cleft, add it to RXI-22. No change to the item is needed."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The unerupted left canine crown overlaps the first premolar, so at phone size a student may not find 'the canine beside the gap'.",
+        "suggestion": "In the explanation, say the canine crown overlaps the premolar just behind the gap."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation says bitewings can't rule out groove decay, yet the findings don't mention whether a gray shadow shows under the enamel, the visual sign of dentin decay beneath an unbroken surface. That is the best defense of option A.",
+        "suggestion": "Add to the tooth 30 finding: 'no gray shadow under the enamel'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Watch the groove' skips the usual preventive option. If the brown groove is an early noncavitated lesion rather than stain, a sealant with fluoride is the recommended nonrestorative care.",
+        "suggestion": "Add a short clause: a sealant is an option if the groove is deep or her risk is high; a filling isn't."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RXS-7 (use CBCT only when lower-exposure images won't do) doesn't directly support the claim that a small field was the better first choice.",
+        "suggestion": "Cite a record on limiting the field of view to the area of interest, or leave the claim as standard teaching."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The key sends the whole scan, but its why line says only the part this dentist can't read goes to the specialist.",
+        "suggestion": "Make them match, for example 'so a specialist reads what this dentist can't and writes a report'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The late root division is faint in this blurry crop. The tall, wide chamber is what a student can actually see, and the explanation leans on both equally.",
+        "suggestion": "Lead with the tall chamber and the missing high furcation, and say the division near the tip is hard to see."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C and D are direct opposites, so a test-wise student can drop A and B and guess between two.",
+        "suggestion": "Optional: replace C with a different misconception, such as 'The shadow is just as likely to be real, because the test is the same'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Size is what separates a normal foramen from a duct cyst (both can be heart-shaped, midline and symptom-free with vital incisors), but the stem gives no size and the slice has no scale. The image's printed limit says to give the size (about 4 mm) in words, and the item doesn't. Without it, B can be defended by a student who can't judge the scale.",
+        "suggestion": "Add the size to the stem, for example 'The opening behind the central incisors is about 4 mm wide', once the source for 4 mm is confirmed: RXI-18 says no size is given for this patient, so the two records need to be reconciled."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says the opening is 'no wider than a nearby root'. On the image it is wider than either central incisor root beside it: about 49 px across against about 40 px and 31 px. Only the canine roots are wider. A student who checks the claim against the nearest teeth will find it false and may lean to a cyst.",
+        "suggestion": "Drop the root comparison (and correct RXI-18's 'by eye' condition). Use the stated size and the undisturbed roots instead."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The rule that a signed refusal doesn't release the dentist is cited only to a pediatric best-practices document, for an adult patient. The principle holds for adults.",
+        "suggestion": "Add an ADA or general source for it if one is available."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The why line for B rejects toothlike pieces because 'These are faint, uneven spots'. On the image the cluster is the brightest thing in the crop, a tight group of rounded lumps, and no tooth is in view to compare it with enamel. The stated reason contradicts the image, and rounded bright lumps are the best argument for B.",
+        "suggestion": "Rewrite B's why around what can be seen: no dark rim around the group, and it lies over the back of the ramus, away from where teeth form. Drop 'faint' and the enamel comparison."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Look for white marks that don't belong to the bone' tells the student the finding is in soft tissue, which removes B before the image is read.",
+        "suggestion": "Use 'Look at the white marks over the bone'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "None of the cited quotes supports 'common and need no treatment without symptoms', which is the next step in the key.",
+        "suggestion": "Add a record on managing tonsil stones without symptoms, or mark it as standard teaching."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'If willing' appears only in the key, a small cue. The stem also doesn't rule out pregnancy in the sister.",
+        "suggestion": "Move it to the stem: 'An adult sister, who is not pregnant and is willing to help, and a dental assistant are in the room', and drop 'if willing' from C."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem sends the student to 'the outer edge of each crown', but between the teeth those edges are wide, bright bands, widest between the upper molars. The image's printed limit says these are overlaps, and neither the stem nor the explanation says so. A student can read them as thick, hard enamel and defend C.",
+        "suggestion": "Point to a clean surface: 'Look at the biting surfaces and the back edge of the last lower molar. The bright bands between teeth are overlaps.' Repeat the overlap note in C's why line."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The printed limit says to give no side, but the label students see is 'Radiograph of the right posterior teeth'. The side gives nothing away, but it breaks the limit.",
+        "suggestion": "Change the label to 'Radiograph of the back teeth'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EDP-2 (ameloblast stages, pH and enzymes) supports almost nothing in this item beyond the idea of a secretory and a maturation step, which the explanation never mentions.",
+        "suggestion": "Drop EDP-2, or add one sentence tying thickness to the secretory stage and hardness to maturation."
+      }
+    ]
+  }
+]

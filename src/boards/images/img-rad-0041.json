@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0041",
+  "file": "img-rad-0041.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, lower right molars",
+  "alt": "Lower molars. At the left, a large tooth lies on its side in the bone with its crown against the back of the next molar. Where they meet, that molar has a dark hollow that takes away the back of its crown and the upper part of its back root and seems to reach the pulp chamber.",
+  "shows": "An impacted lower right third molar tipped against the second molar. The second molar has lost much of its back root and part of its crown where they touch. The authors call it external pressure resorption from the impacted tooth.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9543863/",
+  "figure": "Figure 12, panel B: periapical radiograph of tooth 47 (tooth 31)",
+  "title": "Tooth resorption—Part 2: A clinical classification",
+  "author": "Abbott PV, Lin S",
+  "date": "2022",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the two molars. Converted to grayscale WebP. Not enlarged.",
+  "credit": "Abbott PV, Lin S, CC BY 4.0",
+  "sha256": "ed7a229966ec46a7158ffa0c64c28f4946f2bd1f7934c42daf7d8c9991cab35e",
+  "width": 320,
+  "height": 240
+}

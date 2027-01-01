@@ -1,0 +1,36 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Only B and D say 'flush plane', so a test-wise student narrows to two, and B's 'establishing skeletal Class I' is visibly the overclaim.", "suggestion": "Make one mesial or distal step option also say 'preceding Class I or Class II' so the pairing does not point to flush plane."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B is the only hedged option ('possible ... warrants investigation'). A ('already confirmed') and C ('reliably ruled out') are absolute opposites, and D ('normal pathway') contradicts obviously abnormal findings. B can be picked without knowing the impaction signs.", "suggestion": "Ask for the next step with plausible actions, e.g. 'Obtain further imaging to localize tooth 11 and refer', 'Recheck with a panoramic radiograph in 12 months', 'Surgically expose tooth 11 now', 'Place a maintainer once tooth H exfoliates'."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "The chief complaint already says the gap stayed after she quit, and D restates it ('can persist after stopping'). B ('no association') and C ('prove ... still continues') are absolute claims, so D needs no content knowledge.", "suggestion": "Ask what is expected next, e.g. 'The open bite may still improve on its own, but the posterior crossbite usually needs active correction', with equally measured distractors, and do not put the answer in the complaint. That new key needs its own cited support."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation stresses persistence and never says that habit-related anterior open bites often improve after cessation, especially at this age.", "suggestion": "Add one sentence that spontaneous improvement of the open bite is common while the crossbite tends to persist."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "A warm, red, preauricular swelling with chewing pain in a man on hydrochlorothiazide suggests parotid or joint infection, but the box gives no temperature, salivary duct or gland findings, so urgency and the dentist's own first step cannot be judged.", "suggestion": "Add temperature and Stensen duct findings, and key something like 'Refer promptly for medical evaluation of a possible parotid or joint infection'."},
+    {"check": "giveaway", "severity": "medium", "detail": "A, B and C are all routine TMD care and D is the only option of a different kind, announcing 'other pathology'.", "suggestion": "Use competing actions for an inflamed swelling, e.g. 'Start empirical antibiotics and recall in two weeks', 'Order a TMJ MRI before any referral', and remove 'of other pathology' from the key."},
+    {"check": "citation", "severity": "low", "detail": "OFP-6 comes from a trigeminal neuralgia advice page and is stretched to support referral for an inflamed swelling.", "suggestion": "Rest the key on OFP-3."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "B, C and D are all versions of 'wait' or 'delay'. A is the only option that acts now and even says 'rather than waiting', so it is the obvious odd one out.", "suggestion": "Include other act-now choices, e.g. 'Begin full fixed braces now', 'Grind the primary canines and recheck at age seven', 'Refer only if the shift persists into the mixed dentition', and drop 'rather than waiting' from the key."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "The box states spread (B), timing (C) and aggravating and relieving factors (D), so A is found by matching options against the box with no TMD knowledge.", "suggestion": "Rewrite to test reasoning, e.g. ask which examination finding would best support masseter myalgia (familiar pain on palpation or opening), with a citation for that criterion."},
+    {"check": "key", "severity": "medium", "detail": "Asking about headache or back pain is not a prerequisite for considering a TMD. Chewing-related cheek pain with dental causes excluded can already be considered as TMD, and the examination for familiar pain matters more.", "suggestion": "Remove 'before considering a temporomandibular disorder' or replace the task as above."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "'Over time' has no time frame. Early mixed dentition incisor crowding often eases, but late mandibular incisor crowding typically increases through adolescence and adulthood, so the keyed statement can mislead.", "suggestion": "State the interval in the stem and in C (for example, during the mixed dentition), matching what the source study measured, and mention late crowding in the explanation."},
+    {"check": "giveaway", "severity": "medium", "detail": "C is the only balanced option ('often ... though some'), and D is its absolute twin ('steadily ... without cases getting worse').", "suggestion": "Make D measured as well, e.g. 'It usually stays about the same until the premolars erupt'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B and D are largely confirmed by the box itself (a bitewing shows the mesially tipped molar), leaving only A against C. A is also awkwardly worded.", "suggestion": "Reword A to 'Persistence is more likely when only one side is affected' and replace B or D with a statement the box does not answer."}
+  ]},
+  {"id": "R10", "verdict": "reject", "issues": [
+    {"check": "style", "severity": "high", "detail": "It asks for a result of one named research cohort ('Yi et al.') under one superimposition method. This is study trivia, not INBDE content, and no time interval or ages are given.", "suggestion": "Drop the item. If growth assessment is wanted, write a new item on the general principle that cranial base superimposition shows displacement plus remodeling and regional superimposition shows local change."},
+    {"check": "giveaway", "severity": "high", "detail": "C and D concern point B and are excluded by the word 'maxillary' in the stem. A says 'reflecting maxillary displacement' although superimposing on the maxilla removes displacement. B follows by logic alone.", "suggestion": "Not repairable without replacing the whole question."}
+  ]}
+]

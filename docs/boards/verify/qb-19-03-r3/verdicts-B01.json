@@ -1,0 +1,121 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The calculation gives 10.5 mm, which is not an option, and the stem asks for 'the longest implant that fits' without tying it to the listed lengths. The key is still unique.",
+    "suggestion": "End the stem: 'Which of these is the longest implant that fits?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Fewer decayed surfaces missed' and 'more sound surfaces called decayed' each appear in two options, and D is the only option holding both, so a test-wise student can lean to D by overlap. Option A alone uses 'the same number'.",
+    "suggestion": "Optional: change A to 'More decayed surfaces missed, and more sound surfaces called decayed' so the four options form a full 2 x 2, and rewrite its why line to match."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Judging by the crown and crest distances in the lower jaw, the upper bone crest would fall at about the top edge of this sensor, so moving the beam up may not be enough by itself. The explanation says so ('seat it higher if the upper bone still doesn't fit'), but the why line for C and the cue do not. C is still clearly the best option.",
+    "suggestion": "Make the explanation firmer: 'The sensor also sits low here, so check its height before the retake.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The RXQ-35 quote 'In this situation, the radiograph should be retaken' does not show which situation it means, and no printed quote gives the direction of the correction (move the beam toward the blank band).",
+    "suggestion": "Extend the quote to include the sentence before it, and note in the fact's conditions that the direction is geometry."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "In A, 'the next tooth's root' does not say which neighbor (lateral incisor or first premolar). The cited fact is about the lateral incisor.",
+    "suggestion": "Write 'overlaps the root of the lateral incisor'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for C says a scan 'is kept for planning complex cases'. The printed quotes only say that periodontal disease in general does not warrant CBCT.",
+    "suggestion": "Add a quote that supports the complex-case exception, or shorten the line to 'Gum disease in general doesn't call for a scan.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B and C share 'a growth at the second molar roots', and C and D share 'together with', so C sits where the options overlap. The pair also names the site of the finding. The image is still needed to choose the growth over A and D, and B against C needs the diagnosis.",
+    "suggestion": "Optional: reword D as 'Removal of the third molar and the cyst around its crown' to drop the shared phrase."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The dark rim of the mass comes close to the tip of the first molar's distal root, and at phone size a student may read it as infection there. The why line for A explains the small dark spot lower down but not this one.",
+    "suggestion": "Add to the why line for A: 'The dark area beside its back root is the rim of the mass at the next tooth.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The protected-zone quotes come from one maker's manual, while the explanation states the rule for any handheld unit. The conditions do say to follow the maker's instructions, but students do not see that.",
+    "suggestion": "Add a short clause to the explanation: 'Follow the maker's instructions for your unit.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D ('decide again at each checkup') is the only flexible option, and the other three are fixed plans, which hints at the key. C is a real competitor, so this is minor.",
+    "suggestion": "Optional: give another option a review element, for example B: 'Take two bitewings today, and compare them at each checkup'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem gives both the rule and the ADA position, so the item is mostly careful reading. The only outside knowledge needed is that a panoramic sensor sits outside the mouth and that a regulation outranks advice. The level 2 and difficulty 1 tags already reflect this, and the rule has to be in the stem.",
+    "suggestion": "No change needed. Keep the difficulty at 1."
+   }
+  ]
+ }
+]

@@ -1,0 +1,78 @@
+[
+ {
+  "id": "EN-47",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-52",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-53",
+  "verdict": "fix",
+  "problems": [
+   "Claim copies 'placed on a thin partition of remaining carious dentin that, if removed, might expose the pulp' (glossary line 1659-1660), well over 8 consecutive words and not a list of named items. 'The pulp is not uncovered' is an inference, not stated."
+  ],
+  "claim": "The AAE glossary defines an indirect pulp cap as a material set over the thin layer of carious dentin left in place because taking it off could uncover the pulp; the glossary words it for immature permanent teeth.",
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-54",
+  "verdict": "fix",
+  "problems": [
+   "Claim copies 'a dental material placed directly on a mechanical or traumatic vital pulp exposure' (glossary line 1658), 12 consecutive words."
+  ],
+  "claim": "The AAE glossary defines a direct pulp cap as a dental material put straight onto a vital pulp exposed by mechanical or traumatic injury; capping a pulp aims to seal the wound so reparative dentin forms and the pulp stays vital.",
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-55",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-56",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-57",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-58",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ }
+]

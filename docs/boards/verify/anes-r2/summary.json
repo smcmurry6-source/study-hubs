@@ -1,0 +1,416 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"at this visit\" in the stem points toward the only temporary condition in the box (the otitis media, day 5 of 10 of amoxicillin); asthma, fear and the gag reflex are all lasting traits. The key is correct (AAPD: recent middle ear disturbance or infection; asthma not a contraindication; fear and gag are indications), but a test-wise student can lean on the time cue.",
+          "suggestion": "Drop \"at this visit\" (the key does not change without it), or give a second temporary finding among the options (e.g., replace D with a recent cold that has resolved) so the time cue no longer singles out B."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A (pulpal sensitivity unchanged) and D (blocks pulpal pain) are direct opposites, which tells a test-wise student the key is one of the pair. Content and key are otherwise sound: AAPD says N2O does not affect pulpal sensitivity, onset/recovery 2-3 minutes, no postoperative analgesia.",
+          "suggestion": "Optional: rephrase D so it is not the exact negation of A, e.g., \"Calm him and make local anesthesia unnecessary for the fillings\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B (\"Exceed the usual maximum, since the gas clears in minutes\") is implausible: no student would plan to exceed a maximum dose. A (\"leave the gas off the dose record\") is also weak. The item is effectively a choice between C and D.",
+          "suggestion": "Replace B with a plausible error, e.g., \"Use the adult total of 500 mg as his limit, since he is 15\" or \"Skip the weight-based calculation, since two cartridges are far below any maximum\". Consider strengthening A, e.g., \"Record the gas only as on or off, without its concentration or time\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D is itself a weight-based calculation (7 mg/kg x 50 kg), so it is a specific instance of C with the wrong number for the AAPD. A student who does not know the AAPD's 4.4 mg/kg can still pick C as the safe, general option.",
+          "suggestion": "Make D a different step, or make C name the number (\"Calculate his maximum at 4.4 mg/kg, 220 mg at 50 kg\") so the item tests the AAPD figure directly; keep the label 7 mg/kg as the contrasting distractor."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line and the explanation apply the AAPD's \"reduce the maximum with other CNS-depressing medications\" and \"enhanced sedative effects with sedative drugs\" to nitrous oxide. LA-25 says the source gives no adjustment for this combination, and the AAPD's nitrous guidance does not call for a lower local anesthetic maximum under N2O/O2 alone. As worded, students may learn that N2O requires a reduced lidocaine dose.",
+          "suggestion": "Reword B's why to say only that nothing in the AAPD guidance allows a higher dose, and that the AAPD lowers the maximum, not raises it, when sedative drugs are combined; do not imply a specific reduction for nitrous oxide."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The LA-5 quotes shown are the mepivacaine and bupivacaine rows and age/infant footnotes; none shows the lidocaine 4.4 mg/kg row or the AAPD's note of the 7 mg/kg label maximum that D's why line and the explanation rely on.",
+          "suggestion": "Add the AAPD table's lidocaine cell (4.4 mg/kg, 2 mg/lb) and the manufacturer-maximum footnote to LA-5's quotes."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Key B matches the verified current AAPD wording (100% oxygen for at least 5 minutes). Many dental sedation texts and older AAPD versions teach \"3 to 5 minutes\", which sits between A (2-3) and B (at least 5) and may confuse students trained on that figure.",
+          "suggestion": "Add one sentence to the explanation: older sources give 3 to 5 minutes; the current AAPD wording is at least 5 minutes, continued until pretreatment status returns."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "In the 2x2 design, the \"at 15 he is old enough not to need precautions\" half is weak (common sense says every patient gets postoperative instructions), so A and D fall quickly and the item becomes a 50/50 between B and C on the lip-versus-teeth order. Key and rationale are correct.",
+          "suggestion": "Replace the weak half with a plausible misconception, e.g., \"precautions are needed only on the side of the first block\", or use the box's trumpet detail (\"he can play his trumpet and eat as soon as his teeth feel normal\")."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "B's opening \"Despite the shock,\" does not connect logically to the rest of the statement (\"numbness without tingling is a different problem from paresthesia\") and reads awkwardly.",
+          "suggestion": "Reword B: \"Numbness without tingling is not paresthesia, so the shock is unrelated to it\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line rests only on the UK review's tiering (articaine block as a \"second-line consideration\"). The stronger, widely taught reason is missing: his numb lip and tongue show the block already reached the nerve, so repeating the block adds little, and an articaine block has not reliably beaten a lidocaine block in symptomatic irreversible pulpitis.",
+          "suggestion": "Add to D's why: the numb lip and tongue show the block took; repeating it rarely adds pulpal anesthesia, while a supplemental buccal infiltration or intraosseous injection does."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and A's why call the articaine buccal infiltration the review's \"first line\" after a lidocaine block. In the review's Table 2 the first line is an up-front regimen (lidocaine IDB plus lingual block plus articaine buccal infiltration, with a 1:80,000 UK lidocaine), not a rescue step after a failed block.",
+          "suggestion": "Say instead that 4% articaine buccal infiltration is an evidence-supported supplement to a lidocaine block in symptomatic irreversible pulpitis (more effective than 2% lidocaine), with intraosseous or intraligamentary injections next."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "500 mg of 2% lidocaine is 25 mL (about 14.7 cartridges of 1.7 mL), carrying 0.25 mg of epinephrine at 1:100,000, above the 0.2 mg per-visit ceiling commonly taught for a healthy adult. The stem asks only about lidocaine, so the key stands, but students may leave thinking about 14 cartridges is a routine ceiling.",
+          "suggestion": "Add one sentence: the 500-mg figure is the lidocaine limit; the epinephrine in that many cartridges would exceed the commonly taught 0.2 mg healthy-adult limit, so in practice the cartridge count is lower."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The label says the total should be \"kept below 500 mg\", while the key and explanation call 500 mg the upper limit. Minor wording tension.",
+          "suggestion": "In the explanation, say \"kept below 500 mg in all, so 500 mg is the ceiling\" to match the label's wording."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only round number among the options.",
+          "suggestion": "Optional: make one distractor round too, e.g., 300 mg (the AAPD's pediatric lidocaine total), in place of A or B."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem does not say why the visit ended before pulp removal. Leaving a throbbing tooth with symptomatic irreversible pulpitis without a pulpotomy or pulpectomy is not standard emergency care (C's why line itself says pulp treatment is the emergency care), so the scenario reads as unexplained undertreatment.",
+          "suggestion": "State the reason: \"Despite supplemental injections, pulpal anesthesia is not achieved, and the visit ends before the pulp of tooth 30 can be removed.\""
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A student who knows only that an NSAID is first-line for dental pain (ADA 2024) can pick D without knowing the evidence on premedication and anesthetic success, which is the point of the item.",
+          "suggestion": "Optional: replace B or A with a premedication a student might expect to help the anesthetic, such as triazolam (an anxiolytic that has not been shown to improve block success in symptomatic irreversible pulpitis), so the item turns on the premedication evidence rather than on drug class alone."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0110",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Three of the four options are hypersensitivity explanations (A paraben allergy, C sulfite sensitivity, D allergy to the anesthetic itself) and B is the only non-allergic one, while the box explicitly negates every allergic sign (no rash, hives, swelling or wheezing). A test-wise student can pick the odd one out without using the real discriminators: the symptoms began as the needle went in, before any solution was deposited, and cleared when she lay back.",
+          "suggestion": "Replace A (the weakest lure, since methylparaben left North American cartridges in 1984) with a non-allergic systemic alternative that has to be ruled out by timing and course, e.g. 'A reaction to the epinephrine from an intravascular injection' (why: epinephrine effects such as palpitations, tachycardia, anxiety and tremor follow deposition, not needle entry, and are not relieved by lying back) or 'Systemic toxicity from the anesthetic'. Keep C or D as the allergy lure. If A goes, the 'in Ohio' detail, which exists only to rebut A, can go too."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why lines for A, C and D rest only on the missing skin and airway signs; none uses the strongest discriminator in the box, that the reaction began as the needle went in, before any drug, preservative or antioxidant had been deposited.",
+          "suggestion": "Add to the A, C and D why lines: 'and it began as the needle went in, before any solution had been deposited.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box still carries her 'Novocaine' allergy label, and every option proceeds with an amide anesthetic without saying the label has been dealt with (LA-65: a suspected anesthetic allergy is referred to an allergist). Reading ahead, the stem also hints at R01's answer by ruling out an anesthetic or sulfite allergy.",
+          "suggestion": "Make sure the case set shows R02 only after R01 is answered, or add a neutral clause such as 'Having reviewed the 1998 episode with her, her dentist plans an amide anesthetic with a vasoconstrictor...'. Procaine is an ester and does not cross-react with amides, which the explanation could mention as a further reason the plan is safe."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Options A, B and D do not state the lidocaine concentration, yet B's why line computes cartridges from 34 mg per 1.7 mL, which assumes 2%.",
+          "suggestion": "Write '2% lidocaine with epinephrine 1:100,000' (and 1:50,000 in D) in the options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The likeliest misconception behind A and D is that palatal parts of the tooth need a palatal injection. The why lines say only that the PSA covers them, without separating the pulp (palatal root included, from the PSA) from the palatal gingiva and mucosa (greater palatine nerve), which the crown preparation will also need anesthetized.",
+          "suggestion": "Add to A and D: 'The palatal gingiva needs a greater palatine block, but the tooth's pulp, palatal root included, is supplied by the posterior superior alveolar nerve.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation's clause 'though that nerve is absent in many patients' leaves students unsure what supplies the mesiobuccal aspect when the MSA nerve is absent, and what to do if it stays sensitive.",
+          "suggestion": "Drop the clause, or say plainly that the mesiobuccal aspect is left out only when an MSA nerve supplies it, and that an MSA block covers it then."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only hedged option ('could still be'), D is the only absolute one ('reveals nothing ... positive or negative'), and A and D are weak, so the real contest is only B against C.",
+          "suggestion": "Replace D with a more tempting misconception, e.g. 'A hematoma can no longer result from this injection' (a needle passing through the pterygoid plexus can still cause one), and consider phrasing C without the hedge, e.g. 'An intravascular tip has not been ruled out'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The batch prints R05 to R08 under the case-set box, but R05 introduces a different patient (veneers on six anterior teeth) while the box patient is having a crown on tooth 14. Case sets hold two to six items, so R05 to R08 are probably meant as standalone items. If they are served with the box, students will try to apply them to her.",
+          "suggestion": "Serve R05 (and R06 to R08) as standalone items without the patient box, or confirm that the case set is R01 to R04 only."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line opens with an argument for B being the answer ('Cognitive behavior therapy is the most accepted psychological treatment for phobia') before the reason it is not, which reads as if B might be right.",
+          "suggestion": "B: 'Dental phobia is itself an indication, and several extractions strengthen the case for sedation; cognitive behavior therapy may help her in the longer term but does not make sedation less indicated now.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation names the author and year, and every why line leans on 'the review', so the item reads as one paper's wording rather than a general principle.",
+          "suggestion": "State the principle directly: behavioral methods come first, and sedation or general anesthesia is for a patient who cannot cooperate with them, will not undergo them or is dental-phobic, after weighing the drugs' risks. Leave the citation to the cited fact."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0130",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The brand name '(OraVerse)' appears in the stem and the memory cue; the style rule asks for generic drug names in stems and options.",
+          "suggestion": "Use 'phentolamine mesylate' alone in the stem, and mention OraVerse only in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0122",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Bupropion (C) is a norepinephrine-dopamine reuptake inhibitor. The item's own rule (explanation and memory cue: norepinephrine reuptake blockers exaggerate epinephrine; the cited source adds amphetamines and atomoxetine for that reason) makes C defensible to a student reasoning from mechanism. The memory cue also suggests bupropion is not a norepinephrine reuptake blocker, which is wrong pharmacology. D remains the best answer, but C is a real weak point.",
+          "suggestion": "Replace C with trazodone, or a second SSRI such as escitalopram. The source lists trazodone as having no significant interaction, and neither drug blocks norepinephrine reuptake. Alternatively keep bupropion and rewrite its why: 'Bupropion weakly blocks norepinephrine and dopamine reuptake, but it has no significant epinephrine interaction.' In that case, drop bupropion from the memory cue's 'do not' list or reword the cue so it doesn't imply bupropion leaves norepinephrine reuptake alone."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R08 tests the same fact as R02 (tricyclics and SNRIs: minimize epinephrine). Its stem, 'a reason to minimize the epinephrine dose', points to R02's key A if both appear in the same set or session.",
+          "suggestion": "Keep R08 out of this case set (it doesn't use the patient box anyway) and don't serve it alongside R02."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

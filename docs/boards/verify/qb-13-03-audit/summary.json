@@ -1,0 +1,172 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0241",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The weekend observation and the question about training single out D. A, B and C all put the observer in charge of sedation at some stage. A reader can simply assign the anesthesiologist the anesthesia.",
+          "suggestion": "Keep the division of labor in D as the scenario and ask which ADA obligation most directly supports it. Use plausible duties from different principles and omit the principle's name from the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0247",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem names the two structures that need to be distinguished. B alone proposes testing those same two structures separately. D even repeats the views already described as inadequate. Matching the wording resolves the item without applying the telehealth standard.",
+          "suggestion": "Describe a patient reporting a click or shifting sensation while chewing that cannot be localized on video. Offer specific assessment techniques of similar detail and ask which one is needed before planning treatment."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "ACD-8 supports the standard of care across settings. It does not establish the diagnostic capabilities of marking paper, serial scans or separate mobility tests on which A, B and C turn.",
+          "suggestion": "Add a clinical source on evaluating crown and tooth mobility, or ask about the dentist's responsibility for obtaining adequate information and keep the options focused on ADA policy."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0243",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0239",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A assumes the patient switches treatments, B assumes relief and D invents recurrent swelling. C is the only question grounded in what the patient said and the only two-part inquiry. A reader can eliminate all three distractors on reading comprehension alone.",
+          "suggestion": "Use equally neutral, single-focus questions about the paste's preparation, frequency of use, source and personal meaning. Ask specifically about eliciting the patient's health beliefs so one question clearly serves that goal best."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0245",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0238",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The coded-only queue and the counts in the stem reduce A through D to zero, one, two or three queued orders for two images. Only C balances the count. The student can solve this as arithmetic without knowing SAFER guidance.",
+          "suggestion": "Ask what to reconcile after recovery, using a mix of orders and narrative notes. Give every option the same number of queued orders and vary the checks against the restored chart and the handling of information absent from it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0244",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only choice that mentions suction and the only one that changes the equipment. The stem explicitly names reaching for suction as the problem. A, B and D are generic staffing or work-habit changes, so C stands out even without knowing the hierarchy.",
+          "suggestion": "Make the administrative options address the same reach directly, such as training operators to move the suction cart closer or requiring a hose-position check before each visit. Keep one fixed workspace modification so the priority depends on how exposure is controlled."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0242",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0246",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only arrangement offering the complete written plan at work. It would comply even for nine employees. A student can ignore every headcount and select the most comprehensive option, especially against D's copy at the owner's home.",
+          "suggestion": "Ask when the oral option ceases to be available. Use alternatives based on total employees, employees per shift and nearby numerical thresholds so the student must apply the employer-wide cutoff."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

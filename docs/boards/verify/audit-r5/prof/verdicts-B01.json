@@ -1,0 +1,91 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "A US board exam is more likely to use the ADA or state wording than FDI's; the key happens to be the same under both.",
+    "suggestion": "Consider framing the stem on the ADA definitions, keeping the note that states differ."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Follow the jurisdiction's rule' is the classic safe answer in law questions.",
+    "suggestion": "Make another option also cite a legal source, e.g. 'Hold off: follow the federal retention period for minors' records'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option that is both qualified and free, and it echoes 'the practice' from the stem.",
+    "suggestion": "Make a distractor closer, e.g. 'A qualified video interpreter billed to her Medicaid plan as a copay'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem states that benefits of extraction (C) and all alternatives (D) were already covered, and A is plainly not part of consent, so B falls out by reading comprehension alone, with no knowledge of informed consent.",
+    "suggestion": "Describe what the dentist said in plain clinical sentences without the labels, and use distractors that are plausible consent elements or near-elements (e.g. cost and insurance coverage, the dentist's own success rate, a signed form), or ask which statement is missing from a short quoted consent conversation."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'In her own words' is the familiar teach-back phrase and A and C are weak.",
+    "suggestion": "Offer a closer distractor, e.g. 'Ask her to say which parts she would like you to repeat'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "After a sentence whose subject is the daughter, 'whether she can make this decision herself' could point to either woman.",
+    "suggestion": "Say 'whether the patient can make this decision herself'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "All three distractors are self-evidently wrong: B contradicts the stem's finding that she decides for herself, C is forced treatment, and D is worded as ending the duty to meet the standard of care. A layperson would pick A.",
+    "suggestion": "Use plausible wrong actions, e.g. 'Have her sign a refusal form without repeating the risks', 'Prescribe an antibiotic as her substitute treatment', 'Dismiss her from the practice at this visit'."
+   }
+  ]
+ }
+]

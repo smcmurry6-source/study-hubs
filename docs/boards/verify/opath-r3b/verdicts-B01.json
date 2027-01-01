@@ -1,0 +1,118 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph shows a broken-down, brown lower posterior tooth next to the right cheek and no identifiable amalgam. The box mentions no caries or broken tooth and calls the tooth 30 amalgam margins intact, so a student may read the findings as contradicting the picture.",
+    "suggestion": "Crop out that tooth, or add it to Findings (which tooth, and that its edges do not touch or traumatize the cheek)."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box's tongue finding ('fine white lines') plus 'do not rub off and do not fade' lets a student eliminate B and C and largely reach D without reading the photograph.",
+    "suggestion": "Consider 'edged by a thin white border' for the tongue erosions."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Lisinopril (ACE inhibitor) is a recognized cause of lichenoid drug reactions and the case never addresses it; only the 'no new medicines in 2 years' line argues against it.",
+    "suggestion": "Add one sentence to an explanation in the set on why a drug reaction is less likely given the timing."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why for A (hypersensitivity can develop after long exposure, so a long quiet period does not clear the amalgam) is correct but the cited facts say only 'delayed hypersensitivity', nothing about onset after years of exposure.",
+    "suggestion": "Add a supporting fact or soften to 'can develop after long exposure' with a source."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation, the D why line and the memory cue ('antifungal alongside') teach that an antifungal is routinely given with the topical corticosteroid. Antifungal cover is generally added when Candida is present, or as prophylaxis in prolonged or high-potency steroid use; it is not a fixed part of first-line treatment. The box reports no sign or test of Candida. The cited source itself ties the need to Candida superimposition 'in some patients'. Stated unconditionally, it also makes D look like part of the correct answer.",
+    "suggestion": "Reword: 'An antifungal is added if Candida is present, and some clinicians add one during longer steroid courses.' Change the D why to match, and the cue to 'Sore lichen planus: steroid on the spot first; watch for Candida.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The keyed option names only a drug class ('Corticosteroid gel') while B to D name generic drugs.",
+    "suggestion": "Use 'Fluocinonide gel, applied to the erosions'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The C why line omits that topical tacrolimus carries an FDA boxed warning about malignancy, relevant in a potentially malignant disorder.",
+    "suggestion": "Add a short clause noting the boxed warning."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and B are mirror images ('given a small cancer risk' vs 'carry no cancer risk'), which narrows the choice to that pair.",
+    "suggestion": "Reword B, e.g. 'Discharge from follow-up, to return only if soreness comes back'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph shows reddened mucosa between the limbs of the white patch, which a student could read as a red-and-white lesion. Findings do not say the patch is uniformly white, although later items treat it as homogeneous.",
+    "suggestion": "Add 'the patch is evenly white, with no red areas within it' to Findings."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and cue say which change is worrying but never say what to do about it (biopsy again or refer now).",
+    "suggestion": "Add 'This change calls for a new biopsy or referral' and use it in the cue."
+   }
+  ]
+ }
+]

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C (root completion) and D (next recall) are weak, and A closely echoes the AAPD sentence, so only B really competes.",
+        "suggestion": "Consider a stronger third distractor, such as 'When half of the crown of tooth 28 is through the gingiva'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only gradual, supportive plan; 'every visit' and 'one long desensitization visit' are easy to discard.",
+        "suggestion": "Make the distractors more plausible, for example several visits but with a different assistant each time."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Keep his assistant' can be read as a personal aide rather than the dental assistant.",
+        "suggestion": "Say 'Book the same dental assistant and introduce sounds over several visits'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "The stem asks what to do 'before the tip enters his mouth', and A puts the tip inside his mouth, so the stem itself rules A out and only three options are live.",
+        "suggestion": "Replace A with a step that stays outside the mouth but skips the demonstration, such as 'Show him a picture of the suction tip'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem names no technique, and under AAPD ask-tell-ask the step after telling is to ask about feelings (B; the why line admits this), so B competes with D.",
+        "suggestion": "Anchor the stem to the technique ('Using tell-show-do, what comes right after explaining suction?') or ask which step lets him experience the sound before it is used in his mouth."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only option that both stops and addresses the reported pain directly, so the item is very easy for its level 3 tag.",
+        "suggestion": "Lower the cognitive level tag or make one distractor pause and acknowledge but then resume without assessing."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "'New cavities' and 'sweet tea' each appear in three of the four options, so convergence points to A or C, and the word order in the stem then settles C; A is only C reversed, which tests careful reading rather than caries risk assessment.",
+        "suggestion": "Ask one thing with four single findings, for example 'Which finding is a disease indicator rather than a risk or protective factor?' with: new cavities; sugary tea four times daily; fluoridated water; a second finding that is a true risk factor."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem mixes AAPD selection criteria with an ADA priority and opens with a consent sentence that does no work.",
+        "suggestion": "Ask simply which regimen the ADA prioritizes to arrest these cavities."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why lines for B and D only say that agent and schedule are mismatched, not why that matters.",
+        "suggestion": "Say that varnish was compared as three weekly applications and was less effective at arrest, and that SDF's recommended schedule is every 6 months."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

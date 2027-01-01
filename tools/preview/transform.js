@@ -123,9 +123,9 @@ function transformFile(rel, buf, o){
 
 /* the shop's catalog, read from the migration that writes it (migration_v54's two inserts into shop_items, then any later
    migration's `update public.shop_items set ... where id = '...'`), so the preview's shelves sell exactly what the server will: one row each, [id, name, kind, rarity, price, season, slot, hp,
-   boost_minutes, boost_mult, shelf, rotates, gift, rank_tier, wide, sort, collection] (collection: migration_v75's year-round
+   boost_minutes, boost_mult, shelf, rotates, gift, rank_tier, wide, sort, collection, earned] (collection: migration_v75's year-round
    collections, one `update ... set collection = '<k>' where id = '<id>'` a row) */
-const SHOP_COLS = ['id', 'name', 'kind', 'rarity', 'price', 'season', 'slot', 'hp', 'boost_minutes', 'boost_mult', 'shelf', 'rotates', 'gift', 'rank_tier', 'wide', 'sort', 'collection'];
+const SHOP_COLS = ['id', 'name', 'kind', 'rarity', 'price', 'season', 'slot', 'hp', 'boost_minutes', 'boost_mult', 'shelf', 'rotates', 'gift', 'rank_tier', 'wide', 'sort', 'collection', 'earned'];
 function shopCatalog(){
   let sql = '';
   try { sql = fs.readFileSync(path.join(ROOT, 'migration_v54.sql'), 'utf8'); } catch (e) { return null; }
@@ -193,6 +193,16 @@ function hubFixtures(){
   return out;
 }
 
+/* A folder served with --dir has to be one build.js wrote. Any other (boards' drafts from build-boards.js --out, a plain
+   copy of the site) would run as the live page and write to the class's data (BUG-210). Why a file is refused, or '' */
+function unsafe(rel, buf){
+  if (rel === PREVIEW_DIR + '/preview.js') return '';
+  const text = buf.toString('utf8');
+  if (text.includes(PROD_HOST) || text.includes(AN_HOST)) return 'it names the live database';
+  if (/\.html$/i.test(rel) && !text.includes(PREVIEW_DIR + '/preview.js')) return 'the page has no preview runtime';
+  return '';
+}
+
 function runtime(o){
   const src = fs.readFileSync(path.join(__dirname, 'runtime', 'preview.js'), 'utf8');
   const personas = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'personas.json'), 'utf8'));
@@ -212,4 +222,4 @@ function headersFile(){
 function robotsTxt(){ return 'User-agent: *\nDisallow: /\n'; }
 
 module.exports = { ROOT, PROD_HOST, PROD_URL, PROD_KEY, AN_HOST, AN_URL, AN_KEY, FIXTURE_HOST, FIXTURE_URL, FIXTURE_KEY, LIVE_SITE, PREVIEW_DIR, ROBOTS, SITE_ENTRIES, PREVIEW_PAGES, inPreview,
-  options, rewriteText, transformHtml, transformFile, runtime, headersFile, robotsTxt, csp };
+  options, rewriteText, transformHtml, transformFile, unsafe, runtime, headersFile, robotsTxt, csp };

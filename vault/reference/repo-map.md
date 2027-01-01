@@ -53,7 +53,7 @@ tags: [map]
   one file per set in `widget/hub-art/place/` (`<season>.js` and `ranks.js`, each fetched only when a piece of that set
   is drawn). None of it loads with a page: a hub fetches it from More, Timmy's place, and the dashboard on the
   first scroll, tap or key (until then its "you" card shows a still kept on the device). [Phase 3](../tasks/done/2026-11-05-redesign-phase-3-dashboard.md) says what is on it.
-- `hubs/<hub-id>/` — **a hub on the engine** (every hub built since the redesign's release, Review of Systems today; Occlusion and Perio were ones until their pages came down, 2026-11-19, and Heme & Endo Exam 3 until 2026-11-20):
+- `hubs/<hub-id>/` — **a hub on the engine** (every hub built since the redesign's release, the INBDE Hub today; Review of Systems was one until the INBDE Hub's launch, Occlusion and Perio were ones until their pages came down, 2026-11-19, and Heme & Endo Exam 3 until 2026-11-20):
   `index.html`, a small page of settings (`window.SH_HUB`), and `content/`, its content as JSON, **which is where the
   hub is edited** (`core.json`, `questions.json`, `notes.json`, `study.json`, plus `figures.js/css` and
   `arcade.js/css`, and `facts.json` where questions or notes cite sources: the chips, `refsHTML()` in `widget/hub.js`). `node tools/hub-next/build.mjs` rebuilds what is worked out from the rest (the question index, each
@@ -83,6 +83,8 @@ tags: [map]
   six questions, no feedback until the last; 2026-11-30, the boards brief T-10) is `widget/case-sets.js` +
   `widget/case-sets.css` (`window.SH_CASESETS`), fetched by `hub-bank.js` the first time the set opens; a case's box on a
   card anywhere else is `pboxHTML()` in `hub-bank.js` ([build-a-hub](../how-to/build-a-hub.md) has the format).
+  The mock's **full-length exam** (on a hub whose `core.json` has `mock.exam`; boards' INBDE, 2026-12-23) is `widget/mock-exam.js`
+  + `widget/mock-exam.css` (`window.SH_MOCKEXAM`), fetched by `hub-bank.js` when the mock's page opens on such a hub.
   A professor's study guide (`#notes/guide`, first in the notes' list) is `widget/guide.js` + `widget/guide.css`
   (`window.SH_GUIDE`), fetched by `hub.js` the first time Notes opens on a hub whose `content/study.json` has a `guide`, so
   no other hub downloads it (its search entries stay in `hub.js`; the first was Heme & Endo Exam 3's, whose page came down 2026-11-20: [the hub note](../hubs/heme-endo-exam3.md)).
@@ -100,6 +102,8 @@ tags: [map]
   celebration cards' look), with its drawings in `widget/hub-art/trophies.js`
   (`window.SH_TROPHY_ART`, built by `tools/figures/site/build.mjs` from `medals.mjs`): `widget/ranks.js` fetches all
   three on first use (`trophyCase`, `trophyCss`), from More, Stats and trophies, the dashboard's "you" card, or a card.
+- `src/boards/pocket/` — Deep Pocket, the boards hub's game (on `claude/boards-hub`), bundled by `node tools/build-boards.js` (`tools/boards/bundle.cjs`)
+  into `hubs/boards/game/`, fetched when the game opens ([the hub note](../hubs/boards.md); the plan: [docs/boards/game](../../docs/boards/game/README.md)).
 - `widget/v3.js` + `widget/v3.css` (+ `widget/eggs.js`, the easter eggs, `widget/clicks.js`, click analytics and feature events (`window.shTrack`), `widget/replies.js`, report replies and notices, `widget/ranks.js`, handpiece ranks (its hub widget, the rank card and trophy case in Stats, is `widget/ranks-hub.js`, which v3.js loads after it on a hub only), `widget/prize.js`, the gold reward card (`window.shPrize`, in a hub's engine bundle; the dashboard fetches it when a prize first pays), `widget/rankup.js`, the rank-up, level-up, trophy and mock-results cards, `widget/drill.js`, the Daily Drill, and `widget/fx.js`, the motion layer: answer feedback, the streak flame, bar fills, tab fades, and `widget/podcast.js`, the Timmy Time player with its likes, dislikes and comments; `widget/tour.js`, the guided tours of the dashboard and of a hub, loaded by `index.html` and v3.js; `widget/qhealth.js`, question health: per-question timing, retries and the "Good question?" thumbs, [question-health](question-health.md); `widget/cases.js` + `widget/cases.css`, the dental case kit behind every hub's drawn Patient Box cases, loaded by the hubs that have them, after `widget/teeth.js`, the tooth library (all 32 teeth; the figure builds import it too; examples in `tools/cases/examples.json`), [how-to](../how-to/draw-a-patient-box-case.md); `widget/ideas.js` + `widget/ideas.css`, the idea board (a section on the dashboard, a page in a hub's More, and the "Also post it on the idea board" tick under the check-in and the Suggest box; [task](../tasks/done/2026-11-06-idea-board.md), [server](game-server.md)); `widget/archive.js`, which hubs
   are live, archived or hidden: the dates and Sam's overrides, loaded by the dashboard and `review/`) — shared cross-hub layer (search, class stats,
   streaks, leaderboard, analytics, `shTTS`, `shMindMap`). Cross-hub features go
@@ -127,6 +131,7 @@ tags: [map]
   `content/core.json`'s `podcast`. Like narration, the episode must not drift from the notes: fix both in the same PR.
 - `tools/audio/` — the audio site (since 2026-12-01): every hub's recordings are on the Pages site of a second repo,
   `smcmurry6-source/study-hubs-audio`, whose `audio` branch is always one commit ([publish-recordings](../how-to/publish-recordings.md)).
+  `texts.mjs` (what each recording is spoken from: a lecture's levels, or each section's where `core.json` says `"recBy": "section"`),
   `site.mjs` (its address, and `recordings()`: what the build offers the page), `push.mjs` (publishes a hub's new
   recordings and writes its `content/audio.json`, the manifest that is committed), `check.mjs` (CI: every file a manifest
   names is on the site).
@@ -148,6 +153,8 @@ tags: [map]
   ([the task](../tasks/done/2026-11-13-launch-trailer.md), its `README.md`): the script, the voice (the show's), a new music
   cue, the drawn studio, the feature shots recorded from a preview, and the cut. It makes a file to send the class;
   the video, its working files (`out/`) and the names its boards show (`names.local.json`) are never committed.
+- `tools/backup/` — the weekly copy of the class's database in Sam's own Google Drive ([back-up-the-database](../how-to/back-up-the-database.md)): `drive-backup.gs`,
+  the script Sam pastes into Google, and `restore.js`, which puts a copy back. `tools/release/backup.js` tests both on made-up rows.
 - `tools/todo/list.mjs` — every open item on the to-do list in one printout (task notes, the inbox, pending migrations,
   the bug log's open rows, leftovers in done tasks; `--ref origin/main` reads `main` without leaving your branch), for
   [package-the-to-dos](../how-to/package-the-to-dos.md) and `/backlog` (`.claude/skills/backlog/`). `board.mjs` turns

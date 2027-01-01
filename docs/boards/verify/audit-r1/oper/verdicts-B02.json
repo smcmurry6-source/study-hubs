@@ -1,0 +1,101 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "D is the only option that is a believable reason to repair, so a student can pick it with no knowledge of the topic. A describes dentists' habits (and would not support repair even if true), B claims a repair is stronger than a new restoration, and C is a guideline-existence trap.",
+        "suggestion": "Turn it into a decision item: 'What is the most appropriate management?' with A: Replace the whole composite, since a margin defect means hidden caries; B: Repair the chipped area with bonded composite (key); C: Remove the composite and place a full-coverage crown; D: Apply fluoride varnish to the chip and do not restore it. Rewrite the why lines to match; the explanation can keep the tissue-preservation reason."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A ('with no silane') and D ('with no etching') are each half of the key, so B can be reached by convergence.",
+        "suggestion": "Replace D with a protocol from another material, for example 'Alumina air abrasion, then a 10-MDP primer'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks about provisional restorations and only A and C are labeled 'provisional cement'; B and D are labeled 'luting cement' and can be struck by name alone. The choice is then just eugenol or eugenol-free.",
+        "suggestion": "Name all four the same way: 'Zinc oxide-eugenol cement', 'Zinc polycarboxylate cement', 'Non-eugenol zinc oxide cement', 'Zinc phosphate cement'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "C (etched with hydrofluoric acid) and D (bonds to enamel without primer or resin) cannot be an advantage of monolithic over layered zirconia and are not believable. The key also restates what 'monolithic' means, so the item can be answered from the word alone.",
+        "suggestion": "Use plausible comparative claims: B: 'It is more translucent, so it matches adjacent teeth better'; C: 'It forms a stronger bond to resin cement than a layered crown'; D: 'It flexes like dentin, so it absorbs clenching loads'. Update the why lines."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the only 'High' option in a box full of obvious risks (juice in bed, no fluoride, never seen a dentist), so it can be picked without knowing the ADA form or its one-high-condition rule.",
+        "suggestion": "Offer two 'High' options with different reasons: C: 'High, because she takes juice to bed in a sippy cup' (key); A: 'High, because her water and toothpaste have no fluoride'; keep B: 'Low, because no carious lesions are present' and D: 'Moderate, because her home water has no fluoride'. Update the why lines."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (interim zinc oxide-eugenol) is a weak choice for a vital tooth due for a definitive restoration.",
+        "suggestion": "Optionally replace B with 'Compomer'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A longer etch for sclerotic dentin (C) is still taught in some sources; 'best improves survival' and the cited evidence favor roughening, but the why line could say a longer etch is not a substitute for it.",
+        "suggestion": "Optionally add to why C: 'a longer etch has not been shown to replace roughening', if a source supports it."
+      }
+    ]
+  }
+]

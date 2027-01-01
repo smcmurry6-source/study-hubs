@@ -107,6 +107,15 @@
     return shuffle(out);
   }
 
+  /* a question retired since the set was picked is dropped from it (res "x"): it can't be answered, so the set could never
+     be finished. One that is back in the bank (an older copy of it was open) counts again */
+  function prune(s){
+    var in_ = {}, P = pool(), was = JSON.stringify(s.res); if (!P.length) return s;
+    P.forEach(function(p){ in_[p.id] = 1; });
+    s.items.forEach(function(it){ if (in_[it.id]) { if (s.res[it.id] === "x") delete s.res[it.id]; } else if (!has(s, it.id)) s.res[it.id] = "x"; });
+    if (JSON.stringify(s.res) !== was) { if (round(s).length) finishCheck(s); saveSet(s); }
+    return s;
+  }
   /* the day's set is finished: count the day for the drill streak (once) */
   function finishCheck(s){
     if (firstOpen(s) >= 0) return;
@@ -115,7 +124,7 @@
   window.shDrill = {
     set: function(cb){
       if (!H || !hook()) { cb(null); return; }
-      var s = loadSet(); if (s) { cb(s); return; }
+      var s = loadSet(); if (s) { cb(prune(s)); return; }
       function choose(){
         var s2 = loadSet();
         if (!s2) {

@@ -1,0 +1,9 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The options form a 2x2 side grid, and 'left, left' can be picked by simply avoiding the side named in the stem.", "suggestion": "For more discrimination, offer sites within the left arm (dorsal hand vein versus antecubital or forearm vein) to test vein preservation as well."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'Dental reviews generally favor' can be read as dental check-ups rather than review articles. All-weekend answer slots are also unrealistic for a dental office.", "suggestion": "Say 'Published dental guidance generally favors...'. Consider a Tuesday, Thursday, Saturday schedule so that the options fall on weekdays."}
+  ]}
+]

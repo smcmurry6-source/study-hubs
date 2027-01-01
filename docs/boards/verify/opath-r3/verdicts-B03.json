@@ -1,0 +1,144 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The history spells out each discriminator (never on the lip border, gums or hard palate; no blisters first; no scars; 5 mm), so B can be chosen without reading the photograph.",
+    "suggestion": "Optionally trim one history line, e.g. drop 'never on the lip border, gums or hard palate' to 'all on the inner lips and cheeks'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The B why line says it 'healed within about 2 weeks', but today's sore is only 4 days old.",
+    "suggestion": "Say that his earlier sores healed within about 2 weeks."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The shared box already says the material wipes off and leaves a bleeding red surface, which removes B and C on one fact and leaves only A against D.",
+    "suggestion": "Acceptable at difficulty 1; optionally replace one adherent-lesion distractor with a second wipeable one, such as sloughing from an oral care product."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph appears to show a change at one corner of the mouth that the findings do not mention.",
+    "suggestion": "Check the image; crop the corner or mention the finding."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Convergence cue: fluticasone appears in B and C, and amoxicillin with clavulanate in B and D, while every other drug appears once. B is the only pair made of the two repeated drugs, so it can be picked without knowing any risk factor.",
+    "suggestion": "Balance the pairs so each of four drugs appears twice: A fluticasone and amoxicillin with clavulanate; B fluticasone and warfarin; C salmeterol and amoxicillin with clavulanate; D salmeterol and warfarin. Rewrite the why lines to match."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three options are 'tablets' and only the key is an 'oral suspension', which makes it the odd one out.",
+    "suggestion": "Use bare drug names (fluconazole, miconazole, valacyclovir, nystatin) or vary the forms."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not mention removing the predisposing factor that can be changed without altering his medicines: rinsing after the inhaler.",
+    "suggestion": "Add one sentence: he should also rinse and spit after each inhaler dose."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "A nodular white-and-red plaque with Candida is described in the cited record (WRL-9) as carrying a raised transformation risk, but the explanation ends at clearing and does not mention follow-up.",
+    "suggestion": "Add that he should still be rechecked for recurrence, with a new biopsy if a plaque returns."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'The same organism' and 'the infection' make the reader rely on having solved the earlier item, and the wording is slightly awkward.",
+    "suggestion": "Acceptable inside the case set; 'the organism found on his palate' would be clearer."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The C option does not say the plaque stays when wiped. Misshapen nails with a white tongue could also suggest chronic candidiasis (still not a harmless variant, so the key holds).",
+    "suggestion": "Write 'White plaque on the tongue that does not wipe off'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'4 points' appears in two options (C and D) while 3 and 5 appear once, which steers a guesser to C or D.",
+    "suggestion": "Use two score values twice each, e.g. 3 not met, 3 met, 4 met, 4 not met."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item tests the cutoff of a research classification plus simple addition, which is narrow for a general dentist.",
+    "suggestion": "Keep, but consider difficulty 2 as the ceiling and treat it as low yield."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Pilocarpine is keyed without any mention of its contraindications (uncontrolled asthma, narrow-angle glaucoma, acute iritis), which the box does not rule out.",
+    "suggestion": "Add 'No asthma or glaucoma' to the history and one line about these contraindications to the explanation."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The D why line says hydroxychloroquine is used for joint and skin symptoms of autoimmune disease; the cited records do not support this (PGL-5 is about pigmentation).",
+    "suggestion": "Cite a supporting record or shorten to 'an antimalarial immunomodulator, not a sialogogue'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

@@ -1,0 +1,287 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0106",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem lists silver diamine fluoride for teeth E, F, K and L and leaves out tooth T. In the next item (R04) this signals that T gets something else, so its two silver diamine fluoride options (B and D) can be discarded.",
+          "suggestion": "Do not list teeth: 'The dentist plans 38% silver diamine fluoride for some of his cavitated lesions. How often...'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A straight recall of an application interval is tagged cognitive level 3.",
+          "suggestion": "Retag as cognitive level 1."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem lists SDF for E, F, K and L only, which hints that T is different before R05 is asked.",
+          "suggestion": "'for his cavitated lesions without pulpal signs' or ask about E and F only."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A ('Assess the pulp status first, then select the treatment') is a generic assess-first option beside three specific treatments.",
+          "suggestion": "Name the assessment, or make one distractor an assessment step with a specific flaw."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that assesses before treating.",
+          "suggestion": "Make one distractor a different diagnostic step (e.g., take a radiograph only to judge lesion depth before SDF)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R06's stem ('teeth E and F are dark and hard') gives away this answer to a student who looks ahead in the case set.",
+          "suggestion": "Accept it, or reword R06 to say E and F are arrested."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The next item's 'dark and hard' lesions reveal the key if the student looks back.",
+          "suggestion": "Acceptable; or move this item after the follow-up item."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B is not clearly wrong, because the guide calls excavation unnecessary, not contraindicated, and it may be done before reapplying.",
+          "suggestion": "Write 'Excavate all soft dentin to hard dentin, then place a restoration next year' or another clearly incorrect plan."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B is C plus a step the guide calls unnecessary rather than wrong, so a careful student may argue for it.",
+          "suggestion": "Make B 'Excavate the soft dentin and restore with resin composite'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cleaning provisional cement off before bonding is basic recall, so cognitive level 3 and difficulty 2 overstate it.",
+          "suggestion": "Tag cognitive level 1 or 2 and difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem cites ADA principles, but the point that decides the key (hard dentin at the periphery) comes from the BDJ guide on the ESE and ICCC consensus, not from the ADA definitions cited.",
+          "suggestion": "Write 'Following current consensus principles of selective caries removal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0197",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Given a manufacturer's reduction guidance' implies guidance is supplied, but none is.",
+          "suggestion": "Write 'Based on manufacturers' minimum reduction guidance, which ceramic crown...'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Given a manufacturer's reduction guidance' points to guidance that the stem never states; the stem also repeats the box.",
+          "suggestion": "'Using manufacturers' minimum reduction recommendations, which crown is most appropriate?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0214",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Based on current thermal-transfer evidence' signals that the older practice of placing a base has changed, nudging students to 'Omit'.",
+          "suggestion": "Drop 'current': 'Which decision about an insulating base is best supported?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0206",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem calls 5 mg/kg 'the ADA figure', but no cited ADA source gives a probably toxic dose. The only support is a 2017 review in the Iranian Journal of Basic Medical Sciences, and the ADA record covers only varnish concentrations and volumes.",
+          "suggestion": "Write 'Using the usual probably toxic dose of fluoride' (or state 5 mg/kg in the explanation only), or add an ADA source that states it."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem calls 5 mg/kg 'the ADA figure', but the cited source for the probably toxic dose is a journal review (NRT-15), not the ADA; the ADA fact (NRT-7) gives only varnish strength and volume.",
+          "suggestion": "Drop the attribution: 'Using the usual probably toxic dose of fluoride'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0204",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only plan with a specific recall frequency.",
+          "suggestion": "Give A or D a frequency too, such as 'Watch the spot every 6 months without treating it'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'instead of office fluoride' tells the student that fluoride is the office plan, and D is the only fluoride treatment listed.",
+          "suggestion": "Say 'instead of other treatment' or add a second fluoride distractor (e.g., a 0.05% home rinse)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

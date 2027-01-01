@@ -1,0 +1,98 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The class I MHC finding supporting B would be unusual in a routine dermatology report on watchband dermatitis.",
+        "suggestion": "Frame antigen presentation and granzyme-mediated apoptosis as observations from an experimental study of the skin reaction."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The question names secretory IgA and asks for a recalled property. Selecting C requires no application of the salivary finding.",
+        "suggestion": "Consider cognitive level 1, consistent with the direct recall task in R03."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem identifies both the recipient's anti-A and the transfused cells as the cells that clumped. D follows from knowing that transfused cells come from the donor, even without using the blood types.",
+        "suggestion": "Keep the ABO history and ask which antibody and target caused the hemolysis. Pair recipient anti-A or anti-B with donor or recipient red cells across the four options. Key recipient anti-A binding donor red cells."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation for D calls the recipient's erythrocytes 'type B cells,' which could be confused with B lymphocytes in this immunology set.",
+        "suggestion": "Use 'her type B red blood cells.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "A is a site within D, and D is part of B. All three distractors involve the heavy-chain constant region. C is the sole Fab option, so the epitope-binding clue alone bypasses the class-switching task.",
+        "suggestion": "Ask what happens to the heavy-chain variable and constant regions during switching alone. Offer the four combinations of preserved or changed regions. Key preserved variable and changed constant, then explain retention of epitope specificity."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The findings explicitly identify circulating immune complexes, and only A says that complexes formed. Word matching gives away the answer without requiring the intended distinction between soluble and fixed antigen.",
+        "suggestion": "Describe granular IgG and complement deposits in glomeruli and small vessel walls, leaving the site of initial binding for the student to infer. Phrase A as 'IgG bound soluble antigen in circulation' and update the explanation to present prior complex formation as an inference."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  }
+]

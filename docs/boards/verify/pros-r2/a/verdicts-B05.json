@@ -1,0 +1,25 @@
+[
+{"id":"R01","verdict":"fix","issues":[
+ {"check":"style","severity":"medium","detail":"Only three options (A-C); the style requires single best answer with 4 options.","suggestion":"Add a fourth plausible distractor, e.g. 'D. Peripheral seal' or 'D. Vertical dimension of occlusion', with its own why line."},
+ {"check":"giveaway","severity":"low","detail":"The patient's quote ('stays up when I laugh or yawn') explicitly rules out retention, which makes the item very easy; fine for difficulty 1 but the quote does most of the work.","suggestion":"Optional: keep as a recall item, or drop 'when I laugh or yawn' so the student must map 'slides sideways' to stability unaided."}]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Stem anchors the answer to 'a 2021 review's findings' rather than to clinical best practice; the 100% 15-year survival is an estimate from heterogeneous studies but the explanation presents it flatly.","suggestion":"Reword stem to 'Which fixed prosthesis is most appropriate...' and in the explanation say 'estimated' and 'heterogeneous studies' once."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"current","severity":"low","detail":"The 0.5 mm minimum applies to conventional (3Y) zirconia; high-translucency (5Y) monolithic zirconias need more thickness, approaching lithium disilicate.","suggestion":"Say 'monolithic (high-strength) zirconia' in option C or the explanation."}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"Cognitive level 3 is generous; identifying nonworking side and balanced articulation is application (level 2).","suggestion":"Set cognitive level 2."},
+ {"check":"style","severity":"low","detail":"Memory cue uses 'balancing' side, a term GPT-10 marks obsolete, in an item that cites GPT-10.","suggestion":"Cue: 'Complete dentures: the nonworking (old: balancing) side is meant to touch.'"}]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"'Each of the following is a function ... EXCEPT one. Which is the EXCEPTION?' is redundant.","suggestion":"'Each of the following is a function of the provisional restoration EXCEPT:'"}]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"C (longer span) and D (sharper embrasure) obviously weaken the connector, so the item collapses to A vs B.","suggestion":"Replace one with a plausible strengthening-sounding change, e.g. 'Moving the connector toward the occlusal surface' or 'Thicker veneering porcelain over the connector'."}]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Inconsistent number formatting ('About 1.0 mm' vs 'About 2 mm').","suggestion":"Use 1.0, 2.0, 1.5, 0.5 mm consistently."}]},
+{"id":"R08","verdict":"fix","issues":[
+ {"check":"style","severity":"medium","detail":"Only three options (A-C); style requires 4.","suggestion":"Add a fourth option that clearly improves retention, e.g. 'D. Luting with an adhesive resin cement', with a why line noting adhesive cements raise retention of short/tapered preparations."},
+ {"check":"ambiguity","severity":"low","detail":"Option B is clinically awkward: reducing taper on an already 3.5 mm molar prep usually shortens the walls further; and grooves may still add resistance form even if not retention. The item hinges on one in vitro finding.","suggestion":"In the explanation, note that B is usually done with C, and that the question is about retention, not resistance."}]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"RMGI is accepted by some manufacturers for conventionally cementing full-coverage lithium disilicate crowns; it stays wrong here only because this is an onlay.","suggestion":"Add 'partial-coverage' to the why line for B so students do not over-learn 'never RMGI with lithium disilicate'."}]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The key alone is hedged ('at least as good'); every distractor makes a strong comparative claim (higher, better, poorer), a test-wise cue.","suggestion":"Hedge one or two distractors similarly, e.g. B 'Bilateral balanced occlusion is required for denture stability', D 'Canine guidance gives chewing comfort no better than zero-degree teeth'."}]}
+]

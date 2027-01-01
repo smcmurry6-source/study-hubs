@@ -1,0 +1,115 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anat",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R04's stem in the same set (extraoral drainage below the left mandibular border, next to the major salivary gland there) points back to the submandibular space keyed here (B) if a student can see later items first.",
+          "suggestion": "Keep R01 ahead of R04 and locked once answered; no wording change is needed if the set order is fixed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited record FSP-3 lists the maxillary artery in the prestyloid parapharyngeal compartment, while the key and MUS-7 place it in the masticator space. The key still holds (V3 and the inferior alveolar nerve decide it, and no option offers the prestyloid contents), but the cited records read as conflicting.",
+          "suggestion": "Add a note to the record that the maxillary artery's course is chiefly in the masticator space (infratemporal fossa), or rest the key's why line on MUS-7 only."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Once the stem names the medial pterygoid, the masseter and the investing fascia, the task is recognizing one space and recalling its contents; cognitive level 3 is slightly generous.",
+          "suggestion": "Consider cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Each option pairs an extent with a 'main risk', but B's second half ('infection tracking along the full length of the vertebral column') only restates the extent, so it is weaker than the named complication in A.",
+          "suggestion": "Change B to 'To the coccyx, with vertebral osteomyelitis and epidural abscess'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Mediastinitis is the widely known complication of deep neck infection, so A can be picked from its second half without knowing where the danger space ends.",
+          "suggestion": "Optional: ask only for the lower limit of the space and keep the complication in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D gives the ascending pharyngeal artery's hemorrhage risk after uvulopalatopharyngoplasty but not its course, which is what makes D wrong.",
+          "suggestion": "Say that it ascends deep along the pharyngeal wall toward the skull base and never reaches the submandibular gland or the mandibular border."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The why line for C does not say that the submental artery typically branches from the facial artery close to the submandibular gland, so a student may think it shares the relation to the gland. The stem's 'before crossing the lower mandibular border' still makes A the single best answer.",
+          "suggestion": "Add to C: it branches off the facial artery near the gland and runs forward toward the chin, while the parent facial artery is the one that crosses the border onto the face."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "R02, R03 and R04 are all keyed A in one four-item set, a run a student may notice if choices are not shuffled.",
+          "suggestion": "Move the key of R03 or R04 to another position."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

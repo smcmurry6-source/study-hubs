@@ -1,0 +1,17 @@
+// Highs and Lows: a squeeze box with a party hat. All the way up, or all the way down, and never for long. P[11]: how high, 0 to 1. SLIME is it up, BELLY is it down, SPOT the folds
+void model0(vec3 p0){
+  vec3 p=p0;float t=P[0],sq=P[1],mo=P[2],w=P[12],z=P[11];float H=mix(18.,56.,z);float k=clamp(p.y/100.,0.,1.2);p.x-=(P[7]*42.+(1.+z*2.4)*sin(t))*k*k;p.y/=1.-sq*.26;p.xz/=1.+sq*.15+P[10];p.x-=w*sin(p.y*.13+t*4.)*2.8;
+  float SK=z<.5?BELLY:SLIME;float wd=mix(29.,19.,z);
+  // the squeeze: six folds, sat on two square ends
+  float y=p.y-9.,cx=2.*sin(y*.06+t)*z;vec3 q=vec3(p.x-cx,y,p.z);float f=clamp(y/H,0.,1.),tri=abs(fract(f*6.)-.5)*2.;float bw=wd+5.6*(1.-tri)-2.;float bl=max(rbox(vec3(q.x,0,q.z),vec3(bw,1.,bw*.84),6.),abs(y-H*.5)-H*.5)*.62;A(bl,tri>.62?SPOT:SK,.06-.2*tri+.05*sin(f*20.),.02);
+  A(rbox(p-vec3(0,5.6,0),vec3(wd+5.,5.6,wd*.84+4.),2.6),WOOD,.06+.06*sin(p.x*.5));for(float i=-1.;i<2.;i++)A(sph(p-vec3(i*13.-1.,5.6,wd*.84+4.),2.2),BRASS,.2);for(float i=-1.;i<2.;i+=2.)A(max(ell(p-vec3(i*(wd-6.)-2.,2.6,wd*.7+6.),vec3(8.6,4.8,10.)),-(p.y-.2)),SK,-.06);
+  vec3 h=p-vec3(2.*sin(H*.06+t)*z-1.,H+29.,1.);float hd=ell(h,vec3(27.5,22.,23.));hd=smin(hd,rbox(h-vec3(0,-17.4,0),vec3(wd+4.,4.,wd*.84+2.),2.6),5.);
+  // round its neck, a little machine that says which it is, a moment too late
+  vec3 sl=vec3(-23,-13,8),sr=vec3(24,-13,8);vec3 hl=vec3(-38.-P[5]*14.,mix(-24.,-6.,z)+P[5]*16.+sin(t)*2.,15.),hr=vec3(39.+P[6]*3.,mix(-24.,6.,z)+P[6]*28.+sin(t+1.7)*2.,13.);float ar=min(cone(h,sl,hl,6.4,4.8),cone(h,sr,hr,6.4,4.8));ar=smin(ar,min(sph(h-hl,7.2),sph(h-hr,7.2)),2.);for(float i=-1.;i<2.;i++){vec2 g=vec2(-5.,i*4.4);if(z>.5)g=vec2(i*4.4,6.);ar=smin(ar,ell(h-hl-vec3(g,3.),z>.5?vec3(2.5,4.8,3.2):vec3(4.8,2.5,3.2)),2.);ar=smin(ar,ell(h-hr-vec3(-g.x,g.y,3.),z>.5?vec3(2.5,4.8,3.2):vec3(4.8,2.5,3.2)),2.);}
+  vec3 mq=h-vec3(-2.,-9.-mo*2.,20.);mq.y-=mq.x*mq.x*(z>.5?.028:-.022);float cav=ell(mq,vec3(10.+z*3.+mo*2.,1.8+mo*8.,12.));float all=smax(smin(hd,ar,4.),-cav,1.4);float ck=step(.5,z)*smoothstep(8.,3.,length((h-vec3(-19.*sign(h.x+1.)*-1.,-5.,16.))*vec3(1.,1.3,.6)));A(all*.9,cav<1.4?SPOT:SK,.06+.1*(fbm(h*.09)-.5)+ck*.0,.02+z*.05);
+  A(max(cav+.8,hd-15.),MOUTH,-.32);A(max(ell(mq-vec3(1.4,-4.6-mo*3.4,-2),vec3(7.,3.6,6)),cav),CORAL,.1);if(z>.5)for(float i=0.;i<4.;i++)A(rbox(mq-vec3(-7.6+i*5.,1.4+mo*6.6-abs(i-1.5)*.9,-1.),vec3(2.2,2.2,1.4),.7),TOOTHY,.05);
+  vec2 lk=vec2(P[8],P[9]);float r0=R.x;eyeBall(h,vec3(-11.6,5.4,16.),10.+z*1.4,lk,P[3],-1.);eyeBall(h,vec3(9.6,6.,17.),11.+z*1.6,lk+vec2(z*.3,z*.2),P[3],1.);if(z<.5&&R.y==SLIME)R.y=BELLY;
+  // sugar, on the top of it, when there is any; a party hat, up or on its side
+  vec3 c=h-vec3(mix(9.,3.,z),mix(18.,20.,z),-1.);c.xy=rot(mix(-.95,.12,z)+.06*sin(t))*c.xy;float u=clamp(c.y/25.,0.,1.);float hat=max(length(c.xz)-11.5*(1.-u)-.3,max(-c.y,c.y-25.))*.86;A(hat,fract(c.y*.11+atan(c.z,c.x)/6.283)<.5?CORAL:TEAL,.1,.03);A(torY(c,11.,1.6),AMBERG,.15);vec3 pm=c-vec3(0,26.,0);A(sph(pm,4.4)+1.2*sin(pm.x*2.)*sin(pm.y*2.)*sin(pm.z*2.),AMBERG,.22,.1);
+  {vec3 g=h-vec3(-3.,-25.,mix(28.,24.,z));A(rbox(g,vec3(8.,9.6,2.6),2.2),WHITE,.0);A(rbox(g-vec3(0,2.6,2.),vec3(5.8,4.4,1.),.8),INK,.1);float ay=z>.5?1.:-1.;vec2 a=vec2(g.x,(g.y-2.6)*ay);float ic=max(abs(a.x)-(3.-a.y)*.7,-a.y-1.6);ic=max(ic,a.y-3.);A(max(ic,abs(g.z-3.1)-.4),z>.5?CORAL:GLASS,.3,.9);A(cylZ(g-vec3(0,-5.4,2.4),1.7,.9),z>.5?CORAL:GLASS,.1);for(float i=-1.;i<2.;i+=2.)A(cap(g,vec3(i*5.6,8.6,0),vec3(i*14.,19.,-7.),.8),INK,.2);}
+}

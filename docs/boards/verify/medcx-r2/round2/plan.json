@@ -1,0 +1,80 @@
+{
+  "kind": "unit",
+  "unit": "medcx",
+  "itemsFile": "src/boards/units/medcx/items.js",
+  "highRisk": [
+    "b-medcx-0102",
+    "b-medcx-0103",
+    "b-medcx-0104",
+    "b-medcx-0109",
+    "b-medcx-0110",
+    "b-medcx-0111",
+    "b-medcx-0112",
+    "b-medcx-0113",
+    "b-medcx-0114",
+    "b-medcx-0115",
+    "b-medcx-0116",
+    "b-medcx-0117",
+    "b-medcx-0118",
+    "b-medcx-0119",
+    "b-medcx-0124",
+    "b-medcx-0126",
+    "b-medcx-0127",
+    "b-medcx-0128",
+    "b-medcx-0129",
+    "b-medcx-0130",
+    "b-medcx-0132",
+    "b-medcx-0140",
+    "b-medcx-0141",
+    "b-medcx-0144",
+    "b-medcx-0148",
+    "b-medcx-0152",
+    "b-medcx-0154",
+    "b-medcx-0155"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "B03",
+      "pass": 1,
+      "batch": "batch-B03.md",
+      "key": "key-B03.json",
+      "prompt": "prompt-B03.md",
+      "verdicts": "verdicts-B03.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B04",
+      "pass": 1,
+      "batch": "batch-B04.md",
+      "key": "key-B04.json",
+      "prompt": "prompt-B04.md",
+      "verdicts": "verdicts-B04.json",
+      "items": 4,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-06"
+}

@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-rad-0202",
+  "key": "A",
+  "sure": [
+   46,
+   51
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "\"Look inside the tooth\" and \"plan for\" hint at an unusual pulp chamber, and choices A and D contrast deep with ordinary canal openings, which suggests taurodontism, though a pulp stone under a large filling is also plausible.",
+   "'Look inside the tooth' points to an unusual pulp chamber, and the contrast between canal openings far down the root and just below the neck suggests a taurodont molar, though a filled adult molar also fits a calcified chamber."
+  ]
+ }
+]

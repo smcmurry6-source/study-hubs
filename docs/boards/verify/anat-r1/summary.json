@@ -1,0 +1,1868 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anat",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0106",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks which neurovascular structures lie alongside 'the muscles of mastication and mandibular ramus,' creating a direct lexical echo into option C ('Mandibular nerve (V3), inferior alveolar nerve, and maxillary artery'), which is the only option containing 'mandibular.'",
+          "suggestion": "End the stem with 'within this same enclosed fascial compartment?' (the prior sentence's 'medial pterygoid and masseter muscles enclosed within the investing deep cervical fascia' already uniquely identifies the masticator space)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem phrase 'alongside the muscles of mastication and mandibular ramus' directly echoes 'Mandibular nerve (V3)' in keyed Option D (the only option mentioning mandibular, alveolar, or maxillary structures), while Options A, B, and C list distant cervical, carotid, pharyngeal, or tongue structures. A test-wise student can pick D from basic V3/ramus word association without knowing the fascial boundaries or contents of the masticator space.",
+          "suggestion": "Delete the redundant phrase 'alongside the muscles of mastication and mandibular ramus' from the stem (the stem already states fluid tracks along the medial pterygoid and masseter muscles within the investing deep cervical fascia) and replace one distant neck distractor (such as Option A) with adjacent parotid-space neurovascular structures (e.g., facial nerve, retromandibular vein, and external carotid artery) so D is not the lone jaw-region option."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged cognitive level 3 and difficulty 3, which is inflated for a direct identification of masticator-space contents once the fascial compartment is explicitly described in the stem.",
+          "suggestion": "Lower tags to cognitive level 2 and difficulty 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Options A, B, and D all begin with the exact word 'Inferiorly ...', whereas only the keyed answer C breaks the parallel structure by beginning with 'Through ...', creating an odd-one-out structural cue.",
+          "suggestion": "Change option C to 'Inferiorly through the posterior mediastinum to the diaphragm, risking descending necrotizing mediastinitis' so all four options share identical syntax."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged 'fk FK4', which in the INBDE blueprint covers genetic, congenital, and developmental diseases and conditions; this item tests deep cervical fascial anatomy and infectious spread into the mediastinum.",
+          "suggestion": "Retag to 'FK1' (anatomic structure and function) or 'FK6' (disease-specific pathology)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "All three distractors (Options A, C, and D) begin with 'Inferiorly...', whereas only keyed Option B begins with 'Through...', breaking option parallelism and creating an odd-one-out structural cue. In addition, Option D ('Inferiorly from the skull base to the coccyx') reads awkwardly as an answer to 'where does this uninterrupted fascial conduit lead?'.",
+          "suggestion": "Start Option B with 'Inferiorly through the posterior mediastinum to the diaphragm, risking descending necrotizing mediastinitis' and revise Option D to 'Inferiorly along the vertebral column to the coccyx, risking spread throughout the prevertebral compartment'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0108",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Although avoiding 'submandibular' in the stem prevents cueing R01, the name 'submandibular gland' was also stripped from the Explanation ('this inferior major salivary gland'), Why lines B and D ('this inferior major salivary gland', 'this salivary gland capsule'), and the Memory cue ('as it pierces the salivary gland capsule before crossing the inferior mandible'). Leaving the gland unnamed in the post-answer teaching text—especially in the memory cue—makes the clinical takeaway vague, and 'inferior mandible' is awkward phrasing.",
+          "suggestion": "Name the submandibular gland explicitly in the Explanation, Why lines B and D, and Memory cue, and change 'inferior mandible' in the Memory cue to 'inferior mandibular border.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The Explanation, Why C, Why D, and Memory cue never name the submandibular gland, instead using vague circumlocutions ('this inferior major salivary gland', 'this salivary gland capsule', 'the salivary gland capsule'). While omitting 'submandibular' from the stem sensibly avoids cueing R01, omitting the gland's name from the teaching text—especially the standalone Memory cue, where 'the salivary gland capsule' is ambiguous with the parotid capsule—weakens educational clarity.",
+          "suggestion": "Keep the stem wording unchanged to prevent cueing R01, but explicitly name the 'submandibular gland' in the Explanation, Why C, Why D, and Memory cue."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "In the shared Case Set 2 patient box (Current Findings), 'Firm, mildly tender fullness below the right posterior mandibular border that enlarges on bimanual palpation' is clinically inaccurate phrasing: bimanual palpation delineates an enlarged gland rather than causing it to enlarge (enlargement occurs with meals or sialogogue stimulation).",
+          "suggestion": "Reword the finding to 'Firm, mildly tender enlargement below the right posterior mandibular border appreciated on bimanual palpation.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged 'fk FK4' (genetic, congenital, and developmental diseases and conditions in the INBDE blueprint), whereas salivary duct anatomy and obstructive sialolithiasis pathophysiology do not fall under FK4.",
+          "suggestion": "Retag to 'FK1' (structure and function) or 'FK6' (disease-specific pathology)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0102",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Backward case-set cross-cueing from R07: R07's stem describes postoperative loss of light touch and taste on the right anterior two-thirds of the tongue with intact midline tongue protrusion after injury to a single oral-floor nerve, and R07 option A explicitly calls it 'the injured CN V3 sensory trunk.' A candidate navigating back from R07 to R06 can eliminate option B (hypoglossal nerve, via intact midline protrusion), option D (mylohyoid nerve, motor), and option A (inferior alveolar nerve) to pick option C (lingual nerve) without knowing its relationship to Wharton's duct.",
+          "suggestion": "Decouple R06 and R07 within the case set—for example, replace R06 with a non-overlapping question on submandibular gland/duct imaging or anatomy (such as ultrasound vs plain radiography for radiolucent stones), or move R07's postoperative nerve-injury scenario to a separate standalone item."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged 'cognitive level 3', but the stem supplies the exact textbook anatomical path ('descends lateral to the duct, passes beneath it, and turns medially toward the tongue') and asks to identify the nerve, which is recall/comprehension rather than level 3 synthesis.",
+          "suggestion": "Lower cognitive level to 2 (or 1)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Within Case Set 2, the immediately following item (R07) describes a post-procedure deficit of 'reduced light touch and loss of sweet and salty taste on the right anterior two-thirds of the tongue, while posterior tongue sensation and midline tongue protrusion remain intact' and calls the injured structure 'the injured CN V3 sensory trunk' in Option A. Whenever students can navigate back and forth across case-set items (as on the INBDE), R07 telegraphs that the endangered nerve in R06 is Option D (lingual nerve) and explicitly eliminates Option A (hypoglossal nerve) and Option C (mylohyoid nerve) without requiring knowledge of Wharton's duct surgical anatomy.",
+          "suggestion": "Decouple R06 from R07 (for example, move R07/R08 to a separate mandibular third-molar extraction follow-up vignette, or refocus R06 on a distinct surgical-anatomy concept such as the mylohyoid boundary or Wharton's duct/sublingual caruncle relationship) so the follow-up palsy in R07 does not reveal R06's key."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged cognitive level 3, which is inflated because the stem explicitly supplies the nerve's hallmark anatomical trajectory ('descends lateral to the duct, passes beneath it, and turns medially toward the tongue'), making this direct anatomical recall.",
+          "suggestion": "Change cognitive level from 3 to 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0103",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The Explanation, Why line A, and Memory cue avoid naming the lingual nerve, using awkward circumlocutions ('a single peripheral floor-of-mouth nerve', 'the oral-floor CN V3 sensory trunk', 'V3 sensory trunk'). Omitting 'lingual nerve' from post-answer teaching text weakens the core anatomical takeaway that chorda tympani fibers join the lingual nerve deep to the lateral pterygoid muscle.",
+          "suggestion": "Explicitly name the 'lingual nerve (CN V3)' in the Explanation, Why line A, and Memory cue."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Case-set cross-cueing: R07's stem (postoperative loss of anterior two-thirds lingual touch and taste with intact midline protrusion after injury to a single oral-floor nerve) together with option A ('the injured CN V3 sensory trunk') gives away R06's keyed answer (lingual nerve) to any student who can navigate between items in the case set.",
+          "suggestion": "Separate R07 from R06 (either move R07 into a standalone vignette or revise R06 so it does not ask students to name the exact nerve whose deficits are described in R07)."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "In an apparent effort to avoid leaking R06, Option A, the Explanation, Why A, and the Memory cue never name the lingual nerve and instead call it 'the injured CN V3 sensory trunk', 'the oral-floor CN V3 sensory trunk', or 'V3 sensory trunk'. Anatomically, the chorda tympani specifically joins the lingual nerve (a branch of the posterior division of V3), not the main V3 sensory trunk, and withholding the nerve's real name makes the option imprecise and the teaching text confusing.",
+          "suggestion": "Once R06/R07 cross-item cueing is resolved, explicitly name the 'lingual nerve (CN V3)' in Option A, the Explanation, Why A, and the Memory cue."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Case-set cueing: R07 leaks the answer to earlier item R06 (reporting post-op loss of light touch and taste on the right anterior two-thirds of the tongue with intact midline tongue protrusion, plus 'injured CN V3 sensory trunk' in Option A, identifies the lingual nerve and rules out hypoglossal and mylohyoid nerves in R06) and also partially undercuts R08's primary distractor (Option C, CN V3) by establishing that the right anterior V3 nerve is injured while posterior tongue sensation is intact.",
+          "suggestion": "Separate R07 (and R08) into an independent post-extraction vignette (e.g., after surgical removal of an impacted mandibular third molar) or redesign R06 so R07's post-op deficit does not telegraph R06's key."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Specifying 'sweet and salty taste' on the anterior two-thirds of the tongue in R07 alongside 'bitter taste' on the posterior circumvallate papillae in R08 subtly echoes the outdated regional 'tongue map' myth, even though all taste modalities are detected across all taste-bud-bearing regions.",
+          "suggestion": "Use 'loss of taste' (or 'loss of gustatory sensation') in R07 rather than pairing sweet/salty anteriorly with bitter posteriorly."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "tags",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The Explanation states that the circumvallate papillae and posterior one-third of the tongue receive 'general somatic sensation' from CN IX. In standard cranial nerve functional modality classification tested on the INBDE, general sensation from the posterior one-third of the tongue and circumvallate papillae carried by CN IX is general visceral afferent (GVA), not general somatic afferent (GSA, which for CN IX supplies only a small cutaneous area of the external ear).",
+          "suggestion": "Change 'general somatic sensation' in the Explanation to 'general sensation' (or 'general visceral sensation [GVA]') to stay accurate and consistent with the stem and Why line A."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Partial forward case-set cueing from R07 against distractor D (CN V3): R07 establishes that this patient sustained a lingual (CN V3) nerve injury impairing anterior two-thirds touch and taste while sparing posterior tongue sensation (and tests that CN V3 does not carry taste), so R08's finding of 'intact bitter taste and normal touch sensation' on the posterior papillae gives a clinical clue against the intended top distractor D, though candidates must still distinguish CN IX from CN X.",
+          "suggestion": "Clarify in R08 or decouple from R07 if the case set is edited so distractor D remains fully competitive on anatomical grounds."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged 'phase dx', whereas the stem begins 'During follow-up dorsal tongue testing...' during the same postoperative follow-up visit as R07 (which is tagged 'phase fu').",
+          "suggestion": "Change 'phase' to 'fu' for consistency with the follow-up stem and R07."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Because earlier item R07 establishes that the patient's right anterior-tongue V3 nerve is injured while posterior tongue sensation remains intact, a test-wise student can eliminate R08's intended primary distractor (Option C, CN V3) from case continuity alone, though students must still distinguish CN IX from CN X and CN XII.",
+          "suggestion": "If R07 and R08 remain in the same case set, verify that R08 does not rely on CN V3 being its sole plausible distractor, or frame R08 independently of the unilateral injury."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Pairing 'bitter taste' on the posterior circumvallate papillae with R07's 'sweet and salty taste' anteriorly subtly reinforces the outdated 'tongue map' misconception; circumvallate papillae detect all taste qualities, not exclusively bitter.",
+          "suggestion": "Replace 'intact bitter taste' with 'intact taste sensation' (or 'intact gustatory perception')."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0116",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem asks about a 'unilateral left upper lip defect' (and the box describes a left scar adjacent to the philtrum), yet all three distractors (A, C, D) explicitly describe a 'midline' merging/fusion failure (with A and C referencing 'paired' structures), whereas only the keyed option B omits 'midline' and specifies a unilateral 'left' prominence ('left maxillary prominence'). A test-wise student can eliminate A, C, and D and pick B without knowing facial embryology.",
+          "suggestion": "Remove 'left' from B ('Failed union of the maxillary prominence with the medial nasal prominence'), drop 'midline' from D ('Failed elevation and fusion of the maxillary secondary palatal shelves'), and replace at least one midline distractor (such as C) with a unilateral facial fusion failure (for example, failed union of the maxillary and mandibular prominences or the maxillary and lateral nasal prominences)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem and explanation say 'gestational weeks 4 to 8' (echoing the cited review's loose phrasing), whereas in strict embryology/obstetrics weeks 4 to 8 are embryonic (post-fertilization) weeks rather than gestational (LMP) weeks 6 to 10.",
+          "suggestion": "Use 'embryonic weeks 4 to 8' (or 'weeks 4 to 8 of intrauterine development') in the stem, explanation, and memory cue."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem asks what explains a 'unilateral left upper lip defect,' yet all three distractors (B, C, and D) explicitly contain the word 'midline' while only Key A specifies 'left.' Combined with 'palatal' in Option C (box states 'palate intact') and 'mandibular' in Option D (lower jaw, not upper lip), a student can select A by geometric and lexical elimination without knowing craniofacial embryology.",
+          "suggestion": "Remove 'midline' as a uniform label across all distractors and include unilateral/lateral upper-face fusion distractors (for example, failed union of the left maxillary prominence with the lateral nasal prominence, or failed fusion of the left maxillary and mandibular prominences)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0117",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option C verbatim-echoes both key anatomical terms from the stem ('interradicular furcation' -> 'thin furcation floor... reaching interradicular bone'), whereas none of the distractors (A, B, or D) mention the furcation, pulp chamber floor, or interradicular bone.",
+          "suggestion": "Rephrase option C without echoing the stem's exact terms (for example, 'A thin, permeable pulp chamber floor containing abundant accessory canals') and optionally reference the pulp chamber floor in a distractor such as D ('Increased dentin thickness along the pulp chamber floor diverting exudate laterally')."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Double stem-word echo: the stem asks why caries produced an 'interradicular furcation' radiolucency, and Option A is the only option containing 'furcation' and the only option containing 'interradicular' ('A thin furcation floor with abundant accessory canals reaching interradicular bone'). Meanwhile, Option C addresses only the coronal roof and Option D is the direct thin-vs-thick dentin opposite of Option C.",
+          "suggestion": "Rephrase Option A without exclusively echoing both stem terms (for example, 'A thin, permeable pulpal floor containing numerous accessory canals beneath the chamber') and revise at least one distractor (such as Option B or D) to propose a plausible alternative pathway toward the furcation region."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged 'phase plan', but the stem asks 'Which explanation best accounts for both findings in an 8-year-old?', which is primarily diagnostic interpretation of radiographic and sensibility findings.",
+          "suggestion": "Consider changing phase from 'plan' to 'dx' (or keep 'plan' only if the stem directly asks for the management recommendation)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 'why' line for option C states that the inferior alveolar nerve supplies 'mandibular teeth and associated gingiva', which overgeneralizes because mandibular lingual gingiva is innervated by the lingual nerve and posterior buccal gingiva by the buccal nerve (the IAN's mental branch supplies only anterior labial/buccal gingiva, lower lip, and chin).",
+          "suggestion": "Tighten the 'why' line for C to 'mandibular teeth, lower lip, chin, and anterior labial gingiva (via its mental branch)'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged 'cognitive level 2', but because the stem explicitly names 'the posterior joint capsule and retrodiscal tissue' rather than requiring the student to infer the anatomic source from preauricular tenderness, the item tests direct level 1 anatomical recall.",
+          "suggestion": "Either change cognitive level to 1 or omit 'posterior joint capsule and retrodiscal tissue' from the stem so the student must localize the tenderness anterior to the tragus."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation states that the mesencephalic trigeminal nucleus is the only CNS site housing primary afferent cell bodies, 'integrating musculoskeletal positional input alongside capsule Ruffini/Pacinian endings and ligament Golgi tendon organs.' This phrasing can mislead students into thinking TMJ capsule Ruffini/Pacinian endings have primary cell bodies in MeV, whereas cited fact JNT-3 notes that most TMJ sensory neurons have primary cell bodies in the trigeminal ganglion and JNT-4 routes innocuous mechanical touch to the principal sensory nucleus.",
+          "suggestion": "Reword that sentence to keep MeV focused on primary proprioceptive cell bodies for jaw/masticatory muscles (and periodontal ligament mechanoreceptors) while clearly distinguishing capsule mechanoreceptors whose primary cell bodies lie in the trigeminal ganglion."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "R06 sits inside a clinical case set but makes no reference to the patient or her presentation, reading as a standalone neuroanatomy recall item.",
+          "suggestion": "Briefly anchor the stem to the patient's jaw/masticatory muscles (for example, 'In this patient, unlike general somatic sensory cell bodies housed in the trigeminal ganglion...')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Two structural defects combine to let a student answer without knowing pulpal neurophysiology. First, distractors C and D fail to account for the 'lingering dull ache' asked in the stem—both instead claim C fibers produce 'brief sharp' jolts and introduce irrelevant stimuli (hypoxia, heating, electric testing)—making C and D immediately eliminable on logic alone. Second, among the remaining choices (A vs B), option A shares its anatomical premise ('Superficial myelinated A-delta fibers ... whereas deeper ... C fibers') with both C and D in a 3-to-1 convergence against B, allowing blind selection of A.",
+          "suggestion": "Rewrite distractors C and D so all four options explain both pain phases named in the stem (brief sharp cold pain and lingering dull ache), and structure the options in a balanced 2x2 matrix (two with A-delta superficial/myelinated and two with C fibers superficial or myelinated, crossing anatomical identity with pain role) so there is no 3-to-1 convergence."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Two compounding test-wiseness cues allow answering without knowing pulpal neurophysiology: (1) 3-of-4 convergence—Options A, C, and D all begin with 'Superficial myelinated A-delta fibers' and place C fibers deeper, letting a student eliminate Option B immediately; (2) stem-relevance mismatch—the stem asks what explains progression from 'brief, sharp cold sensitivity' to 'lingering dull ache,' yet among A, C, and D only Option A mentions dull lingering aching (both C and D end with C fibers causing 'brief sharp... jolts' and introduce hypoxia, heating, and electric testing, none of which appear in the case).",
+          "suggestion": "Redesign the four options as a balanced 2x2 matrix (myelination/depth vs. pain quality) in which all four options explicitly address both brief sharp cold pain and lingering dull aching, eliminating 3-of-4 convergence and irrelevant testing modalities."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B ('Inflamed pulpal C fibers sprout proprioceptive terminals into apical cementum') reads somewhat implausibly compared with Options C and D.",
+          "suggestion": "Make Option B more plausible—for example, attributing localization to inflamed pulpal A-delta fibers gaining proprioceptive input at the apex while attributing diffuse pain to periodontal C fibers."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged 'phase plan' and 'cognitive level 3', even though the stem starts 'During endodontic access of tooth 3' (active treatment, unlike R10's parallel 'During excavation' stem tagged 'phase tx') and explicitly tells the student tooth 3 is a permanent maxillary first molar, making MB2 identification closer to cognitive level 2.",
+          "suggestion": "Change phase from 'plan' to 'tx' to match R10, and consider lowering cognitive level from 3 to 2."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged as cognitive level 3, but identifying MB2 as the most likely fourth canal in tooth 3 is primarily anatomical recall/application (cognitive level 2).",
+          "suggestion": "Consider adjusting cognitive level to 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0112",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The 'why' line for option C states that 'intertubular dentin (~30% mineral, mainly type I collagen) makes up the bulk of circumpulpal primary dentin.' Although the cited emissivity review (EDP-5) prints '30% mineral', mature dentin is ~70% inorganic mineral by weight (~45–50% by volume), and intertubular dentin (which makes up ~80–90% of dentin) cannot be ~30% mineral by weight while total dentin is ~70%; the source appears to have conflated the ~30% organic/water fraction with mineral content. Teaching '~30% mineral' for intertubular dentin conflicts with core INBDE dental histology.",
+          "suggestion": "Remove '(~30% mineral, mainly type I collagen)' from the 'why' line for C and state instead that peritubular (intratubular) dentin is hypermineralized and lacks collagen, whereas intertubular dentin is less mineralized than peritubular dentin, rich in type I collagen, and forms the bulk of circumpulpal primary dentin; also flag EDP-5's 30% figure for fact-record review."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option D is the only choice containing exact numerical ranges ('0.6–1.5 µm' and '2.5–3.5 µm'), while distractors A, B, and C are entirely qualitative—creating a 'key most specific' cue.",
+          "suggestion": "Replace the exact micrometer ranges in option D with qualitative wording parallel to the distractors (for example, 'Dentinal tubules widen markedly in diameter from the dentinoenamel junction toward the pulpal surface') and keep the '0.6–1.5 µm' to '2.5–3.5 µm' measurements in the explanation and memory cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Current Findings bullet 1 says 'endodontic access is planned' in present tense while bullet 3 says sharp sensitivity persists 'during access preparation', creating a minor tense/chronology mismatch.",
+          "suggestion": "Change bullet 1 to 'Tooth 30 has deep distal caries with lingering thermal pain, and endodontic therapy is initiated' (or 'was planned')."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Current Findings state that sharp pulpal sensitivity persists 'specifically in the mesial root of tooth 30 during access preparation,' whereas root-specific sensitivity is clinically localized during mesial canal negotiation or instrumentation rather than coronal access.",
+          "suggestion": "Change 'during access preparation' to 'upon entering and instrumenting the mesial canals' for clinical precision."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The Explanation states that profound lip and chin numbness 'confirms anesthesia of the main inferior alveolar nerve trunk,' which overstates the lip sign: lip numbness confirms soft-tissue/mental nerve anesthesia rather than guaranteed pulpal anesthesia in symptomatic irreversible pulpitis.",
+          "suggestion": "Qualify that lip numbness confirms soft-tissue anesthesia along the inferior alveolar/mental distribution (ruling out Option C and a completely missed block) while noting that accessory innervation can still leave the mesial root sensitive."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Vital signs (blood pressure 116/74 mmHg; pulse 72 bpm) are placed under Background and/or Patient History instead of Current Findings.",
+          "suggestion": "Move vital signs to Current Findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0128",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option B ('Isolated hypoglossal canal schwannoma compressing CN XII') is not a clinical syndrome—breaking parallelism with A, C, and D when the stem specifically asks for 'which clinical syndrome and skull-base location'—and its wording ('Isolated... compressing CN XII') directly contradicts the multi-nerve and autonomic deficits in the stem and box, making it a non-functioning distractor.",
+          "suggestion": "Replace Option B with a parallel multi-nerve skull-base syndrome (for example, Collet-Sicard syndrome affecting CN IX–XII at the skull base without sympathetic involvement, or another parallel eponymous multi-cranial-nerve syndrome supported by a fact record)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem's opening ('Synthesizing all cranial nerve and autonomic deficits...') reads like a test-writer instruction rather than a natural clinical question.",
+          "suggestion": "Reword to 'Based on these clinical findings, which syndrome and skull-base location are most likely?'"
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option B ('Isolated hypoglossal canal schwannoma compressing CN XII') is not a clinical syndrome (breaking syntactic parallelism with the stem's 'which clinical syndrome' and with options A, C, and D) and explicitly states 'Isolated... compressing CN XII' immediately after the stem asks to synthesize 'all cranial nerve and autonomic deficits', making it trivially self-eliminating.",
+          "suggestion": "Replace option B with a plausible multi-cranial-nerve skull-base syndrome that shares part of the deficit cluster (for example, Collet-Sicard syndrome affecting CN IX-XII without Horner's syndrome, or Tapia syndrome involving CN X and CN XII)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0124",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "distractor",
+        "current",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option B ('Painful trigeminal neuropathy with continuous burning pain from peripheral V2 axon injury') inserts the disqualifying symptom clause 'with continuous burning pain'—the only option structured with a symptom phrase—which directly contradicts the box's 'sudden electric jolts... Completely pain-free between attacks' and lets students eliminate the best distractor without knowing how painful trigeminal neuropathy presents.",
+          "suggestion": "Remove the symptom clause so Option B reads 'Painful trigeminal neuropathy from peripheral V2 axon injury', matching the '[Diagnosis] from [mechanism]' structure of Options A, C, and D."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D specifies 'Classical trigeminal neuralgia' (neurovascular compression), which clinically requires brain MRI to distinguish definitively from idiopathic or secondary trigeminal neuralgia, yet no MRI is listed in the box. Because no other TN subtype is offered and the stem asks what 'best explains' the findings, D remains the single best answer.",
+          "suggestion": "Either add an MRI finding showing neurovascular contact at the right trigeminal root entry zone or phrase Option D as 'Trigeminal neuralgia, most commonly from arterial compression at the nerve root entry zone'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C ('Malignant numb chin neuropathy from perineural spread along V3 through foramen ovale') slightly muddles causality: numb chin syndrome arises from local jaw or metastatic involvement of the inferior alveolar/mental nerve (which can then spread retrogradely along V3 through foramen ovale), whereas compression at foramen ovale would affect the entire V3 division rather than an isolated numb chin.",
+          "suggestion": "Reword Option C to 'Malignant numb chin neuropathy from neoplastic infiltration of the inferior alveolar or mental nerve'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option C inserts 'with continuous burning pain' inside the option ('Painful trigeminal neuropathy with continuous burning pain from peripheral V2 axon injury'), breaking parallel syntax with Options A, B, and D and letting a test-wise student immediately rule out C against the vignette's brief electric jolts and pain-free intervals without knowing how painful trigeminal neuropathy presents.",
+          "suggestion": "Remove 'with continuous burning pain' so Option C reads 'Painful trigeminal neuropathy from peripheral V2 axonal injury,' matching the '[diagnosis] from [mechanism]' structure of Options A, B, and D."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Under ICHD-3, diagnosing classical (versus idiopathic or secondary) trigeminal neuralgia formally requires MRI or surgical demonstration of neurovascular compression with morphological root changes, which has not yet been performed in this vignette.",
+          "suggestion": "Change 'best explain' in the stem to 'most likely diagnosis and underlying anatomical mechanism' and note briefly in the Explanation that brain MRI is indicated to confirm neurovascular compression and exclude secondary causes."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Blood pressure (122/76 mmHg) is listed in Background and/or Patient History rather than Current Findings.",
+          "suggestion": "Move blood pressure to Current Findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C (Stylomastoid foramen) is not an opening of the middle cranial fossa (it exits the temporal bone inferiorly for CN VII), making it slightly easier to eliminate given the stem's 'exit the middle cranial fossa' wording.",
+          "suggestion": "Consider replacing Option C with another middle cranial fossa opening such as foramen spinosum or foramen lacerum."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged as cognitive level 1, though students must first localize the sensory deficits to V2 from the clinical findings before recalling its exit foramen (closer to cognitive level 2).",
+          "suggestion": "Consider updating cognitive level to 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0126",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem explicitly names 'the damaged vagus nerve', even though the patient box carefully avoids naming CN X and presents diagnostic findings (hoarseness, nasal reflux, left palatal droop, rightward uvula deviation, midline tongue, symmetric shrug) meant to require clinical localization. This makes the entire vignette decorative and drops a tagged level-2 diagnostic item to standalone recall.",
+          "suggestion": "Replace 'the damaged vagus nerve' in the stem with 'the damaged cranial nerve' so students must localize the lesion to CN X from the clinical findings."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options A ('Palatopharyngeus'), B ('Palatoglossus'), and C ('Levator veli palatini') all contain the lexical root 'palat-', whereas the keyed answer D ('Stylopharyngeus') is the lone option without 'palat-', creating a 3-vs-1 odd-one-out cue.",
+          "suggestion": "Replace one 'palat-' distractor (such as Option A or C) with a non-'palat-' vagal-innervated palatal/pharyngeal muscle like 'Musculus uvulae' or 'Superior pharyngeal constrictor' (avoiding salpingopharyngeus due to the source note in CNX-1)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Current Findings bullet 2 states 'Touching the left posterior pharyngeal wall elicits minimal palatal contraction despite intact tactile awareness.' Because the gag reflex projects bilaterally to motor nuclei, touching the left pharynx with intact left CN IX and an isolated left CN X lesion should still produce brisk right-sided palatal contraction while the left soft palate fails to elevate; omitting laterality implies impaired bilateral contraction.",
+          "suggestion": "Specify 'Touching the left posterior pharyngeal wall elicits minimal left-sided palatal elevation despite intact tactile awareness and brisk right-sided contraction'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem explicitly states 'motor-innervated by the damaged vagus nerve', giving away the nerve localization that the entire patient vignette is built to test. A student can skip the clinical findings completely and answer pure recall (which also conflicts with cognitive level 2 and phase dx).",
+          "suggestion": "Replace 'the damaged vagus nerve' with 'the injured cranial nerve' so the student must first identify the left CN X lesion from the clinical box before selecting the spared muscle (A)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Current Findings states 'Touching the left posterior pharyngeal wall elicits minimal palatal contraction despite intact tactile awareness', which is slightly imprecise for a consensual reflex: with an intact left CN IX afferent and intact right CN X efferent, right-sided palatal contraction should still occur while the left side fails to elevate.",
+          "suggestion": "Revise the finding to 'Touching the left posterior pharyngeal wall elicits intact tactile awareness with brisk right-sided palatal elevation but minimal left-sided palatal contraction.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D describes the nerve staying tightly bound 'anteriorly beside the first molar root', which falls outside the region asked by the stem ('around tooth 32... in this region') and allows elimination on anatomic location alone before testing whether the nerve diverges medially.",
+          "suggestion": "Reword Option D to describe an incorrect course in the third molar/retromolar region (e.g., running along the buccal cortex or deep beneath the mylohyoid muscle beside tooth 32)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A is the only option using hedged phrasing ('can lie'), whereas Options B, C, and D use categorical verbs (with 'throughout' in B). While 'can' is anatomically accurate given the 4.6%–21.0% crest-high incidence, matching phrasing reduces test-wiseness cues.",
+          "suggestion": "Soften categorical phrasing in B (e.g., drop 'throughout') or phrase all options using parallel anatomical descriptors."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D references the 'first molar root,' which falls outside the stem's scope ('around tooth 32... in this region'), making D slightly easier to rule out on location mismatch alone.",
+          "suggestion": "Keep Option D anchored to the mandibular third molar/retromolar region (for example, describing the nerve staying bound to the buccal cortex or passing inferior to the mylohyoid ridge at tooth 32)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 'Why each option' line for A focuses on 'lingual flap reflection or lingual split approaches,' whereas the Current Findings state that extraction is planned with a buccal mucoperiosteal flap.",
+          "suggestion": "Add that even with a buccal flap, the nerve's proximity to the lingual plate and crest puts it at risk from lingual cortical perforation during bone removal, inadvertent distal incision drift, or lingual retraction."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Vital signs (blood pressure 114/72 mmHg; pulse 68 bpm) are listed under Background and/or Patient History rather than Current Findings, unlike the case-set boxes in this batch.",
+          "suggestion": "Move vital signs to Current Findings for consistency across patient boxes."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0125",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option C is the only option assigning general sensation to CN V3. Because the history explicitly reports radiofrequency lesioning near the left foramen ovale for 'trigeminal neuralgia' followed by loss of general sensation with preserved taste, a student can select C from the first four words ('CN V3 carries general sensation') without knowing CN VII or papillae innervation. Conversely, knowing only that filiform papillae lack taste buds eliminates A and D ('filiform taste'), while Option B includes the absolute cue word 'only' and misassigns CN IX to the anterior tongue.",
+          "suggestion": "Balance the options in a 2x2 structure so at least one distractor also begins with 'CN V3 carries general sensation' while erring on the taste nerve or papillae type (for example, 'CN V3 carries general sensation and filiform input; CN IX carries fungiform taste' or 'CN V3 carries general sensation and fungiform input; CN VII carries filiform taste'), and remove the absolute word 'only' from Option B."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The history explicitly identifies a procedure near the foramen ovale for trigeminal neuralgia causing isolated loss of general sensation, yet option D is the ONLY option stating that CN V3 carries general sensation (A assigns it to CN XII, B to CN IX, C to CN VII). Furthermore, D is the only option that does not erroneously assign 'taste' to filiform papillae (A and C both say 'filiform taste'). Because no distractor pairs the true CN V3 general-sensation clause with an incorrect taste nerve or papilla, students can answer D from 'trigeminal = V3 general sensation' alone without knowing CN VII/chorda tympani or papilla innervation.",
+          "suggestion": "Have one or two distractors keep 'CN V3 carries general sensation' true while varying the taste nerve or papilla type (for example, 'CN V3 carries general sensation; CN IX carries anterior fungiform taste' and 'CN V3 carries general sensation and filiform taste; CN VII carries fungiform taste') so both parts are tested."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0123",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options A, C, and D all specify a peripheral 'CN VII lesion', whereas the keyed answer B is the sole 'central UMN lesion' option. This creates a 3-vs-1 odd-one-out cue and fails to test contralateral laterality (a student who recognizes a central stroke picks B without needing to know left vs. right). In addition, Option A ('Left peripheral CN VII lesion') is clinically implausible for right-sided facial droop.",
+          "suggestion": "Replace Option A with 'Right central upper motor neuron lesion between the cortex and pontine facial nucleus' so the options form a balanced 2x2 comparison of central vs. peripheral lesions and genuinely test laterality."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem begins 'Before suspending dental treatment and activating emergency medical services...', which awkwardly implies pausing to localize the lesion before stopping treatment and calling EMS during an acute suspected stroke.",
+          "suggestion": "Reword to 'While immediately suspending dental treatment and activating emergency medical services, which anatomical lesion site best accounts for these neurological findings?'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option B uses the undefined abbreviation 'UMN'.",
+          "suggestion": "Spell out 'upper motor neuron' in Option B."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem begins 'Before suspending dental treatment and activating emergency medical services, which anatomical lesion site best accounts for these neurological findings?' In an acute stroke (2 hours after onset in a patient taking apixaban), suspending care and activating EMS must occur immediately rather than after neuroanatomical localization.",
+          "suggestion": "Reword the stem to 'After immediately suspending dental treatment and activating emergency medical services, which anatomical lesion site best accounts for these neurological findings?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Because Current Findings include right-hand grip weakness ('dropped my mug') and Option B is the only central/UMN lesion while Options A, C, and D are all peripheral CN VII lesions, a student can eliminate A, C, and D solely by knowing that a facial nerve palsy does not cause hand weakness—without needing to apply forehead sparing or contralateral UMN crossing.",
+          "suggestion": "Replace one peripheral CN VII distractor (such as Option C) with 'Right central upper motor neuron lesion between the cortex and pontine facial nucleus' so students must apply both central-vs-peripheral differentiation and contralateral localization."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option B uses the unexpanded abbreviation 'UMN,' and vital signs (blood pressure 158/92 mmHg; pulse 84 bpm irregular) are placed under Background and/or Patient History instead of Current Findings.",
+          "suggestion": "Spell out 'upper motor neuron' in Option B and move vital signs to Current Findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0127",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale",
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks 'An infranuclear lower motor neuron lesion of which cranial nerve and muscle best explains this tongue deviation?', which grammatically attributes a lower motor neuron lesion to a muscle.",
+          "suggestion": "Reword to 'An infranuclear lower motor neuron lesion of which cranial nerve, weakening which muscle, best explains this tongue deviation?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 'Why' line for Option C states 'whereas styloglossus elevates the tongue under CN XII control and does not produce left lingual atrophy', awkwardly implying that a muscle produces atrophy.",
+          "suggestion": "Clarify that CN IX provides motor fibers only to stylopharyngeus (not styloglossus, which is innervated by CN XII) and that a CN IX lesion does not produce lingual atrophy."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks 'An infranuclear lower motor neuron lesion of which cranial nerve and muscle best explains this tongue deviation?'—a lower motor neuron lesion affects a cranial nerve (or its motor nucleus), not a muscle.",
+          "suggestion": "Reword the stem to 'An infranuclear lower motor neuron lesion of which cranial nerve, weakening which muscle, best explains this tongue deviation?'"
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The explanation identifies option D ('Right hypoglossal nerve supplying the right hyoglossus') as the main trap for confusing deviation direction, yet the patient box explicitly gives away left-sided injury ('left carotid endarterectomy' and 'visible left lingual atrophy and fasciculations'), neutralizing right-sided distractors C and D. Moreover, no distractor pairs 'left hypoglossal nerve' with another extrinsic tongue muscle (e.g., hyoglossus or styloglossus) and option A is the only option mentioning genioglossus, so identifying either left CN XII or genioglossus alone bypasses the other concept.",
+          "suggestion": "Replace option B or C with 'Left hypoglossal nerve supplying the left hyoglossus' (or left styloglossus) and change option D to 'Right hypoglossal nerve supplying the right genioglossus' so both laterality/nerve and primary protruding muscle are genuinely tested."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "In Why-C, 'whereas styloglossus elevates the tongue under CN XII control and does not produce left lingual atrophy' is awkwardly worded (a muscle itself does not 'produce atrophy').",
+          "suggestion": "Revise to 'CN IX supplies motor fibers only to stylopharyngeus and does not cause lingual atrophy; styloglossus elevates the tongue under CN XII control.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Both Current Findings bullet 3 ('compressing the right mandibular nerve (CN V3) at foramen ovale') and the stem ('complete lesion of the right mandibular nerve') explicitly name the affected nerve, making the clinical signs decorative and shifting the item toward cognitive level 1 recall rather than cognitive level 2 / phase dx localization.",
+          "suggestion": "To keep cognitive level 2 and phase dx, state in Findings bullet 3 that MRI shows a mass compressing the nerve traversing the right foramen ovale and ask in the stem about 'a complete lesion of this nerve'; otherwise tag as cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0132",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem asks for both 'vascular anatomy and clinical risk of this injury,' but only Option D answers both parts; Options B and C state only anatomy and Option A describes a surgical maneuver (bilateral ligation) rather than the risk of this unilateral injury. Option D also directly echoes 'expanding hematoma' from Current Findings and 'airway' from the stem ('emergent airway stabilization'), enabling a test-wise student to pick D without knowing lingual vascular anatomy.",
+          "suggestion": "Either focus the stem solely on the vascular anatomy relevant to surgical hemostasis, or make all four options follow the same two-part anatomy-plus-clinical-risk structure using plausible risks without verbatim echoing 'expanding hematoma' and 'airway' exclusively in the key."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The acute emergency laboratory result ('Emergency laboratory testing reveals an INR of 3.4') is placed under Background and/or Patient History rather than Current Findings.",
+          "suggestion": "Move the current emergency INR of 3.4 to Current Findings."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem mentions 'emergent airway stabilization' and asks for 'the vascular anatomy and clinical risk of this injury', while Current Findings describes a 'Tense, expanding hematoma' with stridor. Option B ('...while expanding hematoma threatens the airway') is the ONLY option that addresses airway/clinical risk and directly echoes exact words ('expanding hematoma', 'airway') from the findings and stem; options A and D omit clinical risk altogether. A student can select B without knowing any lingual vascular anatomy.",
+          "suggestion": "Either remove the airway-threat clause from B and the 'clinical risk' prompt from the stem so all four options test lingual vascular anatomy/ligation consequences symmetrically, or make every option a parallel two-part statement pairing vascular anatomy with an airway or hemostasis risk."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0138",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Current Findings ('Buccopharyngeal fascia remains intact posteriorly without retropharyngeal fluid extension') and the Explanation ('bordered posteriorly by the retropharyngeal buccopharyngeal boundary') misstate the position of the buccopharyngeal fascia relative to the parapharyngeal space. Per FSP-3 and FSP-4, the buccopharyngeal fascia forms the anterior boundary of the retropharyngeal space and the medial pharyngeal wall of the parapharyngeal space, whereas the parapharyngeal space is bordered posteriorly by the prevertebral fascia/paravertebral muscles and communicates posteromedially with the retropharyngeal space.",
+          "suggestion": "Revise Current Findings to state 'No fluid extension posteromedially into the retropharyngeal space' and revise the Explanation to state that the parapharyngeal space is bordered medially by the buccopharyngeal fascia/pharyngeal constrictors, posteriorly by the cervical vertebrae and paravertebral muscles, and communicates posteromedially with the retropharyngeal space."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Because both Current Findings and the stem explicitly name the 'poststyloid compartment of the parapharyngeal space,' the item tests pure anatomical recall without requiring vignette interpretation, making cognitive level 1 more accurate than 2.",
+          "suggestion": "Change cognitive level from 2 to 1, or rewrite the stem to test compartment identification from clinical/imaging features rather than repeating 'poststyloid compartment' in the stem."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Current Findings ('Buccopharyngeal fascia remains intact posteriorly without retropharyngeal fluid extension') and the Explanation ('bordered posteriorly by the retropharyngeal buccopharyngeal boundary') misstate the orientation of the buccopharyngeal fascia. Per cited facts FSP-3 and FSP-4, the parapharyngeal space is bordered posteriorly by the prevertebral fascia/cervical spine and paravertebral muscles, while the buccopharyngeal fascia invests the pharyngeal constrictors medially (and forms the anterior border of the retropharyngeal space).",
+          "suggestion": "Revise Current Findings to 'Prevertebral fascia remains intact posteriorly without posteromedial extension into the retropharyngeal space' and update the Explanation to state that the parapharyngeal space is bordered posteriorly by the cervical spine/paravertebral muscles (prevertebral fascia) and communicates posteromedially with the retropharyngeal space."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Because the stem explicitly names 'the poststyloid compartment of the parapharyngeal space', students can answer by direct recall without reading the vignette, which aligns with cognitive level 1 rather than 2.",
+          "suggestion": "Either reword the stem to reference 'the involved deep-neck compartment identified on CT' or change cognitive level from 2 to 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0134",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The option set has a strong convergence cue and an unbalanced second clause: Option A is the only choice combining 'CN V3' with 'exits via foramen ovale' (allowing students who know only V3's foramen to eliminate B, C, and D without knowing the venous pathway), and the repeated phrases across options ('valveless', 'ophthalmic and pterygoid plexus veins', 'CN V3', 'exits via foramen ovale') uniquely intersect on A. In addition, both B and D have factually correct first clauses, leaving no distractor with a wrong venous pathway paired with the correct V3/foramen ovale explanation.",
+          "suggestion": "Restructure the four options as a clean 2x2 matrix pairing two venous pathways (one correct valveless ophthalmic/pterygoid plexus route, one incorrect valved/petrosal route) with two trigeminal explanations (V3 exiting foramen ovale vs. V2 exiting foramen ovale or V3 traversing the lateral cavernous sinus wall)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D refers to 'the lateral sinus wall,' which could be misread as the transverse/sigmoid dural venous sinus (historically called the lateral sinus) rather than the lateral wall of the cavernous sinus.",
+          "suggestion": "Specify 'lateral cavernous sinus wall' in Option D."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "In this two-part item, option C is the ONLY option whose second clause ('CN V3 exits via foramen ovale') is anatomically true; every distractor's second clause is unconditionally false even without reading the vignette (A: 'CN V3 travels inside the lateral sinus wall'; B: 'CN V2 exits via foramen ovale'; D: 'CN V3 exits via the superior orbital fissure'). A test-taker can pick C purely by spotting the single true trigeminal-foramen statement without diagnosing septic cavernous sinus thrombosis or knowing the valveless venous pathway.",
+          "suggestion": "Hold the true second clause ('CN V3 bypasses the sinus and exits via foramen ovale') constant in at least one distractor that has an incorrect venous mechanism (e.g., option D with 'valved' veins), and consider making option B's second clause anatomically true but irrelevant to V3 sparing (e.g., 'CN V2 exits via foramen rotundum') so students must evaluate both parts."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem phrase 'upward elevation' is slightly redundant because elevation already denotes upward movement.",
+          "suggestion": "Change 'upward elevation' to 'elevation' or 'superior displacement'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0136",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "All three distractors (A, C, and D) are false in both clauses, so knowing either the lateral buccinator rule or the medial drainage rule alone eliminates every distractor. In addition, Current Findings verbatim state 'beyond the muscle attachment' (directly eliminating C) and describe extraoral mid-cheek swelling without intraoral fluctuance (eliminating A), while Option B is the only choice containing the hedged qualifier 'typically.'",
+          "suggestion": "Restructure the options as a balanced 2x2 matrix where one distractor pairs the correct lateral buccinator route with an incorrect medial drainage rule and another pairs an incorrect lateral route with the correct medial rule; remove the phrase 'beyond the muscle attachment' from Findings and align qualifiers across options."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Options B and D use active voice ('sublingual abscesses typically drain intraorally'; 'submandibular abscesses drain intraorally'), which ambiguously suggests spontaneous sinus-tract drainage rather than surgical incision and drainage ('are drained intraorally/extraorally,' as supported by FSP-6 and the Explanation).",
+          "suggestion": "Use passive voice for surgical drainage in the options (e.g., 'are typically drained intraorally' / 'require extraoral transcervical drainage')."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Options A ('mylohyoid blocks') and C ('of buccinator') omit the definite article 'the,' and obtaining a CT scan for an afebrile, uncomplicated buccal space infection with no systemic or airway red flags is clinically atypical.",
+          "suggestion": "Add 'the' before 'mylohyoid' and 'buccinator,' and omit the CT finding from Current Findings (relying on clinical localization of extraoral cheek swelling and shallow buccal vestibule)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Current Findings explicitly states 'Diffuse extraoral swelling over the right mid-cheek... without localized intraoral mucosal fluctuance... CT reveals lateral cortical perforation beyond the muscle attachment', directly echoing option A's first clause ('Perforation beyond the buccinator attachment enters the buccal space'). Because every distractor (B, C, D) is already false in its first clause alone (B says 'on the vestibular side', C names the mylohyoid for lateral spread, D says 'stays confined to the vestibule'), test-takers can select A without knowing anything about the bolted-on second clause (medial floor-of-mouth space drainage), which is also clinically absent in this patient.",
+          "suggestion": "Make the item test a clean 2x2 matrix (e.g., pair a true first clause about buccinator/buccal space with a false medial drainage statement in one distractor, and vice versa) and avoid echoing 'beyond the muscle attachment' verbatim in Current Findings, or refocus the question solely on lateral cortical spread without tacking on an unrelated medial-space clause."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Options A ('sublingual abscesses typically drain intraorally') and C ('submandibular abscesses drain intraorally') ambiguously suggest spontaneous drainage rather than surgical incision and drainage, whereas cited fact FSP-6 refers to surgical management ('are drained intraorally' / 'extraorally and transcervically'). Additionally, 'beyond the buccinator attachment' is vague compared to 'inferior to the buccinator attachment' for a mandibular molar (tooth 30), and obtaining a CT for an afebrile, systemically stable mid-cheek swelling is somewhat contrived.",
+          "suggestion": "Use passive surgical phrasing ('are typically drained intraorally' / 'require extraoral drainage') and specify 'inferior to the buccinator attachment' for mandibular lateral cortical spread."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0129",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Option B ('Elongation of collateral ligaments and posterior-band thinning permitting anterior disc recapture') misstates the causal biomechanics and reads as if the disc is recaptured anteriorly. Per JNT-6 and the item's own Explanation, elongation of the discal collateral ligaments (and inferior retrodiscal lamina) plus posterior-band thinning permit anterior disc displacement at closure, after which the disc reduces/recaptures onto the condyle during opening.",
+          "suggestion": "Revise Option B to 'Elongation of collateral ligaments and posterior-band thinning permitting anterior disc displacement with reduction on opening' (or 'permitting anterior disc displacement that recaptures on opening')."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option C uses 'permanently anterior displaced disc' instead of the adverb 'anteriorly.'",
+          "suggestion": "Change 'permanently anterior displaced disc' to 'permanently anteriorly displaced disc'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0135",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Current Findings give an unusually specific measurement ('extending 9 mm medially from the lateral margin') that is referenced exclusively by Option B ('Extension past 5 mm medially'), creating a strong lexical and numerical cue. Distractors C ('strictly ipsilateral') and D ('drain only the tip,' further cued by Findings noting the tip is uninvolved) also rely on absolute words absent from the key.",
+          "suggestion": "Have at least one distractor (such as C) also address the medial extension (e.g., 'Extension past 5 mm medially remains ipsilateral because the fibrous lingual septum blocks cross-midline lymphatics') or describe the lesion's medial reach in Findings without verbatim echoing 'medially,' and remove the absolute word 'only' from Option D."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0133",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks 'Based on preoperative CTA and pooled meta-analysis data, which statement accurately describes the most common course...', conflating this patient's individual preoperative CTA (whose findings report no arterial course and cannot establish population prevalence) with published CTA cohort studies from VAS-2. Furthermore, routine orthognathic surgery in a healthy adult does not normally involve preoperative CTA, making the test modality feel artificial.",
+          "suggestion": "Remove 'Based on preoperative CTA and pooled meta-analysis data' from the stem (ask simply 'Which statement accurately describes the most common course of the maxillary artery from the infratemporal fossa into the pterygopalatine fossa?') and replace preoperative CTA in the patient box with standard preoperative surgical planning or CBCT."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The patient box does not need to be interpreted to answer this general population-anatomy question, so cognitive level 1 is more accurate than 2.",
+          "suggestion": "Change cognitive level from 2 to 1 (or incorporate a specific imaging finding in the patient box that must be interpreted)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks 'Based on preoperative CTA and pooled meta-analysis data, which statement accurately describes the most common course of the maxillary artery...', which conflates this patient's own preoperative CTA (Current Findings states only that 'CTA visualizes both maxillary arteries' without reporting whether they course laterally or medially) with the published CTA imaging cohort (64.2%) cited in VAS-2, and awkwardly leaks meta-analysis fact-card framing into a clinical vignette.",
+          "suggestion": "Remove 'Based on preoperative CTA and pooled meta-analysis data' from the stem and frame it clinically (e.g., 'Before reviewing the patient's CTA slices, which course of the maxillary artery from the infratemporal fossa into the pterygopalatine fossa is most commonly expected?')."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Because no patient-specific clinical or imaging finding is needed to answer the question, it tests pure anatomic recall rather than clinical application.",
+          "suggestion": "Adjust cognitive level from 2 to 1 (or incorporate a patient-specific CTA/surgical risk finding that must be interpreted)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0137",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Current Findings verbatim state 'bilateral submandibular' (immediately eliminating C and D), 'Floor of the mouth is woody and raised' (eliminating A's buccal spaces), and 'displacing the tongue superiorly and posteriorly,' while the stem refers to 'emergent airway management'—all directly echoed exclusively in Option B ('posterior tongue displacement obstructing the airway'). Moreover, all three distractors are false on both halves, allowing a student to select B purely by word matching without knowing Ludwig's angina.",
+          "suggestion": "Remove the explicit mechanism ('displacing the tongue superiorly and posteriorly') from Current Findings (describe observable exam signs such as an elevated, woody oral floor and inability to visualize the posterior oropharynx), and build a balanced 2x2 option set so distractors share plausible partial elements and airway terminology."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem opening 'Before deferring outpatient extraction for emergent airway management' awkwardly implies performing an intermediate action before deferring care.",
+          "suggestion": "Rephrase to 'When deferring outpatient extraction for emergent airway management, which combination...'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Current Findings explicitly states 'displacing the tongue superiorly and posteriorly' and the stem specifies 'emergent airway management', which is echoed ONLY in option A ('posterior tongue displacement obstructing the airway'). Meanwhile, every distractor is directly contradicted by the physical exam findings (B cites buccal space and masseteric edema; C says unilateral; D cites buccal and infraorbital spaces) and none mentions tongue displacement or airway obstruction. A student can pick A by surface text-matching without knowing the five spaces of Ludwig's angina.",
+          "suggestion": "Remove the explicit 'displacing the tongue superiorly and posteriorly' giveaway from Current Findings (or make all four options share the posterior-tongue airway mechanism while varying the fascial spaces, e.g., substituting parapharyngeal, retropharyngeal, or unilateral spaces) so the student must know the exact spaces defining Ludwig's angina."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem opening 'Before deferring outpatient extraction for emergent airway management' awkwardly implies delaying emergent referral to consider anatomy.",
+          "suggestion": "Reword to 'After immediately deferring outpatient extraction and activating emergent transfer for airway management, which combination of fascial spaces and anatomic mechanism best accounts for this presentation?'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tag 'phase clear' fits medical clearance less well than 'dx' for an anatomic localization question, and difficulty 3 / cognitive level 3 are overstated while the giveaway remains.",
+          "suggestion": "Change phase to 'dx' (or adjust the stem to test the clearance/referral decision directly) and ensure difficulty/cognitive level match the revised stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Current Findings state 'Left lateral excursion demonstrates symmetric right nonworking-side mediotrusion,' which is slightly imprecise because symmetry requires comparing both right and left excursions.",
+          "suggestion": "Change 'symmetric right nonworking-side mediotrusion' to 'smooth right nonworking-side mediotrusion' (or describe bilateral lateral excursions as symmetric)."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Because the stem directly names 'anterior condylar translation' and 'excessive protrusion,' it can be answered from recall without interpreting the patient box, making cognitive level 1 more accurate than 2.",
+          "suggestion": "Change cognitive level from 2 to 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0142",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option D writes '22q11.2 deletion' while Option A writes '22q11.2 deletion syndrome', and the chief complaint phrase 'since birth four weeks ago' is slightly redundant for a 4-week-old.",
+          "suggestion": "Standardize Option D to '22q11.2 deletion syndrome' and trim the chief complaint to 'Formula leaks through her nose during every feeding since birth.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option D ends with 'in 22q11.2 deletion' whereas Option C ends with 'in 22q11.2 deletion syndrome'.",
+          "suggestion": "Add 'syndrome' to the end of Option D for parallelism with Options A, B, and C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0148",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint ('Her new front teeth look crowded and we wanted an orthodontic checkup for the past six months') has awkward tense/duration syntax, and the Why D line uses 'OEE' and 'IEE' without spelling them out.",
+          "suggestion": "Revise the chief complaint to 'Her new front teeth have looked crowded for the past six months, and we wanted an orthodontic checkup,' and spell out outer and inner enamel epithelium on first mention in Why D."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0140",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Option A ('Lesser petrosal fibers from CN IX synapsing in the otic ganglion via the auriculotemporal nerve') reverses the anatomical sequence by implying lesser petrosal fibers travel via the auriculotemporal nerve to synapse in the otic ganglion; in reality, preganglionic lesser petrosal fibers synapse directly in the otic ganglion, and postganglionic fibers then travel via the auriculotemporal nerve (CN V3) to the parotid gland.",
+          "suggestion": "Reword Option A to 'CN IX lesser petrosal fibers synapsing in the otic ganglion with postganglionic relay via the auriculotemporal nerve' (and verify parallel phrasing with Option D)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem explicitly asks for an 'autonomic pathway', whereas Option B labels itself 'somatic motor branches', allowing test-wise students to eliminate Option B on terminology alone without knowing parotid innervation (and facial muscles are branchial motor/SVE rather than general somatic motor).",
+          "suggestion": "Replace Option B with a plausible autonomic distractor (e.g., greater petrosal fibers from CN VII synapsing in the pterygopalatine ganglion and continuing via CN V2), or remove 'autonomic' from the stem ('from which neural pathway') and refer to branchial motor CN VII fibers."
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Option C ('Lesser petrosal fibers from CN IX synapsing in the otic ganglion via the auriculotemporal nerve') garbles the anatomic pathway sequence: preganglionic lesser petrosal fibers do not travel via the auriculotemporal nerve to synapse in the otic ganglion; rather, lesser petrosal fibers synapse in the otic ganglion and postganglionic fibers then travel via the auriculotemporal nerve (CN V3) to the parotid gland.",
+          "suggestion": "Rewrite Option C to state the sequence accurately, e.g., 'CN IX lesser petrosal fibers synapsing in the otic ganglion, with postganglionic branches in the auriculotemporal nerve'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem specifically asks for 'which autonomic pathway', while Option B explicitly labels itself 'Intraparotid CN VII somatic motor branches regenerating into preauricular facial muscles', allowing immediate elimination of B on terminology alone.",
+          "suggestion": "Broaden the stem from 'which autonomic pathway' to 'which nerve pathway' (or 'which neural pathway') and replace Option B with a plausible autonomic or non-self-eliminating parotid/trigeminal distractor."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option B and its 'Why each option' line refer to CN VII fibers to muscles of facial expression as 'somatic motor', whereas facial expression muscles derive from the second pharyngeal arch and are innervated by branchiomotor (special visceral efferent) fibers rather than general somatic motor fibers.",
+          "suggestion": "Use 'branchiomotor' or 'facial motor' instead of 'somatic motor' in Option B and its rationale."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0146",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option D ('Thyroglossal duct tract; resecting the cyst, remnant tract, and central body of the hyoid bone') stands out as the lone non-branchial-cleft option against three branchial cleft options (A, B, C), echoes 'hyoid bone' and 'thyro-'/'thyroid' from Current Findings, and is paired with a finding that explicitly negates the chief distractor ('No lateral neck masses along the anterior border of the sternocleidomastoid'). Because no distractor pairs 'Thyroglossal duct tract' with an inadequate surgical step, the second half of the stem ('and what surgical step minimizes recurrence?') is never independently tested.",
+          "suggestion": "Restructure options into a 2x2 matrix (e.g., two thyroglossal duct options—Sistrunk central hyoid resection vs. simple cyst enucleation sparing the hyoid—and two second branchial cleft or dermoid cyst options) and remove the explicit negation of the anterior SCM border from Current Findings."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint ('swelled slightly during a cold over the past four months') slightly conflicts with History ('Mild viral upper respiratory infection 2 weeks ago'), making it sound as if the cold lasted four months.",
+          "suggestion": "Reword the chief complaint to 'He has had a painless lump in the front of his neck for four months, and it swelled slightly during a recent cold.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Multiple converging giveaways allow selection of Option D without knowing the embryology or surgical management: (1) Options A, B, and C are all branchial cleft anomalies (first, second, third), making Option D the lone non-branchial option; (2) because no distractor pairs 'Thyroglossal duct tract' with an inadequate surgical step, the second half of the stem ('and what surgical step minimizes recurrence?') is completely untested; and (3) Current Findings explicitly mentions 'hyoid bone', 'normal orthotopic cervical thyroid gland', and 'No lateral neck masses', directly echoing 'Thyroglossal' and 'hyoid bone' exclusively in Option D (while the stem phrase 'Incomplete involution' also specifically cues a duct tract).",
+          "suggestion": "Convert the options into a balanced 2x2 or include at least one distractor pairing 'Thyroglossal duct tract' with an inadequate surgical step (e.g., simple cyst enucleation preserving the hyoid bone) and another midline neck entity (e.g., midline dermoid cyst), while keeping only one branchial cleft distractor; also rephrase 'Incomplete involution' to 'Persistence of which embryonic structure' if branchial anomalies remain."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is tagged 'phase dx' even though half of the stem tests definitive surgical management ('what surgical step minimizes recurrence?').",
+          "suggestion": "Consider whether 'phase plan' better reflects the management component once the surgical-step half is actively tested by a paired distractor."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0139",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Multiple test-wise cues converge on Option A: A is the only option using hedged, quantitative wording ('Roughly 20%', 'most', 'over 2 mm'), while B and C use absolute dismissal terms ('exclude', 'consistently', 'rules out'). In addition, B and D are clinically weak distractors because both divert the workup to the parotid gland/Stensen's duct despite unmistakable physical exam localization to the right submandibular gland and sublingual caruncle, leaving A as the only option that evaluates the symptomatic gland.",
+          "suggestion": "Keep all four distractors focused on the right submandibular gland/floor of mouth (e.g., ordering a serum calcium/PTH workup, repeating plain radiographs, assuming a negative occlusal view excludes a stone without absolute phrasing, or performing incisional gland biopsy) and balance specificity and hedging across all options."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "In Option A, the causal connector 'so' ('Roughly 20%... are radiolucent..., so ultrasound can detect most calculi over 2 mm') is slightly imprecise because ultrasound sensitivity is not caused by plain-film radiolucency; also, pre-existing serum calcium and phosphate labs for a 3-week submandibular swelling feel contrived solely to set up Option B.",
+          "suggestion": "Reword Option A to 'Roughly 20% of submandibular stones are radiolucent on plain radiographs, so ultrasonography is indicated next and detects most calculi over 2 mm,' and move the systemic calcium clue to history alone (e.g., recent routine physical labs normal)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A test-wise student can select Option B without knowing the radiolucency rate of submandibular stones or ultrasound sensitivity: Current Findings explicitly identifies enlargement of the 'right submandibular gland' and diminished flow from the 'right sublingual caruncle', yet both Options C and D direct the clinician to investigate the parotid gland / Stensen's duct, while Option A uses absolute dismissive wording ('consistently radiopaque ... rules out'). Option B is the sole hedged ('Roughly 20% ... most'), constructive option focused on the submandibular gland.",
+          "suggestion": "Replace Options C and D with plausible submandibular-focused distractors (for example, recommending immediate transoral surgical exploration without further imaging, or claiming a negative occlusal radiograph indicates a neoplasm/sialadenosis rather than sialolithiasis, or misstating the imaging sensitivity/radiolucency profile of submandibular stones) and soften the absolute phrasing in Option A."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option D ('Normal serum calcium levels exclude salivary stone formation, so a parotid duct obstruction should be investigated instead') contains an internal non-sequitur—excluding salivary stones would not justify investigating a parotid duct obstruction, and nothing in the findings implicates the parotid duct.",
+          "suggestion": "If keeping a distractor testing the calcium misconception, pair 'Normal serum calcium levels exclude salivary stone formation' with a logical non-stone submandibular conclusion (e.g., pursuing a submandibular salivary gland neoplasm workup instead of ductal imaging)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0145",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks for 'which embryonic structures and genetic locus', but Option D ('Second pharyngeal pouch with mechanical tongue obstruction of palatal fusion') names a mechanical sequence rather than a genetic locus, allowing test-wise elimination of Option D without content knowledge. In addition, because 22q11.2 microdeletion appears only in C, knowing either the genetic locus or the pouch derivatives alone uniquely selects C.",
+          "suggestion": "Replace Option D with a genetic-locus option (for example, 'Second pharyngeal pouch with a 22q11.2 microdeletion' to test pouch localization independently of recognizing 22q11.2), or revise the stem to ask for 'embryonic structures and underlying cause'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'No history of hearing impairment or lower lip pits' places an objective physical exam finding (lower lip pits) under History rather than Current Findings.",
+          "suggestion": "Move 'No lower lip pits' to Current Findings and keep 'No history of hearing impairment' in History."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem explicitly asks for 'which embryonic structures and genetic locus', yet Option A ('Second pharyngeal pouch with mechanical tongue obstruction of palatal fusion') names no genetic locus at all, whereas Options B (TCOF1), C (IRF6), and D (22q11.2) all name specific genetic loci—creating a stem-option mismatch that lets students eliminate A on structure alone.",
+          "suggestion": "Either change 'and genetic locus' in the stem to 'and underlying mechanism' (or 'genetic or developmental cause'), or revise Option A to include a parallel genetic locus."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In Option D, developmental disruption of the third and fourth pharyngeal pouches specifically accounts for the thymic hypoplasia and neonatal hypocalcemia (parathyroid glands), whereas the submucous cleft palate and velopharyngeal insufficiency arise from broader 22q11.2-related pharyngeal arch/palatal shelf disruption rather than the third and fourth pouches alone.",
+          "suggestion": "Tighten the stem slightly (e.g., 'Disruption of which pharyngeal pouches and genetic locus best accounts for the endocrine/immune features of this patient's syndrome?') or clarify in the explanation that the 22q11.2 microdeletion causes the full syndrome while third- and fourth-pouch maldevelopment specifically explains the thymic and parathyroid findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0143",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint ('several permanent teeth are missing on his radiograph over the past year') reads awkwardly for a parent's words, and the history bullet 'Diagnosed in infancy with a craniofacial anomaly involving impaired cranial neural crest cell survival' sounds like textbook phrasing rather than clinical chart history.",
+          "suggestion": "Reword the chief complaint to 'His lower jaw looks small, and his previous dentist told us several permanent teeth are missing,' and phrase the history clinically (e.g., 'Diagnosed in infancy with Treacher Collins syndrome' or 'Congenital zygomatic and mandibular hypoplasia')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0147",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option C ('Outward dentinal fluid flow from cold activated TRPV1 heat receptors on deep C fibers...') labels TRPV1 as 'heat receptors' directly after 'from cold', creating an internal verbal contradiction that gives away why Option C is false without testing whether the student knows TRPV1 responds to noxious heat (>43°C), acidosis, or capsaicin.",
+          "suggestion": "Remove the word 'heat' from Option C so it reads 'Outward dentinal fluid flow from cold activated TRPV1 channels on deep C fibers without reaching the EPT excitation threshold.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Current Findings states 'Entering the pulp chamber without anesthesia provokes intense pain upon initial file insertion' in a patient presenting with active 'spontaneous, dull aching pain' for ten days. Beginning endodontic access and instrumentation without local anesthesia in a patient with active spontaneous pulpal pain is clinically inconsistent and models unsafe endodontic care, since spontaneous dull aching pain itself indicates viable C-fiber inflammation.",
+          "suggestion": "Adjust the presentation so active spontaneous pain has subsided (e.g., prior lingering thermal pain that resolved, now asymptomatic or mild percussion tenderness, prompting access without anesthesia on presumed complete necrosis after negative cold, CO2, and EPT tests) and note that local anesthesia is then administered."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option A ('Outward dentinal fluid flow from cold activated TRPV1 heat receptors on deep C fibers without reaching the EPT excitation threshold') contradicts the Current Findings, which state that tooth 30 had no response to cold refrigerant or CO2 snow; claiming cold activated C fibers cannot explain a negative cold sensibility test.",
+          "suggestion": "Rewrite Option A so it plausibly attempts to explain both negative cold and EPT responses (e.g., claiming inward fluid flow or elevated deep C-fiber threshold prevented cold and electrical activation while remaining responsive to direct mechanical contact)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option A contains an overt internal contradiction ('from cold activated TRPV1 heat receptors'), immediately flagging it as incorrect to test-wise students without requiring knowledge of pulpal neurobiology.",
+          "suggestion": "Remove the self-contradictory pairing of 'cold' with 'heat receptors' when revising Option A."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Current Findings states 'Entering the pulp chamber without anesthesia provokes intense pain upon initial file insertion', which may read as normalizing unanesthetized pulp entry in a tooth with 10 days of spontaneous dull aching pain.",
+          "suggestion": "Frame the finding as 'During emergency access initiated without local anesthesia on the assumption of pulp necrosis, initial file insertion provokes intense pain' (or note that pain occurs despite negative sensibility tests when local anesthesia is omitted)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Current Findings bullet 'Intact oral floor mucosa superior to the mylohyoid muscle' inserts an anatomic landmark that is unnatural in a routine clinical exam description, and Options C and D ('...fibers...') are slightly less parallel to the stem's 'which autonomic signal' than Options A and B.",
+          "suggestion": "Simplify the exam finding to 'Intact floor-of-mouth mucosa without masses or ulceration,' and change 'autonomic signal' in the stem to 'autonomic signaling pathway' for tighter parallelism across all four options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged as cognitive level 2, but the stem explicitly names 'largest proportion of the ligament and primarily resists the vertical intrusive forces,' making the question pure recall (cognitive level 1) answerable without using the patient box.",
+          "suggestion": "Either downgrade the tag to cognitive level 1 or remove 'vertical intrusive forces' from the stem so the student must infer the force direction from the heavy centric occlusal mark and biting-straight-down complaint."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0158",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "Option D ('is a primary mandibular incisor in at least 90% of cases') and the memory cue ('>=90% are true primary mandibular incisors') conflate two different statistics from ERP-7/TDV-11: the cited source states that >=90% of natal/neonatal teeth are normal primary teeth rather than supernumerary teeth, and that they are most commonly mandibular incisors (classically ~85%, not >=90%). The explanation and Why-D keep these facts distinct, so Option D and the memory cue slightly misstate the cited rate.",
+          "suggestion": "Reword Option D to 'It is a natal tooth and represents a normal primary tooth rather than a supernumerary tooth in at least 90% of cases' and revise the memory cue to '>=90% are normal primary teeth (most commonly mandibular incisors), NOT supernumerary teeth.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C (hereditary dentinogenesis imperfecta causing premature pulp obliteration) is an off-topic filler distractor with no clinical anchor in a 12-day-old with an isolated, normal-appearing natal incisor.",
+          "suggestion": "Replace Option C with a plausible pediatric management distractor, such as routine extraction of every natal tooth regardless of mobility to prevent aspiration or Riga-Fede ulceration."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option B ('It is a natal tooth and is a primary mandibular incisor in at least 90% of cases') slightly conflates the cited >=90% rate of true primary teeth (vs. supernumerary teeth) with anatomic site prevalence (~85% mandibular incisors); while clinically true given that the erupted tooth is already observed in the anterior mandible, the phrasing could mislead students into thinking >=90% of all natal teeth are primary mandibular incisors.",
+          "suggestion": "Reword Option B to 'It is a natal tooth and represents a normal primary tooth rather than a supernumerary tooth in at least 90% of cases'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D ('It reflects hereditary dentinogenesis imperfecta causing premature pulp obliteration') is clinically unrelated to natal tooth eruption and easily eliminated compared with a realistic counseling misconception.",
+          "suggestion": "Consider replacing Option D with a plausible natal-tooth management misconception (such as recommending routine extraction despite minimal mobility to prevent sublingual ulceration)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem and explanation describe the location as 'cervical and middle two-thirds' / 'coronal and middle two-thirds,' which is slightly redundant wording for two of the three root thirds.",
+          "suggestion": "Tighten to 'cervical two-thirds' or 'cervical and middle thirds' in the stem, explanation, and Why-A."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why-C states that acellular afibrillar cementum lacks 'both cementoblasts and collagen fibers,' mirroring an imprecise phrase in the cited review; histologically it lacks entrapped cells (cementocytes) and collagen fibers, even though cementoblasts deposit it along the surface.",
+          "suggestion": "Revise Why-C to 'lacking both entrapped cells (cementocytes) and collagen fibers.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0150",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks for 'a structural or biological feature,' and keyed Option D is the only option that echoes 'biological' ('biological regeneration') and the only option describing an ongoing cellular process rather than a static histological structure (Options A, B, and C). A test-wise student can spot the added 'or biological' qualifier pointing directly to D.",
+          "suggestion": "Rewrite the stem neutrally (e.g., 'Each of the following characterizes mature human enamel EXCEPT one. Which is the EXCEPTION?') and rephrase Option D without echoing a stem keyword (e.g., 'Ongoing cellular turnover and remodeling after tooth eruption')."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged as cognitive level 2, but the stem is pure basic-science recall (cognitive level 1) that does not require any information from the patient vignette.",
+          "suggestion": "Change the tag to cognitive level 1, or tie the stem directly to why the patient's childhood fluorosis defects persist permanently and why acid conditioning behaves differently on intact surface enamel."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0156",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option C ('Mesiobuccal to the primary mesial orifice') refers to a singular 'primary mesial orifice,' which is anatomically awkward for a mandibular first molar that normally has two mesial orifices (mesiobuccal and mesiolingual, as referenced in Option D).",
+          "suggestion": "Reword Option C to 'Mesiobuccal to the mesiobuccal canal orifice' or 'At the mesiobuccal corner of the pulp chamber floor.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option C refers to 'the primary mesial orifice' (singular), whereas permanent mandibular first molars normally have two mesial canals (mesiobuccal and mesiolingual), as Option A itself states; also 'Pre-operative' in Current Findings is typically unhyphenated ('Preoperative') in American medical style.",
+          "suggestion": "Change Option C to 'Buccal to the mesiobuccal canal orifice' (or 'Mesiobuccal to the primary mesial root') and change 'Pre-operative' to 'Preoperative'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0149",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The patient box has a clinical and chronological contradiction: the patient has had no routine dental visits for 3 years and presents with an untreated deep amalgam restoration, no prior root canal therapy, and an active buccal sinus tract on tooth 19, yet Current Findings simultaneously reports 'Histopathologic review after apical surgery shows an inflammatory cyst.' Apical surgery would not precede nonsurgical endodontic therapy on an untreated tooth, nor would post-surgical histopathology appear alongside an initial diagnostic exam.",
+          "suggestion": "Either add prior root canal therapy on tooth 19 to History with a persistent radiolucency subsequently managed by apical surgery (removing active initial pulp-testing findings), or keep the untreated presentation and frame the cyst histopathology hypothetically in the stem without implying premature apical surgery."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0155",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged as cognitive level 2, but the stem is pure anatomical recall (cognitive level 1) that requires no information from the patient vignette (the patient's symptomatic denture rub is in the buccal vestibule, which is not among the options).",
+          "suggestion": "Downgrade the tag to cognitive level 1, or connect the stem to the clinical denture exam (e.g., comparing the mucosa at the symptomatic buccal vestibule with other denture-bearing sites)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0153",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks 'Compared with the peri-implant mucosa at site 30, which molecular arrangement specifically mediates healthy junctional epithelial attachment directly to enamel on tooth 29?' That comparative framing points toward the spatial contrast between natural JE and peri-implant JE (hemidesmosomes spanning apically to coronally vs. sparser apical-only hemidesmosomes), whereas keyed Option C describes the internal vs. external basal lamina molecular distinction (laminin-332 without type IV collagen, linked by Type I hemidesmosomes)—a mechanism peri-implant epithelium also shares apically—without mentioning apical-to-coronal distribution.",
+          "suggestion": "Either remove 'Compared with the peri-implant mucosa at site 30,' so the stem directly tests the internal basal lamina composition on tooth 29, or add 'spanning apically to coronally' to Option C so it directly answers the comparison with site 30."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A includes the absolute modifier 'strictly' ('restricted strictly to the apical third'), which is an avoidable test-wiseness cue present only in a distractor.",
+          "suggestion": "Remove 'strictly' from Option A (e.g., 'Sparse hemidesmosomes concentrated chiefly in the apical region of the tooth surface')."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged as cognitive level 2, though recalling the molecular components of healthy natural junctional epithelium internal basal lamina is largely recall (cognitive level 1).",
+          "suggestion": "Consider changing to cognitive level 1 unless the stem is revised to require comparing the clinical peri-implant mucositis site directly with the healthy tooth."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem opens with 'Compared with the peri-implant mucosa at site 30, which molecular arrangement specifically mediates healthy junctional epithelial attachment directly to enamel on tooth 29?', yet Option D ('Laminin-332 enrichment without type IV collagen, linked by Type I hemidesmosomes') contrasts primarily with the external basal lamina (Option B) rather than stating the apical-to-coronal distribution that distinguishes natural-tooth JE from peri-implant JE (since peri-implant JE also forms laminin-332 and hemidesmosomes apically).",
+          "suggestion": "Either drop 'Compared with the peri-implant mucosa at site 30,' from the stem or add 'spanning apically to coronally' to Option D so the comparison in the stem directly mirrors the keyed option."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anat-0157",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The patient box presents an unmistakably healthy, normally developing child (full-term uncomplicated delivery, normal weight/height percentiles, no medical conditions, bilateral emergence through healthy mucosa) and Current Findings literally narrates the exact sequence of keyed Option B in order: (1) central and lateral incisors fully erupted, (2) primary first molars emerging, (3) primary canines and second molars not yet emerged. With no hint of pathology, a test-wise student who does not know A-B-D-C-E can map the findings directly onto Option B.",
+          "suggestion": "Rewrite the stem and options to test parent counseling and clinical decision-making (e.g., reassuring the parent that this sequence is normal vs. ordering radiographs, monitoring for delayed canine eruption, or referring) instead of asking for the sequence already enumerated in the findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0151",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The third bullet of Current Findings ('Rapidly advancing deep caries destroys the underlying original odontoblasts, prompting deposition of a localized protective mineralized barrier beneath the lesion') lets a student answer correctly without knowing dentin histology: Option B ('formed by surviving original odontoblasts') is directly contradicted by 'destroys the underlying original odontoblasts,' Option A ('Uniform physiological deposition narrowing the entire chamber') contradicts 'deep caries' and 'localized,' and Option C ('anchoring a restoration') contradicts the absence of a restoration, forcing Option D ('newly differentiated pulpal cells' + echoed 'mineralized') by pure reading comprehension.",
+          "suggestion": "Remove the histological giveaway from Current Findings, ask in the stem what differentiates reparative from reactionary tertiary dentin (or ask which cell/tubule combination forms beneath deep caries without telling the student in the vignette that original odontoblasts died), and make all distractors logically compatible with the vignette."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Current Findings includes an unobservable microscopic event ('destroys the underlying original odontoblasts, prompting deposition of a localized protective mineralized barrier') as a clinical examination finding on a vital, unrestored tooth.",
+          "suggestion": "Restrict Current Findings to observable clinical and radiographic findings (deep occlusal caries approaching the mesiobuccal pulp horn, brief cold sensitivity, normal periapex) and move any histological framing into the stem."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option C ('Resin-infiltrated demineralized type I collagen anchoring a restoration') describes a resin-dentin hybrid layer, which is clinically implausible for an unrestored carious lesion on tooth 3.",
+          "suggestion": "Replace Option C with an endogenous dentin-histology distractor, such as intratubular mineral occlusion forming sclerotic dentin or unmineralized collagenous predentin lining the pulp."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0160",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "All four options embed their own mechanism or location directly in the answer text (A: 'from partial twinning of a single tooth germ'; B: 'caused by mechanical space constriction'; C: 'emerging between the maxillary central incisors'; D: 'from partial merging of two adjacent tooth germs'). Because Current Findings state a wide bifid crown, six teeth instead of seven in the right quadrant, and 'no separate right lateral incisor', a student who does not know what fusion, gemination, dilaceration, or mesiodens mean can select D purely from reading comprehension ('partial merging of two adjacent tooth germs').",
+          "suggestion": "Strip the mechanistic and locational definitions from all four options so students must recall what each anomaly represents (e.g., A. Gemination, B. Concrescence, C. Mesiodens, D. Fusion)."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Even after removing the embedded definitions, option B ('Root dilaceration') is a weak distractor because 'Root' in the term signals an unrelated root-curvature anomaly rather than a wide or joined crown.",
+          "suggestion": "Replace option B with a more plausible crown or joined-tooth anomaly such as Concrescence (cemental union of adjacent teeth, frequently confused with fusion) or Macrodontia."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0159",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The patient box leaks two cues that steer test-wise students toward C and away from D: (1) tooth 20 (option C, mandibular left second premolar) is the sole symptomatic tooth requiring endodontic access while the third Current Findings bullet explicitly links the question to endodontic access planning and the options include patient-specific left/right laterality; and (2) the second Current Findings bullet states 'overlapping roots on tooth 5' (option D, maxillary right first premolar), helping eliminate D from the radiograph rather than anatomical knowledge.",
+          "suggestion": "Remove the radiographic cue ('overlapping roots on tooth 5') and decouple the keyed answer from the sole symptomatic tooth—either make a different premolar symptomatic without leaking root multiplicity, or refocus the stem on the canal anatomy most likely to be encountered in the symptomatic tooth itself."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The third bullet under Current Findings ('Endodontic access planning requires estimating the likelihood of a second canal across permanent premolars') is author meta-commentary rather than a clinical or radiographic finding, awkwardly attaching a standalone general-anatomy recall stem ('Among the four permanent premolar types...') to a pseudo-vignette whose patient history (GERD/omeprazole, lingering cold sensitivity on tooth 20) is unnecessary to answer the question. In addition, the stem asks about 'the four permanent premolar types' (generic categories) whereas options A–D name patient-specific unilateral teeth ('Maxillary right...', 'Mandibular left...').",
+          "suggestion": "Delete the meta-commentary bullet from Current Findings, revise the stem and vignette so clinical findings are genuinely required for the decision, and align the stem and options to refer consistently either to generic premolar types or to the patient's specific teeth."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is tagged 'cognitive level 2', but as written the stem is a pure factual recall question ('cognitive level 1') that can be answered without reading any part of the patient box.",
+          "suggestion": "Either revise the item so students must apply canal-prevalence knowledge to the patient's clinical presentation (supporting cognitive level 2) or change the tag to cognitive level 1."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue labels mandibular premolar values ('Mand PM1 (~22%) > Mand PM2 (~10%, ~90% single canal)') as 'Two-canal odds', whereas cited fact MRP-3 reports single-canal prevalence (78.3% and 90.3%), so the complements (~21.7% and ~9.7%) represent multi-canal (>=2 canals, including three-canal and C-shaped variants) prevalence rather than strictly two-canal odds.",
+          "suggestion": "Reword the memory cue to refer to multi-canal (>=2 canals) prevalence rather than 'Two-canal odds' (e.g., 'Multi-canal (>=2 canals) prevalence across premolars: Max PM1 (~87%) > Max PM2 (~48%) > Mand PM1 (~22%) > Mand PM2 (~10%, ~90% single canal)')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

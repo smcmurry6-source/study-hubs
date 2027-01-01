@@ -1,0 +1,24 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The phase dx tag is a loose fit. The task is to predict an experimental result from bone physiology, and the girl's findings do not affect the answer.",
+        "suggestion": "Use a foundational science phase if available, or ask about the mechanism of this patient's fracture susceptibility to strengthen the diagnostic link."
+      }
+    ]
+  }
+]

@@ -1,0 +1,140 @@
+[
+ {
+  "id": "DSN-14",
+  "verdict": "fix",
+  "problem": "Three parts of the claim are not in any quote: Phase 4's 'several thousand' participants, Phase 3 called 'pivotal', and Phase 4's purpose. FDA's page gives Phase 4's purpose as 'Safety and efficacy', not only safety monitoring, so data.phase4.purpose ('post-approval safety') under-states it. The same page also says 'In most cases, 20 to 80 healthy volunteers' take part in Phase 1, which conflicts with its 20-100 box; conditions should say so.",
+  "fix": "Add cites (fda-clinical-research): 'Study Participants: Several thousand volunteers who have the disease/condition' and 'Purpose: Safety and efficacy' (Phase 4), and 'Sometimes known as pivotal studies, these studies involve 300 to 3,000 participants.' (Phase 3). Claim's Phase 4: 'after FDA approval, several thousand people with the condition, safety and efficacy (post-market safety monitoring)'; data.phase4.purpose 'safety and efficacy, post-approval'. Conditions: add 'FDA's text also says Phase 1 is 20 to 80 volunteers in most cases; key Phase 1 only as tens of people, not the exact 100.'"
+ },
+ {
+  "id": "OEP-1",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "OEP-2",
+  "verdict": "pass",
+  "problem": "All numbers are quoted; the 'decayed, filled or missing' definition is the adjacent Table 6 sentence (could be added as a cite, optional).",
+  "fix": ""
+ },
+ {
+  "id": "OEP-3",
+  "verdict": "fix",
+  "problem": "The poverty comparison (13.2% high+middle combined vs 8.2% low) is in the claim but in no quote.",
+  "fix": "Add cite (cdc-ohsr-2024, Selected Findings: permanent teeth): 'The prevalence was higher in the high poverty and middle poverty groups combined (13.2%) than in the low poverty group (8.2%).'"
+ },
+ {
+  "id": "OEP-4",
+  "verdict": "fix",
+  "problem": "The mean 6.0 filled and 2.0 missing teeth are in the claim, but the quote stops at '0.7 decayed teeth (DT)'. Also the source's education finding includes high school graduates (30.2%), not only those with less than high school; the claim's wording is not wrong but omits it.",
+  "fix": "Lengthen the last quote to: 'had, on average, 0.7 decayed teeth (DT), 6.0 ﬁlled teeth (FT), and 2.0 missing teeth due to disease (MT)' (note the source uses the 'ﬁ' ligature). Optionally say 'those with a high school education (30.2%) or less (39.1%)'."
+ },
+ {
+  "id": "OEP-5",
+  "verdict": "fix",
+  "problem": "The means 9.3 filled and 6.4 missing teeth are in the claim, but the quote stops at '0.2 decayed teeth (DT)'.",
+  "fix": "Lengthen the quote to: 'Adults aged 65 years or older had, on average, 0.2 decayed teeth (DT), 9.3 ﬁlled teeth (FT), and 6.4 missing teeth due to disease (MT)' (source uses the 'ﬁ' ligature)."
+ },
+ {
+  "id": "OEP-6",
+  "verdict": "fix",
+  "problem": "Two parts of the claim are in no quote: the primary-teeth comparison (18% at 6-8 vs 11% at 2-5) and 'a pattern unchanged since the 2000 Surgeon General's report'. Both are in the same Editorial Comment paragraph.",
+  "fix": "Add cites (cdc-ohsr-2024, Editorial Comment): 'the prevalence of untreated tooth decay in primary teeth was higher among children aged 6–8 years (18%) than among those aged 2–5 years (11%)' and 'These patterns have remained the same since they were ﬁrst reported in the 2000 Oral Health in America: A Report of the Surgeon General.' (source uses the 'ﬁ' ligature)."
+ },
+ {
+  "id": "OEP-7",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "OEP-8",
+  "verdict": "pass",
+  "problem": "'Dentate' for the 96% of seniors is carried by the page's note ('Prevalence estimates on this web page apply only to senior adults who have teeth'); could be added as a cite, optional. 'Not available for 2017-March 2020' is on the children's page.",
+  "fix": ""
+ },
+ {
+  "id": "OEP-11",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "OEP-12",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "OEP-14",
+  "verdict": "fix",
+  "problem": "Three parts are in no quote: '2.9% of all new cancers', 'median age at diagnosis 65', and the incidence's years and age adjustment (2019-2023, age-adjusted): the quoted incidence sentence has no years. These are keyable numbers on a high-risk record.",
+  "fix": "Add cites (seer-oral-statfacts): 'Oral cavity and pharynx cancer represents 2.9% of all new cancer cases in the U.S.'; 'These rates are age-adjusted and based on 2019-2023 cases and 2020-2024 deaths.'; and the median age table text ('Median Age At Diagnosis 65', SEER 21 2019-2023). Or drop the 2.9% and median-age parts from the claim."
+ },
+ {
+  "id": "OEP-15",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "OEP-16",
+  "verdict": "fix",
+  "problem": "The 'most recent' figures and statuses are in the claim but not quoted: OH-01 48.8% (2017-20) and 'Little or no detectable change', OH-02 12.4% (2017-20). Also both objective pages footnote that the baseline and target have been revised; conditions should say so.",
+  "fix": "Add cites: hp2030-oh-01 'National Status: Little or no detectable change' and 'Most Recent Data: 48.8 percent (2017-20)'; hp2030-oh-02 'Most Recent Data: 12.4 percent (2017-20)'. Conditions: add 'ODPHP notes the baselines and targets were revised.' Or drop the most-recent figures from the claim and keep only baselines and targets."
+ },
+ {
+  "id": "OEP-17",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "OEP-18",
+  "verdict": "fix",
+  "problem": "data.prevalence_pct gives 12-15 as 40.6 and 40-49 as 9, but only the rounded key finding (41%, 9%) is quoted; the source's Results give 40.6% and 8.7%. The conditions' 'mostly very mild or mild' rests on no quote. Also the 1986-1987 figure comes from the NIDR survey, not NHANES.",
+  "fix": "Add cites (nchs-db53-fluorosis): 'Adolescents aged 12-15 had the highest prevalence of dental fluorosis (40.6%)' and 'The lowest prevalence was among those aged 40-49 (8.7%).', and 'Among persons aged 6-49, 16.0% had very mild fluorosis, 4.8% had mild fluorosis, 2.0% had moderate fluorosis, and less than 1% had severe fluorosis'. Set data 40-49 to 8.7. Conditions: 'The 1986-1987 comparison figure is from the NIDR national survey, not NHANES.'"
+ },
+ {
+  "id": "FLU-1",
+  "verdict": "fix",
+  "problem": "Missing qualifier: the same CDC paragraph says 'Some states have laws that require water systems of a certain size to provide fluoridated water.' The claim's 'not mandated... no federal law requires it' is right, but an item could wrongly key 'no law requires fluoridation'.",
+  "fix": "Conditions: add 'No federal mandate, but some states require water systems of a certain size to fluoridate (CDC); key only the federal point.' Optionally cite cdc-fluoridation-about: 'Some states have laws that require water systems of a certain size to provide fluoridated water.'"
+ },
+ {
+  "id": "FLU-2",
+  "verdict": "fix",
+  "problem": "The reason for the old range ('lower in warmer climates, on the idea that children drink more water there') is in the claim but no quote: the quotes say only that the level depended on outdoor temperature.",
+  "fix": "Add cite (crs-fluoride-2025, Federal recommendations): 'The rationale for this variable fluoride level was based on the assumption that children’s tap water intake would increase as outdoor air temperature increased'."
+ },
+ {
+  "id": "FLU-3",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "FLU-6",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "FLU-7",
+  "verdict": "fix",
+  "problem": "Two parts are in no quote: 'slightly more caries-free children' and 'fluorosis evidence not updated since 2015'. And the caries-free finding covers permanent as well as primary dentition (4 and 3 percentage points, low certainty, including no benefit), which sits awkwardly with 'the effect on permanent teeth was uncertain' (that was DMFT/DMFS, very uncertain). The 12%/40% fluorosis figures are low-certainty and from the 2015 version.",
+  "fix": "Claim: '...may lead to slightly less decay in primary teeth (about a quarter of a dmft; low certainty; the estimate includes no benefit) and may slightly increase the proportion of caries-free children (low certainty, includes no benefit); the effect on permanent-teeth DMFT was very uncertain. No eligible studies reported caries in adults...' Add cites: 'Adding fluoride to water may slightly increase the number of children who have no tooth decay in either their baby teeth or permanent teeth.' and 'For the association of fluoridated water with dental fluorosis, the review evidence is current to February 2015.' Conditions: '12%/40% fluorosis figures are low-certainty evidence from the 2015 version.'"
+ },
+ {
+  "id": "FLU-8",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "FLU-11",
+  "verdict": "pass",
+  "problem": "Form list (tablets, lozenges, drops; mostly sodium fluoride) is in the ADA page's same section but not quoted; optional cite: 'Most supplements contain sodium fluoride as the active ingredient.'",
+  "fix": ""
+ }
+]

@@ -1,0 +1,741 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0192",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Three options describe a complication and only A is 'asymptomatic' and 'routine'. General radiation-safety common sense picks A for 'CBCT is NOT recommended' without knowing the ACP or AAOMR guidance.",
+          "suggestion": "Test the positive recommendation instead, for example 'Which image is recommended for routine follow-up of an asymptomatic implant?' with periapical radiograph (key), limited-field CBCT, multidetector CT, and MRI."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks about 'this syndrome' but no syndrome has been named or mentioned in the box or stem, so the reference has nothing to point to.",
+          "suggestion": "Write 'Her findings fit a classic syndrome. Which hard-palate mucosal finding also belongs to it?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Hyperplastic tuberosities' in the box echoes 'hyperplasia' in the key only, and A (epulis fissuratum, a flange lesion) is not a hard-palate finding.",
+          "suggestion": "Replace A with another palatal finding, such as nicotine stomatitis or a palatal torus."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says this arrangement 'produces' combination syndrome; not every such patient develops it.",
+          "suggestion": "Write 'is the setting for'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0194",
+      "highRisk": false,
+      "verdict": "reject",
+      "flags": [
+        "key",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "The key treats a passing figure from one in vitro paper (cement 'may' add 20-60 µm) as the predictable post-cementation range for self-adhesive resin cement. Added gap depends on cement, seating force, die relief and method, and can be under 20 µm, so A (90-100 µm) is defensible.",
+          "suggestion": "Drop the item. If the concept is wanted, write a new one on the commonly cited limit of acceptable marginal gap (about 120 µm) or on what an open margin risks."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "The stem never gives the 20-60 µm increment, and 'Using literature citing McLean's 120 µm limit' points to no identifiable source. The item cannot be reasoned out; it needs recall of an obscure number. A uniform 90 µm gap measured at a chairside try-in is also not realistic.",
+          "suggestion": "Do not require recall of a single study's increment."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0190",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Every distractor carries an absolute ('eliminates the need', 'replaces the entire master cast', 'solely tooth-borne') and B is the only moderate statement, so test-wise elimination answers it.",
+          "suggestion": "Use plausible rationales, for example: 'It records the abutment teeth and rests more accurately'; 'It records the ridge to increase the vertical dimension'; 'It improves fit of the framework to the guide planes'."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "'Is recommended' overstates a technique whose clinical benefit over a good conventional impression is debated.",
+          "suggestion": "Write 'why would an altered cast be made'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0189",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The box reads 'Osteoarthritis; cetirizine 10 mg daily', which presents an antihistamine as the osteoarthritis drug, and no allergic condition is listed.",
+          "suggestion": "Write 'Seasonal allergies; cetirizine 10 mg daily' on its own line, or give an osteoarthritis drug such as acetaminophen."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'(2 months)' after 'Ready for my denture try-in' has no meaning.",
+          "suggestion": "Drop the duration."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "All three distractors are plainly harmful or senseless (leave the sulcus wet, switch to powdered latex, place ZOE cement before impressing). Rinsing is the only reasonable step, so the item is answered without knowing that ferric sulfate inhibits PVS.",
+          "suggestion": "Use real alternatives: 'Air-drying the sulcus without rinsing'; 'Waiting 10 minutes after cord removal'; 'Applying a surfactant over the astringent residue'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C omits that the sulcus must be dried after rinsing, which the explanation requires.",
+          "suggestion": "'Rinsing the sulcus thoroughly, then drying it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0193",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The answer rests on two unnamed studies. Other meta-analyses have found that a history of periodontitis also raises implant failure, so B is defensible on current evidence, and the cue 'not proven loss' teaches too firm a negative.",
+          "suggestion": "Ask 'Which part of her history is most strongly associated with implant failure?' and say that periodontitis mainly raises peri-implantitis risk, with some analyses also showing more implant loss."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Based on the 2013 meta-analysis and 2016 systematic review' names no authors or topic, so a student cannot know which works are meant.",
+          "suggestion": "Remove the study references from the stem and keep them in the explanation."
+        },
+        {
+          "check": "current",
+          "severity": "high",
+          "detail": "The explanation and memory cue teach that prior periodontitis raises peri-implantitis but not implant loss, on one review of a few prospective studies. From reviewer knowledge, larger meta-analyses (e.g. Chrcanovic 2014, Sgolastra 2015; not in the cited record) found significantly more implant failure with a history of periodontitis, which makes C defensible.",
+          "suggestion": "Replace C with a factor that is clearly not established (e.g. 'History of mild asthma') or drop periodontitis as the trap, and remove 'not proven loss' from the cue."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Based on the 2013 meta-analysis and 2016 systematic review' names no authors and asks the student to know papers by year; 'history factor' is unidiomatic.",
+          "suggestion": "'Which part of her history has the clearest pooled evidence of raising the risk of implant failure?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Nothing says whether the radiation field and dose included this mandible or maxilla, and the explanation does not mention osteoradionecrosis assessment before implant surgery.",
+          "suggestion": "Add that the radiotherapy field included the jaws and note that dose review comes before surgery."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0197",
+      "highRisk": true,
+      "verdict": "reject",
+      "flags": [
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "medium",
+          "detail": "The item tests one state's retention period and which party keeps the original under a numbered Florida statute. A national board does not test this, and students elsewhere could carry the 4-year rule into states where it differs. Changing it to a national principle would replace what is tested.",
+          "suggestion": "Drop it, and if wanted write a new item on the general principle that the dentist must give the laboratory a signed written prescription and that retention rules are set by each state."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Practice in Florida' sits in the patient's history, and 'for 2/4 years' in the options can read as applying to the laboratory only.",
+          "suggestion": "Put the state in the stem and write 'both for 4 years'."
+        },
+        {
+          "check": "tags",
+          "severity": "medium",
+          "detail": "The item tests one state's copy-versus-original rule and retention period. A national board would not ask this, and students may carry 4 years to other states.",
+          "suggestion": "Retarget to the general principle (the work authorization is a signed, dated legal prescription, with content and retention set by state law), using Florida only as an example in the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Practice in Florida' sits in the patient's history.",
+          "suggestion": "Put the location in the stem only."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0191",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The item asks for recall of percentages to one decimal place from reviews named by author and year. This is not clinical knowledge and cannot be reasoned out.",
+          "suggestion": "Use rounded, well-separated choices (for example about 98% and 94% against clearly wrong pairs) with no author names, or ask what she should be told: both exceed 90% at 5 years, and survival does not mean free of complications."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls the two survivals broadly equivalent while the item drills their exact difference; the 94.4% is also specific to metal-ceramic FDPs, which the stem does not say.",
+          "suggestion": "Say 'metal-ceramic' for the FDP and explain that the gap is small."
+        },
+        {
+          "check": "tags",
+          "severity": "medium",
+          "detail": "The item asks for exact percentages to one decimal from named reviews, with near-identical rivals (94.7, 94.4, 98.3, 98.7). That is citation recall, not board-level judgment.",
+          "suggestion": "Ask what to tell her, e.g. which statement about 5-year survival and its meaning is accurate (implant crown at least comparable to a tooth-supported FDP; survival means still in place, not complication-free)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only option in which the implant crown outlasts the tooth-supported FDP by a believable margin, so a student with that general idea picks it without knowing any figure.",
+          "suggestion": "If numbers are kept, offer more than one pair with the implant higher, or retarget as above."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0208",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Naming the 'BULL rule' with a buccal-to-buccal interference lets the acronym (Buccal of the Upper) supply the answer.",
+          "suggestion": "Consider asking which cusp to adjust while preserving MIP support, without naming BULL."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0204",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "copy",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "Only A fits the box. B says the center retainer loosened (29 is firm), C says a connector fractured (the box excludes it) and D says rigid connectors allow limited motion. The item is answered by matching the findings, without pier-abutment theory.",
+          "suggestion": "Make every option consistent with the findings, for example: 'Tooth 29 acted as a fulcrum, putting tension on the least retentive end retainer' (key); 'Tooth 31 acted as the fulcrum, lifting the retainer on 27'; 'Pontic flexure compressed the retainer on 27 until the cement failed'; 'The canine intruded more than the premolar, breaking the cement by compression'."
+        },
+        {
+          "check": "copy",
+          "severity": "medium",
+          "detail": "'Served as a support' is lifted from the source and carries no meaning, since every abutment is a support. The concept is that the pier acts as a fulcrum.",
+          "suggestion": "Use 'acted as a fulcrum' in the options, explanation and cue."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box says 'Tooth 27 loose' and '29, 31 firm', which reads as tooth mobility, not a debonded retainer.",
+          "suggestion": "Write 'Retainer on tooth 27 debonded; retainers on 29 and 31 secure'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0200",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option with a limiting qualifier ('without changing'), which hints that it is the milder criterion.",
+          "suggestion": "Optional: phrase it as 're-establishing the entire occlusal scheme at the existing vertical dimension'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0206",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and C (the same stress type in both bonded layers) are weak; A is the only real competitor.",
+          "suggestion": "Optional."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is basic recall; A stands out easily.",
+          "suggestion": "Tag cognitive level 1, difficulty 1."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'(routine recall)' is used where a duration belongs, and 'Which reported habit' refers to a report the case never gives.",
+          "suggestion": "Ask 'Which habit, if she described it, ...' and drop the parenthesis."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0205",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'35% other non-noble metals' says that gold and palladium are themselves non-noble, the very point being tested.",
+          "suggestion": "Write '35% base metals' (or '35% copper and indium')."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (titanium alloy) is dead because the stem mentions no titanium.",
+          "suggestion": "Replace with another plausible label or a two-part option about the gold threshold."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (titanium alloy) is filler, since no titanium is listed.",
+          "suggestion": "Optionally say '35% copper, silver and tin' and offer another realistic category or a second composition-based trap."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'35% other non-noble metals' can suggest that gold and palladium are non-noble.",
+          "suggestion": "'35% base metals'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0203",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The key is the only hedged, moderate statement ('remains possible with proper maintenance'); B ('contraindicated until') and C ('ensures ongoing breakdown') are absolutes and A is garbled. It can be answered with no knowledge of Ante's law or GPT-10.",
+          "suggestion": "Write four statements of equal tone, for example: 'It is a guideline; maintained reduced-support cross-arch FPDs can succeed' (key); 'It applies to implant but not tooth abutments'; 'It compares root lengths, so surface area is irrelevant'; 'It predicts success well when the crown-root ratio is 1:1'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The options are telegraphic and lack subjects ('Plan is contraindicated', 'Long-term success remains possible'), and A ('substitute opposing-arch area for lost roots') is unclear.",
+          "suggestion": "Write complete, parallel statements."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0207",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The item has only three options; four are required.",
+          "suggestion": "Add a fourth plausible site, such as 'Occlusal surface of the pontic on tooth 19' or 'Gingival margin of the retainer on tooth 18'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "With three connectors listed, the middle one is the natural guess.",
+          "suggestion": "Mixing in non-connector sites reduces this."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0212",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is the only heat-polymerized material among three autopolymerized ones. The odd one out is the key, and 'long service needs the processed resin' is easy to guess.",
+          "suggestion": "Balance the set, for example: heat-polymerized PMMA (key), heat-polymerized PEMA or another processed but weaker choice, autopolymerized bis-acryl, autopolymerized PMMA; or name materials without the curing method and ask for the method separately."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0218",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Blind visibility' in A and C is self-contradictory wording.",
+          "suggestion": "Write 'no direct view of the membrane'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "'More invasive' in B and D is obviously wrong for a transcrestal approach, so this is in effect a two-option item (A against C).",
+          "suggestion": "Use believable limitations, such as 'requires a second surgical site', 'cannot be done with simultaneous implant placement' or 'less height gain than a lateral window'; take care that the last is not also scored as correct beside 'no direct view', for instance by not offering it with 'thick lateral wall'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0214",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem says 'Compared with a two-retainer ..., how does a one-retainer ... compare', a doubled comparison.",
+          "suggestion": "'How does a one-retainer cantilever resin-bonded FDP compare with a two-retainer design in abutment tilting force and long-term survival?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and D's why line present '100% 15-year survival' as a finding with little caution. It is an extrapolation from annual failure rates in heterogeneous studies, and students should not take away that these prostheses never fail.",
+          "suggestion": "Say 'higher estimated survival' and, if the figure stays, state that it is a projection, not observed 15-year follow-up of all cases."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0210",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B (boxes) and D (grooves) are the same idea, so neither can be the single answer, and C is surgery rather than the 'chairside modification' the stem asks for. A is left by elimination.",
+          "suggestion": "Keep one auxiliary-feature option and add different preparation changes, such as 'Extend the margins subgingivally' or 'Change the margin to a wider shoulder'; ask for the 'best modification' without 'chairside'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Upright axial walls to 10-20 degrees' can be read as 10-20 degrees per wall, which would be 20-40 degrees of total convergence.",
+          "suggestion": "'Reduce total occlusal convergence to 10-20 degrees'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0216",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Allows mean bone loss under 0.2 mm per year only after the first year' can read as if no loss is allowed in year 1.",
+          "suggestion": "'The under-0.2 mm per year limit applies only after the first year of service.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0209",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "B (anterior maxillary rugae) is defensible: standard complete denture texts following Boucher and Zarb call the rugae area a secondary stress-bearing area, not a relief area. A student taught that has two answers to 'which region is NOT relieved', and the explanation and cue teach rugae relief as settled.",
+          "suggestion": "Replace B with 'Incisive papilla', and remove rugae from the relief list in the explanation and memory cue or note that texts differ."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0215",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B says 'one perpendicular plane' without saying perpendicular to what.",
+          "suggestion": "'Placing three marks in one plane perpendicular to the surveying rod'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The tissue site is conditioned, not the pontic design.",
+          "suggestion": "'For which pontic design is the tooth 8 site being conditioned?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0217",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The findings line restates the type 2 definition ('full mucosal healing prior to substantial bone fill'), and the plan is not really a finding.",
+          "suggestion": "Move the goal into the stem in plainer words, such as 'wants the gingiva healed but will not wait for bone fill'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0211",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The parenthetical 'no concavity' and 'indistinct line' make A and D look defective.",
+          "suggestion": "Drop the parentheticals from all four options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

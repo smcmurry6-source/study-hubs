@@ -1,0 +1,33 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"Option D is the only one with a magnitude word ('thick') that hints at excess; the other three are phrased as plain positives.","suggestion":"Consider 'An oxide layer as thick as firing can produce' or pair it with a parallel-structured distractor such as 'An oxide layer of controlled, appropriate thickness' (but then key would change), or leave as is."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"Only option A says 'interforaminal', echoing the box's foramina and the 18 mm between them.","suggestion":"Drop 'interforaminal' from A ('An overdenture on two implants') or add a location to D ('one midline implant' already has one; fine) so A is not the only anatomically specific option."}
+]},
+{"id":"R03","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"The stem's 'at least ... even though her panoramic radiograph shows no anterior loop' signals the most conservative choice, and the key is the largest number of an ordered 1-2-3-4 series, so students can pick D without knowing the figure.","suggestion":"Remove the 'even though' clause (or move the concept into its own item: 'what does a pano with no loop tell you?') and avoid putting the key at the extreme of an ordered series."},
+{"check":"ambiguity","severity":"medium","detail":"'According to a review's planning guideline' names no source a student could know; the figure is one review's (Juodzbalys 2010), and many implant texts teach a different margin (commonly 5 mm, or measuring the loop on CBCT). Testing recall of one paper's number is not a stable board fact.","suggestion":"Rewrite to test the principle (the anterior loop can extend past the foramen and a panoramic image cannot exclude it, so plan with CBCT and a margin anterior to the foramen), or name the source and accept 'about 4 mm' with no 5 mm option."}
+]},
+{"id":"R04","verdict":"fix","issues":[
+{"check":"style","severity":"high","detail":"Only three options (A-C); the format requires four.","suggestion":"Add a fourth plausible distractor, e.g. 'Magnetic attachments on each implant' (why: lower retention and wear/corrosion; not the best choice for divergent implants) or 'Telescopic double crowns on each implant'."},
+{"check":"giveaway","severity":"medium","detail":"Case-set leak: the stem 'Her two implants, placed between the mental foramina' (and R03's 'her implants' anterior to each foramen, R05's 'mandibular implant overdenture') reveals R02's answer (two interforaminal implants with an overdenture).","suggestion":"Order R02 first and make the set non-browsable, or reword later stems neutrally ('If implants are placed...') so they do not confirm R02's key."},
+{"check":"style","severity":"low","detail":"'Locator' is a brand name.","suggestion":"Use 'Self-aligning stud attachments (Locator type)' or 'resilient self-aligning stud attachments'."}
+]},
+{"id":"R05","verdict":"fix","issues":[
+{"check":"rationale","severity":"medium","detail":"A's why says 'nothing in her box calls for' monoplane teeth, but classic prosthodontic teaching indicates nonanatomic/monoplane teeth for bruxers and severely resorbed ridges, both of which are in her box. Outside the one trial's attribution, A is defensible.","suggestion":"Rewrite A's why: monoplane teeth are classically used for parafunction and poor ridges, but patients are less satisfied with them and the trial recommends lingualized occlusion for overdenture patients with parafunction."},
+{"check":"ambiguity","severity":"medium","detail":"The key rests on recall of a single six-year trial's recommendation ('which scheme does a six-year trial recommend'); the item tests a paper, not a consensus fact, and the attribution is the only thing excluding A.","suggestion":"Reframe around the supported general fact (lingualized occlusion is a recommended, well-accepted scheme for implant overdentures and reduces horizontal forces) and replace the weak distractors (canine-guided, group function with fully anatomic teeth, rarely used in complete dentures) with bilateral balanced occlusion with anatomic teeth."},
+{"check":"giveaway","severity":"low","detail":"D is phrased differently from the others ('Lingualized occlusion, cusped maxillary teeth' with a comma) and is the only option naming which arch carries cusps.","suggestion":"Make the options parallel, e.g. 'Lingualized occlusion with cusped maxillary teeth'."}
+]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"B (peri-implant health) is implausible with suppuration and 7 mm pockets.","suggestion":"Optionally replace with 'Peri-implant soft-tissue deficiency' or 'Retrograde (apical) peri-implantitis' for a stronger distractor."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The box explicitly excludes every distractor ('crown intact with good contacts', 'no mobility'), so the item can be answered by elimination as well as by recognizing cement.","suggestion":"Acceptable as clinical reasoning; optionally make one distractor harder to exclude (e.g. 'An overcontoured crown emergence profile')."}
+]},
+{"id":"R09","verdict":"pass","issues":[]},
+{"id":"R10","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"'Bleeding on probing at 3 points' does not say out of how many sites were probed.","suggestion":"Say 'at 3 of 6 sites'."}
+]}
+]

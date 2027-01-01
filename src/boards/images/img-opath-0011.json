@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0011",
+  "file": "img-opath-0011.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Tongue stuck straight out of the mouth, seen from the front, with the chin and neck around it. The top of the tongue is covered by a white, rough coat broken up by several smooth, red, map-like patches where the coat is missing, some edged by a thin white rim, and by a few cracks.",
+  "shows": "Geographic tongue (benign migratory glossitis), test-group patient (article's own caption: \"Photograph featuring a geographic tongue of Test Group\").",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9719625/",
+  "figure": "Fig. 1B: \"Photograph featuring a geographic tongue of Test Group.\"",
+  "title": "Stress as worsening of the signs and symptoms of the geographic tongue during the COVID-19 pandemic: a pilot study",
+  "author": "Sarruf MBJM, Quinelato V, Sarruf GJM, et al.",
+  "date": "2022",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to panel B only, removing panel A, the panel border and the panel letter (x 925-1582, y 8-686 of 1592 x 693 px); not resized; converted to WebP.",
+  "credit": "Sarruf MBJM et al., CC BY 4.0",
+  "sha256": "f20453e25c939a9b83e8bc45daf13d7444dc4dd9286574c8af66c478cf3fcc3a",
+  "width": 657,
+  "height": 678
+}

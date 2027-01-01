@@ -1,0 +1,80 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "In the photograph, red mucosa borders the patch and notches into it on the image's right. A student could wonder whether this is a mixed red-and-white lesion, although that does not change the keyed name, and R05 only later states that the patch is evenly white.",
+    "suggestion": "Optionally add to Findings: 'the patch is evenly white; the surrounding mucosa is of normal color'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the only noncommittal option ('No set finding is implied'). B and D both end in a similar 'would have made the patch ...' claim that a test-wise student can discard as a pair.",
+    "suggestion": "Give one distractor a different second clause, for example D: 'Extra keratin is implied; dysplasia is excluded because the patch is flat'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only option with no delay or condition (B waits, C and D take tissue only 'if'), and it repeats 'now'. A test-wise student can pick it without knowing the ADA position on adjuncts.",
+    "suggestion": "Shorten A to 'Take a biopsy, or refer him for one, at this visit' and drop 'at this visit' from the stem, or make B a firmly worded immediate non-biopsy action."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The item is very easy: C (switch to smokeless tobacco) is a throwaway, and B is the only option that names professional help.",
+    "suggestion": "Replace C with a more plausible choice, for example 'Stop drinking alcohol and keep smoking as before', and trim 'with help from a cessation program' or balance the option lengths."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Lower the chance of trouble from the patch' is vague about the outcome meant.",
+    "suggestion": "Use 'lower the chance that the patch will turn into cancer or worsen'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "OBR-2 (biopsy versus short-interval watching) is listed but supports no option or why line here.",
+    "suggestion": "Drop OBR-2 from this item's refs."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that mentions red, and A is weakened by 'Slightly', so the classic red-within-white answer stands out.",
+    "suggestion": "Change A to 'Clearly wider area, with the same flat surface and white color'. The key still holds as the change to a non-homogeneous type."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why lines for B and C state that color density and a fading edge are not known higher-risk features. The cited facts do not say this; they only leave these features off their lists.",
+    "suggestion": "Soften to 'is not among the higher-risk features listed for leukoplakia'."
+   }
+  ]
+ }
+]

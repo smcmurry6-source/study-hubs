@@ -1,0 +1,30 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "In the stem, 'What should be done with it?' follows 'tooth 17 and its relation to the mandibular canal', so 'it' can be read as the tooth rather than the radiograph until the options are read.", "suggestion": "Ask 'What should be done with this radiograph?'"},
+    {"check": "rationale", "severity": "low", "detail": "The why line for D ends 'about 4 mm above it', but the canal is not named anywhere in that line, so 'it' has no antecedent.", "suggestion": "Write 'about 4 mm above the canal'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "key", "severity": "low", "detail": "C says the two assays' overall power 'is the same'. Two AUCs of 0.84 are sample estimates, possibly from different study populations with no confidence intervals given, and the cited record SCR-10 says comparing AUCs needs a statistical test. C is still clearly the best option, but it is stated more firmly than the data allow.", "suggestion": "Say in the stem that both assays were tested in the same large study group, or change C to 'Their estimated overall power to tell diseased from healthy is the same'."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The explanation says 'complete absorption rules out loss at the intestine'. That is not true: a drug can be fully absorbed into the intestinal wall and still be metabolized there (gut-wall CYP3A4) before it reaches portal blood. Complete absorption rules out poor absorption only. The cited record PK-4 covers hepatic first pass only and warns against drawing gut-wall conclusions from it. The key (A) is unaffected, because no option offers gut-wall metabolism.", "suggestion": "Replace the last sentence with 'The most tempting wrong answer is slow absorption, but slow absorption delays the peak, and this drug is still completely absorbed.'"},
+    {"check": "tags", "severity": "low", "detail": "The item tests pharmacokinetics (first-pass effect and bioavailability) but is tagged FK1 (structure and function). The pharmacology foundation area is FK8.", "suggestion": "Change the tag to FK8."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The conditions on PDX-16 say a stem that quotes these figures must name its source. The stem says only 'one systematic review' and 'another'. The key does not depend on which reviews they are.", "suggestion": "Name the reviews in the explanation (Pjetursson 2018 for implant crowns, Pjetursson 2015 for bridges)."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A is the only option that always requires the dentist's agreement in advance, so a student can pick it as the most cautious choice without knowing the position statement.", "suggestion": "Acceptable for a difficulty 1 recall item. To make it harder, replace B with another cautious-sounding step, such as sending the case with a certificate of the materials used."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "In D, 'false positives are likelier here' leaves 'here' undefined: it could mean this contact, this tooth or this low-prevalence group.", "suggestion": "Write 'since false positives are likelier in a group like his'."},
+    {"check": "rationale", "severity": "low", "detail": "The key, its why line and the memory cue teach only 'watch' or 'follow it, don't fill it'. The cited ADA guidance (NRT-4) suggests 5% sodium fluoride varnish for a noncavitated approximal lesion, and only the explanation mentions it, so a student may take away that observation alone is enough.", "suggestion": "Add to the D why line or the memory cue that preventive care such as fluoride varnish can go along with follow-up."},
+    {"check": "tags", "severity": "low", "detail": "FK1 (structure and function) does not fit an item about false positives, prevalence and the limits of bitewings.", "suggestion": "Use FK10 (research methods and analysis) or FK3 (technology), whichever the hub uses for diagnostic test interpretation."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The only source quoted for respondeat superior is a review of malpractice risk in psilocybin treatment, and the record says its dental application is by analogy. The doctrine is stated correctly, but the source will look odd to a student who opens it.", "suggestion": "Add or substitute a general tort law or dental risk management source."},
+    {"check": "style", "severity": "low", "detail": "The chief complaint has no closing period, unlike the other boxes in the batch.", "suggestion": "Write \"My gums are still sore.\""}
+  ]}
+]

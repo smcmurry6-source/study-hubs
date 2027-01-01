@@ -1,0 +1,2059 @@
+{
+ "unit": "opath",
+ "items_total": 87,
+ "case_items": 42,
+ "plan": {
+  "cog": {
+   "1": 9,
+   "2": 57,
+   "3": 21
+  },
+  "negatives": {
+   "count": 10,
+   "concepts": [
+    "wipe-test",
+    "normal-variants",
+    "lowest-cancer-risk-white-lesion",
+    "systemic-aphthous-like-ulcers",
+    "diascopy-blanching",
+    "hpv-oral-lesions",
+    "salivary-malignancy-signs",
+    "biopsy-specimen-care",
+    "vital-tooth-radiolucencies",
+    "multilocular-radiolucencies"
+   ]
+  },
+  "notes": [
+   "Level 3 is 22 of 87 (25%), level 2 is 56 and level 1 is 9 (10%). A concept's siblings count all its items, case uses included; its cog is for its standalone items, a case row's cog for that item (a case-only concept takes the highest cog of its rows). Level 3 in cases (14): c-opath-0001 persistent-lesion-next-step, c-opath-0001 leukoplakia-risk-features, c-opath-0002 lichenoid-contact-vs-olp, c-opath-0002 olp-management, c-opath-0004 persistent-lesion-next-step, c-opath-0004 oscc-depth-of-invasion, c-opath-0005 ameloblastoma-vs-okc, c-opath-0006 adenoid-cystic-carcinoma, c-opath-0007 sjogren-diagnosis, c-opath-0007 sjogren-lymphoma, c-opath-0008 cemento-osseous-dysplasia, c-opath-0009 candidiasis-drug-choice, c-opath-0009 hyperplastic-candidiasis, c-opath-0010 em-vs-sjs. Level 3 standalones (8): lingual-thyroid, addison-pigmentation, men2b-mucosal-neuromas, granular-cell-tumor-pitfall, proliferative-verrucous-leukoplakia, ameloblastoma-vs-okc, giant-cell-lesion-workup, dif-specimen. Level 1: c-opath-0002 olp-histology, c-opath-0003 pemphigus-antigen, c-opath-0005 ameloblastoma-histology, lesion-base-and-surface, wipe-test, hairy-leukoplakia-virus, oral-melanoma-sites, hpv-oral-lesions, compound-odontoma.",
+   "Negatives: 10 of 87 (11%), all standalones on one-item concepts, EXCEPT or LEAST in capitals: wipe-test, normal-variants, lowest-cancer-risk-white-lesion, systemic-aphthous-like-ulcers, diascopy-blanching, hpv-oral-lesions, salivary-malignancy-signs, biopsy-specimen-care, vital-tooth-radiolucencies, multilocular-radiolucencies. Each concept's focus gives the key and the three other options. No negative in any case item, no NOT form and no \"Which statement is false\".",
+   "focus says what each standalone asks, its key and the options that fit the records; \"Case only\" means every use is in a case, whose item stem lines carry the plan. Two standalones on one concept are lettered (a) and (b).",
+   "Images: 11 items, one for each of the eleven images: img-opath-0001 c-opath-0001 leukoplakia-diagnosis-of-exclusion; img-opath-0002 c-opath-0002 olp-recognition; img-opath-0003 mucocele; img-opath-0004 c-opath-0005 ameloblastoma-vs-okc; img-opath-0005 c-opath-0009 candidiasis-recognition; img-opath-0006 aphthous-vs-herpes; img-opath-0007 irritation-fibroma; img-opath-0009 dentigerous-cyst; img-opath-0010 ameloblastoma-vs-okc; img-opath-0011 geographic-tongue; img-opath-0012 dif-specimen. The image reads the finding; the stem or box gives what it cannot show (wipe result, duration, firmness, sensation, blanching). img-opath-0002 (374 px) is used only to recognize lacy white lines, and img-opath-0012 (426 px) only to see bright red gingiva, named in the stem as the pattern. img-opath-0012's patient had lichen planus, so its item asks for the test, never for pemphigoid or pemphigus. img-opath-0006 shows braces: no traumatic ulcer option. img-opath-0011's tongue is also fissured: no fissured tongue option. img-opath-0009's source calls the cyst inflammatory in origin: never call it developmental in that item. img-opath-0008 does not exist. No image exists for oral cancer, erythroplakia, an amalgam tattoo or cemento-osseous dysplasia: those are described in words.",
+   "Partial records cited (DVC-6, OCA-6, FOB-9, SGL-14), only within their conditions. DVC-6: the site, the red atrophic look and the link with Candida; never \"developmental anomaly\" as key or wrong answer. OCA-6: only the first-station node list, with LYM-4 carrying the tongue drainage; never \"firm, fixed, painless\". SGL-14: only that a lateral palatal swelling is suspected to be a minor gland tumor, with the site and malignancy figures from SGL-7. FOB-9: only to rule out Paget disease by age and cotton-wool look; never alkaline phosphatase. Not cited: OPM-2, OBR-7, BX-6, BX-8, PPS-10, LYM-1 to LYM-3, and AF-3, which is unverified and is never offered as an option.",
+   "Name the source in the stem when a number or a contested rule is keyed: NCI (SGL-7), the 2016 ACR/EULAR criteria (SGL-5), the 2021 meta-analysis (OTU-3), CDC (OCA-13), ADA or NIDCR for 2 weeks and NICE for 3 weeks (OBR-1, BX-11; no item here keys the number), BDJ 2024 or AHNS for proliferative verrucous leukoplakia (OPM-9), Pimenta-Barros for leukoplakia ratios (OPM-6), Lorenzo-Pouso for erythroplakia (OPM-11), WHO for tumor classes.",
+   "Never key, whatever older texts say: that leukoplakia in a nonsmoker transforms more often (OPM-7, the 2025 meta-analysis found the opposite); the floor of the mouth as the top-risk site for leukoplakia (OPM-6); a rank of the most malignant disorder or a single transformation rate; dysplasia as the strongest single predictor (OPM-19); the binary system as the WHO standard (OPM-18); the skin ABCDE rule in the mouth (PGL-9); biopsy against monitoring for a typical, stable melanotic macule (PGL-2); B12 deficiency as a common cause of aphthae (ULV-6); the Nikolsky sign as separating pemphigus from pemphigoid in the mouth (ULV-13; the case uses it on skin); lichen planus as a wrong answer to what causes desquamative gingivitis (ULV-15); perilesional against normal-looking mucosa for immunofluorescence (ULV-16); the erythema multiforme minor and major cutoff (ULV-17); that a keratocyst does not resorb roots (OCY-7); empty cavity or vital teeth for a simple bone cyst (OCY-15); a mucocele as impossible on the hard palate (LSN-8); the better prognosis of jaw osteosarcoma (FOB-12); palate against lower lip for mucoepidermoid carcinoma (SGL-10); a commonest primary for jaw metastasis (FOB-15); exact millimeter cutoffs for vesicle and bulla or papule and nodule (LSN-1); eye scarring in pemphigoid (ULV-14).",
+   "Options to keep out because they would be a second right answer: polymorphous adenocarcinoma beside adenoid cystic carcinoma with nerve invasion; odontogenic myxoma or a vascular malformation beside ameloblastoma on a multilocular image; cevimeline beside pilocarpine; a caustic burn beside thrush for a white film that wipes off; peripheral giant cell granuloma beside pyogenic granuloma unless the stem gives the microscopic picture; a larger, ulcerated or firm patch beside the speckled one; excision by an oncologic surgeon as a wrong answer for a suspicious lesion (OBR-3); a biopsy beside yearly review in the last item of c-opath-0002.",
+   "Lessons from earlier units: the key is never the one cautious option among rash ones, nor the longest; no mirror-pair options; no hedge only in the key; no later stem or box line names an earlier key (each outline says which words to keep out); INBDE format only (single best answer, 3 to 5 options, no all or none of the above; teeth as \"tooth 30\"; radiographs, never \"film\"); no \"this patient\" in a stem. Ancestry appears only in c-opath-0008, where it bears on the diagnosis.",
+   "Sources: every ref is homed in opath or lists opath in its units. The micro records VRL-* and MYC-*, HIV-1, TOB-1, ORN-* and GE-1 do not list opath today, so none is cited; ULV-8 to ULV-11, WRL-6 to WRL-9 and PGL-10 carry the same points. Add opath to those records' units if a writer needs one.",
+   "Overlaps: oms owns biopsy choice and technique in its case 0007 (incisional, brush versus scalpel), tori and preprosthetic surgery; opath asks when to biopsy, the immunofluorescence sample and one item on specimen care. medcx owns osteonecrosis and dental care around radiation; micro owns virus and Candida biology; pharm owns antifungal and antiviral doses (candidiasis-drug-choice asks the choice, never the dose); pros owns denture stomatitis; rad owns technique and general description of radiographs; pubh owns SEER figures and screening bias.",
+   "Records of this unit not cited by an item (in the notes only; a writer may cite one for a distractor within its conditions): LSN-1, LSN-4, LSN-7, DVC-4, DVC-7, DVC-8, DVC-9, DVC-12, DVC-13, DVC-14, WRL-5, WRL-17, ULV-11, ULV-19, ULV-21, PGL-11, STM-1, STM-13, STM-18, OPM-1, OPM-2, OPM-16, OPM-18, OPM-19, OCA-4, OCA-5, OCA-9, OCA-14, OCA-16, OBR-3, OBR-4, OBR-7, OCY-3, OCY-5, OCY-8, OCY-9, OCY-11, OCY-13, OCY-15, OCY-18, OTU-5, OTU-8, OTU-10, FOB-13.",
+   "Topics with a record but no item, for a later round: Kaposi sarcoma (PGL-10), Peutz-Jeghers syndrome (PGL-7), smoker's melanosis (PGL-4, cited only as a look-alike), necrotizing sialometaplasia (ULV-19), herpes zoster (ULV-11), syphilis (ULV-20, cited only as a look-alike), tuberculosis (ULV-21), neurofibromatosis (STM-12, look-alike only), epithelial dysplasia grades (OPM-16, support only), verrucous carcinoma (OCA-14), Langerhans cell histiocytosis (FOB-13), osteosarcoma (FOB-12, look-alike only) and Warthin tumor (SGL-9, look-alike only).",
+   "Fact gaps (INBDE topics no record covers): acute bacterial sialadenitis; burning mouth syndrome; erosion against ulcer; Tzanck cells (ULV-12); eye referral for mucous membrane pemphigoid (ULV-14); urgent hospital referral for Stevens-Johnson syndrome as a quoted step (ULV-18); the recall interval after cancer treatment (OBR-6); telling the patient and documenting a suspicious lesion (OBR-7); the classic malignant node (OCA-6); the two-thirds rule of the adenomatoid odontogenic tumor (OTU-6); keratocyst recurrence as a number (OCY-7); alkaline phosphatase in Paget disease (FOB-9); aspirating a jaw lucency before opening it (BX-10); a margin of normal tissue in an incisional biopsy (BX-6); epulis fissuratum treatment beyond PPS-10.",
+   "Part B writes ids b-opath-0101 on; cases c-opath-0001 to c-opath-0010. Blueprint dated 2026-12-22.",
+   "87 items, three more than BUILD_SPEC 3.1 first gave the unit: Sam added oral-cancer-risk-factors, visual-tactile-exam and oral-melanoma-sites on 2026-12-22 without taking any out. All are standalones. The same day Sam asked for the last item of c-opath-0009 to have a key other than biopsy or referral, so that key is left to four items.",
+   "A fact marked stem_names_for \"figures\" (38 of this unit's) makes the stem name its source only when the item uses one of its figures; OPM-7, OCA-13 and SGL-5 always do. PGL-9: key the two sites together, never ranked against each other.",
+   "Part B, 2026-12-22: the review rounds reworded some stems and distractors, so where a row here and items.js differ, items.js is the checked one."
+  ]
+ },
+ "sections": [
+  {
+   "sec": "opath-describe",
+   "standalone": 2,
+   "in_cases": 0,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC3"
+   ]
+  },
+  {
+   "sec": "opath-developmental",
+   "standalone": 4,
+   "in_cases": 0,
+   "fk": [
+    "FK4"
+   ],
+   "cc": [
+    "CC5"
+   ]
+  },
+  {
+   "sec": "opath-white-red",
+   "standalone": 3,
+   "in_cases": 9,
+   "fk": [
+    "FK6",
+    "FK5",
+    "FK7"
+   ],
+   "cc": [
+    "CC23",
+    "CC4"
+   ]
+  },
+  {
+   "sec": "opath-ulcer",
+   "standalone": 3,
+   "in_cases": 7,
+   "fk": [
+    "FK5",
+    "FK7",
+    "FK6"
+   ],
+   "cc": [
+    "CC23",
+    "CC4"
+   ]
+  },
+  {
+   "sec": "opath-pigmented",
+   "standalone": 5,
+   "in_cases": 0,
+   "fk": [
+    "FK6",
+    "FK4"
+   ],
+   "cc": [
+    "CC5",
+    "CC10"
+   ]
+  },
+  {
+   "sec": "opath-soft-tissue",
+   "standalone": 5,
+   "in_cases": 0,
+   "fk": [
+    "FK6",
+    "FK4",
+    "FK7"
+   ],
+   "cc": [
+    "CC4",
+    "CC14"
+   ]
+  },
+  {
+   "sec": "opath-cancer",
+   "standalone": 9,
+   "in_cases": 7,
+   "fk": [
+    "FK6",
+    "FK7"
+   ],
+   "cc": [
+    "CC4",
+    "CC23",
+    "CC14"
+   ]
+  },
+  {
+   "sec": "opath-odontogenic",
+   "standalone": 4,
+   "in_cases": 4,
+   "fk": [
+    "FK4",
+    "FK6"
+   ],
+   "cc": [
+    "CC4",
+    "CC23"
+   ]
+  },
+  {
+   "sec": "opath-bone",
+   "standalone": 3,
+   "in_cases": 4,
+   "fk": [
+    "FK6",
+    "FK4"
+   ],
+   "cc": [
+    "CC23",
+    "CC4"
+   ]
+  },
+  {
+   "sec": "opath-salivary",
+   "standalone": 3,
+   "in_cases": 8,
+   "fk": [
+    "FK6",
+    "FK5"
+   ],
+   "cc": [
+    "CC4",
+    "CC23"
+   ]
+  },
+  {
+   "sec": "opath-biopsy",
+   "standalone": 2,
+   "in_cases": 3,
+   "fk": [
+    "FK6",
+    "FK5"
+   ],
+   "cc": [
+    "CC10",
+    "CC23"
+   ]
+  },
+  {
+   "sec": "opath-lookalikes",
+   "standalone": 2,
+   "in_cases": 0,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC4"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "lesion-base-and-surface",
+   "sec": "opath-describe",
+   "refs": [
+    "LSN-2",
+    "LSN-3",
+    "STM-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "A soft growth on a narrow stalk with finger-like projections: asks for the correct description and what the surface suggests (key: pedunculated with a rough surface, pointing to surface epithelium). Distractors swap sessile for pedunculated or smooth for rough."
+  },
+  {
+   "concept": "wipe-test",
+   "sec": "opath-describe",
+   "refs": [
+    "LSN-5",
+    "LSN-6",
+    "WRL-7",
+    "DVC-2",
+    "WRL-6",
+    "WRL-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Each white change stays when rubbed with gauze EXCEPT one (key: pseudomembranous candidiasis; the others are leukoedema, hairy leukoplakia and chronic hyperplastic candidiasis).",
+   "fmt": "except"
+  },
+  {
+   "concept": "leukoedema-stretch",
+   "sec": "opath-developmental",
+   "refs": [
+    "DVC-2",
+    "DVC-15",
+    "OPM-3",
+    "WRL-2",
+    "WRL-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A 40-year-old has a filmy gray-white veil on both cheeks that gauze does not remove and that fades when the cheek is stretched. Asks the diagnosis (key: leukoedema; white sponge nevus, leukoplakia and cheek chewing do not fade)."
+  },
+  {
+   "concept": "geographic-tongue",
+   "sec": "opath-developmental",
+   "refs": [
+    "DVC-5",
+    "OPM-10",
+    "DVC-6",
+    "WRL-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A 31-year-old says the red patches on her tongue move from week to week and sting with citrus. Reads the photograph; asks the diagnosis (key: geographic tongue; erythroplakia is fixed, median rhomboid glossitis is one midline patch, thrush wipes off). Say nothing about tongue grooves or a second diagnosis, though the photographed tongue has some.",
+   "img": "img-opath-0011"
+  },
+  {
+   "concept": "lingual-thyroid",
+   "sec": "opath-developmental",
+   "refs": [
+    "DVC-11",
+    "DVC-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan",
+   "focus": "A 24-year-old with trouble swallowing has a smooth midline mass at the base of the tongue, and removal is being planned. Asks what must be settled first (key: imaging to find out whether she has thyroid tissue in the normal place, since the mass may be her only thyroid tissue)."
+  },
+  {
+   "concept": "normal-variants",
+   "sec": "opath-developmental",
+   "refs": [
+    "DVC-1",
+    "DVC-3",
+    "DVC-18",
+    "DVC-16"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Each finding is a harmless variation needing no treatment EXCEPT one (key: a white tongue plaque in a young man with dystrophic nails and patchy skin pigmentation, dyskeratosis congenita; the others are yellow granules in the lip, a white line at the occlusal plane, and purple veins under an older patient's tongue).",
+   "fmt": "except"
+  },
+  {
+   "concept": "candidiasis-recognition",
+   "sec": "opath-white-red",
+   "refs": [
+    "WRL-7",
+    "WRL-8",
+    "DVC-6",
+    "DVC-5",
+    "OPM-10",
+    "LSN-6"
+   ],
+   "hy": "A white patch that wipes off, or a red one that does not look infected at all: Candida is the treatable look-alike to recognize before calling a patch premalignant.",
+   "siblings": 3,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Standalone: a smooth red diamond in the midline just in front of the circumvallate papillae, unchanged for months. Asks what it is most often linked to now (key: Candida; never offer or key \"developmental anomaly\", DVC-6). The case uses are the photograph and the history that favors it."
+  },
+  {
+   "concept": "candidiasis-drug-choice",
+   "sec": "opath-white-red",
+   "refs": [
+    "AF-1",
+    "AF-2",
+    "CDN-23"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "tx",
+   "focus": "Case only: the antifungal for a patient taking warfarin."
+  },
+  {
+   "concept": "hyperplastic-candidiasis",
+   "sec": "opath-white-red",
+   "refs": [
+    "WRL-9",
+    "OPM-12",
+    "WRL-8",
+    "WRL-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "fu",
+   "focus": "Case only: what result at review would settle the cause of a plaque that survived the first treatment."
+  },
+  {
+   "concept": "hairy-leukoplakia-virus",
+   "sec": "opath-white-red",
+   "refs": [
+    "WRL-6",
+    "PGL-10",
+    "OCA-11",
+    "ULV-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "A 39-year-old kidney transplant recipient has painless, corrugated white plaques on both sides of the tongue that do not wipe off. Asks which virus causes them (key: Epstein-Barr virus; distractors human papillomavirus 16, human herpesvirus 8, coxsackievirus)."
+  },
+  {
+   "concept": "lowest-cancer-risk-white-lesion",
+   "sec": "opath-white-red",
+   "refs": [
+    "WRL-1",
+    "WRL-2",
+    "OPM-9",
+    "OPM-12",
+    "OPM-13"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Which lesion is LEAST likely to become cancer (key: shaggy white patches from cheek chewing; the others are proliferative verrucous leukoplakia, erythroleukoplakia and oral submucous fibrosis). No rate in any option.",
+   "fmt": "least"
+  },
+  {
+   "concept": "olp-recognition",
+   "sec": "opath-white-red",
+   "refs": [
+    "WRL-11",
+    "WRL-13",
+    "OPM-3",
+    "DVC-2",
+    "WRL-7",
+    "WRL-18"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Case only: reads the photograph of the cheek."
+  },
+  {
+   "concept": "lichenoid-contact-vs-olp",
+   "sec": "opath-white-red",
+   "refs": [
+    "WRL-15",
+    "WRL-11",
+    "WRL-16"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Case only: the finding that argues against a restoration as the cause."
+  },
+  {
+   "concept": "olp-histology",
+   "sec": "opath-white-red",
+   "refs": [
+    "WRL-12",
+    "ULV-12",
+    "ULV-14",
+    "OPM-17",
+    "WRL-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Case only: the microscopic picture that fits."
+  },
+  {
+   "concept": "olp-management",
+   "sec": "opath-white-red",
+   "refs": [
+    "WRL-14",
+    "WRL-15",
+    "AV-1"
+   ],
+   "hy": "Painful erosive disease gets a topical corticosteroid with an antifungal, symptom-free white lines get no drug, and both get yearly checks because of the small cancer risk.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "tx",
+   "focus": "Case only: treating painful erosions, then what a symptom-free stage needs."
+  },
+  {
+   "concept": "aphthous-vs-herpes",
+   "sec": "opath-ulcer",
+   "refs": [
+    "ULV-3",
+    "ULV-4",
+    "ULV-9",
+    "ULV-5",
+    "ULV-20"
+   ],
+   "hy": "Site decides: aphthae favor movable, nonkeratinized mucosa; recurrent herpes in a healthy patient sits on the lip, hard palate or attached gingiva.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Standalone: a 24-year-old gets one or two sores like the one in the photograph several times a year, on the lips and cheeks and never on the gums or hard palate; no blisters come first, each heals in under 2 weeks without a scar, and they began years before his braces. Asks the diagnosis (key: minor recurrent aphthous stomatitis; distractors recurrent herpes, major aphthae, primary syphilis). Do not offer a traumatic ulcer: the photograph shows braces. The case use asks where the same virus returns.",
+   "img": "img-opath-0006"
+  },
+  {
+   "concept": "systemic-aphthous-like-ulcers",
+   "sec": "opath-ulcer",
+   "refs": [
+    "ULV-6",
+    "ULV-7",
+    "ULV-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "clear",
+   "focus": "Each history calls for a search for a systemic disease EXCEPT one (key: one small lip ulcer two or three times a year that heals in about 10 days; the others add genital ulcers with eye inflammation, chronic diarrhea with weight loss, or fever that returns every 3 weeks).",
+   "fmt": "except"
+  },
+  {
+   "concept": "em-vs-sjs",
+   "sec": "opath-ulcer",
+   "refs": [
+    "ULV-17",
+    "ULV-18",
+    "ULV-12",
+    "ULV-14"
+   ],
+   "hy": "Raised targets on the hands after a cold sore versus flat trunk lesions with skin loss after a new drug: the second is an emergency.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Standalone: 10 days after starting lamotrigine a 33-year-old has fever, crusted lips, red eyes and flat dusky spots on the trunk with skin peeling over about 5% of the body. Asks the diagnosis (key: Stevens-Johnson syndrome; erythema multiforme gives raised three-zone targets on the hands and feet, usually after infection). The case use is the other side of the pair."
+  },
+  {
+   "concept": "em-antiviral-prophylaxis",
+   "sec": "opath-ulcer",
+   "refs": [
+    "ULV-17",
+    "AV-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "focus": "Case only: preventing repeated attacks."
+  },
+  {
+   "concept": "primary-herpetic-gingivostomatitis",
+   "sec": "opath-ulcer",
+   "refs": [
+    "ULV-8",
+    "ULV-10",
+    "ULV-7",
+    "ULV-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Case only: fever, then ulcers with swollen, bleeding gingiva in a young child."
+  },
+  {
+   "concept": "pemphigus-vs-pemphigoid",
+   "sec": "opath-ulcer",
+   "refs": [
+    "ULV-12",
+    "ULV-13",
+    "ULV-14",
+    "ULV-17",
+    "WRL-11",
+    "ULV-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Case only: long-standing oral erosions followed by fragile skin blisters."
+  },
+  {
+   "concept": "dif-pattern",
+   "sec": "opath-ulcer",
+   "refs": [
+    "ULV-16",
+    "ULV-12",
+    "ULV-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Case only: the immunofluorescence pattern that confirms the leading diagnosis."
+  },
+  {
+   "concept": "pemphigus-antigen",
+   "sec": "opath-ulcer",
+   "refs": [
+    "ULV-12",
+    "ULV-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Case only: the target of the autoantibodies."
+  },
+  {
+   "concept": "amalgam-tattoo-workup",
+   "sec": "opath-pigmented",
+   "refs": [
+    "PGL-3",
+    "PGL-2",
+    "PGL-8",
+    "PGL-9",
+    "PGL-12"
+   ],
+   "hy": "Metal on the radiograph confirms the tattoo; no metal in an unexplained solitary dark spot means a biopsy, because melanoma has no reliable look.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Two standalones. (a) A flat blue-gray macule on the gingiva beside a tooth with an old amalgam, no blanching: asks the simplest first step (key: a periapical radiograph to look for metal fragments). (b) A similar solitary dark macule with no known start, in a patient whose radiograph shows no metal: asks the next step (key: biopsy, since a negative radiograph does not rule out a tattoo and a nevus or melanoma can look the same; distractors are replacing the amalgam, review in a year and laser removal without sending tissue). No photograph exists: describe both."
+  },
+  {
+   "concept": "addison-pigmentation",
+   "sec": "opath-pigmented",
+   "refs": [
+    "PGL-6",
+    "PGL-1",
+    "PGL-4",
+    "PGL-5",
+    "PGL-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "clear",
+   "focus": "A 44-year-old nonsmoker taking no drugs has new diffuse brown spots on the cheeks, gingiva and tongue, darkening skin, fatigue, weight loss and BP 92/58. Asks which test to request (key: serum cortisol and electrolytes, through the physician). Never name lipotropin."
+  },
+  {
+   "concept": "oral-melanoma-sites",
+   "sec": "opath-pigmented",
+   "refs": [
+    "PGL-9",
+    "PGL-2",
+    "PGL-10"
+   ],
+   "hy": "Oral melanoma favors the hard palate and maxillary gingiva and has no distinctive look.",
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Asks at which oral sites primary melanoma is found most often (key: the hard palate and maxillary gingiva). Distractors: the lower lip (where melanotic macules are most common, PGL-2), the sides of the tongue and floor of the mouth, the buccal mucosa and retromolar area. Never rank the palate against the gingiva. No survival figure, no ABCDE rule, and no option with the palate or the maxillary gingiva alone."
+  },
+  {
+   "concept": "diascopy-blanching",
+   "sec": "opath-pigmented",
+   "refs": [
+    "PGL-12",
+    "DVC-18",
+    "STM-16",
+    "STM-17"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A glass slide is pressed on each lesion. Which is LEAST likely to blanch (key: a hematoma from a cheek bite; the others are a lingual varix, an infantile hemangioma of the lip and the vascular gingiva of Sturge-Weber syndrome).",
+   "fmt": "least"
+  },
+  {
+   "concept": "irritation-fibroma",
+   "sec": "opath-soft-tissue",
+   "refs": [
+    "STM-5",
+    "LSN-2",
+    "LSN-3",
+    "STM-9",
+    "SGL-1",
+    "STM-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A 45-year-old has had a firm, painless bump on the cheek for 2 years where he bites it; it has not changed in size. Reads the photograph; asks the diagnosis (key: irritation fibroma; a mucocele is fluctuant and bluish and may burst and refill, a lipoma is soft and yellowish, a papilloma is rough). The stem gives firmness and history, which the photograph cannot.",
+   "img": "img-opath-0007"
+  },
+  {
+   "concept": "pyogenic-granuloma",
+   "sec": "opath-soft-tissue",
+   "refs": [
+    "STM-3",
+    "STM-2",
+    "STM-4",
+    "STM-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A 28-year-old in her fifth month of pregnancy has a red gingival mass that bleeds when touched; the tissue shows an ulcerated surface over granulation tissue with many small vessels. Asks the diagnosis (key: pyogenic granuloma; the microscopic picture is needed to rule out peripheral ossifying fibroma and peripheral giant cell granuloma, STM-2). Do not offer \"benign vascular tumor\"."
+  },
+  {
+   "concept": "hpv-oral-lesions",
+   "sec": "opath-soft-tissue",
+   "refs": [
+    "STM-7",
+    "STM-8",
+    "STM-6",
+    "STM-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Each lesion is associated with human papillomavirus EXCEPT one (key: traumatic neuroma, a reaction to nerve injury; the others are squamous papilloma, verruca vulgaris and focal epithelial hyperplasia).",
+   "fmt": "except"
+  },
+  {
+   "concept": "men2b-mucosal-neuromas",
+   "sec": "opath-soft-tissue",
+   "refs": [
+    "STM-15",
+    "STM-12",
+    "FOB-17",
+    "DVC-17"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "clear",
+   "focus": "A 13-year-old with long limbs and thick, bumpy lips has many small, smooth nodules on the tongue and inner cheeks shown to be neuromas. Asks why he needs a prompt medical referral (key: high risk of an aggressive medullary thyroid carcinoma). Distractors belong to other syndromes: colon polyps, nosebleeds with arteriovenous malformations. No age for thyroidectomy."
+  },
+  {
+   "concept": "granular-cell-tumor-pitfall",
+   "sec": "opath-soft-tissue",
+   "refs": [
+    "STM-10",
+    "STM-11",
+    "OCA-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "A small, shallow biopsy of a firm dorsal tongue nodule covered by normal-looking mucosa was read as possible squamous cell carcinoma; a deeper sample shows sheets of granular, S-100-positive cells under thickened epithelium. Asks what explains the first report (key: pseudoepitheliomatous hyperplasia over a granular cell tumor)."
+  },
+  {
+   "concept": "leukoplakia-diagnosis-of-exclusion",
+   "sec": "opath-cancer",
+   "refs": [
+    "OPM-3",
+    "WRL-9",
+    "DVC-2",
+    "WRL-1",
+    "WRL-11",
+    "LSN-5"
+   ],
+   "hy": "Leukoplakia is what is left after every other white lesion is ruled out, and it names a look, not a microscopic diagnosis.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Case only: the clinical name, then what the look can and cannot say about the microscopic picture."
+  },
+  {
+   "concept": "leukoplakia-remove-cause",
+   "sec": "opath-cancer",
+   "refs": [
+    "OPM-20",
+    "OPM-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "focus": "Case only: what the patient himself does first."
+  },
+  {
+   "concept": "leukoplakia-risk-features",
+   "sec": "opath-cancer",
+   "refs": [
+    "OPM-6",
+    "OPM-4",
+    "OPM-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "fu",
+   "focus": "Case only: the change at recall that matters most."
+  },
+  {
+   "concept": "erythroplakia-response",
+   "sec": "opath-cancer",
+   "refs": [
+    "OPM-11",
+    "OPM-10",
+    "OPM-12",
+    "OBR-2",
+    "OPM-5",
+    "DVC-5",
+    "WRL-14"
+   ],
+   "hy": "A red velvety patch is the oral lesion most likely to be dysplasia or cancer already at the first biopsy, so nobody watches it.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Two standalones. (a) Four painless findings are described in plain words: asks which is most likely to be dysplasia or cancer already at its first biopsy (key: a fixed, velvety red patch on the floor of the mouth; the others are an even, thin white patch, lacy white lines on both cheeks and red tongue patches that move). Give no rate and rank nothing beyond these four. (b) A red-and-white patch with mild dysplasia and Candida has turned evenly white after 3 weeks of antifungal treatment: asks what this means (key: the lesion still has to be reassessed until its diagnosis is certain). No photograph exists: describe both."
+  },
+  {
+   "concept": "proliferative-verrucous-leukoplakia",
+   "sec": "opath-cancer",
+   "refs": [
+    "OPM-8",
+    "OPM-9",
+    "OPM-6",
+    "OBR-5",
+    "WRL-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "fu",
+   "focus": "A 67-year-old who never smoked has had warty white plaques of the gingiva excised twice in 6 years; they came back and now cover several sites. Asks which plan fits (key: long-term close follow-up with repeat biopsy of changing areas, because about half of these patients develop cancer; name the BDJ 2024 review if a rate appears). Do not use palate or alveolar ridge as a wrong site."
+  },
+  {
+   "concept": "submucous-fibrosis",
+   "sec": "opath-cancer",
+   "refs": [
+    "OPM-13",
+    "OPM-3",
+    "WRL-3",
+    "WRL-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A 34-year-old who chews areca nut daily has burning, pale marbled cheeks with firm bands and an opening of 22 mm. Asks the diagnosis (key: oral submucous fibrosis). Never key areca as the only possible cause."
+  },
+  {
+   "concept": "actinic-cheilitis",
+   "sec": "opath-cancer",
+   "refs": [
+    "OPM-14",
+    "OPM-15",
+    "OCA-10",
+    "WRL-10",
+    "ULV-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A 63-year-old roofer has a dry, scaly lower lip for a year with a blurred border between lip and skin. Asks the diagnosis (key: actinic cheilitis; angular cheilitis sits at the corners, herpes comes and goes in crops, no lump or ulcer of lip cancer is present yet)."
+  },
+  {
+   "concept": "hpv-oropharynx",
+   "sec": "opath-cancer",
+   "refs": [
+    "OCA-11",
+    "OCA-12",
+    "OCA-13",
+    "OCA-3"
+   ],
+   "hy": "HPV-16 drives tonsil and tongue-base cancer, not oral cavity cancer; status is tested because it changes staging and prognosis, and dentists are asked to talk about the vaccine.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Two standalones. (a) A 58-year-old has a firm neck mass and an enlarged tonsil whose biopsy shows squamous cell carcinoma: asks which test of the tissue changes its staging and outlook (key: p16 testing for HPV status). (b) The parent of an 11-year-old asks about HPV vaccine and mouth and throat cancer: asks what to say (key: the CDC recommends it at this age; it protects against the types that cause oropharyngeal cancer, though prevention of that cancer is not yet proven). Recheck the CDC ages when writing."
+  },
+  {
+   "concept": "tongue-cancer-node-drainage",
+   "sec": "opath-cancer",
+   "refs": [
+    "LYM-4",
+    "LYM-5",
+    "OCA-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Case only: the first nodes at risk."
+  },
+  {
+   "concept": "oscc-depth-of-invasion",
+   "sec": "opath-cancer",
+   "refs": [
+    "OCA-7",
+    "OCA-8",
+    "LYM-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Case only: the measurement that predicts hidden neck spread."
+  },
+  {
+   "concept": "second-primary-tumor",
+   "sec": "opath-cancer",
+   "refs": [
+    "OBR-6",
+    "OCA-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "fu",
+   "focus": "Case only: why the mouth and throat are examined for life."
+  },
+  {
+   "concept": "oral-cancer-risk-factors",
+   "sec": "opath-cancer",
+   "refs": [
+    "OCA-2",
+    "OCA-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "focus": "Four 60-year-old patients with sound mouths are described by their habits. Asks who has the highest risk of oral cavity cancer (key: the one who has both smoked and drunk heavily for decades, because the two together raise the risk more than each alone multiplied). Distractors: a heavy smoker who never drinks, a heavy drinker who never smoked, a smoker who quit 15 years ago and rarely drinks. Keep the amounts alike across the options so only the combination differs. No betel quid or HPV option, and no fold figure (the 5- to 14-fold range covers throat and larynx too)."
+  },
+  {
+   "concept": "visual-tactile-exam",
+   "sec": "opath-cancer",
+   "refs": [
+    "OCA-15",
+    "OCA-17",
+    "BX-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A new patient who smokes is having a routine head and neck exam. Asks how best to examine the back of the sides of the tongue (key: hold the tip with gauze, draw the tongue forward, then look at and feel each border). Distractors: look from the front while the tongue rests in the mouth, use a light-based device in place of the exam, examine it only if the patient reports a sore. Do not ask whether screening lowers deaths: the evidence is inadequate (OCA-16), and that is about mass screening."
+  },
+  {
+   "concept": "dentigerous-cyst",
+   "sec": "opath-odontogenic",
+   "refs": [
+    "OCY-4",
+    "OCY-2",
+    "OCY-6",
+    "OTU-4",
+    "OCY-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A 10-year-old's lower left second premolar has not come in; the area is painless. Reads the panoramic radiograph; asks the most likely diagnosis (key: dentigerous cyst, a lucency around the crown attached at the neck of the unerupted tooth; a radicular cyst centers on the apex of a nonvital tooth). Offer neither unicystic ameloblastoma nor a keratocyst with a claim the image can exclude them: ask \"most likely\" and give no expansion. No millimeter cutoff.",
+   "img": "img-opath-0009"
+  },
+  {
+   "concept": "ameloblastoma-vs-okc",
+   "sec": "opath-odontogenic",
+   "refs": [
+    "OTU-2",
+    "OCY-7",
+    "OCY-2",
+    "OCY-4",
+    "OCY-16",
+    "FOB-6",
+    "OTU-1"
+   ],
+   "hy": "Same place, same age: the keratocyst runs along the jaw with little expansion, the ameloblastoma swells it to both sides.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Standalone: a painless finding in a 29-year-old; the jaw is not swollen to the cheek or tongue side, and CT shows the lesion running lengthwise in the bone. Reads the panoramic radiograph; asks the most likely diagnosis (key: odontogenic keratocyst; distractors ameloblastoma, Stafne defect, radicular cyst). Do not key or argue from root resorption. The case use is the expansile partner.",
+   "img": "img-opath-0010"
+  },
+  {
+   "concept": "gorlin-syndrome",
+   "sec": "opath-odontogenic",
+   "refs": [
+    "OCY-17",
+    "OCY-7",
+    "FOB-17",
+    "FOB-5",
+    "STM-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "clear",
+   "focus": "A 15-year-old has three jaw cysts with a corrugated parakeratin lining, small pits in the palms and a large head. Asks which other lesions to expect (key: basal cell carcinomas; distractors come from Gardner syndrome, McCune-Albright syndrome and neurofibromatosis)."
+  },
+  {
+   "concept": "compound-odontoma",
+   "sec": "opath-odontogenic",
+   "refs": [
+    "OTU-9",
+    "OTU-11",
+    "OTU-6",
+    "OTU-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "A 12-year-old's upper canine has not erupted; a radiograph shows a cluster of small tooth-shaped opaque bodies in its path. Asks the diagnosis (key: compound odontoma). Do not describe it as pericoronal."
+  },
+  {
+   "concept": "ameloblastoma-histology",
+   "sec": "opath-odontogenic",
+   "refs": [
+    "OTU-1",
+    "OCY-6",
+    "OCY-12",
+    "FOB-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Case only: the microscopic picture that confirms the leading diagnosis."
+  },
+  {
+   "concept": "ameloblastoma-recurrence",
+   "sec": "opath-odontogenic",
+   "refs": [
+    "OTU-3",
+    "OTU-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx",
+   "focus": "Case only: the treatment with fewer recurrences."
+  },
+  {
+   "concept": "cementoblastoma-vs-look-alikes",
+   "sec": "opath-odontogenic",
+   "refs": [
+    "OTU-11",
+    "FOB-2",
+    "FOB-10",
+    "OTU-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Case only: the sign that would have pointed to a tumor of cementum."
+  },
+  {
+   "concept": "cemento-osseous-dysplasia",
+   "sec": "opath-bone",
+   "refs": [
+    "FOB-1",
+    "FOB-2",
+    "OCY-2",
+    "FOB-10"
+   ],
+   "hy": "Lucencies at the apices of vital lower incisors are the classic trap that leads to a needless root canal treatment.",
+   "siblings": 3,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Case only: recognition, expected change on radiographs, and management."
+  },
+  {
+   "concept": "malignant-jaw-lucency-signs",
+   "sec": "opath-bone",
+   "refs": [
+    "OCY-1",
+    "OTU-12",
+    "FOB-15",
+    "FOB-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Case only: the radiographic change that would have raised concern for malignancy."
+  },
+  {
+   "concept": "fibrous-dysplasia",
+   "sec": "opath-bone",
+   "refs": [
+    "FOB-4",
+    "FOB-3",
+    "FOB-9",
+    "FOB-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A 14-year-old has a slow, painless swelling of one side of the upper jaw; the radiograph shows a ground-glass opacity that fades into normal bone. Asks the diagnosis (key: fibrous dysplasia; a cemento-ossifying fibroma is sharply bordered). Do not key which form is commoner."
+  },
+  {
+   "concept": "numb-chin",
+   "sec": "opath-bone",
+   "refs": [
+    "FOB-16",
+    "FOB-15",
+    "FOB-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "plan",
+   "focus": "A 63-year-old treated for breast cancer 5 years ago has had a numb lower lip and chin for 3 weeks, with sound teeth, no recent dental work and an ill-defined lucency in the posterior mandible. Asks the main concern to investigate (key: metastasis involving the inferior alveolar nerve). Never key a single commonest primary."
+  },
+  {
+   "concept": "giant-cell-lesion-workup",
+   "sec": "opath-bone",
+   "refs": [
+    "FOB-7",
+    "FOB-6",
+    "FOB-8",
+    "FOB-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "A 52-year-old with kidney stones has two jaw lucencies and faint lamina dura throughout; the tissue shows multinucleated giant cells in a bloody fibrous stroma. Asks which test comes before jaw surgery (key: serum calcium and parathyroid hormone)."
+  },
+  {
+   "concept": "mucocele",
+   "sec": "opath-salivary",
+   "refs": [
+    "SGL-1",
+    "LSN-8",
+    "STM-9",
+    "STM-16",
+    "STM-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A 19-year-old bit his lip a month ago; the soft, painless swelling in the photograph has burst and refilled twice. Asks how it formed (key: mucus spilled into the tissue from a torn minor salivary gland duct). Distractors: dilated blood vessels, fibrous overgrowth from friction, fat cells. Do not key epithelial lining or \"the most common oral lesion\".",
+   "img": "img-opath-0003"
+  },
+  {
+   "concept": "sialolithiasis",
+   "sec": "opath-salivary",
+   "refs": [
+    "SAL-7",
+    "SGL-3",
+    "SGL-13",
+    "SGL-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A 47-year-old has pain and swelling under the left jaw that start with meals and settle within 2 hours; no fever. Asks the diagnosis (key: a stone in the submandibular duct; distractors mumps, ranula, submandibular gland cancer)."
+  },
+  {
+   "concept": "salivary-malignancy-signs",
+   "sec": "opath-salivary",
+   "refs": [
+    "SGL-13",
+    "SGL-8",
+    "SGL-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "A parotid mass is examined. Each finding raises concern for malignancy EXCEPT one (key: slow, painless growth over years with normal facial movement; the others are weakness of the facial muscles on that side, numb skin over the mass and persistent facial pain). The explanation says painless growth does not rule out cancer.",
+   "fmt": "except"
+  },
+  {
+   "concept": "palatal-salivary-swelling",
+   "sec": "opath-salivary",
+   "refs": [
+    "SGL-14",
+    "LSN-8",
+    "PPS-1",
+    "WRL-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Case only: a firm lateral palatal swelling beside vital teeth."
+  },
+  {
+   "concept": "salivary-malignancy-by-site",
+   "sec": "opath-salivary",
+   "refs": [
+    "SGL-7",
+    "SGL-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Case only: the odds of malignancy at this site (NCI named)."
+  },
+  {
+   "concept": "adenoid-cystic-carcinoma",
+   "sec": "opath-salivary",
+   "refs": [
+    "SGL-11",
+    "SGL-8",
+    "SGL-9",
+    "SGL-10",
+    "SGL-12"
+   ],
+   "hy": "The salivary cancer that follows nerves: pain or numbness early, distant spread late, so a clear 5-year visit is not a cure.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Case only: recognition, then its long course."
+  },
+  {
+   "concept": "sjogren-diagnosis",
+   "sec": "opath-salivary",
+   "refs": [
+    "SGL-4",
+    "SGL-5",
+    "XE-1",
+    "SGL-3",
+    "SAL-7"
+   ],
+   "hy": "Dry eyes, dry mouth and new root caries in a midlife woman; the dentist is often the first to add them up.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Case only: the cause of the dryness, then reading the 2016 ACR/EULAR results."
+  },
+  {
+   "concept": "sjogren-dry-mouth-care",
+   "sec": "opath-salivary",
+   "refs": [
+    "XE-1",
+    "SGL-4",
+    "CAR-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx",
+   "focus": "Case only: the drug that raises her own saliva flow."
+  },
+  {
+   "concept": "sjogren-lymphoma",
+   "sec": "opath-salivary",
+   "refs": [
+    "SGL-6",
+    "SGL-3",
+    "SAL-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "fu",
+   "focus": "Case only: a gland that stays enlarged years later."
+  },
+  {
+   "concept": "persistent-lesion-next-step",
+   "sec": "opath-biopsy",
+   "refs": [
+    "OBR-1",
+    "OBR-2",
+    "ULV-1",
+    "BX-1",
+    "BX-2",
+    "BX-3",
+    "OCA-17"
+   ],
+   "hy": "The core decision of this unit: a lesion that stays after its likely cause is gone is biopsied or referred now, not watched, painted or brushed.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "plan",
+   "focus": "Case only: a white patch and an ulcer that have outlasted their suspected causes."
+  },
+  {
+   "concept": "dif-specimen",
+   "sec": "opath-biopsy",
+   "refs": [
+    "ULV-15",
+    "ULV-16",
+    "ULV-14",
+    "ULV-12",
+    "WRL-13"
+   ],
+   "hy": "Red peeling gingiva is a pattern shared by several diseases, and only tissue with immunofluorescence taken away from the ulcer tells them apart.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "plan",
+   "focus": "Standalone: a 58-year-old's gingiva has been red, sore and peeling for 5 months although plaque control is good; the cheeks and eyes are normal. Reads the photograph; asks what will identify the disease behind it (key: a biopsy for routine microscopy with a second sample for direct immunofluorescence). Name the pattern (desquamative gingivitis), never a cause: the photographed patient had lichen planus, so no option or explanation may say the picture shows pemphigoid or pemphigus. The case use asks where the immunofluorescence sample comes from.",
+   "img": "img-opath-0012"
+  },
+  {
+   "concept": "biopsy-specimen-care",
+   "sec": "opath-biopsy",
+   "refs": [
+    "BX-7",
+    "BX-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "tx",
+   "focus": "Each step helps the pathologist read a scalpel biopsy EXCEPT one (key: injecting the anesthetic directly into the lesion; the others are cutting with a sharp blade, marking one end with a suture, and sending the lesion's duration and the patient's tobacco use with the request).",
+   "fmt": "except"
+  },
+  {
+   "concept": "vital-tooth-radiolucencies",
+   "sec": "opath-lookalikes",
+   "refs": [
+    "OCY-2",
+    "OCY-10",
+    "OCY-19",
+    "FOB-2",
+    "OCY-14"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Each jaw lucency is expected beside teeth that respond normally to cold EXCEPT one (key: radicular cyst; the others are lateral periodontal cyst, nasopalatine duct cyst and early periapical cemento-osseous dysplasia).",
+   "fmt": "except"
+  },
+  {
+   "concept": "multilocular-radiolucencies",
+   "sec": "opath-lookalikes",
+   "refs": [
+    "OTU-2",
+    "FOB-6",
+    "FOB-8",
+    "OCY-16",
+    "OCY-1"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Each lesion can appear as a multilocular radiolucency EXCEPT one (key: Stafne defect, a single lucency below the inferior alveolar canal; the others are ameloblastoma, central giant cell granuloma and cherubism). Do not offer the simple bone cyst.",
+   "fmt": "except"
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-opath-0001",
+   "units": [
+    "opath"
+   ],
+   "outline": "A white patch of the ventral tongue and floor of the mouth in a smoker. The box rules out thrush and candidal leukoplakia (does not wipe off, unchanged by an antifungal), leukoedema (does not fade), friction (nothing touches it) and lichen planus (nothing elsewhere), so the clinical name rests on exclusion (OPM-3). Items: the name (leukoplakia); what its look says about the microscopic picture (anything from hyperkeratosis to early invasive carcinoma); the next step (biopsy now or referral, ADA); what he does first himself (stop tobacco); the change at recall that raises the risk most (red, speckled areas). The box never says leukoplakia, premalignant or biopsy; item 2 says \"such a patch\" and items 4 and 5 never say what was done after item 3. Distractors in item 5 must be neutral: never a larger patch, an ulcer, induration, bleeding or new sites, which also raise risk (OPM-6).",
+   "box": {
+    "patient": "Male, 61 years old",
+    "cc": "\"The hygienist at my last dentist saw a white patch under my tongue. It doesn't hurt.\" (4 months)",
+    "hx": [
+     "High cholesterol",
+     "Atorvastatin 20 mg daily",
+     "Nystatin suspension for 2 weeks from an urgent care clinic, finished 5 weeks ago; the patch did not change",
+     "Last dental cleaning 4 months ago",
+     "No known drug allergies",
+     "Smokes 15 cigarettes a day for 35 years; drinks 1 or 2 beers on weekends; retired bus driver"
+    ],
+    "findings": [
+     "BP 134/82 mmHg, pulse 74/min",
+     "Underside of the tongue and floor of the mouth: see photograph; the patch is flat and soft, does not rub off with gauze and does not fade when the tissue is stretched",
+     "No tooth, restoration or appliance touches the area",
+     "No other white or red changes in the mouth",
+     "No palpable cervical lymph nodes",
+     "Light calculus on the lower front teeth; no caries"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "leukoplakia-diagnosis-of-exclusion",
+     "refs": [
+      "OPM-3",
+      "WRL-9",
+      "DVC-2",
+      "WRL-1",
+      "WRL-11"
+     ],
+     "cog": 2,
+     "stem": "Reads the photograph with the box; asks the best clinical name for the patch (key: leukoplakia; distractors chronic hyperplastic candidiasis, leukoedema, frictional keratosis).",
+     "img": "img-opath-0001"
+    },
+    {
+     "phase": "dx",
+     "concept": "leukoplakia-diagnosis-of-exclusion",
+     "refs": [
+      "OPM-3",
+      "OPM-5"
+     ],
+     "cog": 2,
+     "stem": "Asks what the look of such a patch says about its microscopic picture (key: it could be anything from thickened keratin to early invasive carcinoma)."
+    },
+    {
+     "phase": "plan",
+     "concept": "persistent-lesion-next-step",
+     "refs": [
+      "OBR-1",
+      "OBR-2",
+      "BX-1",
+      "BX-3",
+      "BX-2"
+     ],
+     "cog": 3,
+     "stem": "Asks the most appropriate next step at this visit (key: biopsy, or referral for one; distractors toluidine blue to decide, brush cytology to decide, recall in 6 months)."
+    },
+    {
+     "phase": "prev",
+     "concept": "leukoplakia-remove-cause",
+     "refs": [
+      "OPM-20",
+      "OPM-7"
+     ],
+     "cog": 2,
+     "stem": "He asks what he can do himself to lower the chance of future trouble. Asks the first measure (key: stop smoking; distractors a retinoid or vitamin supplement, an antiseptic rinse, another antifungal course)."
+    },
+    {
+     "phase": "fu",
+     "concept": "leukoplakia-risk-features",
+     "refs": [
+      "OPM-6",
+      "OPM-4",
+      "OPM-12"
+     ],
+     "cog": 3,
+     "stem": "Asks which change at a later recall would raise the most concern for cancer (key: red, speckled areas within the white patch; distractors a slightly wrinkled but evenly white surface, no change at all, partial fading)."
+    }
+   ]
+  },
+  {
+   "id": "c-opath-0002",
+   "units": [
+    "opath"
+   ],
+   "outline": "Bilateral lacy white lines with tongue erosions in a woman with an amalgam, a long-standing ACE inhibitor and no new drug. Items: recognition from the photograph (oral lichen planus); the finding that argues against a contact reaction to the amalgam (the same changes on the left side, where nothing touches); the microscopic picture; treatment of the painful erosions (topical corticosteroid); and what the symptom-free white lines need (no drug, yearly checks). The box never says lacy, reticular, striae, symmetric or lichenoid; it says only that both cheeks look the same. Items 2 to 5 never name the disease. The amalgam is on tooth 29, outside the photograph: reviewers found no filling in view (2026-12-22). The photograph is small (374 px): the lacy lines are visible, so the item asks only for recognition. Item 3 is asked before any treatment and says \"if a sample were taken\".",
+   "box": {
+    "patient": "Female, 53 years old",
+    "cc": "\"My cheeks burn when I eat anything spicy, and the sides of my tongue are sore.\" (8 months)",
+    "hx": [
+     "Hypothyroidism; hypertension",
+     "Levothyroxine 75 mcg daily for 10 years; lisinopril 10 mg daily for 7 years; no new medicines in the past 2 years",
+     "Amalgam in tooth 29, placed 16 years ago; no restorations on the left side",
+     "No history of transplant",
+     "Allergy to penicillin (hives)",
+     "Never smoked; does not drink alcohol; school librarian"
+    ],
+    "findings": [
+     "BP 128/78 mmHg, pulse 70/min",
+     "Right cheek: see photograph; the left cheek looks the same; the white changes do not rub off and do not fade on stretching",
+     "Tongue: two shallow, tender erosions, one on the right and one on the left lateral border, each edged by fine white lines",
+     "Gingiva, palate and skin normal",
+     "Tooth 29 (outside the photograph): worn amalgam that extends onto the cheek surface, where it touches the right cheek; margins intact to an explorer",
+     "Tooth 31: caries, planned for a filling",
+     "No palpable cervical lymph nodes"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "olp-recognition",
+     "refs": [
+      "WRL-11",
+      "WRL-13",
+      "OPM-3",
+      "DVC-2",
+      "WRL-7"
+     ],
+     "cog": 2,
+     "stem": "Reads the photograph with the box; asks the most likely diagnosis (key: oral lichen planus; distractors leukoplakia, leukoedema, pseudomembranous candidiasis).",
+     "img": "img-opath-0002"
+    },
+    {
+     "phase": "dx",
+     "concept": "lichenoid-contact-vs-olp",
+     "refs": [
+      "WRL-15",
+      "WRL-11",
+      "WRL-16"
+     ],
+     "cog": 3,
+     "stem": "Asks which finding argues most strongly against a reaction to the amalgam on tooth 29 as the cause (key: the same changes on the left, where no restoration touches the tissue; distractors the age of the amalgam, its intact margins, the soreness with spicy food)."
+    },
+    {
+     "phase": "dx",
+     "concept": "olp-histology",
+     "refs": [
+      "WRL-12",
+      "ULV-12",
+      "ULV-14",
+      "OPM-17",
+      "WRL-9"
+     ],
+     "cog": 1,
+     "stem": "Asks which microscopic picture would fit the leading diagnosis if a sample were taken (key: a band of lymphocytes just under the epithelium with breakdown of the basal cell layer and no dysplasia)."
+    },
+    {
+     "phase": "tx",
+     "concept": "olp-management",
+     "refs": [
+      "WRL-14",
+      "WRL-15",
+      "AV-1"
+     ],
+     "cog": 2,
+     "stem": "Asks the first treatment for the sore tongue areas (key: a corticosteroid gel on the erosions; distractors prednisone tablets, tacrolimus ointment, nystatin alone)."
+    },
+    {
+     "phase": "fu",
+     "concept": "olp-management",
+     "refs": [
+      "WRL-14",
+      "OPM-3",
+      "OBR-5"
+     ],
+     "cog": 3,
+     "stem": "Four months later nothing is sore and only the white lines remain. Asks the best plan (key: stop the gel and examine her mouth every year; distractors pair staying on the gel with yearly checks, and either choice about the gel with a visit only if soreness returns). Offer no biopsy option: sources differ on it (WRL-13)."
+    }
+   ]
+  },
+  {
+   "id": "c-opath-0003",
+   "units": [
+    "opath"
+   ],
+   "outline": "Months of oral erosions before fragile skin blisters. Items: diagnosis (pemphigus vulgaris: mouth first, flaccid blisters, skin that peels on rubbing, no targets, no white lines, no scarring eye or gingival disease); where the sample for direct immunofluorescence comes from (intact tissue beside a sore, or normal-looking mucosa); the pattern that would confirm it (IgG between the epithelial cells); and the target of the antibodies (desmoglein 3). The box describes the rubbing test without its name and says nothing about autoimmunity. Items 2 and 3 never name the disease. Item 4 gives the level of the split, never the fluorescence pattern. Do not pit perilesional against normal-looking mucosa: both are right (ULV-16).",
+   "box": {
+    "patient": "Male, 47 years old",
+    "cc": "\"The sores in my mouth won't heal, and now I'm getting blisters on my chest.\" (mouth 5 months, skin 3 weeks)",
+    "hx": [
+     "Hypertension",
+     "Losartan 50 mg daily for 4 years; no other medicines",
+     "Valacyclovir for 7 days from a walk-in clinic 2 months ago, no change",
+     "Dental cleaning postponed because brushing hurts",
+     "No known drug allergies",
+     "Never smoked; drinks wine on weekends; accountant"
+    ],
+    "findings": [
+     "BP 130/80 mmHg, pulse 78/min, temperature 36.9 °C",
+     "Soft palate and both cheeks: several ragged, shallow, raw areas with no white lines at their edges",
+     "Gingiva slightly red at the margins; eyes normal",
+     "Chest: two loose, easily broken blisters and three crusted raw areas; no ring-shaped spots",
+     "Light sideways rubbing of normal-looking chest skin peels the surface",
+     "Weight down 3 kg because eating is painful"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "pemphigus-vs-pemphigoid",
+     "refs": [
+      "ULV-12",
+      "ULV-13",
+      "ULV-14",
+      "ULV-17",
+      "WRL-11",
+      "ULV-9"
+     ],
+     "cog": 2,
+     "stem": "Asks the most likely diagnosis (key: pemphigus vulgaris; distractors mucous membrane pemphigoid, erythema multiforme, erosive lichen planus)."
+    },
+    {
+     "phase": "plan",
+     "concept": "dif-specimen",
+     "refs": [
+      "ULV-16",
+      "ULV-15"
+     ],
+     "cog": 2,
+     "stem": "Asks where the sample for direct immunofluorescence should be taken (key: intact mucosa next to a sore; distractors the center of the largest sore, a surface scraping of a sore, the crust of a chest lesion)."
+    },
+    {
+     "phase": "dx",
+     "concept": "dif-pattern",
+     "refs": [
+      "ULV-16",
+      "ULV-12",
+      "ULV-14"
+     ],
+     "cog": 2,
+     "stem": "Asks which result would confirm the leading diagnosis (key: IgG around the surface of the epithelial cells; distractors a linear IgG band at the basement membrane, a linear band of IgA alone, no antibody)."
+    },
+    {
+     "phase": "dx",
+     "concept": "pemphigus-antigen",
+     "refs": [
+      "ULV-12",
+      "ULV-14"
+     ],
+     "cog": 1,
+     "stem": "Microscopy shows a split just above the basal cells with loose, rounded cells in it. Asks what the antibodies attack (key: desmoglein 3; distractors BP180, laminin 332, a keratin)."
+    }
+   ]
+  },
+  {
+   "id": "c-opath-0004",
+   "units": [
+    "opath"
+   ],
+   "outline": "A firm tongue ulcer that outlasted the removal of its suspected cause. Items: the next step (biopsy or referral at this visit); the nodes that drain this area first (same-side submandibular and jugulodigastric); the measurement that says most about hidden neck spread (depth of invasion, not grade or width); and the later risk that keeps her under lifelong review (a second primary tumor). The box never says induration, cancer or biopsy. Item 2 asks about drainage without a diagnosis; items 3 and 4 speak of the tumor but never of how it was sampled. No cutoff in weeks is asked. Do not describe a cancerous node as firm, fixed and painless (OCA-6 is partial).",
+   "box": {
+    "patient": "Female, 66 years old",
+    "cc": "\"This sore on the side of my tongue won't go away.\" (7 weeks)",
+    "hx": [
+     "Type 2 diabetes, A1C 7.1%",
+     "Metformin 1,000 mg twice daily",
+     "A sharp cusp on tooth 19 was smoothed 4 weeks ago; the sore has not changed",
+     "Tooth 30 extracted 12 years ago",
+     "No known drug allergies",
+     "Smokes 10 cigarettes a day for 40 years; drinks 2 glasses of wine most evenings"
+    ],
+    "findings": [
+     "BP 138/84 mmHg, pulse 80/min",
+     "Left lateral border of the tongue, middle third: 1.8 cm ulcer with a raised, firm border; barely tender",
+     "Tooth 19 is smooth and does not touch the ulcer at rest or in function",
+     "Tongue moves normally; no numbness",
+     "No palpable cervical lymph nodes",
+     "Generalized 4 mm probing depths with bleeding"
+    ]
+   },
+   "items": [
+    {
+     "phase": "plan",
+     "concept": "persistent-lesion-next-step",
+     "refs": [
+      "ULV-1",
+      "OBR-2",
+      "OBR-1",
+      "BX-1",
+      "ULV-2"
+     ],
+     "cog": 3,
+     "stem": "Asks the most appropriate step today (key: biopsy, or urgent referral for one; distractors a topical corticosteroid with review in 4 weeks, polishing the tooth further with review in 2 weeks, a light-based device to decide)."
+    },
+    {
+     "phase": "dx",
+     "concept": "tongue-cancer-node-drainage",
+     "refs": [
+      "LYM-4",
+      "OCA-6",
+      "LYM-5"
+     ],
+     "cog": 2,
+     "stem": "Asks which lymph nodes drain this area first and need the most careful palpation (key: submandibular and jugulodigastric nodes on the left; distractors submental nodes only, parotid nodes, lower posterior cervical nodes)."
+    },
+    {
+     "phase": "dx",
+     "concept": "oscc-depth-of-invasion",
+     "refs": [
+      "OCA-7",
+      "OCA-8",
+      "LYM-4"
+     ],
+     "cog": 3,
+     "stem": "The tumor report reads: squamous cell carcinoma, 1.8 cm wide, 8 mm deep, well differentiated, margins clear. Asks which finding most raises the chance of spread to neck nodes that cannot be felt (key: the depth of 8 mm)."
+    },
+    {
+     "phase": "fu",
+     "concept": "second-primary-tumor",
+     "refs": [
+      "OBR-6",
+      "OCA-2"
+     ],
+     "cog": 2,
+     "stem": "Five years after treatment the tongue is clear, and she still smokes. She asks why the mouth and throat must be checked for life. Asks the best reason (key: a yearly risk of a new, separate cancer of the mouth, throat or airway)."
+    }
+   ]
+  },
+  {
+   "id": "c-opath-0005",
+   "units": [
+    "opath"
+   ],
+   "outline": "A large, many-chambered lucency of the right posterior mandible with expansion to both sides. Items: the most likely diagnosis from the image and the exam (ameloblastoma; expansion to cheek and tongue sides and shortened roots, against a keratocyst that runs lengthwise); the microscopic picture that confirms it; the treatment with fewer recurrences in a named meta-analysis (resection); and the radiographic change that would have pointed to malignancy instead. The box says what is felt, never multilocular, soap bubble or resorption (the image shows them). Normal calcium and parathyroid hormone rule out a brown tumor. Do not offer odontogenic myxoma or a vascular malformation in item 1: the image cannot exclude them (OTU-10). Items 2 to 4 say \"the leading diagnosis\" or \"this tumor\".",
+   "box": {
+    "patient": "Male, 36 years old",
+    "cc": "\"My lower right jaw has slowly been getting bigger.\" (about 1 year)",
+    "hx": [
+     "Seasonal allergies",
+     "Cetirizine 10 mg as needed",
+     "No previous jaw surgery or radiation",
+     "No dental visit in 6 years",
+     "No known drug allergies",
+     "Never smoked; electrician"
+    ],
+    "findings": [
+     "BP 122/76 mmHg, pulse 68/min",
+     "Right body, angle and ramus of the mandible: hard, painless enlargement that can be felt on both the cheek side and the tongue side",
+     "Overlying mucosa normal; maximal opening 44 mm",
+     "Lower lip and chin sensation normal on both sides",
+     "Tooth 30 slightly mobile, no caries",
+     "Serum calcium and parathyroid hormone normal",
+     "Panoramic radiograph: see image"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "ameloblastoma-vs-okc",
+     "refs": [
+      "OTU-2",
+      "OCY-7",
+      "FOB-6",
+      "FOB-7",
+      "OCY-4"
+     ],
+     "cog": 3,
+     "stem": "Reads the radiograph with the exam; asks the most likely diagnosis (key: ameloblastoma; distractors odontogenic keratocyst, dentigerous cyst, central giant cell granuloma, which favors young women and the front of the mandible).",
+     "img": "img-opath-0004"
+    },
+    {
+     "phase": "dx",
+     "concept": "ameloblastoma-histology",
+     "refs": [
+      "OTU-1",
+      "OCY-6",
+      "OCY-12",
+      "FOB-6"
+     ],
+     "cog": 1,
+     "stem": "Asks which microscopic picture would confirm the leading diagnosis (key: islands bordered by palisaded columnar cells with nuclei away from the basement membrane, around a loose center; distractors a thin corrugated parakeratin lining, ghost cells, giant cells in a bloody stroma)."
+    },
+    {
+     "phase": "tx",
+     "concept": "ameloblastoma-recurrence",
+     "refs": [
+      "OTU-3",
+      "OTU-1"
+     ],
+     "cog": 2,
+     "stem": "In a 2021 meta-analysis of this tumor, asks which treatment had the lowest recurrence (key: resection; distractors enucleation, curettage, marsupialization)."
+    },
+    {
+     "phase": "dx",
+     "concept": "malignant-jaw-lucency-signs",
+     "refs": [
+      "OCY-1",
+      "OTU-12",
+      "FOB-12"
+     ],
+     "cog": 2,
+     "stem": "Asks which radiographic change would have raised the most concern for a malignant tumor instead (key: a ragged, poorly defined margin with soft-tissue extension; distractors thin partitions, a displaced molar, a thin curved outer border)."
+    }
+   ]
+  },
+  {
+   "id": "c-opath-0006",
+   "units": [
+    "opath"
+   ],
+   "outline": "A firm, off-midline palatal swelling beside vital teeth with new altered sensation. Items: its most likely origin (minor salivary gland tumor; not a torus, which is midline and bone hard, not an abscess, since the teeth are vital, not smoker's palate in a nonsmoker); how often such growths here are malignant (about half, NCI named); the type from the microscopic picture (adenoid cystic carcinoma); and why review runs far past 5 years (late recurrence and distant spread). SGL-14 is partial: item 1 keys the site and vitality reasoning, not a ranked list of tumors. Item 2 says \"a growth like this at this site\", never salivary. The box never says nerve invasion or malignant. Name no metastatic site and do not use \"Swiss cheese\" (SGL-11).",
+   "box": {
+    "patient": "Female, 49 years old",
+    "cc": "\"There's a lump on the roof of my mouth that my tongue keeps finding.\" (2 years, tingling for 3 months)",
+    "hx": [
+     "Migraine",
+     "Sumatriptan 50 mg as needed; a multivitamin",
+     "Root canal treatment on tooth 14 done 8 years ago",
+     "No removable appliance",
+     "Allergy to latex (rash)",
+     "Never smoked; bakery owner"
+    ],
+    "findings": [
+     "BP 118/74 mmHg, pulse 72/min",
+     "Right side of the palate, where the hard palate meets the soft palate, 1 cm off the midline: 1.8 cm firm, rubbery swelling with intact, normal-colored mucosa; not bony hard",
+     "Teeth 2, 3 and 4 have no caries or restorations and respond normally to cold",
+     "No sinus tract or drainage",
+     "Reduced light touch over the swelling",
+     "No palpable cervical lymph nodes"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "palatal-salivary-swelling",
+     "refs": [
+      "SGL-14",
+      "LSN-8",
+      "PPS-1",
+      "WRL-4"
+     ],
+     "cog": 2,
+     "stem": "Asks the most likely origin of the swelling (key: a minor salivary gland tumor; distractors torus palatinus, periapical abscess from tooth 3, nasopalatine duct cyst)."
+    },
+    {
+     "phase": "dx",
+     "concept": "salivary-malignancy-by-site",
+     "refs": [
+      "SGL-7",
+      "SGL-14"
+     ],
+     "cog": 2,
+     "stem": "Using National Cancer Institute figures, asks about how often a growth like this at this site proves malignant (key: about 50%; distractors about 5%, about 20%, more than 90%)."
+    },
+    {
+     "phase": "dx",
+     "concept": "adenoid-cystic-carcinoma",
+     "refs": [
+      "SGL-11",
+      "SGL-8",
+      "SGL-10",
+      "SGL-9"
+     ],
+     "cog": 2,
+     "stem": "Microscopy shows cells in a cribriform pattern, some wrapped around small nerves. Asks the diagnosis (key: adenoid cystic carcinoma; distractors pleomorphic adenoma, mucoepidermoid carcinoma, Warthin tumor). Do not offer polymorphous adenocarcinoma, which also surrounds nerves (SGL-12)."
+    },
+    {
+     "phase": "fu",
+     "concept": "adenoid-cystic-carcinoma",
+     "refs": [
+      "SGL-11",
+      "SGL-13"
+     ],
+     "cog": 2,
+     "stem": "Five years after treatment for adenoid cystic carcinoma she asks why her checkups go on. Asks the usual pattern after treatment (key: frequent return at the first site and late distant spread)."
+    }
+   ]
+  },
+  {
+   "id": "c-opath-0007",
+   "units": [
+    "opath"
+   ],
+   "outline": "Two years of dry eyes and mouth with even parotid enlargement and new cervical caries; an antidepressant started long after the symptoms is the tempting wrong answer. Items: the cause (Sjogren disease); how given test results score on the 2016 ACR/EULAR criteria (3 + 1 = 4, which meets them); the drug that raises her own saliva flow; and the complication to exclude when one gland stays enlarged years later (B-cell lymphoma). Items 2 to 4 never name the disease. Item 2 lists the point values in its stem, so it asks for reasoning, and says they classify patients for studies. The box never says autoimmune.",
+   "box": {
+    "patient": "Female, 57 years old",
+    "cc": "\"My mouth is so dry I can't swallow crackers, and my eyes feel sandy.\" (about 2 years)",
+    "hx": [
+     "Hypothyroidism; anxiety",
+     "Levothyroxine 88 mcg daily; sertraline 50 mg daily, started 4 months ago",
+     "No head or neck radiation; hepatitis C test negative last year",
+     "Four new fillings in the past 18 months after 20 years without caries",
+     "No known drug allergies",
+     "Never smoked; sips water all day; sixth-grade teacher"
+    ],
+    "findings": [
+     "BP 124/76 mmHg, pulse 74/min, temperature 36.7 °C",
+     "Mirror sticks to the cheek; no saliva pools in the floor of the mouth",
+     "Both parotid glands slightly and evenly enlarged, not tender",
+     "New cervical caries on teeth 6, 7, 11, 22 and 27",
+     "Facial movement normal",
+     "No palpable cervical lymph nodes"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "sjogren-diagnosis",
+     "refs": [
+      "SGL-4",
+      "SGL-5",
+      "XE-1",
+      "SGL-3",
+      "SAL-7"
+     ],
+     "cog": 2,
+     "stem": "Asks the most likely cause of her dryness (key: Sjogren disease; distractors a side effect of sertraline, mumps, a salivary stone)."
+    },
+    {
+     "phase": "dx",
+     "concept": "sjogren-diagnosis",
+     "refs": [
+      "SGL-5"
+     ],
+     "cog": 3,
+     "stem": "Results: anti-SSA (Ro) positive, unstimulated saliva flow 0.08 mL/min, Schirmer test 12 mm in 5 minutes. The stem gives the weights of the 2016 ACR/EULAR criteria (anti-SSA 3; flow of 0.1 mL/min or less 1; Schirmer of 5 mm or less 1). Asks what they show for the leading diagnosis (key: 4 points, which meets the criteria; distractors 5 points and met, 3 points and not met, 4 points and not met)."
+    },
+    {
+     "phase": "tx",
+     "concept": "sjogren-dry-mouth-care",
+     "refs": [
+      "XE-1",
+      "SGL-4"
+     ],
+     "cog": 2,
+     "stem": "She asks for a medicine that makes her own glands produce more saliva. Asks which one fits (key: pilocarpine; distractors nystatin, a saliva substitute, chlorhexidine rinse). Cevimeline is equally right: never offer both."
+    },
+    {
+     "phase": "fu",
+     "concept": "sjogren-lymphoma",
+     "refs": [
+      "SGL-6",
+      "SGL-3",
+      "SAL-7",
+      "SGL-9"
+     ],
+     "cog": 3,
+     "stem": "Four years later the right parotid has stayed firm and enlarged for 5 months, with no fever and no link to meals. Asks which complication of her disease must be excluded first (key: B-cell lymphoma; distractors a duct stone, mumps, a Warthin tumor)."
+    }
+   ]
+  },
+  {
+   "id": "c-opath-0008",
+   "units": [
+    "opath"
+   ],
+   "outline": "Symptom-free lucencies at the apices of vital lower incisors. Items: the diagnosis (periapical cemento-osseous dysplasia); how it changes on radiographs over the years (more opaque); what to do now (radiographic follow-up only); and the sign that would have pointed to cementoblastoma (an opaque mass fused to the root). Ancestry is in the box because it bears on the diagnosis (FOB-1). The box gives the cold responses as findings and never says vital, periapical disease or dysplasia. Items 2 and 3 never name the lesion; item 3 is asked about today, so it does not repeat item 2's key.",
+   "box": {
+    "patient": "Female, 45 years old, Black",
+    "cc": "None (\"I'm just here for my checkup.\")",
+    "hx": [
+     "No medical conditions",
+     "No medicines",
+     "No injury to the front teeth; no orthodontic treatment",
+     "Last dental visit 3 years ago",
+     "No known drug allergies",
+     "Never smoked; pharmacist"
+    ],
+    "findings": [
+     "BP 120/78 mmHg, pulse 70/min",
+     "Teeth 23 to 26: no caries, restorations or discoloration; normal response to cold; not tender to percussion",
+     "No swelling or sinus tract; probing depths 2 to 3 mm",
+     "Periapical radiograph, teeth 23 to 26: separate round radiolucencies, 3 to 5 mm, at the apices of teeth 24, 25 and 26; one has a small opaque spot in its center; the roots are intact",
+     "Posterior radiographs: no other bone changes"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "cemento-osseous-dysplasia",
+     "refs": [
+      "FOB-1",
+      "FOB-2",
+      "OCY-2",
+      "FOB-10"
+     ],
+     "cog": 2,
+     "stem": "Asks the most likely diagnosis (key: periapical cemento-osseous dysplasia; distractors radicular cysts, condensing osteitis, idiopathic osteosclerosis)."
+    },
+    {
+     "phase": "fu",
+     "concept": "cemento-osseous-dysplasia",
+     "refs": [
+      "FOB-2",
+      "FOB-1"
+     ],
+     "cog": 2,
+     "stem": "Asks how these areas usually look on radiographs taken years later (key: increasingly opaque; distractors joined into one large lucency, unchanged, healed with normal bone)."
+    },
+    {
+     "phase": "plan",
+     "concept": "cemento-osseous-dysplasia",
+     "refs": [
+      "FOB-2",
+      "OCY-2"
+     ],
+     "cog": 3,
+     "stem": "Asks the best management now (key: no treatment, with periodic radiographs; distractors root canal treatment of teeth 24 to 26, biopsy of the largest area, surgical removal)."
+    },
+    {
+     "phase": "dx",
+     "concept": "cementoblastoma-vs-look-alikes",
+     "refs": [
+      "OTU-11",
+      "FOB-2",
+      "FOB-10"
+     ],
+     "cog": 2,
+     "stem": "Asks which finding would instead have pointed to a cementoblastoma (key: an opaque mass fused to a root and hiding its outline; distractors a carious tooth with a necrotic pulp, several teeth involved, a normal response to cold)."
+    }
+   ]
+  },
+  {
+   "id": "c-opath-0009",
+   "units": [
+    "opath"
+   ],
+   "outline": "Creamy patches that wipe off in a man with two predisposing drugs and warfarin. Items: recognition from the photograph and the wipe test (pseudomembranous candidiasis); the items in his history that favor it (inhaled corticosteroid and recent broad-spectrum antibiotic); the antifungal that avoids the warfarin interaction (nystatin suspension); and, for a separate plaque that stays after treatment and is biopsied, what result at review would settle its cause (it clears completely). Items 2 to 4 never name the infection or the drug: item 4 says \"the same organism\" and \"after treatment\", never fungus, hyphae, yeast or antifungal. Never offer a clotrimazole troche (AF-3 is unverified) or a caustic burn, which also wipes off (LSN-5).",
+   "box": {
+    "patient": "Male, 70 years old",
+    "cc": "\"The back of my mouth burns and everything tastes bad.\" (10 days)",
+    "hx": [
+     "Chronic obstructive pulmonary disease; atrial fibrillation; osteoarthritis",
+     "Fluticasone and salmeterol inhaler twice daily, does not rinse afterward; warfarin 5 mg daily; metoprolol 25 mg twice daily; acetaminophen as needed",
+     "Amoxicillin with clavulanate for a chest infection, finished 6 days ago",
+     "No removable dentures",
+     "No known drug allergies",
+     "Quit smoking 9 years ago after 40 years; retired machinist"
+    ],
+    "findings": [
+     "BP 136/80 mmHg, pulse 76/min, temperature 36.8 °C; INR 2.6 last week",
+     "Soft palate: see photograph; the white material wipes off with gauze and leaves a red surface that bleeds slightly",
+     "Tongue lightly coated",
+     "Oral hygiene fair; no plaque or food debris on the palate",
+     "No palpable cervical lymph nodes"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "candidiasis-recognition",
+     "refs": [
+      "WRL-7",
+      "LSN-6",
+      "OPM-3",
+      "WRL-11"
+     ],
+     "cog": 2,
+     "stem": "Reads the photograph with the wipe result; asks the diagnosis (key: pseudomembranous candidiasis; distractors leukoplakia, food debris, plaque-type lichen planus).",
+     "img": "img-opath-0005"
+    },
+    {
+     "phase": "dx",
+     "concept": "candidiasis-recognition",
+     "refs": [
+      "WRL-7",
+      "WRL-8"
+     ],
+     "cog": 2,
+     "stem": "Asks which parts of his history most favor this condition (key: the inhaled corticosteroid and the recent antibiotic; distractors warfarin and metoprolol, acetaminophen and arthritis, atrial fibrillation and past smoking)."
+    },
+    {
+     "phase": "tx",
+     "concept": "candidiasis-drug-choice",
+     "refs": [
+      "AF-1",
+      "CDN-23",
+      "AF-2",
+      "WRL-7"
+     ],
+     "cog": 3,
+     "stem": "Asks which drug best fits his history (key: nystatin oral suspension; distractors fluconazole, miconazole, valacyclovir)."
+    },
+    {
+     "phase": "fu",
+     "concept": "hyperplastic-candidiasis",
+     "refs": [
+      "WRL-9",
+      "OPM-12",
+      "WRL-8"
+     ],
+     "cog": 3,
+     "stem": "Three weeks after treatment the palate is clear, but a nodular white-and-red plaque, first seen today, sits just inside the left corner of the mouth and does not wipe off. A biopsy shows the same organism in the surface layer and no dysplasia, and treatment for it is given again. Asks which finding at review would confirm that the infection explains the whole plaque (key: the plaque is completely gone; distractors: it stays but is now evenly white, it stays but is smaller and no longer sore, it stays but a swab no longer grows the organism). The biopsy is given, never the key (Sam, 2026-12-22). A plaque that stays needs its diagnosis settled again: the explanation says so."
+    }
+   ]
+  },
+  {
+   "id": "c-opath-0010",
+   "units": [
+    "opath"
+   ],
+   "outline": "A preschool child with fever, then ulcers all over the mouth and swollen, bleeding gingiva; the story then follows her through her teens. Items: the diagnosis (primary herpetic gingivostomatitis; the gingivitis and front-of-mouth ulcers are against herpangina, the clear hands and feet against hand-foot-and-mouth disease); where the same virus would come back inside a healthy mouth (hard palate or attached gingiva); the reaction with target lesions after a lip sore (erythema multiforme); and prevention of repeated attacks (continuous oral antiviral). The box never says herpes. Items 2 to 4 say \"the same virus\" or \"a lip sore\". Site and gingivitis are strong clues, not proof (ULV-8): ask \"most likely\".",
+   "box": {
+    "patient": "Female, 4 years old",
+    "cc": "\"She's had a fever, she won't eat, and now her gums are bleeding.\" (mother; 4 days)",
+    "hx": [
+     "Healthy; born at term",
+     "Acetaminophen for fever, two doses a day; no other medicines",
+     "Vaccines up to date",
+     "Attends preschool; an aunt had a crusted lip sore last week",
+     "No known drug allergies",
+     "First dental visit at age 2; no caries"
+    ],
+    "findings": [
+     "Temperature 38.7 °C, pulse 118/min",
+     "Many small round ulcers, some joined, on the tongue, lower lip, gingiva and hard palate; two unbroken 2 mm vesicles on the lip",
+     "Gingiva swollen, bright red and bleeding around all the teeth",
+     "Tender submandibular lymph nodes on both sides",
+     "Hands, feet and trunk clear",
+     "Drooling; moist mucosa; still drinking"
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "primary-herpetic-gingivostomatitis",
+     "refs": [
+      "ULV-8",
+      "ULV-10",
+      "ULV-7",
+      "ULV-4"
+     ],
+     "cog": 2,
+     "stem": "Asks the most likely diagnosis (key: primary herpetic gingivostomatitis; distractors herpangina, hand-foot-and-mouth disease, minor aphthous stomatitis)."
+    },
+    {
+     "phase": "dx",
+     "concept": "aphthous-vs-herpes",
+     "refs": [
+      "ULV-9",
+      "ULV-3",
+      "ULV-4"
+     ],
+     "cog": 2,
+     "stem": "At age 15 and healthy, she gets a cluster of tiny ulcers from the same virus inside her mouth. Asks the most likely site (key: the hard palate; distractors the floor of the mouth, the soft palate, the inside of the cheek)."
+    },
+    {
+     "phase": "dx",
+     "concept": "em-vs-sjs",
+     "refs": [
+      "ULV-17",
+      "ULV-18",
+      "ULV-12",
+      "ULV-10"
+     ],
+     "cog": 3,
+     "stem": "At age 17, 10 days after a lip sore and with no medicines, she has crusted, bleeding lips and raised round spots with three color rings on the hands. Asks the diagnosis (key: erythema multiforme; distractors Stevens-Johnson syndrome, pemphigus vulgaris, hand-foot-and-mouth disease)."
+    },
+    {
+     "phase": "prev",
+     "concept": "em-antiviral-prophylaxis",
+     "refs": [
+      "ULV-17",
+      "AV-1"
+     ],
+     "cog": 2,
+     "stem": "The same rash returns five times in a year, each time after a lip sore. Asks the best way to prevent more attacks (key: continuous daily oral antiviral; distractors a daily antibiotic, a daily antihistamine, a topical corticosteroid between attacks)."
+    }
+   ]
+  }
+ ]
+}

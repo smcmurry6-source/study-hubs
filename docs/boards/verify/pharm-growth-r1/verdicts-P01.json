@@ -1,0 +1,114 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C calls four tablets four doses. The box gives a tablet count without specifying the number of administrations.",
+        "suggestion": "Say that four tablets containing 5 mg each supply 20 mg of oxycodone."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only option above the maximum. A learner who recognizes an overdose can pick it without working out the requested margin.",
+        "suggestion": "Replace B with 625 mg above, the result of counting one extra combination tablet, and reorder the choices."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation omits the long-term, low-dose qualifiers in the OPI-6 example of a stable benzodiazepine regimen. The patient’s lorazepam dose is unknown.",
+        "suggestion": "Describe the CDC example as severe acute pain in a patient receiving long-term, stable, low-dose benzodiazepine therapy. Keep B because ibuprofen controls her pain."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A combines three familiar precautions. C advocates rapid injection and D an increased dose, leaving B as the only credible competitor. A stands out even without recognizing the interaction.",
+        "suggestion": "Give the options parallel wording. For example, hold slow injection and monitoring constant in the stem and vary the vasoconstrictor and dose in the options."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "C identifies the two drugs, but the stem and explanation imply broad FDA approval for dry mouth. Both have an indication for Sjögren-associated dry mouth, and pilocarpine also has one for head and neck radiotherapy. The case suggests medication-related dryness and establishes neither indication.",
+        "suggestion": "Ask which two oral drugs are each FDA approved for dry mouth associated with Sjögren syndrome. Cite the indications from both labels and distinguish this recall question from prescribing for this patient."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The dx phase does not fit identification of approved treatments.",
+        "suggestion": "Use tx for this drug identification item."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "AF-1 states how to hold and swallow nystatin in its summary, but its quoted passage ends after the distribution of the dose. The distinction between A and C depends on the swallowing instructions.",
+        "suggestion": "Extend the nystatin label quotation to include retention in the mouth before swallowing."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C is the only qualifying procedure, but the explanation reads as instructions to proceed with apparently elective scaling during a short course of doxycycline.",
+        "suggestion": "Keep the indication question and add that elective scaling can be deferred until at least 10 days after the course when feasible, citing IE-10."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "R09 already explains why the current doxycycline course rules out A and D. Of the remaining identical azithromycin doses, B introduces an unexplained two-hour delay. A learner can choose C without knowing the missed-dose window.",
+        "suggestion": "Specify that an appropriate antibiotic from another class is available and ask for the latest time it may be given. Use four time intervals measured from completion of extraction and key two hours."
+      }
+    ]
+  }
+]

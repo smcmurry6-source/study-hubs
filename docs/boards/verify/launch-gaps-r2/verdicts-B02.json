@@ -1,0 +1,165 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box gives 90% on 2 L/min but not whether that is her usual reading. A new drop to 90% would argue for deferring the filling and calling her physician, which no option offers.",
+    "suggestion": "Write 'Oxygen saturation 90% on 2 L/min, her usual'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue 'skip the sedative' reads as an absolute ban; RES-14 says caution, not an absolute ban, and the explanation itself leaves room to plan with her physician.",
+    "suggestion": "Cue: 'COPD on oxygen: sit up, and try coaching before any sedative'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The teaching point (an open question to the physician gets a better answer than 'cleared?') is reasoning; EN-137 only supports sending the reason for referral and the relevant history, and it concerns dentist-to-dentist referral.",
+    "suggestion": "Note in the record that this step is our reasoning."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The why line for D says 'He has no fever or swelling', but the box gives no temperature, only 'no swelling'. Fever matters in sickle cell disease (it needs urgent medical care and would change the antibiotic decision), so the rejection of D rests on a fact the student was never given.",
+    "suggestion": "Add 'Temperature 98.4 F' to Current Findings."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The pulp is dead and the canal is infected' and 'the infection in the bone' are stated as certain. EN-94's own condition says not every apical lesion is proof of infection, and this pulp died from blocked vessels in an intact tooth. The bone change is usually an inflammatory response to the canal.",
+    "suggestion": "Say 'the pulp is dead and the canal has most likely become infected'; in B, 'Waiting lets the bone loss at the root end grow'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation leaves out what parents should do if she is exposed: call her physician at once, since infants too young for MMR can be given immune globulin within 6 days.",
+    "suggestion": "Add one sentence: 'If she is exposed, call her physician the same day.' Cite a fact for it."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D adds 'she needs no other step', an absolute that marks it as wrong.",
+    "suggestion": "'Wait for her routine dose at 12 months'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The acetaminophen statements (often too weak, can hide a fever) are right but not supported by the one cited fact, CH-12.",
+    "suggestion": "Cite a fact for acetaminophen masking fever in neutropenia."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only option that brings in the oncology team, a safe-sounding cue.",
+    "suggestion": "Move the coordination to the stem ('With his oncology team's agreement, what should be added...') and shorten A to 'An opioid'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "New petechiae and bruises during chemotherapy call for a blood count the same day. The explanation says to tell the oncologist today, but D only says 'before any extraction', so the urgency is missing from the key.",
+    "suggestion": "D: 'Get a new blood count today, before any extraction', if option lengths allow."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line on tranexamic acid ('steadies a clot that has formed') has no cited fact.",
+    "suggestion": "Cite the tranexamic acid fact."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the union of B and C (two widths, by probe, exact spot) and is the longest option, so a test-wise student can pick it by convergence.",
+    "suggestion": "Lengthen C, e.g. '6 mm by probe, left cheek, smooth, pink and firm', so that D is not the longest."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'With no measurement, it can't show a change of a few millimeters' is a little strong: a photo with a tooth in view gives a rough scale.",
+    "suggestion": "'With no measurement or scale, it can't reliably show...'"
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says sipping sweet coffee 'adds to her risk', but on the ADA form for patients over 6, frequent or prolonged between-meal sugar exposure is itself a high-risk condition (CAR-10). Students may think the cavities are her only high-risk finding.",
+    "suggestion": "'Sipping sweet coffee all morning is a high-risk condition on the form too, so her plan should...'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The form's threshold (3 or more lesions or restorations in 36 months) is never stated.",
+    "suggestion": "Add 'the form counts three or more in the last 36 months'."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ }
+]

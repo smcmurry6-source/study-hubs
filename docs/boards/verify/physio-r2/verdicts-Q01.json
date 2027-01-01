@@ -1,0 +1,63 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D is unique because of FAD synthesis. Eggs and milk are also riboflavin sources, so the diet does little to support an actual B2 deficiency in this patient.",
+        "suggestion": "Keep the conditional stem. Add that the fissures alone do not establish deficiency and that the FAD association identifies D."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "A is correct, but the item has only three options (A–C). SFL-1 confirms these exhaust the major gland types, so a fourth gland outside this set would be ruled out by the stem.",
+        "suggestion": "Ask which pair describes sublingual saliva compared with parotid saliva. Use A, higher viscosity and lower amylase activity, B, higher viscosity and higher activity, C, lower viscosity and lower activity, and D, lower viscosity and higher activity. Update the explanation and four rationales using SFL-2."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A correctly predicts the immediate response, but the options label the respiratory variable simply CO₂, which can also refer to total CO₂ on a chemistry panel.",
+        "suggestion": "Specify arterial CO₂ partial pressure (PaCO₂) in the stem and use PaCO₂ in A–D."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

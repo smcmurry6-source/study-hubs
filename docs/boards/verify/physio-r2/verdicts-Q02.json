@@ -1,0 +1,66 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The model attributes fragility to low matrix production, then asks what restoring production would do. This points to 'less brittle' in C and D before the student considers how matrix affects bone. If the set is visible together, the stated production defect despite adequate mineral also points back to R05 C over A.",
+        "suggestion": "Ask about normal tissue without supplying a proposed defect for the girl. For example, 'Which cells deposit the organic matrix of new bone, and how does that matrix affect brittleness at a given mineral content?' Update the rationale to explain the role of collagen without referring to restoration."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "In 'when ATP binds to it,' the pronoun could refer to actin or to the myosin head. C is correct for ATP binding to myosin.",
+        "suggestion": "Use 'A masseter myosin head is attached to actin. What happens first when ATP binds to the myosin head?'"
+      }
+    ]
+  }
+]

@@ -1,0 +1,114 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The item tests recall of one 2017 review and the fearful-child box is not used; 'gentler but less durable' is also guessable.",
+    "suggestion": "Ask how ART compares in the evidence without naming the year, or ask for the plan for this child."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The 'ends with the tooth numbness' halves are easy to reject, so only the one-side or both-sides choice is really tested.",
+    "suggestion": "Offer a tempting alternative in the second half of two options."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "Only three options (A-C); the required format is a single best answer among four, and three options raise the guess rate.",
+    "suggestion": "Add a fourth option, e.g., 'D. Class I is certain to develop' (the common belief that a flush plane guarantees Class I), with its own why line."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Tooth M usually exfoliates near or before the time tooth 21 erupts, so this appliance itself may need to be replaced before the successor is in place.",
+    "suggestion": "Ask 'how long should space be maintained' or add a sentence to the explanation about replacing the appliance if tooth M is lost."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A ('ends the practice's further duty') and D ('Dismiss the family ... now') are transparently wrong.",
+    "suggestion": "Soften A to 'Have him sign a refusal form and close the problem in the chart'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box says the father declined 'after hearing options', yet the why line for C assumes he has not heard the consequences.",
+    "suggestion": "Write 'declines ... after hearing the alternatives, but before their risks are discussed'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Once sensors are ruled out, panoramic is the obvious extraoral choice even without knowing about ectopic eruption.",
+    "suggestion": "Consider an extraoral bitewing or lateral oblique as a distractor."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Qualified interpreter' appears only in the key and is the stock phrase.",
+    "suggestion": "Make one distractor 'a Spanish-speaking staff member without interpreter training'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Under ADA 2023 guidance' frames all four statements, but the facts in B (fewer major failures) and D (no anesthesia or preparation) come from AAPD and an umbrella review.",
+    "suggestion": "Drop 'Under ADA 2023 guidance' from the stem; A and C already name ADA 2023."
+   }
+  ]
+ }
+]

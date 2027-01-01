@@ -1,0 +1,113 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Each distractor is ruled out by its own dedicated box line (no tooth or appliance contact for A, no fading on stretch for B, negative smear and no change with nystatin for D), so the item is mostly elimination. The key is still correct and single best, and the photograph fits it (flat white plaque on the ventral tongue and floor of the mouth).",
+          "suggestion": "Acceptable at cognitive level 2. No change required."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photograph shows vivid red mucosa bordering and notching into the white patch. A student could read this as a red-and-white lesion, although no option depends on it and the box says there are no other red changes.",
+          "suggestion": "Optionally describe the surrounding mucosa in the box, for example 'the mucosa around the patch looks normal for the floor of the mouth'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only noncommittal option. A, B and D each assert a specific tissue finding, and B and D add a flat 'would have made the patch ...' claim that a test-wise student can discard.",
+          "suggestion": "Optionally soften B and D (for example 'early invasion is unlikely while the patch is soft', 'dysplasia is unlikely without red areas') so their form is closer to C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (compare again in 6 months) is weak for a patch already present for 4 months. C and D both end in 'take tissue if ...', which signals that tissue is the definitive test and leaves A as the only unconditional choice.",
+          "suggestion": "Optionally reword C and D to end on the adjunct result, for example 'Stain the patch with toluidine blue to decide whether a biopsy is needed' and 'Send a brush sample for cytology to decide whether a biopsy is needed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The distractors are weak (high-dose vitamin A, switching to smokeless tobacco, cutting down), so B can be picked from general health knowledge. This is consistent with the difficulty 1 tag.",
+          "suggestion": "No change required."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says the patch is 'evenly white today with no red areas in it', and D is the only option that mentions red. The stem echoes the key's words and names the feature to look for, so a student can pick D without knowing that non-homogeneous leukoplakia carries the higher risk.",
+          "suggestion": "Cut the clause and write: 'Suppose testing of the patch finds no dysplasia or cancer, and he returns for regular checks. Which change at a later visit would raise the most concern for cancer?' If a baseline is needed because the photograph shows red mucosa around the patch, state it in neutral terms ('the patch is homogeneous today') or make at least one distractor mention red as well, such as mild redness of the gingiva away from the patch."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

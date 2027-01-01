@@ -13,8 +13,11 @@
    single-file hubs' pages and the separate widget files they load by name are cached as they are used.
    Not here on purpose: widget/hub-art/outfits.js and the set files in widget/hub-art/place/ (fetched
    only when that outfit or set is drawn). */
-var VERSION = 'sh-v89';
-var HUBS = [];   /* none live since Review of Systems archived (2026-12-10); its page stays until the boards hub reaches main */
+var VERSION = 'sh-v91';
+var HUBS = ['boards'];
+/* a hub's own files beside its page, and facts.json where its questions cite sources. Crown Harbor's files (hubs/boards/game/)
+   and the photos are left out: they're kept as they're used */
+var MORE = { boards: ['boards.css', 'pages.js', 'content/facts.json'] };
 /* the hubs above with no arcade: no arcade.js/css to keep (Review of Systems was one, Sam, 2026-11-19); with no
    figures, no figures.js/css. A hub with neither goes in both lists. */
 var NO_ARCADE = [];
@@ -22,13 +25,14 @@ var NO_FIGURES = [];
 var PRECACHE = ['./', 'index.html', 'hubs.js', 'manifest.webmanifest', 'assets/icon.svg',
   'widget/site.bundle.css', 'widget/dash.bundle.js', 'widget/hub.bundle.js', 'widget/rest.bundle.js', 'widget/hub-rest.bundle.js',
   'assets/fonts/nunito-sans-normal.woff2', 'assets/fonts/nunito-sans-italic.woff2', 'assets/fonts/vt323.woff2',
-  'widget/hub-art/class.js', 'widget/hub-art/board.js',
-  'widget/study-modes.js', 'widget/study-modes.css', 'widget/case-sets.js', 'widget/case-sets.css', 'widget/guide.js', 'widget/guide.css', 'widget/sheet.js', 'widget/sheet.css', 'widget/journeys.js', 'widget/hub-art/journeys.js',
+  'widget/hub-art/class.js', 'widget/hub-art/board.js', 'widget/hub-art/boards-units.js',
+  'widget/study-modes.js', 'widget/study-modes.css', 'widget/case-sets.js', 'widget/case-sets.css', 'widget/mock-exam.js', 'widget/mock-exam.css', 'widget/guide.js', 'widget/guide.css', 'widget/sheet.js', 'widget/sheet.css', 'widget/journeys.js', 'widget/hub-art/journeys.js',
   'widget/place.js', 'widget/place.css', 'widget/hub-art/place.js', 'widget/shop.js', 'widget/shop.css', 'widget/hub-art/shop.js',
   'widget/bowling.js', 'widget/hub-art/bowling.js', 'widget/trophies.js', 'widget/trophies.css', 'widget/hub-art/trophies.js',
   'widget/rankup.js', 'widget/prize.js', 'widget/tour.js', 'widget/games.js', 'widget/games.css', 'widget/teeth.js', 'widget/cases.js', 'widget/cases.css', 'widget/recap.js'];
 HUBS.forEach(function(h){
   PRECACHE.push('hubs/' + h + '/', 'widget/hub-art/' + h + '.js');
+  (MORE[h] || []).forEach(function(f){ PRECACHE.push('hubs/' + h + '/' + f); });
   ['core.json', 'questions.json', 'notes.json', 'study.json'].concat(NO_FIGURES.indexOf(h) > -1 ? [] : ['figures.js', 'figures.css'], NO_ARCADE.indexOf(h) > -1 ? [] : ['arcade.js', 'arcade.css']).forEach(function(f){ PRECACHE.push('hubs/' + h + '/content/' + f); });
 });
 /* one file failing (a hub without an arcade, a slow phone) must not stop the rest: add them one by one */

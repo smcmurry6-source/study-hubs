@@ -1,0 +1,104 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Additional' has nothing stated to be additional to.",
+        "suggestion": "Write 'Besides its presence, which radiographic features of tooth 20...'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C (regain, then remove the appliance with no retention) is a throwaway.",
+        "suggestion": "Replace it with 'Extract the primary first molar to gain room'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C (crown and loop) and D (band and loop) are the same kind of appliance, so both can be discarded together, and B is plainly removable. The key falls out by elimination.",
+        "suggestion": "Ask which appliance suits bilateral loss in the mandible, with options lingual holding arch, Nance appliance, band and loop and removable partial denture."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem calls it a 'cemented' maintainer and C is the only option about the band seal, so the key echoes the stem.",
+        "suggestion": "Say 'the maintainer' in the stem, or add a cement-related element to one distractor."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which pair matters most' is a judgement call: AAPD also lists appliance integrity and soft tissue injury.",
+        "suggestion": "Ask 'Which pair best detects loss of retention and eruption interference?' or similar."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Casts are the only option that is not a radiograph, and 'direct measurement' points to them.",
+        "suggestion": "Offer intraoral photographs or periapical films instead of one cephalogram."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "First molars and lateral incisors are already erupted by late mixed dentition, so B follows from eruption sequence alone.",
+        "suggestion": "Acceptable; difficulty could be 1."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and B are implausible waits, and the findings describe the shift plainly.",
+        "suggestion": "Replace A with 'Selectively grind the primary canines and reassess' only if it can be made clearly second best."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Recalling the midpalatal suture is level 1 recall.",
+        "suggestion": "Tag cognitive level 1."
+      }
+    ]
+  }
+]

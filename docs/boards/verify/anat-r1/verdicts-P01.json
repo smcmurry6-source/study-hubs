@@ -1,0 +1,114 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem phrase 'alongside the muscles of mastication and mandibular ramus' directly echoes 'Mandibular nerve (V3)' in keyed Option D (the only option mentioning mandibular, alveolar, or maxillary structures), while Options A, B, and C list distant cervical, carotid, pharyngeal, or tongue structures. A test-wise student can pick D from basic V3/ramus word association without knowing the fascial boundaries or contents of the masticator space.",
+        "suggestion": "Delete the redundant phrase 'alongside the muscles of mastication and mandibular ramus' from the stem (the stem already states fluid tracks along the medial pterygoid and masseter muscles within the investing deep cervical fascia) and replace one distant neck distractor (such as Option A) with adjacent parotid-space neurovascular structures (e.g., facial nerve, retromandibular vein, and external carotid artery) so D is not the lone jaw-region option."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged cognitive level 3 and difficulty 3, which is inflated for a direct identification of masticator-space contents once the fascial compartment is explicitly described in the stem.",
+        "suggestion": "Lower tags to cognitive level 2 and difficulty 2."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "All three distractors (Options A, C, and D) begin with 'Inferiorly...', whereas only keyed Option B begins with 'Through...', breaking option parallelism and creating an odd-one-out structural cue. In addition, Option D ('Inferiorly from the skull base to the coccyx') reads awkwardly as an answer to 'where does this uninterrupted fascial conduit lead?'.",
+        "suggestion": "Start Option B with 'Inferiorly through the posterior mediastinum to the diaphragm, risking descending necrotizing mediastinitis' and revise Option D to 'Inferiorly along the vertebral column to the coccyx, risking spread throughout the prevertebral compartment'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The Explanation, Why C, Why D, and Memory cue never name the submandibular gland, instead using vague circumlocutions ('this inferior major salivary gland', 'this salivary gland capsule', 'the salivary gland capsule'). While omitting 'submandibular' from the stem sensibly avoids cueing R01, omitting the gland's name from the teaching text—especially the standalone Memory cue, where 'the salivary gland capsule' is ambiguous with the parotid capsule—weakens educational clarity.",
+        "suggestion": "Keep the stem wording unchanged to prevent cueing R01, but explicitly name the 'submandibular gland' in the Explanation, Why C, Why D, and Memory cue."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Within Case Set 2, the immediately following item (R07) describes a post-procedure deficit of 'reduced light touch and loss of sweet and salty taste on the right anterior two-thirds of the tongue, while posterior tongue sensation and midline tongue protrusion remain intact' and calls the injured structure 'the injured CN V3 sensory trunk' in Option A. Whenever students can navigate back and forth across case-set items (as on the INBDE), R07 telegraphs that the endangered nerve in R06 is Option D (lingual nerve) and explicitly eliminates Option A (hypoglossal nerve) and Option C (mylohyoid nerve) without requiring knowledge of Wharton's duct surgical anatomy.",
+        "suggestion": "Decouple R06 from R07 (for example, move R07/R08 to a separate mandibular third-molar extraction follow-up vignette, or refocus R06 on a distinct surgical-anatomy concept such as the mylohyoid boundary or Wharton's duct/sublingual caruncle relationship) so the follow-up palsy in R07 does not reveal R06's key."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged cognitive level 3, which is inflated because the stem explicitly supplies the nerve's hallmark anatomical trajectory ('descends lateral to the duct, passes beneath it, and turns medially toward the tongue'), making this direct anatomical recall.",
+        "suggestion": "Change cognitive level from 3 to 2."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "In an apparent effort to avoid leaking R06, Option A, the Explanation, Why A, and the Memory cue never name the lingual nerve and instead call it 'the injured CN V3 sensory trunk', 'the oral-floor CN V3 sensory trunk', or 'V3 sensory trunk'. Anatomically, the chorda tympani specifically joins the lingual nerve (a branch of the posterior division of V3), not the main V3 sensory trunk, and withholding the nerve's real name makes the option imprecise and the teaching text confusing.",
+        "suggestion": "Once R06/R07 cross-item cueing is resolved, explicitly name the 'lingual nerve (CN V3)' in Option A, the Explanation, Why A, and the Memory cue."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Case-set cueing: R07 leaks the answer to earlier item R06 (reporting post-op loss of light touch and taste on the right anterior two-thirds of the tongue with intact midline tongue protrusion, plus 'injured CN V3 sensory trunk' in Option A, identifies the lingual nerve and rules out hypoglossal and mylohyoid nerves in R06) and also partially undercuts R08's primary distractor (Option C, CN V3) by establishing that the right anterior V3 nerve is injured while posterior tongue sensation is intact.",
+        "suggestion": "Separate R07 (and R08) into an independent post-extraction vignette (e.g., after surgical removal of an impacted mandibular third molar) or redesign R06 so R07's post-op deficit does not telegraph R06's key."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "Specifying 'sweet and salty taste' on the anterior two-thirds of the tongue in R07 alongside 'bitter taste' on the posterior circumvallate papillae in R08 subtly echoes the outdated regional 'tongue map' myth, even though all taste modalities are detected across all taste-bud-bearing regions.",
+        "suggestion": "Use 'loss of taste' (or 'loss of gustatory sensation') in R07 rather than pairing sweet/salty anteriorly with bitter posteriorly."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Because earlier item R07 establishes that the patient's right anterior-tongue V3 nerve is injured while posterior tongue sensation remains intact, a test-wise student can eliminate R08's intended primary distractor (Option C, CN V3) from case continuity alone, though students must still distinguish CN IX from CN X and CN XII.",
+        "suggestion": "If R07 and R08 remain in the same case set, verify that R08 does not rely on CN V3 being its sole plausible distractor, or frame R08 independently of the unilateral injury."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "Pairing 'bitter taste' on the posterior circumvallate papillae with R07's 'sweet and salty taste' anteriorly subtly reinforces the outdated 'tongue map' misconception; circumvallate papillae detect all taste qualities, not exclusively bitter.",
+        "suggestion": "Replace 'intact bitter taste' with 'intact taste sensation' (or 'intact gustatory perception')."
+      }
+    ]
+  }
+]

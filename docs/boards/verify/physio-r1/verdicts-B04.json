@@ -1,0 +1,84 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C is the principal group, but 'bears much of the force' leaves the amount unspecified. The explanations for B and D rely on which group contributes most.",
+        "suggestion": "Ask which fiber group provides the main resistance to intrusion of tooth 19 during chewing."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks about 'transmission' without naming what is transmitted. C gives the chance of inheriting the variant. Under the stated recessive model the father's daughters would all inherit the variant, but none would be expected to have the disorder with a mother who lacks it.",
+        "suggestion": "Ask for the respective probabilities that each daughter inherits the familial variant from the affected father and that each son inherits it from the patient."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "C identifies the two cranial nerves at brainstem exit. The broader verb 'carry' gives B a plausible anatomical defense. The lingual nerve (V3) carries preganglionic salivary fibers after the chorda tympani joins it. The explanation for B never addresses that distinction.",
+        "suggestion": "Ask which two cranial nerves carry preganglionic salivary fibers as they leave the brainstem. Explain that trigeminal branches convey fibers farther along the route, and cite an anatomy source for that detail if added."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Naming pellagra in the history lets a student select D by recognizing the deficiency alone, bypassing the intended NAD association.",
+        "suggestion": "If the target is coenzyme recall, omit the named diagnosis and ask which vitamin is a precursor of NAD."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B is the only pair with different risks. The stem emphasizes that the parental genotypes differ, so a student expecting any difference can pick B without calculating either risk.",
+        "suggestion": "Change D to '50% and 0%' to test confusion between carrier and disease risk in the first couple. Update D's explanation accordingly."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "C's claim that a milder presentation can suggest carrier status is unsupported in this case. Both heterozygotes have a characteristic manifestation of the syndrome. Calling the child's milder phenotype a clue to carrier status risks confusing variable expressivity with unaffected recessive carriage.",
+        "suggestion": "Replace C's rationale with 'Both mother and child have lower lip pits with one copy of the pathogenic variant. This fits autosomal dominant Van der Woude syndrome.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option A is the only option that carries a worked number ('a bone loss to age ratio of 0.2'), so the key does the calculation for the student and stands out as the most specific choice. B and D also repeat 'Grade B', which hints that B is not the answer.",
+        "suggestion": "Give each option a reason of the same kind. For example, change D to 'Grade B, because a ratio of 0.2 falls in grade B's range', so the student has to know the 0.25 cutoff. Or list the bare grades A, B and C plus one other choice."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says 'her periodontitis', but the box shows interdental CAL at only one site (tooth 14 mesial). The case definition needs interdental CAL at 2 or more non-adjacent teeth.",
+        "suggestion": "Add a finding such as 'Interdental CAL of 1-2 mm at several non-adjacent teeth' so she clearly meets the periodontitis case definition."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key depends on the 0.25 cutoff for % bone loss / age. PS-9 notes that this cutoff has no quote yet. The only quote shown covers the case phenotype.",
+        "suggestion": "Add a verbatim quote for the <0.25 / 0.25-1.0 / >1.0 cutoffs, from the chart or from Tonetti et al. 2018."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "medium",
+        "detail": "The item has a patient ask what raises their peri-implantitis risk, and the keyed 'exception' is smoking. The answer is accurate to the 2017 consensus wording ('inconclusive'). But in this counseling setting it teaches that smoking is not a real risk. Many textbooks, later reviews and board-style sources treat smoking as a risk factor for peri-implant disease and implant failure, and stopping smoking is still advised. A student could carry the wrong lesson into practice.",
+        "suggestion": "Drop the patient framing and keep it a recall item about the evidence statement, e.g. 'For which factor did the 2017 World Workshop judge the evidence linking it to peri-implantitis inconclusive?' Add one line to the explanation: 'Inconclusive is not the same as safe; smoking still harms implant outcomes, and stopping is advised.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The PI-5 quote supports 'history of severe periodontitis' and the inconclusive data for smoking and diabetes. It does not quote the strong evidence for poor plaque control (B) or missed maintenance (C), which two of the why lines rely on.",
+        "suggestion": "Extend the quote to the consensus sentence that names poor plaque control and no regular maintenance."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is a straight recall of an evidence statement, so cognitive level 2 overstates it.",
+        "suggestion": "Tag it cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A narrow, isolated deep pocket on a heavily restored tooth, with a radiolucency that joins the apex and runs along one root, is the classic J-shaped picture of a vertical root fracture. The explanation says the tooth 'lacks the root damage', but a radiograph alone cannot rule that out. The key is not affected, because a fracture would still be an endo-periodontal lesion (with root damage).",
+        "suggestion": "Change the finding to 'no fracture or perforation found on radiograph, transillumination and exploration', or soften the explanation to 'with no fracture or perforation found'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D (necrotizing periodontitis) is implausible: there is no pain, no necrosis and no bleeding. No student will spend time on it.",
+        "suggestion": "Replace D with a closer pulpal or periodontal diagnosis that the pocket rules out, e.g. 'Pulp necrosis with asymptomatic apical periodontitis alone'. Or use another periodontal entity that produces an isolated deep pocket."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B's why line relies on excluding 'an endodontic lesion draining through the marginal periodontium' from the case definition. The PS-2 quotes stop at exclusion 3.",
+        "suggestion": "Extend the PS-2 quote to include exclusion 4 (the endodontic lesion)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The chief complaint ('front teeth have spread apart and feel loose') echoes the key almost word for word. A test-wise student may pick the finding the patient complains about.",
+        "suggestion": "Change the chief complaint to something neutral, e.g. 'My gums bleed and I have trouble chewing.' (8 months). Keep the flaring and mobility in the Findings."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The item has only 3 options (RT1, RT2, RT3). The house style requires 4, and with 3 a guess is right a third of the time.",
+        "suggestion": "Make the options type plus reason, with 4 parallel choices: A 'RT1, because the probing depth is only 2 mm'; B 'RT2, because interproximal loss (4 mm) does not exceed buccal attachment loss (5 mm)'; C 'RT3, because interproximal loss (4 mm) exceeds the recession depth (3 mm)'; D 'RT3, because the interproximal CEJ is no longer visible'. Keep the lengths similar."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A and D are both 'Stage II', and both of their reasons are true statements about his severity (coronal-third bone loss, worst CAL 4 mm). If stage II were the answer, both would be correct, so a test-wise student rules out both without knowing the staging rules. That leaves B and C, and C is the more specific of the two (Class II, tooth 3). The item can be answered without knowing that furcation involvement is a stage III complexity factor.",
+        "suggestion": "Use four different stages, each with one reason: 'Stage I, because no teeth were lost to periodontitis'; 'Stage II, because his worst interdental CAL is 4 mm'; 'Stage III, because of the Class II furcation at tooth 3'; 'Stage IV, because a molar has furcation involvement'. Keep the lengths similar."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (stage IV for any furcation involvement) is weak once a student knows furcation involvement is a complexity factor at all.",
+        "suggestion": "Acceptable after the fix above. Or use 'Stage IV, because he has a Class II furcation and pockets of 5 mm'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "MG-1's only quote defines the cervical step. Nothing quoted supports the key fact that gingival phenotype = gingival thickness + keratinized tissue width.",
+        "suggestion": "Add the workgroup 3 sentence that defines gingival phenotype as gingival thickness and keratinized tissue width."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is pure recall of a definition, so cognitive level 2 is high. A, C and D are easy to rule out, which fits difficulty 1.",
+        "suggestion": "Tag it cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says plaque-induced gingivitis is argued against by 'her clean mouth and the single inflamed site'. In the 2017 classification, though, prominent subgingival restoration margins are listed as a local predisposing factor of plaque-induced gingivitis, and a deep margin causes inflammation partly by holding plaque. What makes C wrong is 'from poor home care', not 'plaque-induced'. As written, the explanation teaches that inflammation at an invasive margin is not plaque-related.",
+        "suggestion": "Reword the explanation and C's why line: 'Her home care is good (plaque on 8% of surfaces) and only tooth 9 is inflamed, so poor home care does not explain it. The margin placed within the supracrestal tissue attachment is the local cause.' Optionally add that subgingival margins also hold plaque."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B's why line says 'Nothing shows attachment loss at tooth 9', but the box gives no CAL and no bone level for tooth 9 apart from the margin-to-crest distance.",
+        "suggestion": "Add 'Tooth 9: no attachment loss; crestal bone level matches the neighboring teeth' to the Findings."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem asks what explains the inflammation, which is a diagnosis question, but it is tagged 'phase plan'.",
+        "suggestion": "Tag it phase dx."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The PS-11 quote covers only the name change. The fact the key rests on (margins within the supracrestal tissue attachment are associated with inflammation and loss of support) is not quoted.",
+        "suggestion": "Add the workgroup 3 sentence on restoration margins within the supracrestal connective tissue attachment."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line says implant 30 'has 4 mm of bone loss'. With no baseline, what is known is a bone level 4 mm apical to the top of the intraosseous part, not a measured loss.",
+        "suggestion": "Reword it as 'its bone level is 4 mm apical to the top of the intraosseous portion, with a 7 mm pocket'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Implant 30' is shorthand. The history correctly says 'implant at site 30'.",
+        "suggestion": "Use 'the implant at site 30' in the stem and findings."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Two options give grade B (C and D), and C has the only absolute word ('always'). Both are mild cues against those options.",
+        "suggestion": "Change C to a different grade with a plausible wrong reason, e.g. 'Grade A, because his plaque is only moderate'. Or drop 'always': 'Grade B, the starting assumption for every patient'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "D's why line uses the % bone loss / age cutoffs, and PS-9 notes they have no quote yet.",
+        "suggestion": "Add the quote for the indirect-evidence cutoffs."
+      }
+    ]
+  }
+]

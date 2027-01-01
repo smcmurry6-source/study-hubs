@@ -1,0 +1,24 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A to C are everyday advertising lines and D alone announces an HIV test result, so D is picked for being strange, without knowing Advisory Opinion 5.F.5.", "suggestion": "Give at least one distractor a similarly sensitive but permitted health or safety claim, stated with its needed context."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "C's 'Federal malpractice law' is implausible and contrasts with the key's 'under state law'.", "suggestion": "C: 'It starts on the date of treatment regardless of the patient's age'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The memory cue says notice is skipped if the proxy is the suspected abuser; HIPAA also requires that telling him not be in the patient's best interest.", "suggestion": "'...or the proxy is the suspected abuser and telling him would not serve the patient.'"}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "Option D says 'Hand her a pediatric referral', and the why lines say 'her' and 'she', but neither the box nor the stem mentions a mother or any woman; the quoted chief complaint has no speaker.", "suggestion": "Box: 'Mother says, \"His front teeth are brown.\"' and name her in the stem."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "In C, 'paying him to settle his malpractice claim' can be read as the patient or the dentist.", "suggestion": "'His dentist's insurer paying the patient to settle a malpractice claim'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "The stem says the owner was off site and general supervision is permitted, so C ('if present when the injury occurred') and D ('being off site breaches general supervision') are ruled out by the stem alone.", "suggestion": "C: 'The owner is liable only if he personally took part in the negligent act'. D: 'Authorizing the visit in advance removes the owner's liability as employer'."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": []}
+]

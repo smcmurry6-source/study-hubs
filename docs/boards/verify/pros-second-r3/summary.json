@@ -1,0 +1,235 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0210",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "C (mesial and distal grooves) is equally defensible. The item's own TPR-6 record says auxiliary features are indicated when convergence exceeds 20 degrees, and standard teaching adds grooves or boxes to an over-tapered preparation because more reduction is needed to lower the taper of a tooth already cut. The case for B over C rests on a second-hand in vitro statement.",
+          "suggestion": "Replace C with a change that clearly does not help, such as 'Reduce the occlusal surface by a further 1 mm' or 'Apply more layers of die spacer'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B (paste on the polished surface) is implausible and mirrors C, which points to the key.",
+          "suggestion": "Replace B with 'Disclosing wax on the denture borders' or a similar plausible check."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0137",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Four months later' follows R03, which is set years after healing, so the timeline reads as contradictory within the case set.",
+          "suggestion": "Write 'Four months after delivery'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only complete and sensible routine; C is implausible.",
+          "suggestion": "Make C closer, such as 'Brush it daily with diluted bleach, outside the mouth'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The patient has a complete denture and a partial denture, and the stem says only 'his denture'.",
+          "suggestion": "Write 'his dentures'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the longest and most complete option; A is implausible.",
+          "suggestion": "Trim 'outside the mouth' from B or add comparable detail to the others."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0197",
+      "highRisk": true,
+      "verdict": "reject",
+      "flags": [
+        "current",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The item tests one state's record-keeping statute. A national examination does not ask Florida-specific filing rules, and students may carry the rule to other states.",
+          "suggestion": "Rewrite around a principle that holds nationally, with a source for it (the dentist's signed written prescription and responsibility for the laboratory work), or drop the item."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box (blood pressure, atorvastatin) plays no part, and the tooth has no number.",
+          "suggestion": "Make it a standalone stem, or name the tooth and cut the unused data."
+        },
+        {
+          "check": "tags",
+          "severity": "high",
+          "detail": "The item turns on one state's record-keeping statute (who keeps the original lab prescription in Florida). The INBDE is a national exam and does not test a single state's statute, and the only cited source cannot support a general rule.",
+          "suggestion": "Drop it, or replace it with a new nationally applicable item on laboratory work authorizations backed by a different source."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Practice in Florida' is listed as patient history and the box plays no part.",
+          "suggestion": "If kept, make it a standalone stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0191",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem speaks of 'the systematic review by Pjetursson and Sailer' comparing implant crowns with tooth-supported bridges. The record shows the two figures come from separate reviews (2015 for tooth-supported FDPs, 2018 for implant restorations), so no single review made this comparison.",
+          "suggestion": "Write 'Based on systematic reviews of 5-year survival, what should she be told...?' and say in the explanation that the figures come from separate reviews."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Surviving means problem-free' in C and D is plainly false, leaving a choice between A and B.",
+          "suggestion": "Replace that clause with a more believable error, such as 'and complications are no more common than failures'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'The systematic review by Pjetursson and Sailer' does not exist as one comparison; the 94.4% and 98.3% figures come from separate reviews (2015 and 2018).",
+          "suggestion": "'Based on 5-year data from systematic reviews by Pjetursson, Sailer and colleagues'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The 'surviving means problem-free' halves are obviously false, leaving a two-way choice.",
+          "suggestion": "Vary the second halves (e.g., 'but complications differ in type')."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0207",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The answer assumes connectors of equal size; the premolar connector is often smaller in practice.",
+          "suggestion": "Add 'with all connectors of equal cross-section'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The clinical benefit of the altered cast technique is debated, and clinical trials have found little difference; the stem presents it as settled.",
+          "suggestion": "Write 'Which is the intended purpose of an altered cast...'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of the technique's purpose, so cognitive level 3 overstates it.",
+          "suggestion": "Tag cognitive level 1 or 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

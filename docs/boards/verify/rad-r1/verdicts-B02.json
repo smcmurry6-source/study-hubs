@@ -1,0 +1,70 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A is unlikely, but an even width describes uniformity alone. A space can be uniformly widened. The explanation treats those properties as mutually exclusive.",
+        "suggestion": "Specify a periodontal ligament space of normal, uniform width and refer to normal width when ruling out A."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "If the site shows feedback after each question, R01 identifies the lower-lip sensory pathway and R03 explicitly links CBCT to canal localization. Together they closely cue C.",
+        "suggestion": "Show the explanations after the case set or let students submit all four answers together."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The rationale for B describes closed lips with a low tongue. It never explains the radiographic effect of the proposed error, open lips. RXQ-25 supports closing the lips and identifies the palatoglossal band, but gives no location for the open-lip artifact.",
+        "suggestion": "Explain that air between parted lips typically creates a radiolucency over the anterior crowns, whereas the broad band across the maxillary apices reflects air above the tongue. Cite a positioning reference that describes the open-lip artifact."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RXS-3 supports justification of exposure. RXS-5, printed under R08, more directly supports D's use of an earlier radiograph.",
+        "suggestion": "Add RXS-5 to R06 and specify that the recent periapical image covers the upper incisors."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

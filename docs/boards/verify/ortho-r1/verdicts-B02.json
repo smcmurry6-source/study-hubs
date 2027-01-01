@@ -1,0 +1,112 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "If the whole case is visible at once, R02 asks for a division, hinting that at least one side in R01 is Class II and narrowing the choices to B and D.",
+        "suggestion": "Present R02 after the R01 answer is submitted, or ask R02 about incisor inclination without naming divisions if students can preview the set."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The box already names mandibular retrusion. Choosing between B and D then requires applying one fact about treatment response, which fits level 2 better than level 3.",
+        "suggestion": "Use cognitive level 2 unless the item is expanded to require a more complex judgment."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem refers to an existing record and a discrepancy in profile. The box documents increased incisor projection but gives neither a record inventory nor a separate facial profile finding.",
+        "suggestion": "Ask which record would best distinguish the dental and skeletal contributions to the observed increased overjet, assuming all four records are available."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "A describes variability, while D describes a direction. A group can move forward and downward on average with variable sagittal displacement among children. FGR-5 reports variability on local superimposition but does not establish that it was absent with cranial-base registration. The explanation for A treats those observations as mutually exclusive.",
+        "suggestion": "Ask for the reported group direction relative to the cranial base. Replace the variable movement in A and C with a competing direction such as backward and downward, and update both explanations."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Naming Yi et al. and asking for their reported result mainly tests study recall and landmark identification, with little interpretation for a level 3 item.",
+        "suggestion": "Use level 2, or supply the tracing observations and ask students to interpret why the reference structure matters."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B asks whether the ache travels. An affirmative answer alone does not tell the dentist which other areas hurt, as the explanation suggests.",
+        "suggestion": "Word B as “Where else, if anywhere, do you feel this ache?”"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for B says no joint test reproduced the complaint. The box gives palpation and loading results, but full opening describes range and does not establish the pain response to opening, lateral movement or protrusion.",
+        "suggestion": "Limit the claim to the reported findings. Joint palpation elicited unfamiliar pressure and loading was painless."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, B and C all contain “jaw” and describe jaw mechanics. D alone omits “jaw” and names a different region. A student can select the outlier in a question asking for the non-TMD finding without recognizing a sensory deficit as a warning sign.",
+        "suggestion": "Balance the anatomic wording. For example, use intermittent locking at meals, painful clicking near the ear on opening, cheek muscle stiffness on awakening, and reduced light-touch sensation over the cheek. Preserve D as the sole neurologic deficit."
+      }
+    ]
+  }
+]

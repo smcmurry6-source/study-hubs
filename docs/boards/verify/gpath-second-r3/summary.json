@@ -1,0 +1,294 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0136",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The additional insulin' can be read as injected insulin, although the box describes increased secretion by the beta cells.",
+          "suggestion": "Write 'why the increased insulin secretion has failed to control blood glucose'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Excess glucagon (D) is a real contributor to hyperglycemia in type 2 diabetes; A is still clearly the best explanation of why extra insulin is not working, but the why line could be read as saying glucagon plays no part.",
+          "suggestion": "In why D, say glucagon excess can contribute but does not explain failure of the extra insulin as directly as tissue resistance."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is one-step recall of insulin resistance; difficulty 2 is generous and the tooth findings are not used.",
+          "suggestion": "Consider difficulty 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Primary bone sarcoma and fibrous sarcoma are not credible for a tumor the box places in the surface lining, so the item is very easy.",
+          "suggestion": "Use closer choices such as 'Basal cell carcinoma' or 'Lymphoma'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which diagnosis best fits the tissue of origin?' is awkward.",
+          "suggestion": "Write 'Which diagnosis best fits these biopsy findings?'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 2 is overstated.",
+          "suggestion": "Tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option with a concessive clause that anticipates the invasion, which marks it as the considered answer.",
+          "suggestion": "Make the options parallel, e.g. 'Well differentiated, based on cell appearance'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Matching 'node' to N and a distant deposit to M is very easy for difficulty 2.",
+          "suggestion": "Tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "With type 2 diabetes plus new thirst and urination in the box, D is very easy to pick; B and C are overstatements and A has no support in the box.",
+          "suggestion": "Consider a more competitive distractor, such as blaming metformin or mucosal wounds being unaffected by glucose."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says vitamin C deficiency 'fits the recent symptoms less well', which implies some support; the box gives none.",
+          "suggestion": "Say nothing in the box points to vitamin C deficiency."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem describes new capillaries and asks for the name of that process, which is single-step recall.",
+          "suggestion": "Tag cognitive level 1, difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (an acute reaction still running at three months) and C (autoimmunity of one lip nodule around fragments) are weak, so the item is easy.",
+          "suggestion": "Replace C with a closer choice, e.g. 'Excess scar tissue is left after inflammation has ended'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous for this pattern match.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0150",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0153",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D say nearly the same thing (poor healing, poor collagen in repair), so both can be set aside together, and C is the only laboratory-test option.",
+          "suggestion": "Replace D with a different scurvy feature, e.g. petechiae around hair follicles (if it can be sourced)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only laboratory/coagulation option among three tissue-level findings, so it stands out somewhat.",
+          "suggestion": "Optionally make one true option lab-flavored, or word A as a bleeding finding tied to clotting factors."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Folate or B12 for macrocytosis is basic recall; difficulty 3 is overstated.",
+          "suggestion": "Tag cognitive level 2, difficulty 1 or 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

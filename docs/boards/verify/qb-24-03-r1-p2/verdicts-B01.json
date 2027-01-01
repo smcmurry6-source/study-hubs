@@ -1,0 +1,203 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation and why-C call the mesial and distal surfaces 'front side' and 'back side'. On a periapical film 'front' can be read as facial, which this view cannot show.",
+    "suggestion": "Say 'the side facing the bridge (mesial)' and 'the far side (distal)'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The stem says 'the ADA/FDA radiograph selection guide' with no year; the cited fact is the 2012 guide.",
+    "suggestion": "Write 'the 2012 ADA/FDA radiograph selection guide'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option with a rigid interval ('fixed 3-year schedule'); the other three all describe images tied to a finding, so the odd one out is easy to spot.",
+    "suggestion": "Give one consistent option a time element, e.g. 'Bitewing images of her interproximal crests now, because the exam found new changes'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'EFP S3' is used in the explanation and why-A without being spelled out.",
+    "suggestion": "Write 'the European Federation of Periodontology (EFP) S3 guideline' at first use."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The chief complaint and findings already give a white patch under the tongue that does not rub off or fade, so the item can be answered without opening the photograph.",
+    "suggestion": "Acceptable, since the wipe and stretch tests cannot be photographed; if the image should carry more weight, drop 'flat' from the box."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem depends on the answer to R04 ('the working clinical name for this patch') and does not name it, so a student who missed R04 is judged on the wrong term.",
+    "suggestion": "Keep it if the set is always taken in order; otherwise make sure the item is not shown alone."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why-C says only that 'agents have been tried for prevention' and never mentions vitamin A or high doses, so it does not directly answer the option.",
+    "suggestion": "Name it: 'Vitamin A and similar agents have been tried, but none has given a lasting effect free of side effects', with a fact record that names vitamin A."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the longest option and the only one that starts with 'New' and names a technical pattern ('speckled').",
+    "suggestion": "Shorten to 'Red specks within the white patch, with the same outline as before'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box does not say whether the swelling is painful or tender, although later items in the set call it painless.",
+    "suggestion": "Add 'not tender' to the palate finding."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls it 'this firm, painless lump', but the box never says it is painless.",
+    "suggestion": "Add 'not tender' to the box or drop 'painless'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is recall of one percentage; cognitive level 2 is generous.",
+    "suggestion": "Tag cognitive level 1."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why-C says only that pleomorphic adenoma does not look like the image. It does not say what it does look like, so the student learns nothing to tell the two apart.",
+    "suggestion": "Add that it mixes duct-like structures with a myxoid or cartilage-like background."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why-D says the image shows 'one kind of small dark cell'. Adenoid cystic carcinoma has both ductal and myoepithelial cells, even though they look alike here.",
+    "suggestion": "Say 'the cells here all look small and dark, with no mucous or squamous cells'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem says the image is the biopsy of her palatal swelling; the source specimen came from the parotid.",
+    "suggestion": "Say in the image credit that it is a representative image from a parotid tumor."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why-D says spread to the neck nodes is uncommon. That is standard teaching, but the cited record does not state it.",
+    "suggestion": "Add a supporting fact, or end the line at 'The late danger is distant spread'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'asks why her checkups must go on' at 5 years hints at a late event and weakens C.",
+    "suggestion": "Use a neutral stem: 'She has been well since. Which pattern after treatment is typical of this tumor?'"
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "B says the dark area 'reaches only tooth 9's root', but it plainly lies around tooth 10's root too. Only the stem's 'teeth 8 and 9' keeps the option true.",
+    "suggestion": "Reword: 'Of the two, it reaches only tooth 9: leave that pulp alone and retest it later.'"
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The options converge on B: A and B both say the root end is open, and B and C both say to refer.",
+    "suggestion": "Vary one, e.g. make C 'Treat it here: the root bends near its end, but flexible files can follow it.'"
+   }
+  ]
+ }
+]

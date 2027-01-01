@@ -1,0 +1,159 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "The patient is male, but keyed option B says 'Verify who may authorize her care', which reads as authorizing the aunt's care and can make the key look wrong.",
+    "suggestion": "B: 'Verify who may authorize his care under state law'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Before accepting permission' does not say whose permission.",
+    "suggestion": "'...before accepting the aunt's permission for the elective filling?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The stem rules out D ('no self-consent exception'), and A is implausible, so the item is very easy.",
+    "suggestion": "Replace A with 'Ask for his agreement only after the adults have decided and treat any refusal as binding'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only option that mentions the deficiency, which is the first line of the box, so the key can be matched without knowing that B12 deficiency contraindicates nitrous oxide.",
+    "suggestion": "Put the deficiency in a second option, e.g., D: 'Use it after giving a B12 supplement today' or A: 'Use it at a low concentration because of the deficiency'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Keyed D, 'What might be better for you if you cut back?', can be read as asking which replacement would be better, which is the planning question the rationale rejects in A.",
+    "suggestion": "D: 'What good things might come from cutting back?'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem's 'discussing sugar exposure on the ADA and AAPD caries risk forms' is muddled and adds nothing.",
+    "suggestion": "'While reviewing his sports drink use for caries risk, which opening best elicits his own reasons to change?'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Options end with periods, unlike the rest of the bank.",
+    "suggestion": "Remove the periods."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "'Full coronal pulpotomy' states what is removed, and D is implausible, so this is near-pure recall.",
+    "suggestion": "Keep difficulty 1; consider replacing D with 'Only the pulp at the canal orifices'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "This stem states that a maintainer was placed for tooth T, which hints at R06's key (space remains at risk) if the learner can revisit items.",
+    "suggestion": "Keep the set order and lock earlier answers, or phrase it as 'Suppose a banded space maintainer was placed...'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B-D are plainly not willful failure, so the key is easy to spot.",
+    "suggestion": "Add a closer distractor such as 'Severe caries in several teeth that he had been told about once'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Child protection intake team' echoes the stem's 'child abuse reporting', and the distractors are clearly not government authorities, so this is very easy.",
+    "suggestion": "Use 'the state's social services report line' and set difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "It tests the same point as R10 with nearly the same key ('refuses... despite access'), and only B shows refusal without effort.",
+    "suggestion": "Consider dropping one of R10/R15 or retargeting this item at the report-or-follow-up decision."
+   }
+  ]
+ }
+]

@@ -1,0 +1,43 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"key","severity":"low","detail":"Arithmetic checked: 34.4% nonsevere + 7.8% severe = 42.2% total, matching the cited Results quote. Key C is correct and each distractor maps to a real but different Eke figure (severe only, nonsevere only, Mexican American subgroup).","suggestion":"None needed."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Stem asks which group 'had a higher prevalence' without saying higher than what. Each option implies a comparison group (women vs men, recent vs no recent visit, flossers vs non-flossers, diabetes vs none), but R03 spells this out and R02 does not.","suggestion":"End the stem with '...had a higher prevalence of total periodontitis than its comparison group?'"}
+]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"Options A and C both describe the same pre-eruptive mechanism (built into forming enamel / hardening enamel still forming). Two options that mean the same thing cancel each other out, so a student can drop both without knowing the content. C also has the absolute 'Only', which no other option uses.","suggestion":"Replace C with a different, plausible wrong mechanism, e.g. 'Mainly by killing Streptococcus mutans outright, sterilizing the plaque', and keep the 'Mainly ...' wording in every option."},
+ {"check":"giveaway","severity":"low","detail":"Key D is the longest and most specific option (after eruption + enamel surface + slows mineral loss + aids repair). The mother's question in the stem also points to the opposite answer, which hints at D.","suggestion":"Trim D to 'Mainly after eruption, acting topically at the enamel surface' and give the other options similar length."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The FLU-18 supervision quote is cut off mid-word ('caregivers supervise children d').","suggestion":"Re-capture the full quote in the fact record."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"key","severity":"low","detail":"Worked independently: age 4 falls in the 3-6 row and 0.2 ppm falls in the <0.3 ppm column, so the dose is 0.50 mg F/day. Key C is correct. B (0.25), D (1.0) and A (none) each match another cell, as the why lines say. The 2.2 mg NaF = 1 mg F footnote checks out (F 19.00 / NaF 41.99 = 0.452; 1/0.452 = 2.21). Weight (17 kg) is not needed. The FDA Oct 2025 restriction (under 3, or older children not at high risk) does not apply to this high-risk 4-year-old, as the explanation says.","suggestion":"None needed."},
+ {"check":"ambiguity","severity":"low","detail":"He spends 4 days a week at preschool, but the box gives only the home water's fluoride level. Before prescribing, guidance says to account for all water sources. The stem already says the dentist has decided to prescribe, so the reasoning is unaffected.","suggestion":"Optionally add to the box: 'his preschool uses the same town water.'"}
+]},
+{"id":"R07","verdict":"fix","issues":[
+ {"check":"key","severity":"medium","detail":"Option B says '2.26% sodium fluoride varnish'. That is chemically wrong: 2.26% is the fluoride-ion concentration, and the varnish is 5% sodium fluoride (5% x 0.452 = 2.26% F = 22,600 ppm F). The cited FLU-19 record has the same error ('sodium fluoride 2.26% = 22,600 ppm'). The ADA quote itself says '2.26% fluoride varnish'.","suggestion":"Reword B to '5% sodium fluoride (2.26% fluoride) varnish' or '2.26% fluoride varnish'. Fix FLU-19 to read '5% sodium fluoride varnish = 2.26% fluoride = 22,600 ppm F'."},
+ {"check":"citation","severity":"low","detail":"The explanation's USPSTF sentence (varnish for all children from eruption) has no cited fact under this item.","suggestion":"Cite the USPSTF record (CPG-1) or drop the sentence."}
+]},
+{"id":"R08","verdict":"pass","issues":[]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"current","severity":"low","detail":"Federal fluoridation policy has been in flux since April 2025. The stem names the PHS 2015 recommendation, so the key stays correct whatever happens next.","suggestion":"Keep the source named in the stem. Re-check the CDC page before release."}
+]},
+{"id":"R10","verdict":"pass","issues":[]},
+{"id":"R11","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"The box says she is enrolled in both Original Medicare and her state's Medicaid (dual eligible). A full-benefit dual or QMB enrollee usually owes no Part B coinsurance: Medicaid pays it, and providers may not bill a QMB for it. So the why line for A ('she pays the 20% coinsurance') is likely untrue for this patient. Key B's 'Part B cost sharing' is only defensible if read as 'Part B cost sharing applies to the claim'. A's error should rest on Part A vs Part B and on cost sharing applying, not on her paying it out of pocket.","suggestion":"Reword B to 'The exam and infection treatment, under Part B with documented coordination (Part B cost sharing applies)'. Rewrite A's why line: outpatient linked dental care is billed under Part B and carries Part B coinsurance (which Medicaid may cover for a dual enrollee); it is not free Part A coverage. Or say in the stem that the question is about Medicare's rules alone."}
+]},
+{"id":"R12","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"Only the key is hedged ('Some plans', 'varying by plan'). Every distractor carries an absolute or restrictive word ('only for members also enrolled in Medicaid', 'one standard package', 'just when tied to a covered surgery'), which cues D to a test-wise student.","suggestion":"Hedge the distractors in parallel, e.g. A 'Plans may add dental care, but only for members who also have Medicaid'; B 'Plans add a federally standardized dental package'; C 'Plans pay for dental care tied to a covered surgery but cannot add routine care'."},
+ {"check":"style","severity":"low","detail":"The stem names 'a Medicare Advantage plan' (singular), but options A-C begin with 'They' and D with 'Some plans', so the options don't follow on from the stem the same way.","suggestion":"Start every option with 'Medicare Advantage plans ...' or with the same subject."}
+]},
+{"id":"R13","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"Tagged CC54, while the parallel financing items R10-R12 are tagged CC40.","suggestion":"Make the content-category tag the same across the financing items."}
+]},
+{"id":"R14","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A and C are the same product and differ only in frequency, and the key is one of the pair. That points students to the pair, though telling the two apart still takes the content (at least twice a year).","suggestion":"Optionally change A to a different product, e.g. 'Over-the-counter 0.05% sodium fluoride rinse in place of brushing'."},
+ {"check":"key","severity":"low","detail":"For a 66-year-old with root caries and reduced saliva, prescription 5,000 ppm (1.1% NaF) toothpaste is also an evidence-based choice and is in the ADA 2013 list (0.5% F gel or paste). It is not among the options, so C is still the single best answer.","suggestion":"None needed. Keep 5,000 ppm paste out of the options unless the stem limits the question to in-office products."}
+]}
+]

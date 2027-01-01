@@ -1,0 +1,26 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"Tagged cognitive level 3, but the stem asks for two recalled facts (which dentin holds collagen; tubule width with depth). Nothing in the patient box beyond 'deep dentin' is needed to answer.","suggestion":"Retag to cognitive level 1 or 2, or ask for a consequence of the two facts for bonding at this deep floor."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The answer rests only on the named reviews; no detail of either tooth is used. The diagnosis and lesion of tooth 14 and the history of tooth 30 also sit under History although they are partly findings.","suggestion":"Move 'pulp necrosis, 4 mm periapical lesion' and 'persistent lesion' to Current Findings, or trim the box to the consult question."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem says the effect on endospores was never tested, and C is the only hedged option ('may still be viable'). Option A states as fact that endospores were not killed, which the stem already contradicts.","suggestion":"Reword A to 'Antiseptic, because endospores were not shown to be killed', so it fails only on the living-tissue point its why line teaches."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Convergence cue: 'current' appears in B, C and D and 'reviewed with oncology' in A and D, so D is the option that combines both repeated elements. The next item's stem ('Oncology repeats his counts') also hints at D if the set is seen together.","suggestion":"Optional: vary the wording, for example end A with 'as they show his usual marrow function' instead of 'reviewed with oncology'."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"'Three days ago his platelets were the problem' no longer fits the timeline: the first draw was 3 days before the original visit, and the repeat is later still.","suggestion":"Write 'On the earlier draw his platelets (68,000/mm³) were below the cutoff.'"}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The why line for B says only that ibuprofen is nephrotoxic even at a low dose. It does not address the 3-day course that makes B tempting at eGFR 38, and it omits the second reason (thrombocytopenia during chemotherapy, CH-12) that makes B clearly wrong here.","suggestion":"Add to B: 'A short course can still cause acute kidney injury in CKD, and NSAIDs also impair his already low platelets.'"},
+ {"check":"distractor","severity":"low","detail":"B, C and D all contain an NSAID, so the single rule 'no NSAID in CKD' removes all three without weighing any other choice.","suggestion":"Optional: replace C with a non-NSAID distractor that is wrong for a different reason."},
+ {"check":"ambiguity","severity":"low","detail":"The patient is on myelosuppressive chemotherapy with a falling ANC. Acetaminophen can mask a fever, the main warning sign of neutropenic infection, and the explanation does not mention it.","suggestion":"Add, with a supporting source: 'He should take his temperature before each dose and report any fever to oncology.'"},
+ {"check":"citation","severity":"low","detail":"The sentence 'KDIGO lists acetaminophen ..., with its dose checked against his other medicines' reads as if KDIGO gives the dose advice; the cited quotes do not show that.","suggestion":"Split it into two sentences so only the non-nephrotoxic alternative is attributed to KDIGO."}
+]},
+{"id":"R07","verdict":"fix","issues":[
+ {"check":"distractor","severity":"medium","detail":"Option B is defensible under common textbook naming. The 'anterior superior alveolar nerve block' is widely taught as the infraorbital block, which also reaches the middle superior alveolar nerve and so numbs the premolars and the mesiobuccal root of the first molar. That would complete anesthesia of teeth 3 and 4. The why line rejects B only by assuming the narrower injection near the canine, which neither the stem nor the option states; saying the middle superior alveolar nerve is present does not rule out the infraorbital block.","suggestion":"Make B explicit: 'Anterior superior alveolar infiltration above the canine', and match the why line. Alternatively replace B with 'Nasopalatine nerve block'."}
+]}
+]

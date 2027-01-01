@@ -1,0 +1,1005 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "peds",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-peds-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "C shows a cement seal failure that may require recementation. OSP-6 distinguishes recementation from repair, while the stem uses repair for both.",
+          "suggestion": "Ask which finding most strongly indicates a need to recement or replace the band."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0105",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D combines the opening shared by B, C and D with the gradual exposure and brief cues shared by A and D. A student can reconstruct D by combining the repeated parts of the options. B also stands out for requiring all sounds at once.",
+          "suggestion": "Balance the choices by crossing familiar versus rotating assistants with gradual sound exposure versus a single sound rehearsal. Keep the instructions to the child equally brief across all four options and revise the corresponding explanations."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A specifies hearing the suction, while the explanation assumes that the boy also sees the tip work. The word “completes” implies a more comprehensive demonstration than the option states.",
+          "suggestion": "Ask which action illustrates the show step and have A say “Let him watch and listen as the tip draws water from a cup.”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation and A refer to a promised break, but the stem calls the gesture a rehearsed hand signal without saying what it means. His verbal report of pain still supports C.",
+          "suggestion": "Call it the agreed pause signal. Allow the child to point or use words to localize the pain."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The secondary CC14 and FK9 tags suggest a behavior or communication decision. A follows solely from the sound groove, partial eruption and difficult isolation. No option tests an adaptation for this child’s communication needs.",
+          "suggestion": "Keep the primary preventive dentistry tags and remove the secondary behavior tags."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0101",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only choice assembled from the repeated first element in A and B and the repeated second element in B and C. D even repeats that same pair in reverse. This makes B conspicuous by option structure alone.",
+          "suggestion": "Replace D with “Fluoridated water and fluoride toothpaste” to balance both columns. Update its rationale to identify both as protective and remove the sentence about reversing the pair."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C assumes the sweet tea contains sugar. The CAR-7 threshold applies to sugar-containing drinks.",
+          "suggestion": "Specify sugar-sweetened tea in the patient history."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0102",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "B and C prescribe the same intervention for the same child, 5% sodium fluoride varnish, with different justifications. D explicitly waits for advanced decay to worsen. Eliminating the duplicate plans and the delay leaves A without requiring knowledge of the recommended arrest agent.",
+          "suggestion": "Offer four distinct active regimens. For example, cross 38% silver diamine fluoride and 5% sodium fluoride varnish with twice-yearly application and weekly application for three weeks. Ask which regimen the ADA prioritizes for these primary incisors and explain the precise comparison in NRT-2. Retain the AAPD selection rationale."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B and C propose the same plan for this child, 5% sodium fluoride varnish on the same facial lesions. Only the reasons differ. This makes both easy to discard together and leaves A competing with waiting for decay to deepen.",
+          "suggestion": "Retain one varnish option and replace the other with a distinct plan, such as home fluoride toothpaste with surveillance alone. Explain why the arrest recommendation applies and give the twice-yearly 38% silver diamine fluoride schedule from NRT-2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The reference to two caries risk forms distracts from the counseling task. Neither form determines which opening elicits the teen's own reasons for change in D.",
+          "suggestion": "Ask which opening would best elicit his own reasons for cutting back on sports drinks."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0117",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D assumes the mother's second explanation replaces the first. A collision with a sibling could also have precipitated a stair fall.",
+          "suggestion": "Make the contradiction explicit in the box, for example by saying she later denies a fall and attributes the cut to a collision on the playground."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A and B could be parts of a single accident, such as a sibling collision that caused a fall on the stairs. The box gives the order in which the mother mentions them. The explanation for D assumes she replaced one account with an incompatible account.",
+          "suggestion": "Specify that she first attributes the cut to falling down stairs and later denies a fall, attributing the same cut to a collision on level ground. Keep the conclusion at suspicion."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0118",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks what evidence triggers reporting. A definitive diagnosis (A) would also trigger it, and a direct disclosure (C) can suffice. The explanations rule those out on the basis of what is required at minimum.",
+          "suggestion": "Ask 'What is the usual minimum evidentiary threshold for a dentist to report suspected child abuse under state law?' Retain the qualification about variation across states."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0120",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C is the strongest choice, but the explanation treats the recommended restoration as necessary to protect the child's health. The box gives only a cavitated molar and the stem establishes counseling without confirming understanding. ABU-7 requires an informed failure to obtain necessary care. Declining a particular recommended restoration can be consistent with pursuing other appropriate care.",
+          "suggestion": "Specify that the mother understands the tooth needs treatment to prevent pain or infection and knows how to obtain care. In C, make clear she declines all appropriate treatment for that tooth despite adequate access."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, C and D all explicitly describe unavailable rides. B alone mentions restored access and deliberate refusal, and echoes 'access' from the stem. A student can select the outlier without distinguishing a barrier to care from willful failure under ABU-7.",
+          "suggestion": "Give at least one distractor restored transportation as well. For example, replace C with 'After rides resume, the mother books the first available visit despite worsening decay.' Explain how seeking available care differs from refusal."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-119 states the crown-only handling rule that supports D, but the printed excerpts concern replantation and dry time. None documents where to hold the tooth.",
+          "suggestion": "Include the IADT first-aid passage on grasping the crown and avoiding the root in EN-119."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0114",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D alone repeats the exact 65-minute dry interval from the box. A, the only other numerical choice, contradicts that history by subtracting time in milk. This cues D through number matching and leaves no competing viability assessment using the correct dry time.",
+          "suggestion": "Use the same 65-minute interval in A and D, with A proposing that subsequent milk storage preserves possible viability despite that interval. Update the explanation and A's rationale to address the 60-minute threshold."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0115",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C names a category the AAPD form does recognize. It is the frequency for this child that fails to qualify, and the stem leaves the patient-specific reading implicit.",
+          "suggestion": "Ask which entry is NOT supported when completing the AAPD form for this child."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A describes a risk category the AAPD form does recognize. The problem is checking it for this child, who has exactly three reported between-meal sugar exposures.",
+          "suggestion": "Ask which entry is NOT supported for this child on the AAPD form. Specify that the candy occasions are her only between-meal sugar exposures."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0134",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "D uses “deep carious dentin” where EN-53 specifically cautions against keying depth. The glossary defines the retained layer by thinness and the risk of exposing the pulp on further excavation. The memory cue also fits B because sound dentin can still separate the material from the pulp.",
+          "suggestion": "Change D to “A thin layer of residual carious dentin.” Use a cue such as “Which carious dentin was left to avoid pulp exposure?”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0129",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0132",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0136",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The D feedback frames the mistake as choosing the painful tooth first. Tooth J needs prompt evaluation even though it is ineligible for silver diamine fluoride.",
+          "suggestion": "Say that spontaneous pain and depth rule out silver diamine fluoride on J and that J needs prompt assessment for definitive treatment."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D appropriately limits arrest therapy to tooth A. The explanation excludes the spontaneously painful tooth J from this regimen but leaves its immediate management unaddressed.",
+          "suggestion": "Add that tooth J needs prompt evaluation and definitive care for suspected pulpal disease, separately from tooth A’s arrest schedule."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0130",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0133",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "medium",
+          "detail": "C reproduces the opening of the EN-55 glossary definition almost word for word, dropping only “The” and “vital” from “The removal of a small portion of the vital coronal pulp.”",
+          "suggestion": "Ask which vital pulp tissue the procedure aims to preserve. Use parallel options contrasting residual crown and root tissue with root tissue alone, apical tissue alone, and no remaining pulp."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0131",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is the only option without a concentration and the only one qualified by “alone.” In a negative stem those two cues single out the key without requiring knowledge of ADA recommendations.",
+          "suggestion": "Move the stand-alone condition to the stem and present all four options as product and route without percentages. Keep the recommended concentrations in the feedback."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and D both rely on the original consent to extract tooth S. B adds notification, but the two choices test essentially the same misconception.",
+          "suggestion": "Replace D with a distinct consent error, such as obtaining the child’s assent in place of parental permission, and update its feedback."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0140",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0138",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A–D use ‘sealing’ without specifying whether carious tissue is removed or what seals the lesion. RST-4 uses this term specifically for no removal under a preformed crown. The crown indication helps, but a sealant is another possible reading.",
+          "suggestion": "Define sealing in the stem as placing a preformed crown without excavation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D alone starts with ‘Rank’, echoing the stem, while A–C all start with ‘Prioritize’.",
+          "suggestion": "Use parallel options such as ‘Selective removal preferred’, ‘Complete removal preferred’, ‘Selective removal or sealing preferred’, and ‘All three approaches equally ranked’."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B credits good cooperation for the feasibility of complete removal. Prior tolerance does not establish cooperation today, and the guideline ranking depends on lesion depth.",
+          "suggestion": "Say that complete removal is an option for a moderate lesion and receives no priority over selective removal or sealing."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B alone repeats the stem's verb 'rank' while A, C and D all start with 'prioritize'. B also refers to 'both removal methods' without naming them anywhere in the stem. A student must use the distractors to identify the methods, especially since RST-4 also mentions stepwise removal.",
+          "suggestion": "Name selective removal, nonselective removal and sealing without excavation under the indicated crown in the stem. Use parallel options such as 'Complete removal preferred', 'All three equally ranked', 'Selective removal preferred' and 'Selective removal and sealing preferred'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0146",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0141",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem names ‘interim therapeutic restorations’ and asks for the LEAST consistent use. B alone says ‘long-term definitive care’. A, C and D all describe temporary care, so vocabulary alone identifies B without knowing AAPD guidance or the dentition.",
+          "suggestion": "Ask which statement reflects AAPD guidance on high-viscosity glass ionomer. Cross two distinctions in a balanced set of four options. Temporary single-surface use can be described as supported in primary teeth alone or in both dentitions. Long-term use on tooth 19 can be described as supported or lacking sufficient evidence. Key the combination of both dentitions for temporary use and insufficient evidence for long-term use on tooth 19."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0148",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0142",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A alone mentions assessing the injury and leaves the tooth out. All three distractors replant it, and B can be combined with C by rinsing immediately at the playground. The options make A stand out on two grounds.",
+          "suggestion": "Make assessment common to all plans. Replace B with a distinct nonreplantation plan, such as leaving the tooth out and waiting for routine recall to evaluate the injury. Cite IADT primary dentition guidance on prompt assessment for the new rationale."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0137",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B and its explanation are correct, but the memory cue ‘before the six-month mark’ would also allow A at one week or a visit at five months. Both fall outside the 2-week to 4-month window tested here.",
+          "suggestion": "Use ‘Check for dark, hard dentin 2 weeks to 4 months after the first application.’"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The cue 'before the six-month mark' includes A at one week and would also allow a first check at five months. Both fall outside the two-week to four-month interval in NRT-13. B and the explanation are correct.",
+          "suggestion": "Use 'Check for dark, hard dentin 2 weeks to 4 months after the first application.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0143",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0139",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D says ‘open the contacts’, but its explanation assumes proximal tooth reduction. Orthodontic separators can open contacts for a Hall crown without cutting tooth structure. Peripheral excavation alone disqualifies D, and the current explanation risks teaching that separation also violates the technique.",
+          "suggestion": "Change D to ‘Excavate peripheral decay and reduce the proximal surfaces’ so both actions match the explanation, or explain that excavation rules out D even if separators are used."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0150",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C and the rebuttal of A assume that the father described pulling to stand. 'Pulled herself up' could also describe pulling up to a supported sitting position, which need not involve bearing weight on the legs. The proposed developmental mismatch depends on which movement occurred.",
+          "suggestion": "Have the father say, 'She pulled herself up to stand in the crib, then fell against the rail.' Keep the history that she has yet to bear weight."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A and the rebuttal to B assume that the father described pulling to stand. His phrase 'pulled herself up' could also describe pulling to a seated or kneeling position. Those movements can occur without bearing weight on the feet, weakening the developmental discrepancy on which the key depends.",
+          "suggestion": "Have the father say, 'She pulled herself all the way to standing in the crib and hit her mouth on the rail when she fell.' Keep the documented lack of leg weight bearing and the distinction between suspicion and proof."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0158",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "high",
+          "detail": "D correctly recalls the general under-2 warning in LA-23, but the stem specifically asks about gel sold for teething. The FDA advises against oral benzocaine for teething at any age. The explanation and second-birthday cue risk implying this use becomes appropriate at 24 months.",
+          "suggestion": "Ask about the age warning for OTC oral benzocaine for temporary relief of minor mouth pain. Keep D and state separately in the explanation and cue that benzocaine should never be used for teething because of the risk of methemoglobinemia."
+        },
+        {
+          "check": "current",
+          "severity": "high",
+          "detail": "D accurately reproduces the under-2 warning in LA-23, but the stem asks about a gel sold for teething. The FDA advises against oral benzocaine for teething at any age. The second-birthday cue and the cutoff language in A–C could lead a parent to use it for teething at 24 months.",
+          "suggestion": "Ask for the age threshold in the AAPD summary of the FDA warning for OTC oral benzocaine used for mouth pain. Keep D and explicitly distinguish the advice to avoid benzocaine for teething at any age in the explanation and cue. Cite the FDA teething guidance for that distinction."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0153",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue treats helping the child and restricting movement as mutually exclusive. Protective stabilization can itself help prevent injury.",
+          "suggestion": "Focus the cue on the exception tested by C, such as 'A cooperative child can use a mouth prop without being immobilized.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box supplies a specific reason for a mouth prop and repeats the cooperation clue in B. A, C and D all describe overt restraint of other body parts. Students can select B by matching it to the child's stated needs without deciding what the AAPD requires the team to document.",
+          "suggestion": "Remove the prior cooperation and fatigue clues. Describe the child's freedom of movement in each option, for example, the child can release a bite block at will, the assistant prevents head turning, a wrap limits arm movement, or the dentist holds the jaw in place to prevent closure. Keep the focus on classifying each action."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0156",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A is −42 mg, but its why line computes 132 − 90 = +42 mg, the value in D. This misses the specific error that produces A.",
+          "suggestion": "For A, show that 90 − 132 = −42 mg omits the proposed 54 mg. Keep D for the positive amount remaining before the injection."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A is −42 mg, but its rationale calculates 132 − 90 = +42 mg, the value of D. The two explanations describe the same positive amount and leave the sign in A unexplained.",
+          "suggestion": "For A, show that 90 − 132 = −42 mg omits the proposed 54 mg. Retain 132 − 90 = +42 mg as the unused allowance in D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0160",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0154",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0149",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "In a negative stem, A is the only instruction to stop, and it leaves the object of 'stop' unspecified. B, C and D all call for ongoing checks. A student can single out A by form without distinguishing removal of the appliance from ending eruption surveillance.",
+          "suggestion": "Make A an explicit appliance decision, for example 'Remove the band and loop when the first cusp appears.' Include a second active management choice among B–D, such as 'Adjust the loop if it begins to obstruct eruption,' and update its why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0157",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0155",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0159",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the sole dietary update among three ear, nose or throat problems. The normal B12 result also points directly to D, making the difficulty-3 rating ambitious.",
+          "suggestion": "Consider replacing C with a different potential contraindication from LA-53, such as current bleomycin treatment, and revising the why line to reduce the grouping cue."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-peds-0151",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

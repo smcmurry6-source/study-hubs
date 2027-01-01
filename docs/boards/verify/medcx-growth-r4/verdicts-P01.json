@@ -1,0 +1,65 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C says 'latest' even though the latest available counts in the box are already 3 days old during myelosuppression. The explanation rightly calls for current counts.",
+        "suggestion": "Use 'His current blood counts and clinical status' in C to avoid implying that the 3-day-old values suffice."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C matches the quoted instruction about ordering blood work. The explanation and D's feedback shift to the time of the blood draw, which can differ from the order time.",
+        "suggestion": "Keep the explanation and feedback focused on the guide's stated 24-hour timing for ordering blood work."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation calls C 'the tempting wrong answer' after already explaining the clinical distinction.",
+        "suggestion": "Say directly that alternating acetaminophen with ibuprofen still exposes the kidneys to an NSAID."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The box explicitly pairs apixaban with atrial fibrillation and clopidogrel with the stent. C and D repeat those exact indications, so a student can match the interrupted drug to D by wording alone without knowing the risk of antiplatelet withdrawal.",
+        "suggestion": "Keep the medical history but list the two medications separately from their indications. Remove the repeated indications from the options, for example C 'Cardioembolic ischemic stroke' and D 'Acute myocardial infarction'. Retain the stent thrombosis mechanism in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  }
+]

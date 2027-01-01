@@ -1,0 +1,383 @@
+# Batch B01
+
+### R01
+
+**Patient:** Male, 34 years old
+**Chief Complaint:** "I'm here for my checkup." (routine visit)
+**Background and/or Patient History:**
+- No medical conditions
+- Two fillings in the last 5 years; none this year
+**Current Findings:**
+- Tooth 30: composite filling in the biting surface, stained brown all over; edges closed and hard
+- Bitewing: no shadow under or beside the filling
+- Laser fluorescence: above the cutoff for decay at the edge and center of the filling; low on the enamel
+
+**Stem:** What should the dentist do next about the high laser readings?
+
+A. Replace the filling, because decay has spread beneath it
+B. Seal the edge of the filling, because early decay has started there
+C. Reset the device on clean enamel, then measure the filling again
+D. Polish the filling, then measure it again
+
+**Keyed answer:** D
+
+**Explanation:** The laser reads high over the center of the filling as well as at its edge, but low on the enamel. That points to the stained filling itself. A clean composite reads low, but a stained one can read above the cutoff with no decay there. In a lab study, polishing brought stained composite back down. Rinse and dry the filling before measuring again. If the edge still reads high, look at it again, but closed, hard edges and a clear bitewing already argue against decay.
+
+**Why each option:**
+- A: Decay under the whole filling would usually show as a shadow on the bitewing or a soft edge. There is neither, and the stain explains the reading.
+- B: The center of the filling is above the cutoff too, and there is no edge there to decay. A sealant would also cover the stain and leave the question open.
+- C: The low readings on the enamel show that the device is working. A reset leaves the stain in place, so the filling will read high again.
+- D: Correct. Stain on a composite can raise the reading. Take the stain off and see whether the high reading goes with it.
+
+**Memory cue:** High over the middle of a stained filling: suspect the stain. Polish, then measure.
+
+**Tags:** cc CC7; fk FK3; cognitive level 3; difficulty 2; phase dx
+
+**Cited facts:**
+- RXQ-37 [verified]: Clean filling materials read well below the laser's cutoff for decay in dentin. A stained composite, sealant or resin-modified glass ionomer can read above it with no decay there. Polishing brought the stained readings back down, except on a filled sealant, so polish a filling before measuring. (Conditions: A laboratory study of disks stained with red wine, one laser device.)
+  - Effect of dental material fluorescence on DIAGNOdent readings (Results): "baseline DIAGNOdent values, as well as the values of aged and bleached samples, were considerably lower than the dentinal caries threshold"
+  - Effect of dental material fluorescence on DIAGNOdent readings (Results): "Polishing reduced these DIAGNOdent values to below the dentinal caries threshold, except for the filled resin fissure sealant specimen."
+  - Effect of dental material fluorescence on DIAGNOdent readings (Conclusions): "Dental fillings should be polished prior to DIAGNOdent measurement."
+- CDX-7 [verified]: Laser fluorescence and other fluorescence devices (Cochrane 2020): estimated sensitivity 0.70 at a fixed specificity of 0.78 for enamel caries, with large unexplained variation; red, blue and green devices didn't differ significantly; evidence low certainty (mostly in vitro). Plaque, stain and existing restorations raise fluorescence readings and cause false positives. DIAGNOdent laser fluorescence is the most extensively studied adjunct. Adjuncts supplement but don't replace visual-tactile exam and bitewings. (Conditions: Cochrane CD013811; ORCA-EFCD 2024 Paper I.)
+  - Fluorescence devices for the detection of dental caries (Main results): "The estimated sensitivity, at a fixed median specificity of 0.78, was 0.70 (95% CI 0.64 to 0.75)."
+  - Fluorescence devices for the detection of dental caries (Main results): "There was substantial variability in the results which could not be explained by the different devices or dentition or other sources of heterogeneity that we investigated."
+  - Fluorescence devices for the detection of dental caries (Authors' conclusions): "Blue and green fluorescence‐based devices appeared to outperform red fluorescence‐based devices but this difference was not supported by the results of a formal statistical comparison."
+  - ORCA-EFCD consensus report on clinical recommendation for caries diagnosis. Paper I: caries lesion detection and depth assessment (Adjunct methods): "which may result clinically in higher fluorescence values and an increased likelihood of false-positive diagnoses"
+  - ORCA-EFCD consensus report on clinical recommendation for caries diagnosis. Paper I: caries lesion detection and depth assessment (Adjunct methods): "they are the most extensively proven adjunct diagnostic method for caries detection"
+- CDX-9 [verified]: Secondary caries (caries adjacent to restorations and sealants, CARS) is the major late complication of restorations and a common reason for replacement. Visual-tactile detection is hard because marginal staining (discoloration) and residual caries left by minimally invasive removal can be mistaken for it, and radiographs can't easily separate restorative material from its interface with tooth. A marginal gap (ditch) alone indicates neither ongoing demineralization nor shorter restoration life: it is a risk factor or predilection site. Activity of CARS is judged by the same features as primary lesions. (Conditions: Dent J 2023 systematic review intro; ORCA-EFCD 2024 Paper II. Staining alone is not a reason to replace a restoration (our inference from these: don't key a cited rule).)
+  - Fluorescence and Near-Infrared Light for Detection of Secondary Caries: A Systematic Review (Introduction): "Secondary caries or lesions adjacent to restorations are the major late complications of dental restorations."
+  - Fluorescence and Near-Infrared Light for Detection of Secondary Caries: A Systematic Review (Introduction): "visual-tactile examination is challenging for clinicians because the lesions can be misinterpreted with minor defects such as discolored marginal staining and residual carious lesions left behind when applying minimally invasive techniques"
+  - Fluorescence and Near-Infrared Light for Detection of Secondary Caries: A Systematic Review (Introduction): "it leads to misinterpretations due to the difficulty in differentiating between the restorative material and its interface with tooth structure"
+  - Organization for Caries Research-European Federation of Conservative Dentistry Consensus Report on Clinical Recommendations for Caries Diagnosis Paper II: Caries Lesion Activity and Progression Assessment (Secondary caries (CARS)): "an existing gap and its size alone seems to be neither indicative of continuing demineralization"
+  - Organization for Caries Research-European Federation of Conservative Dentistry Consensus Report on Clinical Recommendations for Caries Diagnosis Paper II: Caries Lesion Activity and Progression Assessment (Secondary caries (CARS)): "Thus, a gap next to a restoration should be regarded as one out of several risk factors, or as a predilection site."
+  - Organization for Caries Research-European Federation of Conservative Dentistry Consensus Report on Clinical Recommendations for Caries Diagnosis Paper II: Caries Lesion Activity and Progression Assessment (Secondary caries (CARS)): "Thus, all clinical features that allow for LAA in primary lesions also are true for secondary carious lesions."
+
+### R02
+
+**Stem:** After root canal treatment, cone beam CT shows small dark areas at root ends that periapical radiographs miss. A dentist wonders whether to scan every treated tooth at one year. Which study would best show whether the scans help patients?
+
+A. Compare scans and periapicals with what is found at surgery
+B. Assign patients to scans or periapicals by chance and compare how many teeth are retreated
+C. Assign patients to scans or periapicals by chance and compare how many teeth are lost
+D. Have several dentists read the same scans and compare their answers
+
+**Keyed answer:** C
+
+**Explanation:** The question is whether patients end up better off, so the study has to measure something that matters to them, such as keeping the tooth. Comparing groups set up by chance shows whether the scan made the difference. A scan can be sharper, agree better between readers, find more and lead to more treatment, and still leave patients no better off. Each step is needed, but none of them proves the last one. A 2015 review of cone beam CT in root canal care found that most studies stopped at image quality and accuracy.
+
+**Why each option:**
+- A: This tests accuracy: whether the dark areas are really there. It doesn't show whether finding them helps.
+- B: This shows that scans change treatment. More retreatment could be a benefit, or it could be drilling that nobody needed.
+- C: Correct. It compares similar groups and counts the result patients care about.
+- D: This tests whether readers agree. Dentists can agree on a finding that makes no difference to the patient.
+
+**Memory cue:** Finding more and treating more aren't the same as patients doing better.
+
+**Tags:** cc CC41; fk FK10; cognitive level 3; difficulty 2; phase prof
+
+**Cited facts:**
+- RXQ-42 [verified]: An imaging test is judged in steps: image quality, accuracy, effect on the diagnosis, effect on the treatment plan, effect on patient outcomes, and value to society. Doing well at a lower step is needed but doesn't prove the next. For CBCT in endodontics a 2015 review found most studies stopped at image quality and accuracy, and the benefit to patients was unclear. (Conditions: The review is from 2015; later studies may add to it.)
+  - The efficacy of diagnostic imaging (Abstract): "Demonstration of efficacy at each lower level in this hierarchy is logically necessary, but not sufficient, to assure efficacy at higher levels."
+  - The efficacy of diagnostic imaging (Abstract): "Level 5 efficacy studies measure (or compute) effect of the information on patient outcomes."
+  - The Diagnostic Efficacy of Cone-beam Computed Tomography in Endodontics: A Systematic Review and Analysis by a Hierarchical Model of Efficacy (Conclusions): "The expected ultimate benefit of CBCT imaging to the endodontic patient as evaluated by its level of diagnostic efficacy is unclear and is mainly limited to its technical and diagnostic accuracy efficacies."
+- RXS-7 [verified]: Consider CBCT only if methods with less exposure cannot answer the clinical question.
+  - X-Rays/Radiographs (Oral Health Topics) (Dental Imaging Safety): "Incorporating CBCT only when lower-exposure options will not provide the necessary diagnostic information"
+
+### R03
+
+**Stem:** A dentist uses software that marks possible decay. Its label covers bitewings and periapicals of permanent teeth at age 12 and up, and says it found 80% of lesions in testing. On a 6-year-old's bitewing, the dentist sees a faint shadow on tooth S that the software didn't mark. What should the dentist do next?
+
+A. Examine the tooth, and leave the software's result out of the decision
+B. Count the missing mark as some evidence against decay, and examine the tooth
+C. Lower the software's cutoff and see whether it marks the tooth
+D. Take a second bitewing and run the software on both images
+
+**Keyed answer:** A
+
+**Explanation:** Tooth S is a primary molar in a 6-year-old. The software was tested on permanent teeth at age 12 and up, so the 80% says nothing about how it does here. It might be better or worse on primary teeth. Its silence can't clear the tooth, and a mark couldn't have proved decay either. The dentist's own look at the tooth and the image decides. Some makers have separate versions cleared for younger children.
+
+**Why each option:**
+- A: Correct. The result falls outside what the software was cleared for, so it can't count for or against decay.
+- B: The 80% comes from permanent teeth in older patients. It doesn't tell how many lesions the software misses in primary teeth, so a missing mark carries no known weight here.
+- C: A lower cutoff makes the software mark more places, right or wrong. It is still untested on primary teeth.
+- D: A second image adds dose, and the software is no better tested on that one. The shadow can already be seen.
+
+**Memory cue:** Match the label to the patient: age, teeth and type of image.
+
+**Tags:** cc CC39; fk FK10; cognitive level 3; difficulty 2; phase dx
+
+**Cited facts:**
+- RXQ-39 [verified]: AI caries software is cleared for a stated kind of image and patient. One product was cleared for bitewing and periapical radiographs of permanent teeth at age 12 and up, as a second reader. Versions for younger children were cleared separately. Results in the cleared group don't show how the software does outside it. (Conditions: The last sentence follows from the first three. Labels change, so an item states the label it uses.)
+  - 510(k) K210365: Second Opinion, indications for use (Indications for use): "review bitewing and periapical radiographs of permanent teeth in patients 12 years of age or older as a second reader"
+  - FDA-Approved AI Solutions in Dental Imaging: A Narrative Review of Applications, Evidence, and Outlook (Results): "platforms including Overjet Caries Assist-Pediatric (ages 4-11)"
+- CDX-1 [verified]: Visual (visual-tactile) examination is the first-choice method for detecting and staging caries on accessible surfaces, with bitewing radiography as an additional method (ORCA-EFCD 2024). It requires good lighting, a clean tooth (after assessing plaque) and air drying: early noncavitated lesions are seen better after drying with compressed air for a few seconds (ICDAS code 1). The ADA CCS is likewise applied on clean teeth with compressed air, adequate lighting and a rounded explorer or ball-end probe, with radiographs available. (Conditions: ICDAS codes: IDX-10 (don't duplicate).)
+  - ORCA-EFCD consensus report on clinical recommendation for caries diagnosis. Paper I: caries lesion detection and depth assessment (Abstract): "Visual examination is recommended as the first-choice method for the detection and assessment of caries lesions on accessible surfaces."
+  - ORCA-EFCD consensus report on clinical recommendation for caries diagnosis. Paper I: caries lesion detection and depth assessment (Abstract): "Intraoral radiography, preferably bitewing, is recommended as an additional method."
+  - ORCA-EFCD consensus report on clinical recommendation for caries diagnosis. Paper I: caries lesion detection and depth assessment (Visual examination): "Early non-cavitated caries lesions can be detected better after drying of the tooth surface with pressured air for a few seconds (ICDAS score 1)."
+  - ORCA-EFCD consensus report on clinical recommendation for caries diagnosis. Paper I: caries lesion detection and depth assessment (Visual examination): "This requires appropriate illumination, cleaning after assessing biofilm presence and air-drying."
+  - Caries Risk Assessment and Management (Oral Health Topics) (ADA CCS): "The ADA CCS is conducted on clean teeth, using compressed air, adequate lighting, and a rounded explorer or ball-end probe. Radiographs should also be available."
+
+### R04
+
+**Stem:** An adult with no symptoms has a panoramic image taken to plan more implants. Part of the right side is shown. Something in the soft tissue has calcified. What is it most likely to be, and what should the dentist do?
+
+A. A salivary gland stone: press on the gland and check the flow
+B. Carotid artery plaque: ask the physician to check the arteries
+C. The stylohyoid ligament: record it and leave it alone
+D. A tonsil stone: look at the tonsils and leave it alone
+
+**Keyed answer:** C
+
+**Explanation:** A long, narrow band with white edges starts near the base of the skull and runs down and forward behind the ramus, toward the hyoid bone. That is the path of the stylohyoid ligament. It is often calcified, and is usually found by chance in someone with no symptoms. Then it needs no treatment. Write it down, and think of it again if the patient ever has throat pain, trouble swallowing or pain on turning the head. Carotid plaque is the one not to miss, but it sits lower, beside the neck bones, in short lumps or streaks. The soft gray shadow just under the band is the ear lobe.
+
+**Why each option:**
+- A: A stone is a round or oval lump, not a long band. Most form in the submandibular gland and show below the jaw or in front of its angle.
+- B: This is one long band with white edges that slants forward and ends above the jaw angle. Carotid plaque shows as short, uneven streaks or lumps beside the neck bones, below the angle.
+- C: Correct. The long band follows the line from the skull base to the hyoid bone. With no symptoms it needs no treatment.
+- D: Tonsil stones show as a cluster of small, bright white spots over the ramus, not as one long band behind it. The faint flecks over the ramus here are the pattern of the bone.
+
+**Memory cue:** Long band from the skull base = ligament. Short lumps beside the neck bones = artery.
+
+**Tags:** cc CC7; fk FK6; cognitive level 3; difficulty 2; phase dx
+
+**Cited facts:**
+- RXI-26 [verified]: This image shows a calcified stylohyoid ligament: a long, narrow band behind the ramus, running down and forward from the base of the skull. (Conditions: This image only. The source colors the band on a second copy of the same image. It is drawn from a study of images, with no symptoms reported for this patient, so an item gives its own history.)
+  - Panoramic Soft Tissue Calcifications as Vascular Risk Markers in Diabetes: A Pilot Case–Control Study in Hungarians (Fig. 2): "A, Native image. B, Colour-enhanced image with blue indicating stylohyoid ligament calcifications"
+- RXD-37 [verified]: A calcified stylohyoid ligament is a common chance finding on a panoramic image. It looks like a long, thin, tapering band running from the mastoid region across the ramus toward the hyoid bone. Most cause no symptoms and need no treatment. A few cause trouble swallowing or neck and head pain. (Conditions: The no-treatment quote covers soft tissue calcifications in general, not this one alone. A carotid calcification is the exception that needs a physician.)
+  - Incidental Findings in TMJ Imaging (Stylohyoid Ligament Calcification): "Ossification of the stylohyoid ligament is a common condition which is found as an incidental finding in routine dental radiographic examination"
+  - Incidental Findings in TMJ Imaging (Stylohyoid Ligament Calcification): "It appears as long, tapering, thin, interrupted by a jointlike junction or a straight structure"
+  - Incidental Findings in TMJ Imaging (Stylohyoid Ligament Calcification): "ossification or elongation of this complex may lead some symptoms such as dysphagia and head-neck pain"
+  - Incidental Findings in TMJ Imaging (Summary): "Although most of the calcifications require no treatment, correct identification will reduce further diagnostic assessments."
+  - A retrospective diagnostic study of prevalence of orofacial calcifications using panoramic radiograph: To insinuate the unseen (Discussion): "In most of the instances this condition is asymptomatic"
+- RXD-19 [verified]: A carotid calcification shows on a panoramic image as a vertical line or nodular mass beside the cervical vertebrae near C3-C4, below the jaw angle and separate from the hyoid bone. The dentist refers the patient to a physician for vascular risk review. (Conditions: It marks a higher risk of vascular events, largely explained by shared risk factors. It does not measure narrowing or predict a stroke. Not an emergency in a patient without symptoms.)
+  - Prevalence and Radiographic Features of Head and Neck Soft Tissue Calcifications on Digital Panoramic Radiographs: A Retrospective Study. (Table 1): "Adjacent to the cervical vertebrae at the level of the C3-C4 intervertebral junction"
+  - Evaluation of calcified carotid atheroma on panoramic radiographs and Doppler ultrasonography in an older population. (Methods): "independent of the hyoid bone"
+  - Evaluation of calcified carotid atheroma on panoramic radiographs and Doppler ultrasonography in an older population. (Conclusion): "A medical consultation should be requested for all patients who present with CCA on PRs."
+  - Prevalence of carotid artery calcification detected by different dental imaging techniques and their relationship with cardiovascular risk factors, age and gender. (Recommendations): "referral to a general or internal medical physician should be initiated/recommended"
+- RXD-20 [verified]: Tonsil stones usually appear over the ramus, most often as clusters of small irregular opacities, and they usually cause no symptoms. Submandibular gland stones appear near the mandibular body or in front of the angle. (Conditions: Positions on a panoramic image vary with head position. Without symptoms they need no treatment (standard teaching).)
+  - Prevalence and Radiographic Features of Head and Neck Soft Tissue Calcifications on Digital Panoramic Radiographs: A Retrospective Study. (Table 1): "including along the inferior two-thirds of the mandibular ramus"
+  - Prevalence and Radiographic Features of Head and Neck Soft Tissue Calcifications on Digital Panoramic Radiographs: A Retrospective Study. (Table 1): "multiple clusters of irregular radiopacities"
+  - Prevalence and Radiographic Features of Head and Neck Soft Tissue Calcifications on Digital Panoramic Radiographs: A Retrospective Study. (Table 1): "above or below the mandibular body, as well as mesial to the mandibular angle"
+  - Prevalence and Radiographic Features of Head and Neck Soft Tissue Calcifications on Digital Panoramic Radiographs: A Retrospective Study. (Discussion): "Although tonsilloliths are usually asymptomatic"
+
+**Image (open it): `hubs/boards/img/img-rad-0035.webp`** · label students see: "Part of a panoramic radiograph, right side" · for screen readers: "Right side of a panoramic image of a jaw with no back teeth and one upper implant. Behind the ramus, a long narrow band with white edges runs down and forward from the base of the skull to near the back edge of the ramus. A soft gray shadow lies just below it."
+- Its source says it shows: A calcified stylohyoid ligament on the patient's right side. The source colors this band on a second copy of the same image and names it a stylohyoid ligament calcification. The gray shadow below it is the ear lobe (our reading, and the blind reader's). The source also marks a suspected carotid calcification on the left side, which is outside this crop.
+
+### R05
+
+**Stem:** An office logs a month of bitewings taken by two assistants. In room 1, Ana retook 5 of 180 images and Ben retook 2 of 60. In room 2, Ana retook 6 of 40 and Ben retook 24 of 160. Nearly all the retakes were for cone cuts, and patients go to whichever room is free. The manager points out that Ben has more than twice as many retakes as Ana. What should the office do first?
+
+A. Have Ana and Ben trade rooms for a month
+B. Check the tube head and holders in room 2
+C. Coach Ben on lining up the beam
+D. Coach Ana and Ben on lining up the beam
+
+**Keyed answer:** B
+
+**Explanation:** Compare the two people within each room. In room 1 both retake about 3% (5 of 180 and 2 of 60). In room 2 both retake 15% (6 of 40 and 24 of 160). So the log shows no real difference between the two people, but a large one between the rooms. Ben's total is higher only because Ben works mostly in room 2. A tube head that drifts or a worn aiming ring would cause cone cuts for anyone there. Look for that before spending money or time on training.
+
+**Why each option:**
+- A: Both have already worked in both rooms, so the log has the answer. Trading would only move the high count to Ana.
+- B: Correct. Both people have a retake rate about five times as high in room 2, so look for a fault in that room.
+- C: Ben's total is high because most of Ben's images are taken in room 2. In the same room, Ana and Ben have the same rate.
+- D: Both do well in room 1, at about 3%. The same people with the same skills reach 15% only in room 2.
+
+**Memory cue:** Compare people within the same room before blaming the person.
+
+**Tags:** cc CC55; fk FK10; cognitive level 3; difficulty 3; phase prof
+
+**Cited facts:**
+- RXQ-40 [verified]: Counting rejected and repeated images shows which problems keep coming back, so the fix can fit the person or the place. Repeat the count from time to time.
+  - Reject Rates of Radiographic Images in Dentomaxillofacial Radiology: A Literature Review (Discussion): "Reject analysis can identify recurring problems leading to unacceptable diagnostic value of radiographic images and devise person- or institution-specific remedies accordingly"
+  - Repeat analysis of intraoral digital imaging performed by undergraduate students using a complementary metal oxide semiconductor sensor: An institutional case study (Conclusion): "Repeat analysis should be performed from time to time to enhance quality assurance"
+- RXQ-41 [verified]: To check whether a third factor explains a difference, split the data into groups in which that factor doesn't vary and compare within each group. If the difference goes away, the factor explained it.
+  - How to control confounding effects by statistical analysis (Stratification): "Objective of stratification is to fix the level of the confounders and produce groups within which the confounder does not vary."
+  - How to control confounding effects by statistical analysis (Stratification): "If there is difference between Crude result and adjusted result (produced from strata) confounding is likely."
+- RXQ-15 [verified]: Misalignment between beam and receptor can leave a sharply outlined, unexposed radiopaque region on a bitewing. A small cone cut can spare the area of interest.
+  - Automated Detection of Positioning Errors in Bitewing Radiographs Using Deep Learning (Methods, Cone Cutting Error): "part of the image appears as a well‐defined, radiopaque, non‐exposed area due to improper alignment of the X‐ray beam with the receptor"
+  - Automated Detection of Positioning Errors in Bitewing Radiographs Using Deep Learning (Methods, Cone Cutting Error): "(Minimal) CCE that does not affect the ROI"
+
+### R06
+
+**Stem:** A 13-year-old has decay in tooth 19 and no symptoms elsewhere. No baby teeth remain. The periapical radiograph also shows something in the bone below the tooth at the left edge. What is it, and what should the dentist do about it next?
+
+A. An odontoma: remove it before it damages the teeth beside it
+B. A premolar coming in late: repeat the image in a year
+C. An extra premolar: take a panoramic image to look for others
+D. An area of dense bone: record it and leave it alone
+
+**Keyed answer:** C
+
+**Explanation:** The white shape in the bone is the crown of a tooth that has started to form, inside its own dark sac. No baby teeth remain, so the two teeth in front of the molar are the first and second premolars, and neither one is missing. That makes it an extra premolar. Extra premolars often form late, and where there is one there may be more, most often in the lower premolar areas. A panoramic image checks the rest of the jaws. If the extra tooth isn't harming its neighbors, it can be left and followed with images. Here it overlaps the root above it, which on a flat image doesn't prove any harm to that root.
+
+**Why each option:**
+- A: An odontoma shows as a cluster of tiny tooth shapes or an uneven white mass. This is a single crown of normal size and shape.
+- B: Both premolars are already in: they are the two teeth in front of the molar. There is no normal premolar left to come in, and waiting a year leaves the rest of the jaws unchecked.
+- C: Correct. Both premolars are in, so this crown is one too many. Look for others before planning anything.
+- D: Dense bone is an even white patch that blends into the bone around it. This has the outline of a crown and a dark sac around it.
+
+**Memory cue:** Count the permanent teeth above it. If none is missing, the one below is extra.
+
+**Tags:** cc CC7; fk FK4; cognitive level 3; difficulty 2; phase dx
+
+**Cited facts:**
+- RXI-25 [verified]: This image shows the crown of an extra (supernumerary) premolar forming in the bone below the lower left premolars, inside its dark tooth sac, in a 13-year-old. (Conditions: This image only. The source checked the rest of the jaws with a panoramic image, found a second one on the right, and left both in place with rechecks every 6 months.)
+  - Asymptomatic Nonsyndromic Multiple Supernumerary Premolars (Fig. 2): "Intraoral periapical radiograph showing developing supernumerary premolar close to the root of left mandibular first premolar"
+  - Asymptomatic Nonsyndromic Multiple Supernumerary Premolars (Case report): "The calcified structure was surrounded by a radiolucent halo of the dental sac."
+  - Asymptomatic Nonsyndromic Multiple Supernumerary Premolars (Case report): "was then advised to rule out presence of other supernumerary teeth elsewhere in the jaws"
+- RXD-36 [verified]: Extra premolars often form after the normal ones and look like normal premolars. When several extra teeth are present without a syndrome, the lower premolar area is the most common site, so check the rest of the jaws. Most cause no symptoms and are found by chance. Remove one that causes problems such as displacement, a cyst or root resorption. If surgery risks more than it helps, leave it and follow it with images. (Conditions: A treatment choice, not a fixed rule: the sources say it depends on many factors.)
+  - Asymptomatic Nonsyndromic Multiple Supernumerary Premolars (Discussion): "the most common site affected is the mandibular premolar region"
+  - Asymptomatic Nonsyndromic Multiple Supernumerary Premolars (Discussion): "Supernumerary premolars are usually asymptomatic and most cases are diagnosed by chance during inspection of radiographs"
+  - Asymptomatic Nonsyndromic Multiple Supernumerary Premolars (Conclusion): "If the risks of surgery outweigh the benefits of removal, the teeth may be left in situ and a regular radiographic monitoring should be made."
+  - Late-Developing Supernumerary Premolars: Analysis of Different Therapeutic Approaches (Introduction): "often look like normal premolars and develop after the formation of the permanent teeth"
+- RXD-13 [verified]: A compound odontoma forms small toothlike units and favors the anterior maxilla. A complex odontoma forms a dense irregular mass and favors the molar region. Odontomas can impede eruption. (Conditions: A pattern for the differential. Imaging alone does not establish histology.)
+  - Sclerotic Lesions of the Jaw: A Pictorial Review (Odontoma): "Compound odontomas consist of multiple small toothlike structures called denticles and most commonly arise in the anterior maxilla"
+  - Sclerotic Lesions of the Jaw: A Pictorial Review (Odontoma): "Complex odontomas appear as an amorphous hyperattenuating conglomerate mass of enamel and dentin most commonly in the molar regions"
+  - Sclerotic Lesions of the Jaw: A Pictorial Review (Odontoma): "may obstruct tooth eruption"
+- RXD-12 [verified]: A defined, nonexpansile posterior alveolar opacity without a lucent rim, symptoms or inflammatory association fits idiopathic osteosclerosis. (Conditions: A pattern for the differential. Imaging alone does not establish histology.)
+  - Sclerotic Lesions of the Jaw: A Pictorial Review (Idiopathic osteosclerosis, Fig. 6): "Idiopathic osteosclerosis is an asymptomatic, nonexpansile, localized radiopaque lesion observed in the alveolar process in posterior regions"
+  - Sclerotic Lesions of the Jaw: A Pictorial Review (Idiopathic osteosclerosis, Fig. 6): "it is not associated with inflammation"
+  - Sclerotic Lesions of the Jaw: A Pictorial Review (Idiopathic osteosclerosis, Fig. 6): "a well-defined radiopaque, round, elliptical or spiculated mass"
+  - Sclerotic Lesions of the Jaw: A Pictorial Review (Idiopathic osteosclerosis, Fig. 6): "A low-attenuation rim is not seen."
+
+**Image (open it): `hubs/boards/img/img-rad-0034.webp`** · label students see: "Periapical radiograph, lower left" · for screen readers: "Lower left back teeth in a row, all fully erupted. In the bone below the tooth at the left edge there is a white crown shape with no root, inside a thin dark space."
+- Its source says it shows: A developing extra (supernumerary) premolar below the roots of the lower left premolars of a 13-year-old. Both premolars and the first molar are erupted. The source found a second extra premolar on the right side with a panoramic image, left both in place and rechecked the patient every 6 months.
+
+### R07
+
+**Stem:** With phosphor plates, an 18-image full-mouth series gives about 171 microsieverts with a round collimator and 35 with a rectangular one. An office switches to rectangular. Cone cuts go up, so each series now needs 6 extra images instead of 1. Assume every image in a series gives an equal share of its dose. With the extra images counted, how does the dose per patient compare with the dose before the switch?
+
+A. About one fifth
+B. About one quarter
+C. About one half
+D. About the same
+
+**Keyed answer:** B
+
+**Explanation:** Before: 171 ÷ 18 is 9.5 microsieverts an image, times 19 images, or about 180. After: 35 ÷ 18 is about 1.94 an image, times 24 images, or about 47. And 47 ÷ 180 is about one quarter. A shortcut: one fifth × 24/19 is also about one quarter. The extra images used up only a small part of the savings, so the office should keep the rectangular collimator and train the staff to line it up. One fifth is the figure without the extra images.
+
+**Why each option:**
+- A: This is 35 ÷ 171, which leaves out the extra images. Those raise the new dose by about a third.
+- B: Correct. About 47 microsieverts now, against about 180 before.
+- C: The dose would halve only if the new series needed about 46 images in all. It needs 24.
+- D: For the savings to disappear, the new series would need more than 90 images. Six extra images are far from that.
+
+**Memory cue:** Dose per image × all images taken, extras included. Then compare.
+
+**Tags:** cc CC43; fk FK10; cognitive level 3; difficulty 3; phase prof
+
+**Cited facts:**
+- RXS-27 [verified]: A full-mouth series with F-speed film or phosphor plates gives about 171 microsieverts with a round collimator and about 35 with a rectangular one, close to one fifth. (Conditions: Effective dose by the 2007 tissue weights, on a head phantom, 18 images. Other studies and settings give other numbers.)
+  - Patient risk related to common dental radiographic examinations: the impact of 2007 International Commission on Radiological Protection recommendations regarding dose calculation (Results): "rectangular collimation, 34.9 microSv"
+  - Patient risk related to common dental radiographic examinations: the impact of 2007 International Commission on Radiological Protection recommendations regarding dose calculation (Results): "FMX using PSP or F-speed film with round collimation, 170.7 microSv"
+  - Patient risk related to common dental radiographic examinations: the impact of 2007 International Commission on Radiological Protection recommendations regarding dose calculation (Clinical implications): "rectangular collimation instead of round collimation"
+- RXQ-35 [verified]: A cone cut large enough to make the diagnostic area unreadable means the image is retaken. A small one that spares the area does not. (Conditions: The fix is to line the beam up with the receptor (RXQ-15: a cone cut is a beam and receptor that don't line up). The direction is geometry: the blank band is on the side the beam missed, so the beam moves toward it.)
+  - Evaluating cone cut in rectangular collimation in intraoral radiography: application of ALADA and radiation stewardship. (Introduction): "The occurrence of small cone cuttings does not necessarily affect the diagnostic quality."
+  - Evaluating cone cut in rectangular collimation in intraoral radiography: application of ALADA and radiation stewardship. (Introduction): "it can make the diagnostic area of the radiograph unreadable. In this situation, the radiograph should be retaken"
+
+### R08
+
+**Stem:** A practice adds software that marks possible decay on bitewings. In the next year its dentists find 50% more enamel lesions between the teeth and the same number of dentin lesions. They also place 40% more fillings, and nearly all of the added ones are for enamel lesions with unbroken surfaces. An outside review confirms that the enamel lesions are real. Which change should the practice make?
+
+A. Set the software to mark only lesions that reach dentin
+B. Treat these lesions with fluoride varnish and follow them
+C. Have a second dentist confirm each marked lesion before it is filled
+D. Restore these lesions with small bonded fillings that save more tooth
+
+**Keyed answer:** B
+
+**Explanation:** The software did what it should: it helped the dentists find real, early lesions. The harm came from what they did next. An enamel lesion with an unbroken surface can be arrested without drilling, for example with fluoride varnish, and then followed. In a randomized trial, dentists using software like this found more enamel lesions, and they chose more drilling as well as more care without drilling. So the fix is to treat these lesions with varnish and follow them, not to look for fewer of them.
+
+**Why each option:**
+- A: This would cut the fillings, but it would also throw away the early finds, which are the ones that can be stopped without drilling.
+- B: Correct. The lesions are real but don't need fillings. Change the treatment and keep the early finds.
+- C: The review already confirmed the lesions. A second dentist would agree that they are there, and they would still be filled.
+- D: A smaller filling still drills a tooth that didn't need it, and it may need to be replaced later.
+
+**Memory cue:** Finding more early decay helps only if it is treated as early decay.
+
+**Tags:** cc CC39; fk FK10; cognitive level 3; difficulty 2; phase prof
+
+**Cited facts:**
+- RXQ-38 [verified]: In a randomized trial, dentists who read bitewings with AI support found more lesions (higher sensitivity) with no significant change in specificity. The gain was in enamel lesions, not dentin ones. They also chose more treatment, both non-invasive and invasive. (Conditions: 22 dentists, 20 bitewings each, one product. It measured reading and treatment choices, not patient outcomes.)
+  - Artificial intelligence for caries detection: randomized trial (Results): "This increase in sensitivity was found for enamel, but not early or advanced dentin lesions."
+  - Artificial intelligence for caries detection: randomized trial (Results): "Higher sensitivity came with an increase in non-invasive, but also invasive treatment decisions"
+  - Artificial intelligence for caries detection: randomized trial (Conclusion): "AI can increase dentists' diagnostic accuracy but may also increase invasive treatment decisions."
+- NRT-4 [verified]: ADA 2018: noncavitated lesions on facial or lingual (smooth) surfaces: use 1.23% APF gel or 5% sodium fluoride varnish, each every 3-6 months (conditional, moderate-to-low certainty). Noncavitated lesions on approximal surfaces: use 5% NaF varnish (every 3-6 months), resin infiltration alone, resin infiltration plus 5% NaF varnish, or sealants alone (conditional, low-to-very-low certainty). The same holds for primary and permanent teeth. Resin infiltration lets a low-viscosity resin penetrate the porous body of an enamel lesion; once polymerized it acts as a barrier to acids. The order listed is the panel's priority ranking: for approximal lesions 5% NaF varnish comes first, and resin infiltration (alone or with varnish) or sealants alone are for when varnish isn't feasible; for facial/lingual lesions APF gel is listed before varnish. (Conditions: ADA 2018 chairside guides; resin infiltration's mechanism from the AAPD best practices on pediatric restorative dentistry, which calls the barrier effect theoretical ('theoretically prevents lesion progression') and notes few long-term RCTs.)
+  - Nonrestorative Treatments for Carious Lesions on Permanent Teeth: Chairside Guide (Summary, facial/lingual): "To arrest or reverse noncavitated carious lesions on facial or lingual surfaces of permanent teeth, the expert panel suggests clinicians* use 1.23% acidulated phosphate fluoride gel (application every 3-6 months) or 5% sodium fluoride varnish (application every 3-6 months)."
+  - Nonrestorative Treatments for Carious Lesions on Permanent Teeth: Chairside Guide (Summary, approximal): "To arrest or reverse noncavitated carious lesions on approximal surfaces of permanent teeth, the expert panel suggests clinicians* use 5% sodium fluoride varnish (application every 3-6 months), resin infiltration alone, resin infiltration + 5% sodium fluoride varnish (application every 3-6 months), or sealants alone."
+  - Nonrestorative Treatments for Carious Lesions on Primary Teeth: Chairside Guide (Summary, approximal): "To arrest or reverse noncavitated carious lesions on approximal surfaces of primary teeth, the expert panel suggests clinicians* use 5% sodium fluoride varnish"
+  - Pediatric Restorative Dentistry (best practices) (Resin infiltration): "The aim of the resin infiltration technique is to allow penetration of a low viscosity resin into the porous lesion body of enamel caries."
+  - Pediatric Restorative Dentistry (best practices) (Resin infiltration): "Once polymerized, this resin serves as a barrier to acids and theoretically prevents lesion progression."
+  - Nonrestorative Treatments for Carious Lesions on Permanent Teeth: Chairside Guide (footnote): "The order of treatments included in this recommendation represents a ranking of priority defined by the panel"
+
+### R09
+
+**Stem:** Before root canal treatment on tooth 8, a dentist measures the tooth on a periapical radiograph taken with the bisecting-angle technique and a well-placed receptor. It measures 17 mm, and the crown looks short as well as the root, though it is whole in the mouth. A paralleling radiograph from last year shows the same tooth at 23 mm, with the same root end shape. What should the dentist do before choosing a file length?
+
+A. Use 17 mm, because the newer image shows the tooth as it is now
+B. Retake it with the beam moved farther to one side
+C. Retake it with the beam at a flatter vertical angle
+D. Retake it with the beam at a steeper vertical angle
+
+**Keyed answer:** C
+
+**Explanation:** The whole tooth looks short, crown included, and the root end hasn't changed shape. That is a distorted image, not a shorter tooth. A beam that is too steep shortens the tooth on the image (foreshortening), so lower the vertical angle (less vertical angulation) until the beam meets the line halfway between the tooth and the receptor at a right angle. If the 17 mm were trusted, the file would stop well short of the root end. If a holder fits, a paralleling image is an even better retake. The working length is then set with an apex locator, and last year's 23 mm is a cross-check.
+
+**Why each option:**
+- A: A tooth doesn't lose 6 mm in a year with its crown and root end unchanged. The angle of the beam did this.
+- B: A sideways shift opens contacts or separates roots. It doesn't correct the length.
+- C: Correct. Too steep a beam shortens the tooth on the image. A flatter one gives the length back.
+- D: A steeper beam would shorten the image even more. Steeper is the fix for a tooth that looks too long.
+
+**Memory cue:** Looks short: too steep, go flatter. Looks long: too flat, go steeper.
+
+**Tags:** cc CC7; fk FK3; cognitive level 3; difficulty 2; phase tx
+
+**Cited facts:**
+- RXQ-18 [verified]: Too little vertical angulation can elongate a tooth image. Excessive vertical angulation can cause foreshortening. (Conditions: Assume receptor placement is otherwise appropriate. These are technical errors, not diagnoses of actual root length.)
+  - Nallan’s Direct Ray: An Innovative Gyroscopic-Guided Radiographic Device for Intraoral Radiography (2.5 Image Evaluation and Error Assessment): "Elongation referred to an apparent increase in tooth height caused by insufficient vertical angulation, whereas foreshortening was defined as apparent shortening of the tooth resulting from excessive vertical angulation."
+- RXQ-12 [verified]: For a bisecting-angle view the lingual receptor and long axis of the tooth form an angle. Direct the central ray perpendicular to the imaginary line that halves this angle to reproduce tooth length.
+  - Impact of an intraoral X-ray cone with positioning laser lights on reducing radiographic errors with the bisecting angle technique: A technical report (Introduction): "the X-ray receptor is positioned on the lingual surface of the tooth, angled relative to its long axis."
+  - Impact of an intraoral X-ray cone with positioning laser lights on reducing radiographic errors with the bisecting angle technique: A technical report (Introduction): "An imaginary bisector then splits this angle, and the central ray is directed perpendicularly to it."
+  - Impact of an intraoral X-ray cone with positioning laser lights on reducing radiographic errors with the bisecting angle technique: A technical report (Introduction): "This setup forms 2 congruent triangles, thereby ensuring an accurate representation of the tooth's length."
+- RXQ-11 [verified]: Use a receptor parallel to the tooth’s long axis in the paralleling technique. The central beam meets both at right angles. This arrangement aims to reduce distortion and improve reproducibility. (Conditions: The review describes the rationale. Do not claim superior results in every setting.)
+  - The Performance of Paralleling Technique and Bisecting Angle Technique for Taking Periapical Radiographs: A Systematic Review (Introduction): "placing the film receptor parallel to the long axis of the target tooth such that the central x-ray beam is directed perpendicular to both the receptor and the tooth"
+  - The Performance of Paralleling Technique and Bisecting Angle Technique for Taking Periapical Radiographs: A Systematic Review (Introduction): "P tech is more reproducible and produces less distortion"
+- EN-73 [verified]: An electronic apex locator is more accurate than a working length radiograph for locating the apical constriction. Periapical radiographs are used alongside it during treatment (for example access angulation, complications, canal assessment after instrumentation and master cone fit), and when EAL readings are consistent a working length radiograph may not be needed. (Conditions: Review from the British Dental Journal (2025), a UK source whose radiograph practice may differ in the US. Do not key that radiographs are always required or never required.)
+  - The role of imaging in endodontics (Intraoral periapical radiographs during treatment): "working length determination in conjunction with electronic apex locators"
+
+### R10
+
+**Stem:** A practice changes its technique, and each patient's dose from dental images falls by half. A patient asks what this does to the added risk of cancer and of a cataract from the images. Under the model used for radiation safety, what should the dentist say?
+
+A. The added cancer risk falls by about half, and the dose was always below the threshold for a cataract
+B. The added cancer risk and the added cataract risk both fall by about half
+C. Neither changes, because the dose was always below the thresholds for cancer and for a cataract
+D. The added cataract risk falls by about half, and the dose was always below the threshold for cancer
+
+**Keyed answer:** A
+
+**Explanation:** The two effects follow different rules. Cancer is a chance (stochastic) effect: the safety model assumes that any dose adds a little risk, in step with the dose, so half the dose means about half the added risk. A cataract is a tissue (deterministic) effect: it needs a dose above a threshold, and dental images stay far below it. So there was no cataract risk to cut in half. The added cancer risk was very small before the change, but it is the reason to keep every dose low.
+
+**Why each option:**
+- A: Correct. Cancer risk is assumed to follow the dose all the way down. A cataract needs a dose far above dental imaging.
+- B: Cataract risk isn't in step with the dose at this level. Below the threshold no cataract is expected, so there is nothing to halve.
+- C: This is right for a cataract but gives cancer a threshold. The model assumes that even small doses add some risk.
+- D: This swaps the two. The model gives cancer no threshold, and a cataract is the one that has one.
+
+**Memory cue:** Cancer: no threshold, risk follows dose. Cataract: threshold first.
+
+**Tags:** cc CC10; fk FK3; cognitive level 3; difficulty 2; phase prev
+
+**Cited facts:**
+- RXP-14 [verified]: Radiation effects are of two kinds. Tissue effects such as a cataract or skin reddening (deterministic) need a dose above a threshold, and get worse with more dose. Cancer (stochastic) is a chance effect with no assumed threshold: more dose makes it more likely, not more severe, so half the dose is taken to mean half the risk. Dental imaging doses are generally far below the threshold for tissue effects. (Conditions: The halving comes from the linear no-threshold model, which is an assumption used for protection. Don't predict one person's cancer.)
+  - Glossary: Deterministic effect (Definition): "The health effects of radiation, the severity of which varies with the dose and for which a threshold is believed to exist. Radiation-induced cataract formation is an example of a deterministic effect"
+  - Glossary: Stochastic effects (Definition): "Effects that occur by chance, generally occurring without a threshold level of dose, whose probability is proportional to the dose and whose severity is independent of the dose."
+  - Radiation Health Effects (Limiting Cancer Risk from Radiation in the Environment): "In other words, cutting the dose in half cuts the risk in half."
+  - Evaluation of patients’ knowledge and awareness of the harmful effects of radiation at two dental faculties: a questionnaire-based study (Background): "Although the dose levels used for radiographic imaging in dentistry generally remain far below this threshold"
+- RXP-13 [verified]: Cancer can be a delayed outcome of exposure. A linear risk model extrapolates from high doses to low doses and assumes some cancer risk even at very small nonzero doses. (Conditions: Model assumption only. Do not infer individual cancer risk or attribute a cancer to a particular examination.)
+  - College Physics 2e, 32.2 Biological Effects of Ionizing Radiation (32.2, long-term effects and the linear hypothesis): "The two known long-term effects of radiation are cancer and genetic defects."
+  - College Physics 2e, 32.2 Biological Effects of Ionizing Radiation (32.2, long-term effects and the linear hypothesis): "The risk of a radiation-induced cancer for low and moderate doses is generally assumed to be proportional to the risk known for high doses."
+  - College Physics 2e, 32.2 Biological Effects of Ionizing Radiation (32.2, long-term effects and the linear hypothesis): "Under this assumption, any dose of radiation, no matter how small, involves a risk to human health. This is called the linear hypothesis"
+

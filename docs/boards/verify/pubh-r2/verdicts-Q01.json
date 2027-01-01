@@ -1,0 +1,35 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem's parenthetical defines the measure as 'the share of enrolled children ... with any dental service', and C restates that definition almost word for word, so the item can be answered by matching words rather than by knowing utilization vs quality/outcome.", "suggestion": "Drop the parenthetical definition (name only 'the DQA Utilization of Services measure') so students must know what it counts."},
+    {"check": "ambiguity", "severity": "low", "detail": "A rise in a share can also come from a change in who is enrolled (the denominator); the explanation notes it is a share but the options don't need it. Acceptable as written.", "suggestion": "None needed; optionally add 'with enrollment criteria unchanged' to the stem."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C's wording 'with no records shared by her providers' reads as an obviously self-defeating option, so it is eliminated without knowing the coordination requirement. D carries the only absolute ('Only').", "suggestion": "Reword C to a plausible-sounding version, e.g., 'Tooth 30's treatment, billed by the dentist without any exchange of information with the cardiologist', and drop 'Only' from D (e.g., 'The hospital stay, if she must be admitted, but not the dental treatment')."},
+    {"check": "ambiguity", "severity": "low", "detail": "She is dual eligible; the explanation's '20% coinsurance' is true for Part B but Medicaid may pay her cost sharing. Not keyed, so harmless.", "suggestion": "Optionally say 'Part B coinsurance applies (Medicaid may pay it for a dual-eligible patient)'."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Only the key is hedged ('may add'); every distractor is an absolute claim about all plans ('one dental package', 'limit dental care', 'keep Original Medicare's exclusion'). A test-wise student picks the hedged option without knowing Part C.", "suggestion": "Hedge the distractors too, e.g., C: 'Plans may add dental benefits only for care tied to a covered surgery'; D: 'Plans may add routine dental care only for enrollees who also have Medicaid'; B: 'Plans may add dental care only from a package CMS defines'."},
+    {"check": "distractor", "severity": "low", "detail": "D is literally true for the many MA plans that add no dental benefit; it is wrong only as a statement about all plans.", "suggestion": "Make D clearly false for every plan (see above) or write it as 'Plans are barred from covering routine dental care'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Tagged cc CC54 while the sibling coverage items R02-R04 are CC40; check the mapping is intended.", "suggestion": "Align the competency tag with R02-R04 if they test the same competency."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "C and D are the same product differing only in frequency, while A (prophy paste) and B (dietary tablets for a 66-year-old) are weak, so the item collapses to a two-option guess between the pair, and 'at least twice' is the natural pick.", "suggestion": "Replace B with a plausible adult option outside the 2013 list, e.g., 'Over-the-counter 0.05% sodium fluoride rinse daily', and/or change C to a different product at an adequate frequency that is not recommended (keep only one varnish option)."},
+    {"check": "current", "severity": "low", "detail": "For root caries in older adults, prescription 1.1% NaF (5,000 ppm) toothpaste is a well-supported first-line option; the stem correctly scopes the question to the ADA 2013 topical fluoride recommendations, and the explanation names the 0.5% home paste, so the key holds.", "suggestion": "None required; keep the named source in the stem."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The key D is by far the longest and most specific option (about 84 characters vs about 61-64 for the others), and it is the only option that lists mechanisms.", "suggestion": "Shorten D, e.g., 'Mainly after eruption, at the enamel surface', or lengthen the distractors to match."},
+    {"check": "giveaway", "severity": "medium", "detail": "B and C express the same pre-eruptive idea (C adds 'Only'), so eliminating one eliminates both; C also carries the only absolute word.", "suggestion": "Replace C with a different misconception, e.g., 'Mainly by killing Streptococcus mutans so plaque cannot form' or 'Mainly by being absorbed into the pulp and dentin from the bloodstream'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box says only 'a children's toothpaste' without saying whether it has fluoride; the stem says 'fluoride toothpaste', so the item still works. Numbers check: 0.25 g x ~1,000 ppm = 0.25 mg F; 0.1 g smear = 0.1 mg F.", "suggestion": "Optionally state in the box whether the current toothpaste contains fluoride."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Dose checked: age 4 = 3-6 row; 0.2 ppm = <0.3 column; ADA 2010 gives 0.50 mg F ion/day. Key C correct; B (0.25) and D (1.0) why lines are correct. Minor: he spends 4 days a week at preschool and drinks juice all afternoon, and guidance says to account for all fluoride sources before prescribing; the stem says the decision is made and 'drinks tap water at home' identifies the primary source, so this does not change the key.", "suggestion": "Optionally add that his preschool's water is also unfluoridated, or that all water sources were checked."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'At today's visit' excludes B (a home-use rinse) on wording alone, leaving three options.", "suggestion": "Drop 'at today's visit' or make B an in-office product not recommended under 6 (e.g., '2% neutral sodium fluoride gel in trays')."}
+  ]}
+]

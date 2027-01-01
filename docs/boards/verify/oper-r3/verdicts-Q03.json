@@ -1,0 +1,92 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option C is partly true and defensible: enamel microabrasion is classically most effective on superficial discolorations (fluorosis, extrinsic or superficial stains) and less predictable on post-orthodontic white spot lesions that extend deeper into enamel. The why line only says microabrasion 'does improve' white spot lesions, which does not make C false. A student who knows the classic indication can argue for C.",
+    "suggestion": "Replace C with a clearly false claim, e.g. 'It cannot be used on teeth that have had orthodontic brackets' or 'It must be followed by a composite veneer to restore the surface', with matching why lines."
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Key B is the only option that compares microabrasion directly with resin infiltration on both points the stem asks about (tissue loss and masking), and it is a compound statement that paraphrases the explanation; A compares with air abrasion, which the stem never raises, so A is eliminated on sight. Test-wise students pick B without knowing the evidence.",
+    "suggestion": "Make every option a comparison with resin infiltration, each with one claim, e.g. A 'It needs deeper etching than infiltration's hydrochloric acid step', C 'Its results are less stable but it masks the lesions better', D 'It prevents later bleaching, while infiltration does not'; keep B as a single-claim key or keep both claims in every option."
+   },
+   {
+    "check": "key",
+    "severity": "low",
+    "detail": "'Removes more enamel' is relative: resin infiltration also removes the surface layer with 15% HCl (tens of micrometers). The comparison holds, but the explanation says infiltration works 'without preparation', which students may read as no enamel loss at all.",
+    "suggestion": "In the explanation, say infiltration removes only the thin surface layer by etching, with no cavity preparation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The A why line ('neither comparison is the reason it is weaker here') is muddled; the option is simply false (microabrasion does not reach dentin, it works on surface enamel).",
+    "suggestion": "Rewrite: 'False: microabrasion removes only surface enamel with an acid-abrasive paste and does not reach dentin; air abrasion is a different technique.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Options A and D are both latex gloves (low-protein latex and plain latex). Since the methacrylate breakthrough comparison does not depend on latex protein content, both must be equally wrong or equally right, so a student can eliminate them as a pair and choose between nitrile and vinyl, effectively a 50/50.",
+    "suggestion": "Replace one latex option with a different material, e.g. 'Neoprene (polychloroprene) gloves' or 'Polyethylene food-handler gloves', with a why line about its methacrylate barrier."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The D why line begins 'Right that this is not latex allergy', but choosing latex gloves does not reflect any reasoning about latex allergy; the line does not match the option and confuses the teaching point.",
+    "suggestion": "Rewrite D's why: 'Latex gloves are permeated by methacrylates sooner than nitrile; latex protein content is irrelevant to her type IV methacrylate allergy.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "For an assistant already sensitized to methacrylates, current advice often goes beyond a single nitrile glove (double gloving, changing gloves promptly after contact, or laminate/4H liners). 'Of these gloves' saves the key, but the explanation could note this so students don't think one nitrile glove is adequate.",
+    "suggestion": "Add to the explanation: change gloves promptly after resin contact, avoid touching uncured resin, and consider double gloving or laminate liners."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Bonding protocol for a dental material is usually tagged under the materials foundation knowledge area (FK3), as R01, R02 and R04 are; FK2 looks inconsistent.",
+    "suggestion": "Confirm the FK tag; FK3 is likely more appropriate."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that applies phosphoric acid to enamel, so a student who remembers only 'acid etch enamel' answers it. This is the content being tested, so acceptable, but the item is easy for difficulty 2.",
+    "suggestion": "Optionally add a distractor that etches enamel incorrectly (e.g. 'Etch enamel and dentin with phosphoric acid, then air-dry the dentin until chalky') to raise discrimination; or lower difficulty to 1."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The stem itself says both materials are brittle and that thin unsupported sections fracture, which cues the classic 'brittle = weak in tension' recall; this is closer to cognitive level 1 / difficulty 1 than level 2 / difficulty 2.",
+    "suggestion": "Remove 'are both brittle' from the stem to make students supply the property, or lower the cognitive level and difficulty tags."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option D (compressive) is implausible to anyone who knows amalgam's compressive strength spec; it adds little discrimination.",
+    "suggestion": "Optionally replace with a more plausible distractor such as 'Flexural stress, which bends the material' (with a why line that flexural failure starts on the tensile side), or keep as is."
+   }
+  ]
+ }
+]

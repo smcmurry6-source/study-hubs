@@ -1,0 +1,19 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation goes from 'suggest body dysmorphic disorder' to 'So the assessment comes before any new crowns' as if it were stated for dentistry. The NICE recommendation behind it covers cosmetic surgery and skin treatment, as the fact's own conditions note.",
+        "suggestion": "Add a clause: 'NICE advises this before cosmetic surgery, and the same reasoning fits elective crowns.'"
+      }
+    ]
+  }
+]

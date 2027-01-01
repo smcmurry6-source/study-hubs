@@ -1,0 +1,109 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The CBCT findings repeat the textbook keratocyst description almost word for word.",
+    "suggestion": "Give an anteroposterior length and a buccolingual width and let the student read the pattern."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A, B and D each carry a self-defeating clause (skip CT, stop there, review in a week) and A names CT as what is skipped, so C is the only plain choice.",
+    "suggestion": "Make the distractors plain actions of the same form, for example 'Obtain an open-mouth Towne view', 'Repeat the panoramic image with the patient upright', 'Splint the lower anterior teeth and reassess'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box has no clinical findings (tenderness, occlusion, palpable step), which would normally be checked before imaging is chosen.",
+    "suggestion": "Add one line of examination findings, such as tenderness at the symphysis."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only option that lowers exposure, so it can be picked from 'less dose is better' without knowing about PSP latitude or exposure creep.",
+    "suggestion": "Add a distractor that also lowers dose but wrongly, for example 'Lower exposure until images again look as noisy as before, whatever their diagnostic value'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Fewer' and 'More photons exit Slab A' leave the comparison unstated.",
+    "suggestion": "Write 'Fewer photons exit Slab A than Slab B'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box mentions only tooth 30's contacts, so it does not show that the rest of the area of interest is intact.",
+    "suggestion": "Say all posterior contacts and crests on the image are clear."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Extraction planned' in the box points attention to C, the only option about extraction, and the box is otherwise not needed.",
+    "suggestion": "Drop the extraction line or the patient box."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The last sentence of the explanation, on apical diagnosis and percussion, is off the question.",
+    "suggestion": "Cut it."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "With bitewings only three years earlier, latency makes a link to a solid cancer very implausible; no reply says so, and the keyed reply may leave the patient thinking they could be the cause.",
+    "suggestion": "Remove the three-year interval (for example 'my past bitewings') or move it to many years earlier, and mention latency in the explanation."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Linear models are used in some compensation settings to estimate probability of causation, so D is not wholly false in principle.",
+    "suggestion": "Write D as 'The risk model can show whether your radiographs caused this'."
+   }
+  ]
+ }
+]

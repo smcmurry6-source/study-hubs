@@ -1,0 +1,11 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[
+    {"check":"rationale","severity":"low","detail":"D correctly preserves the 2010 review’s planning margin. The cue omits the distinction between a provisional margin and patient-specific clearance, which matters if a loop extends beyond 4 mm.","suggestion":"Call 4 mm a preliminary planning margin and remind learners to assess the individual nerve course on cross-sectional imaging before finalizing implant position."}
+  ]},
+  {"id":"R04","verdict":"fix","issues":[
+    {"check":"citation","severity":"medium","detail":"C names extended-range inserts. IMP-27 supports self-alignment and up to 40 degrees of angulation for the Locator system, but the quoted review does not identify which inserts provide that range or distinguish total divergence from angulation relative to the insertion path. The keyed attachment is sound, but the component-specific claim goes beyond the cited review.","suggestion":"Change C to “Self-aligning Locator studs to accommodate implant divergence” and cite the review’s reported 40-degree limit in the rationale. If retaining the insert specification, add the relevant manufacturer’s instructions covering per-implant and total limits."}
+  ]},
+  {"id":"R05","verdict":"pass","issues":[]}
+]

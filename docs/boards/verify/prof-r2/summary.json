@@ -1,0 +1,847 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0105",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The box asks students to read healing stage from bruise color (purple vs yellow-green). Forensic pediatric guidance (AAP) warns that bruise color cannot reliably date a bruise. The key still holds because the AAPD/AAP report lists 'injuries in different stages of healing', but the explanation reads as if color dates the bruises precisely.",
+          "suggestion": "In the explanation, add that color only roughly suggests age (yellow is not seen in a fresh bruise), and that bilateral cheek bruising after a single fall is itself out of keeping with the history."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only plural option and the only finding the box words in two contrasting parts ('purple on the left, yellow-green on the right'), which points to it.",
+          "suggestion": "Optional: describe one of the other findings in two parts too (for example, the frenum tear 'with a small hematoma')."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The rationale rests on bruise color (purple vs yellow-green) showing different times. Current forensic pediatric guidance warns that color cannot reliably date a bruise. The inference still holds broadly, since yellow color generally isn't seen within the first day, but students may come away over-trusting color dating.",
+          "suggestion": "In the explanation and why line A, add that color can't precisely date a bruise, but a yellow-green bruise and bruises on both cheeks don't fit a single fall yesterday."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The explanation and key teach that bruise colors (purple vs yellow-green) date injuries to different times. Current forensic and pediatric evidence says bruise color cannot reliably age a bruise, so 'different colors = different stages' taught as fact is shaky. The source supports 'injuries in different stages of healing', not color dating.",
+          "suggestion": "Keep B but reword it as 'Bruises on both cheeks, appearing to be of different ages', and add one line to the explanation: color is only a rough guide and cannot date a bruise precisely. The concern is also bilateral bruising of the cheeks (a protected, non-bony site) that one fall onto the mouth does not explain. Say so too."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation leaves out the strongest non-option red flag in the box, the history changing from the couch to the playground (a discrepant history, quoted in ABU-5).",
+          "suggestion": "Add a clause: the changing history adds to the concern, but among the oral and facial findings the multi-age bilateral bruising stands out."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem credits 'the AAPD's guidance' but the source is the joint AAPD/AAP clinical report, which R01 names correctly. The why line for B begins 'Cat bites also tear', and 'also' refers to nothing earlier in that line.",
+          "suggestion": "Say 'the AAPD/AAP clinical report' in the stem. In B's why line, write 'Cat bites puncture or tear flesh, leaving small deep punctures rather than opposing rows of compression bruises.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box's description ('two opposing curved rows of small bruises forming an oval') rules out both animals without any knowledge of the threshold, so the item really only tests A vs D. That fits difficulty 1, but the distractors are weak.",
+          "suggestion": "Optional: replace B or C with 'An adolescent human' or 'A child about his own age' so that the 3.0 cm cutoff has to be applied."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "B's why line starts 'Cat bites also tear or puncture', and 'also' points at C, which students see as a separate option. The stem says 'the AAPD's guidance', but the source is the joint AAPD/AAP clinical report.",
+          "suggestion": "Write 'Cat bites puncture or tear flesh...' and 'the AAPD/AAP clinical report' in the stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0107",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Before he leaves the office' suggests a timing rule (report before discharge). The cited records explicitly do not support keying any timing, and the stem also raises the unaddressed question of whether he is safe to go home.",
+          "suggestion": "Reword to 'What is the dentist's responsibility regarding these findings?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Before he leaves the office' implies a timing requirement that ABU-3 says is not sourced (no timing standard should be keyed).",
+          "suggestion": "Write 'What is the dentist's responsibility regarding these findings?' or 'What should the dentist do about these findings?'"
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A's why line says that seeking an explanation 'makes the dentist the investigator'. Asking a caregiver how an injury happened is a normal part of the history, and the AAPD/AAP report treats a history that fits or doesn't fit the injury as central. So the stated reason is partly wrong teaching. What is wrong with A is waiting on the explanation to decide whether to report, when suspicion already exists (here the history has already changed once). ABU-3 is PARTIAL on exactly this inference.",
+          "suggestion": "Rewrite A's why line: 'Taking a history is appropriate, and it has already been taken and changed; once suspicion exists, the report doesn't wait on a caregiver's explanation, and further questioning (or confronting her with the boyfriend nearby) is the agency's job.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Before he leaves the office' implies a timing standard, and ABU-3 says no cited source gives one.",
+          "suggestion": "Use 'What is the dentist's responsibility regarding these findings?' or keep the phrase only as a setting, with no timing claim in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0108",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Case-set cue: every option names 'the reporting agency', so a student who sees R04 while answering R03 learns that a report is being made. That gives away R03's key (C) over the chart-and-recheck and refer-first distractors.",
+          "suggestion": "Make sure the engine shows R04 only after R03 is locked in. If it does not, word R04 without assuming a report, for example: 'A child protective services caseworker asks for his dental records; his mother objects...' with options built around 'the caseworker', and note that R03 must come first."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Absolute or restrictive words appear only in the distractors ('only' in A and B, 'No disclosure' in D), while the key alone has no qualifier.",
+          "suggestion": "Give the key a qualifier, for example: 'Disclosure to the agency authorized by law to receive child abuse reports, without her authorization'. Or drop 'only' from one distractor."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line A says 'a suspected abuser may be refused that role', which casts the mother as the suspect. The box doesn't name who is suspected (the boyfriend is also in the home).",
+          "suggestion": "Write '...and a parent may be refused that role if the dentist reasonably believes the child is being abused or neglected by that person'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation could note that the minimum-necessary standard still applies to the disclosure; that's not needed for the key.",
+          "suggestion": "Optional clause: disclose what the report needs."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the longest and most procedurally complete option ('present the full consent discussion, and document the call'), echoing the guidance's wording; C is close in length, so the cue is mild.",
+          "suggestion": "Give C matching detail, e.g., 'Phone her father, present the full consent discussion, and document the call', so that only the custody fact separates C and D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "copy",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key (B) is the longest option, and the only one that restates the general principle (procedure-specific consent).",
+          "suggestion": "Shorten B to 'No; its blanket wording is not specific to the procedure', or lengthen one distractor."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The quoted form wording 'any and all treatment deemed necessary' and the key's reasoning closely follow the AAPD Informed Consent best practice's own example.",
+          "suggestion": "Paraphrase the form's wording, for example 'whatever treatment the dentist finds necessary in the future'."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The quoted phrase 'any and all treatment deemed necessary' looks like the source's example wording of a blanket form.",
+          "suggestion": "Acceptable as an illustration; optionally paraphrase it, e.g., 'whatever treatment the dentist finds necessary'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A's why line 'Right answer, wrong reason' is confusing, since 'No' is shared by three options.",
+          "suggestion": "Use 'No is right, but no 12-month expiry rule exists; the form fails on its wording, not its age.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In the case set, R05's explanation ('A minor cannot give legal consent, so permission must come from a parent') gives away R07 if feedback is shown between items.",
+          "suggestion": "Make sure the set shows no feedback until the last item, or trim that sentence from R05's explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0104",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "D is eliminated by a logistics fact in the box (mother at work), not by behavior-guidance content, so it does no work as a distractor. Its why line tests reading the box rather than AAPD guidance. The grandmother is present, so a reworded version of this option would also need a content-based reason to be wrong.",
+          "suggestion": "Replace D with a content-based distractor, for example 'Voice control to keep her still if she becomes upset' (aversive and not indicated for a cooperative, communicating adolescent) or 'Delaying the extraction to a later desensitization series' (she needs care today). Give it a why line tied to AAPD guidance."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A and C are a matched pair that differ only in what the dentist does after the signal, which signals that the key is one of them. B's 'in place of any behavioral approach' is an absolute that is easy to rule out. Together these leave a common-sense choice between A and C.",
+          "suggestion": "Break the pair: make C a different technique, for example 'Telling her the extraction will not hurt so she stays calm' (false reassurance). Remove 'any' from B ('Oral sedation as the first approach'). Then check that difficulty 2 still fits."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "D is ruled out by logistics in the box (the mother is at work), not by behavior-guidance content, so it tests reading and not knowledge, and it leaves only three real options.",
+          "suggestion": "Replace D with a content-based distractor that is wrong under AAPD guidance, e.g., 'Not describing the steps ahead of time, so she has less to worry about' (it contradicts tell-show-do and predictability), with a why line that says so."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C are a near-identical pair differing in one clause, which cues that the key is one of them. B carries the absolute 'any', found only in a distractor.",
+          "suggestion": "Accept the pair (it tests the key point), but make B 'Oral sedation before starting' without 'in place of any behavioral approach'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem says 'Under AAPD behavior guidance', but B's why line rests on LA-85, a 2016 literature review, not AAPD.",
+          "suggestion": "Cite AAPD's behavior guidance on pharmacological management, or drop 'AAPD' from the reasoning for B."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says 'The ADA Code' without spelling out American Dental Association; the next case set uses 'ADA' for both the Code and the Americans with Disabilities Act, so the acronym is ambiguous across the batch.",
+          "suggestion": "Write 'The American Dental Association (ADA) Code of Professional Conduct' at first use."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0114",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem uses 'ADA Code' and 'the Americans with Disabilities Act' in the same sentence; 'ADA' means two different things here, and a reader skimming could take 'ADA Code' as the disability statute.",
+          "suggestion": "Write 'the American Dental Association (ADA) Code' on first use in this case set."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem 'Under the ADA Code and the Americans with Disabilities Act' uses 'ADA' for the American Dental Association right next to the Americans with Disabilities Act (usually also abbreviated ADA), which can confuse readers.",
+          "suggestion": "Write 'Under the American Dental Association Code and the Americans with Disabilities Act'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A ('like any other patient') is the clearly egalitarian choice that test-wise students pick on ethics items without knowing AO 4.A.1's referral test.",
+          "suggestion": "Consider making one distractor a defensible-sounding referral based on a real need (e.g., 'consult his physician before any treatment because of his HIV infection') so the item tests the 'needs another's skills' criterion."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0115",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue says 'Pre: not this year', which contradicts the model's cutoff given in the explanation and the cited fact BEH-8: precontemplation is no intention to act in the foreseeable future, conventionally the next 6 months. A smoker intending to quit in 8 months would be precontemplation under the standard definition but contemplation under the cue's 'not this year'.",
+          "suggestion": "Change the cue to 'Pre: not in the next 6 months. Contemplation: within 6 months. Preparation: within 30 days (usually with a plan). Action: changed, under 6 months.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Sometime in the next few months' is fine for contemplation, but preparation is also commonly defined by steps already taken (for example a quit date or a call to a quitline); the box says only that no date is picked.",
+          "suggestion": "Optionally add 'has made no attempt or plan to quit' to the box so the stage rests on both criteria."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue 'Pre: not this year' contradicts the model and the D rationale. Precontemplation conventionally means no intention to act within the next 6 months ('foreseeable future'), so someone intending to quit in 8 months would be precontemplation, but the cue would place that person in contemplation.",
+          "suggestion": "Change the cue to 'Precontemplation: no plan within 6 months. Contemplation: within 6 months. Preparation: within 30 days. Action: changed less than 6 months ago.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0116",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Earlier in this case set (R02) 'ADA' also refers to the Americans with Disabilities Act; here 'ADA Code' means the American Dental Association's Code.",
+          "suggestion": "Spell out 'the American Dental Association Code' in the stem."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says the ADA Code 'requires', but Code 2.E states an ethical obligation binding ADA members, not a legal duty. The explanation is fine, but students could read 'require' as legal.",
+          "suggestion": "Write 'what does the ADA Code of Professional Conduct obligate the dentist to do?' or add 'ethically'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation reasons 'not TPO, therefore authorization required'. HPA-5's own condition warns against keying that every use beyond TPO needs authorization (164.510/164.512 permit many). The conclusion is right for a personal leave form, but the reasoning skips the step.",
+          "suggestion": "Add a clause: 'and no other permitted disclosure (e.g., workers' compensation or one required by law) applies to a personal leave form, so...'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Later items in the same case set (R08 'Through an interpreter', R10 'through the interpreter') confirm that an interpreter is used, though not which one; a student working the set out of order gets a mild hint away from the grandson and receptionist.",
+          "suggestion": "Say 'Through a qualified interpreter' only after R06 in presentation order, or keep the later stems as they are and present R06 first (it already is)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0110",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence cue: every distractor is the key with exactly one element changed (A swaps the extraction's risks and benefits for cost and time, C swaps the alternatives' risks and benefits for the dentist's preference, D drops 'no treatment'). A test-wise student picks B as the option sharing the most parts with the other three, without knowing the elements of informed consent.",
+          "suggestion": "Break the pattern: make at least one distractor differ from the key in two elements (for example 'Diagnosis; the extraction's risks; the dentist's preferred alternative; its cost'), or vary the order and wording of the lists so that B is not the common core of the other three."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C's 'which one the dentist prefers': a recommendation is normally part of the discussion (AMA 2.1.1 speaks of 'recommended interventions'), so a student could see C as defensible apart from its missing risks and benefits. The why line handles it correctly, but the phrase invites argument.",
+          "suggestion": "Replace 'and which one the dentist prefers' with something clearly not required, such as 'and the fee for each', or keep it and note in the why line that a recommendation may be given but does not replace each alternative's risks and benefits."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence cue: each distractor is option B with exactly one element swapped (A swaps the extraction's risks/benefits for cost/time, C swaps the alternatives' risks/benefits for the dentist's preference, D drops 'no treatment'). B shares the most elements with every other option, so a test-wise student picks the 'centroid' list without knowing the informed-consent elements.",
+          "suggestion": "Break the pattern so B is not the common core. For example, have one distractor differ from B in two elements, or give each distractor a different wrong element while also dropping a different correct one, so no single option is the overlap of the others."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "ICR-2's claim lists 'the diagnosis', but neither quoted source sentence mentions diagnosis, and all four options begin with it.",
+          "suggestion": "Add a quote that names the diagnosis, or note that it is common to all options and not tested."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B is the only option that names the patient's own abilities; A, C and D are all external factors and are easy to reject, so the item is close to a giveaway. The box offers a better trap (she finished fourth grade) that is not used.",
+          "suggestion": "Replace A or D with 'Her level of formal education, since she finished only fourth grade' or 'A Mini-Mental State Examination score above a set cutoff'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that names a clinical framework (four abilities). A, C and D are recognizably wrong to most students, so the item is easier than difficulty 2.",
+          "suggestion": "Consider a stronger distractor, e.g., 'Whether a court has declared her legally competent' (it tests capacity versus competence, ICR-14), in place of A or C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says the dentist already held 'a full discussion', which would normally include the consequences of no treatment, so 'Explain the consequences of refusing' in A reads slightly redundant as the next step.",
+          "suggestion": "Reword A to 'Make sure she understands the consequences of refusing, and document the informed refusal in her record'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Declines the extraction and every alternative' is self-contradictory given R07's teaching that no treatment is itself an alternative: declining every alternative would include declining no treatment.",
+          "suggestion": "Write 'declines the extraction and every other treatment offered'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0168",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('a discount the plan does not cover') describes the copay waiver itself in different words and overlaps A; both are wrong for the same reason, so the item effectively has one strong distractor (A or B) plus C.",
+          "suggestion": "Replace B with a different plausible misreading, e.g. 'Failing to obtain the patient's written consent to the waiver' or 'Violating the patient's confidentiality by billing the insurer'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'listing the full fee as the charge' points straight at D's 'misrepresenting ... the fee actually charged'.",
+          "suggestion": "Say 'submits a claim for the procedure at the usual fee' so the misrepresentation must be inferred."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem implies but never states that the insurer is not told the copayment is waived; the whole key (deception) rests on that nondisclosure.",
+          "suggestion": "Add 'without telling the insurer' after 'does not collect the patient's 20% copayment'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A ('collecting less than the usual fee') and B ('a discount the plan does not cover') are near-synonyms for 'the waiver itself is the problem', so a student can drop both as a pair.",
+          "suggestion": "Replace B with a different plausible error, e.g. 'Failing to obtain the patient's written consent to the waiver' or 'Violating the patient's confidentiality by billing the insurer'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0164",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (federal limitation period) and D (causation element) are weak: D is not a timing rule at all, so only B competes with the key.",
+          "suggestion": "Replace D with a timing-related distractor, e.g. 'The continuing-treatment rule' is real in some states, so prefer something clearly inapplicable such as 'The res ipsa loquitur doctrine' or 'Equitable estoppel from the dentist's assurances' (if no assurances were given)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The why line for B gives her age at treatment (42), which the stem leaves to arithmetic; fine, but the stem could say she was treated as an adult.",
+          "suggestion": "Optional: 'Three years after an extraction at age 42...'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (a federal period) and C (the causation element) are weak distractors that a student who knows malpractice is state tort law rules out at once.",
+          "suggestion": "Swap C for a more plausible timing rule, such as 'The continuing-treatment rule' (a real tolling doctrine) only if a source is added. Otherwise keep as is."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'no earlier sign or radiograph could have shown it' points straight at the discovery rule, and D (causation element) is plainly not a timing rule, so the item is easy to answer by elimination.",
+          "suggestion": "Replace D with a timing-related distractor, e.g. 'The continuous-treatment rule' or 'The statute of repose', and keep the why line tied to RM-6."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0142",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A echoes the stem's 'child patients' ('child records'), the only option that repeats a stem word.",
+          "suggestion": "Reword A to 'Hold off: follow the state's record-retention requirement'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "C's why line rests partly on HPA-20, whose 'not the clinical chart' sentence is an inference (partial record); the key itself rests on verified REC-4, so this is acceptable.",
+          "suggestion": "Keep C's why line to the quoted part: HIPAA's 6 years applies to the documentation its Privacy Rule requires."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why line A and the explanation state that HIPAA's 6 years covers only Privacy Rule documentation and not the chart; HPA-20 marks the 'not the clinical chart' point as an unquoted inference.",
+          "suggestion": "Keep the why lines worded as 'HIPAA's 6-year rule is for its required documentation' and avoid stating flatly that no federal law sets chart retention."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "C's why line and the explanation teach that HIPAA's 6 years does not cover the clinical chart; HPA-20 marks that as an inference (partial) and REC-4 says items must not key on it. The key (A) rests on REC-4 alone, so this is a rationale-support gap, not a key error (the point is correct in practice).",
+          "suggestion": "Phrase C's why line on the sourced part only: 'HIPAA's 6 years is quoted for the documentation its Privacy Rule requires (notices, acknowledgments); AAPD ties child-record retention to the jurisdiction.' Or cite the HHS FAQ once it can be verified."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'actually' in the stem signals that the intuitive answer (the signed form) is wrong; D (dentist decides for the patient) is implausible.",
+          "suggestion": "Drop 'actually'; replace D with e.g. 'The patient's verbal agreement to the procedure the dentist names'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'What actually constitutes' signals that the obvious document answer (the signed form) is wrong, and D is implausible for anyone who knows the word 'consent'.",
+          "suggestion": "Drop 'actually'; replace D with a more plausible distractor, e.g. 'A verbal agreement to treatment obtained after the procedure is explained to the assistant' or 'A signed form witnessed by a staff member'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C describes Corah's Dental Anxiety Scale (four items about anticipated dental situations), which the MDAS modified by adding a local-anesthetic item; the why line misses the teaching point.",
+          "suggestion": "C's why: 'That describes Corah's four-item Dental Anxiety Scale; the MDAS added a fifth item and uses a uniform five-point scale.' (Needs a cited fact if keyed on; otherwise keep as is.)"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the review 'sets none' as a cutoff, but a score of 19 or more on the MDAS is widely used in the literature to flag high anxiety/phobia; a student who knows that may doubt D. D is still wrong (no score requires sedation).",
+          "suggestion": "In D's why line, add: 'A high score (often 19 or more) flags high anxiety, but no score by itself requires sedation.' Do not key the number."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0150",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D contradicts the box: Findings list caries only on primary maxillary incisors and teeth A, J, K, S, T, yet D adds pulp involvement in 'every primary molar' (B, I, L were not listed as carious) and a fistula beside tooth L, a molar with no caries recorded.",
+          "suggestion": "Make D consistent: 'Radiographs showing pulp involvement in teeth A, J, K, S and T and a fistula draining beside tooth K'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'A covered mother' is awkward and could be misread; C is also the longest option.",
+          "suggestion": "'A mother with dental coverage who never booked after her pediatrician explained the decay, the treatment and where to get it'; trim C slightly or lengthen another option."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The patient box is not needed to answer; the item is a definition question dressed as a case.",
+          "suggestion": "Acceptable; optionally tie an option to the box (e.g. the swelling at tooth S)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D adds 'pulp involvement in every primary molar' and a fistula beside tooth L, but the box lists caries only on A, J, K, S, T, so teeth B, I and L have no caries. The added fact does not fit the box.",
+          "suggestion": "Reword D as 'Radiographs showing pulp involvement in teeth A, J, K, S and T and a fistula draining beside tooth S'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'A covered mother' in C is unclear: it could mean dental insurance coverage or something else.",
+          "suggestion": "Write 'A mother with dental coverage who never booked after her pediatrician explained...'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest and most detailed option, and it lists the definition's three elements (condition, treatment, how to get it).",
+          "suggestion": "Lengthen A or B a little (for example, give B a detail such as a clinic that was offered) so C doesn't stand out by length."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C says the mother 'never booked' after the pediatrician's explanation, yet the box shows the mother has brought the child to this dental visit today. The key contradicts the case: she did eventually seek care, so 'willful failure to seek care' is muddied.",
+          "suggestion": "Reword C to fit the visit, e.g. 'A covered mother who waited 8 months to book, after her pediatrician explained the decay, the treatment and where to get it, until the swelling appeared.' Or reword the stem to 'which added fact would meet the AAPD definition' of neglect for the delay before this visit."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Would make this situation dental neglect' overstates what a dentist decides; AAPD/AAP frame it as meeting the definition and prompting a report when neglect is suspected. C also does not exclude other barriers (transportation) that AAPD says must be distinguished.",
+          "suggestion": "Use 'would meet the AAPD definition of dental neglect' and add 'with no transportation or cost barrier' to C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0166",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "D says the later Schedule II prescriptions are 'dated for earliest fill', which reads as postdating. Federal rules require every prescription to be dated the day it is issued (21 CFR 1306.05(a)); 1306.12(b) only allows written instructions giving the earliest fill date. Read literally, D is also not permitted, giving two defensible answers.",
+          "suggestion": "Reword D: 'Writing several Schedule II prescriptions on one day for a 90-day total, each later one marked with the earliest date it may be filled'. Match the why line."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is noticeably the longest and most qualified option.",
+          "suggestion": "Shorten D after the rewording."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Under 21 CFR 1306.12(b), option B is permitted only where state law allows it. Without that condition, B is conditional rather than plainly permitted. Options A and D also assume the refills were authorized on the prescription.",
+          "suggestion": "Add 'where state law allows' to B, and write 'an authorized fifth refill' / 'an authorized second refill' in A and D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In A, 'too sedated' could be sedation the dentist gave, which raises a separate consent question (consent should have been obtained before sedation).",
+          "suggestion": "Make A 'too intoxicated to follow the discussion' or state the sedation was given elsewhere."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Every option repeats 'Urgent care is needed; ... no surrogate is available'; the shared parts belong in the stem so the options test only the patient's capacity.",
+          "suggestion": "Stem: 'Urgent care is needed and no surrogate is available. Under AMA Opinion 2.1.1, treatment may begin without prior informed consent in each of the following patients EXCEPT one...'; options: just the patient's state."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

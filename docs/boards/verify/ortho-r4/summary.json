@@ -1,0 +1,107 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks for an existing record, although the box never says which records are on file. C is still the best record type.",
+          "suggestion": "Drop “existing” and ask which record best shows arch asymmetry and allows direct measurement of available space."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The word “existing” implies that records have already been obtained, but the box gives no record inventory. C is still the best type of record for both tasks.",
+          "suggestion": "Ask “Which type of record best shows arch asymmetry and allows direct measurement of available space?”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0149",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box lists permanent incisors and first molars as already present. A and D include lateral incisors, and B and D include first molars. C is the sole pair left simply by crossing off teeth named in the box, bypassing knowledge of the AAPD screening priorities.",
+          "suggestion": "Describe the initial stage as early mixed dentition with primary canines and molars retained. Revise the explanation and A, B and D rationales to discuss the usual eruption sequence and the late mixed dentition screening priorities without claiming documented eruption at age 8."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The present-tense stem moves from the 8-year-old's initial visit to replacement of the last primary molars without explicitly identifying a later visit.",
+          "suggestion": "Begin with “At a follow-up several years later, premolars are replacing her last primary molars.”"
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box explicitly lists permanent incisors and first molars as already present. A, C and D each repeat at least one of those groups. B is the only pair left after crossing out those words, so students can bypass the late mixed dentition screening recommendation in DEV-2.",
+          "suggestion": "Keep the shared box and ask which three groups the AAPD especially emphasizes at a later visit in late mixed dentition. Use combinations of canines, premolars, second molars and third molars so every option names teeth absent from the initial list. Key canines, premolars and second molars and revise the explanations to address the omitted groups."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0103",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box says the lower midline “shifts right,” and only A repeats “shift.” With B and C both proposing delay for unrelated changes, the wording makes it easy to match the finding to A without interpreting the two closure positions.",
+          "suggestion": "Report the two positions neutrally. Keep the coincident midlines at first contact and say “At full closure, the lower midline lies to the right of the upper midline.” Keep the diagnostic term in A."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B alone echoes “shifts” in the finding “the lower midline shifts right.” That verb gives a small cue to the diagnostic term being tested.",
+          "suggestion": "Describe the observation as “At full closure, the lower midline lies to the right of the upper midline.” Keep the first-contact finding."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

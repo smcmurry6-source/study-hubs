@@ -1,0 +1,43 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"Option C ('Shrinkage gap without demineralization') rules itself out against a box that states soft dentin at the base, so it attracts no one.","suggestion":"Reword C as 'Marginal gap from polymerization shrinkage' and let the soft dentin and radiolucency do the excluding."}]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation calls replacement tempting because practitioners choose it 'in most cases like this, especially for restorations placed by someone else'. That is a practice-pattern statistic and does not explain why the choice is wrong.","suggestion":"Say instead that a defect confined to one margin, with the rest sound and the contact tight, does not justify removing the whole restoration."}]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The why lines for A, B and D repeat the same 'the meta-analysis found caries risk' sentence and say little about each distractor. The line for A ('past smoking does not mark ongoing caries activity') is thin.","suggestion":"Give each distractor its own reason, for example that erosion from reflux degrades composite surfaces but was not a failure predictor."},
+{"check":"tags","severity":"low","detail":"Picking the caries-risk marker from four history items is closer to cognitive level 2 than 3.","suggestion":"Consider cognitive level 2."}]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"Only the key D uses 'intact', echoing the box's 'smooth, closed margins; no caries'.","suggestion":"Optional: reword D as 'Leave it in place; FDA does not advise removing amalgam in good condition'."}]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The stem tells students to apply FDA's amalgam advice, which removes B, and A (interim zinc oxide-eugenol) is not a definitive restoration. The item reduces to composite versus conventional glass ionomer.","suggestion":"Swap A for compomer (a direct material the guideline did not prioritize for posterior Class II). Consider dropping the 'Taking into account FDA...' clause so students must spot the breastfeeding themselves."}]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"Lesion depth on tooth 7 is not given. The ADA 2023 guideline covers moderate or advanced (ICDAS 3-6) lesions only, and 'cavitated' implies but does not state this.","suggestion":"Add a depth, for example 'cavitated distal lesion into the outer third of dentin'."},
+{"check":"distractor","severity":"low","detail":"Classic operative texts accept conventional glass ionomer for Class III in high-caries-risk patients, and she has several active lesions. The stem's 'ADA 2023' anchor keeps D wrong, but only by guideline.","suggestion":"Keep the guideline anchor in the stem, and have the why for D say that the guideline did not rank conventional GIC for anterior Class III."}]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The box describes isolation failure in unusual detail (cord, hemostatic agent, retainer can't be seated), which points straight at the glass ionomer family. This is defensible as the clinical clue.","suggestion":"Optional: trim to 'subgingival margin; isolation limited to cord and cotton rolls because of bleeding'."}]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"Older operative texts recommended a longer phosphoric acid etch for sclerotic dentin, so C has some historical support. The why line rests on a single review.","suggestion":"In the why for C, add that a longer etch has not been shown to improve retention, while roughening with a bur has."},
+{"check":"distractor","severity":"low","detail":"A ('desensitizing agent in place of etching') is an odd construction that few would choose.","suggestion":"Replace A with 'Bond with a self-etch adhesive without any surface preparation'."}]},
+{"id":"R09","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"Key B is the longest, most qualified option, and it contains D (varnish) as a subset.","suggestion":"Shorten B to 'A pit-and-fissure sealant' and mention the optional varnish only in the explanation."}]},
+{"id":"R10","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The why for B says CPP-ACP is simply 'not among the treatments listed'. In fact ADA 2018 suggests NOT using 10% CPP-ACP when fluoride, sealants or resin infiltration are accessible (NRT-6), which is the stronger reason.","suggestion":"Rewrite the why for B to cite the recommendation against CPP-ACP."},
+{"check":"distractor","severity":"low","detail":"A (Class II composite) is too easily rejected for a lesion in the outer half of enamel.","suggestion":"Consider 'Resin infiltration alone' as a listed but lower-ranked option, so the item truly tests the ranking."}]},
+{"id":"R11","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The stem states the risk level, so the case box plays no part and the item is pure recall.","suggestion":"Optional: have students infer high risk from the box, or keep it as a quick recall item."}]},
+{"id":"R12","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"'Without drilling' rules out only A. Also, white spot lesions 2 months after debonding often regress partly on their own, and the stem gives no waiting or remineralization period.","suggestion":"Add a time point, for example 'six months later, the lesions are still visible'."}]},
+{"id":"R13","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"C ('Unassignable without a culture') is implausible and acts as a filler option.","suggestion":"Replace C with 'Moderate risk, raised to high only by the dentist's judgment' or a similar plausible misreading of the rule."},
+{"check":"tags","severity":"low","detail":"With three separate high-risk conditions in the box, the item is easier than difficulty 2.","suggestion":"Consider difficulty 1."}]},
+{"id":"R14","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"Convergence cue: the root value 6.2-6.7 appears in C and D, and the enamel value 5.5 appears in A, B (as the root value) and D. The key is the option that shares the most parts with the others, so it can be found without knowing the numbers. A (root 7.5-8.0, above neutral) is also implausible.","suggestion":"Break the pattern, for example: A root about 6.2-6.7, enamel about 5.5 (key); B root about 5.5, enamel about 6.2-6.7; C root about 4.5, enamel about 5.0; D root about 5.0, enamel about 4.5. Or ask about the mechanism (lower mineral content and higher critical pH) rather than pairs of numbers."},
+{"check":"citation","severity":"low","detail":"The 6.2-6.7 root figure comes from narrative reviews, two of them with authors from a toothpaste maker, and the critical pH is individual-dependent.","suggestion":"Keep 'about' in every option and keep the explanation's caveat that critical pH varies between people."}]},
+{"id":"R15","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The item stands as written, but R16's stem calls tooth 27's lesion 'the active root lesion', which hands over this answer (logged under R16).","suggestion":"Fix in R16."}]},
+{"id":"R16","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"Case-set leak: the stem says 'the active root lesion on tooth 27', which gives away R15's answer (tooth 27 active, tooth 22 not).","suggestion":"Reword as 'for arresting the facial root lesion on tooth 27'."},
+{"check":"ambiguity","severity":"low","detail":"'Root restoration on tooth 27 intact elsewhere' implies the lesion is at the margin of an existing restoration, which is secondary caries, while the item applies the nonrestorative root-lesion guideline.","suggestion":"Make the lesion clearly separate from the restoration (for example 'mesial to the existing restoration, not involving its margins'), or drop the restoration detail."}]},
+{"id":"R17","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"A (pressed ceramic inlay) is not a direct material and no one would choose it for a root lesion on a canine.","suggestion":"Replace A with 'Hybrid resin composite' (ranked for Class V but not for root caries), a stronger distractor."}]}
+]

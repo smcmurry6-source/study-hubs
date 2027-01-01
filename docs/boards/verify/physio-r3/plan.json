@@ -1,0 +1,51 @@
+{
+  "kind": "unit",
+  "unit": "physio",
+  "itemsFile": "src/boards/units/physio/items.js",
+  "highRisk": [],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 5,
+      "targets": null
+    },
+    {
+      "name": "Q01",
+      "pass": 2,
+      "batch": "batch-Q01.md",
+      "key": "key-Q01.json",
+      "prompt": "prompt-Q01.md",
+      "verdicts": "verdicts-Q01.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "Q02",
+      "pass": 2,
+      "batch": "batch-Q02.md",
+      "key": "key-Q02.json",
+      "prompt": "prompt-Q02.md",
+      "verdicts": "verdicts-Q02.json",
+      "items": 5,
+      "targets": null
+    }
+  ],
+  "passes": 2,
+  "batchSize": 10,
+  "prepared": "2026-12-18"
+}

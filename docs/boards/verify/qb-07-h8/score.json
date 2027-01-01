@@ -1,0 +1,104 @@
+[
+ {
+  "id": "b-rad-0191",
+  "key": "D",
+  "sure": [
+   25,
+   19
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A chance finding before orthodontics suggests a young patient with no symptoms, which fits a simple bone cyst scalloping between intact roots, though the Stafne defect and ameloblastoma choices fit the words too.",
+   "A chance finding on a pre-orthodontic film suggests a young patient with no symptoms, which fits a simple bone cyst scalloping between intact roots, though a Stafne defect is also a classic chance finding."
+  ]
+ },
+ {
+  "id": "b-rad-0192",
+  "key": "A",
+  "sure": [
+   45,
+   49
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Normal cold responses rule out the root canal choice, and pointing to the midline palate suggests a nasopalatine duct cyst or the normal foramen, with only the size on the image to separate them.",
+   "Normal cold responses rule out a root-end lesion, and pointing to the midline of the palate suggests a nasopalatine duct cyst, with the normal incisive foramen as the main rival."
+  ]
+ },
+ {
+  "id": "b-rad-0193",
+  "key": "C",
+  "sure": [
+   43,
+   35
+  ],
+  "picked": [
+   "C",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A teenager diagnosed from a panoramic image alone suggests cleidocranial dysplasia with many unerupted extra teeth, with multiple jaw cysts of Gorlin syndrome the close second.",
+   "A teenager with a syndrome readable on a panoramic image fits multiple jaw cysts (basal cell nevus syndrome) or many unerupted extra teeth (cleidocranial dysplasia), and the words barely separate them."
+  ]
+ },
+ {
+  "id": "b-rad-0200",
+  "key": "A",
+  "sure": [
+   34,
+   27
+  ],
+  "picked": [
+   "A",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "The words only say decay may sit just past a restoration edge and don't point to a tooth, so this is close to a guess, with a slight lean to the upper molar's distal side as a commonly missed site.",
+   "The stem's wording about root decay just past a restoration edge implies a real lesion rather than normal gaps, but nothing in the words says which tooth, so this is close to a guess."
+  ]
+ },
+ {
+  "id": "b-endo-0202",
+  "key": "A",
+  "sure": [
+   54,
+   52
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "She points to tooth 9 but it responds normally to cold while tooth 10 does not, which suggests a lesion from tooth 10 spreading to tooth 9's root with a pulp that should be left alone.",
+   "She points to tooth 9 but it responds normally to cold while tooth 10 does not, so a lesion from tooth 10 spreading to its neighbor's root with that pulp left alone fits best."
+  ]
+ },
+ {
+  "id": "b-endo-0203",
+  "key": "D",
+  "sure": [
+   62,
+   67
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": false,
+  "clues": [
+   "An upper lateral incisor with no cavities, fillings or cracks and an instruction to look inside the crown and root suggests a dens invaginatus, with the old fall as the tempting alternative.",
+   "An upper lateral incisor with no cavity, filling or crack that lost its pulp, plus the prompt to look inside the crown and root, points to a dens invaginatus, with the old bike fall as the distractor."
+  ]
+ }
+]

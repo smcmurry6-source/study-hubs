@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "All four options embed their own mechanism or location directly in the answer text (A: 'from partial twinning of a single tooth germ'; B: 'caused by mechanical space constriction'; C: 'emerging between the maxillary central incisors'; D: 'from partial merging of two adjacent tooth germs'). Because Current Findings state a wide bifid crown, six teeth instead of seven in the right quadrant, and 'no separate right lateral incisor', a student who does not know what fusion, gemination, dilaceration, or mesiodens mean can select D purely from reading comprehension ('partial merging of two adjacent tooth germs').",
+        "suggestion": "Strip the mechanistic and locational definitions from all four options so students must recall what each anomaly represents (e.g., A. Gemination, B. Concrescence, C. Mesiodens, D. Fusion)."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Even after removing the embedded definitions, option B ('Root dilaceration') is a weak distractor because 'Root' in the term signals an unrelated root-curvature anomaly rather than a wide or joined crown.",
+        "suggestion": "Replace option B with a more plausible crown or joined-tooth anomaly such as Concrescence (cemental union of adjacent teeth, frequently confused with fusion) or Macrodontia."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The patient box leaks two cues that steer test-wise students toward C and away from D: (1) tooth 20 (option C, mandibular left second premolar) is the sole symptomatic tooth requiring endodontic access while the third Current Findings bullet explicitly links the question to endodontic access planning and the options include patient-specific left/right laterality; and (2) the second Current Findings bullet states 'overlapping roots on tooth 5' (option D, maxillary right first premolar), helping eliminate D from the radiograph rather than anatomical knowledge.",
+        "suggestion": "Remove the radiographic cue ('overlapping roots on tooth 5') and decouple the keyed answer from the sole symptomatic tooth—either make a different premolar symptomatic without leaking root multiplicity, or refocus the stem on the canal anatomy most likely to be encountered in the symptomatic tooth itself."
+      },
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The third bullet under Current Findings ('Endodontic access planning requires estimating the likelihood of a second canal across permanent premolars') is author meta-commentary rather than a clinical or radiographic finding, awkwardly attaching a standalone general-anatomy recall stem ('Among the four permanent premolar types...') to a pseudo-vignette whose patient history (GERD/omeprazole, lingering cold sensitivity on tooth 20) is unnecessary to answer the question. In addition, the stem asks about 'the four permanent premolar types' (generic categories) whereas options A–D name patient-specific unilateral teeth ('Maxillary right...', 'Mandibular left...').",
+        "suggestion": "Delete the meta-commentary bullet from Current Findings, revise the stem and vignette so clinical findings are genuinely required for the decision, and align the stem and options to refer consistently either to generic premolar types or to the patient's specific teeth."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item is tagged 'cognitive level 2', but as written the stem is a pure factual recall question ('cognitive level 1') that can be answered without reading any part of the patient box.",
+        "suggestion": "Either revise the item so students must apply canal-prevalence knowledge to the patient's clinical presentation (supporting cognitive level 2) or change the tag to cognitive level 1."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue labels mandibular premolar values ('Mand PM1 (~22%) > Mand PM2 (~10%, ~90% single canal)') as 'Two-canal odds', whereas cited fact MRP-3 reports single-canal prevalence (78.3% and 90.3%), so the complements (~21.7% and ~9.7%) represent multi-canal (>=2 canals, including three-canal and C-shaped variants) prevalence rather than strictly two-canal odds.",
+        "suggestion": "Reword the memory cue to refer to multi-canal (>=2 canals) prevalence rather than 'Two-canal odds' (e.g., 'Multi-canal (>=2 canals) prevalence across premolars: Max PM1 (~87%) > Max PM2 (~48%) > Mand PM1 (~22%) > Mand PM2 (~10%, ~90% single canal)')."
+      }
+    ]
+  }
+]

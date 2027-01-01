@@ -1,0 +1,214 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0248",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem does not say that both nose-to-chin readings were taken with the dentures in the mouth. The numbers only give a rest space of 1 mm if they were.",
+          "suggestion": "Write: 'On repeated readings with the dentures in, nose to chin is 71 mm at rest and 70 mm with the teeth together.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0254",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Options A and B and the explanation use 'the packing' without ever saying what it is; a student who does not know that the surgical defect is packed for about a week cannot place A and B in time.",
+          "suggestion": "In option A write 'the plate placed when the surgical packing comes out about a week later', and keep B parallel."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0250",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0246",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Option A says that tooth 20 has lost two cusps. A lower second premolar has only two or three cusps, so this tooth has lost all or nearly all of its cusps. It may lack the wall height or ferrule to hold a bridge, and option A says nothing about its bone support (option B does). A careful student can argue that A describes a poor abutment, which argues against the bridge, not for it.",
+          "suggestion": "Make the abutments clearly restorable and well supported, e.g. A: 'Teeth 18 and 20 each have a large filling and a broken cusp, and their bone support is good'. Change the explanation's 'With two cusps gone' to 'With large fillings and broken cusps'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0252",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation states flatly that learning a new denture shape gets harder with dementia. CDN-35 supports slower adaptation in older people; for dementia it has a single case report.",
+          "suggestion": "Write 'learning a new shape gets harder with age and is likely to be harder still with dementia'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0245",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0251",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0249",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0253",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0247",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0258",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0256",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation argues against pausing the drug but never says that any change to it is the prescriber's decision, which IMP-33's conditions state. Option B names the prescriber, so a student could take the lesson to be that contacting the prescriber is the mistake.",
+          "suggestion": "Add to the why line for B: 'Changes to the drug are the prescriber's decision, and an implant is no reason to ask for one.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0257",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Keyed option D reads as if the final impressions could follow the surgery directly. The healing wait appears only in the explanation.",
+          "suggestion": "Write D as 'Radiograph of the site, then tuberosity surgery, then final impressions after healing', and trim it or lengthen C so that D isn't clearly the longest."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0255",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The system decides which screw and driver fit' (why line for C) is slightly overstated. Within one system the screw can also depend on the platform size and on the abutment used, so diameter (option A) is not irrelevant. C is still the best answer, because size means little until the system is known.",
+          "suggestion": "Write 'They name the system, which is the first thing needed to find the right screw and driver', and add to A 'Size helps only once the system is known.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

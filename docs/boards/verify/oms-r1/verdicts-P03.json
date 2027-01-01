@@ -1,0 +1,35 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Option B names the anatomy ('trapped inferior rectus muscle') that the stem's 'cannot look up' points to; no distractor names a structure, so the key is the most specific option and partly states the diagnosis.","suggestion":"Word B as 'Urgent referral for orbital floor exploration and repair today' so it does not name the entrapped muscle, or give a distractor equally specific anatomy."},
+ {"check":"ambiguity","severity":"low","detail":"No imaging is mentioned in the stem while option A and the explanation rely on CT; standard care is urgent CT and urgent repair, which B covers only implicitly.","suggestion":"Optionally add 'coronal CT shows soft tissue caught in a linear floor crack' or note that management does not wait for repeat imaging."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Option A reads 'Pulpectomy alone, with penicillin VK for 3-7 days': 'alone' contradicts 'with penicillin' and is confusing (it presumably means without incision and drainage).","suggestion":"Reword A to 'Pulpectomy with penicillin VK for 3-7 days'."},
+ {"check":"ambiguity","severity":"low","detail":"The ADA guideline applies to immunocompetent adults; the box implies it (seasonal allergies only) but does not say so.","suggestion":"Optional: nothing needed beyond the current history; could add 'otherwise healthy'."}
+]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"fix","issues":[
+ {"check":"style","severity":"medium","detail":"The stem keys the answer to a named author ('According to the Avila-Ortiz meta-analysis'). Board items do not expect students to know individual studies by author; it reads as a citation-recall question rather than clinical knowledge.","suggestion":"Reword: 'Compared with extraction alone, what does grafting the socket at extraction achieve?' and keep Avila-Ortiz in the explanation."},
+ {"check":"giveaway","severity":"medium","detail":"The key is the only hedged option ('limits, but does not prevent'); B ('prevents any loss') and C ('no measurable effect') carry absolute words, so a test-wise student picks A without knowing the content.","suggestion":"Replace B and C with non-absolute but wrong claims, e.g. 'It preserves width but has little effect on height' and 'It preserves about as much ridge as an immediate implant alone', or give the key a less hedged form such as 'Less ridge width and height are lost'."},
+ {"check":"distractor","severity":"low","detail":"D ('rebuilds the palatal wall') is implausible and easy to eliminate.","suggestion":"Swap for a plausible misconception, e.g. 'It mainly reduces loss of the lingual plate'."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The history line 'Lives near an oral surgeon; wants the spot checked' exists only to rule out the cytology exception, which cues the key; it is also an unusual history entry.","suggestion":"Keep the fact but phrase it neutrally, e.g. 'Has dental insurance and no barriers to specialist care', or move it to the stem."},
+ {"check":"citation","severity":"low","detail":"The explanation attributes 'immediate biopsy or specialist referral as the core step' to the 2026 living guideline; that wording is from the 2017 ADA guideline (BX-1). The 2026 abstracts say biopsy remains the first choice / reference standard.","suggestion":"Say 'the 2026 living guideline keeps biopsy as the first choice for a definitive diagnosis' and attribute 'immediate biopsy or referral' to the 2017 guideline."}
+]},
+{"id":"R06","verdict":"fix","issues":[
+ {"check":"style","severity":"medium","detail":"The stem keys management to an author ('Following Khandelwal 2017'); thresholds differ between sources (2 mm vs 3 mm), so the item should rest on a defect clearly in the 'small' range rather than on knowing one paper.","suggestion":"Reword: 'What is the best management of the communication at the tooth 3 socket?' The 1.5 mm defect is small under every cited threshold."},
+ {"check":"ambiguity","severity":"medium","detail":"A 1.5 mm oroantral communication cannot realistically be measured on a panoramic radiograph; the size of an OAC is judged clinically (probe or visual) or on CBCT.","suggestion":"Change the finding to 'Socket floor: a communication about 1.5 mm across, seen clinically' and keep 'Panoramic radiograph: no root in the sinus'."},
+ {"check":"key","severity":"medium","detail":"'Leave it to close as the blood clot organizes' implies no treatment at all; standard care for a small OAC is to protect the clot (gauze, often a figure-of-eight suture or collagen plug) and give sinus precautions (no nose blowing, sneeze with mouth open, no straws), with decongestant/antibiotic per clinician. 'Leave it' teaches incomplete management.","suggestion":"Reword B to 'Protect the clot in the socket and give sinus precautions, letting it close by itself' and update the why line and memory cue."},
+ {"check":"ambiguity","severity":"low","detail":"The finding 'positive nose-blowing test' after the patient already reports water from the nose is fine, but some sources caution the test can enlarge a small communication.","suggestion":"Optional: describe it as 'bubbling of blood at the socket on a gentle nose-blowing test'."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"current","severity":"low","detail":"The 2025 international consensus drops the time requirement for ORN; the item uses the classic 3-month definition, which still applies here (4 months), so the key is unaffected.","suggestion":"Optional: add one clause to the explanation noting the newer consensus does not require a minimum duration."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Many implant systems' drills prepare up to about 1 mm beyond the implant length, so the 2 mm margin is measured from the drill tip; the item treats implant length and osteotomy depth as the same.","suggestion":"Optional: add 'assuming the osteotomy is no deeper than the implant' to the stem, or mention drill overpreparation in the explanation."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"D is the longest option and the only one combining treatment and antibiotic with a duration; A and B both say 'alone', and B adds its own (wrong) justification ('since drainage replaces antibiotics'), which flags it.","suggestion":"Drop the clause from B ('Incision and drainage and pulpectomy, with no antibiotic') and remove '3-7 days' from D or add durations to A."}
+]}
+]

@@ -198,6 +198,9 @@ handover page.
 
 ## The launch: all 19 units and Chairside at once (each step one PR or more)
 
+**2026-12-23: Deep Pocket replaces Chairside, and the launch waits for it** (Sam: "Boards hub should launch with the game"):
+[the plan](../../docs/boards/game/BUILD.md). Its DP-22 is the launch, with steps 9 to 12 below.
+
 1. [x] Sam's answers recorded, and the `"itemStyle": "inbde"` check on `main` (this note's second PR).
 2. [x] `main` into `claude/boards-hub`, with the boards side (#618): T-08's levels and `"hy": false`, T-09's `home.when` out,
    `"itemStyle": "inbde"` and the new exam note in the converter, `docs/boards/` brought up to date (`DECISIONS.md`,
@@ -218,23 +221,107 @@ handover page.
 5. [x] pharm items (T-18) and perio items (T-19): 60 each, through stages 3 to 5 and 4b. (Pharm: #624, merged
    2026-12-06, 60 checked items and 7 cases, pharm taught. Perio: #629, merged 2026-12-08, 58 checked items (55 new and
    the bench's `b-perio-0001` to `0003`) and 10 cases, `c-perio-0010` with `b-medcx-0006` and `0007` in it, levels
-   0/39/19; five items dropped in stage 4b, their ids retired. What perio still needs at 84 is in `NEXT.md` on the branch:
-   more negatives, a third item for `c-perio-0005`, the dropped concepts again.)
+   0/39/19; five items dropped in stage 4b, their ids retired. Step 6 covers the remaining work from this review.)
 6. [ ] The other 16 units, each end to end (T-21: facts, notes, blueprint, items, checks), and medcx, pharm and perio
-   topped up to 84 with sibling items. opath and rad wait for the image record and their first licensed images.
-   (Part A done for endo, #631, and anes, #632, 2026-12-08: facts, notes and blueprint; endo's part B at work.)
-7. [ ] Enable T-12 in the boards converter and check T-14 after rebuilding. Add the full-length simulation once all units are in.
+   topped up to 84 with sibling items. T-22 supplied the image records and starter images for opath and rad.
+   - [x] U8 Endodontics Part B (2026-12-22). All 72 checked, 36 across eight cases.
+   - [x] U14 Anesthesia Part B (2026-12-22). All 36 checked, 13 across three cases.
+   - [x] U18 Professionalism Part B (2026-12-22). All 72 checked, 22 across five cases.
+     See the [handoff](../../docs/boards/NEXT.md) for the ten-question samples and annual source checks.
+   - [x] U5 oral pathology and oral medicine Part A (2026-12-22, #677). Twelve sections, 201 facts and an 87-question plan.
+   - [x] U5 Part B (2026-12-22). All 87 checked, 42 across ten cases.
+   - [ ] U5 source review. Add records for the lines the [handoff](../../docs/boards/NEXT.md) lists as general teaching.
+   - [x] U12 pediatric dentistry Part A on the Boards branch (2026-12-15). Ten sections and a 60-question plan.
+   - [x] U12 Part B. All 60 questions checked, including 24 in six cases (2026-12-15).
+   - [ ] U12. Recheck the shared sources online.
+   - [x] U2 physiology Part A (2026-12-18). Nine sections, 83 new and 12 shared facts, 36 planned questions.
+   - [x] U2 Part B (2026-12-18). Independently checked all 25 standalone questions and 11 in three cases.
+   - [ ] U2. Recheck 74 citations in 12 shared records online. The 19 endpoints were unreachable in both parts.
+     See the [Boards handoff](../../docs/boards/NEXT.md) for scope and unsupported topics.
+   - [x] U3 microbiology and immunology Part A (2026-12-18). Ten sections, 109 facts and a 60-question blueprint.
+   - [x] U3 Part B (2026-12-18). Independently checked 42 standalones and 18 questions in five cases.
+     See the [Boards handoff](../../docs/boards/NEXT.md) for source limits.
+   - [x] U4 general and systemic pathology Part A (2026-12-19). Seven sections, 81 verified facts and a 36-question blueprint.
+   - [x] U4 Part B (2026-12-19). Verified 25 standalone questions and 11 in three cases. See the [handoff](../../docs/boards/NEXT.md).
+   - [x] U6 oral radiology Part A (2026-12-19). Ten sections, 83 new facts, five additional licensed images and a 60-question plan.
+   - [x] U6 Part B. All 60 questions checked, 30 in seven cases (2026-12-20).
+   - [x] Medcx and pharm Part B expansions. Both have 84 checked questions.
+   - [x] U7 Periodontics Part B (2026-12-21). All 84 checked, 42 across 12 cases.
+   - [ ] U7 source review. Complete PT-4 on repeat instrumentation and MG-1 on CEJ visibility.
+     Add a direct source for the crown margin explanation in 0179.
+     See the [handoff](../../docs/boards/NEXT.md).
+7. [x] The full-length simulation (2026-12-23, `widget/mock-exam.js`; `docs/boards/HISTORY.md`).
+   - [x] Enabled T-12 in the converter and checked both T-14 block types on the rebuilt Boards hub (2026-12-14).
    - [x] T-14 timed exam blocks in the shared engine. The [engine task](2026-11-22-boards-onto-the-engine.md) tracks the rebuild.
    - [x] T-12 in the shared engine (spaced review, Today's 12, readiness). The converter step is on the
      [engine task](2026-11-22-boards-onto-the-engine.md).
-8. [ ] Chairside: T-16 (the shift loop, with #95 and #101) and T-17 (the full shift and the two-year frame).
-9. [ ] Sam's spot check: 10 random items a unit, from the review sheets (#94).
+8. [x] Chairside T-17 (full shift, protocols, attending, readiness windows, practice weeks and trophies).
+   - [x] T-16 shift loop, #95 core and #101 art sources (2026-12-14). See the [hub note](../hubs/boards.md).
+   - [ ] Before launch, apply the pending arcade migration, check the new game id on a test session and verify the live answer keys.
+   - [x] Keep the mixed-shift confidence check for protocols. A uniformly high-accuracy player can tie always-Sure.
+   - ~~Measure the Chairside exit gate after four study weeks outside exam eves.~~ Dropped 2026-12-23: Deep Pocket replaced it.
+   - [x] The question bank through QB-26: **2,495 questions then, 2,540 with the [launch gaps](../../docs/boards/bank/reports/launch-gaps.md), "about 2,500" to students**, and no person has read them ([handoff](../../docs/boards/bank/reports/QB-26.md)) ([the bank task](2026-12-29-boards-bank.md)). Sam, 2026-12-29: "I want to launch once
+     like all the questions are ready".
+9. Sam's spot check: **dropped** (Sam, 2026-12-30: "Drop it too"). No person reads the questions.
 10. [ ] T-15, trimmed: the art (emblem, masthead, medals, tint; shown to Sam), `hubs.js` (`"exams": []` and the note),
     `sw.js` (with `facts.json`), `widget/ranks.js`'s names and medal, `review/`, `tools/publish-recap.js`, the budgets, Ask
-    Timmy's exam note (the inbox line), the About page (the hub, its source chips, EXCEPT / NOT / LEAST, Chairside, and
+    Timmy's exam note (the inbox line), the About page (the hub, its source chips, EXCEPT / NOT / LEAST, Deep Pocket, and
     the not-affiliated line), `DEPLOY_NOTES.md` and a changelog line.
-11. [ ] The database backup (the site evaluation's first box), before the class's progress starts building up on boards.
+11. [ ] The database backup (part E of the last list below), before the class's progress starts building up on boards.
 12. [ ] PR #70 out of draft; Sam says "merge"; the hub is live.
+
+## The last list before the launch (2027-01-01)
+
+Sam: "Lets go ahead get everything sorted now before launch. Id rather not have to keep adding to or changing this hub much once
+launched". **This is the one list**: it replaces steps 10 to 12 above and QB-27's wait for the launch. Details stay where they are
+linked. One PR at a time into `claude/boards-hub`, top to bottom.
+
+**A. The phone week: dropped** (Sam, 2027-01-01: "Im not doing phone week")
+- [x] `main` brought into `claude/boards-hub`, so #70 no longer conflicts
+- [x] BUG-210: a preview of a hub that isn't in `hubs.js` can't reach the live database
+- [x] The phone week's link and a short how-to sent to Sam ([DP-21](../../docs/boards/verify/dp-21/README.md))
+
+**B. What students would notice**
+- [x] A photo or X-ray in a question opens large
+- [x] The full-length exam: no cheers or scores between sections (QB-25 did most; today's XP and crowns are held now too)
+- [x] The notes (the redesign did it): readable sources in place of "Sources: LSN-2, ...", and sub-headings smaller than their section's title
+- [x] Crown Harbor: BUG-223 and 235 fixed, and 224 has a way out. BUG-230 and 233 are tests that stall now and then on a busy runner; nobody has seen either in the game
+
+**C. The wiring** ([T-15](../../docs/boards/tasks/T-15.md), [DP-22](../../docs/boards/game/BUILD.md))
+- [x] `hubs.js` (the hub in, its Coming soon card out), `sw.js` with `facts.json`, `widget/ranks.js`, `review/`, `tools/publish-recap.js`, budgets
+- [x] Ask Timmy: the exam note and the hub's tests, within his prompt's limit
+- [x] The About page: the hub, Crown Harbor, trophies, image credits, not affiliated, written with AI
+- [x] The changelog's test-week lines replaced by one launch line; #70's description rewritten
+- [x] Review of Systems' page down with the launch, its tests moved onto boards ([the inbox](inbox.md))
+
+**D. The questions** ([QB-26's open list](../../docs/boards/bank/reports/QB-26.md#whats-open-and-who-has-it))
+- [x] The 37 partly verified facts that questions cite: each read against every question that cites it (2027-01-01). Every answer rests on the
+  part its source supports, or on another fact that is fully checked (`b-pros-0239` rests on `CDN-31`), so no question changed.
+  `PT-4`'s quotes were already whole, `MG-1` has its quote on the CEJ, and `b-perio-0179` cites `TPR-16` for the crown margin line
+- [x] Every quote checked against its source again (2027-01-01, `check-quotes.mjs`, 11,385 quotes): 11,051 exact, 32 loose or in a
+  table, **none missing**. Each unit's online recheck notes in [NEXT](../../docs/boards/NEXT.md) are done
+- [ ] 16 sources still refuse a script (302 quotes): seven AAE papers, AHA endocarditis 2021, AAP mucogingival 2018, EFP peri-implant
+  2023, endodontic outcomes 2025, the Glossary of Prosthodontic Terms, Japan's thyroid storm guideline, two HHS pages and Statistics
+  Canada. Most of their facts are marked verified from an earlier session, and 19 questions rest on them alone (`HPA-25` now also quotes the
+  regulation). A person can save a PDF from a browser as `.cache/boards-sources/<source>.local.pdf` and run the check. Doesn't hold the launch
+- [x] Questions tied to a date reworded so they last (2027-01-01, each passed a fresh read, `verify/launch-hipaa`): `b-prof-0120` and `b-prof-0190` now ask about HIPAA's 30-day extension, which
+  both rules share, and not the first deadline, which changes on July 19, 2027. Every other dated question names its guideline or its dates
+- [x] The gaps: one question for each of the 45 plain decisions that had none (Sam, 2027-01-01: "Go ahead and do the 45 questions";
+  [report](../../docs/boards/bank/reports/launch-gaps.md)). More cases can wait for what students' answers show
+
+**E. Safety**
+- [x] Where it lives: a private folder in Sam's Google Drive (Sam, 2027-01-01). The tools are built and a full restore passes on
+  made-up rows: [how](../how-to/back-up-the-database.md)
+- [x] `migration_v113.sql` applied, with Sam's OK (2027-01-01; read-only functions)
+- [ ] Sam turns the backup on (5 minutes, the how-to's steps) and the first copy is in the folder
+- [ ] One practice restore of a real copy, on a computer of Sam's
+
+**F. Launch day, in this order**
+- [ ] Sam: the sound and music heard, if Sam wants to (the phone week is dropped)
+- [ ] #70 out of draft, green, and Sam says "merge"
+- [ ] The After merge run is green: the answer keys are loaded, Ask Timmy is deployed, the changelog line is logged
+- [ ] The live site serves `widget/hub-art/place/` with the Crown Harbor drawings; then `migration_v112.sql`, with Sam's OK
+- [ ] One test session on the live hub's game id, and the admin page shows the hub
 
 After launch: the recovery code and the handover page (the site evaluation), the yearly outline re-check.
 
@@ -250,14 +337,14 @@ After launch: the recovery code and the handover page (the site evaluation), the
 - [ ] A share of reasoning-level items set in `BUILD_SPEC.md` 4.3 and the lint, and #91 meets it (finding 4). (Set in 4.3,
       #618; #91 meets it, #622: 11 of 55 at level 3, 6 at level 1; pharm too, #624: 15 and 6. Left: the lint doesn't check
       the shares yet; `tools/build-boards.js` prints each unit's `cog` tally.)
-- [ ] An image record format and the first openly licensed radiographs before opath and rad (finding 6).
+- [x] An image record format and the first openly licensed radiographs before opath and rad (finding 6, T-22).
 - [x] `BUILD_SPEC.md` 8.3 rewritten for the single launch (findings 7-9; #618).
 - [x] The pipeline decided and written into `PLAN_V2.md` and `NEXT.md` (finding 11; #618).
 - [x] The ADA topics table in `docs/boards/research/` on the branch, each topic with its unit, CC and primary source to
       read (finding 13; #618).
-- [ ] The launch steps above, each in its own PR; the hub live with all 19 units and Chairside.
+- [ ] The launch steps above, each in its own PR; the hub live with all 19 units and Deep Pocket.
 - [ ] A backup before launch and a recovery code soon after (findings 15, 16): the site evaluation's boxes.
-- [ ] The not-affiliated line on the About page and the hub's Home (finding 17), and a handover page (finding 18).
+- [ ] The not-affiliated line on the About page and the hub's Home (finding 17; done 2027-01-01), and a handover page (finding 18).
 
 ## Questions for Sam (answered 2026-12-05, above)
 

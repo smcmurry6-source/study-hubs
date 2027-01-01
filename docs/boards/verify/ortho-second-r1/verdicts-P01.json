@@ -1,0 +1,14 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "C opens with the lesson itself ('Do not rely on absent pain'), answering the parent's question, and uses soft wording ('consider'), while A, B and D are visibly overcommitted ('alone', 'as excluding', 'Defer ... until').", "suggestion": "Make all four plain actions: 'Cone-beam CT of both joints', 'Annual panoramic radiograph', 'Contrast-enhanced MRI of the joints', 'Imaging once pain or locking develops'."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "A, B and C each carry an absolute claim ('confirm', 'excludes', 'alone establishes'); only D is measured and ends 'investigate further'. The key can be picked without knowing anything about neuralgia or TMD.", "suggestion": "Use parallel next steps, e.g. 'Trial of carbamazepine', 'Stabilization splint for the temporalis ache', 'Endodontic testing of tooth 14 again', 'Refer for neurologic evaluation and MRI'."},
+    {"check": "rationale", "severity": "medium", "detail": "The key frames sensory loss only as 'atypical for TMD'. The teaching point for new shock-like pain with numbness at 63 is possible secondary neuralgia (tumor or multiple sclerosis) needing MRI, which is never mentioned.", "suggestion": "State in the explanation that sensory loss points to a secondary cause and calls for neurologic workup with MRI; add a fact record that supports it."},
+    {"check": "rationale", "severity": "low", "detail": "Explanation says the temporalis ache is 'unchanged by chewing', but the box says that only of the attacks.", "suggestion": "Say the ache is unfamiliar, so it fails the familiar-pain criterion."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "A warm, red, swollen preauricular area for 3 weeks calls for prompt evaluation for infection, but no temperature is given and neither B nor the explanation mentions urgency or the parotid gland (hydrochlorothiazide can dry the mouth).", "suggestion": "Add a temperature, word B 'Refer promptly for medical evaluation', and name parotid or joint infection in the explanation."},
+    {"check": "giveaway", "severity": "low", "detail": "B is the only option that is not TMD care, and 'of other pathology' signals it.", "suggestion": "Drop 'of other pathology' and add a second non-splint action such as 'Prescribe an NSAID and recheck in 2 weeks'."}
+  ]}
+]

@@ -5,7 +5,8 @@
 //  3. drives real write paths (an answer, a report, a name change) and checks they landed in the fixtures, and that
 //     the admin RPCs refuse a wrong secret;
 //  4. tries to reach production on purpose (fetch, XHR, beacon, WebSocket, image) and checks each one is refused
-//     without a single request going out.
+//     without a single request going out;
+//  5. serves a folder build.js didn't write, and checks its page and script are refused (BUG-210).
 //   npm i --no-save playwright && npx playwright install chromium && node tools/ci/preview.js
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -123,6 +124,19 @@ const problems = [], notes = [];
     notes.push(`${tag}: no request reached Supabase; ${new Set(g.external).size} other external host(s) were not contacted (${[...new Set(g.external)].join(', ') || 'none'})`);
     await context.close();
   }
+  /* a folder build.js didn't write is refused, page and script, instead of running as the live site (BUG-210) */
+  const raw = path.join(dir, 'raw'), at = f => path.join(raw, f);
+  ['hubs/boards', 'widget'].forEach(d => fs.mkdirSync(at(d), { recursive: true }));
+  fs.writeFileSync(at('hubs/boards/index.html'), '<!doctype html><title>Drafts</title><script src="../../widget/v3.js"></script>');
+  fs.writeFileSync(at('widget/v3.js'), `var URL_ = "${T.PROD_URL}";`);
+  const rawSrv = await start({ dir: raw });
+  for (const f of ['hubs/boards/', 'widget/v3.js']) {
+    const r = await fetch(rawSrv.url + f);
+    if (r.status !== 403) problems.push(`serve.js --dir on a folder that isn't a built preview: ${f} answered ${r.status}, not 403`);
+  }
+  rawSrv.server.close();
+  notes.push('a folder that is not a built preview: its page and its script refused');
+
   await browser.close(); srv.server.close();
   fs.rmSync(dir, { recursive: true, force: true });
   process.exit(L.report('preview safety check', problems, notes));

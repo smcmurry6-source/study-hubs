@@ -1,0 +1,75 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "B is the only hedged and two-sided option ('may underestimate ..., yet avoids bias'). A, C and D are flat one-directional claims (exaggerates, removes, turns), so a test-wise student can pick B without knowing intention-to-treat.", "suggestion": "Give every option the same shape, e.g. 'It dilutes the measured effect but keeps the randomized groups comparable' / 'It inflates the measured effect but keeps the groups comparable' / 'It preserves the measured effect but loses group comparability' / 'It inflates the measured effect and loses group comparability'."},
+      {"check": "ambiguity", "severity": "low", "detail": "The stem describes stopping and crossover, not loss to follow-up, yet B credits the analysis with avoiding bias from 'non-random loss'. The stem also says 'Which outcome of analyzing...', where 'outcome' can be read as the trial's caries outcome.", "suggestion": "Say 'avoids bias from selectively excluding non-adherers' and ask 'If all participants are analyzed in their assigned groups, what is expected?'"},
+      {"check": "copy", "severity": "low", "detail": "B's two clauses closely track the CONSORT sentences quoted in DSN-13.", "suggestion": "Reword in plain terms."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A and D say the same thing (grouped averages instead of individual data), and both restate the stem ('average', 'no individual-level data'). B is also the only statement that praises the design. The item is at best a two-way choice.", "suggestion": "Replace A or D with a different true property, e.g. 'Its group-level association may not hold for individual residents', and make the false statement less conspicuous than a claim that confounding is well controlled."},
+      {"check": "citation", "severity": "medium", "detail": "C ('ranks low in evidence hierarchies') is supported only by DSN-9's CEBM level 2c. In that same CEBM therapy table, 2c sits above case-control studies (level 3) and case series (level 4), so a student who knows the table could call C inaccurate too.", "suggestion": "Replace C with 'It cannot show that the residents with more fluoride exposure are the ones with less decay', and drop the hierarchy claim from the explanation and memory cue or cite a source that supports it."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "A, C and D are all 'Checking ... the review('s effect estimate)'. B is the only option about something else ('actual care against the best literature'), so it can be picked as the odd one out with no knowledge of the five steps. The stem's list of the steps also points to 'Assess'.", "suggestion": "Make all four parallel and do not name 'the review' in only three, e.g. 'Judging whether the included trials are biased', 'Judging how large the pooled effect is', 'Judging how wide the confidence interval is', 'Judging whether sealant retention in the clinic matches the trials'. Remove the parenthetical list of steps from the stem."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "Each distractor carries a reason that is false on its face (a cross-sectional study 'tracks' over 25 years; an uncommon exposure is studied by 'enrolling diseased workers'; a prospective cohort 'avoids follow-up losses'). Only C's reason is true, so the item can be solved by checking the clauses rather than by choosing a design for the scenario.", "suggestion": "Use bare design names (cross-sectional, case-control, retrospective cohort, prospective cohort), or give all four reasons that are true of their design but fit this scenario poorly."},
+      {"check": "style", "severity": "low", "detail": "C's phrase 'tracks past history to outcome' is awkward.", "suggestion": "'follows existing records from exposure to outcome'."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The stem calls it a 'chewable tablet' and asks how to maximize its 'topical effect on erupted teeth'. D is the only option that says 'Chew' and the only one giving prolonged contact with the teeth, so it can be answered without knowing the ADA direction.", "suggestion": "Say only 'tablet', ask how she should take it for the most benefit to her teeth, and make the options closer, e.g. 'Chew it and swallow at once' / 'Swallow it whole with water' / 'Chew or suck it 1 to 2 minutes, then spit' / 'Chew or suck it 1 to 2 minutes, then swallow'."},
+      {"check": "ambiguity", "severity": "medium", "detail": "The box never states that she is at high caries risk, yet she is prescribed a 1.0 mg fluoride supplement. The cited FLU-11 limits supplements to high-risk children, and it records the 2025 FDA position against unapproved ingestible products in older children not at high risk.", "suggestion": "Add 'High caries risk' to the history."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "'Setting' is the S in PICOTS (as used by AHRQ), so C has some support, although S in PICOS is conventionally study design.", "suggestion": "Consider replacing C with 'Statistical power' or 'Search strategy'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "medium", "detail": "The stem asks for a limitation of a cross-sectional study, but B ('enrolls equal numbers ... to look backward') is not a limitation at all; it describes case-control sampling, as A describes incidence counting. A and B are discarded on form, and case-control studies do not require equal numbers anyway.", "suggestion": "Use real-sounding limitations, e.g. 'It cannot measure how common the cancer is', 'It cannot include adults who have had the cancer for years', 'It cannot compare disease frequency between users and non-users'."},
+      {"check": "style", "severity": "low", "detail": "D reads 'separate risk factors for getting cancer from surviving longer', which is not parallel. The stem's 'Higher supplement use appears more common' is muddled, and 'living with the cancer' hints at survival.", "suggestion": "D: 'It cannot separate factors for getting cancer from factors for surviving it'. Stem: 'Supplement use is more common among adults with the cancer than among those without it.'"}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem is a yes/no 'must the state cover' question, yet C is the only 'Yes'. It also echoes 'must' with 'mandatory'. A and B do not answer in the same form.", "suggestion": "Use two 'Yes' and two 'No' options, e.g. 'Yes; EPSDT applies until age 21' / 'Yes; but only care that relieves pain' / 'No; EPSDT dental care ends at age 18' / 'No; the state drops dental care at 19'."},
+      {"check": "style", "severity": "low", "detail": "The chief complaint 'Medicaid drops adults' does not sound like a patient's words and nudges the reader toward the age question.", "suggestion": "'My tooth hurts with cold, and I heard Medicaid won't pay now that I'm grown.'"}
+    ]
+  }
+]

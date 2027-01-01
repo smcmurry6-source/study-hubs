@@ -1,0 +1,891 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "infect",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-infect-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The case box casts a staff member (the infection-control coordinator) as the 'Patient' and the Chief Complaint is a report, not a patient's words. The format fits awkwardly, but the content is sound.",
+          "suggestion": "Accept as an office-scenario box, or relabel the field (for example 'Person') if the format allows."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box line 'Pouches are stacked flat in the trays on busy days' points straight at operator error, which nudges students toward B.",
+          "suggestion": "Optional: bury it among other neutral workflow details so it reads less like a planted clue."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The 'no recall after a single positive' teaching in the explanation and why line A only holds for non-implant items (CDC: items other than implantable devices need not necessarily be recalled). The box does not say whether any implant loads went through autoclave B this week.",
+          "suggestion": "Add 'no implantable devices were processed this week' to the box, or say 'items other than implantables' in the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box describes a staff member and an office problem, not a patient, so 'Patient' and 'Chief Complaint' are a stretch. This is acceptable for the infection-control format.",
+          "suggestion": "None needed, or relabel the box as a scenario if the format allows."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0105",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Case-set leak: R03's stem ('The staff stops stacking pouches and corrects how the trays are loaded, but the repeat spore test ... also grows') tells the student that R02's path was to review loading and retest. If both items can be seen before R02 is answered, that gives away R02's key (B).",
+          "suggestion": "Make sure R03's stem is shown only after R02 is answered. If the format can't guarantee that, reword it neutrally, e.g. 'A second spore test from autoclave B, run after the first result, also grows.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation's last sentence, 'This is the same conservative handling CDC applies to any positive test from a method other than steam', is inaccurate. CDC's conservative approach for non-steam methods treats items as nonsterile and recalls or quarantines them after a single positive, until a repeat BI is known. It does not include the repair/exact-cause requirement or the three empty-chamber challenges that SM-3 attaches to a repeat steam positive. The sentence mixes up two different rules.",
+          "suggestion": "Delete the sentence, or replace it with: 'For sterilizers other than steam, CDC treats even a first positive this conservatively: items since the last negative test are considered nonsterile and recalled or held.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The options converge on the key. A and D are word for word the same up to the last clause. C and D share 'three empty-chamber spore tests'. D is exactly A's recall clause plus C's testing clause, so a test-wise student picks the overlap without knowing the CDC sequence.",
+          "suggestion": "Make the options differ on more than one element each, e.g. A: recall since the last negative and pass one negative spore test in a routine load; C: no recall, have it serviced and pass three empty-chamber tests. Keep D as is."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "In the case set, this stem ('the staff stops stacking pouches and corrects how the trays are loaded, but the repeat spore test ... also grows') gives away R01's key (C: review loading, correct and retest) to anyone who sees R02 before answering R01.",
+          "suggestion": "Shorten the stem to 'Autoclave B's repeat spore test also grows' and let the explanation describe the corrected loading. Or make sure R01 is locked before R02 is shown."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation's last sentence says this is 'the same conservative handling CDC applies to any positive test from a method other than steam'. CDC's non-steam approach is to treat items as nonsterile and recall them after the first positive. It does not include the three empty-chamber rechallenge, so the equivalence is overstated.",
+          "suggestion": "Change it to 'Recall is what CDC does after the first positive for methods other than steam.' or delete the sentence."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line D says implants are 'never' sterilized unwrapped. CDC's wording is 'not recommended'.",
+          "suggestion": "Say 'CDC does not recommend unwrapped (flash) sterilization of implantable devices'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'CDC sets 500 CFU/mL'. The fact record notes that 500 CFU/mL is the EPA drinking-water standard, which CDC adopts. The item doesn't teach that origin, though it is a commonly tested point.",
+          "suggestion": "Add to the explanation: '500 CFU/mL, the EPA standard for drinking water that CDC adopts for treatment water.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box again casts the dentist-owner as 'Patient', and the history header reads 'Background and/or Patient History' rather than 'History'.",
+          "suggestion": "Keep the header consistent with the house format."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only option that says 'sterile' twice (solution and device). D softens this by also saying 'sterile water'.",
+          "suggestion": "Optional: rephrase D as 'Sterile saline placed in a freshly disinfected reservoir bottle' so both options are equally 'sterile'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "For bone removal with a handpiece, the usual CDC-compliant delivery is sterile tubing on a surgical handpiece that bypasses the unit. A bulb syringe alone is the textbook example but clinically awkward. The key is still the only acceptable option.",
+          "suggestion": "Optionally word B as 'sterile saline through a sterile delivery device that bypasses the unit (e.g., bulb syringe)'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only the key adds a second, verifying step ('then retest'), which makes it look more complete than the single-action distractors.",
+          "suggestion": "Optional: give one distractor a follow-up too, e.g. C 'Extend each line's start-of-day flush from 2 to 5 minutes, then retest'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Positive for circulating hepatitis C virus' is a roundabout way to say HCV RNA positive, which is the trigger CDC 2020 names.",
+          "suggestion": "Write 'The source patient's HCV RNA test is positive'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D (one pair a day, washed between patients) is implausible enough that test-wise students drop it without knowing the standard, which leaves effectively three options.",
+          "suggestion": "Make D more plausible, e.g. 'Provide nonlatex gloves but deduct their extra cost from her pay'."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "Key B uses the regulation's own wording ('readily accessible', 'at no cost'). That is acceptable for a regulatory fact, but it can cue students who recognize the phrasing.",
+          "suggestion": "Optional: paraphrase slightly, e.g. 'Stock nonlatex gloves where she can reach them, paid for by the practice'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0120",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D are identical except weekly versus monthly, which steers students to that pair. Each is still discriminating on the content.",
+          "suggestion": "None required; optionally vary D (e.g. mechanical every load, chemical in every pack, spores monthly) so the pair is less obvious."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D are identical except monthly vs weekly, so the item reduces to one fact (spore-test frequency); B and C are easy to rule out for anyone who knows chemical indicators go in every pack.",
+          "suggestion": "Optional: make one distractor 'Mechanical and chemical every load; a spore test every 2 weeks' so the frequency is tested against a closer figure."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D are a mirrored pair (with versus without a tuberculocidal claim), so students can narrow to two by form. The blood cue then decides it, which is the content being tested.",
+          "suggestion": "Optional: make A 'An EPA-registered hospital disinfectant, no tuberculocidal claim needed' or swap in a sterilant distractor."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "ADA's page asks for intermediate-level disinfection of noncritical items regardless of blood. The stem correctly names CDC, so the key holds, but the explanation could note the difference between the sources.",
+          "suggestion": "Add a clause to the explanation: 'ADA advises a tuberculocidal disinfectant between patients for noncritical items anyway.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (wait until the session ends) and C (glove over the blood) are weak distractors that students reject at once, so it is effectively a two-option item (B versus D). That is acceptable at difficulty 1.",
+          "suggestion": "Optional: replace A with 'Wipe the wrist with a chlorhexidine-impregnated towelette, then use alcohol rub'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0111",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The lead-in is wordy ('Each of the following is consistent with them EXCEPT one. Which is the EXCEPTION?').",
+          "suggestion": "'Each of the following is consistent with CDC's safe injection practices EXCEPT:'"
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "This item sits in the waterline case set but uses nothing from that patient box (injection practices in 'a dental office'). A case-set item should depend on the shared box.",
+          "suggestion": "Move it out of the case set as a standalone item, or tie the stem to the box's practice (e.g., this practice's injection routines)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option B is the only one that names a practice everyone knows is unsafe, so the item is very easy (difficulty 1 fits).",
+          "suggestion": "Optionally replace B with a subtler violation, e.g. a multidose vial kept in the operatory and used for the next patient."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asserts the handpiece 'contacts only the oral mucosa'. In practice a handpiece with a bur can enter soft tissue or bone, and ADA lists rotary cutting instruments as critical. The stem's premise rules out C, so the key is safe, but the premise is slightly artificial.",
+          "suggestion": "'CDC classes a high-speed handpiece as semicritical. Why does CDC still require heat sterilization between patients rather than disinfection?'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of CDC's stated rationale, closer to cognitive level 1 than 2.",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'other models of the same device are on the market' is needed to make C correct over D, but it also points straight at C.",
+          "suggestion": "Keep it, since it is a necessary qualifier; optionally phrase it more neutrally, e.g. 'the supplier also sells autoclavable and single-use versions'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'tests directly whether the cycle killed microorganisms' practically defines a biological indicator, so the item is easy recall (difficulty 1 is appropriate).",
+          "suggestion": "None required."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks which monitor 'tests directly whether the cycle killed microorganisms'; that is close to the textbook definition of a biological indicator, so the item is pure recall (difficulty 1 is accurate).",
+          "suggestion": "Optional: raise the level by asking which result would prove a failed cycle despite correct readings and indicator color change."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box uses a brand name, 'Loratadine (Claritin®)'. The style asks for generic names; INBDE boxes do sometimes add brands, but they are unnecessary here.",
+          "suggestion": "'Loratadine 10 mg daily in spring'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Nothing says the other office used latex gloves, and other type I triggers at a cleaning (a latex prophy cup, a flavoring in the prophy paste, chlorhexidine) are possible. No option offers them, so C is still the best fit, but the latex attribution rests on the glove-contact timing and the kiwi allergy alone.",
+          "suggestion": "Optional: add to the history 'The office used latex exam gloves', or to the explanation that a medical referral confirms the allergen (LX-3)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option A and D say 'the lines', while the CDC text covers all incoming lines (faucets, waterlines and dental equipment). Readable, but slightly vague.",
+          "suggestion": "Write 'Flush faucets and dental waterlines as the utility directs, then disinfect the dental waterlines'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0130",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A (purging training records older than one year) is not a plausible compliance task and is eliminated without knowing the 3-year rule, so the item works as a 3-option question.",
+          "suggestion": "Replace A with a plausible yearly-sounding task that is not required, e.g. 'Repeating each employee's post-vaccination anti-HBs test' moved here, and D replaced with 'Updating the sharps injury log on a yearly schedule'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A ('Purging training records older than one year') is implausible; few students would pick it.",
+          "suggestion": "Replace it with 'Updating each employee's medical record summary' or 'Reviewing the sharps injury log with OSHA', which are not yearly duties under the standard."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0126",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "OSHA's source-testing duty also yields where identification is infeasible or prohibited by state or local law, and where state law does not require consent the blood is tested anyway; 'with consent' is a simplification.",
+          "suggestion": "Optional: phrase C as 'Having the source's blood tested for HBV and HIV as soon as feasible, after consent'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option C ('Arranging a confidential medical evaluation within the next 7 days') can be defended as true: an evaluation made available immediately is also arranged 'within the next 7 days'. The why line rests on reading 'within 7 days' as 'a week-long wait', which the wording does not say. A careful student could pick C or D.",
+          "suggestion": "Make the delay explicit, e.g. 'Scheduling a confidential medical evaluation for next week' or 'Offering a confidential evaluation once 7 days have passed'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option with a hedge that matches the regulation's wording ('with consent'), which reads as the most carefully qualified choice.",
+          "suggestion": "Give one distractor a comparable qualifier (e.g. A '...with her written consent first')."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The keyed exception D is the only option with a limiting word ('only'), which flags it as the false statement.",
+          "suggestion": "Reword D without 'only', e.g. 'Disinfecting it with a low-level product labeled for HIV and HBV', or add a qualifier to another option."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Since ACIP 2018 the revaccination series may be Heplisav-B (2 doses), so 'second 3-dose series' is the usual but not the only current path.",
+          "suggestion": "Keep C but write 'a second complete series (usually 3 doses)' in the explanation, or name the vaccine product in the stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0127",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Options A and C are weak numeric distractors; the item is pure recall.",
+          "suggestion": "Acceptable at difficulty 1; optionally use '1 to 2 weeks' and '3 to 4 months' for closer misses."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only range and the only moderate interval; A (2 weeks) and D (5 years) are easy to eliminate.",
+          "suggestion": "Optional: use '3 to 4 months after the third dose' for A so that two plausible windows compete."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0129",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls D the tempting wrong answer for anyone who remembers 'calendar days', but D already says 'working days', so it cannot tempt for that reason.",
+          "suggestion": "Name B (declination statement) as the tempting answer, or rewrite the sentence to say D is correct as written because the regulation counts working days."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls C the 'tempting wrong answer' for students who remember 'calendar days', but C already says '10 working days', which is correct. So the trap described does not exist in the option as written.",
+          "suggestion": "Rewrite that sentence: 'The tempting wrong answer is B, because some assume a refusal needs no paperwork; the standard requires the signed declination.' Or change C to the ADA wording ('within ten days') and explain that it is still the required offer."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "tags",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The ADA did set its own historical goal for dental unit water (200 CFU/mL by 2000), so B is not purely invented; it remains wrong for the 500 figure, but the why line could mention it.",
+          "suggestion": "Add to B's why: the ADA's own past goal was a different number (200 CFU/mL); 500 is EPA's."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase 'dx' does not fit a regulatory-origin recall question about waterline standards.",
+          "suggestion": "Retag phase as 'prev' (or 'prof')."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase 'dx' does not fit a waterline-quality standard (prevention), and cognitive level 2 is high for a source-recall item.",
+          "suggestion": "Tag phase 'prev' and cognitive level 1."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The CDC 2003 discussion credits the limit to 'EPA and APHA/AWWA'; the item and the why lines name only the EPA. That does not make the key wrong, since none of the options is APHA/AWWA.",
+          "suggestion": "Optional: mention APHA/AWWA in the explanation for completeness."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0136",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity",
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A, B and D are plainly false statements of fact (surgical masks filter >95% of wearer-generated bacteria; TB is airborne, not bloodborne; CDC calls for N95s in dental settings), while C is the only true statement and simply restates the premise that standard precautions fail. A student who knows any one basic fact can eliminate down to C without understanding why active TB means postponing care.",
+          "suggestion": "Replace the false-fact distractors with true-but-not-sufficient statements that compete with C, e.g. 'He has completed 10 days of four-drug therapy, so he is no longer infectious' (tempting but wrong: infectiousness is not assumed gone this early), 'An N95 worn by the hygienist would make the visit safe in a standard operatory' (wrong: needs airborne isolation and a respiratory protection program), 'Ultrasonic scaling is contraindicated with rifampin' (wrong rationale)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box does not say whether he is still symptomatic or sputum-smear positive; the reasoning relies on 'active TB diagnosed 10 days ago' implying presumed infectiousness.",
+          "suggestion": "Add 'still coughing; sputum smear positive last week' to the history so the infectiousness premise is explicit."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Box headings read 'Background and/or Patient History' and 'Current Findings' rather than the house 'History' / 'Findings'.",
+          "suggestion": "Use the house headings consistently."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Options A, B and C are plainly false statements (TB 'travels in blood', surgical masks stop 'under half' of bacteria, N95s 'meant for hospitals'), while D is the only true statement. A student can answer by spotting the one true fact without reasoning about the patient's active TB, so the case box adds nothing. A in particular is implausible to any dental student.",
+          "suggestion": "Replace A and B with true-but-insufficient or plausible misconceptions tied to the case, e.g. 'After 1 week of four-drug therapy he is no longer infectious', 'Hand scaling without an ultrasonic avoids the aerosol risk', or 'Rifampin reduces the effect of local anesthetics'. Keep D as the key."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The item relies on him still being infectious 10 days into therapy but never says so; infectiousness depends on clinical response and sputum results, which the box omits.",
+          "suggestion": "Add to the box: 'Sputum smear positive at diagnosis; physician has not yet documented that he is noninfectious.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R03 (same batch) teaches that surgical masks filter >95% of exhaled bacteria and are not respirators, which directly refutes R04's option B if the two appear together.",
+          "suggestion": "Avoid serving R03 and R04 back to back, or rewrite B as above."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0131",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Convergence cue: D shares 'Training: 3 years from the session' with A and 'employment plus' with B and C, so the option combining the most-repeated elements is the key.",
+          "suggestion": "Vary the elements, e.g. change A to 'Training: 5 years from the session; medical: employment plus 30 years' so the correct pieces are not each repeated exactly once more than the wrong ones."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option A ('A needle removed from a used anesthetic syringe') could be read as modeling needle removal by hand, which OSHA restricts to one-handed or mechanical techniques.",
+          "suggestion": "Reword to 'A used anesthetic needle' or 'A used anesthetic needle removed with a one-handed technique'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0133",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is high for applying a list of exemptions; this is application (level 2).",
+          "suggestion": "Tag cognitive level 2."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Memory cue says 'anyone on the sewer who handles amalgam' must have a separator, but 40 CFR 441.10 also exempts (after a one-time certification) offices that do not place amalgam and remove it only in limited emergency circumstances (WA-8). 'Handles' overstates the reach.",
+          "suggestion": "Reword the cue: 'EPA separators: any office on the sewer that places or routinely removes amalgam, except exclusive ortho, perio, prosth, OMS, oral path, OMR practices and mobile units.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous: the item is applying a list of exemptions, closer to level 2.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0135",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R01's why lines and explanation (surgical masks filter >95%; the issue is that they are not certified respirators) teach this item's answer outright; if both appear in the same set or session, R01 gives R05 away.",
+          "suggestion": "Keep R01 and R05 out of the same mock or drill, or trim R01's why line for A so it does not state the certification distinction."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C bundles two features (NIOSH certification and fit testing) and is the only option naming the word 'respirator', which a test-wise student can match to 'airborne precautions'.",
+          "suggestion": "Optionally trim C to 'NIOSH certification as a respirator with a fit-tested seal' and give one distractor comparable technical wording (e.g., 'Electrostatic filter layers that block spatter droplets')."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-infect-0132",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The standard ties training to a new chemical hazard, not a new product; a product 'never handled' may carry a hazard the assistants were already trained on, in which case no new training is required. Key A says 'when the product is brought in'.",
+          "suggestion": "Reword the stem to 'a surface disinfectant with a chemical hazard its assistants have not been trained on' and option A to 'When the new hazard is introduced into their work area'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation's aside that HazCom is 'a regulation enforced by law' is accurate but irrelevant to the timing question and pads the explanation.",
+          "suggestion": "Drop the aside or move it to a separate regulation-vs-recommendation item."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

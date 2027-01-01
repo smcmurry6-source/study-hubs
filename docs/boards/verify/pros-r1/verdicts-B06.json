@@ -1,0 +1,36 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"Evidence is in vitro/FE for zirconia only; the item is fine for zirconia but the memory cue ('go tall before wide') reads as universal.","suggestion":"Optionally say 'for a zirconia connector' in the memory cue."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'An excursive interference' is broad: BULL is classically taught for lateral (working-side) interferences. Protrusive and nonworking interferences are usually taught with their own variations (for example, adjusting inclines while sparing the centric stops), so 'excursive' is a little loose.","suggestion":"Say 'a working-side (lateral) interference' or 'a lateral excursive interference'."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The 'most people' claim rests on one 2024 editorial that cites earlier work. The key avoids a percentage, which is right.","suggestion":"Add a second source (for example, a textbook or a GPT-adjacent review) if one becomes available."},
+ {"check":"distractor","severity":"low","detail":"B could be argued for extensive crown work, since some clinicians restore in CR. 'Pathologic' and 'needs' make it wrong for this patient, who has no symptoms, and the stem asks only what the finding is.","suggestion":"Keep it as is, or add 'by itself' to B to sharpen the contrast."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem says a high noble alloy needs 'at least 40% gold', which shows that option C (Gold) is noble, so C is a non-functional distractor.","suggestion":"Replace C with another platinum-group metal (Iridium or Rhodium), or drop the gold figure from the stem."},
+ {"check":"current","severity":"low","detail":"The ADA page marks the 2003 table as archived content. It is still the classification taught, but the item calls it simply 'the ADA classification'.","suggestion":"Optionally say 'the ADA's (2003) classification'."}
+]},
+{"id":"R05","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"The stem never says which occlusal scheme the dentures were set in. Balanced articulation is the Glossary's 'desirable' scheme, but R09 in the same batch teaches that balance is not proven better and that canine guidance does well on complete dentures. If the teeth were set for canine guidance or nonbalanced monoplane, C (an interference to reduce) is defensible.","suggestion":"Add the plan to the stem without naming the answer, for example 'the teeth were set to the scheme the Glossary recommends for complete dentures', or 'the dentist planned bilateral simultaneous contact in excursions', and ask what the left-side contact is called. Or change the why for C to rest on the planned scheme."},
+ {"check":"rationale","severity":"low","detail":"The explanation says balance 'may help keep them from dislodging', but R09 says the evidence for balance is weak. The two items should not seem to contradict each other.","suggestion":"Add 'traditionally' or 'per the Glossary' to B's why line."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"Placement is cited from one finite element study's discussion. It is the classic textbook position (Shillingburg), but the fact record calls it a model.","suggestion":"Optionally cite a fixed prosthodontics textbook for the placement."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"'Holds the right canines apart' nearly restates the Glossary's definition of an interference, so the item is answerable from the side alone. It also mirrors R05 closely (same options, opposite context), so a student who sees both gets the contrast handed over.","suggestion":"Acceptable as a contrast pair. Optionally make the stem's finding less definitional (for example, 'the patient feels the bridge hit first when sliding right')."}
+]},
+{"id":"R08","verdict":"pass","issues":[]},
+{"id":"R09","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"The key is the only hedged, moderate statement ('well supported'). A, C and D all carry absolutes or superlatives ('is needed', 'should be avoided', 'highest'), so a test-wise student picks B without knowing the evidence.","suggestion":"Make the distractors comparative and hedged like the key, for example A 'Bilateral balanced occlusion gives better long-term chewing and satisfaction', C 'Canine guidance gives poorer retention than the other schemes', D 'Zero-degree monoplane teeth give higher satisfaction than anatomic teeth'."},
+ {"check":"current","severity":"low","detail":"Many INBDE prep sources still teach bilateral balance as the standard for complete dentures. The key rests on a 2019 narrative review and a 2024 trial's summary, while the ACP consensus (Goldstein 2021) and Lemos 2018 were not read.","suggestion":"Check the ACP 2021 consensus before release. Keep 'best supported by recent reviews' in the stem so the frame is explicit."}
+]},
+{"id":"R10","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"Only the key carries an extreme phrase ('as thick as possible'). In an EXCEPT item the student is looking for the false statement, and the absolute wording marks it without any knowledge of oxide behavior.","suggestion":"Give the key neutral wording that is still wrong, for example 'A thick oxide layer built up by an extended oxidation firing', and phrase one distractor with comparable specificity (for example, D 'An alloy coefficient of thermal expansion slightly above the porcelain's')."},
+ {"check":"style","severity":"low","detail":"'EXCEPT one. Which is the EXCEPTION?' is redundant.","suggestion":"Use 'Each of the following contributes to a strong porcelain-to-metal bond EXCEPT:'."},
+ {"check":"distractor","severity":"low","detail":"D (CTE mismatch) is about residual stress and compatibility more than the bond itself. It is widely taught as part of 'bond' and the ADA page supports it, so the item still has one answer.","suggestion":"Optionally say 'a durable metal-ceramic union' in the stem."}
+]}
+]

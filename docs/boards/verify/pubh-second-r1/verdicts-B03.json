@@ -1,0 +1,66 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "The 65+ figure in C is for dentate adults only, which C does not say (the explanation does).", "suggestion": "C: '... lower at ages 65+ with teeth than at ages 20-34'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "D (AUC summarizes performance globally across all cutoffs) states the very reason A is unsupported (a value at one cutoff), so reading D points straight to A.", "suggestion": "Replace D with a true statement that does not mention cutoffs, e.g. 'Neither value by itself gives the predictive values in a clinic' or 'Neither assay discriminates perfectly'."},
+      {"check": "style", "severity": "low", "detail": "Naming 'Nahm's (2022) framework' is not something students would know. 'Chance, located at 0.5 on the diagonal' is garbled, and the explanation brings in a 0.85 boundary that appears nowhere.", "suggestion": "B: 'Both assays discriminate better than chance'. Drop the 0.85 sentence, and the author name if C is reworded."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem says screening 'everyone' yields few cases at high cost, and B says screen high-risk adults 'instead of everyone'. C and D are absurd, so common sense answers it without Wilson and Jungner.", "suggestion": "Use plausible cost-saving changes, e.g. 'Screen all adults every 3 years instead of yearly' / 'Screen all adults with a cheaper, much less accurate test' / 'Screen all adults and drop the confirmatory diagnosis' / 'Screen adults in high-risk groups'."},
+      {"check": "tags", "severity": "low", "detail": "Cognitive level 3 overstates a recall-level choice.", "suggestion": "Level 2, unless the distractors are strengthened."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A and C both repeat the colleague's error in other words (a positive result shows disease), so both fall at once. D is the only option that brings in a different measure.", "suggestion": "Offer distinct answers, e.g. 'It is 68%, the specificity' / 'It is 4%, the false negative rate' / 'It is 96%, the sensitivity' / 'It cannot be found without the prevalence, to give the predictive value'."},
+      {"check": "rationale", "severity": "medium", "detail": "Neither the explanation nor the why lines say that the positive predictive value depends on prevalence, which is why the chance cannot be read from sensitivity and specificity alone.", "suggestion": "Add: 'PPV depends on prevalence as well as sensitivity and specificity, so this patient's probability cannot be worked out from the box.'"},
+      {"check": "style", "severity": "low", "detail": "The condition and test are never named, and the dry mouth, hypertension and BP play no part.", "suggestion": "Name the condition and trim the box."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "C is the only small, short test. A and B are not testing approaches at all (permanent adoption, targets set afterwards), and D is obviously large, so the item needs no knowledge of PDSA.", "suggestion": "Use near misses, e.g. 'Two providers for 6 months, then review' / 'All 12 operatories for 1 week, then review' / 'Two providers for 1 week, then set the goal from the results' / 'Set a goal, have two providers try it for 1 week, then review'."}
+    ]
+  }
+]

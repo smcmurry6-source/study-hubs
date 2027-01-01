@@ -1,0 +1,164 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is close to a restatement of the box: 'Comfortable with a familiar assistant' and 'The noises have bothered him' map directly onto 'Keep his assistant and introduce sounds'. The sweeping words ('every visit' in B, 'all the equipment' in D) appear only in distractors.",
+    "suggestion": "Soften B to 'Schedule care that avoids suction for now' and D to 'Plan one longer desensitization visit to cover the equipment', then recheck that A is still the single best answer."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation rebuts only D. C (nitrous oxide) is the most defensible distractor, because nitrous oxide is a recognized option for anxious children and children with special health care needs, and only its why line deals with it.",
+    "suggestion": "Add one sentence on C to the explanation: nitrous oxide may help some children with a visit, but it does not replace gradual familiarization with the sound."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on the 'show' step, but none of the verbatim quotes under BEH-13 covers it. They cover tell, do and the objective; the visual/auditory/olfactory/tactile demonstration appears only in the claim text.",
+    "suggestion": "Add the AAPD quote for the 'show' step to BEH-13."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation discusses D but not B. B is the likelier error, since a student may treat a description of the noise as the preview.",
+    "suggestion": "Add a clause saying that describing the noise is still 'tell'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Neither the stem nor the box says what is being done when he signals. C's 'Finish the last few seconds' and the explanation's 'treatment pauses' refer to an unnamed step, and the box shows only a sound tooth 30 and an exam that stopped at suction. The key does not change, but the scene is hard to picture.",
+    "suggestion": "Name the step in the stem, e.g. 'While the dentist is cleaning tooth 30, he gives the agreed stop signal and says \"Hurts\" while sitting still.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "'Dry isolation is difficult' in the box is the guideline footnote's own phrase ('in situations in which dry isolation is difficult'), and it follows the footnote's own example (partly erupted tooth, soft tissue over the area). It also hands the student the conclusion that should be drawn from the findings.",
+    "suggestion": "Replace it with an observation, e.g. 'Saliva pools over the groove within seconds of drying.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "This item follows R03, where he has just reported pain. 'If preventive care proceeds today' leaves open whether that pain was assessed and resolved.",
+    "suggestion": "Set it apart from R03, e.g. 'At a later visit he is comfortable and ready for preventive care. Which option...'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for C and the last sentence of the explanation say a tight retainer can mean the teeth have begun to move. This is clinically sound, but OAP-2 supports only that a retainer resists relapse and that the orthodontist sets the schedule.",
+    "suggestion": "Add a source for tightness as a sign of movement, or rest C's why line on the cited point: wearing it only on tight nights departs from the prescribed nightly schedule."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "D says to keep wearing it nightly without saying who decides when that changes. OAP-2 says there is no universal schedule and that the orthodontist sets the duration.",
+    "suggestion": "Add to the explanation that she should ask the orthodontist before changing or stopping wear."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem stresses that he called 'an office other than the one that made the splint', and D is the only option that mentions the prescribing dentist, so the stem points toward the key.",
+    "suggestion": "Move this detail into the box (e.g. 'Splint made at another office') and ask only 'What should he be told to do?'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'TMD' is used in the box and memory cue without being spelled out.",
+    "suggestion": "Write 'temporomandibular disorder (TMD) pain' at first use."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The key is correct, but the item can be answered by reading alone. The four options are the four parts of the pain history, and three are plainly answered in the box (left cheek, 3 weeks, worse with chewing). A reader with no orofacial pain knowledge gets D by crossing off what is written, without having to know that spread belongs in the history.",
+    "suggestion": "Make the student supply the missing element. Keep D, keep at most one already-answered question, and replace the others with plausible questions that are not in the record but are not core to a pain history, e.g. 'Which brand of gum do you chew?' or 'Did you have braces as a child?'. Update the why lines and the explanation to match."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A can be partly defended: the record names chewing as one trigger, but an open question could still uncover others such as yawning, clenching or waking.",
+    "suggestion": "Narrow A to 'Does chewing make the ache worse?' if it stays, so that it is fully answered by the record."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks 'which left-sided structures are' although the key is a single structure. The plural nudges students toward A or D.",
+    "suggestion": "Use 'which left-sided structure or structures are best supported as the source of her complaint?'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (bite reshaping) and B (joint steroid injection) are invasive steps for a 3-week muscle ache, and D plainly continues the habit. With 'Chews gum for hours daily' in the box, C is reachable by common sense.",
+    "suggestion": "Replace B with a more tempting early step, e.g. 'Make a splint that permanently repositions her jaw', which TMD-11 rules out as initial therapy, and give it a matching why line."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls A 'the most tempting wrong answer', but nothing in the box suggests a bite problem (it states no bite change).",
+    "suggestion": "Drop the ranking and say 'Reshaping her teeth would permanently change a bite that has not been shown to be the problem.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for A adds 'even if the jaw previously opened fully', which does not bear on why stiffness fits a temporomandibular disorder and reads as a leftover from another version.",
+    "suggestion": "Shorten it to 'Jaw stiffness is a recognized symptom of temporomandibular disorders.'"
+   }
+  ]
+ }
+]

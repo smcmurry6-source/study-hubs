@@ -1,0 +1,176 @@
+{
+  "unit": "infect",
+  "items_total": 36,
+  "case_items": 9,
+  "plan": {
+    "cog": { "1": 4, "2": 21, "3": 11 },
+    "negatives": {
+      "count": 5,
+      "concepts": [
+        "standard-precautions-elements",
+        "safe-injection-practices",
+        "lab-case-disinfection",
+        "osha-hbv-vaccine-offer",
+        "regulated-waste-definition"
+      ]
+    },
+    "notes": [
+      "Level 3 is 11 of 36 (31%) and level 1 is 4 of 36 (11%), so the unit stays at or above 20% level 3 if up to three level-3 items are dropped in stage 4b.",
+      "Negatives (fmt except, not or least, in capitals): 5 of 36 (14%), all standalones; the concept carrying one has fmt. EXCEPT/NOT/LEAST only, never 'Which statement is false'. No negative in any case item.",
+      "Lessons from earlier units: no key that is the one cautious option among confident ones; no second defensible answer (check every distractor against the fact's conditions); no mirror-pair options (one absolute against one 'case by case'); no hedge ('usually', 'may') only in the key; no case stem or box that names what a later item asks; INBDE format only (single best answer, 3-5 options, no all/none of the above).",
+      "The regulation/recommendation line is itself tested: OSHA and EPA rules are law, CDC and ACIP guidance is a recommendation (OS-1). Never key a CDC recommendation as 'required by law', and never key an OSHA or EPA rule as 'recommended'.",
+      "Key nothing past these records' conditions: SP-1 (five conditions; no sixth link such as 'portal of exit'); SP-6 ('one needle, one syringe, one patient' is our summary, not CDC wording); PPE-2 (double gloving neither recommended nor discouraged); LX-1 (no prevalence percentage); LX-3 (first appointment of the day is a 'can be' option, not a rule); IP-1 (no stem hinging on a probe's class); IP-2 (key the CDC rule, 'visibly contaminated with blood', and name CDC; ADA differs); IP-3 (never 'semicritical, so high-level disinfection' for a handpiece); IP-5 (no cycle degrees or minutes); IP-6 (don't rely on the term 'immediate-use steam sterilization'); IP-7 (immersion times approximate, the label governs); SM-2 (weekly is CDC's minimum; a state rule must be named in the stem); SM-3 (after a single positive with normal mechanical and chemical results, don't key recall of non-implant loads); SM-4 (no federal retention period for sterilization records; non-steam methods always the conservative way); ES-2 ('tuberculocidal' is intermediate level, not high level); ES-3 (CDC allows detergent and water for housekeeping surfaces; ADA says low-level disinfectant); WL-1 (key the number 500 and its drinking-water origin, never '<' versus '<='); WL-3 (no testing interval; no routine Legionella testing); WL-4 (name CDC for 20-30 seconds or ADA for at least 20; start-of-day flushing is never the key for meeting the standard); WL-7 (filling the unit's reservoir with sterile water is not acceptable for surgery); WL-9 (1-5 minutes only when the utility gives no guidance); AR-3 (a preprocedural rinse is neither CDC-recommended to prevent infection nor useless for aerosol counts); AR-4 (mask versus respirator only; managing the TB patient is TB-1); BE-1 (never key bleach or squeezing; antiseptics are not contraindicated, so don't key them wrong); BE-2 (HCV 0.2% only with CDC's 2020 guidance named, no 1.8% distractor beside it); BE-3 (an unknown source is managed as HBsAg-positive); BE-4 (final test at 4-6 months, never key 3 months; direct-acting antivirals are not PEP); BE-5 (OSHA names HBV and HIV for source testing; HCV comes from CDC); BE-6 (banning two-handed recapping is a work-practice control, not an engineering control); IM-1 ('10 working days', not calendar days or 'ten days'); IM-4 (no later ACIP updates such as Tdap in place of Td boosters); IM-5 (birth before 1957 is presumptive only, never for rubella in a woman who could become pregnant); OS-3 (don't swap employment plus 30 years with 3 years); OS-4 (never key 'annual' HazCom training); WA-1 (which items count is set by federal, state and local rules); WA-2 (the test is release on compression or handling, not contact with blood); WA-7 (don't key why the pH window is 6-8); WA-10 (10 business days); LA-77 (AAPD guidance, no ppm limit); LA-66 (one review; ulcers are a possible sign, not proof, of allergy).",
+      "Name the body in the stem for records with stem_names: OSHA for PPE-5, BE-5, IM-1, OS-2, OS-3, OS-4, OS-5, WA-2, WA-3; EPA for WA-6, WA-7, WA-8, WA-9, WA-10; CDC for IP-2, SM-2, BE-2; CDC or ADA (whichever number is used) for WL-4; ACIP for IM-4, IM-5; AAPD for LA-77.",
+      "Overlaps: medcx already asks HEP-1, HIV-3 and TB-1 from the patient's side (b-medcx items: managing a patient with hepatitis, HIV or active TB). Part B asks them only from the worker's side: HIV-3 as the time window for the exposed worker's PEP (post-exposure-evaluation-duties), TB-1 only as why staff need a respirator and the visit is postponed or referred (mask-vs-respirator); HEP-1 is context for staff vaccination and is not keyed on its own.",
+      "Siblings: the two waterline-500-standard items differ (the case item reads a test result against the standard; the standalone asks where the 500 CFU/mL figure comes from). The standalone hbv-pep-by-response item uses a different worker than the case (a nonresponder or an unvaccinated worker), never the documented responder the case asks about. anti-hbs-response: one on when to test anti-HBs, one on what follows a result below 10 mIU/mL. bbp-plan-training-records: one on the yearly duties (plan review, safer devices, training), one on record retention.",
+      "Not covered by an item (in the notes only): SP-1, SP-2, SP-5, HH-3, HH-4, PPE-2, PPE-4, LX-2, IP-4, IP-5, IP-7, IP-8, ES-3, WL-5, AR-1, AR-2, AR-3, AR-5, BE-2, BE-6, IM-4, IM-5, OS-5, WA-4, WA-9, WA-10, LA-66, LA-77.",
+      "After the fresh checker pass on the high-risk records (2026-12-10; docs/boards/verify/infect-facts/), also key nothing past these: AR-4 (more than 95% filtration is not what tells an N95 from a surgical mask; the no-written-program exception needs no cough-inducing procedures too), BE-2 (HBV is by far the highest risk; no ranking of HCV against HIV), BE-4 (HCV PEP is \"not recommended\"; name CDC), SM-3 (the sterilizer returns once inspected or repaired or the exact cause is found and corrected), WA-6 (a separator meeting ANSI/ADA 108 or ISO 11143, or another device removing at least 95% of solids by mass), WA-10 (a grandfathered separator still has to be inspected and repaired), WL-9 (the waterlines are disinfected whatever the utility says).",
+      "Part B writes ids b-infect-0101 on; cases c-infect-0001 on."
+    ]
+  },
+  "sections": [
+    { "sec": "infect-chain", "standalone": 2, "in_cases": 0, "fk": ["FK7"], "cc": ["CC51"] },
+    { "sec": "infect-hands-ppe", "standalone": 3, "in_cases": 0, "fk": ["FK7"], "cc": ["CC51", "CC47"] },
+    { "sec": "infect-processing", "standalone": 4, "in_cases": 0, "fk": ["FK7", "FK3"], "cc": ["CC51"] },
+    { "sec": "infect-monitoring", "standalone": 2, "in_cases": 3, "fk": ["FK7"], "cc": ["CC51"] },
+    { "sec": "infect-surfaces", "standalone": 2, "in_cases": 0, "fk": ["FK3", "FK7"], "cc": ["CC51"] },
+    { "sec": "infect-waterlines", "standalone": 2, "in_cases": 3, "fk": ["FK7"], "cc": ["CC51", "CC48"] },
+    { "sec": "infect-exposure", "standalone": 2, "in_cases": 3, "fk": ["FK7"], "cc": ["CC47", "CC51"] },
+    { "sec": "infect-vaccination", "standalone": 3, "in_cases": 0, "fk": ["FK7"], "cc": ["CC47", "CC51"] },
+    { "sec": "infect-osha", "standalone": 3, "in_cases": 0, "fk": ["FK3"], "cc": ["CC47"] },
+    { "sec": "infect-waste", "standalone": 2, "in_cases": 0, "fk": ["FK3"], "cc": ["CC47"] },
+    { "sec": "infect-aerosols", "standalone": 2, "in_cases": 0, "fk": ["FK7", "FK3"], "cc": ["CC51"] }
+  ],
+  "concepts": [
+    { "concept": "standard-precautions-elements", "sec": "infect-chain", "refs": ["SP-3", "SP-4", "SP-5"], "hy": null, "siblings": 1, "cog": 1, "phase": "prev", "fmt": "not" },
+    { "concept": "safe-injection-practices", "sec": "infect-chain", "refs": ["SP-6", "SP-7"], "hy": null, "siblings": 1, "cog": 2, "phase": "prev", "fmt": "except" },
+
+    { "concept": "hand-hygiene-method", "sec": "infect-hands-ppe", "refs": ["HH-2", "HH-1"], "hy": null, "siblings": 1, "cog": 2, "phase": "prev" },
+    { "concept": "latex-reaction-types", "sec": "infect-hands-ppe", "refs": ["LX-1", "LX-3"], "hy": null, "siblings": 1, "cog": 3, "phase": "dx" },
+    { "concept": "ppe-employer-duty", "sec": "infect-hands-ppe", "refs": ["PPE-5", "PPE-1"], "hy": null, "siblings": 1, "cog": 2, "phase": "prof" },
+
+    { "concept": "spaulding-classification", "sec": "infect-processing", "refs": ["IP-1", "IP-2"], "hy": "Sorting an item into critical, semicritical or noncritical by how it is used decides whether it is sterilized or disinfected.", "siblings": 2, "cog": 2, "phase": "prev" },
+    { "concept": "handpiece-reprocessing", "sec": "infect-processing", "refs": ["IP-3", "IP-1"], "hy": "Handpieces are semicritical yet always heat-sterilized, the classic trap against 'high-level disinfection is enough'.", "siblings": 2, "cog": 2, "phase": "prev" },
+
+    { "concept": "indicator-types", "sec": "infect-monitoring", "refs": ["SM-1", "SM-2"], "hy": "Only a biological indicator proves killing; mechanical and chemical indicators every load, spores at least weekly (CDC).", "siblings": 2, "cog": 2, "phase": "prev" },
+    { "concept": "positive-spore-test-first-step", "sec": "infect-monitoring", "refs": ["SM-3"], "hy": null, "siblings": 1, "cog": 3, "phase": "tx" },
+    { "concept": "repeat-positive-recall", "sec": "infect-monitoring", "refs": ["SM-3", "SM-4"], "hy": null, "siblings": 1, "cog": 3, "phase": "fu" },
+    { "concept": "implant-load-monitoring", "sec": "infect-monitoring", "refs": ["SM-2", "IP-6"], "hy": null, "siblings": 1, "cog": 3, "phase": "prev" },
+
+    { "concept": "clinical-contact-surface-disinfection", "sec": "infect-surfaces", "refs": ["ES-2", "ES-1", "IP-2"], "hy": null, "siblings": 1, "cog": 3, "phase": "prev" },
+    { "concept": "lab-case-disinfection", "sec": "infect-surfaces", "refs": ["ES-4"], "hy": null, "siblings": 1, "cog": 2, "phase": "prev", "fmt": "except" },
+
+    { "concept": "waterline-500-standard", "sec": "infect-waterlines", "refs": ["WL-1", "WL-2"], "hy": "500 CFU/mL, borrowed from the EPA drinking-water standard, is the one waterline number the exam expects.", "siblings": 2, "cog": 2, "phase": "dx" },
+    { "concept": "boil-water-advisory", "sec": "infect-waterlines", "refs": ["WL-8", "WL-9"], "hy": null, "siblings": 1, "cog": 3, "phase": "plan" },
+    { "concept": "surgical-irrigant-delivery", "sec": "infect-waterlines", "refs": ["WL-6", "WL-7"], "hy": null, "siblings": 1, "cog": 3, "phase": "plan" },
+    { "concept": "biofilm-remediation", "sec": "infect-waterlines", "refs": ["WL-2", "WL-4", "WL-3"], "hy": null, "siblings": 1, "cog": 3, "phase": "tx" },
+
+    { "concept": "hbv-pep-by-response", "sec": "infect-exposure", "refs": ["BE-3", "IM-2"], "hy": "The worker's anti-HBs status, not the source alone, decides whether HBIG or vaccine is given after a stick.", "siblings": 2, "cog": 3, "phase": "plan" },
+    { "concept": "needlestick-first-aid", "sec": "infect-exposure", "refs": ["BE-1"], "hy": null, "siblings": 1, "cog": 2, "phase": "tx" },
+    { "concept": "hcv-followup-timing", "sec": "infect-exposure", "refs": ["BE-4"], "hy": null, "siblings": 1, "cog": 2, "phase": "fu" },
+    { "concept": "post-exposure-evaluation-duties", "sec": "infect-exposure", "refs": ["BE-5", "HIV-3"], "hy": null, "siblings": 1, "cog": 2, "phase": "prof" },
+
+    { "concept": "anti-hbs-response", "sec": "infect-vaccination", "refs": ["IM-2", "IM-3"], "hy": "Anti-HBs 1-2 months after the series; at least 10 mIU/mL is immune, below 10 means a second series.", "siblings": 2, "cog": 2, "phase": "fu" },
+    { "concept": "osha-hbv-vaccine-offer", "sec": "infect-vaccination", "refs": ["IM-1"], "hy": null, "siblings": 1, "cog": 1, "phase": "prof", "fmt": "except" },
+
+    { "concept": "bbp-plan-training-records", "sec": "infect-osha", "refs": ["OS-2", "OS-3"], "hy": "OSHA's deadlines (yearly plan review and training, 30-year medical and 3-year training records) are pure recall the exam likes.", "siblings": 2, "cog": 1, "phase": "prof" },
+    { "concept": "hazard-communication", "sec": "infect-osha", "refs": ["OS-4", "OS-1"], "hy": null, "siblings": 1, "cog": 2, "phase": "prof" },
+
+    { "concept": "amalgam-separator-rule", "sec": "infect-waste", "refs": ["WA-6", "WA-8", "WA-7"], "hy": null, "siblings": 1, "cog": 3, "phase": "plan" },
+    { "concept": "regulated-waste-definition", "sec": "infect-waste", "refs": ["WA-2", "WA-1", "WA-5"], "hy": null, "siblings": 1, "cog": 2, "phase": "prev", "fmt": "except" },
+
+    { "concept": "mask-vs-respirator", "sec": "infect-aerosols", "refs": ["AR-4", "PPE-3", "TB-1"], "hy": "A surgical mask stops spatter, not TB; airborne precautions need a fit-tested NIOSH-certified respirator such as an N95.", "siblings": 2, "cog": 2, "phase": "prev" }
+  ],
+  "cases": [
+    {
+      "id": "c-infect-0001",
+      "units": ["infect"],
+      "outline": "A dental assistant's needlestick from a known-source patient with chronic hepatitis C: the first aid, her HBV prophylaxis given her documented vaccine response with the source's HBsAg unknown, and the HCV follow-up timing. Nothing in the box says she washed the wound or what anyone advised. The box gives her anti-HBs result as a number, never the word 'responder' or 'immune'. Item 1's stem must not mention testing or HCV; item 2's must not mention HCV RNA or follow-up dates. HIV PEP is not asked here (post-exposure-evaluation-duties asks it standalone).",
+      "box": {
+        "patient": "Female, 27 years old, dental assistant",
+        "cc": "\"I stuck my finger with the anesthetic needle while I was breaking down the tray.\" (a few minutes ago)",
+        "hx": [
+          "Hypothyroidism",
+          "Levothyroxine 75 µg daily",
+          "Hepatitis B vaccine: 3 doses completed in 2022 in dental assisting school; anti-HBs 6 weeks after the last dose: 86 mIU/mL",
+          "Tdap 2022; influenza vaccine this October",
+          "No known drug allergies",
+          "Nonsmoker; 2 years at this practice"
+        ],
+        "findings": [
+          "Puncture wound on the pad of the left index finger through a torn exam glove; small bead of blood",
+          "Device: 27-gauge short needle on a reusable aspirating syringe, used minutes earlier for an inferior alveolar nerve block",
+          "Source patient: male, 52 years old; chronic hepatitis C on his health history, not treated; HBsAg and HIV status unknown; consents to testing",
+          "BP 124/78, pulse 96"
+        ]
+      },
+      "items": [
+        { "phase": "tx", "concept": "needlestick-first-aid", "refs": ["BE-1"],
+          "stem": "Asks the first thing she should do for the wound, before she reports the injury." },
+        { "phase": "plan", "concept": "hbv-pep-by-response", "refs": ["BE-3", "IM-2"],
+          "stem": "With the source's HBsAg result not yet back, asks what HBV post-exposure prophylaxis she needs (key: none, a documented responder)." },
+        { "phase": "fu", "concept": "hcv-followup-timing", "refs": ["BE-4"],
+          "stem": "The source's HCV RNA test comes back positive and her baseline anti-HCV is negative; asks when she should next be tested for HCV RNA (key: at 3 to 6 weeks)." }
+      ]
+    },
+    {
+      "id": "c-infect-0002",
+      "units": ["infect"],
+      "outline": "A positive spore test on one of two steam autoclaves in a busy group practice: the first step (out of service, review procedures, retest with all three indicators), what a second positive requires (recall since the last negative, inspection or repair or the exact cause found and corrected, three consecutive empty-chamber passes), and how a load with an implant is monitored once it is back. The box shows normal mechanical and chemical results so item 1 does not key recalling every load after a single positive (SM-3's conditions). Item 1's stem must not mention a repeat result; item 2's must not mention implants.",
+      "box": {
+        "patient": "Female, 41 years old, dental assistant and the practice's infection-control coordinator",
+        "cc": "\"The mail-in lab just called: this week's spore test from autoclave B grew.\" (this morning)",
+        "hx": [
+          "Four-dentist general practice, 14 operatories, about 90 patients a day",
+          "Two tabletop gravity-displacement steam autoclaves, A and B",
+          "Spore tests weekly on each sterilizer through a mail-in service; autoclave B's last negative test was 8 days before this one",
+          "Packs labeled with the date and the sterilizer; event-related shelf life",
+          "Pouches are stacked flat in the trays on busy days; one assistant out on leave for 3 weeks"
+        ],
+        "findings": [
+          "Autoclave B biological indicator (Geobacillus stearothermophilus): growth; the unprocessed control from the same lot also grew",
+          "Autoclave B printouts for the week: cycle time, temperature and pressure in range",
+          "Internal multiparameter chemical indicators in the week's packs: all changed as expected",
+          "Autoclave A: this week's spore test negative"
+        ]
+      },
+      "items": [
+        { "phase": "tx", "concept": "positive-spore-test-first-step", "refs": ["SM-3"],
+          "stem": "Asks the best next step for autoclave B." },
+        { "phase": "fu", "concept": "repeat-positive-recall", "refs": ["SM-3", "SM-4"],
+          "stem": "After the staff corrects how the trays are loaded, the repeat spore test from autoclave B is also positive; asks what must happen before autoclave B is used for patient instruments again." },
+        { "phase": "prev", "concept": "implant-load-monitoring", "refs": ["SM-2", "IP-6"],
+          "stem": "Once autoclave B is back in service, one of the dentists will sterilize an implantable device in it for next week's surgery; asks how that load should be monitored and handled." }
+      ]
+    },
+    {
+      "id": "c-infect-0003",
+      "units": ["infect"],
+      "outline": "A practice's first in-office waterline tests come back far over 500 CFU/mL with a surgical extraction booked: reading the result against the standard, the irrigant and its delivery for the surgery, and what brings the water to standard (chemical treatment for biofilm, the manufacturer's protocol, retesting). The chief complaint must not say 'over the limit' or 'failed'. The box's morning flush and tap-water reservoir are realistic and serve as distractors (WL-2, WL-4); item 1's stem must not mention biofilm or treatment, and item 2's must not mention flushing.",
+      "box": {
+        "patient": "Male, 48 years old, general dentist and practice owner",
+        "cc": "\"Our first waterline test results came back, and I'm not sure what they mean for this week.\" (yesterday)",
+        "hx": [
+          "Solo general practice, 5 operatories; dental units 9 years old, fitted with anti-retraction valves",
+          "Independent reservoir bottles on each unit, filled each morning with municipal tap water",
+          "Each line flushed for 2 minutes at the start of the day; lines flushed 20-30 seconds between patients; no chemical waterline treatment in use",
+          "Thursday: surgical extraction of tooth 17 with a flap and bone removal"
+        ],
+        "findings": [
+          "In-office test kit, operatory 3 air/water syringe: 2,400 CFU/mL heterotrophic bacteria",
+          "In-office test kit, operatory 3 high-speed handpiece line: 1,800 CFU/mL",
+          "Municipal tap water from the sterilization-room faucet: under 10 CFU/mL",
+          "No boil-water advisory in effect"
+        ]
+      },
+      "items": [
+        { "phase": "dx", "concept": "waterline-500-standard", "refs": ["WL-1"],
+          "stem": "Asks how operatory 3's results compare with CDC's standard for water used in nonsurgical treatment." },
+        { "phase": "plan", "concept": "surgical-irrigant-delivery", "refs": ["WL-6", "WL-7"],
+          "stem": "Asks the coolant/irrigant, and how it is delivered, for Thursday's extraction of tooth 17." },
+        { "phase": "tx", "concept": "biofilm-remediation", "refs": ["WL-2", "WL-4", "WL-3"],
+          "stem": "Asks which change will bring the operatories' treatment water to the standard." }
+      ]
+    }
+  ]
+}

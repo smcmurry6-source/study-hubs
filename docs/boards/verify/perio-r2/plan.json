@@ -1,0 +1,75 @@
+{
+  "kind": "unit",
+  "unit": "perio",
+  "itemsFile": "/tmp/claude-0/s/750829045302/scratchpad/perio-combined.js",
+  "highRisk": [
+    "b-perio-0112",
+    "b-perio-0126",
+    "b-perio-0160"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B03",
+      "pass": 1,
+      "batch": "batch-B03.md",
+      "key": "key-B03.json",
+      "prompt": "prompt-B03.md",
+      "verdicts": "verdicts-B03.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B04",
+      "pass": 1,
+      "batch": "batch-B04.md",
+      "key": "key-B04.json",
+      "prompt": "prompt-B04.md",
+      "verdicts": "verdicts-B04.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B05",
+      "pass": 1,
+      "batch": "batch-B05.md",
+      "key": "key-B05.json",
+      "prompt": "prompt-B05.md",
+      "verdicts": "verdicts-B05.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B06",
+      "pass": 1,
+      "batch": "batch-B06.md",
+      "key": "key-B06.json",
+      "prompt": "prompt-B06.md",
+      "verdicts": "verdicts-B06.json",
+      "items": 1,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-08"
+}

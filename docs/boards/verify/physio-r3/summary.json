@@ -1,0 +1,202 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "physio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-physio-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A is the unique FAD precursor among the options. Milk and eggs also supply riboflavin, so this patient’s diet and nonspecific commissural fissures offer little support for an actual B2 deficiency.",
+          "suggestion": "Keep the conditional stem. Add that the FAD clue identifies B2 and that the fissures alone do not diagnose a deficiency."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for C leaves the comparison implicit. A fall in glucagon provides less stimulation than the expected glucagon rise, but a fall in insulin also relieves inhibition of hepatic glucose output. A fall in both does not establish the net change from baseline.",
+          "suggestion": "Replace the last sentence with “In C, the fall in glucagon would remove the extra stimulus for hepatic glycogen breakdown normally provided by rising glucagon.”"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last sentence about D could be read as predicting a weaker net hepatic glycogenolytic stimulus than at baseline. Lower insulin also relieves inhibition of glycogenolysis. The relative changes in the two hormones are unspecified.",
+          "suggestion": "Compare D directly with B. With insulin falling in both choices, D lacks the expected rise in glucagon that stimulates hepatic glycogen breakdown."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A assumes that every child with aa develops the disease. The phrase “only genotype aa causes disease” specifies which genotype can cause disease but leaves full penetrance implicit.",
+          "suggestion": "Use “Assume that all and only children with genotype aa develop the disease” or ask for the probability of genotype aa directly."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-physio-0111",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B assumes the tested bone formed under suppression and contains fewer matrix fibers at the time of comparison. The stem introduces two already formed, mineral-matched samples before describing suppression. Inhibiting new synthesis in existing bone need not deplete its deposited fibers or change its brittleness.",
+          "suggestion": "Specify the timing explicitly. For example, ‘Researchers suppress organic matrix production in one culture during bone formation. They then compare bone formed during this period with control bone of equal mineral content.’ Retain B."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C assumes suppression during bone formation. The order of the sentences could suggest that the samples had already formed before suppression, which would leave previously deposited fibers in place.",
+          "suggestion": "State that researchers suppress organic matrix production during formation of the experimental bone and then compare samples matched for mineral content."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

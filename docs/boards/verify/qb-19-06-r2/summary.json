@@ -1,0 +1,178 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0245",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option C says only 'Opening the tooth'. A careful student can reject it because sound teeth can't ethically be opened, and in a real study false alarms can only be counted among teeth that are opened. The explanation covers this in half a sentence, but option C and its why line don't. C is still clearly better than D, which measures agreement only.",
+          "suggestion": "Change C to 'Opening teeth that already need it; count misses and false alarms' (check it doesn't become the longest option), or add to C's why line that only teeth already due for treatment are opened."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0250",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Two options (A and D) begin 'The second molar looks sound', while the stem says 'Look at both teeth' and stresses that the second molar never hurt. A test-wise student leans to B or C without the image. The image is still needed to choose between a small cavity and deep damage.",
+          "suggestion": "Optional: drop 'It has never hurt' or reword D so it does not repeat A's opening."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The advice to 'test the second molar and work out whether it can be saved' is sound, but RXD-45 does not state it.",
+          "suggestion": "Leave as is, or note in the fact's conditions that the pulp test is an inference."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0242",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The shift is worked out correctly (tube to the patient's left, object from 8 to 7 = patient's right, so facial), and the facts support that. Neither fact says that a facially placed extra tooth is reached from the facial side.",
+          "suggestion": "Optional: add the surgical-approach step as a stated inference in the fact's conditions."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0247",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A broken crown, a cut lip and a lip radiograph suggest a tooth fragment before the image is opened, so C and D are weak without it. The image is still needed to separate A (several chips) from B (one large piece), and it does so clearly.",
+          "suggestion": "Optional: leave out 'about a third of its crown', which hints at one large piece."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The last sentence of the explanation (when to take a chest image) has no support in RXD-42.",
+          "suggestion": "Cite a fact for it or cut the sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0246",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B's why line says the tract 'starts lower down'. On an upper tooth, 'lower' can be read as nearer the root tip or nearer the crown.",
+          "suggestion": "Say 'so this tract starts nearer the crown'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation is long (about nine sentences) and carries several side points (pocket, side canal, resorption, crack) after the main one.",
+          "suggestion": "Trim to the point's position, what it means, why the root tip is not the source, and one line on looking directly before sealing."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0249",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key names only the loss around one root tip, but the furcation is also open and the outer side of the right root has lost about half its bone. The question asks how far the loss goes, so D reads as the farthest extent, which is right. A student may briefly see B and C as partly true; their why lines handle this.",
+          "suggestion": "Optional: ask 'What is the farthest the bone loss reaches, and what should the dentist do next?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0243",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the PDF shows the site 'at true size', but option C says only 'with rulers'. Rulers give a scale; they don't make the pages true size.",
+          "suggestion": "Change to 'because it covers the whole site and has a scale'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line says an STL file holds only the outer surface of the jaw. An STL can also hold a surface traced around the nerve canal if someone modeled it. The option says 'model of the jaw', so B is still wrong.",
+          "suggestion": "Say 'This STL file holds only the surface of the jaw, so the nerve canal doesn't show and no slice can be cut'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Neither RXI-28 quote ties the word DICOM to the full scanned volume. One describes the reconstruction and the other describes exchangeable files.",
+          "suggestion": "Add a quote that says DICOM files carry the volume data."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

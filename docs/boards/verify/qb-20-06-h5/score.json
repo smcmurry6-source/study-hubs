@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-opath-0308",
+  "key": "C",
+  "sure": [
+   48,
+   38
+  ],
+  "picked": [
+   "C",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "No fevers or weight loss argues against neutropenia and Langerhans disease, and loose teeth with inflamed deep pockets plus a skin finding is the classic Papillon-Lefevre pairing, though the leg bruises (played down by soccer) keep periodontal Ehlers-Danlos close.",
+   "Bruises on the legs with early severe periodontitis point to periodontal Ehlers-Danlos (shin discoloration), though a skin photograph with loose teeth in a child also fits Papillon-Lefevre; no fevers argues against cyclic neutropenia."
+  ]
+ },
+ {
+  "id": "b-opath-0313",
+  "key": "D",
+  "sure": [
+   40,
+   50
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "The inhaler, metformin and smoking each point to a different choice, but a smoker whose wife noticed his tongue, with the rest of the mouth normal, sounds most like hairy tongue, which is managed by brushing.",
+   "The inhaler, metformin and smoking each look planted to tempt nystatin, B12 or biopsy, while an unnoticed, symptom-free tongue change in a smoker with the rest of the mouth normal fits hairy tongue, treated by brushing."
+  ]
+ }
+]

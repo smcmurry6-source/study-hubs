@@ -1,0 +1,60 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The NNT of 20 comes from a difference that is not statistically significant, and the explanation does not say so.",
+    "suggestion": "Add that the estimate is very uncertain because the interval includes no effect."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Than the toothpaste by itself' in the stem is repeated in C, so the item only tests that C means comparison.",
+    "suggestion": "Phrase the option differently, e.g. 'Brushing alone'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Each correct element (trial, expertise, needs and wishes) appears in three of the four options and each distractor swaps in one odd element, so C can be picked by counting, without knowing the definition.",
+    "suggestion": "Write distractors that over-weight one source, e.g. 'Follow the trial, since a randomized trial outranks clinical judgment', 'Rely on the dentist's experience, since one trial is inconclusive', 'Follow her wish to switch, since her preference decides'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "A uses British 'insurance cover'.",
+    "suggestion": "Use 'insurance coverage'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C treats the single manufacturer-funded trial as the evidence, while the ADA definition speaks of systematic assessments of the evidence.",
+    "suggestion": "Word C as 'the best available evidence'."
+   }
+  ]
+ }
+]

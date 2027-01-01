@@ -1,0 +1,134 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation ends \"The other callers' signs still deserve a visit soon.\" The stem has one caller giving four answers, not several callers. The sentence also contradicts the why lines and the fact record: A, C and D are each called expected or normal healing in the first days, and then the student is told they need a visit soon.",
+    "suggestion": "Replace the last sentence with one that fits a single caller and the whys, for example: \"Her other answers describe normal healing; tell her to call back if the swelling grows, the fluid turns to thick pus, or she gets a fever.\""
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is a day-4 swollen, tooth-marked tongue. STM-22 itself says severe swelling of the tongue can block the airway, but the why line only says swelling is expected and never says when it would become urgent.",
+    "suggestion": "Add a short limit to why A: \"It would be urgent if it kept growing or made swallowing or breathing hard.\""
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why B says the tongue \"can close the airway within hours.\" None of the cited records gives a time course.",
+    "suggestion": "Say \"can close the airway quickly\" or drop the time."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and why C rest on a set recheck visit, and that is what separates C from B. Option C says only \"biopsy it if it is still there in two weeks\", so the visit is implied, not stated.",
+    "suggestion": "Reword C: \"Smooth the cusp; recheck in two weeks and biopsy it if it is still there\", and lengthen a distractor so C is not the longest."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation calls the cusp sharp, but the box says only \"broken cusp\".",
+    "suggestion": "Write \"level with the sharp, broken cusp of tooth 19\" in Findings."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why A (and the image's screen-reader text) says the patch has \"a rough surface.\" The photograph does not show that. At full size and enlarged, the red area is flat, even in color and smooth-looking with one small highlight; only its outline is irregular. At 300 px no surface texture can be seen. The why line rules out A partly on a finding that students can't see, and teaches a feature this lesion does not show.",
+    "suggestion": "Why A: \"...not a flat, bright red patch with a sharp, irregular edge.\" Remove \"with a rough surface\" from the screen-reader text too."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Key C says \"an early cancer\". OPM-21 says severe dysplasia, carcinoma in situ or invasive carcinoma, and OPM-11 has 42.8% already squamous cell carcinoma; nothing cited says these are early.",
+    "suggestion": "Change C to \"Severe cell changes or cancer\"."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why D and the explanation say most white patches show extra keratin with a small chance of early changes. No cited record states this (the records cover erythroplakia only).",
+    "suggestion": "Cite the leukoplakia histology record beside OPM-21."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The deep, uniform red could be read as fresh blood or a small bleed under the mucosa, and the box does not say how the area behaves when wiped or pressed. The two weeks of nystatin shows it has lasted, which mostly settles it.",
+    "suggestion": "Add \"does not wipe off or bleed\" to Findings only if the source supports it; otherwise state that the patch was still there at a second visit."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The arithmetic is right (1.8 / 101.6 = 1.8%). The 2 in 1,000 is for all of the office's patients, while the patient asked about has no symptoms and a normal exam, so the true chance would be lower still. The closest option is still 2%.",
+    "suggestion": "Either drop \"with no symptoms and a normal exam\" or say \"About 2 in every 1,000 patients like this one have oral cancer.\""
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Numeric options are out of order (90, 2, 10, 50).",
+    "suggestion": "List them in ascending order if the item's choices are not shuffled."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says to call the rheumatologist now or send her to the emergency department, but never says to tell the patient not to take another tablet until she has spoken with the prescriber. She has a daily dose waiting in the pill box.",
+    "suggestion": "Add: \"Tell her and her son not to give another methotrexate tablet until the rheumatologist answers.\""
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "\"It does not undo an overdose\" (folic acid) is correct, but ULV-27 marks it as not quoted.",
+    "suggestion": "Add a quoted source for leucovorin, not folic acid, as the overdose treatment, or leave it marked as standard teaching."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "Key B makes a hospital visit the required step, and D is set against it with \"extraction here\". The cited record STM-21 says the opposite about place: \"Some extractions have been done under local anesthesia with pressure alone: don't key a hospital as the only safe place.\" The explanation and why B never say why a hospital is needed; they argue only for planning with his physicians and having bleeding control ready.",
+    "suggestion": "Reword B to what the source supports: \"A plan with his physicians, with control of heavy bleeding ready first\". In D, drop \"here\": \"A platelet count and clotting tests, then a routine extraction if they are normal\". Keep a hospital setting in the explanation as a common choice, not the only one."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C names phenytoin but does not say that the boy's own drug, levetiracetam, is not one of the drugs linked to gum enlargement (GE-1), which is the direct reason a change would not help.",
+    "suggestion": "Add: \"Levetiracetam is not known for this.\""
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "He has pain and an abscess now, and the item does not say what covers the infection while the visit is arranged.",
+    "suggestion": "Add a line to the explanation: treat pain and any spreading infection while the visit is arranged promptly."
+   }
+  ]
+ }
+]

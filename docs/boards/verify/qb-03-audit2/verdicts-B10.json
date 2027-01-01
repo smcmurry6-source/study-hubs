@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The case makes the judgment for the student and choice B repeats it. The findings say the image was 'exposed to assess tooth 17' and then report the measured result (root tips about 4 mm above the canal), so B, 'use it to assess tooth 17 and the canal', is almost the case's own words. Each flaw is also played down ('faint', 'one upper corner'), and B is the only choice that adds no exposure, so it can be picked on common sense without knowing when an imperfect panoramic image is acceptable.",
+        "suggestion": "Break the echo and let the student judge the flaws. Findings: 'Panoramic radiograph just exposed'; 'Blurred, enlarged earring image over the right maxilla' (no 'faint' and no 'ghost'); 'Digital noise in the upper left corner'. Choice B: 'Keep it, and take no further images at this visit'. Name the ghost in the explanation."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A says the panoramic image already shows 'the crown, the apices and the canal borders', but the findings report only the root tips and the upper border of the canal.",
+        "suggestion": "Say 'the root tips and the upper border of the canal', or add a finding that all of tooth 17 and the canal are visible."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "'Removing jewelry belongs in preparation next time' is standard teaching, but no cited fact states it (RXS-10 covers positioning only). RXS-9 (exposure creep) is cited and never used in the text students read.",
+        "suggestion": "Cite a fact on removing jewelry before a panoramic exposure, and drop RXS-9."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only choice about a specific cutoff; A, B and C are all general statements about the whole test, and B says 'overall'. A and C are close to a matched pair (below 1.0, above 0.5) that falls together. A student still needs to know what the AUC summarizes, but the odd one out helps.",
+        "suggestion": "Replace C with a true statement that also mentions cutoffs, such as 'Both assays have at least one cutoff that does better than chance', and drop 'overall' from B."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B treats equal AUC values as proof of equal discrimination. The cited fact's own condition says comparing AUCs needs a statistical test, so a careful student could object that equal sample estimates do not prove it. D is still clearly the best answer.",
+        "suggestion": "Word B as a statement about the measure: 'Both assays score the same on a global measure of discrimination'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B can be picked on tone alone. It is the only hedged choice ('may be a false positive') and the only middle course, set between restoring now (A) and clearing teeth outright (C and D). The finding calls the shadow 'faint', which already argues against a filling, and D's reason ('since caries is uncommon here') is weak on its face. A student who knows nothing about false positives at low prevalence would still choose B.",
+        "suggestion": "State B as flatly as the others and carry the tested idea in its reason: 'Tooth 3 can be watched for now, since low prevalence makes false positives more likely'. Drop 'faint' from the finding ('mesial enamel shadow, tooth 3'), and give D a more tempting reason, such as 'since no shadow is seen at that contact'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and the why line for A say an early lesion 'can be managed without a filling' but never say how, so 'watch' can read as doing nothing. The cited NRT-4 lists 5% sodium fluoride varnish first for noncavitated approximal lesions.",
+        "suggestion": "Add a short clause: 'for example, with 5% sodium fluoride varnish every 3 to 6 months'."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The chief complaint 'Just here for a checkup.' is followed by '(2 years)', which reads as if the checkup has lasted 2 years. The why line for C also says 'cheek and tongue surfaces' where the case says buccal and lingual.",
+        "suggestion": "Remove the duration and put 'Last dental visit 2 years ago' in the history. Use 'buccal and lingual surfaces' in the why line for C."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B is weak: taking another millimeter off the occlusal surface shortens the walls and plainly works against retention, so few students will consider it.",
+        "suggestion": "Replace B with a real preparation step that does not add retention, such as 'Round the line angles where the axial and occlusal walls meet'. Avoid grooves or boxes as the new choice: TPR-6 lists them for tapers over 20 degrees, so they would compete with the key."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for D says longer walls would add 'a little' retention. The cited facts give minimum heights only and do not support a size for that gain.",
+        "suggestion": "Say 'Longer walls can add retention, but at 5.0 mm they already pass the 4 mm minimum for molars.'"
+      }
+    ]
+  }
+]

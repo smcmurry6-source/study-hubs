@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       reuse: ${{ steps.reuse.outputs.reuse }}
+      game: ${{ steps.game.outputs.full }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -42,6 +43,11 @@ jobs:
           PR_HEAD_REF: ${{ github.head_ref }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node tools/ci/reuse.js check.yml smoke
+      - name: Questions only? Then Crown Harbor isn't played all the way through
+        id: game
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node tools/ci/game-scope.js
 
   fast:
     runs-on: ubuntu-latest
@@ -53,8 +59,21 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
+      - name: Boards hub content is built from src/boards (rebuild with node tools/build-boards.js)
+        run: node tools/build-boards.js --check
       - name: Syntax and merge markers
         run: node tools/ci/syntax.js
+      - name: Deep Pocket's rules, its questions as the bank grows and changes, and its save
+        run: node --test --test-concurrency=1 tools/ci/game-data.test.js tools/ci/game-rules.test.js tools/ci/game-bank.test.js tools/ci/game-save.test.js tools/ci/game-people.test.js tools/ci/game-friends.test.js tools/ci/game-story.test.js tools/ci/game-goals.test.js tools/ci/game-last.test.js tools/ci/game-sound.test.js      # one at a time: the rules use every core, the bank times how fast a question is picked
+      - name: Boards plan logic
+        if: ${{ !cancelled() }}
+        run: node tools/ci/boards-plan.test.js
+      - name: Boards practice exams drawn eight in a row from recorded seeds (counts, whole cases, the three parts, nothing back too soon)
+        if: ${{ !cancelled() }}
+        run: node tools/boards/exam-forms.mjs --seeds 5 --papers 8
+      - name: Boards tools (the checker's batches and verdicts, the item review sheets, the task helper, the image record, the bank's counts and its size as it grows, the topic map, the image inventory; no model is called)
+        if: ${{ !cancelled() }}
+        run: node tools/ci/boards-checker-test.js && node tools/ci/item-sheet-fixture.js && node --test tools/boards/task.test.mjs tools/boards/bank-report.test.mjs tools/boards/bank-size.test.mjs tools/boards/topic-map.test.mjs tools/boards/image-inventory.test.mjs tools/boards/hidden.test.mjs tools/boards/review-trail.test.mjs && node tools/ci/boards-images.test.js
       - name: Public-repo check (no secrets, course material or data files)
         if: ${{ !cancelled() }}
         run: node tools/release/secrets.js
@@ -75,6 +94,12 @@ jobs:
       - name: XP and the game layer on fixtures (migration_v54 waiting for its release; a replayed call, a double tap, a linked device)
         if: ${{ !cancelled() }}
         run: node tools/release/xp.js
+      - name: Deep Pocket's server on a throwaway copy (the save, the weekly challenge, the class boss, visits and gifts)
+        if: ${{ !cancelled() }}
+        run: node tools/release/game.js
+      - name: The database backup on a throwaway copy (saved by the Google script, restored, every table compared)
+        if: ${{ !cancelled() }}
+        run: node tools/release/backup.js
       - name: The analytics database on fixtures (study-hubs-2's schema; the class database's move to it, migration_v108)
         if: ${{ !cancelled() }}
         run: node tools/release/analytics.js
@@ -105,9 +130,9 @@ jobs:
       - name: Learn's typed answer (the forgiving match marks a right answer right, never a wrong one, on every live hub's typed questions)
         if: ${{ !cancelled() }}
         run: node tools/ci/typed.js
-      - name: Generated files are current (site art, Review of Systems' figures, each hub's question index and High yield from its content, Ask Timmy's site help from the About page, the bundles from the widget files, the cram video's study guide from its chapters)
+      - name: Generated files are current (site art, each hub's question index and High yield from its content, Ask Timmy's site help from the About page, the bundles from the widget files)
         if: ${{ !cancelled() }}
-        run: node tools/figures/site/build.mjs --check && node tools/figures/review-of-systems/build.mjs --check && node tools/hub-next/build.mjs --check && node tools/timmy/build.mjs --check && node tools/bundle/build.mjs --check && node tools/cram-video/sheet.mjs --check
+        run: node tools/figures/site/build.mjs --check && node tools/hub-next/build.mjs --check && node tools/timmy/build.mjs --check && node tools/bundle/build.mjs --check
 
   smoke:
     needs: scope
@@ -119,7 +144,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [desktop, phone]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars
+        part: [desktop, phone, game, game 2, game 3, game 4, game 5, game 6, game 7, game 8, game 9, game 10, game 11]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars; Deep Pocket is played in eleven jobs of its own, an eleventh in each (four ran past the time limit on slow runners, 2026-12-31, and one of seven did on a runner five times slower, 2027-01-01; an odd number, so each has all four sizes in it)
     steps:
       - uses: actions/checkout@v7
         with:
@@ -130,18 +155,31 @@ jobs:
       - name: Install headless Chromium
         # The system packages come from Ubuntu's mirror. When the runner can't reach it (2026-11-11: three runs in a row
         # couldn't resolve azure.archive.ubuntu.com, and every package that failed was an optional font), install the
-        # browser alone: the runner image already has the libraries Chromium needs.
+        # browser alone: the runner image already has the libraries Chromium needs. The same after three minutes (it takes
+        # about 20 seconds): on 2026-12-31 the mirror sent 32 KB a second, and two jobs spent 12 of their 20 minutes here.
         run: |
           npm i --no-save playwright@1.63.0
-          npx playwright install --with-deps chromium || {
-            echo "::warning::Ubuntu's package mirror was unreachable: Chromium installed without its system packages (the runner image has the ones it needs)"
-            npx playwright install chromium
-          }
+          sudo env "PATH=$PATH" timeout -k 10 180 npx playwright install-deps chromium ||
+            echo "::warning::Ubuntu's package mirror was unreachable or too slow: Chromium installed without its system packages (the runner image has the ones it needs)"
+          npx playwright install chromium
       - name: Click through the hubs this PR changes (every hub on main or when a shared file changes) and lint their question banks
+        if: ${{ !startsWith(matrix.part, 'game') }}
         env:
           SMOKE_CHANGED_FROM: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
           SMOKE_PART: ${{ matrix.part }}
         run: node tools/ci/smoke.js
+      - name: Deep Pocket, played by a script in the hub on a laptop and two phones
+        if: ${{ !cancelled() && startsWith(matrix.part, 'game') }}
+        env:
+          FULL: ${{ needs.scope.outputs.game }}
+          PART: ${{ matrix.part }}
+        run: |
+          if [ "$FULL" != no ]; then node tools/ci/game-play.js --part ${{ matrix.part == 'game' && 1 || matrix.part == 'game 2' && 2 || matrix.part == 'game 3' && 3 || matrix.part == 'game 4' && 4 || matrix.part == 'game 5' && 5 || matrix.part == 'game 6' && 6 || matrix.part == 'game 7' && 7 || matrix.part == 'game 8' && 8 || matrix.part == 'game 9' && 9 || matrix.part == 'game 10' && 10 || 11 }}/11
+          elif [ "$PART" = game ]; then node tools/ci/game-play.js --only longest
+          else echo "Only questions changed: the long-question fit check runs in the first game job."; fi
+      - name: Deep Pocket's music, listened to through a scripted night (every change on a bar, none over a question)
+        if: ${{ !cancelled() && matrix.part == 'game' && needs.scope.outputs.game != 'no' }}
+        run: node tools/ci/game-music.js
       - name: Preview safety (no production requests, noindex, fixtures)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/preview.js
@@ -157,6 +195,12 @@ jobs:
       - name: Timed standalone and whole-case exam blocks on desktop and phone
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/mock-blocks.js
+      - name: The full-length exam on the boards bank (the 500-question paper, then a short one start to results)
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/mock-exam.js
+      - name: The boards hub on its whole bank with a heavily practiced account (study, review, a timed exam, Crown Harbor, a changed bank, the service worker)
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/boards-paths.js
 
   # The one result to read: passes when the fast checks passed and both smoke halves passed (or kept an earlier green
   # result because only notes changed).

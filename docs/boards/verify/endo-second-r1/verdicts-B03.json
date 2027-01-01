@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The key can be assembled by test strategy: three options say 'with cuspal coverage' and two say 'pulp-chamber bonded core, no post', so A is the overlap. B and C build their own errors into the wording ('to reinforce root', 'past two-thirds of root'), and D is ruled out by the chief complaint asking for a crown.", "suggestion": "Make the options parallel without embedded justifications (e.g. 'Fiber post, composite core, crown'; 'Cast post and core, crown'; 'Chamber-retained composite core, onlay or crown'; 'Composite restoration without cuspal coverage') and reword the chief complaint so it does not ask for a crown."},
+      {"check": "style", "severity": "low", "detail": "The chief complaint's parenthetical is '(restoration)', not a duration or visit type.", "suggestion": "Use '(today)' or '(2 weeks)'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "All three distractors carry a 'since ...' justification (A, C, D) and only the key does not. The key is also the generic 'assess and discuss' option, so it can be picked on form alone.", "suggestion": "Give all four parallel plain actions, e.g. A 'Discharge from routine follow-up', B 'Investigate the cause and review treatment options', C 'Schedule extraction of tooth 18', D 'Repeat the radiograph in 1 year'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "D is logically impossible (strict success is a subset of loose success), and A ('under half') and B (survival below strict success) are implausible, so C is the only believable statement without knowing the Ng et al. figures. A also compares nothing, although the stem asks for a comparison.", "suggestion": "Use plausible comparisons, e.g. A 'Retreatment success is about half that of primary treatment', B 'Retreatment matches loose primary success of about 85%', D 'Primary and retreatment success are both above 95% by strict criteria'."},
+      {"check": "ambiguity", "severity": "low", "detail": "Both of her teeth have periapical lesions, which lower success; the pooled 77% and 75% figures are not her own odds, and the explanation does not say so.", "suggestion": "Add one sentence that a preoperative lesion lowers the expected success below or at the lower end of pooled figures."},
+      {"check": "giveaway", "severity": "low", "detail": "Closely duplicates the B02 item on Ng et al. (survival versus strict success), whose key answers option B here.", "suggestion": "Drop the survival option here or keep the two items apart."}
+    ]
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C is the only option about a health test and stands apart from three routine office lines.", "suggestion": "Make one distractor also sound sensitive, e.g. a truthful line about staff vaccination or sterilizer monitoring."},
+    {"check": "rationale", "severity": "low", "detail": "Why A restates the general standard without saying why the line is not misleading.", "suggestion": "Say it is accurate and needs no added context."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "B ('may be liable as employer if present when the injury occurred') is literally true as written, since presence does not remove employer liability; it is false only if 'if' is read as 'only if'.", "suggestion": "B: 'Employer liability requires that the owner was present at the injury'."},
+    {"check": "style", "severity": "low", "detail": "'Using FDI supervision terms' is odd for a U.S. exam, and the medical history and probing depths play no part.", "suggestion": "State that under general supervision the dentist authorizes care but need not be present, and trim the box."}
+  ]}
+]

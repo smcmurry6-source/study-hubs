@@ -1,0 +1,12 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Why C says 'Probing would show a change first' as a certainty. No cited fact supports it, and probing and radiographic change do not always appear in a fixed order.", "suggestion": "Reword: 'This adds radiation without a finding to look into. Probing at his regular visits is how to watch for change.'"},
+    {"check": "rationale", "severity": "low", "detail": "Why B says 'no gene test for gum disease predicts well enough yet'. DVC-32 excludes single-gene diseases (some of which include severe periodontitis), so the statement is slightly too broad.", "suggestion": "Say 'no gene test for common gum disease predicts well enough yet'."},
+    {"check": "giveaway", "severity": "low", "detail": "Option A is the only distractor whose reason ('because he can't change his genes') is weak on its face, so it can be dismissed without knowing the limits of the test.", "suggestion": "Use a more tempting reason, such as 'Cleanings every three months, because his inherited risk is high'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The explanation and why D rest on keratocysts growing 'without pain'. This is clinically sound, but none of the printed facts says so; OCY-7 supports only lengthwise growth with little buccolingual expansion.", "suggestion": "Tie why D to the cited fact: 'These cysts spread along the inside of the jaw with little swelling, so symptoms come late', or cite a record that states they are often symptom-free."},
+    {"check": "rationale", "severity": "low", "detail": "'Radiation can also help skin cancers to start' does not say that harm from low-dose dental films is unproven, a condition recorded in DVC-31. A student could overestimate the risk of a panoramic image.", "suggestion": "Add a short qualifier: 'Harm from low-dose dental images is unproven, but unneeded ones are avoided.'"},
+    {"check": "giveaway", "severity": "low", "detail": "The options converge on the key: three of four are panoramic and two of four are 'every year', and only B has both. It is also the middle choice between too much and too little.", "suggestion": "Optional: change A to 'A cone-beam CT every two years' so that 'every year' is not repeated."}
+  ]}
+]

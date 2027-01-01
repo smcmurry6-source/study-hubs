@@ -1,0 +1,116 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation never says that cross-sectional imaging is recommended for implant planning, so it reads as if planning from a panoramic film with a 4 mm margin is enough.",
+        "suggestion": "Add 'CBCT is preferred; refer for it when possible'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'No anterior loop' is stated in both the box and the stem, and D's why line ('without support') is unclear.",
+        "suggestion": "Drop the repeat; end D's why line at 'gives up usable anterior bone'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and D are mirror images and A names a palatal design, so the choice narrows quickly.",
+        "suggestion": "Replace A with a lingual envelope option that differs in another way, such as a split-thickness flap."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "'Based on Khandelwal 2017' asks students to know a particular paper; the size and timing rule is general teaching.",
+        "suggestion": "Ask 'How should this opening be managed?'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'Ventral face' and 'dorsal face' of an elevator are one technical note's terms. Students learn the concave (working) and convex surfaces, so the four options are hard to parse.",
+        "suggestion": "Write 'concave face on the root, convex face against the socket wall' and the matching variants."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Surrounding bone septum absent' does not say which septum or which root of tooth 30 remains.",
+        "suggestion": "Write 'Retained distal root of tooth 30; interradicular septum lost'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is direct recall of one muscle attachment.",
+        "suggestion": "Tag cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A periapical radiograph is often the first chairside film for a lost root; it loses here only because plain imaging was already inconclusive and CBCT is the most advanced option.",
+        "suggestion": "Say in the findings that a periapical film was also inconclusive."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "'According to Avila-Ortiz' is a false attribution. Avila-Ortiz 2014 pools differences between grafted and ungrafted sockets; 'up to about half, more on the facial side' comes from the narrative review in EXO-12.",
+        "suggestion": "Delete the attribution: 'if it were left ungrafted, which change in ridge width could follow?'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Up to about a tenth' is implausible and facial-greater resorption is widely known.",
+        "suggestion": "Use 'about a quarter' as the smaller amount."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The findings spell out the answer ('releasing cut at the mesiobuccal line angle', 'bone removed mesially past that line angle'), and nothing in the box supports any other option, so it is reading comprehension.",
+        "suggestion": "Describe it indirectly, for example by a diagram or 'suture line lies over the unfilled buccal defect' replaced with the bone-removal extent in mm, and add details that make B plausible."
+      }
+    ]
+  }
+]

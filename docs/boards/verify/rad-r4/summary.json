@@ -1,0 +1,169 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0112",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The patient is 59. OSC-4 addresses the developing dentition in pediatric dentistry. D describes a valid technique in adults, but this case presents the pediatric recommendation as the basis for this adult’s imaging plan.",
+          "suggestion": "Move the AAPD question to a pediatric case or retain this patient and ask about the parallax technique using an adult-applicable radiology reference."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D and the memory cue describe two periapicals without the essential change of projection. Two identical views give no parallax. The stem also leaves unclear whether the plans represent all views compared or new exposures in addition to the panoramic and supplemental images already available.",
+          "suggestion": "Ask which complete image pair to compare. Specify different tube angulations with common reference teeth visible and explain how relative movement localizes the supernumerary tooth. Count any suitable existing view toward the pair."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The case already includes a recent periapical image in R02 and the stem adds an unspecified supplemental image. If either is a usable first projection, B could describe the one additional view needed. C gives a count but omits the change in beam angulation that makes parallax possible. Two identical projections would fail.",
+          "suggestion": "Ask which complete set of images to compare, counting any suitable existing views. Specify two periapical views of the same region with a horizontal tube shift in C. A pair taken at the same angulation could serve as a distractor."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The shared patient is 59. OSC-4 describes management of developing dentition in pediatric dentistry. The geometry is applicable, but the cited guidance does not establish an adult imaging recommendation for this patient. RXQ-11 describes paralleling technique, which does not explain parallax.",
+          "suggestion": "Keep the adult case and ask about the localization technique using a dental radiography source that describes tube shift, or move the AAPD-specific question to a pediatric case."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D is the only heat sterilization option. RXS-11 specifies heat sterilization generally, while D names a particular method. Heat tolerance by itself does not establish compatibility with a given steam cycle.",
+          "suggestion": "Phrase D as “Clean it and heat sterilize it according to the manufacturer’s instructions,” or specify that the holder is approved for steam sterilization."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C specifies steam sterilization. RXS-11 establishes the need for heat sterilization, while the manufacturer's instructions determine compatibility with a specific cycle.",
+          "suggestion": "Use 'Clean it and heat-sterilize it according to the manufacturer’s instructions' in C, or specify a steam-compatible holder in the stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Naming Compton scattering and asking for its definition tests recall. The computer model adds no information that students must apply to select A.",
+          "suggestion": "Use cognitive level 1 if that level denotes recall, or ask students to infer the interaction from simulated observations."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0117",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The ACP excerpt supports evaluation of persistent neurosensory impairment in both A and D. The added reason to prefer A comes from the lower-exposure criterion in ADA record RXS-7. The stem attributes the comparison solely to the ACP review.",
+          "suggestion": "Ask which combination most clearly demonstrates both a postoperative complication and an unanswered imaging question. Retain the advice to assess D promptly."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B and C both describe persistent neurosensory impairment, an explicit ACP indication for postoperative CBCT. The ACP excerpts do not rank these cases. Apparent clearance on a projection in B can leave the same clinically urgent question unresolved as the inconclusive images in C. The explanation acknowledges this, but the stem attributes the ranking to the ACP.",
+          "suggestion": "Ask which postoperative finding warrants prompt assessment with CBCT despite apparent clearance on conventional images. Hold the imaging findings constant and offer persistent lower lip numbness after expected anesthetic recovery against three uncomplicated recovery findings. Retain the warning against delaying assessment."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

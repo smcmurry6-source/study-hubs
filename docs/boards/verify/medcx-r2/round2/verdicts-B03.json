@@ -1,0 +1,200 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and D both say 'Recheck in 15 minutes', and D is the only option that names the numeric threshold ('below 70 mg/dL'). B says 'still low' and C says 'still low'. A test-wise student can narrow it to A or D and then pick the more specific one.",
+        "suggestion": "Use the same threshold wording in the distractors, e.g., B 'Recheck in 5 minutes and repeat the dose if it is still below 70 mg/dL' and C 'Recheck in 30 minutes and give a double dose if it is still below 70 mg/dL', so that the timing and the dose decide the item, not the number."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation stops at 'repeat until above 70'. Current ADA Standards also call for a meal or snack once glucose is trending up, to prevent a recurrence, which is useful before she is dismissed.",
+        "suggestion": "Add one clause: 'once above 70 mg/dL, give a snack or meal before she leaves.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This item manages an in-office emergency and is tagged CC9. R03 and R05 (also in-office emergency management) are tagged CC8, and R06 (calling 911 for stroke) is tagged CC1.",
+        "suggestion": "Use one clinical-content code for the batch's in-office emergency-management items."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The key can be found without any knowledge specific to sickle cell disease. The stem's first sentence (the hematologist confirms he is stable) rules out A. B (one long visit) is the mirror image of D and is obviously stressful. D reads as generic good care (short, low stress, hydrated). Only C (prilocaine) tests SCD content, so a student who does not know the methemoglobinemia caution still picks D.",
+        "suggestion": "Replace A and B with plausible SCD-specific errors that are clearly wrong for a stable patient having a restoration, e.g., 'Antibiotic prophylaxis before the restoration' (not indicated for a restoration in a stable patient) and 'Defer care until his hemoglobin is above 10 g/dL' (chronic anemia is his baseline; a stable patient does not need a target hemoglobin for a restoration). Keep C."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "In the shared box, 'A local-anesthetic injection is planned for the restoration' sits under Current Findings, but it is a plan, not a finding.",
+        "suggestion": "Move it to the stem of R02 or R03 (e.g., 'Before the planned local-anesthetic injection...'), or put it under a plan line."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says he 'briefly loses consciousness' and then that 'He is unresponsive'. The two statements conflict in time, and 'briefly' is written with hindsight, hinting at R04's answer (syncope) before R04 is asked.",
+        "suggestion": "Write 'loses consciousness and has a few arm jerks. He is unresponsive and has been placed supine in the chair.'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Under current AHA BLS for healthcare providers, breathing and the pulse are checked together within 10 seconds, so C is wrong only inside the ADA P-C-A-B-D sequence that the stem names. Students may take away the idea that breathing is never checked until after the airway.",
+        "suggestion": "Add a sentence to the explanation: 'In AHA BLS, the breathing and pulse checks happen together; the ADA's office sequence lists circulation first.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Recalling the order of a mnemonic sequence is cognitive level 1, not level 2.",
+        "suggestion": "Retag as cognitive level 1, or make the item require applying the sequence (e.g., give a finding at the circulation step and ask what follows)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The shared box's pertinent negative 'No diabetes' removes A before the stem is read, and R03's 'briefly loses consciousness' already points to a faint. That leaves only the seizure as a real lure.",
+        "suggestion": "Drop 'briefly' from R03 (see R03). You could also replace A with local anesthetic systemic toxicity, a more plausible lure during an injection, with the why line: 'Toxicity brings agitation or seizures with slow recovery, not a prodrome and an awakening within 30 seconds.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "A trigger, pallor and nausea, and recovery within 30 seconds is the textbook syncope picture. Cognitive level 3 and difficulty 3 overstate it.",
+        "suggestion": "Retag as cognitive level 2, difficulty 2."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'If he then has a generalized convulsive seizure' chains a hypothetical seizure into the case timeline. It suggests that the R04 event was not a seizure, which gives R04 away if students can go back. It also makes R06's 'A few minutes later' unclear: after a generalized seizure, new one-sided weakness could be postictal (Todd) paresis, which the R06 rationale never addresses.",
+        "suggestion": "Take the hypothetical out of the timeline, e.g., 'Suppose that at a later visit he has a generalized convulsive seizure in the chair. Which action matches CDC seizure first aid?' Alternatively, move this item out of the case set as a standalone item."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The item is set in a dental chair but keys CDC bystander first aid. The in-chair approach is to stop treatment, remove instruments, lower the chair, keep him supine and protected from falls, then suction and use the recovery position. Turning a convulsing patient onto his side in a raised chair risks a fall. The stem names CDC, so the key holds, but the explanation should not leave the bystander steps standing in for the office protocol (the EM-11 conditions warn about this).",
+        "suggestion": "Add to the explanation: 'In the dental chair, first remove instruments and lower the chair; turn him to one side to keep the airway clear without letting him fall.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Only the key carries the softening word 'gently' (taken from CDC's wording), and A to C are well-known first-aid myths, so the key stands out as the only humane action.",
+        "suggestion": "Drop 'gently', or replace one myth with a plausible error, e.g., 'Give oral glucose gel between his cheek and gum'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'A few minutes later' follows R05's hypothetical seizure, so it is unclear whether the new deficits follow the faint or a seizure. If a seizure occurred, postictal (Todd) paresis is the classic mimic. The key (call 911) still holds, since the office cannot tell the two apart and a first adult seizure also needs EMS, but the explanation's 'The earlier faint does not explain new one-sided signs' ignores the seizure that the previous item just introduced.",
+        "suggestion": "Anchor the timeline: 'A few minutes after he wakes from the faint, with no further episode, he suddenly cannot lift his right arm...'. Add to the explanation that sickle cell disease raises stroke risk even in young adults, which ties the item to the case."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This item is tagged CC1, while the other in-office emergency-management items are tagged CC8 (R03, R05) or CC9 (R01). Recognizing classic stroke signs and calling 911 is closer to cognitive level 2 than level 3.",
+        "suggestion": "Harmonize the CC code with the other emergency items and retag as cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option that defers to the prescriber, and 'consult the physician' is a common test-wise default. B and D both begin 'Proceed,', and A and D both have the dental team changing the warfarin.",
+        "suggestion": "Consider replacing D with a more tempting lure, e.g., 'Proceed after giving oral vitamin K in the office' (why: the dental team does not reverse her anticoagulation; her prescriber manages a supratherapeutic INR)."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B, C and D all begin 'Treat now,', so A is the odd one out. A student who does not know the ADA thresholds can still pick it, and it is also the 'consult the physician' default.",
+        "suggestion": "Rewrite two distractors as plans that do not treat now, keeping D (the 160-180 pathway) as the main lure. For example: 'Defer care and have her recheck her pressure at home for a week' (why: a confirmed systolic above 180 with an acute infection needs her physician now, not a week of home readings) and 'Call 911 for a hypertensive emergency' (why: she has no chest pain or neurologic symptoms; the ADA reserves urgent evaluation for symptomatic patients)."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says 'delaying the daily dose until after the procedure', but apixaban is taken twice daily. The ADA's 'daily dose' wording is generic for the newer anticoagulants; for apixaban the practical step (e.g., SDCEP 2022) is to miss or delay the morning dose. As written, the explanation teaches a wrong dosing frequency for the very drug in the item.",
+        "suggestion": "Reword: 'For a higher-bleeding-risk procedure, and only with the physician, the options are skipping or delaying the morning dose of apixaban (a twice-daily drug), scheduling as late as possible after the last dose, or a 24- to 48-hour interruption.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only hedged option ('Delay or briefly interrupt') and the only one that echoes the stem's 'physician'. 'Briefly interrupt a dose' is also awkward, since a drug is interrupted, not a dose.",
+        "suggestion": "Write D as 'Skip or delay the morning dose, as planned with his physician', and give B a physician tie as well (e.g., 'Proceed with no change, since his physician has been informed') so the echo does not single out the key."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box says 'Two impacted molars' without tooth numbers.",
+        "suggestion": "Name them, e.g., 'Impacted teeth 17 and 32 require flap elevation and bone removal.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The chief complaint is a medical one, 'Short of breath on stairs.' (2 months), which is odd for a dental visit planned for scaling and root planing. It also conflicts with 'now back to his usual baseline': a 2-month new dyspnea in a 61-year-old with diabetes raises an unexplained, possibly cardiac, symptom and leaves unclear whether his disease is stable, which muddies a classification item.",
+        "suggestion": "Give a dental chief complaint (e.g., 'My gums bleed when I brush.' (3 months)) and state the limit as long-standing under History: 'For years he has had to stop after one flight of stairs; no dyspnea at rest.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and the why for D treat the ASA IV examples as a closed list ('a COPD admission is not among them'). The ASA lists examples 'not limited to' these, so the real reason he is not ASA IV is clinical.",
+        "suggestion": "Reword D's why: 'He is back to baseline, has no dyspnea at rest and needs no home oxygen, so his COPD is not a constant threat to life; the 3-month ASA IV examples are MI, stroke, TIA and stents.'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C (ASA III-E) is ruled out by the word 'planned' in the stem, so the item effectively has three options.",
+        "suggestion": "Acceptable as is. You could swap C for 'ASA I' or keep it, since the E modifier is worth testing."
+      }
+    ]
+  }
+]

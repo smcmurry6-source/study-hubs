@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0011",
+  "file": "img-rad-0011.webp",
+  "kind": "radiograph",
+  "label": "Maxillary occlusal radiograph",
+  "alt": "Occlusal radiograph of the upper front teeth and palate. A large, well-defined, rounded dark area with a thin border sits in the midline behind the two central incisors, whose roots spread apart.",
+  "shows": "Nasopalatine duct cyst between and behind the maxillary central incisors (FDI 11 and 21, Universal 8 and 9). Confirmed by histology; CT size 2.6 x 2.8 cm.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3834977/",
+  "figure": "Fig. 2: maxillary occlusal view, well-defined radiolucency in the anterior maxilla",
+  "title": "Nasopalatine Duct Cyst",
+  "author": "Dedhia P, Dedhia S, Dhokar A, et al.",
+  "date": "2013",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "Cropped to remove the film's rounded corners and small burnt-in letters; converted to WebP.",
+  "credit": "Dedhia P et al., CC BY 3.0",
+  "sha256": "b7b1b6503c315826fd908b75f8d1092a48826f0960387596865ce8ba018df206",
+  "width": 500,
+  "height": 365
+}

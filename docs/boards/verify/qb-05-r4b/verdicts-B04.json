@@ -1,0 +1,79 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Less retention' and 'more retention' have no stated comparator.",
+    "suggestion": "Write 'less retention than within the range' (and the matching form in B)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box says teeth 29 and 31 are caries-free and unrestored, so 'protects teeth 29 and 31 with crowns' in A and B is easy to discard, leaving only the survival half to decide.",
+    "suggestion": "Acceptable at difficulty 1; to strengthen, make the wrong half more plausible, such as 'the bridge needs little reduction of teeth 29 and 31'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The 13 - 2 calculation assumes the implant platform sits level with the crest, which is not stated; placing it below the crest would shorten the longest safe length.",
+    "suggestion": "Add 'placed with its platform level with the crest' to the stem."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The box gives HbA1c 6.6%, but the explanation never says that the pooled figures are not specific to well-controlled diabetes like his, which is the clinically useful point.",
+    "suggestion": "Add a sentence that these pooled results do not isolate well-controlled patients, with a supporting fact if control is discussed further."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Odds about 2.4 times higher' misstates OR 2.402, which is about 2.4 times the odds (140% higher).",
+    "suggestion": "Write 'about 2.4 times the odds'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "This risk-factor item follows the items in which he has already chosen the implant and its length has been worked out.",
+    "suggestion": "Move it before R03 so the set runs from risk assessment to imaging to surgery."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Screw retention also depends on implant angulation that allows a favorable access hole; the stem does not say it does.",
+    "suggestion": "Add 'The implant's angulation allows a central occlusal access hole' or similar."
+   }
+  ]
+ }
+]

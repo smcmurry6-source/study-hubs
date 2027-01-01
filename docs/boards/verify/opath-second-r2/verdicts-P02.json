@@ -1,0 +1,33 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Phase is '-' on a diagnostic imaging item; R03, R04, R10 and R11 are also untagged.", "suggestion": "Set phase dx (and fill the others)."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A ('recurs no more often') and C ('recurs as often as after resection') say the same thing, so both can be struck out, and D's early end to follow-up is easy to reject; B stands out.", "suggestion": "Replace C with a different claim, e.g. 'It recurs less often, because more healthy bone is kept to heal the defect'."},
+    {"check": "ambiguity", "severity": "low", "detail": "'It recurs' has no clear subject after a stem about two procedures.", "suggestion": "Begin the options with 'The tumor recurs ... after the smaller surgery'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'In Pimenta-Barros's data' asks students to think about an author they will not know.", "suggestion": "Stem: 'at which of these sites would it carry the highest risk of malignant transformation?'"}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The photograph was not supplied for review, so its match with 'creamy, curd-like patches on a reddened palate' is unchecked; the text findings alone decide the key.", "suggestion": "Confirm the image against the explanation before release."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Valacyclovir is not a believable choice once the condition is known to be fungal.", "suggestion": "D: 'Itraconazole capsules', or a chlorhexidine rinse alone."}
+  ]},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "D copies the stem's clues ('months' as chronic, 'stays in place' as adherent, 'same organism' as 'same fungal infection') and is the longest option, so it can be picked by word matching.", "suggestion": "Use short parallel names: 'Frictional keratosis', 'Dysplasia missed by the biopsy', 'Leukoplakia colonized by the organism', 'Hyperplastic candidiasis'."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'According to a 2016 report (Medicine 2016)' is not something a board stem would say and does not help answer.", "suggestion": "Stem: 'About what percentage of patients with Sjogren disease develop non-Hodgkin lymphoma?'"}
+  ]},
+  {"id": "R11", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "The key follows the fluconazole label (at least 2 weeks); the IDSA 2016 candidiasis guideline gives 7 to 14 days.", "suggestion": "Stem: 'Which regimen matches the fluconazole labeling?' or note the IDSA range in the explanation."}
+  ]},
+  {"id": "R12", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "The item asks for a next step but is tagged phase dx.", "suggestion": "Tag phase plan."}
+  ]}
+]

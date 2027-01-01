@@ -1,0 +1,22 @@
+{
+  "id": "img-endo-0002",
+  "file": "img-endo-0002.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, mandibular right posterior",
+  "alt": "Periapical radiograph of the mandibular right premolars and first molar. The second premolar has a wide canal and wide root end, with a dark area in the bone around it.",
+  "shows": "Tooth 45 (Universal #29): dens evaginatus, blunderbuss canal, large periapical lucency. Left to right: 46 (#30), 45 (#29), 44 (#28), edge of 43 (#27). 45 (#29) did not respond to electric pulp testing; pus on access; lesion gone at 2 years after apexification.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2936089/",
+  "figure": "Fig. 1, panel b: preoperative radiograph of the right mandibular second premolar",
+  "title": "Successful apexification with resolution of the periapical lesion using mineral trioxide aggregate and demineralized freeze-dried bone allograft",
+  "author": "Chhabra N, Singbal KP, Kamat S",
+  "date": "2010",
+  "license": {
+    "name": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "changes": "Panel b only, taken from the article PDF's original; converted to WebP.",
+  "credit": "Chhabra N et al., CC BY 2.0",
+  "sha256": "79952ee4814d1043f137c211d7560be038edc60d16a46ccfc8455f7e821881a0",
+  "width": 483,
+  "height": 466
+}

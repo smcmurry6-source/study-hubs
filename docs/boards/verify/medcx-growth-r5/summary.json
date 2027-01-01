@@ -1,0 +1,85 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0114",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C uses the limiting word 'alone' and is the only plan that omits an intervention at the socket. This makes the weaker of the two continuation options conspicuous.",
+          "suggestion": "Phrase C as 'Continue clopidogrel and schedule near the apixaban trough.' Explain that dose timing leaves local hemostasis unaddressed."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option with an absolute qualifier ('alone'), which makes it easier to discard one of the two continuation plans.",
+          "suggestion": "Use 'Continue clopidogrel and use dose timing in place of socket pressure' to make the proposed substitution explicit."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "AC-4 supports D. For A and C, AC-3 identifies apixaban as a factor Xa inhibitor but does not explicitly document its role in preventing stroke and systemic embolism in atrial fibrillation.",
+          "suggestion": "Add the apixaban prescribing information on stroke and systemic embolism risk reduction in nonvalvular atrial fibrillation to support these explanations."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "AC-4 supports A. The explanation for C and D also invokes apixaban's role in reducing systemic embolism and stroke in atrial fibrillation. AC-3 identifies the drug class and covers dental timing but omits that indication.",
+          "suggestion": "Add a fact record documenting apixaban's indication for reducing stroke and systemic embolism in nonvalvular atrial fibrillation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0164",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

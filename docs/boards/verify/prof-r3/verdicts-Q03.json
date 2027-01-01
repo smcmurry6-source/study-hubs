@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option B is permitted federally only where state law allows multiple Schedule II prescriptions (21 CFR 1306.12(b)(1)(iv)), and only with a legitimate medical purpose and no undue diversion risk. The option leaves out the state-law condition, so a pedantic reader could argue B is not unconditionally permitted. The stem's 'under federal DEA rules' and the B why line mostly cover this, and A stays the only clear violation, so the key holds.",
+        "suggestion": "Optionally add 'where state law permits' to option B, or to the stem ('Assuming state law allows it, which of the following is NOT permitted under federal DEA rules?')."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option B is much longer and is the only option about writing a prescription rather than filling one, so it stands out. It is a distractor, not the key, so this gives nothing away, but the options are not parallel.",
+        "suggestion": "Shorten B, e.g. 'Issuing three Schedule II prescriptions on one day totaling a 90-day supply, each later one dated for its earliest fill'."
+      }
+    ]
+  }
+]

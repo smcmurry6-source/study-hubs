@@ -1,0 +1,116 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D is the best shorthand for the trial results. PRP-7 reports no significant difference and does not establish equivalence. The word 'similar' in the options could blur that distinction.",
+        "suggestion": "Ask which outcomes showed a statistically significant increase without a liner. Offer sensitivity alone, failures alone, both outcomes, and neither outcome."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The explanation and D count frequent between-meal sugars and new lesions in the last 36 months. The history gives coffee frequency without meal timing and dates only the two restorations. It does not establish when the current lesions appeared.",
+        "suggestion": "Specify that she drinks the sweetened coffee between meals. If using the count as a separate justification, document that at least one lesion developed since the restorations were placed. Otherwise omit the claim about new lesions."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation treats 0.08 mL/min as a high-risk threshold on the ADA form. CAR-6 defines objective hyposalivation at this flow. CAR-10 lists severe xerostomia, and the patient's report establishes persistence without grading severity.",
+        "suggestion": "Describe severe dry mouth explicitly in the history. Explain that the flow measurement confirms hyposalivation and that the reported severity supplies the form's high-risk finding."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D writes '1.1% sodium fluoride (5,000 ppm)' as if both concentrations measured sodium fluoride. A concentration of 1.1% NaF is 11,000 ppm NaF, supplying about 5,000 ppm fluoride ion. NRT-5 identifies both substances explicitly.",
+        "suggestion": "Use '1.1% sodium fluoride toothpaste or gel (5,000 ppm fluoride) at least once daily' in D and identify the ion in the explanation as well."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation correctly ranks B first but omits the conditional nature and low to very low certainty of the recommendation. D's rationale also misses the specific advice in NRT-6.",
+        "suggestion": "Note the strength and certainty of the ranking and explain that the panel suggests avoiding 10% CPP-ACP when fluoride, sealants or infiltration are accessible."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A reads awkwardly as 'Every 1 month.'",
+        "suggestion": "Use 'Every month' for A."
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "high",
+        "detail": "C's rationale says direct composite veneers remove sound enamel. Additive direct composite veneers can mask opacities without drilling. The stem asks only about appearance without drilling, and EST-9 does not establish superiority over additive veneers. C is defensible under that wording.",
+        "suggestion": "Specify that he wants to preserve facial contour and avoid covering the facial surface with a restoration. Ask which treatment the 2022 review favored for predictable masking. Explain that direct veneers can be additive but cover the surface with restorative material."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "A's rationale implies microabrasion merely removes stain, although EST-10 documents improvement of white spot lesions through removal of superficial affected enamel. The memory cue also limits pores to air and promises disappearance. EST-9 describes air or saliva in the pores and limited clinical evidence for masking.",
+        "suggestion": "Explain that microabrasion can improve superficial lesions but gave less durable masking in the review. Use a cue such as 'Resin fills enamel pores and reduces optical contrast.'"
+      }
+    ]
+  }
+]

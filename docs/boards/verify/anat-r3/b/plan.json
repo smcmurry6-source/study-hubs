@@ -1,0 +1,48 @@
+{
+  "kind": "unit",
+  "unit": "anat",
+  "itemsFile": "src/boards/units/anat/items.js",
+  "highRisk": [
+    "b-anat-0101",
+    "b-anat-0102",
+    "b-anat-0103",
+    "b-anat-0104",
+    "b-anat-0105",
+    "b-anat-0106",
+    "b-anat-0107",
+    "b-anat-0108",
+    "b-anat-0123",
+    "b-anat-0132",
+    "b-anat-0136",
+    "b-anat-0139",
+    "b-anat-0145",
+    "b-anat-0147",
+    "b-anat-0153",
+    "b-anat-0158"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 8,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-22"
+}

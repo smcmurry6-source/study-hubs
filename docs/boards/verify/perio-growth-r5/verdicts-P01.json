@@ -1,0 +1,61 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A is the best pair for caries approaching the pulp, but 'deep under the crown margin' can describe apical extension along the root instead of depth toward the pulp. In that reading, B directly addresses whether a new margin and ferrule are feasible relative to the bone crest. The explanation for B discusses only periodontal support.",
+        "suggestion": "Specify that the lesion extends through dentin toward the pulp and that the apical margin is clear of the alveolar crest with adequate space for the supracrestal tissue attachment. Acknowledge in B that bone levels inform margin placement but do not assess the pulp."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C asks the dentist to verify attendance, although the shared history already says he has kept every appointment. The words 'what else' let students eliminate C without considering the hygiene requirement.",
+        "suggestion": "Replace C with a distinct unreported measure, such as whether his plaque score falls immediately after professional cleaning, and explain why that does not demonstrate sustained home care."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

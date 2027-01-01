@@ -1,0 +1,54 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation for B says that overprobing assumes the bitewing shows the full defect. Both errors can coexist. The probe could overestimate the defect while the bitewing underestimates it. The explanation for D mentions only a possibility and omits the directional evidence that favors D over B.",
+        "suggestion": "Explain that repeat probing cannot exclude systematic error, but there is no specific evidence of overprobing. RAD-2 reports variable agreement with a tendency for 2D views to underestimate furcation involvement. That tendency favors D without establishing the true extent in this patient."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

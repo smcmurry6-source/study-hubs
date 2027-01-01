@@ -1,0 +1,35 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem's 'Using the AAOMS 2022 case definition' points straight at option A: the AAOMS 2022 position paper and its case definition are the MRONJ definition, so a student who only knows the paper's title can answer without weighing the radiation site, the metastasis findings or the 8-week rule.", "suggestion": "Drop the guideline name from the stem ('Which is the most likely diagnosis of the unhealed socket of tooth 19?') and keep AAOMS 2022 in the explanation and the A 'why' line."},
+    {"check": "giveaway", "severity": "low", "detail": "Option D alone names a side ('of the left mandible'), which makes it more specific than the others.", "suggestion": "Shorten D to 'Osteoradionecrosis of the mandible' or 'Osteoradionecrosis'."},
+    {"check": "distractor", "severity": "low", "detail": "B (alveolar osteitis) is weak 13 weeks after the extraction with pus and exposed bone. Its 'why' line only restates the MRONJ criteria and never says why dry socket doesn't fit: it starts 2-4 days after the extraction, resolves in 1-2 weeks and has no pus.", "suggestion": "Add the timing and course of a dry socket to B's 'why' line."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The box says caries 'has destroyed most of the crown' but never says tooth 3 can't be restored. With sound roots and periodontium, root canal treatment with a post, core and crown, which keeps the tooth and avoids surgery, is just as defensible as D's decoronation, and it isn't offered. Root retention as the 'best' answer assumes the crown is nonrestorable.", "suggestion": "State in the box 'Tooth 3: caries has destroyed most of the crown; nonrestorable; no pain; roots and periodontium sound', or say restoration was declined."},
+    {"check": "style", "severity": "low", "detail": "In D, 'removal of its crown' reads oddly when most of the crown is already gone. The technique is decoronation, reducing the root to or just below the crestal bone.", "suggestion": "Reword D: 'Root canal treatment of tooth 3, then reduce it to the level of the bone and leave the roots'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Three options begin 'Place one...' and only D says 'Avoid', so the odd one out stands out. D is also the only option that restates the regimen ('IV zoledronic acid for cancer').", "suggestion": "Vary the openings, e.g. make one distractor 'Delay placement until 6 months after the site heals', or shorten D to 'Avoid implants during her current therapy'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box describes tooth 30 fractured mesiodistally below bone level with two separate roots, which usually needs sectioning or a flap, while the stem calls the extraction 'uncomplicated'. The key still holds at an INR of 2.8 either way.", "suggestion": "Say 'a closed extraction, sectioning the roots' in the stem, or make the fracture end at the bone crest in the box."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Doxycycline 100 mg is also a listed alternative for this allergy and isn't an option, which is fine. The explanation says clindamycin's removal 'leaves azithromycin' as if it were the only choice. Azithromycin can also raise the INR slightly in a patient on warfarin, though a single dose is minor.", "suggestion": "Write 'leaving azithromycin (or clarithromycin or doxycycline) among the oral alternatives'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "The box restates the Pell and Gregory criteria nearly word for word, so the item tests matching definitions to labels. That fits cognitive level 2 and difficulty 2 only if the level stays as tagged.", "suggestion": "Keep it tagged as recall (level 2), or describe the radiograph in image terms (e.g. 'cusp tips at the level of tooth 18's CEJ-occlusal midpoint') to raise the level."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The stem credits the CBCT recommendation to 'the AAOMS review'. The white paper found no substantive evidence and says only that knowing the canal's position in three planes 'informs the operative approach'; the explicit 'preoperative CBCT is recommended' comes from Elkhateeb 2018.", "suggestion": "Reword the stem: 'which next imaging step is most useful before surgery on tooth 17 is planned?'"},
+    {"check": "distractor", "severity": "low", "detail": "A periapical pair taken with a tube shift (SLOB) can show the canal's buccolingual relation, so A is not wrong for quite the reason its 'why' line gives. It is still inferior to CBCT.", "suggestion": "Add to A's 'why' line that even a tube-shift pair gives less reliable 3D information than a CBCT."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A's 'lingual flap retraction to protect the nerve' describes protecting the lingual nerve, not the inferior alveolar nerve. Its 'why' line doesn't name that confusion, which is the misconception the option tests.", "suggestion": "Add to A's 'why' line: 'lingual retraction protects the lingual nerve, not the inferior alveolar nerve against the roots'."},
+    {"check": "giveaway", "severity": "low", "detail": "B carries the only absolute ('no follow-up').", "suggestion": "Reword B: 'Keep tooth 17 and review it at each recall since it is quiet today'."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem names two narrative reviews ('Sarikov 2014 and Tank 2025') that a board candidate wouldn't know. The timing thresholds are not a formal guideline.", "suggestion": "Drop the citation from the stem ('what is the best next step?') and name the reviews in the explanation."}
+  ]}
+]

@@ -1,0 +1,94 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0116",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks which question clarifies 'distribution', and only B asks about spread. D is the only other location question and is ruled out by its own words 'between episodes' against the stem's 'during a typical episode'. No dental knowledge is needed.",
+          "suggestion": "Ask which history question is still missing to assess whether the pain extends beyond the masseter (without the word 'distribution'), and make two distractors location questions too, e.g. 'Can you point to where it starts?' and 'Do you have headaches or back pain?'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box labels the findings 'usual' against 'unfamiliar' twice, which points strongly to B.",
+          "suggestion": "Report what the patient says in her own words, e.g. 'That's the ache' versus 'That's sore, but it isn't my pain'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0118",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B, C and D all keep the gum chewing going, so A is the only option that addresses the habit; common sense answers the item without any TMD knowledge (B, sugar-free gum, is plainly irrelevant).",
+          "suggestion": "Test the choice of initial self-care instead, with options such as stopping gum chewing, a full-time bite-changing appliance, occlusal adjustment of high spots and forceful maximum-opening exercises."
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "Usual advice is to stop gum chewing for now, not only to chew for less time.",
+          "suggestion": "Word A as 'Stop chewing gum while the ache settles'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option not about jaw movement or muscle, and the box's list of negatives (numbness, locking) previews the choices.",
+          "suggestion": "Add a second non-motor distractor, such as ear fullness or headache at the temple."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

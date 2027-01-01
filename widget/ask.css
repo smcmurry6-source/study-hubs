@@ -131,7 +131,7 @@ html.sh-dash .ska-av { border-color: var(--primary, #3b2e3a); }
 
 /* ---------- the Ask icon in Timmy's corner (a hub), and the Ask button in the "you" card (the dashboard) ---------- */
 .ska-fab { position: fixed; z-index: 9988; left: 14px; bottom: 14px; display: grid; place-items: center; width: 54px; height: 54px; padding: 0; border: 2px solid var(--primary, #3b2e3a);
-  border-radius: 50%; background: var(--hub-light, #ece6ea); color: var(--primary, #3b2e3a); box-shadow: var(--float-shadow, 0 4px 14px rgba(30, 20, 30, .1)); cursor: pointer;
+  border-radius: 50%; background: var(--hub-light, #ece6ea); color: #3b2e3a; box-shadow: var(--float-shadow, 0 4px 14px rgba(30, 20, 30, .1)); cursor: pointer;
   transition: transform var(--t-press, 140ms) var(--ease-out, ease); }
 .ska-fab:hover { transform: translateY(-2px); }
 .ska-fab:active { transform: scale(.95); }

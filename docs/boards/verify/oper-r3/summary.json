@@ -1,0 +1,937 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option B carries its own exclusion ('without demineralization'), which the box's soft dentin and radiolucency contradict, so it can be dropped without knowing the CARS criteria.",
+          "suggestion": "Shorten B to 'Polymerization shrinkage gap at the margin' so it has to be ruled out by reasoning (a gap alone is only a predilection site)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Radiolucency only at the mesio-occlusal margin' on a bitewing is loose: a bitewing shows the proximal (gingival or axial) margin, not an occlusal margin.",
+          "suggestion": "Say 'radiolucency beneath the mesial margin of the restoration on tooth 30'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option B is written as 'Shrinkage gap without demineralization', so its own wording rules it out against a box that lists soft dentin and a radiolucency. It is a weak distractor.",
+          "suggestion": "Reword it as 'Marginal gap from polymerization shrinkage' and let the box findings do the eliminating."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "In the same case set, R02's options ('Excavate the defect at the margin', 'Polish the margin') suggest caries rather than stain if a student reads ahead.",
+          "suggestion": "Acceptable for a case set. Optionally word R02 option D as 'Repair the restoration at the defective margin'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RST-10 is a narrative review that calls repair 'a viable alternative'; the item keys it as 'most appropriate'. The box (localized defect, intact rest, tight contact, no other radiolucency) does support repair as best, but the explanation leans on practitioner-behavior figures rather than an outcome or guideline statement.",
+          "suggestion": "In the explanation, ground the key in the box (localized, accessible defect, rest sound) and in minimal-intervention principles, and present the 75%/80% figures as context only."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Whether the defect is accessible for repair is not stated; if the soft dentin extends to the gingival floor of the proximal box, many examiners would accept replacement (A).",
+          "suggestion": "Add 'accessible from the occlusal' or 'the soft dentin is limited to the occlusal part of the mesial margin' to the box."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Mesio-occlusal margin' is vague about where the lesion sits. A bitewing radiolucency usually means the gingival or proximal part of the mesial box, where repair access is harder than at an occlusal margin. Repair is still defensible, but a student taught to 'replace for recurrent caries' could argue for A.",
+          "suggestion": "Say where it is, e.g. 'at the occlusal margin next to the mesial marginal ridge; the proximal box margins are closed', and say that the radiolucency is shallow and limited to that margin."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The support is one 2014 narrative review, and the cited fact itself notes there is no ADA guideline on repair.",
+          "suggestion": "Add a consensus source on repair versus replacement (e.g. an FDI policy statement) if one is available."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "tags",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says 'posterior composite restorations' (plural), but he has only one posterior composite (tooth 30). The option writes '3 new carious lesions' while the box says 'three new carious lesions'.",
+          "suggestion": "'...raises the failure risk of the composite on tooth 30'; use the same numerals in box and option."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item mostly tests recognizing high caries risk from history; cognitive level 3 is generous.",
+          "suggestion": "Tag cognitive level 2."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says 'his posterior composite restorations' (plural), but the only composite named is the MO on tooth 30. The material of the three new restorations is not given.",
+          "suggestion": "Say 'his posterior composite restoration(s)', or state that the three recent lesions were restored with composite."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0117",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'According to FDA's current (2020) recommendations' fixes a date in the stem; fine today, but it will read as dated if FDA revises its page.",
+          "suggestion": "'According to FDA recommendations' and keep the year in the explanation and the fact record."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only the key D uses 'intact', echoing the box's 'smooth, closed margins; no caries'.",
+          "suggestion": "Optional: reword D as 'Leave it in place; FDA does not advise removing amalgam in good condition'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The options come in pairs (two 'Replace', two 'Leave'), so the choice narrows quickly to C or D. D is a reasonable distractor, so this is acceptable.",
+          "suggestion": "None required."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale",
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B ('Unassignable without a culture') and option A (low risk, against a box full of high-risk findings) are throwaways, so the item is effectively moderate vs. high.",
+          "suggestion": "Replace B with 'Moderate risk, raised to high only by the dentist's judgment' or another rule-based misreading of the form."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation equates the ADA hyposalivation cutoff (0.1 mL/min or less) with the form's 'severe dry mouth'; the form gives no number for 'severe'. The key does not depend on it (the 36-month lesion count alone suffices), but the equation is presented as fact.",
+          "suggestion": "Say 'flow below the ADA's 0.1 mL/min hyposalivation line, consistent with severe dry mouth' and lead with the lesion count as the deciding condition."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C ('Unassignable without a culture') is implausible and acts as a filler option.",
+          "suggestion": "Replace C with 'Moderate risk, raised to high only by the dentist's judgment' or a similar plausible misreading of the rule."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "With three separate high-risk conditions in the box, the item is easier than difficulty 2.",
+          "suggestion": "Consider difficulty 1."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B, 'Unassignable without a culture', is implausible: no student who knows the form would pick it, so this is effectively a three-option item.",
+          "suggestion": "Replace it with something plausible, e.g. 'Moderate risk, because her lesions are root lesions rather than coronal' or 'Extreme risk' (the CAMBRA category, which the ADA form does not use)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box has at least three high-risk items, so the item is easy for a cognitive level 3 tag.",
+          "suggestion": "Consider cognitive level 2, or keep only one high-risk condition so that applying the 'one high-risk item' rule is what decides it."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence cue: the root value 6.2-6.7 appears in three options and the enamel value 5.5 in two of the others' matching slots; B is the only option combining the two modal values, so a test-wise student picks it without knowing either number. A (pH 7.5-8.0, above neutral) is also implausible, and the stem's 'decay more readily' eliminates C by direction alone.",
+          "suggestion": "Either use mechanistic options (A: root dentin and cementum are less mineralized and dissolve at a higher pH, about 6.2-6.7 vs about 5.5 [key]; B: cementum is more permeable to sucrose; C: root surfaces cannot form an acquired pellicle; D: root surfaces take up no fluoride), or balance the numbers so each value appears equally often (for example root 6.2-6.7/enamel 5.5; root 5.5/enamel 6.2-6.7; root 4.5/enamel 5.5; root 6.2-6.7/enamel 7.0)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence cue: '6.2-6.7' appears in B, C and D, and '5.5' appears in A, B and C. Only B holds both modal values, so a test-wise student picks B without knowing the numbers. The stem ('why roots decay more readily') also rules out the reversed option C by logic alone, and A (root pH 7.5-8.0, above saliva) is implausible.",
+          "suggestion": "Rebuild the options so no single value dominates, e.g. A root ~6.7 / enamel ~6.7 (same pH; roots decay because they hold less fluoride), B root ~6.2-6.7 / enamel ~5.5 (key), C root ~5.0 / enamel ~5.5 (roots decay through faster plaque buildup), D root ~6.2-6.7 / enamel ~6.2-6.7. Or ask for the root value alone with four candidate pH ranges."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Options are not in a logical order (Neither, 22 only, Both, 27 only).",
+          "suggestion": "Order as Neither / tooth 22 only / tooth 27 only / Both."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R08's stem ('the active root lesion on tooth 27') states this item's key; see R08.",
+          "suggestion": "Fix in R08."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The options are in an odd order (Neither, 22 only, Both, 27 only).",
+          "suggestion": "Order them logically: Neither; tooth 22 only; tooth 27 only; both."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Root restoration on tooth 27 intact elsewhere' implies the tooth 27 lesion sits at the margin of the existing root restoration (a lesion next to a restoration). This does not change activity, but it muddies the case (see R08).",
+          "suggestion": "State whether the tooth 27 lesion is separate from the restoration."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Case-set leak: the stem calls it 'the active root lesion on tooth 27', which hands students the answer to R07 (which lesion is active) in the same case set.",
+          "suggestion": "Write 'the facial root lesion on tooth 27'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box places tooth 27's lesion next to an existing root restoration ('root restoration on tooth 27 intact elsewhere'), i.e. a lesion adjacent to a restoration. Whether the ADA 2018 nonrestorative recommendation for root surfaces is meant for lesions at a restoration margin is not clear, and a clinician could argue repair of the restoration margin instead.",
+          "suggestion": "Put the tooth 27 restoration on a different surface (e.g., 'lingual root restoration on tooth 27 intact') so the facial lesion is a primary root lesion; the 36-month count in R05 still holds."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Case-set leak: the stem says 'the active root lesion on tooth 27', which gives away R15's answer (tooth 27 active, tooth 22 not).",
+          "suggestion": "Reword as 'for arresting the facial root lesion on tooth 27'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Root restoration on tooth 27 intact elsewhere' implies the lesion is at the margin of an existing restoration, which is secondary caries, while the item applies the nonrestorative root-lesion guideline.",
+          "suggestion": "Make the lesion clearly separate from the restoration (for example 'mesial to the existing restoration, not involving its margins'), or drop the restoration detail."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says 'the active root lesion on tooth 27', which gives away R07's key (tooth 27 is active) and eliminates R07 options A and B.",
+          "suggestion": "Write 'the facial root lesion on tooth 27' and leave its activity unstated."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box says 'root restoration on tooth 27 intact elsewhere', which places the lesion at the margin of an existing root restoration: a lesion next to a restoration. That makes repair a reasonable competing answer and leaves it unclear whether the ADA 2018 nonrestorative recommendation for root surfaces applies.",
+          "suggestion": "Say that the tooth 27 lesion is on the facial root surface apart from the existing restoration (e.g. 'mesiofacial root surface; the distofacial root restoration is intact'), or drop the tooth 27 restoration from the history."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (pressed ceramic inlay for a root lesion under a contact) is implausible and is eliminated without knowing the guideline.",
+          "suggestion": "Replace with 'Hybrid resin composite' (suggested for Class V, a real confusion), and keep D or change it to 'Compomer'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (pressed ceramic inlay) is not a direct material and no one would choose it for a root lesion on a canine.",
+          "suggestion": "Replace A with 'Hybrid resin composite' (ranked for Class V but not for root caries), a stronger distractor."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B, a pressed ceramic inlay for a proximal root lesion on a canine, is implausible, and the guideline covers direct materials only.",
+          "suggestion": "Replace it with a direct material the guideline compares, e.g. 'Compomer' or 'Nanofilled resin composite'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0157",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "current",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Which approach before bonding is supported?' is ill-defined. The review found NO difference between lined and unlined restorations, so evidence equally 'supports' a CH, GIC or MTA liner in terms of outcomes; D is best only on the added premise that an unnecessary step should be skipped (and that CH under composite takes up bondable dentin and is soluble). As worded, a student could argue A or C is also 'supported' (no worse outcome).",
+          "suggestion": "Reword to 'Based on randomized trials showing no outcome difference with or without liners, which is the most appropriate step before bonding?' or 'Which statement about lining this preparation is supported?' with D rewritten as 'A liner is not needed; bond the composite directly.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options A-C are all 'Place a X ...' while D is the lone 'do nothing' option. B also carries its own refutation ('to protect the pulp from heat' under a composite, a known insulator) and A says 'cap', which signals pulp capping in a tooth with no exposure, so both are eliminable without knowing the trial evidence; the item reduces to C vs D.",
+          "suggestion": "Drop the rationale clause from B ('Place a resin-modified glass ionomer liner over the deepest dentin') and make A 'Place a light-cured calcium silicate (TheraCal) liner over the deepest dentin', so all three liner options are parallel and plausible."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The key rests on one 2025 systematic review without meta-analysis of low-to-moderate quality studies; major operative texts still allow an RMGI or CH liner in very deep preparations (<0.5 mm remaining dentin). Naming the source in the stem protects the key, but INBDE items do not test individual reviews.",
+          "suggestion": "Keep the source qualifier in the stem; consider noting in the explanation that a liner is optional, not contraindicated."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The why line for B says 'liners and bases of every type showed no better outcomes than none', but the cited 2025 systematic review (PRP-7) compared cavity liners only; it did not study bases. MAT-5 supports only the thermal-insulator point and says insulation is not a major selection criterion. So the line teaches a claim the sources don't carry.",
+          "suggestion": "Rewrite B's why line: 'Resin composite is a thermal insulator, so it needs no base for heat protection (bases were for metallic restorations), and liners, glass ionomer included, did no better than no liner in the trials.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem ties the answer to 'a 2025 systematic review', a niche source students can't be expected to know by date. The review is also low to moderate quality with no meta-analysis, so 'supported' overstates it a little. The words 'which approach ... is supported' also hint that the evidence-based answer is the minimalist one.",
+          "suggestion": "Reword as 'Current randomized-trial evidence shows which approach before bonding gives outcomes no worse than the alternatives?' or 'Which approach is supported by current evidence?' and drop the year."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0127",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Key B ('A pit-and-fissure sealant, alone or with 5% sodium fluoride varnish') is the longest, most specific option and logically contains option C (varnish), so a test-wise student picks the superset without knowing the ADA ranking. It is also the only option that is not fluoride-only.",
+          "suggestion": "Shorten the key to 'Resin-based pit-and-fissure sealant' (still ADA's prioritized option), and keep A, C and D as the fluoride-only alternatives; or make one distractor another non-fluoride option such as 'Resin infiltration' (on the primary-teeth lower-ranked list, not prioritized for permanent occlusal)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Is prioritized' is fine, but the explanation's 'strongly recommends prioritizing' could note that this is the one strong noncavitated recommendation, which helps distinguish it from R03's conditional one.",
+          "suggestion": "Optional: add 'strong recommendation' to the explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key B is the longest, most qualified option, and it contains D (varnish) as a subset.",
+          "suggestion": "Shorten B to 'A pit-and-fissure sealant' and mention the optional varnish only in the explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the longest option and the only one that is not fluoride-only. The hedge 'alone or with' also makes it look comprehensive, so test-wise students can pick the odd one out. The stem's 'prioritized' echoes the guideline's wording for the sealant recommendation.",
+          "suggestion": "Make B just 'A resin-based pit-and-fissure sealant'. Optionally replace one fluoride option with a non-fluoride distractor, such as resin infiltration or a conservative composite restoration."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says 'two occlusal restorations placed last year' without naming the teeth, so a reader can wonder whether tooth 30 is one of them.",
+          "suggestion": "Name the restored teeth (for example 'teeth 3 and 19')."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Ranked first' depends on the chairside guide's footnote that list order is a priority ranking, a fine point many references do not state; the item is still answerable because A, B and C are each excluded on firmer grounds (restoration of an E1 noncavitated lesion, ADA suggests against CPP-ACP, rinse not on the approximal list).",
+          "suggestion": "Optionally ask 'which management does the ADA 2018 guideline suggest' to avoid relying on the ranking footnote; the options already make only D listed."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for B says CPP-ACP is simply 'not among the treatments listed'. In fact ADA 2018 suggests NOT using 10% CPP-ACP when fluoride, sealants or resin infiltration are accessible (NRT-6), which is the stronger reason.",
+          "suggestion": "Rewrite the why for B to cite the recommendation against CPP-ACP."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (Class II composite) is too easily rejected for a lesion in the outer half of enamel.",
+          "suggestion": "Consider 'Resin infiltration alone' as a listed but lower-ranked option, so the item truly tests the ranking."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line says only that CPP-ACP is 'not among the treatments the ADA lists'. The ADA 2018 panel actually suggests NOT using 10% CPP-ACP when fluoride, sealants or resin infiltration are accessible (NRT-6), which is the stronger teaching point.",
+          "suggestion": "Add: 'the ADA suggests against 10% CPP-ACP paste when fluoride, sealants or resin infiltration are available.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0129",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem hands over the risk category, so the item is pure recall of the AAPD interval and uses none of the case's risk factors. Option A (monthly) is implausible.",
+          "suggestion": "Ask the student to determine risk from the box ('Based on his caries risk, ...'), and replace A with 'Every 4 months' or 'Every 3 to 4 months, with radiographs every 12 months' for a closer distractor."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem states the risk level, so the case box plays no part and the item is pure recall.",
+          "suggestion": "Optional: have students infer high risk from the box, or keep it as a quick recall item."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem gives the risk level, so the item is a pure recall of a table value and doesn't use the case box. Cognitive level 2 is generous.",
+          "suggestion": "Tag it cognitive level 1. Or make students derive high risk from the box (sports drinks daily, snacking, mother with recent caries, active white spot lesions) by dropping 'His AAPD caries-risk assessment places him at high risk'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'without drilling' excludes C (composite veneers) outright, leaving three real options.",
+          "suggestion": "Replace C with a non-operative distractor such as 'Daily 10% CPP-ACP paste' or 'Monthly 5% sodium fluoride varnish alone', which test whether students know remineralization masks less than infiltration."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Lesions are active (plaque-covered, chalky) and only 2 months post-debond; many protocols allow a few months of remineralization before infiltration. The stem's 'once plaque control has improved and the gingivitis has resolved' covers this adequately.",
+          "suggestion": "Optionally add 'Three months later' to make the timing explicit."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C's why line says direct composite veneers remove sound enamel. Direct composite veneers can be placed additively with little or no preparation, so the stated reason is not always true. The stem's 'without drilling' already rules C out.",
+          "suggestion": "Rewrite: 'Veneers cover the lesion with an additive, more invasive restoration that usually needs some preparation to avoid overcontour; infiltration masks it micro-invasively.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Most effective' rests on one 2022 systematic review that says infiltration 'seems to be' the most effective, with limited RCT evidence.",
+          "suggestion": "Consider 'Which micro-invasive treatment best masks these lesions?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0150",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "key",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Key C ('hospital admission and observation') omits the oral calcium that the 5-15 mg/kg tier also includes in most references; not wrong, but D is the most detailed option, which slightly pulls toward it.",
+          "suggestion": "Optionally write C as 'Give oral calcium (milk) and refer for hospital admission and observation'."
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "Key B is correct (30 g x 5 mg/g = 150 mg; 150/20 = 7.5 mg/kg, between 5 and 15 mg/kg). But the usual >5 mg/kg protocol (Whitford; Bayless and Tinanoff) is oral soluble calcium (milk or calcium gluconate/lactate) first, then admission for several hours of observation. B leaves out the oral calcium, so a student who knows the full protocol may hesitate. B is still clearly the best answer.",
+          "suggestion": "Reword B to 'Give oral calcium (milk) and refer him for hospital admission and observation', or add to the explanation that oral calcium still comes before transport."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The label gives 5 mg fluoride per gram outright, so students skip the board-style step of converting 1.1% sodium fluoride (5,000 ppm) to 5 mg F/g. That is acceptable at difficulty 3, but it lowers the item's level.",
+          "suggestion": "Optionally write the label as '1.1% sodium fluoride (5,000 ppm fluoride)' so students do the conversion, and keep the 5 mg/g arithmetic in the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quoted protocol rows support <5 (milk) and >5 (admission). The IV calcium gluconate quote is not visibly tied to the >15 mg/kg row, and the fact's lethal dose for children (16 mg/kg) sits right next to the 15 mg/kg tier. C's why line depends on the >15 tier, and the verbatim quotes shown don't fully support it.",
+          "suggestion": "Add the verbatim >15 mg/kg row (immediate admission, cardiac monitoring, IV calcium gluconate) to the fact record's quotes."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The usual protocol for doses over 5 mg/kg also gives oral calcium (milk) while arranging admission. Option C mentions only admission, and A is the only option with milk, which could make a careful student hesitate.",
+          "suggestion": "Change C to 'Give milk by mouth and refer him for hospital admission and observation'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Naming 'FDA's 2020 amalgam recommendations' in the stem cues the student that amalgam is the one to eliminate. It is needed to break the ADA top-tier tie between amalgam and composite, so it should stay, but the cue is noticeable. Option A (interim ZOE) is weak.",
+          "suggestion": "Consider 'Taking into account FDA's 2020 recommendations on restorative materials for higher-risk groups'; replace A with 'Compomer' (compared by ADA, not prioritized for posterior Class II)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem tells students to apply FDA's amalgam advice, which removes B, and A (interim zinc oxide-eugenol) is not a definitive restoration. The item reduces to composite versus conventional glass ionomer.",
+          "suggestion": "Swap A for compomer (a direct material the guideline did not prioritize for posterior Class II). Consider dropping the 'Taking into account FDA...' clause so students must spot the breastfeeding themselves."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Naming 'FDA's 2020 amalgam recommendations' in the stem signals that amalgam is out. Testing that FDA advice is the point of the item, so this is acceptable, but recognizing nursing as an FDA risk group is partly handed over.",
+          "suggestion": "Optionally say 'Taking into account current FDA and ADA guidance' so students must recall that FDA's advice covers nursing women."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Distinguishing hybrid from macrofilled composite by guideline ranking is narrow recall; difficulty 2 may be low for most students.",
+          "suggestion": "Consider difficulty 3."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Lesion depth on tooth 7 is not given. The ADA 2023 guideline covers moderate or advanced (ICDAS 3-6) lesions only, and 'cavitated' implies but does not state this.",
+          "suggestion": "Add a depth, for example 'cavitated distal lesion into the outer third of dentin'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Classic operative texts accept conventional glass ionomer for Class III in high-caries-risk patients, and she has several active lesions. The stem's 'ADA 2023' anchor keeps D wrong, but only by guideline.",
+          "suggestion": "Keep the guideline anchor in the stem, and have the why for D say that the guideline did not rank conventional GIC for anterior Class III."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Persistent bleeding contaminates glass ionomer as well as composite; GIC/RMGI tolerates moisture better but not blood. The box's 'bleeding stops only briefly' makes the field poor for any material, and the item reads as if RMGI solves it.",
+          "suggestion": "Change to 'bleeding is controlled with retraction cord and a hemostatic agent, but a rubber dam retainer can't be seated, so the field can't be kept reliably dry', which keeps the isolation logic without implying RMGI bonds through blood."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box describes isolation failure in unusual detail (cord, hemostatic agent, retainer can't be seated), which points straight at the glass ionomer family. This is defensible as the clinical clue.",
+          "suggestion": "Optional: trim to 'subgingival margin; isolation limited to cord and cotton rolls because of bleeding'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box spells out the isolation failure in unusual detail (cord with a hemostatic agent fails, retainer can't be seated), which reads as written for the key. It is legitimate stem information, though.",
+          "suggestion": "Trim to 'margin 1 mm subgingival; moisture and hemorrhage control are inadequate despite retraction cord; rubber dam can't be placed'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Clinical evidence that roughening sclerotic dentin improves NCCL retention is mixed across RCTs and meta-analyses; the record states it as settled. The key remains the best of the four options (C, B and D are clearly inferior).",
+          "suggestion": "Soften the explanation to 'roughening is recommended to improve retention' and mention that selective enamel etching and active adhesive application also help."
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "The key rests on one narrative review (Perdigão 2020) saying roughening sclerotic dentin improves NCCL survival. Clinical meta-analyses are mixed on how much bur roughening adds, so 'best improves survival' is a little strong. No distractor is defensible, so the key stands.",
+          "suggestion": "Consider 'which step to its dentin surface is recommended to improve bonding and retention?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0182",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity",
+        "giveaway",
+        "tags",
+        "key",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option A ('cuts deeper into dentin than air abrasion does') is nonfunctional: microabrasion is an enamel-surface technique, the comparison with air abrasion has nothing to do with the stem's microabrasion-versus-infiltration question, and its own why line admits it is not a reason at all. Few students who know the topic, or even guess, would pick it.",
+          "suggestion": "Replace with a plausible but wrong reason tied to this case, e.g. 'It cannot be done until the lesions have fully remineralized' or 'It needs local anesthesia and rubber dam isolation'. The why line should explain the error."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In B, 'removes more enamel' has no stated comparison. Resin infiltration also removes the surface layer, using 15% HCl etching, so the comparison should be explicit.",
+          "suggestion": "Reword: 'It removes more surface enamel than infiltration's etch and masks the lesions less well'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option with two reasons joined by 'and', and it covers both halves of the explanation. Test-wise students tend to pick a compound, complete-sounding option.",
+          "suggestion": "Give each distractor a single clause of similar length, or cut B down to its main point ('masks the lesions less well, and they tend to recur')."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is tagged cognitive level 3, but the stem states the comparison and only asks why it holds, which is recall of one review finding. Most of the box (cetirizine, rhinitis) has no bearing on the answer.",
+          "suggestion": "Tag it level 2, or rewrite the stem as an application question ('Which treatment best masks these lesions with the least loss of enamel?')."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option C is partly true and defensible: enamel microabrasion is classically most effective on superficial discolorations (fluorosis, extrinsic or superficial stains) and less predictable on post-orthodontic white spot lesions that extend deeper into enamel. The why line only says microabrasion 'does improve' white spot lesions, which does not make C false. A student who knows the classic indication can argue for C.",
+          "suggestion": "Replace C with a clearly false claim, e.g. 'It cannot be used on teeth that have had orthodontic brackets' or 'It must be followed by a composite veneer to restore the surface', with matching why lines."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Key B is the only option that compares microabrasion directly with resin infiltration on both points the stem asks about (tissue loss and masking), and it is a compound statement that paraphrases the explanation; A compares with air abrasion, which the stem never raises, so A is eliminated on sight. Test-wise students pick B without knowing the evidence.",
+          "suggestion": "Make every option a comparison with resin infiltration, each with one claim, e.g. A 'It needs deeper etching than infiltration's hydrochloric acid step', C 'Its results are less stable but it masks the lesions better', D 'It prevents later bleaching, while infiltration does not'; keep B as a single-claim key or keep both claims in every option."
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "'Removes more enamel' is relative: resin infiltration also removes the surface layer with 15% HCl (tens of micrometers). The comparison holds, but the explanation says infiltration works 'without preparation', which students may read as no enamel loss at all.",
+          "suggestion": "In the explanation, say infiltration removes only the thin surface layer by etching, with no cavity preparation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The A why line ('neither comparison is the reason it is weaker here') is muddled; the option is simply false (microabrasion does not reach dentin, it works on surface enamel).",
+          "suggestion": "Rewrite: 'False: microabrasion removes only surface enamel with an acid-abrasive paste and does not reach dentin; air abrasion is a different technique.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A (hypoallergenic latex) and D (latex) are the same material for this question, since latex protein content does not affect methacrylate breakthrough. Ruling out one rules out the other, so the item really has three options. D's why line ('Right that this is not latex allergy...') also reads oddly for an option that is simply latex.",
+          "suggestion": "Replace A or D with a different wrong choice, e.g. 'Thin polyethylene (food-handler) gloves' or 'Two pairs of vinyl gloves', and rewrite its why line to explain the error."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The item never mentions that the best practical protection is a no-touch technique and, where needed, a laminate (4H-type) inner glove or double gloving with prompt changes. Students may conclude that nitrile alone is enough, although the memory cue says no glove is a full barrier.",
+          "suggestion": "Add one sentence to the explanation: use a no-touch technique, change gloves promptly after contact, and consider double gloving or a laminate liner."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only A has a parenthetical qualifier ('(hypoallergenic)'), which makes it stand out.",
+          "suggestion": "Drop the parenthetical, or remove A as suggested above."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options A and D are both latex gloves (low-protein latex and plain latex). Since the methacrylate breakthrough comparison does not depend on latex protein content, both must be equally wrong or equally right, so a student can eliminate them as a pair and choose between nitrile and vinyl, effectively a 50/50.",
+          "suggestion": "Replace one latex option with a different material, e.g. 'Neoprene (polychloroprene) gloves' or 'Polyethylene food-handler gloves', with a why line about its methacrylate barrier."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The D why line begins 'Right that this is not latex allergy', but choosing latex gloves does not reflect any reasoning about latex allergy; the line does not match the option and confuses the teaching point.",
+          "suggestion": "Rewrite D's why: 'Latex gloves are permeated by methacrylates sooner than nitrile; latex protein content is irrelevant to her type IV methacrylate allergy.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "For an assistant already sensitized to methacrylates, current advice often goes beyond a single nitrile glove (double gloving, changing gloves promptly after contact, or laminate/4H liners). 'Of these gloves' saves the key, but the explanation could note this so students don't think one nitrile glove is adequate.",
+          "suggestion": "Add to the explanation: change gloves promptly after resin contact, avoid touching uncured resin, and consider double gloving or laminate liners."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that puts phosphoric acid on the enamel, and the stem's 'wide enamel margins' points straight at it. A, B and C are all variations of 'no etch on enamel'.",
+          "suggestion": "Make one distractor etch the enamel in a flawed way, e.g. 'Etch enamel and dentin with phosphoric acid, then air-dry the dentin until chalky'. That still tests the concept without being a clear mirror of the key."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "ADH-13 (NCCL retention as a model) supports nothing specific in this item.",
+          "suggestion": "Drop ADH-13 from the cited facts."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Bonding protocol for a dental material is usually tagged under the materials foundation knowledge area (FK3), as R01, R02 and R04 are; FK2 looks inconsistent.",
+          "suggestion": "Confirm the FK tag; FK3 is likely more appropriate."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that applies phosphoric acid to enamel, so a student who remembers only 'acid etch enamel' answers it. This is the content being tested, so acceptable, but the item is easy for difficulty 2.",
+          "suggestion": "Optionally add a distractor that etches enamel incorrectly (e.g. 'Etch enamel and dentin with phosphoric acid, then air-dry the dentin until chalky') to raise discrimination; or lower difficulty to 1."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem calls both materials 'brittle' and says 'thin, unsupported section ... tends to fracture', which nearly states the answer: brittle means weak in tension.",
+          "suggestion": "Cut the stem to: 'Feldspathic porcelain and dental amalgam share which mechanical weakness?' or 'Which type of stress do feldspathic porcelain and dental amalgam resist LEAST?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line calls torsion 'a combination of shear and tension'. More precisely, torsion produces shear stress whose principal stresses include tension at 45 degrees. That is acceptable at this level.",
+          "suggestion": "Optional: 'Twisting produces shear stress with tensile components; brittle materials fail at the tensile component.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem itself says both materials are brittle and that thin unsupported sections fracture, which cues the classic 'brittle = weak in tension' recall; this is closer to cognitive level 1 / difficulty 1 than level 2 / difficulty 2.",
+          "suggestion": "Remove 'are both brittle' from the stem to make students supply the property, or lower the cognitive level and difficulty tags."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D (compressive) is implausible to anyone who knows amalgam's compressive strength spec; it adds little discrimination.",
+          "suggestion": "Optionally replace with a more plausible distractor such as 'Flexural stress, which bends the material' (with a why line that flexural failure starts on the tensile side), or keep as is."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

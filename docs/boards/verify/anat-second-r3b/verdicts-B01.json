@@ -1,0 +1,11 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Why C never says what a dysplasia is, so a student cannot learn why it is wrong.", "suggestion": "Add 'A dysplasia is abnormal organization of cells within a tissue (a tissue-level defect).'"},
+    {"check": "ambiguity", "severity": "low", "detail": "The box gives a necrotic, tender canine with no caries or trauma, so the pulp findings are unexplained and unused.", "suggestion": "Drop the pulp findings or state a cause for the necrosis."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Options A and D are both keratinized masticatory mucosa and can be discarded together, leaving an easy sublingual-versus-buccal choice; difficulty 2 is generous.", "suggestion": "Swap one keratinized site for another lining site (e.g. labial mucosa) or retag as difficulty 1."},
+    {"check": "ambiguity", "severity": "low", "detail": "The chief complaint (melting migraine tablet) suggests that dissolvable migraine tablets are absorbed through the mouth; marketed triptan ODTs are mostly swallowed. The probing depths are also irrelevant.", "suggestion": "Make the chief complaint about a sublingual tablet of an unnamed drug and drop the probing depths."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []}
+]

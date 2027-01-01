@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The findings restate the definition of a granuloma and B (capillary plexus) is not plausible, so level 2 and difficulty 2 overstate the item.",
+        "suggestion": "Tag as level 1, difficulty 1, or replace B with 'Abscess'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue never states the tested point that necrosis provokes inflammation and apoptosis usually does not.",
+        "suggestion": "Use: 'Necrosis spills and inflames; apoptosis clears quietly.'"
+      }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+{
+ "R01": {
+  "item": "b-prof-0109",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-prof-0174",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": false
+ },
+ "R03": {
+  "item": "b-prof-0111",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": false
+ },
+ "R04": {
+  "item": "b-prof-0112",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": false
+ },
+ "R05": {
+  "item": "b-prof-0113",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": false
+ }
+}

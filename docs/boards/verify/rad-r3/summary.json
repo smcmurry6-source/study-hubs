@@ -1,0 +1,511 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-10, EN-17 and RXD-3 concern diagnosis and pulp testing. None helps distinguish the projected root positions in A–D, and the cyst reference may suggest a diagnosis the cropped image cannot establish.",
+          "suggestion": "Retain the image and RXI-3 for root displacement. Reserve the diagnostic references for the questions that use them."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D is the best hypothetical pattern. However, 'repeat' and 'follow-up' imply the same large, root-displacing lesion in two repeatedly nonresponsive incisors. That presentation would be unusual for periapical cemento-osseous dysplasia.",
+          "suggestion": "Frame this as an alternative presentation at the same site. Ask which combination of pulp responses and radiographic features would favor dysplasia if the initial findings were different."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0108",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem explicitly rules out every further two-dimensional projection. B, C and D are all two-dimensional, leaving A by elimination without applying either guideline or evaluating the imaging problem.",
+          "suggestion": "Describe a specific unresolved finding after the existing views, such as persistent overlap with the apices despite a horizontal tube shift and an inconclusive occlusal view. Retain the effect on treatment. Replace one distractor with a large-field CBCT so the learner must also consider exposure and field size."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-97 and RXS-7 support considering CBCT when lower-exposure imaging is inadequate. Neither excerpt specifies the limited field of view in A.",
+          "suggestion": "Add a source recommending the smallest field that covers the region of interest, and specify that the full lesion and relevant adjacent structures fit within that field."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem explicitly rules out all further two-dimensional projections. A, C and D are exactly those projections, so B is the only remaining modality even for a student who does not know when CBCT is appropriate.",
+          "suggestion": "Describe the persistent superimposition on adequate periapical, shifted and occlusal views and the treatment decision that depends on depth. Remove the blanket exclusion. Include a larger-field CBCT alternative if field selection is to be tested, with a source supporting field size."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The manufacturer's stated compatibility with ‘steam processing’ points directly to D, the only steam method. A student can match steam with an autoclave without knowing the CDC rule for a reusable intraoral holder.",
+          "suggestion": "Describe the holder as reusable and heat-tolerant. Word D as ‘Clean it and heat-sterilize it according to the manufacturer's instructions’ or retain the autoclave option and explain steam in the rationale."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B is the best consensus answer, but ‘which clinical assessment is still needed’ is broad enough to invite C as part of evaluating the patient's food impaction complaint.",
+          "suggestion": "Ask which findings most directly guide the decision to restore this proximal lesion under the 2019 consensus."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0114",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0115",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The rationale for A treats even width as proof that the ligament space is not widened. A uniformly wide space could still be enlarged, although the other findings support D.",
+          "suggestion": "Specify a periodontal ligament space of normal, uniform width, ideally confirmed on a periapical view."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation for A uses uniformity of the ligament space to exclude widening. A space can be uniformly widened. The remaining findings still favor B.",
+          "suggestion": "Describe the periodontal ligament space as uniform and of normal width compared with adjacent teeth. Refer to the normal width when excluding A."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0116",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0117",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "C is the strongest combination, but the explanation and A's feedback say that apparent clearance on periapical and panoramic films settles implant proximity despite persistent numbness. Two-dimensional projections can miss the three-dimensional relationship to the nerve, particularly near the mental foramen. IMP-4 explicitly lists postoperative neurosensory impairment as an indication for CBCT. Requiring a separate unresolved question could discourage timely investigation.",
+          "suggestion": "Keep C and describe A as apparent clearance on conventional views. Explain that both sensory deficits need prompt assessment and may justify CBCT if nerve involvement remains in doubt. C has the additional explicit uncertainty on the initial films. Remove the claim that A requires a separate clinical question."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "A gives the strongest combined indication, but the explanation and B rationale say that periapical and panoramic views establish clearance. Apparent separation on projections can leave the three-dimensional relationship to the canal or mental nerve uncertain. IMP-4 explicitly lists postoperative neurosensory impairment as an indication for CBCT. Persistent numbness in B can itself raise an unresolved question about nerve injury.",
+          "suggestion": "In B and D say the views suggest clearance. Explain that both A and B require prompt assessment and may warrant CBCT. A adds explicit uncertainty about implant proximity. Remove the claim that B requires a separate question before considering CBCT."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The visible band supports inadequate tongue contact in D. It does not establish that the lips stayed closed or that the patient actively lowered her tongue.",
+          "suggestion": "Phrase D as 'The patient left a gap between her tongue and palate.' Keep C as the distinct lip-position error."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXS-3 supports D by general justification principles. RXS-5, printed under R08, directly addresses using previously acquired radiographs.",
+          "suggestion": "Add RXS-5 to support reviewing the existing periapical image before another exposure."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXS-3 supports C through general justification of exposure. The direct ADA recommendation to use prior images is quoted under R08 only.",
+          "suggestion": "Include RXS-5 here and specify that the recent periapical view covers the upper incisors."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0112",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "OSC-4 recommends two films reviewed by parallax but does not explain the maneuver that distinguishes B from A, C and D. RXQ-11 describes standard paralleling geometry, and RXS-7 concerns CBCT selection. Neither establishes the relative movement rule.",
+          "suggestion": "Add a source describing tube localization by changing the beam angulation and comparing apparent displacement against a fixed landmark. Specify tube angulation in the options so the intended change is clear."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "OSC-4 names two-view parallax but never describes the feature that distinguishes C from A, B and D. RXQ-11 describes standard paralleling geometry and RXS-7 concerns CBCT selection. None of the quoted passages explains changing the tube position and comparing apparent displacement against a reference root.",
+          "suggestion": "Add a source describing the tube-shift rule and relative image movement. Specify a known horizontal tube shift in the explanation and relate the apparent movement of the tooth to the direction of that shift."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem names both 2026 and 2012 even though B tests how to use a referral image under current guidance. The older date adds no decision point.",
+          "suggestion": "Open with “Under the 2026 ADA recommendations” and retain the question about the first step."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The opening sentence about the 2012 guide concerns which structures to assess. The question about the direction of measurement error depends on RAD-2.",
+          "suggestion": "Start with the discrepancy at tooth 19. Keep the 2025 review as the basis for A."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The opening sentence about the historical guide concerns what to assess. It contributes little to interpreting the discrepancy in B, which rests on RAD-2.",
+          "suggestion": "Start the stem at 'At tooth 19' and keep the evidence about the limitations of two-dimensional imaging in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0125",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option that describes a surgical choice in a stem emphasizing unclear anatomy before surgery. A and C invoke routine practice, and R03 has already explained how to stage the disease in B. This makes the intended level-3 judgment unusually easy to bypass.",
+          "suggestion": "Offer competing surgical uses of the scan. For example, have one distractor propose confirming a resection already chosen regardless of the scan findings and another propose measuring a distal defect already delineated on conventional views. Keep D contingent on resolving the furcation anatomy."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0135",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The findings report overlap at the contact, but the explanation for A assumes that it prevents assessment of the proximal surfaces. Slight overlap can leave both surfaces diagnostically readable. In that case A could avoid an unnecessary repeat exposure, even with recent caries experience.",
+          "suggestion": "Specify that the recent bitewings show the crests clearly but the overlap obscures the distal surface of tooth 19 and the mesial surface of tooth 18 enough to preclude caries assessment. This establishes the need for C."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation for D assumes the overlap makes the proximal surfaces unreadable. The box only says the images overlap at that contact. Slight overlap need not justify a repeat exposure.",
+          "suggestion": "Specify that the overlap obscures the proximal surfaces of teeth 18 and 19 enough to prevent assessment for caries."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0155",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Only C and D begin with an indefinite article, visually grouping the two cyst options.",
+          "suggestion": "Remove the leading “A” from C and D so all four options read as diagnostic terms."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0149",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The negative lead-in asks for the LEAST reason to escalate imaging. A alone describes a “stable, painless” implant. B, C and D all describe new or overt complications and share the same “after” construction. A student can select the sole reassuring option without knowing the ACP imaging recommendation.",
+          "suggestion": "Put the uncomplicated crestal bone follow-up in the stem and ask which imaging protocol the ACP recommends. Offer four parallel protocols that vary the modalities and when to use them, with periapical and/or panoramic imaging as the key."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, C and D all use 'after' followed by a new complication. B alone describes a 'stable, painless' implant. With LEAST in the stem, students can select the lone reassuring option without knowing when conventional views suffice.",
+          "suggestion": "Use parallel clinical questions after conventional imaging. Give B a plausible concern such as a small mesial crestal change clearly measurable on matched periapicals. Have A, C and D ask about unresolved anatomic relationships relevant to their respective complications. Keep B free of signs of an unresolved complication."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-rad-0132",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "“Continues in a new direction” supplies both parts of B in everyday language. A and D leave a continuing photon with zero energy, and C describes absorption of a photon that continues. The option structure allows a student to solve the item without knowing either interaction.",
+          "suggestion": "Give the interaction name in the stem and ask what the simulation should show in Compton scattering. Use parallel descriptions pairing electron ejection or no ejection with plausible photon outcomes such as disappearance, deflection at unchanged energy, or deflection at reduced energy. Avoid pairing a continuing photon with total energy loss."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem supplies both parts of B in ordinary language. A photon that 'continues in a new direction' scatters and must retain energy. C and D pair the interaction names with physically incompatible energy losses, leaving little use for the outer-electron clue.",
+          "suggestion": "Describe an ejected outer electron and a lower-energy photon detected at an angle, leaving the identity of that photon for students to infer. Ask which process produced it and use physically plausible alternatives such as coherent scattering and characteristic radiation after photoelectric absorption. Add supporting fact records for any new mechanisms."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

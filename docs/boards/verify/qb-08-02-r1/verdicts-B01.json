@@ -1,0 +1,144 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation restates the label's one-hour wait but never says why it exists (the film lowers oral pH, so brushing softened enamel too soon can wear it).",
+    "suggestion": "Add one short clause on the reason, if a cited fact supports it."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "OPI-11 (dental pain in a patient on buprenorphine) supports neither the key nor any why line; at most it touches 'He should continue treatment'.",
+    "suggestion": "Cite OPI-12 alone."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line C argues from logic (patients don't choose to prescribe) although the stem asks which step has the strongest evidence.",
+    "suggestion": "Add that the review does not rate a patient leaflet as a proven way to change dentists' prescribing, if the source supports it; otherwise leave as is."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The only evidence that this product is authorized is the shop's claim, and many e-cigarettes sold in shops are not authorized, yet every option accepts it as fact. The key is unaffected because all four options do so.",
+    "suggestion": "Add to Findings or History: 'Her brand is on FDA's list of authorized e-cigarettes.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Options A and B say 'cleared for sale'. FDA uses 'cleared' for 510(k) devices; the term for tobacco products is 'authorized', and this item tests exactly that vocabulary.",
+    "suggestion": "Change 'It's cleared for sale' to 'It's authorized for sale' in A and B."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Option D says only 'another day', while the ADA figure the item teaches is at least 24 hours; the link appears only in the explanation.",
+    "suggestion": "Optional: 'Rebook him for at least 24 hours from now, and go over consent again then', keeping lengths balanced."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the smallest option and every distractor is an overdose, so no option catches a student who underdoses.",
+    "suggestion": "Replace 1,650 mg with 550 mg (25 mg/kg) and update why line B."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The printed quotes under IE-5 confirm drug choices only; the 50 mg/kg figure that decides the key has no verbatim quote (the fact's own note says so). The dose is correct per AHA 2021.",
+    "suggestion": "Add a quotable source for the pediatric dose when one is available."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "In C, 'unless he relapses' does not fit a patient who is still using several times a day, and its why line is circular ('Holding it back until a relapse exposes him to that relapse').",
+    "suggestion": "Reword C to 'with medicine held back unless that fails' and the why line to 'He needs medicine now. Waiting for counseling to fail leaves him at risk of overdose.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which first injectable glucagon dose should be administered to her' is awkward.",
+    "suggestion": "Use 'What initial dose of injectable glucagon should she receive while waiting for EMS?'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The memory cue uses '>=20 kg' and '<20 kg' symbols.",
+    "suggestion": "Write '20 kg or more: 1 mg; under 20 kg: 0.5 mg'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the smallest option and no distractor is an underdose.",
+    "suggestion": "Optional: replace 2 mg with 0.25 mg and update why line C."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'It works on any opioid, prescribed or not' is broad: some opioids (for example buprenorphine or potent fentanyl analogs) may need repeat doses.",
+    "suggestion": "Say 'It works on prescribed opioids as well as street opioids; a second dose may be needed after 2-3 minutes.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The 'call 911 right away' half of the key rests on the EM-3 claim, but neither printed EM-3 quote contains it.",
+    "suggestion": "Add the Quick Start Guide's quote on calling 911 to EM-3."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

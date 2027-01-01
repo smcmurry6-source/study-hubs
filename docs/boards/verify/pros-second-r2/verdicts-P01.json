@@ -1,0 +1,109 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Glycemic control is not given, so a student could argue for diabetes, and 'linked in a meta-analysis' reads like a source note.",
+    "suggestion": "Add 'HbA1c 6.7%' to the box and ask 'Which part of her history most raises her risk of implant failure?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D says hypertension is not among the factors the pooled analyses linked to failure, but the cited record does not show hypertension was studied.",
+    "suggestion": "Say 'The cited analyses give no evidence that treated hypertension raises failure risk'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which is used to check' has no noun, and the paired paste options make this a very easy vocabulary check.",
+    "suggestion": "'Which method is used to check ...'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Teeth 6 to 11 are being extracted today, so anterior bone loss is obvious from ordinary healing, without knowing the combination syndrome. B (bone gain) and D (little change after extractions) are throwaway options.",
+    "suggestion": "Set the stem years after healing and ask which pattern of change the prostheses favor, with options such as 'anterior resorption with tuberosity enlargement', 'uniform resorption of the whole ridge', 'tuberosity resorption with anterior preservation' and 'mainly palatal vault resorption'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'as the ADA summarizes it' is source attribution that does not belong in a stem.",
+    "suggestion": "'Which daily cleaning routine should he follow for his denture?'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (brushing while the denture is in the mouth) is weak, and A is the only option with two qualifiers.",
+    "suggestion": "C: 'Soak it in diluted household bleach and rinse well'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "A state statute is not national board content, the patient box plays no part, and A follows from common sense.",
+    "suggestion": "Drop the box, or move the point to a jurisprudence set."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (titanium alloy) is a throwaway because no titanium is listed.",
+    "suggestion": "Replace with 'Noble metal alloy is not assigned because silver content is unknown' or a second plausible class rule."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem never names the outcome being compared, so 'does at least as well' has no measure until the second half of each option mentions survival. The options read as fragments rather than counseling statements.",
+    "suggestion": "Stem: 'What should she be told about 5-year survival of an implant crown compared with a tooth-supported bridge?' Write each option as a full sentence, such as 'It is similar or higher for the implant crown, and survival does not mean free of complications'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The hedged 'at least as well' against 'clearly better', and the plainly wrong 'survival means problem-free', let a test-wise student choose C.",
+    "suggestion": "Use parallel strength, for example 'higher for the implant crown' and 'higher for the bridge'."
+   }
+  ]
+ }
+]

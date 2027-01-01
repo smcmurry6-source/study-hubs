@@ -1,0 +1,114 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Identifying D from the named mechanism is direct recall. No patient finding affects the choice.",
+        "suggestion": "Use cognitive level 1, or require application of the mechanism to a treatment decision."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The CC26 tag has an empty secondary code shown as (+).",
+        "suggestion": "Remove the empty (+) unless a secondary code is intended."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The CC26 tag has an empty secondary code shown as (+).",
+        "suggestion": "Remove the empty (+) unless a secondary code is intended."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "AF-1 summarizes the holding instruction correctly, but the only label quotation covers A, C and D. It omits the contact time that makes B the single exception in a question explicitly about the label.",
+        "suggestion": "Add the sentence from the same adult dosing section directing patients to retain the suspension in the mouth as long as possible before swallowing."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The CC26 tag has an empty secondary code shown as (+).",
+        "suggestion": "Remove the empty (+) unless a secondary code is intended."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The options let students narrow the choice to B or D by matching the name tramadol, then pick B by pairing ultrarapid with increased. That sidesteps knowing which metabolite CYP2D6 produces.",
+        "suggestion": "Use O-desmethyltramadol and N-desmethyltramadol in the paired options, with the corresponding source support, or ask which of several tramadol metabolites mediates this risk."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "In a 16-year-old case, the unqualified phrase “even at labeled doses” may suggest a labeled pediatric dose exists for this indication. The key and advice to avoid tramadol are sound.",
+        "suggestion": "State that ultrarapid metabolizers should avoid tramadol because excessive M1 can cause life-threatening respiratory depression. Omit the dosing phrase or explicitly refer to labeled adult doses."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A alone repeats “tingling” from both the complaint and the findings. A is also the only option starting with “At” and the only stage already described in the case.",
+        "suggestion": "Use a single description of a familiar burning sensation, then give parallel choices such as “When warning symptoms begin,” “When redness appears,” “When blisters form” and “When blisters break.”"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The CC26 tag has an empty secondary code shown as (+).",
+        "suggestion": "Remove the empty (+) unless a secondary code is intended."
+      }
+    ]
+  }
+]

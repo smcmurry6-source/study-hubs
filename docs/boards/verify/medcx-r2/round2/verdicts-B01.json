@@ -1,0 +1,188 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and memory cue teach 'use the more severe component', but 172/98 is stage 2 on both values (172 >= 140 and 98 >= 90), so the item never exercises that rule. That also makes 'stage 1 is the tempting wrong answer' unconvincing, because neither value is anywhere near the stage 1 range.",
+        "suggestion": "Reword the explanation: 'Both 172 (>= 140) and 98 (>= 90) fall in stage 2; when the two values fall in different categories, the higher one decides.' Or name hypertensive crisis as the tempting answer, since the reading is high. The box reading is shared with R02, so leave it as it is."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B, C and D all begin 'Proceed'. A is the only option that does something different, and it is also the cautious one, so a test-wise student picks it without knowing the ADA 160/100 rule.",
+        "suggestion": "Add a second plausible non-proceed option, for example replace D with 'Send him for urgent medical evaluation today'. That is wrong: the footnote's same-day referral is for systolic above 180 or a patient with symptoms, and he has neither. The four options then split 2 defer and 2 proceed."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D ('Proceed because he has no oral pain') is implausible. Nobody believes pain status overrides a blood pressure of 172/98, so it does not pull any student.",
+        "suggestion": "Replace it as above, or with another plausible wrong plan, such as 'Proceed using local anesthetic without epinephrine'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'the ADA dental guide' is vague and does not say it is the blood pressure guide. R06 names it differently ('the ADA guide for adult outpatient dental care').",
+        "suggestion": "Use one name in both items, for example 'the ADA's practical guide to blood pressure in adult outpatient dental care'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A and D state the deciding feature outright ('that manipulates gingival tissue' / 'without gingival manipulation'). A student who remembers only the phrase 'gingival manipulation' answers correctly without knowing which procedures qualify. A and D are also an obvious complementary pair, which signals that one of them is the key.",
+        "suggestion": "Name the procedures plainly and let the student judge whether each manipulates tissue: A 'Scaling and root planing' (key), B 'Bitewing radiographs', C 'Placing a removable partial denture', D 'Local anesthetic injection through noninfected tissue'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'meets the AHA criterion' does not say which criterion or what it is for. In a case set that just used the ACC/AHA blood pressure categories (R01, R02), it could even be read as a blood pressure criterion.",
+        "suggestion": "Stem: 'For this patient with a transcatheter pulmonary valve, for which planned procedure does the AHA recommend antibiotic prophylaxis against infective endocarditis?'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C ('Adjusting an orthodontic appliance') is implausible for the 72-year-old in the box, even though the stem reads as generic.",
+        "suggestion": "Use an adult procedure from the AHA's not-recommended list instead (placing a removable prosthesis, a radiograph, an anesthetic injection through noninfected tissue)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This item is tagged CC1, while R07 on the same prophylaxis topic is tagged CC8. Cognitive level 2 is generous for recalling a procedure list.",
+        "suggestion": "Tag the IE prophylaxis items consistently, and set cognitive level 1 unless the options are reworked as above."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A ('Prophylaxis for the knee whenever gingival bleeding is expected') and B ('Amoxicillin before each cleaning to protect the knee') mean the same thing for a cleaning, which always causes gingival bleeding. Since both cannot be right, a student can drop both. D is then the lone 'no action' option, and it alone echoes the stem's 'the knee replacement itself' ('the knee itself').",
+        "suggestion": "Replace A with a distinct, plausible wrong rule: 'Prophylaxis because the joint was replaced within the last 5 years'. That echoes the outdated advice tying prophylaxis to time since replacement. Reword D without 'itself', e.g. 'No antibiotic prophylaxis for the joint'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK6 (pathology) fits less well than FK8 (pharmacology) for an antibiotic prophylaxis decision.",
+        "suggestion": "Consider FK8."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'its 2014 review', which blurs the dates: the guideline is the ADA's 2015 guideline (Sollecito et al.), built on a systematic review carried out in 2014.",
+        "suggestion": "Say 'The 2015 ADA guideline, based on a 2014 systematic review, ...'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box says 'Reports no limitation in routine daily activities', but ASA III is defined as severe systemic disease with substantive functional limitation. The stem bypasses this by asserting the physician's ASA III, but a careful student may be thrown by the conflict.",
+        "suggestion": "Drop or soften the 'no limitation' line, or anchor ASA III to the box (her poorly controlled hypertension at 166/96 is an ASA III example)."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The ASA-3 quote does not contain the text that the why lines for A and D rely on: a history of MI, CVA, TIA or CAD/stents more than 3 months ago is ASA III. Only the claim paraphrase says it.",
+        "suggestion": "Add the verbatim Table A1 phrase 'History (>3 months) of MI, CVA, TIA, or CAD/stents' to ASA-3."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for recalling where the 3-month cutoff falls among the ASA examples.",
+        "suggestion": "Set cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C and D each carry a justification that the student can disprove by comparing it with 166/96: C says 'the ACC/AHA surgical threshold is exceeded' (it is not: 180/110), and D says 'as for readings above 180/109 mm Hg' (hers is not). Both fall without any knowledge of the ADA rule, leaving A vs B.",
+        "suggestion": "Remove the self-refuting reasons and use plans that are plausible but wrong, for example C 'Postpone the extraction until her pressure is below 140/90 mm Hg' and D 'Give an additional dose of her metoprolol and proceed'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'best plan for today's extraction' with the key 'Proceed with the scheduled extraction today' leaves out the IE prophylaxis she also needs (R07, R08). The stem means blood pressure only, but it does not say so.",
+        "suggestion": "Stem: 'Considering her blood pressure, what does the ADA guide call for today?'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A ('An extraction calls for prophylaxis in every adult patient') uses an absolute that appears only in a distractor, and it is eliminated without any knowledge. B (hypertension) is weak too, so D (2-year timing) is the only real distractor. The key also repeats the box's 'prosthetic ... valve' word for word.",
+        "suggestion": "Replace A with a plausible wrong reason, such as 'Her beta-blocker therapy raises her risk of endocarditis after a bacteremia' or 'A transcatheter valve qualifies only in the aortic position'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem assumes she needs prophylaxis, so the case set never asks the student to decide whether she does, which is the core clinical judgment.",
+        "suggestion": "Consider 'Does she need IE prophylaxis before the extraction, and why?', with one option 'No: the valve was placed more than 6 months ago'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'AHA high-risk group': the AHA's term is conditions with the highest risk of adverse outcome from IE.",
+        "suggestion": "Use 'AHA highest-risk group'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A ('only after') and C ('beginning the day after') fall on timing alone, leaving B vs D. She has no allergy, so clindamycin was never her drug even under the 2007 regimens. The item can be answered without knowing the 2021 removal of clindamycin that the explanation is built around.",
+        "suggestion": "Make all four options a single dose 30 to 60 minutes before, with doses: 'Amoxicillin 2 g' (key), 'Cephalexin 2 g', 'Azithromycin 500 mg', 'Clindamycin 600 mg'. The student must then know that she needs the first-line drug because she has no allergy."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The why line for A says the regimen is 'given before treatment, not after it'. The AHA allows the dose up to 2 hours after the procedure if it was missed beforehand, so this teaches a false absolute. A's and C's why lines also never mention that azithromycin and cephalexin are alternatives for penicillin allergy, which she does not have.",
+        "suggestion": "A: 'The dose belongs 30 to 60 minutes before; giving it afterward, within 2 hours, is only a fallback when the dose was missed, and azithromycin is an alternative for penicillin allergy, which she does not have.' C: add that cephalexin is an allergy alternative, also given as a single dose before treatment."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and the why line for B call clindamycin the tempting answer only because it was removed. They do not say that, with no allergy, amoxicillin is first-line regardless.",
+        "suggestion": "Add to B: 'Even before 2021, clindamycin was only an alternative for penicillin allergy; she has none.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The options give no dose, so a 'regimen' is incomplete.",
+        "suggestion": "Add '2 g' to the key (and doses to the others, as above)."
+      }
+    ]
+  }
+]

@@ -1,0 +1,276 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 13,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0243",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key D is the longest option and the only one with 'Sudden', which matches the sudden rise the box shows (112/70 to 178/106).",
+          "suggestion": "Trim D to 'Damage to small kidney vessels'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C leans on the reading 'staying high after ten minutes'. An anxious patient can stay high for ten minutes, so that alone does not exclude fear. The normal readings at three earlier visits, the size of the rise and the week of headache are the stronger reasons.",
+          "suggestion": "Reword why C: 'Fear can raise blood pressure for a short time, but her last three dental visits were normal, and fear does not explain a week of headache.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0237",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key C is the only named syndrome, and the only option that does not name a condyle or joint, so it stands out from A, B and D.",
+          "suggestion": "Optional: phrase it like the others, for example 'Poor growth of the jaw and ear before birth (craniofacial microsomia)', but watch the length."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box does not say the skin tag has been there since birth, although the reasoning depends on it being congenital.",
+          "suggestion": "Write 'Small, soft skin tag in front of the left ear since birth'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Many students know this condition as hemifacial microsomia, the name used in the cited record EMB-11. The item never links the two names.",
+          "suggestion": "In the explanation: 'craniofacial microsomia (also called hemifacial microsomia)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Here for a cleaning' is a reason for the visit, not a finding, but it is listed under Current Findings.",
+          "suggestion": "Move it to the history."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Standard precautions apply as they do for everyone' understates the 2013 cystic fibrosis infection-control guideline the item rests on. From my own knowledge (it is not in the cited record), that guideline also asks staff to use contact precautions, a gown and gloves, for every patient with cystic fibrosis in outpatient and inpatient care. A student could conclude that nothing beyond standard precautions is ever advised. The key is not affected.",
+          "suggestion": "Check the guideline, then reword: 'Standard precautions still apply, and the cystic fibrosis guideline adds a gown and gloves for staff.' If it cannot be sourced, delete the sentence."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The HIV sentence and quote in GIM-28 support nothing in this item.",
+          "suggestion": "No change to the item is needed; drop the HIV part of the record if no other item uses it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Key B names both age and sex, but the explanation and why B justify only sex (no monthly blood loss). His age matters too, because bowel cancer is more common in older adults.",
+          "suggestion": "Add to why B: 'and at 63 the chance of a bowel cancer is higher'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Men and women past menopause have no monthly blood loss' can be misread as 'past menopause' applying to both.",
+          "suggestion": "Write 'Men, and women past menopause, have no monthly blood loss'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Here for a crown on tooth 19' is listed under Current Findings but is the reason for the visit.",
+          "suggestion": "Write 'Tooth 19 is ready for a crown', or move it to the history."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0241",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation sends her for blood tests but says nothing about her eyes, although the item is about a corneal inflammation that can appear in the teens and threaten sight.",
+          "suggestion": "Add: 'Ask about eye pain, light sensitivity or blurred vision, and refer her for an eye exam.' Also say that a parent or guardian is included, since she is 16."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0232",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The box says tooth 30 needs extraction and the infusion is two weeks away, but the explanation gives only the infection-control advice. It leaves open whether to extract before the immune-suppressing drug starts.",
+          "suggestion": "Add: 'Ask the rheumatologist about timing, so the extraction can be done and heal before the first dose.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B (the core antibody could block the drug) is weak. Few students would believe that an antibody to a virus blocks rituximab.",
+          "suggestion": "Consider 'Rituximab could turn the core antibody test falsely positive', or leave it as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Rejecting B rests on the problem with historical controls. BIA-5's claim mentions 'chronology bias (historic controls)', but its printed quotes only name chronology bias and never explain it. The other BIA-5 text, on misclassification, is not relevant here.",
+          "suggestion": "Add a quote that describes the historic-control problem, or cite a record on concurrent controls."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item has no dental link: a relative's cancer drug, with the advice to send questions to the oncologist.",
+          "suggestion": "Optional: make the person taking the drug a dental patient. The evidence skill being tested can stay the same."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0238",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for A, B and D (coat sugars, one viral protein, inactivated toxins and pieces of bacteria) rest only on GIM-26's conditions line. The one printed quote about vaccine types names only the diphtheria and tetanus vaccines.",
+          "suggestion": "Add a quote for the pneumococcal, hepatitis B and acellular pertussis vaccines."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0242",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B (airway behind the tongue) and D (windpipe) are both airway blockages, ruled out by the same clue for the same reason. A test-taker can discard them as a pair.",
+          "suggestion": "Replace D with a nerve option that needs its own reasoning, for example 'The spinal cord in the lower back', which is also narrowed in achondroplasia but does not control breathing."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation quotes the tempting answer as \"Half is missing\", which is not the wording of option C ('half of her collagen is missing').",
+          "suggestion": "Write: 'Ana, because half of her collagen is missing, is the most tempting wrong answer...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

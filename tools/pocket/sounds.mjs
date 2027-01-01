@@ -1,0 +1,9 @@
+#!/usr/bin/env node
+/* The game's sound as it is on the audio site, into tools/pocket/music/out/ (never committed): what tools/boards/play-link.mjs, reel.js and push.mjs read there. For a session that changes no sound: a second
+   render isn't the same file to the last byte, and list.json names files by theirs.
+     node tools/pocket/sounds.mjs        fetches what isn't there, and leaves anything of another take where it is, and says so */
+import { createHash } from "node:crypto"; import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs"; import { dirname, join, resolve } from "node:path"; import { fileURLToPath } from "node:url"; import { AUDIO_SITE } from "../audio/site.mjs";
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../.."), OUT = join(ROOT, "tools/pocket/music/out"), { files } = JSON.parse(readFileSync(join(ROOT, "src/boards/pocket/sound/list.json"), "utf8")), sum = b => createHash("sha1").update(b).digest("hex").slice(0, 10);
+mkdirSync(OUT, { recursive: true }); const todo = [], other = []; for (const [n, [hash]] of Object.entries(files)) { const f = join(OUT, n + ".mp3"); if (!existsSync(f)) todo.push([n, hash, f]); else if (sum(readFileSync(f)) !== hash) other.push(n); }
+let got = 0; const failed = [], line = async () => { while (todo.length) { const [n, hash, f] = todo.shift(); try { const r = await fetch(`${AUDIO_SITE}hubs/boards/game/${n}.${hash}.mp3`); if (!r.ok) throw new Error(r.status); const b = Buffer.from(await r.arrayBuffer()); if (sum(b) !== hash) throw new Error("not the file it's named as"); writeFileSync(f, b); got++; } catch (e) { failed.push(`${n}: ${e.message}`); } } };
+await Promise.all(Array.from({ length: 8 }, line)); console.log(`${got} fetched, ${Object.keys(files).length - got - failed.length} there already`); if (other.length) console.log(`another take than list.json names: ${other.join(", ")}`); if (failed.length) { console.error(failed.join("\n")); process.exit(1); }

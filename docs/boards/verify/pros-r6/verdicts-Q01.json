@@ -1,0 +1,18 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {
+    "id":"R04",
+    "verdict":"fix",
+    "issues":[
+      {
+        "check":"rationale",
+        "severity":"medium",
+        "detail":"B is the best choice, but its explanation says the inserts must be ‘rated for the full angle.’ The 25° in the stem is the total divergence between implants. Each insert accommodates the angle of its own implant relative to the denture’s path of insertion. IMP-27 gives a system-level figure of 40° and does not specify extended-range insert ratings.",
+        "suggestion":"Use ‘Self-aligning Locator studs to accommodate implant divergence’ for B. Explain that the insertion path must keep each implant within its insert’s angular limit. If retaining the extended-range specification, cite the relevant manufacturer’s instructions distinguishing per-implant limits from total divergence."
+      }
+    ]
+  },
+  {"id":"R05","verdict":"pass","issues":[]}
+]

@@ -1,0 +1,176 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Options C and D both begin 'A periodontal abscess, which...', while A and B each name a different diagnosis. The overlap tells students the diagnosis is periodontal abscess, and between C ('can wait... since it drains') and D ('needs prompt care') common sense picks D. A student can get the item right without being able to tell a periodontal abscess from an endodontic abscess or necrotizing disease.",
+        "suggestion": "Either test the diagnosis alone with four different diagnoses (periodontal abscess; endodontic abscess draining through the pocket; necrotizing periodontitis; gingival abscess confined to the marginal gingiva) and move the urgency point to its own item, or balance the pairs (periodontal abscess, prompt care / periodontal abscess, can wait / endo-periodontal lesion, prompt care / endo-periodontal lesion, can wait) so the diagnosis can't be read from how often a phrase appears."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation calls necrotizing disease 'the tempting wrong answer', but in this option set the strongest lure is C (periodontal abscess, can wait because it drains).",
+        "suggestion": "Name the lure that fits the final option set, or address both."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key C is slightly the longest option, and it is the only one that answers the stem's 'because of its furcations' head-on ('furcation involvement is no reason to extract').",
+        "suggestion": "Even out the option lengths, for example by adding a short reason to D ('No: leave the pocket alone; it drained and has healed')."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key gives the guideline's full 3-to-12-month range. For this patient (stage III, grade B, Class II furcations, a recent abscess), her risk would set the short end, and a student may wonder whether 12 months is being offered as acceptable for her.",
+        "suggestion": "Add one sentence to the explanation saying her risk profile keeps her near the 3-month end of the range."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the two diseases share risk factors, but it does not say that the diabetes link runs both ways: diabetes is an established risk factor for periodontitis (it is part of grading), and periodontal treatment modestly improves HbA1c. Without that, students may underestimate the diabetes connection.",
+        "suggestion": "Add a clause: diabetes raises periodontitis risk, and treating periodontitis can modestly improve glycemic control, but periodontitis has not been shown to cause diabetes."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The box gives smoking (12 a day) and HbA1c 8.1%, which match the key exactly, but nothing about weight, activity or diet (no BMI, no sedentary habits). Distractors A (weight loss and exercise) and D (dietary counseling) have nothing in the case to make them tempting, so the item is answered from the box. It never tests the guideline point it is built on: EFP says 'we do not know' whether exercise, diet or weight loss help.",
+        "suggestion": "Add a hook for A and D to the shared box, for example 'BMI 32; sedentary job' under the history (it fits a long-haul truck driver), so weight-loss and diet counseling become real alternatives that only knowledge of EFP rules out."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which risk-factor step' collides with EFP's numbered 'steps' of therapy, which option C itself uses ('belongs to step 1').",
+        "suggestion": "Reword to 'Which risk-factor intervention does the EFP S3 guideline recommend making part of his supportive care?'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is about management in supportive care, but the phase tag is 'dx'. R03 and R07 tag the same kind of item 'fu'.",
+        "suggestion": "Change the phase to fu (or plan)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The shared box says 'Generalized stage III periodontitis' with no grade. A complete 2017 diagnosis has one, and smoking 10 or more cigarettes a day plus HbA1c of 7.0% or higher make him grade C, which the explanation itself links to grading.",
+        "suggestion": "Write 'Generalized stage III, grade C periodontitis' in the box."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "He smokes 12 cigarettes a day, and smoking suppresses bleeding on probing, so his 6% may understate inflammation. The key still holds because the stem names the classification's thresholds, but the explanation misses a chance to teach this.",
+        "suggestion": "Add: smoking can mask bleeding on probing, but the 2017 thresholds are applied as measured."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Three options add something (photodynamic therapy, sub-antimicrobial-dose doxycycline, antibiotics), and the hedged 'no adjunct added routinely' stands out as the odd one, which helps test-wise students.",
+        "suggestion": "Make one distractor a non-adjunct too, for example 'Replacing ultrasonic and hand instrumentation with Er:YAG laser debridement' (EFP suggests against this), so 'no adjunct' is not the only conservative choice."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "D's why line relies on PT-7 (EFP R2.16), which is about antibiotics added to subgingival instrumentation in step 2, not to supportive care. Using it here is an extrapolation.",
+        "suggestion": "Say in the why line that EFP advises against routine systemic antibiotics in step 2 and gives no supportive-care role for them, or cite a supportive-care statement."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The 2015 ADA clinical practice guideline graded sub-antimicrobial-dose doxycycline weakly in favor as an adjunct to scaling and root planing, and US students may remember that. The stem names EFP, so the key stands, but the explanation doesn't say that other bodies differ, which the cited fact's conditions call for.",
+        "suggestion": "Add one clause: other bodies (the ADA's 2015 guideline for scaling and root planing) grade low-dose doxycycline differently, and this item follows EFP's supportive-care recommendation."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks whether 'a medicine' could be added, but option A, photodynamic therapy, is a procedure rather than a medicine.",
+        "suggestion": "Change the stem to 'whether something could be added to protect his gums'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for applying a case definition directly. R01, a similar diagnosis item, is tagged level 2.",
+        "suggestion": "Tag it cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "In this NOT item, A ('Basing the need for images on her periodontal exam') and D ('A full-mouth series every 3 years, whatever her exam shows') say opposite things, so one of them has to be the key. The absolute 'whatever her exam shows', found only in D, then gives it away. Students can answer by logic without knowing the ADA/FDA guide.",
+        "suggestion": "Drop the absolute and the mirror: write D as 'A full-mouth series on a fixed 3-year schedule for periodontal recall', and replace A with another consistent choice that isn't D's opposite, for example 'Vertical bitewings of the posterior sextants to assess crestal bone levels' (the guide's 'selected bitewing... images')."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "R02 asks nearly the same thing (tooth 3, Class II furcation, 'take it out / lost cause because of its furcation'), and R02's key ('furcation involvement is no reason to extract') rules out R10's option B. A student who sees R02 first gets part of R10 for free.",
+        "suggestion": "Point R10 at the patient-factor idea (her smoking) or use a different tooth, or make sure the two never appear in the same set."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key C is the only option that is inclusive and hedged ('both count', 'can change'), and D carries an absolute ('whatever she does'). A is a fair competitor, so this is only polish.",
+        "suggestion": "Remove the absolute from D, for example 'Its prognosis is set by its current bone and furcation levels'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box's tooth 3 numbers barely fit together: CAL 4 mm is about the root trunk length at the buccal furcation of a maxillary first molar (about 4 mm), so a Class II buccal furcation calls for at least that much attachment loss there. Also, a probing depth (5 mm) larger than the CAL puts the margin coronal to the CEJ, which is unusual in a treated stage III patient.",
+        "suggestion": "Use, for example, 'probing depth 5 mm, CAL 6 mm (1 mm recession)'."
+      }
+    ]
+  }
+]

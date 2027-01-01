@@ -1,0 +1,144 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Under the Fuss and Trope scheme, a small, freshly repaired perforation anywhere apical to the crestal bone (mid-root included) is grouped as good prognosis, and only crestal ones are poor. Ranking C above A therefore depends on the BDJ review's 'coronal or mid-root' wording. Most texts still rank apical above mid-root, so C stays the best answer, but a well-read student could hesitate between A and C.",
+        "suggestion": "Optionally say 'far from the gingival sulcus' in C's why line, or note in the explanation that the closer a perforation is to the crestal bone and sulcus, the worse its prognosis, so the ranking has a principle behind it and not only a source quote."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the small mid-root perforation (A) tempts students 'chosen for its size'. But C is just as small, so size cannot be why anyone picks A over C. The more natural trap is B: a coronal perforation that seems easy to reach and repair.",
+        "suggestion": "Rewrite the trap sentence: 'The tempting wrong answer is the small coronal perforation, which looks easiest to reach and repair; but at the crestal bone it communicates with the sulcus and does worst.' Or say that A tempts because mid-root sounds safely below the bone."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem's 'repaired at the visit it happened' is awkward.",
+        "suggestion": "'Each perforation below was repaired at the same visit in which it occurred.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option A gets both halves wrong, so even a weak student can strike it at once. The item then works as a three-option question.",
+        "suggestion": "Optionally replace A with 'Symptomatic irreversible pulpitis; asymptomatic apical periodontitis', so every distractor turns on one half of the pair."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The key rests on the ESE's split between full and partial pulpotomy, which the US AAE 2021 statement does not make. That statement leaves the amount of pulp removed to tissue assessment and hemostasis, and there is clinical evidence for partial pulpotomy in symptomatic irreversible pulpitis. The stem fences the answer to the ESE and the explanation admits the AAE difference, so the key holds. Still, for a US board exam this is guideline-specific detail, and students may come away thinking partial pulpotomy is wrong for spontaneous pain in every setting.",
+        "suggestion": "Keep the ESE naming in the stem. Consider adding one clause to C's why line: 'under the AAE statement, how much pulp is removed is decided at the chair by tissue assessment and hemostasis.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line says 'her caries reaches the pulp', but the box only says the radiograph shows caries reaching the pulp. A radiograph alone does not prove an exposure.",
+        "suggestion": "Change it to 'her caries reaches the pulp on the radiograph and she has spontaneous pain; indirect capping is for a pulp that can be kept unexposed in a tooth without irreversible pulpitis.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem does not say what stage of vital pulp treatment the bleeding comes at. Standard teaching (AAE; the BDJ review the item cites) is stepwise: a direct exposure or partial pulpotomy that will not stop bleeding moves to a full pulpotomy at the canal orifices, and only a failed full pulpotomy moves to pulpectomy. C's why line ('even after a partial or full pulpotomy, pulpectomy and root canal treatment should be considered') teaches skipping the full-pulpotomy step. C is still the best of the four options here, but the lesson as written is incomplete.",
+        "suggestion": "Pin down the stage in the stem: 'Suppose that after a full pulpotomy of tooth 19 to the canal orifices, bleeding from the radicular pulp stumps cannot be controlled after 10 minutes under a pellet soaked in sodium hypochlorite.' Then rewrite C's why line and the memory cue as 'No hemostasis after a full pulpotomy = too inflamed: go on to pulpectomy and root canal treatment (after a failed partial pulpotomy, go deeper to a full pulpotomy first).'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and the why lines for A and B say a hemostatic agent such as ferric sulfate 'masks' the bleeding. None of the printed fact records support this.",
+        "suggestion": "Add a fact record for the hemostatic-agent point, or reword A's why line to rest on the cited idea that bleeding marks inflammation: 'stopping the bleeding chemically does not change the inflammation it signals.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why lines for A, B and C say the statement 'reports [calcium silicate cements] ahead of' calcium hydroxide, glass ionomer and resin. The printed quotes support only 'MTA is one of many tricalcium silicates' and the 85 to 100 percent range. The EN-57 record's own conditions also say not to key a comparison between named materials.",
+        "suggestion": "Make the distractor why lines rest on the 'contemporary material' wording: 'calcium hydroxide is the traditional material, not the contemporary one the statement names.' Or add a verbatim quote that supports the comparison."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's word 'contemporary' echoes the statement's section title, and the explanation openly sets up calcium hydroxide as 'traditional'. A student who knows only that calcium hydroxide is old can get to D by elimination.",
+        "suggestion": "Optionally ask 'Which material is the AAE's 2021 statement's choice to place over the pulp stumps?' and drop 'contemporary' from the stem."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'As soon as practical' in B and 'as soon as possible' in the explanation and why lines are worded slightly differently.",
+        "suggestion": "Use 'as soon as possible' in B to match the cited source, or keep 'practical' everywhere."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D's why line ('it is kept for when the diagnosis is in doubt') gives the exact key of R08 (periapical first, CBCT only when in doubt). The two are separate items, so it only matters if R07's feedback is shown before R08.",
+        "suggestion": "Shorten D's why line to 'With no symptoms and normal apical tissues on the periapical radiograph, nothing here calls for CBCT.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The options form a 2 x 2 x 2 grid (loose or bound, short or at working length, gentle or firm), and the key is the only one with every safe-sounding feature. Common sense can reach A without knowing the technique, so the item will discriminate poorly.",
+        "suggestion": "Make the distractors subtler, e.g. 'A side-vented needle bound 1 mm short of working length, gentle pressure' or 'A loose open-ended needle at working length, gentle pressure', so each wrong option fails on only one feature."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The printed verbatim quotes ('periapical tissue damage', 'NaOCl can dissolve organic components and eliminate bacteria') do not support the technique being keyed. The loose needle, gentle pressure and about 2 mm short appear only in the records' claim and condition text.",
+        "suggestion": "Add the source's verbatim sentence on loose-fitting needle placement, gentle pressure and working length."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

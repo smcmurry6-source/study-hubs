@@ -1,0 +1,342 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0247",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for C rests only on the meter's number not being the true output. It never gives the stronger reason, although CMP-8 is cited for it: 400 mW/cm² is the classic figure for a 60-second cure, and at the office's usual curing time half the irradiance delivers half the energy. A student who picks C is not told why 'about 400' misleads.",
+          "suggestion": "Add to the why for C: 'The 400 figure also assumes a long, 60-second cure. At the same curing time, half the output is half the energy.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says a drop past 20% is reason to 'consider' replacing the light (as CMP-17 does), but the memory cue says it 'means act'.",
+          "suggestion": "Change the cue to 'A drop past 20% means think about replacing it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0253",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem never says the white spot is a caries lesion. An unbroken white spot can also be fluorosis or a developmental opacity, and 'active' only applies to caries.",
+          "suggestion": "Write 'has an unbroken early decay lesion (a white spot) near the gum'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem never says the white spot is early decay. A white spot can also be fluorosis or another developmental opacity, for which 'active' has no meaning; the student has to infer caries from the site near the gum.",
+          "suggestion": "Write 'has an unbroken white spot lesion from early decay near the gum'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The patient had a professional cleaning this morning, when varnish is often applied. The stem doesn't say whether fluoride was given, which bears on starting it today.",
+          "suggestion": "Add 'No fluoride was applied.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0249",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks what will 'hide the gray', and D is the only option that hides anything ('Covering its facial side'). A, B and C lighten or remove color. The verb points to D without any knowledge of metal stains.",
+          "suggestion": "Use a neutral outcome in the stem: 'Which next step is most likely to make this tooth match the others?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0245",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem doesn't say the paste has no fluoride. Some hydroxyapatite pastes also contain fluoride, and one of those could be labeled 'anticavity', so D would not be the reason. The explanation adds the missing condition ('without one').",
+          "suggestion": "Add a neutral fact such as 'Its label lists no active ingredient' to the stem."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Some trials found it did about as well as fluoride' leaves out the caution in NRT-18 that the 2021 review was partly paid for by a maker.",
+          "suggestion": "Add 'though a maker helped pay for the review that reports them'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0251",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The record doesn't say whether the composite was meant as the final filling. If the last office had planned a two-step removal, re-entry at about 6 to 12 months would be due now, which helps D.",
+          "suggestion": "Say 'soft dentin was left over the pulp on purpose under a final filling'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'A dark area in the dentin under a composite' doesn't place the area over the pulp, where the record says the soft dentin was left. A dark area at the gingival margin would suggest new decay.",
+          "suggestion": "Say 'a dark area between the composite and the pulp'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem puts the dark area only 'in the dentin under a composite' and the soft dentin 'over the pulp'. The key depends on the two being in the same place: a dark area at the gingival margin would point to new decay and make D easier to defend.",
+          "suggestion": "Say 'a dark area in the dentin between a composite and the pulp of tooth 30'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says only that the lesions stopped growing. The cited record's own conditions add that one pulp died and one was exposed among 32 teeth, so follow-up needs pulp checks as well as images. Key B and its why line mention images only.",
+          "suggestion": "End the explanation with 'Today's image is the baseline; check the pulp at later visits too, because a few of these teeth do lose vitality.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'A study that followed such teeth' may overstate the match. The record reports a pulp exposure in that study, which suggests the teeth were reopened after a temporary seal, as I recall the design (from memory, not checked). The teeth would then not be the same as this one-visit filling, and the difference matters to the why line for A.",
+          "suggestion": "Check the 2007 study's method; if the teeth were reopened, write 'teeth with decayed dentin left in place' instead of 'such teeth'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0244",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ends with 'eyewear marked for 810 nm' and doesn't say the optical density at 810 nm must also be high enough, which LAS-1 requires and the memory cue mentions.",
+          "suggestion": "End with 'eyewear marked for 810 nm, with an optical density high enough for that laser'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B says 'not how dark the filter is'. Optical density is attenuation at a stated wavelength, not visible darkness, so the phrase could teach that dark lenses are protective.",
+          "suggestion": "Write 'The problem is the wavelength, not the size of the OD number.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option B ends 'than an erbium', leaving out the noun.",
+          "suggestion": "Write 'than an erbium laser does'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0250",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B, C and D each end in a 'since...' clause giving a false, mostly absolute reason ('can't start', 'is painful early', 'can't show'). A is the only option with no reason attached. The odd one out is the key, and each distractor can be struck on its reason alone.",
+          "suggestion": "Drop the reasons and leave them to the why lines: B 'Take no more images unless the tooth changes color', C 'Take a radiograph only if the tooth starts to hurt', D 'Take a cone-beam scan now, and repeat it each year'. Or give A a matching reason."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Key D is the only option with no 'since ...' reason and the only one with no absolute wording. A has 'only if' and 'resorption is painful early', B has 'no more' and 'can't start', and C has 'can't show resorption'. Each distractor carries a flat false claim, so a test-wise student can pick D as the odd one out without knowing about resorption after bleaching.",
+          "suggestion": "Make the options parallel by dropping the reasons and leaving them to the why lines: A 'Take a periapical radiograph only if symptoms start'; B 'Take no more images unless the crown changes color'; C 'Take a cone-beam scan now, and repeat it each year'; D 'Take a periapical radiograph now, and repeat it at regular intervals'. Then adjust the why lines for A, B and C to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says injury, peroxide and heat are 'all linked' with resorption. The cited records say the link with bleaching itself is still debated and that resorption is uncommon (about 2% in the bleached-tooth series).",
+          "suggestion": "Add that it is uncommon and that the earlier injury may account for much of the risk."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0248",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the entry 'should say whether it looks active or inactive', but the keyed note only lists surface signs and never says 'inactive'.",
+          "suggestion": "Reword to 'should record the signs that show whether it is active or inactive'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited CDX-6 uses hard or soft for dentin, and smooth or rough for enamel. The groove is unbroken, so smoothness is the sign the record supports.",
+          "suggestion": "Use 'smooth' with 'shiny' in B, or name both smoothness and hardness in the explanation, and say to feel gently with a rounded tip."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0252",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Win back the bond strength' is an idiom that may slow some readers.",
+          "suggestion": "Use 'restore the bond strength'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0246",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the laser doesn't take out amalgam but not why, although it explains absorption for tooth and bone.",
+          "suggestion": "Add 'Amalgam has no water or tooth mineral to absorb the light.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0255",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The stem asks for a plan for teeth 30 and 19, but D covers only tooth 30. It doesn't answer the question asked and breaks the pattern of A, B and C, so it can be struck without knowing FDA's advice.",
+          "suggestion": "Give D both teeth, e.g. 'Test his blood mercury to choose for tooth 30, and leave the amalgam in tooth 19'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The history lists type 2 diabetes and severely reduced kidney function but no medicines, which is unlikely and may look like an omission.",
+          "suggestion": "Add a medicine line that fits an estimated GFR of 28, or say that his medicines were reviewed."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation doesn't say that FDA's advice is a recommendation and not a ban, so a student could leave thinking amalgam is contraindicated in kidney disease. The record's conditions make this point.",
+          "suggestion": "Add 'This is a recommendation, not a ban.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0254",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'Color, gaps and catches don't [count]' is too broad. CDX-6 lists a matte, chalky white look as a sign of active decay, and CDX-9 calls a gap a risk factor.",
+          "suggestion": "Use 'soft dentin counts. A gray stain, a gap or a catch alone doesn't.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

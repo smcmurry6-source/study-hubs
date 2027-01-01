@@ -1,0 +1,138 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Every distractor is an extreme ('completely and permanently', 'every ... specific diagnosis', 'unrestricted ... until a patient is actually harmed'); C is the only measured option and can be picked without knowing the Code.",
+    "suggestion": "Use near misses, e.g. 'Limit practice according to the dentist's own judgment of the tremor', 'Keep operating with an assistant present and reassess yearly', 'Suspend all surgery until the state board clears him'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Limit practice using qualified medical advice to safe areas' is hard to parse.",
+    "suggestion": "'On a qualified physician's advice, limit practice to activities that do not endanger others'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem applies AAPD (pediatric dentistry) recordkeeping guidance to a healthy-enough 51-year-old, outside that guidance's population; a general dentist would not look to AAPD for an adult chart.",
+    "suggestion": "Make the patient a child, or cite a source that covers adults and drop 'AAPD'."
+   },
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "A and C are the same act (overwriting the original entry), and D (leave a known wrong tooth number uncorrected) is not credible, so B is the only live option.",
+    "suggestion": "Replace C with e.g. 'Draw on the paper method: strike through the text in the software and retype over it', or 'Correct it verbally at the next visit and note it then only if asked'; keep one overwrite option."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'zero additions' and 'lock and touch nothing' after a claim overstate the source, which bars altering the record.",
+    "suggestion": "'do not alter the record; ask the liability carrier before adding anything'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Tell and refer him now' (B, D) and 'encourage the assistant to cooperate' (A, B) each recur, so B can be found by overlap.",
+    "suggestion": "Cross two variables evenly: now or at post-op, encourage or compel."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box never says he is not a patient of this office, 'dentist leaving for flight' does not say which dentist, and a tooth number and swelling are listed as findings from a phone call.",
+    "suggestion": "'Not a patient of this office; calls as the dentist is about to leave for a flight; reports swelling by a lower right molar'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'sincere fear of infecting staff' reads as fear that the dentist would infect them.",
+    "suggestion": "'fear that staff could be infected'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Picking objective scientific evidence over belief, association policy or staff vote is not difficulty 3.",
+    "suggestion": "Tag difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Receptionist reports mild dog allergies' under the patient's findings can be read as the patient's allergy; a '(1 year)' duration on a checkup complaint is odd.",
+    "suggestion": "'The receptionist is mildly allergic to dogs'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A ('whichever dentist has the next open recall') is not credible.",
+    "suggestion": "Use e.g. 'Either dentist, at the surgeon's discretion'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "high",
+    "detail": "D says 'psychotherapy notes stored in her integrated health record'. HIPAA (45 CFR 164.501) defines psychotherapy notes as notes separated from the rest of the medical record; notes integrated into the record are ordinary PHI and can be shared for treatment without authorization, so D is defensible and the teaching is wrong.",
+    "suggestion": "'Releasing a psychotherapist's session notes kept separate from her medical record'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "A is a use of information for marketing rather than a disclosure, and 'LEAST likely' is vague for a yes-or-no rule.",
+    "suggestion": "'Under HIPAA, which of these does NOT require her written authorization?'"
+   }
+  ]
+ }
+]

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the only option that stops wear and the only one that seeks clinical advice. A, B and D all continue use despite reproducible pain, with B and D both reducing exposure. A student can pick C as the lone cautious response without distinguishing the two parts of the recommendation.",
+        "suggestion": "Make A 'Continue wearing the splint while arranging a prompt review' and B 'Stop wear until the pain subsides, then retry it without review.' Keep C and D and update the explanations for A and B. This tests whether the patient should both stop and consult the prescriber."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  }
+]

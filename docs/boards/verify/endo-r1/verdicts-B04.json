@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem's key word 'sensibility' is echoed by the key's 'sensory nerve response' (same root, sens-). A student who knows nothing about pulp testing can match the word to option A, so the item tests English vocabulary more than the concept. C is the only option that competes, and it competes only as the 'vitality' mirror image.",
+        "suggestion": "Drop the word 'sensibility' from the stem and test the implication instead, e.g. 'A tooth responds normally to cold and to the electric pulp test. What does that response actually show?' Key: 'Nerve fibers in the pulp can still conduct a stimulus'; C: 'The pulp has an intact blood supply'; B: 'The pulp is histologically healthy'; D: replace with something plausible such as 'The tooth has no inflammation in the pulp'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D (dentin thickness over the pulp) is implausible; no student would think pulp tests are named for measuring dentin, so the item is close to three options.",
+        "suggestion": "Replace D with a plausible misconception, e.g. 'They show whether the pulp is free of inflammation'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Convergence cue: the pulpal diagnosis 'symptomatic irreversible pulpitis' appears in B and D, and the apical diagnosis 'normal apical tissues' appears in C and D. D is the only option that shares a component with two others, so a test-wise student picks it by counting, without knowing the diagnoses. A shares nothing and is the obvious outlier.",
+        "suggestion": "Balance the components so no option is the intersection, e.g. A 'Symptomatic irreversible pulpitis; symptomatic apical periodontitis', B 'Asymptomatic irreversible pulpitis; normal apical tissues', C 'Reversible pulpitis; symptomatic apical periodontitis', D (key) 'Symptomatic irreversible pulpitis; normal apical tissues' (then SIP and normal each appear twice, SAP twice, so counting does not single out the key). Update the why lines to match."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key is correct only because the stem names the ESE 2023 S3 guideline. The AAE's 2021 VPT statement (the US body, more relevant to the INBDE) does not exclude partial pulpotomy for irreversible pulpitis, and several trials report partial pulpotomy success in teeth with spontaneous pain. The why line for C ('suggested for pulpitis with no pain or non-spontaneous pain') could teach students that partial pulpotomy is contraindicated in SIP, which is stronger than the evidence.",
+        "suggestion": "Reword C's why line to 'The ESE guideline lists partial pulpotomy only for no pain or non-spontaneous pain; for spontaneous pain it names full pulpotomy or root canal treatment.' Consider a one-line note in the explanation that AAE 2021 allows more conservative options and that hemostasis decides at the chair."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 / difficulty 3 is generous: once the box shows spontaneous pain, the item is recall of one guideline's two-row table.",
+        "suggestion": "Consider cognitive level 2, difficulty 2."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem does not say which procedure was done or how long hemostasis was attempted. 'Several minutes' can be shorter than the five-minute guide and the 5 to 10 minute hypochlorite soak the explanation itself cites, in which case the right next step is to keep trying; and if a partial pulpotomy had been done, the next step would be to extend to a full pulpotomy at the canal orifices and reassess, not go straight to pulpectomy. The key is the best of the four options only because neither alternative is offered.",
+        "suggestion": "State both facts: 'After a full pulpotomy to the canal orifices, bleeding continues after 10 minutes under a pellet soaked in sodium hypochlorite. Which is the most appropriate next step?'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and D are the same idea ('cap/cover the bleeding pulp with material X and restore'), so they fall together and the item is effectively B vs C. C ('finish the pulpotomy next week') and the phrase 'the cut pulp' also tell a reader of the case set that R03's answer was a pulpotomy, if the items can be seen together.",
+        "suggestion": "Replace A or D with a different plausible error, e.g. 'Apply ferric sulfate to stop the bleeding, then cap with calcium silicate cement' or 'Place a calcium hydroxide dressing and reassess the pulp in 6 weeks'. If case-set items are visible together, word C without 'pulpotomy' (e.g. 'Prescribe an antibiotic and complete treatment next week')."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The why lines for C and D are circular ('not the contemporary material the statement describes'): they do not say why a resin-modified glass ionomer or zinc oxide-eugenol is wrong over a vital pulp. The explanation repeats the same non-reason. Students learn nothing about RMGI (resin monomer cytotoxicity, poorer pulp response and lower success than calcium silicates, per the cited AAE figures) or ZOE (eugenol is irritating and cytotoxic in direct pulp contact; not a direct pulp-capping material for permanent teeth). ZOE is not covered by any cited fact.",
+        "suggestion": "C why: 'Resin-modified glass ionomer placed directly on the pulp gives a poorer pulp response and lower success than calcium silicate cements; it belongs over the cement, not on the pulp.' D why: 'Eugenol in direct contact irritates the pulp; zinc oxide-eugenol is not used as a direct cap on a vital permanent pulp.' Add a source for the ZOE claim or soften it."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks what a named document 'describes as a contemporary choice', which is recall of the document's wording (the word 'contemporary' also steers away from the 'traditional' calcium hydroxide) rather than a clinical decision.",
+        "suggestion": "Ask the clinical question: 'Which material is the best choice to place over the pulp?' The key and distractors stay the same, and calcium hydroxide becomes the tempting but inferior option on its merits."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "As written this is recall (cognitive level 1), not level 2.",
+        "suggestion": "Tag cognitive level 1, or rewrite the stem as above to keep level 2."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem does not say how tooth 19 was restored after the pulpotomy, 14 months earlier. If a crown or onlay was placed then (a common plan for a pulpotomized molar with MOD loss), root canal treatment was done through it and the best plan would be to seal the access with a bonded restoration, which makes D defensible and C wrong. The explanation's premise 'both marginal ridges lost' comes only from the box's original MOD caries and is not restated.",
+        "suggestion": "State the current restoration in the stem, e.g. 'Fourteen months after the pulpotomy, tooth 19, restored with an MOD composite, has become tender to biting, and root canal treatment is completed through the composite. Both marginal ridges are missing. Which plan for its final restoration is most appropriate?'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Apical periodontitis can accompany a vital, irreversibly inflamed pulp, but the explanation and D's why assume a necrotic pulp; D's 'restore the blood supply' as a revitalization trap also assumes a mature tooth. Neither is stated.",
+        "suggestion": "Add 'necrotic pulp' and 'mature roots' to the stem, e.g. 'A patient with a necrotic pulp and apical periodontitis of tooth 30 (mature roots) asks...'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A ('seal the tooth so that antibiotics can reach the canal') is not a misconception many students hold.",
+        "suggestion": "Consider 'Kill all bacteria so that the canal is sterile' (a common overstatement that tests 'reduce', not eliminate)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Phase is tagged 'dx', but the item is about the aim of treatment.",
+        "suggestion": "Tag phase 'tx'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the only nondental option, and the box rules out every dental diagnosis (normal cold, no percussion tenderness, normal radiographs). A student who does not know trigeminal neuralgia's features picks it because it is the only option left. B and D both test pulpitis and are excluded by the same finding. A strong item would make the student tell TN apart from a competing diagnosis that also fits brushing-triggered sharp pain.",
+        "suggestion": "Replace D (reversible pulpitis) with dentin hypersensitivity (short, sharp pain to tactile stimuli such as brushing) and add 'no recession or exposed root dentin' to the box, or with persistent dentoalveolar pain (continuous, not paroxysmal, often after dental treatment). The lip trigger and the seconds-long attacks then do the real work."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A's why says 'no tooth is tender', but the box reports only percussion and palpation; a cracked tooth is tested with a bite test, which the box does not mention.",
+        "suggestion": "Add 'no pain on a bite test of the upper right teeth' to Current Findings."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "A (pain comes from the gums) and C (a new restoration has a leaking margin) are implausible conclusions from anesthetic relief: an injection numbs gum and tooth alike, and the pain predates the new restorations. The item is effectively B vs D, and D is the only hedged, non-localizing option, which a test-wise student picks.",
+        "suggestion": "Replace A with 'It rules out trigeminal neuralgia' (the real misconception this item targets) and C with 'It confirms a pulpal source in one of the anesthetized teeth', keeping B as the restored-tooth trap. Write the key as a parallel statement, e.g. 'It does not show that the pain comes from a tooth'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 3 is high for an item whose answer follows directly from R08's diagnosis.",
+        "suggestion": "Consider difficulty 2."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (replace the new restorations with a different material) is weak; B is the only option that is not a dental procedure, so after R08 and R09 the answer is obvious.",
+        "suggestion": "Replace A with a more tempting dental step, e.g. 'Desensitizing toothpaste and review in 4 weeks' or 'Occlusal adjustment of the upper right teeth'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Evaluate for a nondental cause' does not say who does it. For a general dentist the step is referral (orofacial pain, oral medicine or neurology), and new-onset TN at 58 warrants imaging to exclude a secondary cause.",
+        "suggestion": "Key wording: 'No further dental treatment; refer for evaluation of a nondental cause'. Add a clause to the explanation that the evaluation usually includes MRI to exclude a secondary cause."
+      }
+    ]
+  }
+]

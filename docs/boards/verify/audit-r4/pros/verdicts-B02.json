@@ -1,0 +1,139 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'A thick oxide layer' (A) relies on the student reading 'thick' as 'too thick', while some oxide thickness is required for bonding.",
+        "suggestion": "'An extra-heavy oxide layer built up by repeated oxidation firings'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation and why lines say 'the listed choice' and 'not listed for ceramic onlays', which refers to a source table the student never sees.",
+        "suggestion": "Say 'the recommended choice' / 'not indicated for ceramic onlays'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says she 'could have been offered the planned overdenture even before she tried conventional dentures'; she has been edentulous for 25 years, longer than the 2009 York statement has existed.",
+        "suggestion": "'York recommends offering this overdenture first, without waiting for a conventional denture to fail.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The stem asks what to do 'according to the 2010 review by Juodzbalys and colleagues'. No board item attributes a planning rule to a named review, and the convoluted 'how should her panoramic finding alone affect that margin' reads like a source check.",
+        "suggestion": "'A 4 mm margin is planned mesial to each mental foramen. Her panoramic radiograph shows no anterior loop. How should this finding affect the margin?'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A ('rules out a loop') is absolute and C asserts that undetected loops are long, so B is the only reasonable choice.",
+        "suggestion": "Make distractors more tempting, e.g. 'Reduce it to 2 mm, since no loop is visible'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The stem asks which design and rationale 'the 2021 review by Mirchandani and colleagues' supports. This is source attribution, not a clinical question.",
+        "suggestion": "Remove the author and year and ask which attachment is most appropriate for her."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem says 'the selected attachment components' are already verified as compatible, then asks which attachment design to select. It also gives no degree of divergence, the fact that actually decides between stud types.",
+        "suggestion": "Drop the verification sentence; state e.g. 'Her two implants diverge by 15 degrees' and ask 'Which attachment system is most appropriate?'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B, C and D each carry a rationale that is self-evidently false or inverted (straight balls to accommodate angulation, a bar to preserve tongue space), so A can be picked from the wording alone.",
+        "suggestion": "Offer the four attachment systems without rationales (Locator studs, ball attachments, bar and clip, magnets) and put the reasoning in the why lines."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue only says to 'consider' seating and tongue space and states no fact.",
+        "suggestion": "'Nonparallel: self-aligning Locators; ball attachments need parallel implants; no bar in a V-shaped arch.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The key turns on a numeric threshold attributed to Pound (lower cusps under 20 degrees) from a single review; this is niche recall, and cusp angle is a tooth selection detail more than a try-in 'finding'.",
+        "suggestion": "Consider testing the contact scheme itself (e.g. mandibular buccal cusps in heavy contact as the finding that does not fit)."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation states that grinding the contact is right for natural teeth and fixed work, which hands over the answer to R08 if the two are served together.",
+        "suggestion": "Keep R07 and R08 apart, or trim that clause."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "In the batch file this item (and R09) sits under the edentulous 79-year-old's case box; if it is actually served with that box, a fixed partial denture from 18 to 20 contradicts it.",
+        "suggestion": "Confirm R07 to R10 are standalone items and not attached to the case set."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation assumes the final impression is at a separate 'impression visit', although the stem has preparation and provisional at one visit.",
+        "suggestion": "'It is a separate step taken when the final impression is made.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

@@ -1,0 +1,232 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C rebuts it only with bleeding and deeper probing. It skips the stronger point: the baseline radiograph was taken when the crowns went in, after initial remodeling, so 3 mm of bone lost since then cannot be remodeling.",
+          "suggestion": "C: 'Initial remodeling happens before and around loading, so it is over by the time the baseline image is taken at crown placement; 3 mm lost since then, with bleeding and a deeper pocket, is disease.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Options B-D all describe a type or purpose of image, and B and D closely echo the guide's own list of structures. A is the only option that is a schedule ('fixed 3-year'), so a test-wise student can pick out the odd one without knowing the guide.",
+          "suggestion": "Make one distractor a schedule or frequency statement that IS consistent (e.g., 'Deciding at each recall, from her exam, whether any images are needed'). That way the key isn't the only timing option."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In every option 'it' comes right after 'her smoking', so it can be read as her smoking improving or staying the same, not the prognosis. 'Counts' is also vague: counts toward what?",
+          "suggestion": "Reword the 2x2 explicitly, e.g., A: 'Her smoking also affects the prognosis, which can improve with treatment and risk control'; C: 'Her smoking also affects the prognosis, which stays the same while the furcation remains', and so on."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous. The item asks for a general principle (prognosis uses patient factors and can change), not a case-specific application.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The PT-4 quote behind D's why line (repeated instrumentation for 4-5 mm pockets) is cut off mid-word: 'we suggest repe'.",
+          "suggestion": "Replace it with the full R3.1 sentence on moderately deep (4-5 mm) residual pockets."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation and the A, B and D why lines name the furcation 'Class II' (= Hamp degree II). That gives away the degree in R06, a later item in the same case set, whenever feedback is shown before R06 (e.g., the item on its own in the bank).",
+          "suggestion": "Put R06 (the classification, a dx item) before R04 (the plan), which is also the logical clinical order. Or drop 'Class II' from R04's feedback."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0118",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Case-set cue: the stem opens 'At reevaluation after the surgery at tooth 30'. That tells anyone who can see R05, or go back from it, that R04's answer is surgical (A or B), which rules out repeated instrumentation (D) and extraction (C).",
+          "suggestion": "Use neutral wording, e.g., 'At reevaluation after step 3 therapy at tooth 30' (step 3 includes repeated instrumentation), or 'after treatment of tooth 30'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option without 'set by his risk profile', and it alone carries the absolute 'whatever his risk'. So the distractor the explanation calls 'tempting' is the easiest one to eliminate, and the item is really a three-way choice of number ranges.",
+          "suggestion": "Make A parallel, e.g., 'Every 3 to 6 months, set by his risk profile'. Then the explanation's 'tempting' line is about the common 3-month habit and the 12-month upper limit."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In the case set, R04's feedback (explanation and why lines) already says the tooth 30 furcation is 'Class II', so the degree half of this 2x2 is given away if feedback is shown first.",
+          "suggestion": "Move R06 ahead of R04 (classify, then plan)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the longest and most specific option, the only one with a computed number. It is also the default grade (B), and A carries the absolute 'at any level'. A test-wise student leans to D.",
+          "suggestion": "Even out the lengths: give A or B a number too (e.g., B: 'Grade A: a ratio of 0.7 is under the grade C cutoff, and her HbA1c is under 7.0%'), and replace 'any level' with a specific but wrong cutoff (e.g., 'Grade C: smoking 5 or more cigarettes a day moves the grade to C')."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key depends on the indirect-evidence cutoffs (0.25 to 1.0 = grade B). PS-9 is marked verified, but its record says the quote for those cutoffs is 'not yet added'. The cutoffs are correct (Tonetti 2018 / AAP chart), but the cited record doesn't show them.",
+          "suggestion": "Add the chart's quote for the % bone loss / age cutoffs to PS-9."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0104",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The keyed false statement (D) is the only option with an absolute claim ('CBCT is needed'), and its reason is a non sequitur (a probing finding as the reason for a scan). C states the direct opposite of D. In a NOT item, that mirror pair plus the absolute wording lets a student pick D without knowing the imaging evidence.",
+          "suggestion": "Replace C with a different supported statement that is not D's mirror (e.g., 'Standard 2D radiographs appear to have adequate diagnostic accuracy for periodontitis'). Rewrite D as a plausible misconception without 'needed', e.g., 'Because she has stage III periodontitis, CBCT should be part of her routine staging workup.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'NOT supported' doesn't say by what (the staging chart, the 2025 review, current guidance).",
+          "suggestion": "'...is NOT supported by current evidence?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line is clumsy ('weighing risk and benefit and cost and benefit'), and the explanation's first sentence chains three ideas.",
+          "suggestion": "C: 'Supported: the review advises deciding case by case, weighing risk against benefit and cost against benefit.' Split the explanation's first sentence."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "A's why line (bone loss / age used for grading) rests on PS-9, whose record has no quote for the cutoffs yet.",
+          "suggestion": "Add the chart's quote to PS-9."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

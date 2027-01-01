@@ -1,0 +1,110 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "medium",
+        "detail": "The stem gives the population, comparison and outcomes. A student can select D by recalling the review without reading any findings about tooth 19. This does not test level 3 clinical reasoning.",
+        "suggestion": "Retag as recall, or ask how to counsel this patient about sensitivity and restoration longevity if the liner is omitted."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D and the explanation attribute the null finding to “the trials” as a group. PRP-7 describes multiple trials and a qualitative review, without a pooled test or a claim of unanimity.",
+        "suggestion": "Ask for the overall conclusion of the 2025 review and say that multiple trials found no significant difference on either outcome."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D alone supplies the same strength in two units and switches from the spelled-out sodium fluoride in A to NaF. The parenthetical conversion draws attention to the key.",
+        "suggestion": "Use “1.1% sodium fluoride toothpaste or gel at least once daily” in D and keep the 5,000 ppm fluoride ion conversion in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation introduces B by treating cavitation and food packing as the reason restoration follows. RST-1 and RST-5 guide material selection once restorative care is chosen. They do not establish that indication.",
+        "suggestion": "Start with “Since restoration of this vital tooth is planned, the ADA suggests conventional or resin-modified glass ionomer for the root lesion.”"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A and D can describe the same result. Both spots only “improve” initially. A spot on tooth 8 could become more visible again yet stay improved relative to baseline. EST-10 reports a tendency to lose masking, without requiring complete disappearance and return.",
+        "suggestion": "Compare masking at 12 months with the immediate posttreatment appearance in all four choices. Use “masking decreases” and “masking remains stable” for each tooth. D should describe decreased masking on tooth 8 and stable masking on tooth 9."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for D only notes omission from the approximal list. NRT-6 gives a more direct reason to avoid 10% CPP-ACP in this case.",
+        "suggestion": "State that the panel advises against 10% CPP-ACP for noncavitated coronal lesions when other fluoride interventions, sealants or infiltration are accessible."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "If feedback is shown after each item, R08 already explains that infiltration produced more durable masking than microabrasion in the same 2022 review. This makes it easier to pick B over A.",
+        "suggestion": "Keep R08 and R12 on separate practice forms or defer feedback until both have been answered."
+      }
+    ]
+  }
+]

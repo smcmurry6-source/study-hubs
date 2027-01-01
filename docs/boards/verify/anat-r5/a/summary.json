@@ -1,0 +1,138 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anat",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0147",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for A and the explanation say EPT stimulates A-delta axons directly, bypassing Piezo2. That is sound physiology, but EDP-8 only says A-delta fibers are the ones stimulated by EPT; no cited quote states direct axonal stimulation independent of mechanotransduction channels.",
+          "suggestion": "Add a source for direct electrical activation of the axon, or soften to 'EPT excites A-delta fibers electrically, so it does not depend on a mechanosensitive channel'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0106",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Option B lists the auriculotemporal nerve, and its why line says B's structures belong to the parotid region 'rather than lying inside the investing masticator fascia'. The auriculotemporal nerve arises from V3 immediately below the foramen ovale (quoted in CNV-8), so its proximal part is inside the masticator space (V3 enters that space through the foramen ovale, MUS-7). The line hedges with 'terminal branches', but the option names the whole nerve. B is still wrong as a group because of CN VII and the superficial temporal artery, but the stated reason misteaches one of the three structures.",
+          "suggestion": "Either replace 'auriculotemporal nerve' in B with 'retromandibular vein' (with a supporting source) or rewrite the why line: 'The auriculotemporal nerve starts from V3 inside the masticator space, but the facial nerve and superficial temporal artery belong to the parotid region, so this group does not fit.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue never names the masticator space, which is the concept being taught. The why line for C is a long run-on about Beclard's triangle and the hyoglossus that buries the point.",
+          "suggestion": "Start the cue with 'Masticator space ='. Shorten C to 'These structures lie in the submandibular and oral-floor region, outside the masticator space.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged cognitive level 3, but the stem supplies the muscles and the enclosing fascia, so the task is mainly recall of the compartment's contents.",
+          "suggestion": "Retag as cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C pairs a lower limit at T1 to T6 with suppuration of the nodes of Rouviere, which are suprahyoid and largely regress after puberty. In a 52-year-old, the second half makes C easy to discard without knowing the alar fascia rule.",
+          "suggestion": "Change the risk to one that fits the level, e.g. 'To the fascial fusion between T1 and T6, with an abscess confined behind the esophagus'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks for both extent and main risk, so a student who only recognizes mediastinitis as the classic deep neck complication can choose D without knowing the danger space's limits; no other option mentions the chest.",
+          "suggestion": "Ask only for the lower limit and leave the risk to the explanation, or give another option a thoracic consequence."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A corrects the space but does not comment on the vertebral-column risk in the option.",
+          "suggestion": "Add that tracking along the vertebral column belongs to prevertebral space infection."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Placing the drainage below the mandibular border beside the major salivary gland points to the submandibular space, which is the answer to R02 if a student can go back within the set.",
+          "suggestion": "Lock earlier answers in the set, or ask about the submandibular gland without tying it to this patient's drainage site."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B includes facts unrelated to the question (minor lingual supply, bleeding after uvulopalatopharyngoplasty), and does not say where the artery runs.",
+          "suggestion": "Replace with 'It ascends deep along the pharynx and does not reach the submandibular gland capsule or the mandibular border', with a supporting source."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is single-fact recall, but it is tagged cognitive level 2.",
+          "suggestion": "Retag as cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

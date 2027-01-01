@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0010",
+  "file": "img-opath-0010.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph (cropped)",
+  "alt": "Right half and middle of an adult panoramic radiograph, with an R marker at the lower left. In the right posterior mandible, behind the last molar and running up into the ramus, there is a well-defined dark area with a thin white, scalloped border; the teeth in front of it are in place. Several teeth have metal fillings.",
+  "shows": "Odontogenic keratocyst of the right posterior mandible (article's own caption: \"The orthopantomogram showed a well-circumscribed radiolucent lesion in the right posterior mandible\").",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11798619/",
+  "figure": "Figure 1: \"Radiographic imaging. The orthopantomogram showed a well-circumscribed radiolucent lesion in the right posterior mandible.\"",
+  "title": "Modified Conservative Technique of Odontogenic Keratocyst Treatment With Long-Term Follow-Up: A Case Report",
+  "author": "Al-Ali MM, Al-Ateyah AR, Al-Thani AH",
+  "date": "2025",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the patient's right side and middle (x 0-520, y 20-355 of 750 x 355 px), which takes off the L marker at the far right; R marker kept; no other text or arrows; not resized; kept grayscale; converted to WebP.",
+  "credit": "Al-Ali MM et al., CC BY 4.0",
+  "sha256": "e03009b36312d5274e4f23f99539f7df5dae9d4544572375bd46fbc5a24d7d9a",
+  "width": 520,
+  "height": 335
+}

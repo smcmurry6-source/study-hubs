@@ -1,0 +1,26 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem hands over both halves of the key. 'Sharply curved' and 'breaks at the bend' match 'Bending at the curve' in B and D, and 'spins freely' contradicts 'the tip caught' in A and C. Between B and D, 'run the file faster' sounds reckless, and the file spinning 'there' for several seconds points to 'keep the file moving'. No knowledge of file fatigue is needed.",
+    "suggestion": "Give clues that need interpreting: 'The motor never reaches its torque limit' in place of 'spins freely', and 'It breaks partway along its length' in place of 'at the bend'. Change B's action to one that tempts: 'Bending at the curve with every turn; set a lower torque limit' (which guards against twisting, not bending)."
+   },
+   {
+    "check": "key",
+    "severity": "medium",
+    "detail": "The keyed fix is not the best one for this case. The file had already reached full length and was left spinning there, so the first change is to take it out at once. The explanation says so ('Once it reaches length, take it out'), but D and the cue tell the student only to keep it moving up and down, which could be read as pumping a rotary file at full length and over-cutting the root end.",
+    "suggestion": "Either have the file stop and spin at the bend before it reaches length, so D is the right fix, or change D to 'Bending at the curve with every turn; keep the file moving and take it out once it reaches length'. If D gets longer, lengthen the others to match. Add 'take it out at length' to the cue."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "A's why line ('a stiffer file does worse in a curve, because each turn strains it more') is true, but nothing in the cited record covers stiffness.",
+    "suggestion": "Add a source on file size or taper and fatigue to EN-207, or say only that the tip was not caught."
+   }
+  ]
+ }
+]

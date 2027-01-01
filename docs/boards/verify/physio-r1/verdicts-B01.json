@@ -1,0 +1,69 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The rationale for B specifies reduced delivery of both bicarbonate and phosphate. CAR-6 supports reduced overall buffering at low flow, and SFL-7 identifies both buffers, but neither establishes a decrease in each ion's delivery.",
+        "suggestion": "Say that reduced salivary buffering also delays the rise in plaque pH."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "R03 has only A through C. B is the single best answer, but the required fourth choice and its rationale are missing.",
+        "suggestion": "Add D, vitamin B1, with a cited rationale explaining that thiamine supplies thiamine pyrophosphate and riboflavin supplies the precursor for FAD."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B remains correct given the FAD clue, but eggs and milk are good riboflavin sources. The shared diet makes a dietary B2 deficiency less typical, and a direct measurement of FAD synthesis is unusual in routine care.",
+        "suggestion": "Frame the question as a mechanism, for example, “Which vitamin deficiency could contribute to the lip fissures by impairing FAD synthesis?”"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "R04 has only A through C. Those choices already cover all three major gland types, so adding a minor gland would make D easy to eliminate from the stem alone.",
+        "suggestion": "Ask for the order of the three samples from most to least viscous. Use four permutations with B as sublingual, submandibular, parotid. Explain each incorrect ordering using SFL-2 and retain the amylase association in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

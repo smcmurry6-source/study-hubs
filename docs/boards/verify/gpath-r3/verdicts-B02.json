@@ -1,0 +1,66 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "D reverses the exact observation in the box. The only option about DNA says excess oxygen radicals protect it, while the box explicitly pairs increased oxygen radicals with DNA damage. Students can answer the NOT question by matching the words and reversing the effect.",
+        "suggestion": "Describe a culture with increased oxygen radicals and reduced cell viability. Omit the DNA result so students have to predict the effect on DNA, and revise the explanation and A and D rationales to discuss possible mechanisms rather than an observed DNA result."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "NEO-4 supports the decisive boundary for A and C. The item omits the available source describing B and D as features of squamous differentiation, and NEO-7 concerns metastasis, which no option tests.",
+        "suggestion": "Replace NEO-7 with the case set's NEO-10 to support the discussion of bridges and keratin alongside NEO-4."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B is the best interpretation, but its wording is more categorical than the explanation. Some keratin formation, bridges and resemblance to surface cells can also occur in moderately differentiated tumors. D's stated reason for an intermediate grade is incorrect.",
+        "suggestion": "Ask which interpretation the findings most strongly favor, or specify that most tumor cells closely resemble mature squamous cells and show abundant keratinization with minimal atypia."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "C correctly classifies this deposit, but the explanation says 'M requires evidence of distant spread.' That describes a positive M category. Clinical M also records the absence of clinical evidence of distant metastasis. This regional biopsy alone cannot establish either status.",
+        "suggestion": "Say that M records whether there is distant spread and that this regional node contributes only to N. Leave the patient's M status unspecified."
+      },
+      {
+        "check": "tags",
+        "severity": "medium",
+        "detail": "The stem already identifies the site as a regional node. Selecting C applies the definition of N in one step. No treatment plan or multistep clinical judgment is requested, despite the level 3 and plan tags.",
+        "suggestion": "Use cognitive level 2 and the diagnostic staging phase. Align the clinical content tag with diagnosis or staging."
+      }
+    ]
+  }
+]

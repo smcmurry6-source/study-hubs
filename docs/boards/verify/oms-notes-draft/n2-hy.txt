@@ -1,0 +1,4 @@
+Dry socket hurts a few days after the extraction (typically day 2-3), is treated locally with irrigation, a medicated dressing and analgesia, and needs no antibiotics without signs of infection. <span class="ref" data-ref="DSO-1"></span><span class="ref" data-ref="DSO-6"></span><span class="ref" data-ref="DSO-5"></span>
+Post-extraction bleeding starts with 20 minutes of firm pressure on damp gauze; tranexamic acid is only an add-on to local measures. <span class="ref" data-ref="PXB-2"></span><span class="ref" data-ref="PXB-6"></span>
+A small oroantral communication without infection closes by itself; a large or infected one is closed surgically, ideally within 24 hours, and the sinus is never probed. <span class="ref" data-ref="OAC-3"></span><span class="ref" data-ref="OAC-2"></span>
+Most inferior alveolar nerve injuries after third molar surgery are temporary; a deficit lasting over 6 months counts as permanent. <span class="ref" data-ref="NVI-1"></span>

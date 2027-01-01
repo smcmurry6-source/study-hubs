@@ -1,0 +1,92 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0116",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D is the guideline's preferred procedure for this defect, but the stem asks for treatment for this patient without establishing surgical readiness. His single plaque score and reported brushing routine do not establish sustained effective self-care, the very point tested in R03. The rationale for C says the pocket calls for regeneration without this qualification.",
+          "suggestion": "Ask which procedure the guideline recommends for this defect assuming the patient meets the prerequisites for surgery. Keep D and make the recommendation conditional in the explanation. This preserves R03 without disclosing the hygiene criterion."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "PT-4 supports the rationale for C in its summary, but the quoted recommendation for 4–5 mm pockets ends at ‘we suggest repe’.",
+          "suggestion": "Complete the R3.1 quotation through the recommendation for repeated subgingival instrumentation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The PT-4 claim supports the explanation for B, but the quotation for 4–5 mm pockets ends at “we suggest repe” before naming the treatment. R3.11 independently supports D.",
+          "suggestion": "Complete the second R3.1 quotation through the recommendation for repeated subgingival instrumentation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-perio-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The PT-5 quotation supporting D stops at ‘after active’. The fact summary supplies the missing context.",
+          "suggestion": "Complete the R4.1 quotation through the end of the sentence."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The PT-5 quotation supporting A ends mid-phrase at “after active”. The interval and risk criteria are clear, and the fact record supplies the missing context.",
+          "suggestion": "Include the end of the R4.1 sentence so the quotation explicitly identifies the posttreatment assessment."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

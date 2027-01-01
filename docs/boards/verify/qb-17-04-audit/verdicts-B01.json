@@ -1,0 +1,122 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem's 'scrubs with a hard brush' makes 'change the brushing' free and so weakens A and D, and 'painless and less than 1 mm deep' weakens the fillings again. In practice it is B against C. That last step (is adjusting the bite supported?) does need the material, so the question still works.",
+    "suggestion": "If it is edited, put the brushing in all four choices, or replace A and D with other bite-related plans (a night guard is not usable per CAR-22's conditions)."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation's 'checked every 6 to 12 months' is in the CAR-22 claim, but the printed quote says only 'at regular intervals'.",
+    "suggestion": "Add the source's sentence with the interval to CAR-22, or write 'checked regularly'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only choice that combines the two sensible steps (cut back on acid, which A and C share, and scan the teeth, which D shares), so it can be picked as the overlap. The pull toward rebuilding teeth that have lost a third of their height is still a real one.",
+    "suggestion": "Add the scan to A and C as well, for example 'Cut back on the acid, scan the teeth, and build them up with composite now', so the choices differ only in when to restore."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "RST-17's conditions say to state the second molar's angle, because it changes the odds of closure. The stem covers crowding, third molars and pain but not the angle.",
+    "suggestion": "Add that the second molars are angled alike, for example 'The second molars are upright in all four', or leave it, since B is still best at any equal angle."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The three wrong choices each carry their own excuse: A has a proven allergy, B has the patient asking again 'after hearing that they're safe', and D has a patient who 'knows that the fillings are sound'. B also states the fact that shows C's claim is false (amalgam is safe). A student who has never read the Code can pick C as the only one where the dentist pushes a doubtful benefit.",
+    "suggestion": "Take the verdict out of the choices. For example B: 'One replaces them all because the patient fears mercury and asks for it at two visits'; D: 'One replaces them all because the patient wants white teeth, though the fillings are sound'. Put 'the dentist had explained that the fillings are safe and sound' in the stem as true of all four or drop it, and let the why lines do the explaining. Recheck that B stays clearly outside Advisory Opinion 5.A.1 (the request is the patient's)."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'The father has read that ... should wait' followed by 'Which reply fits the research?' hints that he is wrong, and C is weak because covering sensitive teeth would be expected to help. A (harm to the pulp in young teeth) is a real competitor, so the question still needs some knowledge.",
+    "suggestion": "Ask it neutrally: 'The father asks whether ceramic crowns should wait until age 20.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D ('crowns last no longer than fillings do') goes against what every student knows about crowns and composite in general, and A is the only choice with a number.",
+    "suggestion": "Give D a reason that people really offer for waiting, such as the gum line still moving so that most crowns need replacing, and check it against the trial. Take the number out of A ('many crowned teeth need a root canal')."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Composite lasts in these teeth only with a rubber dam and all the weak enamel removed' is firmer than the source, which says that full removal 'is suggested for the restoration to be successful'.",
+    "suggestion": "Write 'Composite does best in these teeth with a rubber dam and all the weak enamel removed'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem announces the lesson. A patient with two new cavities gives up fluoride because 'this one is stronger', which reads as the mistake to correct, so D is out before any knowledge is used. B is implausible to anyone who knows what chlorhexidine is prescribed for, and C is an odd 'roots only' exception. That leaves A.",
+    "suggestion": "State only the situation: 'A 66-year-old with mild gingivitis and a history of cavities is prescribed a 0.12% chlorhexidine rinse. Compared with a placebo rinse, what should it be expected to do?' Keep the patient who dropped fluoride for the explanation. Consider replacing B with 'Reduce the gingivitis and prevent cavities on crowns only' so all the wrong choices are believable."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'It can also stain teeth' is true but is not in the cited fact.",
+    "suggestion": "Cite a fact on chlorhexidine staining, or drop the sentence."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Common sense answers this. 'The mother is in the room' stands alone right before the question and announces that privacy is the point, which removes C and D. B and D have the dentist 'explain that this is an eating disorder' to a teenager who hasn't been asked anything, which no careful student would choose. The stem never makes the reader connect palatal wear with vomiting.",
+    "suggestion": "Delete 'The mother is in the room' (the history already says that she came with her mother). Make B and D reasonable actions of the same kind, for example 'With the patient alone, say that the wear suggests vomiting and offer a referral', and the same with both present. Then update their why lines: a referral comes after asking, because reflux can look the same."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The cue's 'Then refer' sounds automatic, while the explanation says to refer only if an eating disorder still seems likely after the talk.",
+    "suggestion": "End the cue with 'Refer if you still suspect it.'"
+   }
+  ]
+ }
+]

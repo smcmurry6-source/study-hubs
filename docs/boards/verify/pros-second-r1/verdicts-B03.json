@@ -1,0 +1,75 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "C is the only heat-polymerized material among three autopolymerized ones. The odd one out is the key, and 'long service needs the processed resin' is easy to guess.", "suggestion": "Balance the set, for example: heat-polymerized PMMA (key), heat-polymerized PEMA or another processed but weaker choice, autopolymerized bis-acryl, autopolymerized PMMA; or name materials without the curing method and ask for the method separately."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "'Blind visibility' in A and C is self-contradictory wording.", "suggestion": "Write 'no direct view of the membrane'."},
+      {"check": "distractor", "severity": "medium", "detail": "'More invasive' in B and D is obviously wrong for a transcrestal approach, so this is in effect a two-option item (A against C).", "suggestion": "Use believable limitations, such as 'requires a second surgical site', 'cannot be done with simultaneous implant placement' or 'less height gain than a lateral window'; take care that the last is not also scored as correct beside 'no direct view', for instance by not offering it with 'thick lateral wall'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "The stem says 'Compared with a two-retainer ..., how does a one-retainer ... compare', a doubled comparison.", "suggestion": "'How does a one-retainer cantilever resin-bonded FDP compare with a two-retainer design in abutment tilting force and long-term survival?'"},
+      {"check": "rationale", "severity": "medium", "detail": "The explanation and D's why line present '100% 15-year survival' as a finding with little caution. It is an extrapolation from annual failure rates in heterogeneous studies, and students should not take away that these prostheses never fail.", "suggestion": "Say 'higher estimated survival' and, if the figure stays, state that it is a projection, not observed 15-year follow-up of all cases."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "B (boxes) and D (grooves) are the same idea, so neither can be the single answer, and C is surgery rather than the 'chairside modification' the stem asks for. A is left by elimination.", "suggestion": "Keep one auxiliary-feature option and add different preparation changes, such as 'Extend the margins subgingivally' or 'Change the margin to a wider shoulder'; ask for the 'best modification' without 'chairside'."},
+      {"check": "ambiguity", "severity": "medium", "detail": "'Upright axial walls to 10-20 degrees' can be read as 10-20 degrees per wall, which would be 20-40 degrees of total convergence.", "suggestion": "'Reduce total occlusal convergence to 10-20 degrees'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {"check": "rationale", "severity": "low", "detail": "'Allows mean bone loss under 0.2 mm per year only after the first year' can read as if no loss is allowed in year 1.", "suggestion": "'The under-0.2 mm per year limit applies only after the first year of service.'"}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "high", "detail": "B (anterior maxillary rugae) is defensible: standard complete denture texts following Boucher and Zarb call the rugae area a secondary stress-bearing area, not a relief area. A student taught that has two answers to 'which region is NOT relieved', and the explanation and cue teach rugae relief as settled.", "suggestion": "Replace B with 'Incisive papilla', and remove rugae from the relief list in the explanation and memory cue or note that texts differ."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "B says 'one perpendicular plane' without saying perpendicular to what.", "suggestion": "'Placing three marks in one plane perpendicular to the surveying rod'."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "The tissue site is conditioned, not the pontic design.", "suggestion": "'For which pontic design is the tooth 8 site being conditioned?'"}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "The findings line restates the type 2 definition ('full mucosal healing prior to substantial bone fill'), and the plan is not really a finding.", "suggestion": "Move the goal into the stem in plainer words, such as 'wants the gingiva healed but will not wait for bone fill'."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "The parenthetical 'no concavity' and 'indistinct line' make A and D look defective.", "suggestion": "Drop the parentheticals from all four options."}
+    ]
+  }
+]

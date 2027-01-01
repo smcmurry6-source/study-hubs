@@ -1,0 +1,132 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Options B and D both open with 'CBCT first'. A test-wise student reasons that if CBCT first were right, both would be right, so neither can be the single best answer. C ('No radiograph, once the tooth is tender to percussion') is implausible to any dental student. That leaves A by elimination. A is also the longest and the only hedged option ('first; ... if the diagnosis stays in doubt'), while B carries the absolute 'every case'.",
+        "suggestion": "Use distractors that don't pair up and that a student might believe. Keep B (CBCT first for every case). Replace C with 'Panoramic radiograph first; a periapical only if a lesion shows' and D with 'Limited field-of-view CBCT first for molars, since the roots superimpose'. The radiopaque-material teaching point can move into the explanation. Make the key about as long as the others, e.g. 'Periapical radiograph; CBCT only if still in doubt'."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The key is correct and current. But the stem names only a European guideline for a US board exam, and 'ESE' is never spelled out. US students learn the same rule from the AAE/AAOMR joint position statement (intraoral radiographs are the imaging of choice; limited-FOV CBCT when the findings are contradictory or nonspecific).",
+        "suggestion": "Spell out 'European Society of Endodontology (ESE)'. Or ask 'Which imaging approach follows current endodontic guidance?' and add a line saying the AAE/AAOMR position agrees."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item recalls one guideline statement, so it is cognitive level 1, not 2.",
+        "suggestion": "Set cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box gives no probing depths. A periodontal abscess or a deep pocket can also drain through the buccal gingiva. The gutta-percha tracing to the periapex and the non-responding pulp already point to an endodontic source, but the box doesn't explicitly rule out a periodontal one.",
+        "suggestion": "Add 'Probing depths 2-3 mm around tooth 29' to Current Findings."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B, C and D are all about the cold test, and only A is about the electric pulp test. A is also the only option with a categorical claim ('shows that the pulp is not inflamed'). A student can pick the odd one out without knowing what EPT does or doesn't show.",
+        "suggestion": "Add a true EPT statement among the distractors, e.g. replace C with 'An electric pulp test can give no response in a vital tooth with immature roots or recent trauma' (supported by EN-25's conditions). Or make one true cold statement be about heat. Rephrase A as a common misconception rather than an absolute, e.g. 'A higher electric pulp test reading shows a more inflamed pulp'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is recall of test interpretation (level 1) rather than application.",
+        "suggestion": "Consider cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A ('Chronic apical abscess') and B ('Asymptomatic apical periodontitis') have 'apical' in their names, so a student can eliminate them on the wording alone, leaving a two-way choice between C and D. Between those, 'osteitis' reads as bone and 'treated' reads as the canal, so the item can largely be answered from what the words mean.",
+        "suggestion": "Rewrite it as a case. For example: a tooth with an old root canal filling, a periapical radiolucency, no symptoms and no sinus tract; 'Which pair of AAE diagnoses fits?' Options: 'Previously treated; asymptomatic apical periodontitis' (key), 'Pulp necrosis; asymptomatic apical periodontitis', 'Previously initiated therapy; chronic apical abscess', 'Previously treated; condensing osteitis'. Each then needs the content to be ruled out."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box gives both textbook clues: 'ballooning ... continuous with the canal' and 'stays centered on the canal' on the parallax film. Either one alone would answer it, which makes the item easier than difficulty 2.",
+        "suggestion": "Drop 'ballooning' (say 'an oval radiolucency in the middle third of the root') so the parallax shift carries the diagnosis. Or set difficulty 1."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The diagnostic label is correct under the AAE terminology. But the explanation's 'a vital, inflamed pulp that cannot heal' may teach that such a tooth needs root canal treatment. The AAE's 2021 position statement on vital pulp therapy (and the ESE's 2019 position on deep caries) say asymptomatic deep carious teeth are often candidates for vital pulp therapy.",
+        "suggestion": "Add one clause to the explanation: 'the label is a clinical category; management today may still be vital pulp therapy rather than root canal treatment.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, C and D all start with 'Root canal treatment', and only B differs ('No endodontic treatment now'). A test-wise student picks the odd one out without knowing that pulp canal calcification causes false negatives.",
+        "suggestion": "Replace two of the root canal options with plausible non-root-canal choices. For example: A 'Limited field-of-view CBCT now to look for apical periodontitis' (over-imaging with no signs or symptoms), and D 'Refer for elective root canal treatment before the canal calcifies further' (an older teaching for pulp canal obliteration). Keep C (root canal treatment for necrosis)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem asks for management, but the phase is tagged 'dx'.",
+        "suggestion": "Tag the phase as treatment planning (e.g. 'tx'), keeping the dx reasoning as a secondary tag if the scheme allows."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem itself rules out B. It asks which teeth to test 'Before the suspected tooth is cold tested', so 'The suspected tooth' can't be the answer. C ('Teeth with large restorations, which react most') is implausible. That leaves a two-way choice between A and D. A also echoes the stem's 'first' with 'as a baseline'.",
+        "suggestion": "Ask about order instead: 'In what order should the cold test be done?' Options: 'Adjacent and contralateral teeth first, then the suspected tooth' (key); 'The suspected tooth first, then the adjacent teeth to confirm'; 'The suspected tooth only, to spare the patient discomfort'; 'Opposing teeth first, then the suspected tooth'."
+      }
+    ]
+  }
+]

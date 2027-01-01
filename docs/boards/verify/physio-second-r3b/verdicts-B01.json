@@ -1,0 +1,44 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "The patient box lists facts about a hypothetical 'drug under study' as her history and findings; the toothache and tooth 32 play no part, so the box is not a patient case.",
+    "suggestion": "Make it a standalone question: 'A drug is completely absorbed from the small intestine and 90% is removed by the liver on first pass. How does...'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "A patient with jaw ache is attached to an isolated-mitochondria experiment: lab data appear as his current findings and the chief complaint is irrelevant and misleading.",
+    "suggestion": "Drop the patient box and ask it as a standalone physiology item."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "ADP and phosphate are not listed as supplied.",
+    "suggestion": "Add 'ADP and phosphate are supplied'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'LEAST directly' invites B: clearing sugar is also indirect and does not neutralize acid already present, which is the test the D why applies.",
+    "suggestion": "'Which salivary action contributes LEAST to the rise in plaque pH?'"
+   }
+  ]
+ }
+]

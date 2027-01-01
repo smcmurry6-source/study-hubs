@@ -1,0 +1,43 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B is the only option that does not do the cleaning today or schedule it; A, C and D all go ahead, so the odd one out is the key.", "suggestion": "Make at least one distractor a wrong deferral, e.g. replace C with 'Defer all dental care until chemotherapy is finished' or 'Defer the cleaning but place the sealants today'."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation calls A the tempting wrong answer, but D (platelets above 60,000) is the more likely trap.", "suggestion": "Name D as the tempting choice."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Answerable by common sense: no student thinks a rinse replaces pressure and sutures, and D is the only option that neither drops warfarin care nor drops local measures. The box even frames the question ('Asks if tranexamic acid rinse replaces gauze and sutures').", "suggestion": "Delete that Findings line and make the distractors realistic plans, e.g. 'Hold warfarin 2 days and use local measures plus the rinse', 'Continue warfarin; use the rinse and sutures but no hemostatic packing', 'Halve the warfarin dose and use local measures'."},
+    {"check": "tags", "severity": "low", "detail": "Difficulty 2 is generous for this wording.", "suggestion": "Retag as 1 unless the options are strengthened."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Why D argues nephrotoxicity, which matters little in kidney failure on dialysis beyond residual function; bleeding (platelet dysfunction, GI bleeding) is the stronger reason to avoid routine ibuprofen here.", "suggestion": "Add bleeding risk and residual kidney function to why D."},
+    {"check": "style", "severity": "low", "detail": "'Hypertension taking lisinopril daily' is ungrammatical and 'Wears reading glasses' is filler.", "suggestion": "'Hypertension; lisinopril daily'; drop the glasses line."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "current", "severity": "high", "detail": "The keyed plan and the explanation teach 'bleeding-time screening' before surgery. Bleeding time is obsolete: it does not predict surgical bleeding and many laboratories no longer offer it. The cited narrative review does not make it current practice.", "suggestion": "Key 'Tuesday; consult the nephrologist and plan local hemostatic measures' (or 'review a recent CBC') and remove bleeding time from the explanation, why line and option."},
+    {"check": "giveaway", "severity": "medium", "detail": "Monday, Wednesday and Friday are all dialysis days, so B is the only off-dialysis option and the preoperative-plan half of each option never has to be read. D also says 'without nephrologist review'.", "suggestion": "Include at least two non-dialysis-day options that differ in the plan (e.g. Tuesday with platelet transfusion; Saturday vs Tuesday), or ask only about the plan."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "high", "detail": "All four options use the left (maturing fistula) arm. The best decision for a dentist is to keep the IV off that arm and use the right arm or hand (or change the sedation plan); that is not offered. The key leads students to think a 3-week-old fistula arm is a working option pending approval, which a dialysis team would very rarely give.", "suggestion": "Key: 'Keep the IV and cuff off the left arm; look for a right hand or arm site or change the sedation plan'. Keep 'left arm because dialysis uses the catheter' and 'left upper arm above the fistula' as distractors."},
+    {"check": "giveaway", "severity": "medium", "detail": "A is the only option with a clinical safeguard; D (patient signs consent) is absurd.", "suggestion": "Replace D with a plausible alternative such as 'Use a left hand vein distal to the fistula'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "'The tempting wrong choice is questioning the side-lying position' is garbled: it does not name an answer choice.", "suggestion": "'The side-lying position (A) may seem risky, but it keeps the airway clear.'"},
+    {"check": "giveaway", "severity": "low", "detail": "The box says staff already started timing, which confirms D as correct practice.", "suggestion": "Remove 'staff started timing the event'."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "A (proceed while checking BP every 10-15 minutes) also proceeds within the written limit and adds monitoring, which is reasonable care for a reading of 164/92; a student can defend it as equal or better than C.", "suggestion": "Replace A with a clearly wrong option, e.g. 'Proceed only if a third reading is below 160/100'."},
+    {"check": "giveaway", "severity": "low", "detail": "C repeats the box's physician letter and is the only option that uses it.", "suggestion": "Have a distractor cite the letter too, e.g. 'Postpone; a physician letter cannot override 160/100'."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "B and C are both tranexamic acid, so test-wise students discard the pair; A is the well-known non-factor-IX drug; D (local hemostatic agents) is right in any hemophilia extraction. The PCC contraindication the item means to test is never needed.", "suggestion": "Ask which adjunct should be AVOIDED (key: oral tranexamic acid; distractors: fibrin sealant, oxidized cellulose, sutures), or keep only one tranexamic acid option."},
+    {"check": "current", "severity": "medium", "detail": "Hemophilia B without inhibitors is now treated with factor IX concentrates; prothrombin complex concentrate for planned surgery is not usual US practice, and the box presents it as routine.", "suggestion": "Add to History why PCC is being used (e.g. 'factor IX concentrate unavailable') and say in the explanation that factor IX concentrate is preferred."}
+  ]},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The stem asks for an 'additional' analgesic for a patient already taking acetaminophen, and the key is hydrocodone WITH acetaminophen. Taken literally this stacks two acetaminophen products, a common route to overdose; nothing mentions the daily maximum.", "suggestion": "Key 'Short course of hydrocodone-acetaminophen in place of plain acetaminophen' and add to the explanation that total daily acetaminophen must be counted."},
+    {"check": "distractor", "severity": "low", "detail": "Intramuscular tramadol is not available in the US, and 'Scheduled' and 'Routine' against 'Short-course' hint at the key.", "suggestion": "Use parallel wording; replace C with 'Short course of oral ketorolac'."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "'Nitrous oxide and ibuprofen are avoided (ductus arteriosus closure)' attributes the nitrous oxide caution to ductal closure, which is wrong.", "suggestion": "'Avoid nitrous oxide (ADA advice) and ibuprofen (premature ductus arteriosus closure from about 30 weeks).'"},
+    {"check": "ambiguity", "severity": "medium", "detail": "B ends 'ask her obstetrician' with no object; it can be read as asking permission before extracting, and does not say the question is about pain relievers.", "suggestion": "'Extract today with lidocaine and epinephrine; confirm the pain reliever with her obstetrician'."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation never says that acetaminophen is the usual first choice for pain in pregnancy.", "suggestion": "Add one sentence, with the obstetrician consult."}
+  ]}
+]

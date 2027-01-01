@@ -1,0 +1,86 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A jaw muscle ache in a patient on atorvastatin invites asking about statin-associated muscle symptoms, a distraction from the history item being tested.",
+    "suggestion": "Replace atorvastatin with a medicine that has no muscle effects, or drop it."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "This item and the later case-set history item test the same five-part list, and each explanation gives away the other.",
+    "suggestion": "Keep one, or make the second test something else."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Impact on daily life (C) is part of many pain histories; only the unstated source list makes it non-core.",
+    "suggestion": "Replace C with a clearly non-history question, or ask 'which question is still missing about how the pain behaves?'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "No time frame is given. Over the mixed dentition early incisor crowding often eases, but long-term studies are widely taught as showing lower incisor crowding increasing with age, so B can be defended.",
+    "suggestion": "Ask 'What should she expect over the rest of the mixed dentition?' and keep the explanation to that period."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "'Early care cannot guarantee no surgery' is a single counseling principle; difficulty 3 is overstated.",
+    "suggestion": "Tag difficulty 2."
+   }
+  ]
+ }
+]

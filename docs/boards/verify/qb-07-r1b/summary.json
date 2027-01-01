@@ -1,0 +1,379 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0199",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem gives no periodontal reason for the image. The printed limits say to give the deep pockets in words, and the vertical-bitewing record (RXQ-33) is about patients with periodontal disease. Without that, 'reposition and retake a horizontal bitewing' is a fair objection to B: this film is cut short, and a well-placed horizontal view can show the crest when bone loss is slight.",
+          "suggestion": "Add the finding to the stem, e.g. 'A patient has 6-7 mm pockets around several crowned back teeth. The dentist takes this bitewing to judge the bone level. What should happen next?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The upper crowns are a bridge, so their joined connectors look like closed, overlapped contacts. That makes C look right on the image, and neither the explanation nor C's why line says so.",
+          "suggestion": "Add to C's why line: 'The upper crowns are joined because they are a bridge, not because the contacts overlap.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'This bitewing ends just past the crown margins' is not true everywhere: the lower first molar crown runs into the bottom edge of the image on its front side.",
+          "suggestion": "Say 'ends at or just past the crown margins'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The visible label 'Horizontal bitewing radiograph' sits next to a key that says 'Take vertical bitewings', which hints at the contrast.",
+          "suggestion": "Label it 'Bitewing radiograph'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0193",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "No age is given ('A new patient'). The explanation rests on primary teeth still being in place, which is normal in a mixed dentition. Whether these teeth are retained cannot be judged without the age, and the source patient was 15.",
+          "suggestion": "Start the stem 'A 15-year-old new patient brings this panoramic image.' The age does not give the answer away."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B's 'several pale skin growths' is a vague and slightly odd description of basal cell carcinomas, which are usually pink, pearly or brown.",
+          "suggestion": "Use 'several pearly skin growths'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The nasal septum and nasal floor overlap the dark area as pale bands, so a student may think it is divided or holds a solid object (option A). The explanation does not mention this.",
+          "suggestion": "Add one sentence: 'The pale band across it is the nasal septum lying over the area.'"
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "The final diagnosis comes from tissue. The explanation goes straight from 'most likely' to surgical care without saying the removed tissue is examined.",
+          "suggestion": "End with 'it is removed surgically and the tissue is examined'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Key B is 'monitor through puberty' with no step to confirm the cause. Large divided dark areas on both sides in a 7-year-old also raise brown tumors of hyperparathyroidism and multiple keratocysts (Gorlin syndrome). A general dentist who only monitors could miss either. The item teaches watchful waiting from one panoramic image and never mentions referral.",
+          "suggestion": "Change B to 'Divided dark areas on both sides: refer to confirm, then monitor', and add to the explanation that a specialist confirms cherubism (family history, blood calcium and parathyroid hormone or a gene test when needed) before it is watched. Lengthen the other plans to match."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation limits watching to 'mild to moderate cases', but the stem gives nothing about severity or function while the image shows large areas with displaced teeth.",
+          "suggestion": "Add 'She eats, breathes and sees normally' (or similar) to the stem."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The printed limits ask for painless swelling on both sides in words; the stem says only 'lower face has become fuller'. The compartments on the image left are much fainter than those on the image right at phone size.",
+          "suggestion": "Keep the wording if both-sided swelling would give the key away, but have the explanation point to each side: 'thin walls are clearest on the image right; on the image left the bone is thinned and the molar is pushed forward'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The lower left canine is unerupted and lies tilted below the arch. The stem does not say so, so a student may look for an erupted canine or credit the tilt to failed eruption.",
+          "suggestion": "Write 'the lower left lateral incisor and the unerupted canine'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The second half of B and C only repeats the first half ('roots pushed apart ... moves teeth'; 'root ends shortened ... wears roots'), so the item tests reading the image but hardly tests the meaning.",
+          "suggestion": "Change B to 'Sharp edge, roots pushed apart: slow, steady growth' and C to 'Sharp edge, root ends shortened: long-standing pressure'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the hyoid bone 'lies nearby', but no clear hyoid is visible on this crop, so a student cannot compare the two.",
+          "suggestion": "Say 'The hyoid bone can also show in this region, which makes it the tempting choice, but it is a smooth, solid bar, not broken vertical streaks.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'No one has tapped her teeth yet' names the test, so B and C fall away at once and only A versus D is left.",
+          "suggestion": "Replace it with 'The findings so far are those listed.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which test should come next, and in what order?' is loose: a single test has no order.",
+          "suggestion": "Use 'What should the dentist do next?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "None of the cited records supports the action in the key, retesting a normal neighboring tooth later. EN-121, EN-24 and EN-34 cover the image, what cold measures and necrosis.",
+          "suggestion": "Cite a follow-up record (EN-82 covers repeat testing after trauma, which also fits her fall), or one on retesting teeth next to a lesion."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'What does it mean for the teeth that respond normally to cold?' includes tooth 7, which is not on the image, and does not clearly ask for a plan.",
+          "suggestion": "Use 'What does it mean for the teeth next to tooth 10?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The rounded, wide shape in the middle of the root can be read as a ballooned canal, so A is a strong visual match at phone size. The white rim is the only clue against it.",
+          "suggestion": "Point to it in A's why line: 'This shape has a white enamel edge that can be followed up from the crown.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and A's why line ('The open end is what makes it hard to treat') give the open end as the only difficulty. The infolding that R09 just asked about fills the crown and much of the root. It blocks and distorts the canal and by itself rules out 'one simple canal'. C's why line also leaves its claim that the canal is single and simple unanswered.",
+          "suggestion": "Add to the explanation: 'The fold inside the tooth also makes the canal complex, a second reason to refer.' Change A's why to 'The root is short and fairly straight. The open end and the fold inside are what make it hard to treat.' Add to C's why: 'and the fold makes this anything but a simple canal.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line says 'relieve her pain and refer', but the stem says she has already been made comfortable.",
+          "suggestion": "Change to 'so refer her now that she is comfortable'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key turns entirely on left versus right, but the image has no side marker and the stem does not say how it is displayed.",
+          "suggestion": "Add 'The image is shown in the usual orientation' to the stem or label; this does not give the side away."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The parent asked about both teeth, but nothing says what to do with tooth T. Its premolar has barely started its root, so early removal is not needed either; the item can be read as approving it.",
+          "suggestion": "Add 'Tooth T can usually be left to fall out as its premolar grows.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B names only the masses, although the explanation and memory cue rest on masses plus unerupted teeth. Unerupted third molars are common, so the explanation should say which teeth count.",
+          "suggestion": "In the explanation write 'several teeth in front of the wisdom teeth have not erupted'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Matters most before that surgery is planned' suggests that the surgery depends on the referral, which the explanation does not address.",
+          "suggestion": "Use 'Which medical referral does this image call for?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem gives no reason for the scan. The image shows no teeth under this sinus, and a cone beam CT of a toothless upper back jaw is usually taken to plan implants. The cited record (RXD-21) says a planned sinus lift changes the decision, and in the source the lesion was removed at sinus surgery. 'Record it, no treatment' is safe only if no sinus surgery is planned.",
+          "suggestion": "Add 'No implant or sinus surgery is planned' to the stem, and one line to the explanation that a planned sinus lift would change the plan."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Retention pseudocyst' merges two terms, retention cyst and antral pseudocyst.",
+          "suggestion": "Use 'antral pseudocyst (often called a retention cyst)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0191",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "The feature the key depends on, 'thin walls divide a large dark area into several compartments', can hardly be seen. At full size there is one large, evenly dark space with a scalloped edge and only a very faint streak toward the back; at phone width it looks like a single chamber. The screen-reader text itself calls the partitions 'faint'. A careful student would choose A ('one empty-looking space scallops up between the roots'), which describes the visible picture better than D.",
+          "suggestion": "Key on what is plainly visible. The first molar above the area has lost most of its roots (compare the long roots of the lower right first molar), and a simple bone cyst does not usually do that. For example D: 'Biopsy: a large scalloped dark area has worn away molar roots.' and A: 'Surgical exploration: one empty-looking space curves up between intact roots.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation, A's, B's, C's and D's why lines and the memory cue all rest on the walls or compartments, and none mentions the shortened molar roots, the clearest sign that this is not a simple bone cyst.",
+          "suggestion": "Rewrite them around the large size, scalloped edge and lost root length. Mention the compartments only as faint, and add an arrow or enlarged inset if they stay in the item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

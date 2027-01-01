@@ -1,0 +1,255 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The task is reading a film for a sign of a systemic (genetic) condition. CC8 (recognizing manifestations of systemic disease) looks like a closer match than CC9.",
+          "suggestion": "Check the CC list and consider CC8."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the pale band runs 'across' the dark area. On the image it runs front to back, left of center, so a student may look for a side-to-side band or read it as a partition.",
+          "suggestion": "Write: 'The pale band running front to back over it is the nasal septum.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The printed limit says to give painless swelling on both sides. The stem says only that the jaw 'looks fuller'. Leaving out 'both sides' avoids giving the key away and the image does show both sides, but on the image's left the walls are faint and that side can pass for one chamber (option D).",
+          "suggestion": "Keep the stem as it is and record the limit as deliberately not met, or add a neutral finding such as 'the fullness is painless and even'. Show the image full width."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says both roots 'keep their length'. The lateral incisor's root end blends into the white border of the dark area, so its full length is hard to confirm at phone size.",
+          "suggestion": "Soften to: 'Here neither root end is clearly blunted, and both roots lean apart.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Tapping is the test most likely to bring it back' overstates it: a bite test reproduces biting pain at least as well, and the cited record names biting and/or percussion.",
+          "suggestion": "Write: 'Biting sets off her pain, so tapping may well bring it back.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item asks which test to do next, which fits CC10 (selecting diagnostic tools) better than CC2 (chief complaint and history).",
+          "suggestion": "Consider CC10."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A's action (leave both pulps alone and retest later) is sound care after a fall; only its image claim (touches both roots) is wrong. Why A doesn't say so, and a student may conclude tooth 8 never needs retesting.",
+          "suggestion": "Add to why A: 'Tooth 8 can still be checked at routine visits after the fall, but this dark area is not the reason.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says a tooth like this 'needs' an apical plug or a revitalization procedure. The cited guideline says these 'may be considered', and the fold can call for other care, such as surgery.",
+          "suggestion": "Write: 'An apical plug or a revitalization procedure may be considered for a tooth like this, which is beyond a routine root canal.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The parent asked about both teeth, but the explanation never says what to do about tooth T. A student could infer that T should simply be pulled now, though its premolar's root is still at an early stage.",
+          "suggestion": "Add: 'Tooth T has a successor that is still forming, so it can usually be left to fall out and be watched.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The missing upper premolars' is imprecise: the image's source note names only the upper second premolars.",
+          "suggestion": "Write 'the missing upper second premolars'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and why B say 'several osteomas', but a student can clearly see two masses, and one cited source ties the suspicion to more than three.",
+          "suggestion": "Write 'Large osteomas at both jaw angles together with unerupted teeth raise suspicion of Gardner syndrome'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem says 'an adult', but the image's limits say the source gives no age or sex.",
+          "suggestion": "Write 'A patient's panoramic image is taken before orthodontic treatment.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

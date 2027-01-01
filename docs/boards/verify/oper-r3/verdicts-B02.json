@@ -1,0 +1,36 @@
+[
+{"id":"R01","verdict":"fix","issues":[
+{"check":"ambiguity","severity":"medium","detail":"'Which approach before bonding is supported?' is ill-defined. The review found NO difference between lined and unlined restorations, so evidence equally 'supports' a CH, GIC or MTA liner in terms of outcomes; D is best only on the added premise that an unnecessary step should be skipped (and that CH under composite takes up bondable dentin and is soluble). As worded, a student could argue A or C is also 'supported' (no worse outcome).","suggestion":"Reword to 'Based on randomized trials showing no outcome difference with or without liners, which is the most appropriate step before bonding?' or 'Which statement about lining this preparation is supported?' with D rewritten as 'A liner is not needed; bond the composite directly.'"},
+{"check":"giveaway","severity":"medium","detail":"Options A-C are all 'Place a X ...' while D is the lone 'do nothing' option. B also carries its own refutation ('to protect the pulp from heat' under a composite, a known insulator) and A says 'cap', which signals pulp capping in a tooth with no exposure, so both are eliminable without knowing the trial evidence; the item reduces to C vs D.","suggestion":"Drop the rationale clause from B ('Place a resin-modified glass ionomer liner over the deepest dentin') and make A 'Place a light-cured calcium silicate (TheraCal) liner over the deepest dentin', so all three liner options are parallel and plausible."},
+{"check":"current","severity":"low","detail":"The key rests on one 2025 systematic review without meta-analysis of low-to-moderate quality studies; major operative texts still allow an RMGI or CH liner in very deep preparations (<0.5 mm remaining dentin). Naming the source in the stem protects the key, but INBDE items do not test individual reviews.","suggestion":"Keep the source qualifier in the stem; consider noting in the explanation that a liner is optional, not contraindicated."}
+]},
+{"id":"R02","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"Key B ('A pit-and-fissure sealant, alone or with 5% sodium fluoride varnish') is the longest, most specific option and logically contains option C (varnish), so a test-wise student picks the superset without knowing the ADA ranking. It is also the only option that is not fluoride-only.","suggestion":"Shorten the key to 'Resin-based pit-and-fissure sealant' (still ADA's prioritized option), and keep A, C and D as the fluoride-only alternatives; or make one distractor another non-fluoride option such as 'Resin infiltration' (on the primary-teeth lower-ranked list, not prioritized for permanent occlusal)."},
+{"check":"style","severity":"low","detail":"'Is prioritized' is fine, but the explanation's 'strongly recommends prioritizing' could note that this is the one strong noncavitated recommendation, which helps distinguish it from R03's conditional one.","suggestion":"Optional: add 'strong recommendation' to the explanation."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"'Ranked first' depends on the chairside guide's footnote that list order is a priority ranking, a fine point many references do not state; the item is still answerable because A, B and C are each excluded on firmer grounds (restoration of an E1 noncavitated lesion, ADA suggests against CPP-ACP, rinse not on the approximal list).","suggestion":"Optionally ask 'which management does the ADA 2018 guideline suggest' to avoid relying on the ranking footnote; the options already make only D listed."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The stem hands over the risk category, so the item is pure recall of the AAPD interval and uses none of the case's risk factors. Option A (monthly) is implausible.","suggestion":"Ask the student to determine risk from the box ('Based on his caries risk, ...'), and replace A with 'Every 4 months' or 'Every 3 to 4 months, with radiographs every 12 months' for a closer distractor."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The stem's 'without drilling' excludes C (composite veneers) outright, leaving three real options.","suggestion":"Replace C with a non-operative distractor such as 'Daily 10% CPP-ACP paste' or 'Monthly 5% sodium fluoride varnish alone', which test whether students know remineralization masks less than infiltration."},
+{"check":"ambiguity","severity":"low","detail":"Lesions are active (plaque-covered, chalky) and only 2 months post-debond; many protocols allow a few months of remineralization before infiltration. The stem's 'once plaque control has improved and the gingivitis has resolved' covers this adequately.","suggestion":"Optionally add 'Three months later' to make the timing explicit."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"Key C ('hospital admission and observation') omits the oral calcium that the 5-15 mg/kg tier also includes in most references; not wrong, but D is the most detailed option, which slightly pulls toward it.","suggestion":"Optionally write C as 'Give oral calcium (milk) and refer for hospital admission and observation'."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"Naming 'FDA's 2020 amalgam recommendations' in the stem cues the student that amalgam is the one to eliminate. It is needed to break the ADA top-tier tie between amalgam and composite, so it should stay, but the cue is noticeable. Option A (interim ZOE) is weak.","suggestion":"Consider 'Taking into account FDA's 2020 recommendations on restorative materials for higher-risk groups'; replace A with 'Compomer' (compared by ADA, not prioritized for posterior Class II)."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"tags","severity":"low","detail":"Distinguishing hybrid from macrofilled composite by guideline ranking is narrow recall; difficulty 2 may be low for most students.","suggestion":"Consider difficulty 3."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"Persistent bleeding contaminates glass ionomer as well as composite; GIC/RMGI tolerates moisture better but not blood. The box's 'bleeding stops only briefly' makes the field poor for any material, and the item reads as if RMGI solves it.","suggestion":"Change to 'bleeding is controlled with retraction cord and a hemostatic agent, but a rubber dam retainer can't be seated, so the field can't be kept reliably dry', which keeps the isolation logic without implying RMGI bonds through blood."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+{"check":"citation","severity":"low","detail":"Clinical evidence that roughening sclerotic dentin improves NCCL retention is mixed across RCTs and meta-analyses; the record states it as settled. The key remains the best of the four options (C, B and D are clearly inferior).","suggestion":"Soften the explanation to 'roughening is recommended to improve retention' and mention that selective enamel etching and active adhesive application also help."}
+]}
+]

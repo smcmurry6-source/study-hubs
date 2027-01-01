@@ -1,0 +1,29 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Option B carries its own disqualifier ('without demineralization') when the box states soft dentin at the base, so it eliminates itself without content knowledge. The box also spells out every active-lesion sign (plaque, soft dentin, radiolucency), making the item close to difficulty 1.","suggestion":"Reword B to 'Marginal gap from polymerization shrinkage' and let the why line explain that a gap alone shows no demineralization; consider tagging difficulty 1."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Repair is only appropriate if the soft dentin turns out to be limited to the margin once it is explored; 'confined to that margin' is a clinical-look statement, and the depth of soft dentin under the composite is not stated.","suggestion":"Add to the box that the soft dentin is limited to the marginal ditch on exploration with a rounded explorer, or say 'with no undermining of the restoration'."}
+]},
+{"id":"R03","verdict":"fix","issues":[
+ {"check":"rationale","severity":"medium","detail":"The why lines for B, C and D all say smoking, reflux and age 'were not among the predictors the meta-analysis identified'. The cited fact is read from the Opdam 2014 abstract only, which names caries risk and number of surfaces; it does not show smoking, GERD or age were tested and found non-significant. This overstates the source and teaches that absence from an abstract equals evidence of no effect.","suggestion":"Rest the why lines on clinical reasoning: B, he quit 10 years ago and smoking is not an established driver of composite failure; C, his reflux is treated with omeprazole and acid erosion damages enamel rather than causing the secondary caries that drives composite failure; D, age itself is not a risk factor, while his current caries activity is. Keep the meta-analysis only for the positive finding (high caries risk)."},
+ {"check":"style","severity":"low","detail":"The stem says 'his posterior composite restorations' (plural), but the box lists only one composite (tooth 30); tooth 19 is amalgam.","suggestion":"Say 'his posterior composite restoration on tooth 30' or 'posterior composite restorations in general'."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Options come in two Replace/Leave pairs, and the box sets up the patient's mercury worry. Most students will pick 'Leave it in place' on general knowledge, which suits difficulty 1, but D is easily ruled out by its absolute word 'any'.","suggestion":"Optional: reword D to 'Leave it in place, but avoid new amalgam for him because of his hypertension' so that it tests the high-risk-group list instead of relying on an absolute word."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"Option B ('Unassignable without a culture') is implausible: the ADA form has no culture, so test-wise students eliminate it at once, leaving three effective options.","suggestion":"Replace B with a plausible error, e.g. 'Moderate risk, raised to high only by the dentist's judgment', or 'High risk only if fluoride exposure is absent'."}
+]},
+{"id":"R06","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"The stem asks why roots decay 'more readily', and B is the only option in which the root's critical pH is higher than enamel's (A equal, C and D lower). A student who reasons that a higher critical pH means easier dissolution picks B without knowing either number, so the numerical values the item claims to teach are never tested. C and D are wrong for the same reason, so they work as a single distractor.","suggestion":"Add distractors with the right direction but wrong numbers, e.g. 'Roots begin at about pH 7.4, enamel at about 6.2' or 'Roots begin at about 6.2-6.7, enamel at about 4.5', and keep one reversed option. Alternatively, drop 'more readily' from the stem and ask for the critical pH values directly."},
+ {"check":"tags","severity":"low","detail":"Recalling two critical pH values is recall (level 1), and the case adds little beyond 'exposed roots'.","suggestion":"Tag cognitive level 1, or tie the stem to her sugared-coffee acid challenges."}
+]},
+{"id":"R07","verdict":"pass","issues":[]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Her root lesions' takes in tooth 22 (inactive, needs no arrest per R07) and tooth 11 (cavitated, to be restored in R09), so the target of arrest is loose and slightly at odds with the next item.","suggestion":"Say 'for arresting the active facial root lesion on tooth 27' (or 'her root caries')."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"D (microfilled composite) is wrong only on a technicality, because the guideline did not compare microfills. Many operative texts still teach microfill for cervical lesions, and B is likewise excluded only because it is indirect. The item would test the guideline better if D were a composite the guideline did compare.","suggestion":"Change D to 'Hybrid resin composite' (compared and suggested for Class V but not for root caries) and rewrite its why line around that."}
+]}
+]

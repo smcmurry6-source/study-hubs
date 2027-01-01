@@ -1,0 +1,85 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "Only A and C address the cold-versus-heat asymmetry the stem asks about, and they are mirror images, so B and D drop out and the item becomes a two-way choice.", "suggestion": "Rewrite B or D so it also offers an explanation for why cold/air beats heat (for example, evaporation lowering the pain threshold of C fibers more than heat does)."},
+      {"check": "rationale", "severity": "low", "detail": "The why line for C (and for B) refers to the dentinoenamel junction, but this is dentin exposed by gum recession, where flow is toward the exposed surface, not toward a DEJ.", "suggestion": "Say 'outward, toward the exposed dentin surface' and drop the DEJ wording."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The findings say the electrode is placed to spare masticatory motor fibers. A and D/B can then be dropped without knowing the V3 divisions: B and D supply muscles of mastication, A (buccal nerve of V3) is sensory, leaving C as the only non-masticatory motor branch.", "suggestion": "Replace the last finding with 'Electrode aimed at the posterior division of CN V3' (or delete 'to spare masticatory motor fibers') and ask which motor nerve arises from that division."},
+      {"check": "style", "severity": "low", "detail": "'Which motor branch remains within the larger targeted division' is awkward; 'remains within' has no referent, and the mylohyoid nerve actually leaves via the inferior alveolar nerve.", "suggestion": "'Which motor nerve is derived from the posterior division of CN V3?'"}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "D separates pain from temperature loss, which makes it easy to discard.", "suggestion": "Make D something like 'Impaired jaw closing, pain, and heat; preserved light touch and proprioception'."},
+      {"check": "tags", "severity": "low", "detail": "Cognitive level 3 and difficulty 3 are high for a direct nucleus-to-modality recall with the nucleus named in the box.", "suggestion": "Level 2, difficulty 2."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "rationale", "severity": "medium", "detail": "The explanation says the masticator space 'accounts for 82% of deep neck infections in published CT series'. The cited record is a single CT series of odontogenic inflammation in which the space was involved in 82% of the study group (spaces overlap); it is not the share of all deep neck infections.", "suggestion": "'was involved in 82% of patients in one CT series of odontogenic infections', or delete the figure."},
+      {"check": "rationale", "severity": "low", "detail": "The medial leaf is described as running 'behind' the medial pterygoid; the source says deep (medial) to it. The memory cue uses the unexplained abbreviation SLDCF.", "suggestion": "Use 'along the deep (medial) surface of the medial pterygoid' and spell out 'superficial layer of deep cervical fascia'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "The keyed option B, 'arrested dentin formation stopped narrowing past closure', is garbled and does not say what happened.", "suggestion": "B: 'Pulpal necrosis; dentin deposition stopped, so canal narrowing and apex closure arrested'."},
+      {"check": "ambiguity", "severity": "medium", "detail": "'Tooth 8 stayed wide; tooth 9 closed' does not say what stayed wide or what closed (canal, chamber, apex).", "suggestion": "'Tooth 8: canal and apex remain wide open; tooth 9: canal narrowed and apex closed'."},
+      {"check": "rationale", "severity": "medium", "detail": "The box gives a negative EPT in a tooth with an open apex, but neither the explanation nor the why lines say EPT is unreliable there (the cited ERP-6 record says it is). Students may learn that a negative EPT confirms necrosis in an immature tooth.", "suggestion": "Add one sentence: EPT is unreliable with an open apex, so the diagnosis rests on arrested development compared with tooth 9, together with the trauma history."},
+      {"check": "distractor", "severity": "low", "detail": "With trauma, negative EPT and asymmetry, the two 'normal' options and the self-contradictory A are very weak, so difficulty 3 / level 3 is overstated.", "suggestion": "Offer a plausible rival (for example, vital pulp with transient post-traumatic nonresponse and expected closure) or lower difficulty to 2."},
+      {"check": "style", "severity": "low", "detail": "The chief complaint is not believable as a 13-year-old's own words.", "suggestion": "'The dentist said my front tooth looks different on the X-ray.'"}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "Convergence cue: 'intact anterior touch' (A, C) and 'reduced submandibular saliva' (B, C) both point to C.", "suggestion": "Balance the pairs, for example change A to 'Absent anterior touch; reduced lacrimal tearing' or D to 'Intact anterior touch; reduced parotid saliva' together with another change so no element repeats more than once more than the others."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "The stem asks why tooth S faces 'thermal injury from occlusal caries'. Caries does not cause thermal injury; the cited record refers to susceptibility to caries progression and to thermal injury (for example during preparation) separately.", "suggestion": "'Why is tooth S more vulnerable than tooth 30 to rapid carious pulp involvement and to thermal injury during cavity preparation?'"},
+      {"check": "ambiguity", "severity": "medium", "detail": "Keyed option C says 'Shallower pulp horns', which can be read as smaller or less extended pulp horns, the opposite of the intended point that primary pulp horns are high and close to the surface.", "suggestion": "C: 'Higher, more superficial pulp horns beneath thinner enamel and dentin'."},
+      {"check": "rationale", "severity": "medium", "detail": "The explanation and why A rebut a 'wider' furcation floor by saying it is 'thin rather than wide'. Thickness is not the opposite of width, and primary molars in fact have flared roots with a broad interradicular area.", "suggestion": "Say the primary furcation floor is thin and has accessory canals, which affects spread to bone after pulp involvement, not how fast occlusal caries reaches the pulp; drop 'not wide'."},
+      {"check": "distractor", "severity": "low", "detail": "A and B are implausible on their face, so C is obvious. Why B ('Primary pulp chambers do not connect directly from occlusal pits to the permanent tooth bud') is garbled.", "suggestion": "Use believable rivals such as 'wider dentinal tubules than permanent dentin' or 'larger enamel thickness with smaller pulp', and reword why B."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "A and C have mechanoreceptors (Golgi tendon organs, Ruffini endings) 'send pain', which can be rejected on general physiology; options are also not parallel.", "suggestion": "Make all four options the same form (capsule receptor / ligament receptor) and swap receptor sites only."},
+      {"check": "style", "severity": "low", "detail": "Receptors do not 'line' a capsule, and the stem 'accurately reflects the innervated tissues' is wordy.", "suggestion": "Use 'lie in the capsule' and ask 'Which correctly describes the sensory receptors of this joint?'"}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "A, B, D and the memory cue say 'aerobic and anaerobic antibiotics' (or 'aerobic/anaerobic antibiotics'). Antibiotics are not aerobic or anaerobic; the source says coverage for aerobic and anaerobic bacteria.", "suggestion": "'antibiotics covering aerobes and anaerobes', or state antibiotic coverage once in the stem and vary only the drainage in the options."},
+      {"check": "giveaway", "severity": "low", "detail": "The CT puts fluid in the chest and B is the only option that drains the chest, so difficulty 3 / level 3 is overstated.", "suggestion": "Add a thoracic rival (for example, 'thoracotomy alone with antibiotics' or 'CT-guided needle aspiration of the mediastinum') or lower difficulty."},
+      {"check": "ambiguity", "severity": "low", "detail": "Extent within the mediastinum decides whether transcervical drainage alone is enough; 'into posterior mediastinum' does not give the level. Thoracoscopy is also a common modern route.", "suggestion": "Add 'below the carina' to the CT finding and mention that thoracoscopic drainage may replace open thoracotomy."},
+      {"check": "rationale", "severity": "low", "detail": "The patient is septic with a muffled voice, but the explanation never says to secure the airway and send to hospital as an emergency before definitive drainage.", "suggestion": "Add one sentence on immediate airway protection, sepsis resuscitation and emergency transfer."}
+    ]
+  }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'The systematic review by Pjetursson and Sailer' does not exist as one comparison; the 94.4% and 98.3% figures come from separate reviews (2015 and 2018).",
+    "suggestion": "'Based on 5-year data from systematic reviews by Pjetursson, Sailer and colleagues'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The 'surviving means problem-free' halves are obviously false, leaving a two-way choice.",
+    "suggestion": "Vary the second halves (e.g., 'but complications differ in type')."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "reject",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "high",
+    "detail": "The item turns on one state's record-keeping statute (who keeps the original lab prescription in Florida). The INBDE is a national exam and does not test a single state's statute, and the only cited source cannot support a general rule.",
+    "suggestion": "Drop it, or replace it with a new nationally applicable item on laboratory work authorizations backed by a different source."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Practice in Florida' is listed as patient history and the box plays no part.",
+    "suggestion": "If kept, make it a standalone stem."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (paste on the polished surface) is implausible, and the stem's 'which is used' reads awkwardly.",
+    "suggestion": "'Which of the following is used...'; replace B with disclosing wax on the borders."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the longest and most complete option; A is implausible.",
+    "suggestion": "Trim 'outside the mouth' from B or add comparable detail to the others."
+   }
+  ]
+ }
+]

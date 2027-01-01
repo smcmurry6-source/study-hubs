@@ -1,0 +1,73 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The box gives the sequence of excess oxygen radicals followed by DNA damage. B reverses that observation almost word for word, while A restates it. A student can pick B in the negative stem without knowing a mechanism of oxidative injury.",
+        "suggestion": "Report increased radical levels and reduced cell viability in the culture. Omit the DNA result so students have to evaluate the proposed effects. Update the explanation and A and B rationales to describe DNA damage as a possible outcome."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The C rationale brings a dental bridge into the differential for a primary bone sarcoma. The biopsy alone resolves the tissue of origin.",
+        "suggestion": "Explain that a primary bone sarcoma originates in bone, whereas this tumor arose in surface epithelium. Drop the bridge reference."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "NEO-4 supports B and D. The attached records leave the histologic significance of keratin and intercellular bridges in A and C implicit.",
+        "suggestion": "Add NEO-10 from the same case to support the distinction between features of squamous differentiation and evidence of invasion. NEO-7 on metastasis can be omitted."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C is the best interpretation, but the option states the grade more definitively than the explanation. Keratin and bridges can also occur in moderately differentiated tumors, and the box gives no extent of keratinization or degree of atypia.",
+        "suggestion": "Ask which interpretation the findings most strongly favor, or describe close resemblance to normal squamous epithelium throughout most tumor nests, abundant keratinization and mild nuclear pleomorphism."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "A is correct for this deposit. The explanation says 'M requires evidence of distant spread,' which conflates the M component with a positive M1 designation. Clinical M0 also belongs to the M component.",
+        "suggestion": "Say that M records whether distant metastasis is present and that this regional node supplies evidence for N alone. Leave the patient's M status unspecified."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem explicitly identifies a regional node and asks only for its TNM component. This is a direct application of a definition, with little support for cognitive level 3 or a planning phase.",
+        "suggestion": "Use cognitive level 2 and phase dx for this classification task."
+      }
+    ]
+  }
+]

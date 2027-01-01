@@ -143,6 +143,11 @@ list, no limit on gap answers. they are uncommon" ([decisions](../decisions.md))
   and the site help came first in the cached prompt, so each of those deploys sent every hub's whole content to the cache
   again. Reusing answers wouldn't help: students almost never ask the same thing (a handful of repeats in their first 148
   questions, all "why is it ..." on a question card, whose answer depends on what they picked).
+- **Boards reads one unit first** (Sam, 2026-12-16, on the pros PR: the INBDE's Oral Health Management group, nine units,
+  reached about 103k tokens once pros was taught): `core.json`'s `timmyParts: "lecture"`, written by `tools/build-boards.js`,
+  makes each lecture (a boards unit) its own course in `corpus()`, so the part below is one unit's notes (about 30-44k tokens
+  with the rules and site help in December 2026). The groups still order Notes; a page's `context.course` (a group id)
+  matches no part, so a question with no lecture gets the no-course part, then the whole content.
 - **A hub of courses reads one course first** (Review of Systems; Sam, 2026-11-22: "Let's do your recommendation to have
   Timmy only read the course the student is in", after "I dont want to sacrifice the quality of the material just so we can
   have ask timmy": its content passed 200k tokens as the professors' slides and recordings came in, about 245k by the

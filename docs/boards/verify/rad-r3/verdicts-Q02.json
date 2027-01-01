@@ -1,0 +1,77 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation for A uses uniformity of the ligament space to exclude widening. A space can be uniformly widened. The remaining findings still favor B.",
+        "suggestion": "Describe the periodontal ligament space as uniform and of normal width compared with adjacent teeth. Refer to the normal width when excluding A."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "A gives the strongest combined indication, but the explanation and B rationale say that periapical and panoramic views establish clearance. Apparent separation on projections can leave the three-dimensional relationship to the canal or mental nerve uncertain. IMP-4 explicitly lists postoperative neurosensory impairment as an indication for CBCT. Persistent numbness in B can itself raise an unresolved question about nerve injury.",
+        "suggestion": "In B and D say the views suggest clearance. Explain that both A and B require prompt assessment and may warrant CBCT. A adds explicit uncertainty about implant proximity. Remove the claim that B requires a separate question before considering CBCT."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The visible band supports inadequate tongue contact in D. It does not establish that the lips stayed closed or that the patient actively lowered her tongue.",
+        "suggestion": "Phrase D as 'The patient left a gap between her tongue and palate.' Keep C as the distinct lip-position error."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RXS-3 supports C through general justification of exposure. The direct ADA recommendation to use prior images is quoted under R08 only.",
+        "suggestion": "Include RXS-5 here and specify that the recent periapical view covers the upper incisors."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "OSC-4 names two-view parallax but never describes the feature that distinguishes C from A, B and D. RXQ-11 describes standard paralleling geometry and RXS-7 concerns CBCT selection. None of the quoted passages explains changing the tube position and comparing apparent displacement against a reference root.",
+        "suggestion": "Add a source describing the tube-shift rule and relative image movement. Specify a known horizontal tube shift in the explanation and relate the apparent movement of the tooth to the direction of that shift."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

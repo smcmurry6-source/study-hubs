@@ -1,0 +1,61 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option that says 'without a barrier', while D stresses an intact barrier, which narrows the choice.",
+    "suggestion": "Acceptable for the concept; optionally write B as 'Chairside computer keyboard with no cover'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 3 is high for direct application of one rule.",
+    "suggestion": "Tag cognitive level 2."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option naming municipal water, which a test-wise student links to the boil-water advisory.",
+    "suggestion": "Write B as 'Supplying the dental unit through an inline filter' and keep the why line saying the filter is fed by the public system."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A's 'isolated water source' does not say what it is isolated from.",
+    "suggestion": "A: 'Using equipment whose water source is isolated from the city system'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "The patient box casts a dental office manager as the patient, uses her question about a vial as the chief complaint and fills history and findings with vial details. This breaks the Patient / Chief Complaint / History / Findings format and can confuse students about whose visit is being described.",
+    "suggestion": "Drop the box and use a stem: 'A multidose vial opened 5 days ago was kept in operatory 2 during one patient's visit; each dose was drawn with a new needle and syringe. Half remains and looks clear. Under CDC safe injection practices, how should it be handled?'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'No manufacturer date specified' is unclear.",
+    "suggestion": "'The manufacturer gives no special discard date after opening.'"
+   }
+  ]
+ }
+]

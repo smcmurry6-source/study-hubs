@@ -1,0 +1,151 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The options and explanation stop once the needle is in the cap. The scoop is finished by seating the cap without the other hand near the point, for example by pressing its end against a fixed surface.",
+    "suggestion": "Add a short clause to the explanation: 'then seat the cap by pressing it against the tray or a holder, not with the other hand'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Count them twice a week for six weeks' does not say who orders the counts. A general dentist would refer her to the pediatrician or a hematologist for them.",
+    "suggestion": "Add to the explanation that her physician orders the counts, and that she is referred for them."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The chief complaint in this case set uses curly quotation marks, while the other boxes use straight ones.",
+    "suggestion": "Make them match."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the odd one out: A, B and D all place malignant cells beneath the lining, so the only option without invasion stands out.",
+    "suggestion": "Acceptable, since that is the concept; to hide it, word one distractor differently, e.g. 'A few malignant cells breaking through the lining's base'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue ('Distinguish direct growth from regional nodal spread and distant deposits') is an instruction, not a cue, and does not state the answer.",
+    "suggestion": "Use: 'T is the tumor, N its regional nodes, M distant spread.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Still working' in option C hints that warfarin was meant to be stopped, which the case does not reveal until the last item.",
+    "suggestion": "Say 'Whether warfarin is working in her body'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D can be partly defended: a recent normal platelet count bears on bleeding risk, and the clinic may not have it. A is still better, but the claim that the clinic may not know a dentist can control the bleeding is reasoning, not a sourced fact.",
+    "suggestion": "Make D less useful to the clinic, or say in D's why line that the count is worth sending but doesn't answer this question."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'I can pack and stitch the socket if it bleeds' sounds like a rescue. In a patient on a blood thinner, local measures are planned from the start.",
+    "suggestion": "Use 'I will control the bleeding with packing, stitches and pressure.'"
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The explanation runs to about a dozen sentences and adds acetaminophen and its effect on the INR, which the question doesn't ask about; the main point is easy to lose on a phone. The options also end in periods, unlike the rest of the set.",
+    "suggestion": "Cut the explanation to the INR reasoning, the call to the clinic and one line on pain relief. Drop the periods."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says the physician can stop the drug before her next dose, but not what happens if the physician can't be reached or if she starts to swell.",
+    "suggestion": "Add: 'She shouldn't take the next dose until the physician has answered, and any swelling of the tongue or throat means 911.'"
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": []
+ }
+]

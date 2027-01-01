@@ -1,0 +1,8 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[{"check":"giveaway","severity":"low","detail":"The finding 'normal plasmin activity' directly negates B, 'Excessive plasmin activity.' Students can discard B without understanding fibrinolysis, although they still need to distinguish C from A and D.","suggestion":"Keep the finding and change B to 'Excessive plasminogen activation.' Explain that this would be expected to increase plasmin activity and fibrin breakdown (GHE-5)."}]},
+  {"id":"R03","verdict":"pass","issues":[{"check":"style","severity":"low","detail":"The history of wearing reading glasses has no bearing on the competing interpretations of the chin wound.","suggestion":"Omit the reading glasses. The surface findings already provide a plausible reason to consider A or C."}]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[{"check":"rationale","severity":"low","detail":"The cue 'where it began' could be read as the organ of origin. The distinction between C and B turns on the tissue of origin within the colon.","suggestion":"Use 'Identify the tissue of origin before looking at what the tumor invaded.'"}]},
+  {"id":"R06","verdict":"pass","issues":[]}
+]

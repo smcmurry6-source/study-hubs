@@ -1,0 +1,17 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[
+    {"check":"style","severity":"low","detail":"The explanation for C says the retainer 'holds them' immediately after discussing arch width. The teeth have no explicit antecedent in this option's explanation.","suggestion":"Use 'Her retainer holds the teeth in their corrected positions.'"}
+  ]},
+  {"id":"R04","verdict":"pass","issues":[
+    {"check":"style","severity":"low","detail":"The stem refers to an 'existing record' although the box never identifies which records are available. B remains the best record for the stated task.","suggestion":"Drop 'existing' or start with 'Which type of diagnostic record best shows arch asymmetry...?' "}
+  ]},
+  {"id":"R05","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"high","detail":"The stem asks for the 'earliest opportunity' for each assessment. B is the only schedule that does both now. A, C and D each explicitly defer at least one assessment until premolar eruption. A student can pick the earliest schedule by comparing the options alone, without knowing the AAPD guidance.","suggestion":"Ask 'Which assessments does the AAPD include in the early mixed dentition evaluation as the incisors erupt?' Keep the four combinations of palpation and space analysis, with B including both. Remove the instruction to optimize for earliness."}
+  ]},
+  {"id":"R06","verdict":"pass","issues":[
+    {"check":"giveaway","severity":"low","detail":"The box says the lower midline 'shifts right' and only A uses 'shift' as a diagnostic label. The timing decision still requires clinical judgment.","suggestion":"Describe the observation as 'At full closure, the lower midline lies to the right of the upper midline.' This leaves the learner to name the change."}
+  ]},
+  {"id":"R07","verdict":"pass","issues":[]}
+]

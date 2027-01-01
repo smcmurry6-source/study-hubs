@@ -1,0 +1,115 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation gets the two possible doses right (2 x 51 = 102 mg, 2 x 34 = 68 mg) but never uses the 75-kg weight or states the ceiling, so the student doesn't see what is left. 6.6 mg/kg x 75 = 495 mg, so the 400-mg cap governs, leaving 298 mg or 332 mg.",
+        "suggestion": "Add one sentence: 'His limit is 400 mg for the sitting, so he has either 298 mg or 332 mg left.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "Option D says triazolam under the tongue 'works faster', and its why line accepts that ('A faster route makes it more likely that both doses peak together'). No cited fact supports it. From my own knowledge (not checked against a source here), sublingual triazolam mainly gives a higher blood level by skipping first-pass metabolism, and its time to peak is about the same as when swallowed (roughly 1.2 hours). The why line therefore confirms a doubtful claim.",
+        "suggestion": "Change D to 'Give another 0.25 mg under the tongue instead of swallowed', and the why to 'Changing the route doesn't fix the timing. The first dose is still building, and the second would add to it.' Otherwise cite a source for the faster onset."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Keyed option D says he stays with trained staff 'until it starts to work', which read literally ends the supervision at onset. The D why line says 'from the dose onward', and supervision has to continue through treatment and recovery.",
+        "suggestion": "Reword the ends of C and D in parallel, e.g. C 'At the office, and he can then wait in the car until his turn' and D 'At the office, and trained staff then watch him from that moment on'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Option D's why line names the 34-mg error but doesn't show how it gives 6 (315 / 34 = 9.3, so 9 cartridges, minus 3 = 6). A student who uses 34 mg only for the remaining 111 mg gets 3 and won't recognize the path. All the arithmetic is otherwise correct: 315 - 204 = 111 mg; 111 / 68 = 1.6.",
+        "suggestion": "Add '(315 / 34 = 9, minus the 3 given = 6)' to the D why line."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation calls the airway 'partly blocked' (correct for snoring), then says oxygen 'can't get past the tongue', and the D why line says 'Her airway is blocked'. In partial obstruction some oxygen still gets through; it just doesn't fix the cause.",
+        "suggestion": "Say 'More oxygen doesn't open the airway, and little of it gets past the tongue until you do.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The A why line says 'the treatment can wait' and the explanation leans on the visit not being urgent. That can read as if the crown must wait for the sleep evaluation, which the conditions on LA-86 warn against. Only the oral sedative is on hold.",
+        "suggestion": "Add: 'The crown itself can still go ahead without the sedative, for example with local anesthesia alone, if he agrees.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The D why line says she 'still has two safe choices', and the explanation lists only no sedative or a new date. Nitrous oxide alone is another common choice for a healthy, nervous adult, and LA-87's conditions say the escort rule isn't about nitrous oxide alone.",
+        "suggestion": "Change 'She still has two safe choices' to 'She still has safe choices', and optionally mention nitrous oxide alone."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'The office uses one hood size for all patients' next to an 8-year-old points straight at 'a smaller nasal hood', so the item plays easier than its level 3, difficulty 2 tags. The other causes are ruled out fairly.",
+        "suggestion": "Make the clue observational, e.g. 'The hood reaches from his forehead to his upper lip', or lower the difficulty to 1."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "LA-95's first step is asking what would make the patient comfortable and asking permission, but keyed option A is a set of things done to her. The explanation contrasts asking for the story with asking about comfort only in the B why line, so a student who chose B for its 'ask' may feel A skipped that step.",
+        "suggestion": "Reword A to 'Offer to work with her sitting up, no mask, and a stop signal', which keeps the key and puts the choice with her."
+      }
+    ]
+  }
+]

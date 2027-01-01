@@ -1,0 +1,118 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C calls the measured quantity a 'signal' without identifying its source. Oxygen and nutrients can also serve as signals for gene regulation.",
+        "suggestion": "Clarify C with a measured extracellular product, for example, 'The response starts when a bacterial secretion reaches a threshold concentration.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's explanation could distinguish the first isotype secreted from the predominant isotype more explicitly. ADP-6 mentions early IgM in both responses.",
+        "suggestion": "Explain that IgM may appear early on reexposure, while IgG usually dominates the recall response to a protein."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and B pair 'sessile' with 'transit,' which makes both awkward in a question about a single cell traveling between teeth. The explanation for B also calls the whole sequence a feature of established growth.",
+        "suggestion": "Use parallel options such as 'Sessile, then loosely bound' and 'Planktonic, then loosely bound.' In B's rationale, specify that sessile cells remain attached and stable binding occurs later."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "A says the cheek receives crevicular fluid. Its explanation addresses where that fluid originates. Fluid from the sulcus can mix into saliva and reach the cheek, so OBF-4 does not refute A as worded.",
+        "suggestion": "Change A to 'The cheek produces gingival crevicular fluid.' Explain that the fluid arises in the gingival space between tooth and gingiva."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The explanation categorically rules out selective enamel clearance. OBF-2 describes clearance by mixing and swallowing without comparing clearance rates on cheek and enamel.",
+        "suggestion": "Explain that chewing helps mix microbes into saliva and the vignette gives no evidence for preferential clearance from enamel. Remove the categorical claim."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B largely restates the observation that the samples differ. The explanation supplies the missing idea of distinct habitats.",
+        "suggestion": "Move the ecological explanation into B, for example, 'Local surface conditions favor different species.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B is the intended exception, but the broad word 'function' leaves room for the plaque matrix to serve as a scaffold for mineral deposition. OBF-12 establishes that plaque calcifies. The fact that the matrix works before mineralization does not exclude its participation later.",
+        "suggestion": "Ask which process requires mineral deposition beyond the properties of the hydrated gel and channels. Retain B and explain that calculus formation requires calcification."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 3 seems high because the case supplies the diagnosis of delayed allergic contact dermatitis to the same material and D is the sole type IV pathway.",
+        "suggestion": "Consider difficulty 2 if retaining the documented diagnosis."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The shared history explicitly calls the penicillin hives 'confirmed IgE-mediated.' D is the only option mentioning IgE, so a student can match the term without knowing the event that triggers degranulation.",
+        "suggestion": "Keep the confirmed mechanism and make A another IgE event, such as 'IgE bound to mast cell Fc receptors.' Explain that receptor occupancy primes mast cells and subsequent cross-linking triggers histamine release."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  }
+]

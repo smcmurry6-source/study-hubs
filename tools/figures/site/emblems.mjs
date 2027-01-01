@@ -21,7 +21,7 @@ function scaled(d, s, cx, top){
   const n = d.match(/-?\d+(\.\d+)?/g).map(Number); let i = 0;
   return d.replace(/-?\d+(\.\d+)?/g, () => { const v = n[i], isX = i % 2 === 0; i++; return (isX ? (v - 100) * s + cx : (v - 34) * s + top).toFixed(2).replace(/\.?0+$/, ""); });
 }
-function molar(s, cx, top){
+export function molar(s, cx, top){
   const d = scaled(TOOTH, s, cx, top), k = (x, y) => `${((x - 100) * s + cx).toFixed(1)} ${((y - 34) * s + top).toFixed(1)}`;
   /* shade: the right flank of the crown and the right root, away from the light */
   const shade = `M${k(132, 40)} C${k(146, 46)} ${k(154, 62)} ${k(152, 86)} C${k(149, 106)} ${k(146, 122)} ${k(144, 140)} C${k(142, 166)} ${k(138, 192)} ${k(130, 210)} C${k(126, 218)} ${k(118, 216)} ${k(116, 206)} C${k(130, 180)} ${k(136, 140)} ${k(138, 104)} C${k(140, 76)} ${k(138, 54)} ${k(132, 40)} Z`;
@@ -191,6 +191,22 @@ function ros(){
   ].join("");
 }
 
+/* ---------------- Boards: the license it ends in, a molar for its crest and a gold seal ---------------- */
+function boards(){
+  const t = T["boards"], x = 46.4, y = 43.4, r = 9.6;
+  let seal = ""; for (let i = 0; i < 20; i++) { const a = Math.PI * i / 10, q = i % 2 ? r : r - 2; seal += (i ? "L" : "M") + (x + q * Math.cos(a)).toFixed(1) + " " + (y + q * Math.sin(a)).toFixed(1); }
+  return [
+    /* the sheet, its colored border and what's written on it */
+    S("M4 11 Q4 8 7 8 H57 Q60 8 60 11 V45 Q60 48 57 48 H7 Q4 48 4 45 Z", t.mid, "M4 42 H60 V45 Q60 48 57 48 H7 Q4 48 4 45 Z", t.ink),
+    P("M9.4 13.4 H54.6 V42.6 H9.4 Z", C.paper, 2),
+    molar(.115, 21, 17),
+    L("M32.6 20.4 H49 M32.6 26.6 H49 M32.6 32.8 H38", 2.6),
+    /* the seal and its ribbons */
+    P("M41 49 L37.4 61 L42.6 58.8 L46 62 L47.6 52 Z", t.ink, 2.2), P("M51.6 49 L55.4 61 L50.4 58.8 L46.6 62 L45.4 52 Z", t.mid, 2.2),
+    P(seal + "Z", C.gold, 2.3), P(`M${x - 4.4} ${y} a4.4 4.4 0 1 0 8.8 0 a4.4 4.4 0 1 0 -8.8 0 Z`, C.goldLight, 1.8)
+  ].join("");
+}
+
 export const EMBLEMS = {
   "occlusion":            { label: "An articulator with two casts meeting in front", body: occlusion() },
   "perio":                { label: "A periodontal probe in the pocket at a molar's gumline", body: perio() },
@@ -199,5 +215,6 @@ export const EMBLEMS = {
   "heme-endo-exam3":      { label: "The thyroid gland on the trachea, with a drop of blood", body: hemeEndo() },   // Exam 2's, reused (Sam, 2026-11-15)
   "special-patient-care": { label: "A molar cradled in a gloved hand", body: spc() },
   "review-of-systems":    { label: "A checklist on a clipboard with a molar standing in front", body: ros() },
+  "boards":               { label: "A dental license with a molar for its crest and a gold seal", body: boards() },
   "generic":              { label: "A molar standing on an open book", body: generic() }
 };

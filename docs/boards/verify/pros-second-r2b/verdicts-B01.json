@@ -1,0 +1,114 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Pure number recall tagged cognitive level 3; the patient box plays no part.",
+    "suggestion": "Tag level 1, and drop the box or make the try-in finding matter."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Epulis fissuratum is not a hard-palate finding, so the stem wording removes A.",
+    "suggestion": "Use another palatal finding, e.g. 'nicotine stomatitis' or 'torus palatinus'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Neither the box nor the stem says a removable partial denture is planned, so 'these mandibular bases' has no referent and the distal-extension design has to be inferred.",
+    "suggestion": "Add 'A mandibular bilateral distal-extension removable partial denture is planned; the framework has been made' and keep the first premolars stated as present."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Recall of the purpose of a technique tagged level 3.",
+    "suggestion": "Tag level 2."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and C (cement 'crushed') are weak beside the two fulcrum options.",
+    "suggestion": "Use 'tensile failure from porcelain fracture of pontic 28' or 'tooth 27 intruding away from the retainer'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'penicillin rash' is run into the edentulous-history line.",
+    "suggestion": "Give the allergy its own line."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only hedged, favorable statement, so it is somewhat guessable.",
+    "suggestion": "Make one distractor similarly hedged, e.g. 'It is an observation, but shortfalls can be offset only by implants'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Consistently originate' generalizes one in vitro study; load position and equal connector size are not stated.",
+    "suggestion": "Add 'loaded midway between the pontics, with connectors of equal size'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option without a symptom or complication, so it is very easy.",
+    "suggestion": "Acceptable at difficulty 1."
+   }
+  ]
+ }
+]

@@ -1,0 +1,101 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only option that asks about the pain at all, and the only one containing 'ache', while the stem asks for a missing part of a pain history. A (braces), B (family clicking) and D (sleeping side) can be eliminated on wording alone, without knowing the parts of a pain history or reading the box to see what is already recorded.",
+    "suggestion": "Make the distractors real pain-history questions the box already answers, e.g. 'Where do you feel the ache?', 'How long have you had the ache?', 'Does chewing change the ache?', and rewrite the why lines to point at the box entry (left cheek, 3 weeks, worse with chewing)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Missing one core part' is not strictly true: severity, time-of-day pattern and what relieves the pain are also unrecorded. No option offers them, so the key is not threatened.",
+    "suggestion": "Say 'Which question adds a core part of the pain history that her record lacks?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line D, 'even if the jaw previously opened fully', answers an objection the option does not raise; morning muscle stiffness does not conflict with full opening.",
+    "suggestion": "Use 'Stiffness on awakening is a common symptom of a temporomandibular disorder.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'No shortage elsewhere' rules out crowding but not excess space in the arch, which someone defending B could claim would offset the 2 mm.",
+    "suggestion": "Write 'with no excess or shortage elsewhere in the arch'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The R08 stem ('After the lost space is regained, a band-and-loop space maintainer is cemented') states the plan keyed here, so a student who can see or go back to R06 is given the answer.",
+    "suggestion": "In R08, start with 'A band-and-loop space maintainer is in place on tooth 19' and leave out how the space was obtained, or lock R06 once answered."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A predicted width of 8 mm is large for a mandibular second premolar (average about 7 mm). Possible, but atypical.",
+    "suggestion": "Use a predicted 7 mm and a 5 mm opening, which keeps the 2 mm shortage; update the options, explanation and why lines."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem considers a passive space maintainer without saying the lost space has been regained, which sits awkwardly after R06, where passive holding of the current site is wrong. The classification answer is unaffected.",
+    "suggestion": "Ask it without the plan: 'How is a lower lingual holding arch classified as a space maintainer?'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation makes recementing depend on the band still fitting, but option B says only 'if sound' and does not say what happens if the band or tooth is not sound.",
+    "suggestion": "Add to the explanation: 'If the band no longer fits or the tooth is decayed, treat the tooth and repair or replace the appliance.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A band and loop on tooth 19 rests against tooth L, which is commonly shed at about 10 to 11 years. The recall stem does not say tooth L is still present and firm, so whether the same appliance remains suitable is left open.",
+    "suggestion": "Add 'tooth L is still firm' to the stem."
+   }
+  ]
+ }
+]

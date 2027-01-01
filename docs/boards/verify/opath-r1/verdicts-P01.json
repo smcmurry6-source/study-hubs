@@ -1,0 +1,267 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option D (clear surgical margins) is a dead distractor: no student would pick a favorable margin result as raising the chance of spread to neck nodes. A, C and D all read as reassuring, so B is the only worrying-sounding choice.",
+        "suggestion": "Replace D with a finding that sounds adverse but predicts less than depth, or with a neutral one such as the lateral border location only if the stem is reworded so it cannot compete."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "B (checks lower cancer risk so much that quitting would add little) and C (lung spread is best found by examining the mouth and throat) are implausible on their face, and D runs against common sense, so A can be picked by elimination without knowing about second primary tumors.",
+        "suggestion": "Use believable reasons, for example: B 'Scarring from treatment can turn into cancer years later'; C 'Spread from the first cancer to neck nodes often first appears after many years'; D 'The first cancer often returns at the same site more than 5 years later'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A says 'Each year she may develop a new, separate cancer', which can be read as expecting a new cancer every year.",
+        "suggestion": "Reword to 'She stays at risk, year after year, of a new, separate cancer of the mouth, throat or airway'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why A treat a negative smear plus 2 weeks of nystatin as ruling out chronic hyperplastic candidiasis. The cited record (WRL-9) says that entity is confirmed by hyphae within the lesion, which a surface smear can miss.",
+        "suggestion": "Say that nothing so far supports Candida, so leukoplakia is the working clinical name until the biopsy."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem asks for the 'full range', and options A (mild dysplasia to early carcinoma) and D (keratin to mild dysplasia) sit entirely inside C (keratin to early carcinoma). A test-wise student picks the widest span that contains the others without knowing what leukoplakia can show.",
+        "suggestion": "Ask a different form, e.g. 'Which statement about the microscopic findings beneath this patch is correct?' with: 'They can be anything from extra keratin alone to early invasive carcinoma' (key); 'Some grade of dysplasia is always present'; 'A flat, soft patch shows only extra keratin'; 'The grade of dysplasia can be judged from the clinical appearance'. Trim the key so it is not the longest."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Quit smoking' is evident without oral pathology knowledge (heavy smoker, other options clearly weak). Acceptable as a difficulty 1 prevention item.",
+        "suggestion": "No change required."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "B (unchanged patch) and C (fainter patch, same outline, soft) describe no change or improvement, so neither can be the appearance that raises the most concern. Only A and D are live, and D (new red areas) is obvious.",
+        "suggestion": "Replace B and C with changes that sound worrying but matter less than new redness, e.g. 'A slightly wider white area that is still flat and evenly white' and 'A thicker, brighter white surface that is still smooth and even'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The photograph already shows reddish mucosa indenting the edges of the white patch, so a student may wonder whether it is already speckled, although the box says there are no other red changes.",
+        "suggestion": "Word D as 'New speckled red areas within the white'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The radiograph clearly shows an unerupted molar, crown inside the lucency, pushed toward the lower border. The box does not mention any missing tooth, and the explanation calls it only a 'displaced molar'. This feature is what makes dentigerous cyst tempting.",
+        "suggestion": "Add to the findings which molar is not erupted, and say in the explanation and why A that an unerupted molar is engulfed but the multilocular, expansile pattern fits ameloblastoma better."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Resection is the only aggressive operation; marsupialization, curettage and enucleation are three conservative procedures. The odd one out is the key, and any student knows the most extensive surgery recurs least, without knowing the diagnosis or the meta-analysis.",
+        "suggestion": "Ask for management of this large multilocular tumor after biopsy (state the conventional type): 'Resection with a margin of normal bone' (key), 'Enucleation and curettage with close follow-up', 'Marsupialization followed by later enucleation', 'Radiation therapy'. Support the choice with a fact record on treatment of conventional ameloblastoma."
+      },
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "'A 2021 meta-analysis compared recurrence after two groups of operations... Which belonged to the group with the lower pooled recurrence?' is convoluted study trivia rather than a clinical question, and the student is never told what the two groups were.",
+        "suggestion": "Drop the meta-analysis framing from the stem and keep the figures in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A, C and D describe features visible on this patient's radiograph, so they can be eliminated as already present in a lesion keyed as benign. Also, the cited ameloblastoma record (OTU-2) lists soft-tissue extension in that benign tumor too.",
+        "suggestion": "Note in the explanation that ameloblastoma can breach cortex, but an indistinct, ragged margin is the more telling sign of malignancy."
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "D (nicotine stomatitis) is dead: the box says she never smoked, the mucosa is normal-colored, and it is not a swelling. With the torus also excluded by 'not bony hard' and midline position, the choice is close to two-way.",
+        "suggestion": "Replace D with a plausible lateral palatal soft swelling, such as 'Lipoma' or 'Lymphoma' written so the stem facts make it clearly less likely (e.g. 2-year firm, rubbery, slow course)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "R16, later in the set, says 'a biopsy shows tumor cells', which confirms this item's answer for a student who looks ahead.",
+        "suggestion": "Acceptable if the player does not allow looking ahead; otherwise no easy fix."
+      }
+    ]
+  },
+  {
+    "id": "R15",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Numeric options are out of order (5, 50, more than 90, 20). 'Judged by its origin and site alone' is awkward.",
+        "suggestion": "Order 5%, 20%, 50%, more than 90% if the key position allows, and reword to 'about what share of tumors of this origin at this site are malignant?'."
+      }
+    ]
+  },
+  {
+    "id": "R16",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'No mucous or squamous cells are seen' exists only to remove D, and B (Warthin tumor) is not a realistic palatal choice.",
+        "suggestion": "Consider polymorphous adenocarcinoma only if the stem can separate it clearly; otherwise leave as is."
+      }
+    ]
+  },
+  {
+    "id": "R17",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D (new tumors in other salivary glands are the main risk) is weak, and the recall of adenoid cystic behavior is partly replaceable by the general rule that follow-up of a cancer with nerve invasion does not stop.",
+        "suggestion": "Optionally replace D with 'No; visits continue only until 10 years, after which she is cured'."
+      }
+    ]
+  },
+  {
+    "id": "R18",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The photograph does not match the box. The box allows one restoration (an intact amalgam on the chewing and cheek surfaces of tooth 30, no other restorations), but the picture shows dark fillings or lesions on the upper molars and a dark, broken-down area on a posterior lower molar, with no intact cheek-surface amalgam visible. This also bears on R19 and R21, which rely on the restoration history.",
+        "suggestion": "Crop the photograph to the cheek mucosa, or rewrite the box to describe the teeth shown (restorations or caries on the right side only) while keeping the left side free of restorations."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Lisinopril can cause a lichenoid drug reaction; the box only says there are no new medicines in 2 years. No option competes, so the key is unaffected.",
+        "suggestion": "Mention in the explanation that a drug reaction is considered when lesions follow a new medicine."
+      }
+    ]
+  },
+  {
+    "id": "R19",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only option that states its own reason ('with no restoration next to it').",
+        "suggestion": "Shorten to 'The left cheek shows the same changes' (the box already gives the restoration history)."
+      }
+    ]
+  },
+  {
+    "id": "R20",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R21",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Adding an antifungal is presented as a fixed part of first treatment; common practice makes the topical corticosteroid first-line and adds an antifungal for or to prevent Candida overgrowth. No other option competes.",
+        "suggestion": "Say the antifungal is often added because Candida can overgrow."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B carries its own weak reason ('because of the penicillin allergy') and is easy to discard; R19 also already steers away from D.",
+        "suggestion": "Shorten B to 'Clindamycin capsules'."
+      }
+    ]
+  },
+  {
+    "id": "R22",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and C both include yearly examinations and A alone adds the matching reason, which points to A; C (laser removal of the lines) is weak.",
+        "suggestion": "Change C so it does not repeat 'yearly examinations', or give it a different interval."
+      }
+    ]
+  }
+]

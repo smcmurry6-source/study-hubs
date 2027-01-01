@@ -1,0 +1,139 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box describes 'fine white lines' edging the tongue erosions, so D can be reached without reading the cheek photograph.",
+    "suggestion": "Describe the tongue as 'two shallow, tender erosions with white borders'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph shows dark material or staining on the upper molars and a brown-black lower molar. The box lists only an amalgam in tooth 30 with intact margins and does not account for these, which a student could read as caries or other contact sources.",
+    "suggestion": "Add a line on the other right-side teeth (for example, stain or caries, no other restoration touches the cheek), or crop the photograph."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Lisinopril is a recognized trigger of lichenoid drug reactions, and neither the box nor any explanation addresses it beyond 'no new medicines in the past 2 years'. The key still stands among these options.",
+    "suggestion": "Mention in the explanation why a drug-related lichenoid reaction is unlikely (long, stable use)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that mentions a site with no restoration, so it closely restates the contact rule being tested.",
+    "suggestion": "Shorten D to 'The left cheek shows the same changes'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The key (A) names only a drug class, while B, C and D name generic drugs. No potency is given, and potency matters for erosive lichen planus.",
+    "suggestion": "Use 'Fluocinonide gel, applied to the erosions' (or clobetasol gel)."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A and B are a mirrored pair that carry their own reasoning ('given a small cancer risk' versus 'the white lines carry no cancer risk'). The key states the fact being tested, B is an absolute claim, and A and D share 'yearly examinations', so test-wise students can land on A.",
+    "suggestion": "Remove the reasons from the options: A 'Stop the medicines and examine her mouth yearly'; B 'Stop the medicines and discharge her from follow-up'; C 'Continue the medicines indefinitely'; D 'Laser the white lines, then discharge her'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "C says 'The same medicines', but neither the box nor the stem says any medicine was prescribed. It relies on the student's answer to R04 (with no feedback yet) and is plural, while the R04 key is a single gel.",
+    "suggestion": "State the treatment in the stem without giving away R04 early, or word C as 'Daily medicine for life to prevent soreness'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Yearly mouth examinations without drugs' is awkward phrasing.",
+    "suggestion": "'No medicines; examine the mouth every year'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph shows red mucosa beside and notching into the white patch, but the box does not say whether the patch is evenly white, while R07 and R10 treat it as an even (homogeneous) white patch.",
+    "suggestion": "Add 'evenly white; the surrounding mucosa is normal' to the findings."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option that commits to no specific finding, and C and D carry implausible 'would have made' clauses, which helps test-wise students.",
+    "suggestion": "Make C and D single claims of similar form to B."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem says an oral surgeon practices in the same building, and only the key echoes 'oral surgeon' ('done here or by the oral surgeon'). Together with 'He will accept any test', this points to A without knowing the ADA guidance.",
+    "suggestion": "Reword A to 'Biopsy the patch, or refer him for biopsy, now', or name the surgeon in more than one option."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The other three options are weak, so the item is very easy. This is consistent with its difficulty 1 tag.",
+    "suggestion": "Optionally strengthen B, for example 'Stop the weekend beers and keep the same smoking with closer checks'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that introduces red, a widely known warning sign, so the item is easy for its cognitive level 3 tag.",
+    "suggestion": "Consider cognitive level 2, or add a second competing high-risk change."
+   }
+  ]
+ }
+]

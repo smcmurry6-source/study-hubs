@@ -232,3 +232,36 @@ export function allSetItems(){
   }
   return out;
 }
+
+// A separate earned collection. Progress is keyed by piece id in claim_boards_rewards.
+const harbor = (slug, n, kind, rarity, group, goal, how) =>
+  ({ id: "ch-" + slug, n, kind, rarity, group, goal, how, price: 0 });
+export const CROWN_HARBOR = {
+  k: "crownharbor", n: "Crown Harbor", note: "Earned in the INBDE Hub",
+  groups: ["Regions", "The practice", "Studying boards"],
+  items: [
+    ...[
+      ["Gumwood", "hygienist", "The Hygienist", "lantern", "Lantern-lit tooth house"],
+      ["Enamel Heights", "climber", "Crystal climber", "aurora", "Blue crystals under an aurora"],
+      ["The Canals", "gondolier", "Gondolier", "gondola", "Moored gondola"],
+      ["Bridgeworks", "prosthodontist", "The Prosthodontist", "cable", "Cable car"],
+      ["Papilla Meadows", "keeper", "Firefly keeper", "caps", "Glowing mushrooms"],
+      ["Echo Caverns", "surgeon", "The Surgeon", "bats", "Bone arch with sleeping bats"],
+      ["The Red Line", "pharmacist", "The Pharmacist", "train", "Night train"],
+      ["The Night Fair", "guardian", "The Guardian", "carousel", "Carousel"]
+    ].flatMap(([region, outfit, name, yard, title], i) => [
+      harbor(outfit, name, "outfit", i < 2 ? "rare" : "epic", 0, 3, region + " · Story nights"),
+      harbor(yard, title, "yard", i < 2 ? "rare" : "epic", 0, 3, region + " · Clear Depth 3")
+    ]),
+    harbor("lamp", "Linwood’s headlamp", "outfit", "common", 1, 1, "Clear a night"),
+    harbor("dusk", "Crown Harbor at dusk", "scene", "legendary", 1, 3, "Finish the three regions of Act 1"),
+    harbor("glass", "The terrarium", "yard", "rare", 1, 10, "Befriend different germs"),
+    harbor("mason", "Mason, asleep on a crate", "yard", "epic", 1, 25, "Finish daytime cases"),
+    harbor("practice", "The old practice", "home", "legendary", 1, 1, "Finish the story"),
+    harbor("pack", "Backpack of review books", "outfit", "uncommon", 2, 250, "Get different questions right"),
+    harbor("books", "Leaning stack of textbooks", "yard", "rare", 2, 3, "Strong units"),
+    harbor("coat", "Short white coat", "outfit", "epic", 2, 8, "Strong units"),
+    harbor("desk", "Test-day desk", "yard", "epic", 2, 6, "Finish the full-length INBDE · Sections"),
+    harbor("gown", "Doctoral gown and hood", "outfit", "legendary", 2, 15, "Strong units")
+  ]
+};

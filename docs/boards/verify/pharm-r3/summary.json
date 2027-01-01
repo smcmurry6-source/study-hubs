@@ -1,0 +1,260 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A repeats the key's wording and adds an obviously wrong 'refill' clause, so the key is easy to spot by elimination.",
+          "suggestion": "Optional: make A a plausible distinct wrong rule, such as a fixed 3-day supply."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C is the key plus an obviously wrong add-on (a refill), and A and B are weak; D is the shortest and echoes the phrase 'days of severe pain' from the explanation logic.",
+          "suggestion": "Make distractors more parallel, for example 'a fixed 3-day supply regardless of pain'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box states 'no NSAID was tried first', which hands students the reasoning; key C is also the longest, most specific option.",
+          "suggestion": "Optionally drop the 'no NSAID was tried first' clause and let the stem or history imply it."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation mixes in the CDC although the stem asks only for the 2024 ADA guideline.",
+          "suggestion": "Trim the CDC sentence or keep it as a clearly labeled aside."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three options are opioid regimens and the key is the only non-opioid, so it stands out as the outlier even though the stem asks for an 'opioid plan'.",
+          "suggestion": "Reword the stem to 'which postoperative analgesic plan' so the non-opioid option reads as one peer among others."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The boxed-warning quote cited comes from an acetaminophen/codeine label, while the stem's drug is hydrocodone. The class wording is the same.",
+          "suggestion": "Cite the hydrocodone/acetaminophen label if available."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The boxed-warning quotes come from an acetaminophen/codeine label, while the box patient takes hydrocodone/acetaminophen; the class warning is the same but the cited source is not the drug in the stem.",
+          "suggestion": "Add the hydrocodone/acetaminophen boxed-warning quote to the cited facts."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0112",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Clarithromycin also raises hydrocodone levels (CYP3A4), arguably a more dangerous interaction in this COPD patient. It is not offered, so B is still the best listed answer.",
+          "suggestion": "Optional: change the stem to 'Which interaction with his simvastatin...' to remove the ambiguity."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Clarithromycin also raises clonazepam and hydrocodone levels (CYP3A4), a real interaction in this box, but no option offers it, so the key stays the single best answer.",
+          "suggestion": "Optional: mention in the explanation that it also raises hydrocodone and clonazepam exposure."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (swap fluconazole for metronidazole) is implausible, since metronidazole does not treat candidiasis. B is also weak for a stem about warfarin.",
+          "suggestion": "Replace D with a more tempting wrong step, such as 'Hold the warfarin for 5 days before treatment'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key B repeats the stem wording ('before ... treatment', 'check') and option C is implausible because the box lists no sulfonylurea.",
+          "suggestion": "Make C a more plausible wrong rule, such as fluconazole being safe because it is a topical-type antifungal."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0102",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The reasoning rests only on stage 3 CKD (eGFR 44). The stronger, unmentioned reason against B and D is warfarin plus fluconazole, which raises INR and adds NSAID bleeding and GI risk. KDIGO itself allows judicious short NSAID use. A student could learn 'CKD 3 means no NSAID' and miss the warfarin reason.",
+          "suggestion": "Add warfarin, atrial fibrillation and fluconazole's INR effect to the explanation and to the B and D why lines, with CKD as the second reason."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Acetaminophen 1,000 mg on a regular schedule can raise the INR in a patient on warfarin, and no frequency or duration is stated. The key is silent on this.",
+          "suggestion": "State a short course (for example 3 days, 1,000 mg up to 3 g/day) and note the INR check from the earlier item."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation justifies avoiding NSAIDs only by CKD. Warfarin (made stronger by fluconazole) is an equally strong reason to avoid NSAIDs and goes unmentioned. Regular acetaminophen can also nudge INR, and the dose frequency and daily cap are not given.",
+          "suggestion": "Add the warfarin bleeding risk to the explanation and the why lines for B and D, and note the INR check from R07 also covers acetaminophen."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A echoes the stem's '3 days' only in the key.",
+          "suggestion": "Reword A to 'an antibiotic now, until definitive treatment can be done'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A repeats '3 days' from the box line 'definitive treatment not available for 3 days', and the box line exists only to support the key.",
+          "suggestion": "Leave as is, or phrase the box line as 'earliest opening is Thursday' and the option as 'until her appointment'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Remote (2015) hives is treated as high-risk by this 2019 guideline, while newer allergy guidance would consider delabeling. The stem names the 2019 guideline, so the key holds.",
+          "suggestion": "Keep the stem's guideline attribution."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited quotes give the azithromycin line but no verbatim quote for clindamycin 300 mg four times a day, which is the keyed regimen.",
+          "suggestion": "Add the guideline's clindamycin quote to AB-5."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box's 'small opaque spot in its center' plus age, sex, ancestry, several lower incisors and normal cold response make key C very cued. These are legitimate diagnostic features, but the item is easy for difficulty 2.",
+    "suggestion": "Optional: lower the difficulty to 1, or drop the opaque spot (R03's explanation and why B use it, so edit those too)."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Many years from now' does not say 'if left untreated'. The phrasing also hints that the areas will simply persist, which leans toward R04's key (observe).",
+    "suggestion": "Optional: 'If these areas are left alone, how will they most likely look on radiographs many years from now?'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why D cites a risk of infection from biopsy. FOB-2 supports this only from one case report on florid cemento-osseous dysplasia, and her type is periapical.",
+    "suggestion": "Soften to 'opening bone adds risk for no benefit'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and B are mirror images (separate from the root vs fused to a root), which signals that the answer is one of the pair.",
+    "suggestion": "Optional: reword A so it is not the direct opposite of B, e.g. 'A mixed opaque and lucent area at several vital incisors'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box states that the material wipes off and leaves a red, bleeding surface, which removes B, C and D without reading the photograph. This matches the keyed difficulty of 1.",
+    "suggestion": "Optional: none needed."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The photograph also seems to show crusting at the patient's right lip corner, which the Findings do not mention.",
+    "suggestion": "Check the image and either crop it or note the finding."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three of the four options are antifungals, so a student who looks ahead in the case set learns that R06 is fungal.",
+    "suggestion": "Acceptable as case progression."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key's 'chronic, adherent' echoes the stem ('there for months', 'stays in place when wiped'), and no other option has matching qualifiers. A and B are weak once the plaque clears with antifungal treatment.",
+    "suggestion": "Shorten D to 'A plaque-forming type of the infection', or add parallel qualifiers to C."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say that a cleared candidal plaque in a 70-year-old former heavy smoker still needs follow-up for recurrence.",
+    "suggestion": "Add one sentence: 'Keep the site under review, because these plaques carry a raised cancer risk and can recur.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D is ruled out outright by 'hepatitis C test negative last year' in the box, so it works as a dead option (C is largely dead too because of the start date).",
+    "suggestion": "Optional: replace D with another cause of bilateral parotid enlargement with dryness that the box does not negate in one line, e.g. 'Sialadenosis from undiagnosed diabetes', and adjust the why line."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'4 points' appears in two options, which narrows the choice to A or C. With all the weights given in the stem, only the threshold of 4 is really tested, so cognitive level 3 is generous.",
+    "suggestion": "Optional: use four different score/decision pairs, or lower the cognitive level to 2."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Nystatin (antifungal) and chlorhexidine (antimicrobial rinse) have no plausible link to making saliva. Pilocarpine is also the only tablet; the other three are topical. With the stem's 'make her own glands produce more saliva', only A looks like a drug that could act on glands.",
+    "suggestion": "Use plausible systemic options in the same form, e.g. 'Glycopyrrolate tablets' and 'Hydroxychloroquine tablets' in place of nystatin and chlorhexidine (keep the carboxymethylcellulose spray as the substitute trap), and rewrite their why lines. Add cited support for them."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Neither the box nor the explanation addresses pilocarpine's contraindications (uncontrolled asthma, narrow-angle glaucoma, acute iritis) or its caution in cardiovascular disease, although she has eye symptoms.",
+    "suggestion": "Add 'No asthma or glaucoma' to History and one sentence on contraindications to the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ }
+]

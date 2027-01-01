@@ -1,0 +1,110 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Set check: choice A of the fourth question (R04) says 'an INR of 2.4 is within the range for an extraction on warfarin'. That pairs the INR with warfarin in print, which is the fact this question tests. It matters only if students can see or return to earlier questions in the set.",
+    "suggestion": "In R04, reword choice A without the drug name: 'Go ahead: an INR of 2.4 is low enough for one simple extraction.' Its why line can still name warfarin."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Choice C's why says only that the INR limits don't cover a patient who may also take apixaban. A student can object that a very high INR would show the extraction is NOT safe today, and the line doesn't answer that.",
+    "suggestion": "Add to C's why: 'A very high result would be a reason to wait, but no result can show that the extraction is safe while she may also take apixaban.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The explanation states the reasoning of R04 (the INR limits assume one blood thinner, and the lists must be settled first). This is harmless if feedback is held until the set ends, but it gives R04 away if this item is answered on its own first.",
+    "suggestion": "Keep feedback held to the end of the set. If the items are also shown singly, shorten the end of the explanation to why the INR can't speak for apixaban."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation says 'Ask her, clean the teeth and gums, and ask the prescriber whether another drug would suit her', with no condition. Cleaning gums this overgrown will bleed, and this patient may be taking warfarin and apixaban together. Fact AC-8 says to ask the prescriber before dental treatment that will bleed, and R01 and R04 teach the same. As written, it advises what the rest of the set warns against.",
+    "suggestion": "Reword: 'Ask her about it. Once her blood thinners are settled, clean the teeth and gums, and ask the prescriber whether another blood pressure drug would suit her.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Choice B's why says apixaban 'can make gums bleed more easily'. The cited fact (AC-8) is about bleeding risk when drugs are combined, not gum bleeding on apixaban. The statement is true but not supported by the records given.",
+    "suggestion": "Cite the apixaban label's bleeding gums entry, or say 'Apixaban raises the risk of bleeding. It isn't known to make gums grow.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A sharp student can answer without the material. The quoted note asks about a blood thinner and a procedure, and A is the only choice that mentions bleeding. B (anesthetic) and C (length of pain) are plainly off the question. D is a request, not information, and it answers the question the dentist has just asked ('does it need to change beforehand?').",
+    "suggestion": "Make the other choices bear on bleeding or clotting too, for example 'Her complete blood count last month was normal.' and 'She has had two blood clots, the last one 3 years ago.' (true, but the clinic already knows it). Replace D with a statement of fact, or drop the second half of the quoted question so D doesn't contradict it."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Choice A's why says 'the bleeding can be handled without stopping her medicine', and the explanation worries that the clinic 'may pause a drug she needs'. At this point she may be taking two blood thinners, and one of them must stop. Fact AC-9 limits the rule to one anticoagulant at its usual dose. The explanation adds that limit only when it discusses D. A's why line has no limit and conflicts with R04.",
+    "suggestion": "Reword A's why: 'It tells the clinic that, once she is on a single blood thinner, the bleeding from one simple extraction can be controlled without a pause.' Put the same condition in the explanation's third sentence."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "R01 has the dentist able to check the INR 'before calling anyone', but this note to the clinic leaves the INR out, and R04 then says to 'tell the clinic the INR now'. For the note's first question (which blood thinner she should take), the INR would help most, more than the keyed line. No choice offers it, so the key still stands, but it answers only the note's second question.",
+    "suggestion": "Ask it directly: 'Which added line would best help the clinic decide whether the drug needs to change beforehand?', or say in the explanation that the INR belongs in the note too."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Choice B's why says the epinephrine line 'doesn't help the clinic decide about a blood thinner'. A student can answer that a vasoconstrictor also reduces bleeding at the site, so the line isn't wholly irrelevant.",
+    "suggestion": "Add: 'It slows bleeding only for a short time, so it isn't what controls the socket afterward.' Or replace B as suggested above."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Set check: D here ('off blood thinners for two days') and D in R04 ('apixaban has to be stopped for two days') are the same mistake used twice. A student who rejects one rejects the other, and choice B in R04 ('one simple extraction does not call for a change in apixaban') argues against D here.",
+    "suggestion": "Change the wrong idea in one of the two questions."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The answer can be reached from the patient box and caution alone. The box shows warfarin on one list and apixaban on the other, and the stem adds that one was meant to replace the other. C restates that conflict, is the only hedged choice ('may be'), and is the only one that sends it back to the clinic. A student who doesn't know what an INR of 2.4 means can still pick C. The other 'Wait' choice repeats the two-day pause already offered in R03.",
+    "suggestion": "Make the second 'Wait' choice compete, so the INR has to be interpreted, for example 'Wait: an INR of 2.4 shows that the apixaban is too strong for an extraction.' Drop the hedge in C: 'Wait: the INR suggests she still takes warfarin, so the clinic must settle which drug she takes.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'An INR of 2.4 five weeks later suggests that she still takes it' counts from the clinic's order, not from her last warfarin dose. The box says she picked up apixaban 'this month', so she may have changed over only recently. The clinic's reply also doesn't say that she was told to stop warfarin.",
+    "suggestion": "Have the clinic say 'Five weeks ago we told her to stop warfarin and ordered apixaban', or add 'if she stopped warfarin then' to the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation covers pain relief while she waits but not what she should do about the blood thinners. A student could conclude that the dentist should tell her to stop one. Fact AC-8's conditions say the dentist does not choose which to stop.",
+    "suggestion": "Add: 'Don't tell her to stop either one yourself. Reach the clinic before she leaves.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Set check: choice A names warfarin as the drug the INR range belongs to, which gives away R01 if students can go back.",
+    "suggestion": "Use 'Go ahead: an INR of 2.4 is low enough for one simple extraction.'"
+   }
+  ]
+ }
+]

@@ -1,0 +1,20 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation goes straight from fear to hyperventilation. It never says that organic causes have to be excluded first, which cited fact SYN-11 stresses. The box does supply the findings (no asthma, clear lungs, SpO2 100%), but the explanation uses only the saturation.", "suggestion": "Add a short sentence, e.g. 'Clear lungs, no asthma and a normal saturation make a lung problem unlikely.'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The only cited record (EM-14) supports the key and the why line for B. Nothing cited supports the why line for A (nitroglycerin taken before known effort) or D (stable more than a year after a stent). Both statements are clinically correct.", "suggestion": "Cite a nitroglycerin label or angina record for A and a stent-timing record for D."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only option that says 'neck', and the box says 'Neck sore, head held to one side', so the key echoes a finding.", "suggestion": "Reword B to 'Pressure on the upper spinal cord'."},
+    {"check": "rationale", "severity": "low", "detail": "The item says the cleaning is put off but never says how soon he needs to be seen. New hand clumsiness and gait change with neck pain suggest progressing cord compression, which needs prompt evaluation, not a routine referral.", "suggestion": "Add to the explanation: 'He needs to be seen promptly, with his neck kept neutral until then.'"}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The cited quotes support the low TSH. None states that free T4 is high in hyperthyroidism, which is the other half of the key, or that low TSH with low T4 points to the pituitary (why line A). Both are correct.", "suggestion": "Add a free T4 quote from a thyroid test source to GBC-11 or cite a second record."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The why line for A says 'No limit applies once the thyroid is controlled'. As written this is false: the ordinary maximum doses of lidocaine and epinephrine still apply to her. Only an extra thyroid-related limit is unnecessary.", "suggestion": "Change it to 'A controlled thyroid needs no extra limit beyond the usual maximum dose, and half a cartridge may not numb the tooth.'"},
+    {"check": "rationale", "severity": "low", "detail": "The explanation says plain mepivacaine 'fits someone whose thyroid is still overactive'. That can read as going ahead with the crown using plain anesthetic, when elective care should wait until such a patient is euthyroid (END-4, cited under R05).", "suggestion": "Add 'and elective care for that patient waits until the thyroid is controlled.'"}
+  ]}
+]

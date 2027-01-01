@@ -1,0 +1,133 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Option C is the only choice that stacks abnormalities outside the mouth (distorted nails, patchy dark skin) onto an oral finding; A, B and D are each a single local finding. A student who has never heard of dyskeratosis congenita can pick C as the only option that sounds like a syndrome.",
+    "suggestion": "Balance the options: give A, B and D an incidental extra-oral or history detail that is irrelevant (e.g. B 'in a 30-year-old woman with dry, chapped hands'), or give every patient two or three details, so the choice depends on knowing which combination matters."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and whys never say that suspected SJS is an emergency needing immediate hospital referral and stopping lamotrigine, the most important thing for a dentist to take away.",
+    "suggestion": "Add one sentence to the explanation: stop the suspect drug with the prescriber and send her to the emergency department now."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The chief complaint ('in a different place every week') states migration outright, so the item can be answered without the photograph. Option C (white plaques) is weak because the complaint already says red patches.",
+    "suggestion": "Optionally soften to 'they never seem to look the same' or let the photo carry more of the reasoning."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photo fits geographic tongue (smooth depapillated patches), but the white-yellow raised borders are faint, central fissures are visible and not mentioned, and the skin in the picture looks older than a 31-year-old's.",
+    "suggestion": "Mention in the explanation that fissured tongue often accompanies geographic tongue; consider raising the stated age."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "History says the earlier sores are 'on the lips and cheeks'. 'Lips' can mean the lip border (vermilion), the usual site of recurrent herpes, which option C's why itself names as a herpes site. The box then does not exclude C on site for the past episodes.",
+    "suggestion": "Write 'on the inner surfaces of the lips and cheeks, never on the lip border, gums or hard palate'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Option C's why lists the lip border, gums and hard palate as herpes sites, then says he never had a sore on 'either of those two', which skips the lip border.",
+    "suggestion": "After the box change, say he has never had a sore on the lip border, gums or hard palate."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Option D's why ends 'This surface is smooth, and it fades on stretching', which can read as describing the chewing lesion.",
+    "suggestion": "Write 'His change is smooth and fades on stretching.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The patient smokes; the explanation ends at 'No treatment is needed' without mentioning cessation advice.",
+    "suggestion": "Add that the change itself needs no treatment, but he should still be advised to stop smoking."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the only option that names a plainly mechanical cause ('from cheek chewing') while A to C are named disorders, so it is fairly easy for difficulty 2.",
+    "suggestion": "Optionally drop 'from cheek chewing' and describe it as 'ragged white patches with loose shreds on both cheeks of a person who bites them', or lower difficulty to 1."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which factor' is loose: the options mix a histologic finding (dysplasia), infections and a deficiency.",
+    "suggestion": "Reword to 'This red area is most often associated with which of the following?'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A is the only history with a single, mild, self-limited complaint; B, C and D each add an obviously alarming feature (eye and genital disease, recurring fever, weight loss). The key can be picked with no knowledge of which diseases cause aphthae.",
+    "suggestion": "Give A a reassuring-but-distracting detail (e.g. flares during exam weeks, a mother with the same sores, several sores at once) and make at least one other history subtler (e.g. aphthae with fatigue and a low ferritin-suggestive history such as heavy menses), so each must be judged."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say how the question is answered or what else is checked before surgery (radionuclide thyroid scan and thyroid function tests).",
+    "suggestion": "Add one sentence: confirm with neck imaging or a radionuclide scan and check thyroid function before any excision."
+   }
+  ]
+ }
+]

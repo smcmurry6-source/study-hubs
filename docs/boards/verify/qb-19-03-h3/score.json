@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-rad-0213",
+  "key": "B",
+  "sure": [
+   21,
+   23
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "The stem limits the film's purpose to checking bone level in both jaws, which suggests a film with a flaw that doesn't matter for that purpose and so needn't be retaken, though the paired beam-up and beam-down choices keep a cone cut hiding one jaw's bone a real possibility.",
+   "The stem stresses that the film's purpose is only to check bone level in both jaws, which hints at a visible but harmless flaw (cone cut or overlap) that doesn't justify a retake, though the paired up/down beam choices keep a cone cut hiding one crest quite possible."
+  ]
+ }
+]

@@ -1,0 +1,484 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0251",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Options A and B say 'Raise her legs as she lies', which reads awkwardly, and the explanation's last sentence ('so that blood couldn't get past easily') has an unclear 'that blood'.",
+          "suggestion": "Options: 'Raise her legs while she stays on her back: ...'. Explanation: 'The vein would still be squeezed, so the blood from her legs couldn't get past it easily.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option A's why line separates this from an ordinary faint by \"minutes after reclining, before any injection\", but a fear faint can also come before an injection. The stronger clues are 34 weeks, lying back, and a pulse that rose to 112 (a common faint usually slows it).",
+          "suggestion": "A: \"Raised legs suit an ordinary faint, which usually slows the pulse. Hers is fast, and it began after she lay back at 34 weeks.\" Don't state that the pulse is always fast in vena cava compression."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0257",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Distractor A is ruled out partly by timing ('soon after a dose, not a fever days later'), but the box only says she 'took ibuprofen at home' for a crisis 3 days ago. She could still be taking it, with a dose today. The fever and pain on breathing still rule A out, so the key holds.",
+          "suggestion": "Give the timing in the box, e.g. 'took ibuprofen at home, last dose 2 days ago', or make the fever and pleuritic pain the main reason in why A and the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The case against D rests on when the last ibuprofen dose was, but the box says only \"took ibuprofen at home\", so she may still be taking it. The fever still argues against D, so the key holds.",
+          "suggestion": "Box: \"Pain crisis in both legs 3 days ago; took ibuprofen that day only\". Adding \"no wheeze\" to the findings would help too."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0253",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"His isoniazid keeps latent infection from becoming active later\" is stated as certain. Treatment greatly lowers the risk but doesn't remove it.",
+          "suggestion": "\"His isoniazid lowers the chance that the infection becomes active later.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation links the 2-week wait to active disease, but neither cited record mentions 2 weeks of treatment.",
+          "suggestion": "Cite a record for it, or say only that waiting on treatment belongs to active tuberculosis, and that a physician decides when such a patient is no longer infectious."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "All four options open with \"Standard precautions\", which adds reading without testing anything.",
+          "suggestion": "Ask \"What does the crown visit need beyond standard precautions?\" with options \"Nothing extra\", \"N95 respirators for the team\", \"A wait until he has taken isoniazid for 2 weeks\", \"The last appointment of the day\"."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0249",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem names lisinopril and benazepril is the only option ending in -pril, so a student can match the suffix without knowing that ACE inhibitor angioedema is a class effect.",
+          "suggestion": "Acceptable at difficulty 1. To close it, have the chart say 'tongue swelled on her blood pressure drug, an ACE inhibitor' instead of naming lisinopril."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option D's why line lists amlodipine's familiar side effects but never says why her history doesn't rule it out, unlike the lines for B and C.",
+          "suggestion": "D: \"Amlodipine is a calcium channel blocker and doesn't raise bradykinin. The ankle swelling it can cause is a different problem.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says she should never take another ACE inhibitor but doesn't say what happens to her next dose, which is the practical safety point of calling today.",
+          "suggestion": "Add that the call is made today so the physician can stop the benazepril and choose another drug before her next dose."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0255",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says low thyroid hormone 'can exaggerate the effect of any sedative'. END-8 supports CNS depressants (sedatives and narcotic analgesics) as a group, from one secondary review; 'any' overstates it.",
+          "suggestion": "'Untreated low thyroid hormone can exaggerate the effect of sedatives such as triazolam.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0248",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'No change since intramuscular epinephrine and diphenhydramine' gives no elapsed time, yet why B counts 'no response' as evidence. A minute after the injection, no response would mean little. Lisinopril and the absence of hives still make B the best answer.",
+          "suggestion": "'No change 10 minutes after intramuscular epinephrine and diphenhydramine'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The cue is absolute and leaves out the safety condition printed in ACE-2. \"Tongue swelling with no hives in someone on a '-pril' is bradykinin. Epinephrine may not work\" can teach a student to withhold epinephrine, but anaphylaxis can occur without hives, and ACE-2 says epinephrine is still given and 911 called if anaphylaxis can't be ruled out. Neither the explanation nor any why line says that giving it here was right.",
+          "suggestion": "Add to the explanation: \"Giving epinephrine was still right, because anaphylaxis couldn't be ruled out at first.\" Cue: \"Tongue swelling, no hives, on a '-pril': think bradykinin. Call 911, and still give epinephrine if it could be anaphylaxis.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"No change since intramuscular epinephrine and diphenhydramine\" gives no time, so a student can't tell whether the drugs have had time to work. The lack of response is one of the clues the key rests on.",
+          "suggestion": "\"No change 10 minutes after intramuscular epinephrine and diphenhydramine\"."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "\"His airway is the danger, so the hospital can't wait\" reads as if the hospital is waiting.",
+          "suggestion": "\"His airway is the danger, so he needs a hospital now.\""
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0254",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The item teaches a time limit its fact record says not to key: END-15's condition is 'The source gives no timing, so do not key one'. The stem asks which drug makes a count 'necessary today', why B says 'The count is needed the same day', and the memory cue says 'same-day white cell count'. The urgency is clinically sound and the keyed drug is right, but neither cited record supports a same-day deadline.",
+          "suggestion": "Stem: 'Which drug makes a white blood cell count most urgent?' Why B: 'Correct. The count is needed right away, because the neutrophils may be nearly gone.' Cue: 'Methimazole plus fever or sore throat: white cell count right away.' Or add a source that states same-day testing and update the record's condition."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says what the dentist does: the filling is put off and the patient's physician is contacted right away.",
+          "suggestion": "Add one sentence: 'Put off the filling and contact the prescribing physician right away.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option A's why line says propranolol \"doesn't affect white cells\". From reviewer knowledge (not in the cited records), propranolol's US label lists agranulocytosis, and fever with aching and sore throat, among its adverse reactions. The key still stands, because only methimazole carries the warning to get a count, but the flat statement is wrong and a student could use the label to defend A.",
+          "suggestion": "Replace A with a drug without that label entry (check its label first), or reword the line: \"It can ease a fast pulse and tremor in an overactive thyroid. It carries no warning to check white cells for a fever or sore throat.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem (\"necessary today\"), D's why line (\"needed the same day\") and the cue (\"same-day white cell count\") all teach a timing, while END-15's condition says the source gives no timing and not to key one. The record's own claim says \"right away\" and same-day testing is sound practice, so the teaching is safe, but the item and its record disagree.",
+          "suggestion": "Use the record's \"right away\" in place of \"same day\", and ask \"Which drug makes a white blood cell count necessary?\"; or add a source for same-day testing and lift the condition."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation doesn't say what the dentist does: put off the filling and contact the prescriber.",
+          "suggestion": "Add one short sentence: the filling waits, and the dentist contacts the prescribing physician now."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0252",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0256",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says 'Both steps bring the pressure down', but looking for a kink doesn't lower the pressure; clearing it does. The explanation has this right.",
+          "suggestion": "'Correct. Sitting up lowers the pressure, and freeing a kinked catheter can remove the cause.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation leaves out two steps students should know: stop the dental work and loosen tight clothing (SCI-1 lists the second).",
+          "suggestion": "Add \"Stop the filling and loosen anything tight, such as a leg bag strap.\""
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0250",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says only 'Hereditary angioedema', while HAE-1 and the guideline limit this prevention to C1 inhibitor deficiency. A less common form has normal C1 inhibitor. The explanation hedges ('Most'), but why C says it 'replaces the missing protein' as a fact about her. C is still the best of the four.",
+          "suggestion": "Box: 'Hereditary angioedema, type 1; her father has it too' (avoids naming C1 inhibitor and giving away the key)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation doesn't say that an attack can still happen after prevention, so treatment for one should be on hand (HAE-1's condition).",
+          "suggestion": "Add: 'An attack is still possible, so her attack treatment should be on hand.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says only \"hereditary angioedema\", while HAE-1 covers the form with low C1 inhibitor. The explanation hedges with \"Most\", but then calls C1 inhibitor \"the missing protein\" as if her type were known.",
+          "suggestion": "Box: \"Hereditary angioedema, type 1; her father has it too\". This fixes the type without naming the key."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation doesn't say an attack can still happen after prevention, so treatment for one should be on hand (a condition in HAE-1).",
+          "suggestion": "Add \"An attack is still possible, so her attack medicine should be on hand.\""
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0263",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box gives a 14 lb weight loss with no time frame, so the link to stopping methimazole 3 months ago is left to inference.",
+          "suggestion": "\"Has lost 14 lb since then though she eats more\"."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited quotes support the low TSH. None states that free T4 is high in hyperthyroidism, which is the other half of the key, or that low TSH with low T4 points to the pituitary (why line A). Both are correct.",
+          "suggestion": "Add a free T4 quote from a thyroid test source to GBC-11 or cite a second record."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0258",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In options A, C and D \"it\" is never named. The stem says only that none has chest pain now, so a reader must infer that \"it\" is their angina.",
+          "suggestion": "In the stem: \"Each describes their chest pain over the past few weeks.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EM-14 supports A and D, but no printed fact covers why B (stent 14 months ago, no symptoms) is stable or why C (nitroglycerin before known effort) is accepted use. Both lines are clinically correct.",
+          "suggestion": "Cite a fact on preventive nitroglycerin before effort, and one on elective care after a stent."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The only cited record (EM-14) supports the key and the why line for B. Nothing cited supports the why line for A (nitroglycerin taken before known effort) or D (stable more than a year after a stent). Both statements are clinically correct.",
+          "suggestion": "Cite a nitroglycerin label or angina record for A and a stent-timing record for D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0261",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for C says nobody can know \"until he is checked elsewhere\", while the key and the cited rule turn on another day or occasion, not another place.",
+          "suggestion": "\"nobody can know that until he is checked again on another day.\""
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0260",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation goes straight from fear to hyperventilation. It never says that organic causes have to be excluded first, which cited fact SYN-11 stresses. The box does supply the findings (no asthma, clear lungs, SpO2 100%), but the explanation uses only the saturation.",
+          "suggestion": "Add a short sentence, e.g. 'Clear lungs, no asthma and a normal saturation make a lung problem unlikely.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0262",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"Neck\" is in the findings and only in option A, so a student can match the word without knowing about atlantoaxial instability.",
+          "suggestion": "Shorten A to \"Pressure on the upper spinal cord\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says how soon he should be seen. New gait and hand signs with a tilted neck suggest cord compression and need prompt evaluation, not a routine referral.",
+          "suggestion": "Add \"He needs to be seen promptly, with his neck kept neutral until then.\""
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that says 'neck', and the box says 'Neck sore, head held to one side', so the key echoes a finding.",
+          "suggestion": "Reword B to 'Pressure on the upper spinal cord'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The item says the cleaning is put off but never says how soon he needs to be seen. New hand clumsiness and gait change with neck pain suggest progressing cord compression, which needs prompt evaluation, not a routine referral.",
+          "suggestion": "Add to the explanation: 'He needs to be seen promptly, with his neck kept neutral until then.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0259",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why for C says \"No limit applies once the thyroid is controlled.\" Read as written, this is false and unsafe: the usual maximum doses of epinephrine and lidocaine still apply to her. It also disagrees with key A (\"in the usual amount\"). The cited fact END-1 supports normal vasoconstrictor concentrations, not the absence of a limit.",
+          "suggestion": "\"A controlled thyroid adds no extra limit beyond the usual maximum dose, and half a cartridge may not numb the tooth.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for A says 'No limit applies once the thyroid is controlled'. As written this is false: the ordinary maximum doses of lidocaine and epinephrine still apply to her. Only an extra thyroid-related limit is unnecessary.",
+          "suggestion": "Change it to 'A controlled thyroid needs no extra limit beyond the usual maximum dose, and half a cartridge may not numb the tooth.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says plain mepivacaine 'fits someone whose thyroid is still overactive'. That can read as going ahead with the crown using plain anesthetic, when elective care should wait until such a patient is euthyroid (END-4, cited under R05).",
+          "suggestion": "Add 'and elective care for that patient waits until the thyroid is controlled.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

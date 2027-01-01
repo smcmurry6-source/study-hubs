@@ -1,0 +1,121 @@
+{
+  "kind": "unit",
+  "unit": "rad",
+  "itemsFile": "src/boards/units/rad/items.js",
+  "highRisk": [
+    "b-rad-0104",
+    "b-rad-0109",
+    "b-rad-0114",
+    "b-rad-0115",
+    "b-rad-0116",
+    "b-rad-0118",
+    "b-rad-0151",
+    "b-rad-0158",
+    "b-rad-0160"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "B03",
+      "pass": 1,
+      "batch": "batch-B03.md",
+      "key": "key-B03.json",
+      "prompt": "prompt-B03.md",
+      "verdicts": "verdicts-B03.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "B04",
+      "pass": 1,
+      "batch": "batch-B04.md",
+      "key": "key-B04.json",
+      "prompt": "prompt-B04.md",
+      "verdicts": "verdicts-B04.json",
+      "items": 11,
+      "targets": null
+    },
+    {
+      "name": "B05",
+      "pass": 1,
+      "batch": "batch-B05.md",
+      "key": "key-B05.json",
+      "prompt": "prompt-B05.md",
+      "verdicts": "verdicts-B05.json",
+      "items": 6,
+      "targets": null
+    },
+    {
+      "name": "Q01",
+      "pass": 2,
+      "batch": "batch-Q01.md",
+      "key": "key-Q01.json",
+      "prompt": "prompt-Q01.md",
+      "verdicts": "verdicts-Q01.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "Q02",
+      "pass": 2,
+      "batch": "batch-Q02.md",
+      "key": "key-Q02.json",
+      "prompt": "prompt-Q02.md",
+      "verdicts": "verdicts-Q02.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "Q03",
+      "pass": 2,
+      "batch": "batch-Q03.md",
+      "key": "key-Q03.json",
+      "prompt": "prompt-Q03.md",
+      "verdicts": "verdicts-Q03.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "Q04",
+      "pass": 2,
+      "batch": "batch-Q04.md",
+      "key": "key-Q04.json",
+      "prompt": "prompt-Q04.md",
+      "verdicts": "verdicts-Q04.json",
+      "items": 11,
+      "targets": null
+    },
+    {
+      "name": "Q05",
+      "pass": 2,
+      "batch": "batch-Q05.md",
+      "key": "key-Q05.json",
+      "prompt": "prompt-Q05.md",
+      "verdicts": "verdicts-Q05.json",
+      "items": 6,
+      "targets": null
+    }
+  ],
+  "passes": 2,
+  "batchSize": 11,
+  "prepared": "2026-12-20"
+}

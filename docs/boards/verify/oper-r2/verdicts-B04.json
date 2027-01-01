@@ -1,0 +1,27 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"C is the only option framed as a comparison with resin infiltration (\"masks the lesions less well\"), echoing the stem's \"weaker choice than resin infiltration\"; B and D are absolute negative claims (\"not on white spot lesions\", \"cannot be followed\") that a test-wise student drops without the content.","suggestion":"Make one distractor comparative too, e.g. \"It needs a longer appointment and anesthesia, unlike infiltration\" or \"It leaves the lesions more porous than infiltration, so they stain more\", so the key isn't the only option that matches the stem."},
+{"check":"tags","severity":"low","detail":"Cognitive level 3 is high for what is really recall of one comparison (microabrasion removes enamel, masks less); the case details (cetirizine, rhinitis) play no part in the reasoning.","suggestion":"Tag cognitive level 2, or make the box matter (e.g., lesion depth or a deep lesion that excludes microabrasion)."},
+{"check":"ambiguity","severity":"low","detail":"Lesion depth isn't stated, and microabrasion is still reasonable for very superficial lesions; the stem takes for granted that it is the weaker choice for her.","suggestion":"Add a finding such as \"lesions persist after 6 months of fluoride; transillumination shows they extend into the outer half of the enamel\"."}
+]},
+{"id":"R02","verdict":"fix","issues":[
+{"check":"style","severity":"medium","detail":"Only three options (A-C); the house style is single best answer with 4 options, and with 3 the guessing rate and the elimination shortcut both go up.","suggestion":"Add a fourth option that is plainly wrong for a content reason, e.g. \"Torsional stress, which twists the material\" or \"Stress at the elastic limit under compression\", avoiding \"flexural\" (it includes tension and would be defensible)."},
+{"check":"giveaway","severity":"low","detail":"\"Brittle\" plus \"thin, unsupported section tends to fracture\" in the stem points straight to the textbook cue \"brittle = weak in tension\"; the item checks a slogan more than material behavior.","suggestion":"Acceptable for difficulty 2; optionally drop \"brittle\" from the stem so the student has to know it."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"B and C are both self-etch mode (C is B scrubbed), so a student who knows enamel needs phosphoric acid drops both at once; and D is the only option that etches the enamel.","suggestion":"Replace C with a different plausible error, e.g. \"Etch enamel and dentin with phosphoric acid for 60 seconds, then air-dry the dentin completely\" (over-drying lure) or \"Apply it in self-etch mode, then a separate hydrophobic resin layer\"."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The tooth and \"deep Class I\" add nothing to the reasoning; some bulk-fill flowables also need a conventional capping layer, which the stem doesn't touch.","suggestion":"Optional: drop the case detail or say \"a sculptable (paste) bulk-fill composite\"."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation says \"Withholding sealants is not an ADA step either\", but no option is about withholding sealants (leftover from an earlier version).","suggestion":"Delete that sentence, or keep it only as background clearly not tied to an option."},
+{"check":"giveaway","severity":"low","detail":"A, B and C are all chairside technique steps; D is the only material-choice option, so it stands out as the odd one in an EXCEPT item.","suggestion":"Replace one technique distractor with an ADA-listed step framed differently, or make D a technique step that isn't ADA-listed (e.g. \"Delaying the patient's eating for 24 hours after placement\")."},
+{"check":"style","severity":"low","detail":"\"Each of the following ... EXCEPT one. Which is the EXCEPTION?\" is redundant.","suggestion":"\"Each of the following is a step the ADA recommends to reduce a patient's BPA exposure from a resin sealant EXCEPT:\""}
+]},
+{"id":"R06","verdict":"fix","issues":[
+{"check":"distractor","severity":"medium","detail":"D (\"Thin latex gloves\") is just C made worse: anyone who rejects C rejects D, and no one picks D over C, so the item is effectively three options and D tests nothing.","suggestion":"Replace D with a distractor aimed at the misconception the explanation names, e.g. \"Low-protein, powder-free (hypoallergenic) latex gloves\": tempting to someone who thinks of latex allergy, wrong because latex's methacrylate breakthrough time is shorter than nitrile's."},
+{"check":"rationale","severity":"low","detail":"C's why line begins \"Right that this is not latex allergy\", which reads oddly (choosing latex gloves isn't something that is 'right').","suggestion":"\"Latex gloves won't cause a type I problem here, but methacrylates break through latex sooner than nitrile.\""},
+{"check":"ambiguity","severity":"low","detail":"\"Best limits her skin exposure\" among ordinary exam gloves is fair, but the explanation could note that no glove is a full barrier and contaminated gloves should be changed promptly (and that the uncured resin shouldn't be touched).","suggestion":"Add one clause to the explanation: change gloves at once after contact with uncured resin; use a no-touch technique."}
+]}
+]

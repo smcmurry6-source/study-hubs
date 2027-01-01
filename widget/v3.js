@@ -1800,7 +1800,8 @@
       p_picks: order || (Array.isArray(d.picks) && d.picks.length ? d.picks : null),
       p_self: d.self ? isCorrect : null,
       p_v: (window.shQH && window.shQH.version && window.shQH.version(qid)) || null,
-      p_ctx: d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim: isCorrect
+      // The boards game says game on the page. The server's name for any game is arcade.
+      p_ctx: d.ctx === "game" ? "arcade" : d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim: isCorrect
     };
     var slim = { qid: qid, ctx: d.ctx || "", choice: args.p_choice, picks: Array.isArray(d.picks) && d.picks.length ? d.picks : null };
     /* a mock's or a game's answers hold up its results, so they don't wait in the line: they go straight away, a few at
@@ -2102,10 +2103,10 @@
         }, function(){ return null; });
       } catch (e) { return Promise.resolve(null); }
     },
-    finishSession: function(id, score, total){
+    finishSession: function(id, score, total, resumed){
       if (!supabase || AUTOMATED || !id) return Promise.resolve(null);
       var wait = gamePending[id] || []; delete gamePending[id];
-      var info = sessionInfo[id] || {};
+      var info = sessionInfo[id] || resumed || {}; // a night may have begun on another page
       var args = { p_visitor: VISITOR_ID, p_session: id, p_score: score == null ? null : score, p_total: total == null ? null : total };
       return Promise.all(wait).then(function(){
         /* an answer of this session still in the line (a busy minute): the finish waits behind it ({ held: true } now,
@@ -2166,11 +2167,11 @@
     var prevStreak = sessionCorrectStreak;
     if (isCorrect) {
       sessionCorrectStreak++;
-      if (sessionCorrectStreak > 0 && sessionCorrectStreak % 5 === 0 && extraOn("sh_pref_cheers")) {
+      if (sessionCorrectStreak > 0 && sessionCorrectStreak % 5 === 0 && !d.quiet && extraOn("sh_pref_cheers")) {
         fireConfetti();
         showStreakToast(shGreet(sessionCorrectStreak + " in a row") + "!", ICON_FLAME, { kind: "streak", ms: 3200 });
       }
-      if (sessionCorrectStreak >= NUKE_STREAK_THRESHOLD && !nukeReady && nukePref() !== "off") {
+      if (sessionCorrectStreak >= NUKE_STREAK_THRESHOLD && !nukeReady && !d.quiet && nukePref() !== "off") {
         nukeReady = true;
         safeRpc("record_nuke_unlock", { p_hub: HUB, p_visitor: VISITOR_ID });
         showNukeBadge();
@@ -2179,8 +2180,9 @@
     } else {
       sessionCorrectStreak = 0;
     }
-    /* the streak flame (widget/fx.js) follows this same in-page run */
-    try { document.dispatchEvent(new CustomEvent("sh:streak", { detail: { n: sessionCorrectStreak, prev: prevStreak } })); } catch (e) {}
+    /* the streak flame (widget/fx.js) follows this same in-page run; quiet: an exam's section under way, whose score
+       waits for the last one (the run still counts, and shows at the next answer) */
+    if (!d.quiet) try { document.dispatchEvent(new CustomEvent("sh:streak", { detail: { n: sessionCorrectStreak, prev: prevStreak } })); } catch (e) {}
   });
   /* ---------- progress sync across devices (migration_v34) ----------
      Every answer is saved per person in personal_answers (above), and "Link my devices" moves a device's rows

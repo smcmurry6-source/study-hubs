@@ -1,0 +1,133 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Two Current Findings lines interpret the signs for the student ('indicating submucous cleft palate', 'consistent with velopharyngeal insufficiency').",
+        "suggestion": "Give the signs only (bifid uvula, translucent midline zone, hypernasal speech with nasal air escape) and name the diagnoses in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option B includes the auriculotemporal nerve, which arises from V3 just below the foramen ovale (CNV-8 quote), so its first part is inside the masticator space. The option is still wrong because of CN VII and the superficial temporal artery, but the why line places only the nerve's terminal branches outside and never says the trunk starts inside.",
+        "suggestion": "Replace the auriculotemporal nerve in B with 'parotid lymph nodes' or 'transverse facial artery', or say in the why line that the nerve begins in the masticator space and leaves it for the parotid region."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation calls option A 'a major distractor', which is item-writer jargon in student-facing text.",
+        "suggestion": "Write 'the most tempting wrong choice'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is generous: once the masseter, medial pterygoid and investing fascia are named, the item is recall of the compartment's contents.",
+        "suggestion": "Tag cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option B contradicts the stem in its own words: the stem asks about the space 'just in front of the prevertebral fascia' and B says the infection spreads 'behind the prevertebral fascia'. It can be crossed out by reading alone, without knowing where any space ends.",
+        "suggestion": "Reword B without the location, e.g. 'To the coccyx, with vertebral osteomyelitis and epidural abscess', and keep the prevertebral-space explanation in the why line."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The keyed option says 'descending necrotizing mediastinitis from the posterior mediastinum', which reads as if the infection starts in the mediastinum; it descends from the neck into it.",
+        "suggestion": "Reword C as 'To the diaphragm, with descending necrotizing mediastinitis' or '...through the posterior mediastinum, with descending necrotizing mediastinitis'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option D (ascending pharyngeal artery) is a weak distractor: it is a deep pharyngeal vessel with no relation to the lower mandibular border.",
+        "suggestion": "Consider 'Transverse facial artery' or 'Inferior alveolar artery' with a matching why line."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The CT line already says the collection is 'just under the right oral floor mucosa' and 'drainable', which points to drainage through the mouth without the mylohyoid rule.",
+        "suggestion": "Give the location as 'a small rim-enhancing collection between the oral floor mucosa and the mylohyoid' or drop 'drainable'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem asks why stones form, and only C offers saliva 'high in calcium and phosphate'; A's 'low mineral content' argues against stones by itself, so a test-wise student can lean to C.",
+        "suggestion": "Take 'with low mineral content' out of A, e.g. 'A network of short oral-floor ducts draining predominantly mucous, acidic saliva'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for recall of the nerve's typical course.",
+        "suggestion": "Tag cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why line A describes the greater petrosal nerve as carrying only parasympathetic fibers to the lacrimal gland. It also carries taste from the palate, which is what makes the option tempting.",
+        "suggestion": "Add that its taste fibers come from the palate, not the anterior tongue (with a supporting fact record)."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why line D says 'the lingual nerve (CN V3) excludes them', which is awkward: a nerve does not exclude papillae.",
+        "suggestion": "Write 'the lingual nerve (CN V3) does not supply them'."
+      }
+    ]
+  }
+]

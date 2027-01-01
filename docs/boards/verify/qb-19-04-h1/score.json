@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-rad-0222",
+  "key": "B",
+  "sure": [
+   56,
+   61
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "An incidental finding in the bone near the lower premolars of a 13-year-old with no complaint, described as 'something' rather than a missing or retained tooth, fits a supernumerary premolar, and 'look for others' is the sensible next step because extra premolars are often multiple.",
+   "An incidental finding in the bone below a premolar-area tooth in a 13-year-old fits a developing extra premolar, and 'look for others' is the sensible non-invasive next step, while the stem says 'the tooth' rather than a baby tooth."
+  ]
+ },
+ {
+  "id": "b-rad-0223",
+  "key": "C",
+  "sure": [
+   73,
+   72
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "No pain with free swallowing and head turning reads as ruling out Eagle syndrome, and a calcification just behind the ramus is where the stylohyoid ligament runs, while the high blood pressure looks like a lure toward carotid plaque, which sits lower near C3-C4.",
+   "'Just behind the ramus' with no pain and free swallowing and head turning rules out Eagle syndrome and points to an incidental calcified stylohyoid ligament that is left alone; the high blood pressure reads as a lure toward carotid plaque."
+  ]
+ }
+]

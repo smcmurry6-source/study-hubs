@@ -1,0 +1,46 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Every option describes an image finding and then names what it suggests, and only D describes what is plainly on the image (large dense masses). B and C say 'dark areas' and A says 'small white areas at the root ends', so a student who only sees two big white masses picks D by matching the picture. The referral knowledge the item is meant to test (jaw osteomas plus unerupted teeth mean a bowel workup) is never needed, although it is tagged level 3, difficulty 3.",
+    "suggestion": "Take the image description out of the options and leave the referral and its reason, e.g. A 'None: dense bone like this is harmless and can be left alone'; B 'Endocrinology, to check for overactive parathyroid glands'; C 'Dermatology, to check for a syndrome with skin cancers'; D 'Gastroenterology, to check for a syndrome with bowel polyps'. Keep the finding-by-finding contrast in the why lines, and reword A's why line to match."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The screen-reader text says the dark area lies 'between and above the roots of the central and lateral incisors'. The key and why line B say it lies only along the near side of tooth 9's root. A student relying on that text could reasonably choose B ('surrounds tooth 9's root end').",
+    "suggestion": "Change the text to 'in the bone between the central and lateral incisor roots and around the end of the lateral incisor's root'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ }
+]

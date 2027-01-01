@@ -1,0 +1,354 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 18,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says how the student knows the white object is the real image and not the ghost. That step is what makes 'image right = left ear' valid: a ghost seen at the image right would come from the right ear.",
+          "suggestion": "Add: 'It is small and sharp-edged, so it is the real image, not a ghost.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0128",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem credits the AAOMS review, but the rule the key and explanation rest on (two or more signs mean elevated risk) is quoted from Elkhateeb 2018 (RXS-17). The AAOMS quotes only list the signs as high-risk findings and give their predictive values.",
+          "suggestion": "Drop 'According to the AAOMS review' from the stem, or have the explanation say AAOMS lists both as high-risk signs."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ('even if the canal retains its width') and the why for A ('even without reported canal narrowing') answer an objection about canal narrowing that neither the box nor any option raises.",
+          "suggestion": "Cut both clauses. For A say: 'Average risk fits a radiograph with no high-risk sign; he has two.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0129",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem supplies the whole CBCT indication: lower-exposure views can't show the position, and the position would change the surgical approach. Key D then restates it ('map the canal before choosing a procedure'). A contradicts the stem (the position is unclear), and C carries the flag word 'proven'. A student can pick D by matching words, which doesn't fit difficulty 3.",
+          "suggestion": "Let the box carry the finding and cut the premise, for example: 'The surgeon is choosing between full removal and coronectomy of tooth 32. What role does CBCT have here?' Reword D without echoing the stem ('Consider CBCT to show the canal in three planes') and C without 'proven' ('Order CBCT because it lowers the rate of nerve injury')."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Which recommendation fits the AAOMS review' suggests that AAOMS recommends the scan. The recommendation quoted is Elkhateeb's; the AAOMS text says only that knowing the canal position informs the approach, and that the literature gave no substantive answer.",
+          "suggestion": "Ask which use of CBCT the evidence supports, and keep AAOMS for the point about nerve injury rates."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The item uses nothing from the patient box, so it is a stand-alone definition question placed in a case set.",
+          "suggestion": "Move it out of the set, or tie it to the choice between his panoramic image and a CBCT."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "'Dose equivalent' is the older physics term. Current radiation protection and dental texts say 'equivalent dose', which is what students will meet.",
+          "suggestion": "Use 'Equivalent dose' in option B, or write 'Equivalent dose (dose equivalent)' in the why."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says 'good contacts', but the image shows a thin dark gap between the crown and tooth 18 at the contact level. A student asked for a local factor may see an open distal contact.",
+          "suggestion": "Drop 'with good contacts' from the box, or say the contacts were checked with floss."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Several of the specks lie nearer the root of tooth 18 than the implant, and they are faint at phone size. 'Beside the implant' is loose, and calculus on tooth 18 is a fair alternative reading. The explanation does admit this, and it isn't an option.",
+          "suggestion": "Say 'in the soft tissue between the implant and tooth 18', and make sure the image can be enlarged."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Only the mesial depth is given, and the stem doesn't say that the first step was completed or that home care is adequate. A student could defend repeating nonsurgical care (C) on general grounds. Naming the EFP guideline keeps D the single best answer.",
+          "suggestion": "Add 'after the full nonsurgical step, with good plaque control'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue (patient shielding and staff precautions follow separate guidance) is about staff, which the stem, options and explanation never mention. It doesn't help recall the key.",
+          "suggestion": "Use a cue on the tested point: 'Pregnant and indicated: take it now, no apron, no collar.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem names the ADA's '2024 safety recommendations', but no cited record or quote carries that date.",
+          "suggestion": "Add the 2024 source to the record, or drop the year."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The box line 'Old bitewing excludes the apices' rules out C and D at once, so the real choice is only A or B.",
+          "suggestion": "Replace D with a plausible plan such as 'Obtain a panoramic image'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Later stems in the set name this answer: R13 opens with 'The periapical image of tooth 30 is shown'.",
+          "suggestion": "Make sure a set can't be read ahead or answers changed later, or call it 'the new image' in R13."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem leans on the '2026 ADA selection recommendations', but the quotes support only examining first and individualizing. The periapical-first advice comes from the ESE quote.",
+          "suggestion": "Name the ESE guideline alone, or add an ADA quote on periapical imaging."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0251",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and the why for B overclaim. This patient's image is meant to look for apical periodontitis at tooth 30, yet only a thin strip of bone (about 1.5 mm, scaled from the tooth's length) shows below its root tips. The usual standard is at least 2 mm beyond the apex, and the image's own notes call it a thin strip. 'It can answer the question' and 'Everything needed to judge tooth 30 is in view' therefore teach that this periapical coverage is adequate. A careful student could defend a retake on that ground, though no option offers it. The source scored the cone cut only.",
+          "suggestion": "Limit the item to the cone cut. Stem: 'Judging the cone cut alone, what should be done with this image?' Explanation: 'The cone cut hides nothing needed for tooth 30, so it is no reason to retake.' Remove 'It can answer the question' and 'Everything needed to judge tooth 30 is in view'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0121",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Later stems narrow this item: R17 says the surgeon wants 'a marginal resection' (removes A and B), and R18 contrasts 'a malignant tumor' with the leading diagnosis (weakens C).",
+          "suggestion": "Make sure a set can't be read ahead or answers changed later."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0319",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Pushed down close to the lower border' and 'sits near the lower border' overstate the image: the molar's root tips end roughly half a tooth length above the border. It is the lucency, not the tooth, that reaches it.",
+          "suggestion": "Say the molar is 'pushed down toward the lower border', and rest the resection decision on the lucency reaching the thin border."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A broad light band crosses the bottom of the image under the lesion and could be read at phone size as a thick lower border.",
+          "suggestion": "Add to the explanation that the light band is a shadow outside the lesion's thin curved border line, or mark the border on the review image."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key A is the longest option, and 'ragged' plus 'fades gradually' describe two different edges.",
+          "suggestion": "Shorten to 'An ill-defined border that blends into the nearby bone'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

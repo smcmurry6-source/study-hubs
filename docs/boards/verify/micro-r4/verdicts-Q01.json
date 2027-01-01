@@ -1,0 +1,59 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A, B and C each assert a directional difference ('more' or 'higher') for an unreported measurement. D alone makes a nondirectional inference from a nondirectional comparison. A student can pick D from the form of the options without knowing oral ecology.",
+        "suggestion": "Ask which surface property favors a more persistent attached community on enamel. Offer four parallel comparisons, each stating a proposed difference between enamel and cheek mucosa. Key the lack of epithelial shedding on enamel and add a citation for surface turnover."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C refers to crevicular antibody levels on cheek mucosa. OBF-4 locates the gingival crevice between the gingiva and tooth, so the proposed measurement is unclear even apart from the absence of antibody data.",
+        "suggestion": "If retaining an antibody comparison, refer to salivary antibody concentrations at the two sampled surfaces."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A is best for enamel adhesion, but soluble salivary agglutinin can also mediate bacterial aggregation, making D tempting for a biologically valid interaction. 'Involved in colonization' is broader than the direct attachment shown in OMI-1.",
+        "suggestion": "Ask where to draw the P1–agglutinin bond that directly attaches a bacterium to the enamel surface."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for A assumes the student would pair mannose with glucose. A names one sugar and implies no particular partner.",
+        "suggestion": "Say that mannose is absent from sucrose, which contains glucose and fructose."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  }
+]

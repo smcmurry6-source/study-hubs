@@ -1,0 +1,114 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option B's 'reddest area' is a fairly easy tell that it is wrong, and B (one formalin biopsy) against D ('Biopsies ... and direct immunofluorescence') signals that the fuller workup is keyed.",
+    "suggestion": "Optionally reword B as 'One biopsy from the edge of a red area, sent in formalin for routine microscopy'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Kidney stones, multiple lesions, faint lamina dura and giant cells all point the same way, so difficulty 3 looks high.",
+    "suggestion": "Consider difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The findings say 'palisaded basal cells' and only the keyed option D says 'Basal cell carcinomas'. A student can match the words without recognizing a keratocyst or Gorlin syndrome.",
+    "suggestion": "In the findings, write 'a corrugated parakeratin surface and a palisaded deepest cell layer' (keep 'basal' for the explanation)."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Meal-time swelling that settles rules out all three distractors at once, so the item is very easy. This fits its difficulty 1 tag.",
+    "suggestion": "Optionally replace D (mumps) with a closer obstructive or inflammatory alternative such as bacterial sialadenitis."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Much longer front to back than it is wide' does not say that width means cheek-to-tongue; it could be read as height on the panoramic image, where the lesion runs up the ramus.",
+    "suggestion": "Write 'much longer along the jaw than it is thick from cheek side to tongue side'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation calls dilated vessels tempting 'for a bluish tint', but the photograph shows a pink-red dome with no visible blue, so the rationale describes a feature the student cannot see.",
+    "suggestion": "Write 'Dilated vessels are tempting because of the reddish color, but they would release blood, not clear fluid', and change why C to 'A blood-filled lesion can look red or bluish, but it would bleed when it burst.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'What is the main concern to investigate?' is slightly awkward.",
+    "suggestion": "'Which possibility is most important to investigate?'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The task is mainly diagnostic reasoning, but the item is tagged phase plan.",
+    "suggestion": "Consider phase dx."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only reassuring option ('painless', 'normal'), while the other three describe symptoms, so it stands out. This is acceptable at difficulty 1.",
+    "suggestion": "No change required."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

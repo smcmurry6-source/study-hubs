@@ -1,0 +1,163 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the tempting wrong answer 'turns a comfort convention about elective care into a rule that delays treatment', but no option is that convention (B is 'wait until after delivery'), and at 24 weeks she is already in the second trimester, so a student who wrongly believes care must wait for the second trimester still picks A. The item does not test the point the explanation says it tests.",
+        "suggestion": "Name the actual tempting option (B or C) in the explanation, or move her to the first trimester (e.g., 10 weeks pregnant) so the convention and the ADA position really conflict and the item discriminates."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks 'When', but D ('Avoid local anesthesia...') is a 'how' option with no timing, so the options are not parallel.",
+        "suggestion": "Reword the stem to 'Which plan best fits the restorative treatment?' or make D a timing option."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK5 (immune and host defense) fits infection control for a bloodborne virus less well than FK7 (biology of microorganisms).",
+        "suggestion": "Consider tagging FK7."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The item keys a platelet cutoff (75,000/mm3) from a guide the stem itself calls archived. The explanation and D's why line ('the platelet line is 75,000/mm3, not 50,000/mm3') present 50,000 as simply wrong. But the cited CH-7 says published thresholds varied by source and current ADA guidance is to consult the oncology team. Many current references and board-prep sources use about 50,000/mm3 for a simple extraction, so students may learn 75,000 as 'the' number and miss an exam item that expects 50,000. Under the stem's named source the key is right, but the teaching is misleadingly narrow.",
+        "suggestion": "Add to the explanation and D's why line that 75,000 is this guide's line, that other references use lower lines (often 50,000/mm3), and that current ADA guidance sets no single threshold and decides with the oncology team. Or re-key the item to the current principle: consult the oncology team about today's counts before extraction."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Postpone it' leaves a symptomatic, nonrestorable tooth with a periapical radiolucency untreated in a patient on myelosuppressive chemotherapy. Neither the key nor the explanation says what happens in the meantime, such as coordinating timing or platelet support with oncology, or interim pulpal or antibiotic care.",
+        "suggestion": "Add one sentence to the explanation: postpone the extraction until counts allow, while managing the infected tooth with the oncology team (e.g., interim care, timing around count recovery, platelet support if surgery cannot wait)."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quoted fragments for CH-2 show the platelet and ANC conditions but not the governing verb ('postpone'), so the printed quotes do not show the action the key depends on.",
+        "suggestion": "Extend the quote to include the guide's lead-in (e.g., 'Postpone invasive procedures if...')."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's opening sentence ('His counts in the box come from today's blood draw') repeats the box and points test-wise students toward the shortest window. The options run in ascending order with the key at the extreme. It is also extraneous, because 'today' falls inside every option.",
+        "suggestion": "Delete the first sentence of the stem."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "This is a level-1 recall of one detail from an archived document. It is labeled as archived, so not presented as current, but its value for INBDE prep is modest, and the current ADA page gives no time window, only 'consult the oncology team about current counts'.",
+        "suggestion": "Consider adding to the explanation that current ADA guidance is to confirm current counts with the oncology team before invasive care."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D ('Within 30 days') is implausible for a patient on myelosuppressive chemotherapy whose counts change within days, so it is a throwaway option.",
+        "suggestion": "Replace it with a more plausible window (e.g., 'Within 48 hours')."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The case set is inconsistent: R03 keys postponing the extraction, but R05 asks about analgesia 'after the extraction' with no word on when it happens.",
+        "suggestion": "Reword to 'When the extraction is done after his counts recover, which analgesic plan best fits his kidney disease?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation leaves out a second strong reason to avoid NSAIDs in this box (platelets 68,000/mm3: NSAIDs further impair platelet function). It also omits a safety caveat for a patient on myelosuppressive chemotherapy: acetaminophen can mask fever, so its use should be coordinated with the oncology team.",
+        "suggestion": "Add one clause on NSAID antiplatelet effects with his thrombocytopenia, and one on checking temperature before taking acetaminophen or telling the oncology team."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quote offered for 'KDIGO lists acetaminophen as the potential non-nephrotoxic alternative' only shows the word 'Acetaminophen' after an NSAID table entry; it does not show the claim.",
+        "suggestion": "Quote the Table 31 cell that names acetaminophen as the alternative analgesic."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line says 'her cardiologist has advised no change', but the box says only that the cardiologist 'has not advised stopping either medicine'. The explanation's 'alone or combined' also stretches the evidence: it compared single and dual antiplatelet therapy, while she is on an antiplatelet plus a DOAC.",
+        "suggestion": "Change A's why line to 'her cardiologist has not advised stopping it', and change 'alone or combined' to 'single or dual antiplatelet therapy'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box line 'Cardiologist has not advised stopping either medicine' all but answers R06 and R07. R07, R08 and R09 (options C and D) all test the same point (do not stop clopidogrel after a stent), so the set is redundant.",
+        "suggestion": "Consider dropping R07 or R09's medication options so that each item in the set tests a different point."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 3 and cognitive level 3 are overstated. The stem itself removes B ('She would keep taking apixaban'), D is self-evidently wrong (stopping an antiplatelet lowers bleeding), and A is implausible, so C is left with little reasoning needed.",
+        "suggestion": "Retag as difficulty 2, or make B harder to rule out (e.g., do not say in the stem that she keeps apixaban; ask instead which risk is specific to stopping clopidogrel)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Her gums bleed when she brushes' is an extraneous lure and sits awkwardly with the box's 'No active oral bleeding'.",
+        "suggestion": "Keep it only if it is meant as her motive; otherwise drop it."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C (hold clopidogrel 5 days) and D (hold apixaban 2 days) repeat the decisions R06 and R07 already settled, so within the case set they are eliminated before any hemostasis knowledge is used. That leaves A ('Gauze pressure alone') against B, the longest option and the only one with more measures. A question asking what 'best controls bleeding' then answers itself, and the absolute 'alone' sits only in a distractor.",
+        "suggestion": "Keep both medicines continued in the stem, and make all four options local-measure plans that require knowledge, e.g., A: pressure alone; B: absorbable gelatin sponge or oxidized cellulose in the socket plus sutures, with tranexamic acid if needed; C: bone wax packed into the socket; D: topical epinephrine-soaked gauze left in the socket overnight. Balance option lengths."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK6 (pathology) fits local hemostasis around antithrombotic drugs less well than FK8 (pharmacology).",
+        "suggestion": "Consider tagging FK8, or keep FK6 if the rewrite stresses the hemostasis mechanism."
+      }
+    ]
+  }
+]

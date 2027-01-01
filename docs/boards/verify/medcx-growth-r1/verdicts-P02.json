@@ -1,0 +1,123 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue broadens the indication to mucosal manipulation. IE-4 requires perforation of the oral mucosa when neither gingival nor periapical tissue is manipulated. Mere contact or retraction could be mistaken for an indication.",
+        "suggestion": "Keep A. Use 'gingival or periapical manipulation or oral mucosal perforation' and retain the listed exceptions, including C."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation for A and the memory cue say prophylaxis can be considered only after joint surgery complications. PJ-2 makes consultation a prerequisite for considering prophylaxis in that group. It does not establish that complications are the only possible reason to individualize care.",
+        "suggestion": "Keep C. Reject A because the ADA specifies no five-year indication. Say prior joint surgery complications warrant discussion with the patient and orthopedic surgeon before considering prophylaxis for gingival manipulation or mucosal incision."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for B says that older advice to avoid vasoconstrictors lacks support. SCD-5 establishes an expert preference for lidocaine with epinephrine, with no general evidence assessment of all vasoconstrictors.",
+        "suggestion": "Limit the statement to the expert recommendation for lidocaine with epinephrine in stable disease."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "C follows the letters in ADA P-C-A-B-D, but the explanation for D teaches delaying the breathing assessment in a currently unresponsive adult. Healthcare provider BLS calls for simultaneous assessment of breathing and pulse within 10 seconds. EM-4 lists the mnemonic without supporting that delay.",
+        "suggestion": "Ask which component follows positioning in the ADA mnemonic and use component names for the options. Distinguish mnemonic recall from care of an unresponsive adult. Cite BLS for activating the emergency response, obtaining an AED and checking breathing and pulse together for no more than 10 seconds."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The comparison with C relies on a postictal period and sustained convulsions, which do not characterize every generalized seizure.",
+        "suggestion": "Change C to 'A generalized tonic-clonic seizure' to specify the mimic under discussion."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation for D categorically excludes focal symptoms with syncope. Transient focal deficits can sometimes accompany syncope. EM-6 supports immediate 911 activation for new deficits regardless of the cause.",
+        "suggestion": "Keep A. Explain that new unilateral weakness and slurred speech after recovery cannot safely be attributed to a faint and require immediate stroke evaluation."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "ASA-3 lists the remote events in its summary, but the quoted excerpt stops before the examples that directly support C and D.",
+        "suggestion": "Extend the ASA III quotation to include the history of MI, stroke, TIA or CAD/stents more than three months ago."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R13",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "The memory cue and B rationale offer cephalexin for a penicillin allergy without the AHA safety exception. This could teach use after anaphylaxis, angioedema or urticaria with penicillin or ampicillin. IE-5 as printed omits the warning.",
+        "suggestion": "Keep C for this patient. Add the AHA cephalosporin exclusion to B and the explanation with a supporting citation. Either add the same warning to the cue or limit it to amoxicillin for patients without allergy."
+      }
+    ]
+  }
+]

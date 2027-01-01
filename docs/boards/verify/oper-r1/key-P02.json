@@ -1,0 +1,114 @@
+{
+ "R01": {
+  "item": "b-oper-0127",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-oper-0128",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-oper-0129",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R04": {
+  "item": "b-oper-0130",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": false
+ },
+ "R05": {
+  "item": "b-oper-0135",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ },
+ "R06": {
+  "item": "b-oper-0118",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": false
+ },
+ "R07": {
+  "item": "b-oper-0119",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": true
+ },
+ "R08": {
+  "item": "b-oper-0120",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": false
+ },
+ "R09": {
+  "item": "b-oper-0121",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": false
+ },
+ "R10": {
+  "item": "b-oper-0122",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": false
+ },
+ "R11": {
+  "item": "b-oper-0145",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R12": {
+  "item": "b-oper-0147",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ },
+ "R13": {
+  "item": "b-oper-0123",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ },
+ "R14": {
+  "item": "b-oper-0124",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": true
+ },
+ "R15": {
+  "item": "b-oper-0125",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": true
+ },
+ "R16": {
+  "item": "b-oper-0126",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": false
+ }
+}

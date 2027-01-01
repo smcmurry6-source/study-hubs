@@ -1,0 +1,295 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The image's printed limit says to give the deep pockets in words, and the cited support for vertical bitewings (RXQ-33) is about patients with periodontal disease. The stem gives neither, only that the image was taken to judge bone level.",
+          "suggestion": "Add a clause such as 'in a patient with 5-6 mm pockets around crowned back teeth'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0193",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem gives no age. 'Primary teeth are still in place' is abnormal only if the patient is old enough to have lost them. A mixed dentition with many unerupted permanent crowns is normal in a young child, so the explanation leans on a fact the student never gets (the source patient was 15).",
+          "suggestion": "Start the stem with 'A 15-year-old new patient brings this panoramic image.' Use the age in the explanation ('at 15, most of these primary teeth should be gone')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The why line for B says 'the spread roots beside live incisors', which is hard to follow: the spread roots belong to those incisors.",
+          "suggestion": "Write 'The site, the size and the spread roots of incisors that respond normally fit a nasopalatine duct cyst.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Key B is 'monitor through puberty', and the explanation and RXD-26 limit that to mild to moderate disease. The stem never says that bite, breathing, swallowing and vision are unaffected, while the image shows large areas with thinned cortices filling both sides. A student can defend surgical or specialist care. As written, the item also teaches a general dentist to watch extensive two-sided jaw lesions in a 7-year-old with no referral.",
+          "suggestion": "Add 'The child eats, breathes and sees normally' to the stem. Change B to 'Divided dark areas on both sides: refer to confirm, then monitor through puberty' (adjust the other options for length), and say in the explanation when surgery is considered."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "On the image the thin dividing walls show well on the patient's left. On the right the area is dark with few visible walls and partly overlaps the airway shadow, so a student on a phone may see one side only.",
+          "suggestion": "In the explanation, tell the student where to look on each side, e.g. 'behind the last molars on both sides; the walls are easier to see on the image's right'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The lower left canine is unerupted and tipped, with its crown under the first premolar. The stem names it as a landmark without saying so, so a student may look for an erupted canine and count wrong.",
+          "suggestion": "Write 'between the roots of the lower left lateral incisor and the unerupted canine'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the hyoid bone 'lies nearby' and that the streaks are 'separate from it', but no clear hyoid can be made out on this crop, so the student cannot check that comparison.",
+          "suggestion": "Write 'The hyoid bone can appear near this area, which makes it tempting, but it is a smooth, solid bone, not irregular vertical streaks.' Adjust the why line for C to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation names stroke risk but gives no urgency. RXD-19 says this is not an emergency in a patient without symptoms and does not measure narrowing.",
+          "suggestion": "Add 'This is a routine referral, not an emergency, when there are no symptoms.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "'No one has tapped her teeth yet' names the missing test just before asking which test comes next. It removes B and C without any reasoning, so the item only tests A against D (the order), and matching the test to the bite trigger is no longer tested.",
+          "suggestion": "Delete that sentence and say 'The tests listed in the box are the only ones done so far.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "None of the cited records supports the advice to leave a responding neighbor alone and retest it. EN-24 and EN-34 cover what cold testing measures and what necrosis looks like, and EN-121 describes only tooth 10's lucency.",
+          "suggestion": "Cite a record on retesting or treating only teeth with a confirmed pulp diagnosis, or mark the retest advice as standard teaching."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "On the image the infolded part widens into an oval in the mid-root, and a dark gap crosses the middle of it. At phone size these can be read as A (ballooned canal) or C (dark line across the root). The why line for C says only that the root outline is unbroken.",
+          "suggestion": "In the why line for C, add 'The dark gap is inside the fold and does not reach the outer edges of the root.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C corrects only the closed root end. Option C also claims the canal is a simple single one, which is wrong because of the infolding shown in this same case, and that is a second reason to refer.",
+          "suggestion": "Add to C: 'The fold inside the tooth also means this is not one simple canal.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0196",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for A says 'so only tooth K lacks a replacement'. On this image the upper second premolars are missing too, and both RXI-13 and the image's printed limit say never to call the lower left one the only missing tooth. The explanation never mentions the upper teeth, so a student would leave thinking the rest of the film is complete.",
+          "suggestion": "Write 'A premolar is visible below tooth T, so of these two teeth, K is the one with no replacement.' Add to the explanation: 'The upper second premolars are missing as well, so the space plan should cover the whole mouth.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The item turns on left versus right, but the image has no R or L marker and the stem does not say how it is displayed.",
+          "suggestion": "Add 'The image is shown in the usual way, with the patient's right on the image's left', or add a marker, if testing the convention is not the point."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Key D is 'record it, no treatment', but RXD-21 says a planned sinus lift changes that decision. The stem does not say why the cone beam CT was taken. The ridge under this sinus has no teeth, which suggests implant or sinus-lift planning, and in the source the lesion was removed at sinus surgery. A careful student can argue that it needs managing or referral.",
+          "suggestion": "Add 'No implant or sinus surgery is planned' to the stem, and one line in the explanation that a planned sinus lift would change the plan."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0191",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "The image does not clearly show what the key describes. The lesion looks like one large dark chamber with a scalloped edge rising around the molar roots. The dividing walls are very faint (one near the back edge, one barely visible in the middle), and at phone width they disappear. That is almost word for word option A ('one empty-looking space scallops up between the roots'), so a student who reads the film honestly can defend A.",
+          "suggestion": "Don't rest the key on the walls. Rewrite A so that it does not describe this film (e.g. 'Follow-up films only: one small space with untouched roots beside it') and word D around what can be seen: 'Biopsy: a large, scalloped dark area has eaten away the molar roots.' Otherwise use an image with obvious compartments."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The clearest finding against a simple bone cyst is never mentioned: the roots of the lower left first molar look cut short where they meet the lesion. The why line for A relies only on the hard-to-see walls.",
+          "suggestion": "Add to the explanation and the why line for A that the first molar's roots look shortened over the lesion, which points to an aggressive lesion and away from a simple bone cyst. Have the finding checked by eye against the source image first."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

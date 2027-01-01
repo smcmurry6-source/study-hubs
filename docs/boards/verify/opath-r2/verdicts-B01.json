@@ -1,0 +1,33 @@
+[
+{"id":"R01","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"Shared box vs photograph (affects R01-R05). The box calls tooth 30 'the lower tooth with the dark filling in the photograph', with worn amalgam, intact margins, extending onto the cheek surface and touching the right cheek. Enlarged, the dark lower tooth shows a brown-black, irregular surface that reads as caries or heavy stain, with no recognizable amalgam. It sits toward the tongue side of the view behind a whiter molar-like tooth, and no extension onto the cheek surface or cheek contact is visible. Its identity as tooth 30 is doubtful. A student who looks will see something that contradicts the box.","suggestion":"Delete '(the lower tooth with the dark filling in the photograph)' and state that the photograph does not show the amalgam's contact area, or use an image that does show a tooth 30 amalgam against the cheek."},
+ {"check":"giveaway","severity":"low","detail":"The box text (tongue erosions 'each edged by fine white lines', changes do not rub off or fade) lets a student reach lichen planus without reading the photograph.","suggestion":"Describe the tongue erosions without naming the fine white lines, or say 'white changes: see photograph'."},
+ {"check":"ambiguity","severity":"low","detail":"Lisinopril (ACE inhibitor) can cause a lichenoid drug reaction, with long latency. Neither this item nor the rest of the set addresses it, although 'no new medicines in the past 2 years' is offered as if it excluded it.","suggestion":"Add a sentence to an explanation saying why a drug reaction is considered unlikely, or replace lisinopril with a non-lichenoid antihypertensive."},
+ {"check":"style","severity":"low","detail":"The keyed option's 'why' line starts with 'Correct.' here and in all ten items; the repo's every-choice-gets-a-why rule says not to start with Correct or Wrong.","suggestion":"Drop the leading 'Correct.' across the batch unless the boards format requires it."}
+]},
+{"id":"R02","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"The item turns on the tooth 30 amalgam touching the right cheek. The box points students to the photograph for that filling, and the photograph shows a dark, carious-looking or stained tooth with no recognizable amalgam and no visible cheek contact.","suggestion":"Fix the shared box as under R01; the stem and options can then stay."}
+]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"C (valacyclovir) and D (clindamycin for penicillin allergy) are easy to discard, so the real choice is between A and B.","suggestion":"Consider a more tempting option such as 'A systemic corticosteroid taper as the first treatment' or 'An antifungal alone'."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A and B carry mirrored justifications ('given a small cancer risk' / 'no cancer risk'), and the key states its own reason.","suggestion":"Remove the reasons from the options, for example 'Yearly mouth examinations without medicines' and 'Discharge with return only if soreness recurs'."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"The box removes each distractor one by one (no contact, no fading, negative smear, no change with nystatin), and leukoedema is weak for a floor-of-mouth plaque.","suggestion":"Consider replacing leukoedema with erythroleukoplakia or oral lichen planus."}
+]},
+{"id":"R07","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"B is the only open-ended, all-inclusive option. A ('shows that'), C ('enough to rule out') and D ('most likely finding') each draw a firm conclusion from one clinical feature, so a test-wise student picks B without knowing what leukoplakia means.","suggestion":"Make the options parallel predictions of the biopsy, for example: stem 'What can be said before biopsy about this patch's microscopic picture?'; 'It may be anything from hyperkeratosis to early carcinoma'; 'It will be hyperkeratosis without dysplasia'; 'It will show at least mild dysplasia'; 'It will show invasive carcinoma'. Better still, add an equally hedged distractor such as 'It may be hyperkeratosis or mild dysplasia, but not carcinoma while the patch is soft'."},
+ {"check":"style","severity":"low","detail":"B reads awkwardly: 'Its look fits extra keratin alone, any grade of dysplasia or early invasive cancer'. The stem asks about 'the microscopic findings' when none exist yet.","suggestion":"'It could show only extra keratin, any grade of dysplasia or early invasive cancer.'"}
+]},
+{"id":"R08","verdict":"pass","issues":[]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"A and C are very easy to discard, so the item is mostly recognition that quitting is better than cutting down. This matches the difficulty 1 tag.","suggestion":"No change needed."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A, B and D all repeat 'even', while only C introduces red, which makes C stand out.","suggestion":"Vary the distractor wording, for example 'a slightly wider white area with the same flat surface'."},
+ {"check":"rationale","severity":"low","detail":"The why line for B leans on pigmented skin lesion criteria, which is off topic. The meta-analysis risks in the explanation compare lesion features, not changes over time.","suggestion":"For B: 'A soft or fading border in an otherwise even white patch is not one of the known higher-risk features; new red areas are.'"}
+]}
+]

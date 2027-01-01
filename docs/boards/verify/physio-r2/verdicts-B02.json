@@ -1,0 +1,12 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"Complete loss of the proton gradient is an extreme condition for muscle that still functions during meals. The biopsy wording leaves open whether this is a laboratory manipulation or the patient's baseline state. B holds for the stated experiment.","suggestion":"Specify that investigators induce the leak in mitochondria isolated from the biopsy."}]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"fix","issues":[{"check":"giveaway","severity":"medium","detail":"In a reviewable case set, R06 supplies a strong clue to R04 D. Of the four proposed defects, only D describes altered production of an organic matrix component. The other options concern water binding, mineral deposition and recoil. Naming low organic matrix production as the model for this girl's fractures effectively singles out D.","suggestion":"Move R06 to a separate bone culture experiment unconnected to the girl. State that production of normal organic matrix is reduced while mineral availability is adequate. Keep B as the key."}]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"pass","issues":[]},
+  {"id":"R09","verdict":"pass","issues":[]},
+  {"id":"R10","verdict":"pass","issues":[]}
+]

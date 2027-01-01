@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option B is permitted federally only because 21 CFR 1306.12(b)(1)(iv) defers to state law (and (b)(1) also requires a legitimate medical purpose and no undue diversion risk). A careful student could argue B is not unconditionally 'permitted under federal DEA rules'. The key (A) is still the only option the federal rule flatly prohibits, so the item works, but the conditional wording is a small foothold for argument.",
+        "suggestion": "Add 'in a state that allows it' to option B (e.g., 'In a state that allows it, writing three Schedule II prescriptions on one day...') so B is unambiguously permitted."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option B is much longer and more specific than the other three; length here points away from the key, so it is not a giveaway for A, but the option lengths are uneven.",
+        "suggestion": "Optionally trim B (e.g., 'Issuing three dated Schedule II prescriptions on one day for a 90-day supply in all')."
+      }
+    ]
+  }
+]

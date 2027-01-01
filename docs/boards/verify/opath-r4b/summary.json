@@ -1,0 +1,433 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box describes 'fine white lines' edging the tongue erosions, so D can be reached without reading the cheek photograph.",
+          "suggestion": "Describe the tongue as 'two shallow, tender erosions with white borders'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photograph shows dark material or staining on the upper molars and a brown-black lower molar. The box lists only an amalgam in tooth 30 with intact margins and does not account for these, which a student could read as caries or other contact sources.",
+          "suggestion": "Add a line on the other right-side teeth (for example, stain or caries, no other restoration touches the cheek), or crop the photograph."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Lisinopril is a recognized trigger of lichenoid drug reactions, and neither the box nor any explanation addresses it beyond 'no new medicines in the past 2 years'. The key still stands among these options.",
+          "suggestion": "Mention in the explanation why a drug-related lichenoid reaction is unlikely (long, stable use)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option that mentions a site with no restoration, so it closely restates the contact rule being tested.",
+          "suggestion": "Shorten D to 'The left cheek shows the same changes'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The key (A) names only a drug class, while B, C and D name generic drugs. No potency is given, and potency matters for erosive lichen planus.",
+          "suggestion": "Use 'Fluocinonide gel, applied to the erosions' (or clobetasol gel)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0110",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A and B are a mirrored pair that carry their own reasoning ('given a small cancer risk' versus 'the white lines carry no cancer risk'). The key states the fact being tested, B is an absolute claim, and A and D share 'yearly examinations', so test-wise students can land on A.",
+          "suggestion": "Remove the reasons from the options: A 'Stop the medicines and examine her mouth yearly'; B 'Stop the medicines and discharge her from follow-up'; C 'Continue the medicines indefinitely'; D 'Laser the white lines, then discharge her'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "C says 'The same medicines', but neither the box nor the stem says any medicine was prescribed. It relies on the student's answer to R04 (with no feedback yet) and is plural, while the R04 key is a single gel.",
+          "suggestion": "State the treatment in the stem without giving away R04 early, or word C as 'Daily medicine for life to prevent soreness'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Yearly mouth examinations without drugs' is awkward phrasing.",
+          "suggestion": "'No medicines; examine the mouth every year'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photograph shows red mucosa beside and notching into the white patch, but the box does not say whether the patch is evenly white, while R07 and R10 treat it as an even (homogeneous) white patch.",
+          "suggestion": "Add 'evenly white; the surrounding mucosa is normal' to the findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that commits to no specific finding, and C and D carry implausible 'would have made' clauses, which helps test-wise students.",
+          "suggestion": "Make C and D single claims of similar form to B."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says an oral surgeon practices in the same building, and only the key echoes 'oral surgeon' ('done here or by the oral surgeon'). Together with 'He will accept any test', this points to A without knowing the ADA guidance.",
+          "suggestion": "Reword A to 'Biopsy the patch, or refer him for biopsy, now', or name the surgeon in more than one option."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The other three options are weak, so the item is very easy. This is consistent with its difficulty 1 tag.",
+          "suggestion": "Optionally strengthen B, for example 'Stop the weekend beers and keep the same smoking with closer checks'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that introduces red, a widely known warning sign, so the item is easy for its cognitive level 3 tag.",
+          "suggestion": "Consider cognitive level 2, or add a second competing high-risk change."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0172",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B, C and D all place the combined risk at or below the sum, so A is the only option in which the habits amplify each other. A student with only a vague idea of 'synergy' can pick it.",
+          "suggestion": "Replace C or D with a second above-sum choice, e.g. 'Slightly more than the sum of the two risks'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "NCI's greater-than-multiplicative statement and 5- to 14-fold figure cover oral cavity, oropharyngeal, hypopharyngeal and laryngeal cancers together; the stem says oral cavity only.",
+          "suggestion": "Say 'oral and throat cancers', or leave as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The box already states that the material wipes off, which removes B and C without looking at the photograph. Only D still competes.",
+          "suggestion": "Accept for a difficulty 1 item, or replace B or C with another removable or surface lesion such as a chemical burn."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem gives 'same organism', 'no dysplasia' and complete clearing after treatment, and D's 'adherent' repeats 'stays in place when wiped'. Only B competes, so difficulty 3 is generous.",
+          "suggestion": "Change D to 'A chronic form of the infection that forms its own plaque' and lower the difficulty to 2."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives no follow-up advice for a nodular white-and-red commissural plaque in a former 40-year smoker, although the cited record reports a raised transformation risk for Candida-infected speckled lesions.",
+          "suggestion": "Add one sentence: keep reviewing the site and biopsy again if the plaque returns."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0167",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A combines the features most shared across the options (lifelong, whole mouth, new biopsies), and B and C end in 'routine recall', which looks weak next to plaques that keep returning.",
+          "suggestion": "Vary the distractors so A is not the intersection, e.g. make one a lifelong-checks option with biopsy of every site at fixed intervals regardless of change."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "In A, 'a new biopsy wherever it changes' reads as if 'it' were the whole mouth.",
+          "suggestion": "'and a new biopsy of any area that changes'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The box rules out all three distractors explicitly (normal cold response and no sinus tract, not bony hard, posterior and off the midline), so the item is easy.",
+          "suggestion": "Keep as a case opener and consider difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0124",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation ('the share that is malignant rises as the gland gets smaller') and the memory cue ('Smaller gland, bigger worry') are contradicted by their own numbers. Palatal minor glands are much smaller than the sublingual gland, yet the figures are about 50% for the palate and more than 90% for the sublingual gland. Students would learn a rule that predicts the wrong order.",
+          "suggestion": "Explanation: 'About 20% is tempting because it is close to the parotid figure, but tumors of the smaller glands are more often malignant than parotid tumors.' Cue: 'NCI: parotid about 1 in 4 or 5, submandibular over 1 in 3, palate 1 in 2, sublingual more than 9 in 10.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'What share of such lesions are malignant' tells a student that the R07 answer is a neoplasm. This matters only if students can read ahead or go back in the case.",
+          "suggestion": "Acceptable if the case locks earlier answers."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Polymorphous adenocarcinoma, common on the palate, can also show cribriform areas and perineural whorling. It is not an option, so the key stands, but the explanation and cue teach that the two features alone settle adenoid cystic carcinoma.",
+          "suggestion": "Add to the explanation: 'Polymorphous adenocarcinoma can also track along nerves, so the pathologist separates the two on cell type and architecture.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (Warthin tumor, essentially a parotid tumor) is an implausible choice for a palatal mass.",
+          "suggestion": "Replace with another palatal salivary tumor that cannot also fit the description, e.g. canalicular adenoma."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0126",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C ('can still return or spread, even many years after treatment') is the only hedged, cautious statement; A, B and D each make a definite or narrow claim. It is also safe counseling after almost any cancer, so it can be chosen without recognizing adenoid cystic carcinoma or its late-recurrence behavior.",
+          "suggestion": "Make the four options parallel claims about pattern and timing, e.g. A 'Recurrence after 5 years is unlikely, so routine recall is enough'; B 'Late failure is mainly in the neck nodes, so neck palpation is enough'; C 'Recurrence or distant spread can appear many years later, so specialist follow-up continues'; D 'Late failure is mainly at the palate, so examining that site is enough'. Update the why lines to match."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 and difficulty 3 are high for an item that general cancer counseling answers.",
+          "suggestion": "Revisit after rewriting the options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

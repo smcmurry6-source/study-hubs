@@ -1,0 +1,81 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B is sound. RXS-3 supports justification of exposure, but the ADA statement that directly supports reviewing prior images appears under R04 only.",
+        "suggestion": "Include the prior-image recommendation from RXS-5 here."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The patient is 59. OSC-4 addresses the developing dentition in pediatric dentistry. D describes a valid technique in adults, but this case presents the pediatric recommendation as the basis for this adult’s imaging plan.",
+        "suggestion": "Move the AAPD question to a pediatric case or retain this patient and ask about the parallax technique using an adult-applicable radiology reference."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "D and the memory cue describe two periapicals without the essential change of projection. Two identical views give no parallax. The stem also leaves unclear whether the plans represent all views compared or new exposures in addition to the panoramic and supplemental images already available.",
+        "suggestion": "Ask which complete image pair to compare. Specify different tube angulations with common reference teeth visible and explain how relative movement localizes the supernumerary tooth. Count any suitable existing view toward the pair."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B is the best hypothetical pattern, but normal responses would reverse repeated negative results in the shared case. The existing marked root divergence is also atypical for periapical cemento-osseous dysplasia.",
+        "suggestion": "Frame this as a comparison with a different patient with an anterior mandibular lucency, or acknowledge the discordant findings in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D is the only heat sterilization option. RXS-11 specifies heat sterilization generally, while D names a particular method. Heat tolerance by itself does not establish compatibility with a given steam cycle.",
+        "suggestion": "Phrase D as “Clean it and heat sterilize it according to the manufacturer’s instructions,” or specify that the holder is approved for steam sterilization."
+      }
+    ]
+  }
+]

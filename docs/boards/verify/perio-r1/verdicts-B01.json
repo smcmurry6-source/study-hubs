@@ -1,0 +1,169 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Stage is set first by interdental CAL, but the why line for B rules stage II out only by bone loss reaching the middle third. It never mentions that his worst CAL (6 mm) is already above stage II's 3-4 mm.",
+        "suggestion": "B: 'Stage II stops at 3-4 mm of CAL with coronal-third bone loss; his worst CAL is 6 mm and his bone loss reaches the middle third.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box says 'No periodontal chart or radiograph from the past five years', but the stem says 'No earlier charts or radiographs exist.' Direct evidence needs a record from 5 or more years ago, so the box wording leaves room for an older record. It is also odd next to five periodontal extractions in 2019-2024, which would normally have had radiographs. The stem settles it for this item, but the box and stem disagree.",
+        "suggestion": "Change the box line to 'No earlier periodontal charts or radiographs are available' to match the stem (and R07's case)."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option C (five teeth lost to periodontitis, dated 2019-2024 in the box) could be argued as a 'clinical pattern suggestive of periods of rapid progression' under the grade C case phenotype. The why line only says tooth loss is a staging criterion.",
+        "suggestion": "Add to C's why: tooth loss is not among the grading criteria (direct evidence, % bone loss/age, case phenotype, smoking, HbA1c), and its timing shows when extractions were done, not a measured rate of loss. Or remove the 2019-2024 dates from the box."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Option A's why line depends on the % bone loss/age cutoffs (B = 0.25-1.0). PS-9 notes that no verbatim quote for these cutoffs has been added.",
+        "suggestion": "Add the chart quote (or Tonetti et al. 2018) giving the <0.25 / 0.25-1.0 / >1.0 cutoffs to PS-9."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The only cited source is 'Treatment of stage I-III periodontitis: the EFP S3 guideline', but R01 in this same case set keys the patient as stage IV. The explanation therefore applies a guideline whose stated scope excludes this patient. The key itself holds: the 2022 EFP S3 stage IV guideline (Herrera et al.) uses the same steps 1-3 and the same endpoints before rehabilitation. As written, though, the cited fact does not support the key for this patient.",
+        "suggestion": "Cite the EFP S3 guideline for stage IV periodontitis (J Clin Periodontol 2022;49 Suppl 24) with its quote applying steps 1-3 and the same endpoints. Or add a line to the explanation: 'Stage IV is treated with the same steps 1-3 and endpoints before rehabilitation.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Options A and B name teeth 21 and 24. The box gives only 17 teeth present out of a mixed extraction history and never says which teeth remain, so a careful student may wonder whether those teeth exist.",
+        "suggestion": "Use teeth the box shows are present (for example tooth 30 or tooth 14), or add a line to the box listing the teeth present."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line says full-mouth bleeding is not an endpoint. Under the 2017 case definitions, a stable periodontitis patient also has BOP under 10%. The 8% in C sits under that cutoff, so C is still wrong, but the why line leaves out the reason the number was chosen.",
+        "suggestion": "Add to C's why: 'and 8% is under the 10% BOP of a stable periodontitis patient.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem's first sentence teaches the tooth-level vs patient-level split. Option A is then the only finding that is not a measurement at tooth 14, while B, C and D are all numbers charted at the tooth. The odd-one-out is visible without any knowledge of prognosis systems, so the item does not discriminate.",
+        "suggestion": "Drop the first sentence. Either make the distractors less obviously tooth-bound (for example mobility degree 1, crown-to-root ratio, use as an abutment) against a less obvious patient factor (HbA1c 7.2%), or recast the item at a higher level, such as which finding most worsens tooth 14's prognosis."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is overstated: the item is recall of a classification (level 1) and, as written, very easy.",
+        "suggestion": "Retag cognitive level 1, difficulty 1, or rewrite as an application item as suggested."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem's 'Each ... affects the prognosis of tooth 14 and is a tooth-level factor EXCEPT one' puts two conditions under one EXCEPT. The key (smoking) meets the first condition and fails only the second.",
+        "suggestion": "'Each of the following is a tooth-level (local) factor in the prognosis of tooth 14 EXCEPT one. Which one is the EXCEPTION?'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Extent is keyed from 'attachment loss on 13 of the 17 teeth'. Some implementation guidance counts teeth with periodontitis at the stage-defining severity rather than any attachment loss. Attachment loss can also come from non-periodontitis recession. The box does not say how many teeth have CAL of 5 mm or more, so a strict reader could question 'generalized'.",
+        "suggestion": "Write the box line as 'Attachment loss from periodontitis on 13 of the 17 teeth, with interdental CAL of 5 mm or more at 8 of them', so the item is generalized under either reading."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key rests on the 0.25-1.0 ratio band for grade B, but PS-9 notes that its cutoff quote has not been added.",
+        "suggestion": "Add the verbatim chart (or Tonetti et al. 2018) quote for the % bone loss/age cutoffs to PS-9."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why line rules out grade A by her diabetes and her ratio, but not by her smoking: a grade A modifier needs a non-smoker, and she smokes 5 a day.",
+        "suggestion": "Add to D's why: 'and as a smoker (5 a day) she has a grade B smoking modifier too.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "This is nearly a copy of R05 (same stem, the same label-plus-reason options). Option C mirrors R05's C (more than 30% of sites bleed vs fewer than 30%). A student who has done one case set can answer the other by pattern.",
+        "suggestion": "Vary one of the two: for example, ask R08 as 'How should her diagnosis be written in full?' (stage III, localized, grade B), or change the distractor reasons."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The key is the only hedged option ('appear adequate', 'case by case'). Every distractor makes an absolute or sweeping claim: B 'always underestimate', C 'has become the standard', D 'no role anywhere'. A test-wise student eliminates B, C and D for their absolutes and picks A without knowing anything about periodontal imaging.",
+        "suggestion": "Rewrite the distractors as plausible, hedged claims that are wrong on content. For example: B 'Yes: CBCT is needed to measure her interdental bone loss as a percentage of the root'; C 'Yes: her 6 mm pocket at tooth 3 calls for CBCT before a stage can be set'; D 'No: radiographs are not used in staging; CAL alone sets the stage'. Make the key equally plain: 'No: probing with her periapical radiographs is enough; CBCT is reserved for selected cases such as furcation defects'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key rests on one 2025 systematic review whose pooled 2D estimate comes from three studies with unclear or high risk of bias. Guidance-level support exists and would be stronger: the ADA/FDA radiograph selection recommendations and the AAP best-evidence consensus on CBCT in periodontics both say CBCT is not routine for periodontal diagnosis.",
+        "suggestion": "Add the ADA/FDA (2023) or AAP (2017) CBCT statement as a second cited fact."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'She has no furcation involvement to characterize', but the box says only 'no Class II or III furcation involvement', which leaves Class I possible.",
+        "suggestion": "'She has no Class II or III furcation involvement to characterize.'"
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The key's 'appear adequate' closely echoes the review's conclusion ('appear to have adequate diagnostic accuracy').",
+        "suggestion": "Reword in plain clinical terms (see the suggested key above)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 (molecular, cellular and systems-level structure and function) does not fit a question on radiographic imaging choice and diagnostic accuracy.",
+        "suggestion": "Tag FK3 (technologies and materials) or FK10 (research methodology), and lower the difficulty to 1 unless the distractors are rewritten."
+      }
+    ]
+  }
+]

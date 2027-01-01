@@ -1,0 +1,290 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0280",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A (\"so we know that the exam will help you\") and C (\"doesn't prevent deaths\") are flat claims, while B is the only measured one, so tone favors B. Reading the interval is still needed to be sure, so this is polish.",
+          "suggestion": "Soften A, for example: \"The trial showed 12% fewer deaths, so the exam probably helps you too.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0278",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0286",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B says \"as for any dentigerous cyst\". The absolute \"any\" marks it as wrong, and the why line then has to explain a comparison the student did not make.",
+          "suggestion": "Shorten B to \"Remove the whole cyst and keep the tooth\" or \"Remove the cyst lining and send it for testing\", and keep the dentigerous comparison in the why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0281",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D can be picked without knowing CDC advice. Its reason (\"it can protect her from types that she hasn't met\") is true of any vaccine and can't be argued with, while B's reason is ruled out by common knowledge (vaccines don't clear an infection), and A and C rest on doubtful claims. The point worth testing, that 24 is inside the routine catch-up age (through 26) and not the optional range (27 to 45), is never needed.",
+          "suggestion": "Give the wrong choices true or believable reasons so that the age rule decides. For example C: \"It is a choice to make with her physician at her age, because it works best before any sexual contact\". Replace B with an advised-with-a-wrong-condition choice, such as \"It is advised at her age only if she has had no partners yet\"."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The keyed age rests on a CDC page dated September 2024 and an NCI fact sheet, and both records say to check the advice again before an age is keyed. The batch shows no later check.",
+          "suggestion": "Confirm the current CDC catch-up age before release and record the date checked in OCA-18 and OCA-13."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0284",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0288",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense gives B. Every finding is healthy (1-3 mm, no bleeding, no bone loss, good plaque control), the test was bought online, and B is the only choice that adds nothing while A, C and D each add a test or treatment. B also points back to the gum exam that the stem has just called normal. No knowledge of what gene tests can predict is needed.",
+          "suggestion": "Make the choices differ on what the report means, not on doing something against doing nothing. For example, ask what to tell him: \"A high-risk result means that he will probably lose bone by 50\", \"A low-risk result would have let him come once a year\", \"The test can't predict his disease well enough to change his recall\", \"The test is reliable only because his father had the disease\"."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (full-mouth radiographs every year for a healthy 29-year-old) is not a plan that a student would seriously consider.",
+          "suggestion": "Use a milder one, such as periapical images now as a baseline."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line says \"The exam predicts better than the report\". The cited ADA line says that clinical measurements are the best approach for assessing disease, not for predicting it.",
+          "suggestion": "Write: \"The exam is still the best way to judge gum disease, and his is healthy.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0282",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D ends with \"with no sample needed\", which announces its own flaw and lets a student drop it at once.",
+          "suggestion": "Use \"Vaporize it with a laser\" and leave the missing sample for the why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"It is no longer explained by the snuff alone\" is too certain. The cited record says that these patches often regress only partly and gives no time to resolution, so a stalled remnant may still be a snuff keratosis.",
+          "suggestion": "Write: \"so the snuff may not be the whole explanation\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0277",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B wins without recognizing the lesion. It is a free, harmless bedside step set against a two-week wait for a bump that has been there two years (A) and two cuts (C, D), and it adds \"before anyone cuts it\", which answers the patient's request in the safe direction. It would be a sensible first step for almost any soft lip bump, so a student who thinks this is a mucocele can still pick it.",
+          "suggestion": "Delete \"before anyone cuts it\" and make the choices commit to what the bump is. For example, ask for the finding or test that best settles it: \"It turns pale under a glass slide\", \"A needle draws out thick, clear fluid\", \"It feels firm and fixed at its base\", \"It wrinkles when the lip is stretched\"."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A asks for a two-week trial although the stem says the bump has been there for two years, so it is out at once.",
+          "suggestion": "Replace it, or shorten the history to a few months so that a trial is believable."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line says that the bump \"has not burst in two years\", but the stem says only that it has been there for about two years and does not hurt.",
+          "suggestion": "Add \"never burst or changed size\" to the history, or drop the claim."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A venous lake is an acquired widened vein of older adults, not a genetic or developmental disorder, so FK4 is a loose fit.",
+          "suggestion": "Use FK6 (pathology)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0285",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A's why line says flatly \"There is no cyst to drain\", while the explanation says that a cyst can start there and RXD-5 says that small ones can look like a normal follicle.",
+          "suggestion": "Write: \"Nothing here suggests a cyst that needs draining.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0283",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The interaction being taught is not needed. A patient on warfarin who is bleeding, with an INR two weeks old, points to \"INR check today\" by common sense, and \"call her prescriber\" is the usual safe answer. B cleans the teeth of a bleeding patient and D stops another prescriber's drug, so both fall without the material. A student who has never heard that fluconazole raises the INR still picks C.",
+          "suggestion": "Have every choice involve contact with the prescriber or a believable delay, so that the drug effect decides. For example: \"Call her prescriber for an INR today\"; \"Ask urgent care to switch her to miconazole buccal tablets, and keep her next INR date\"; \"Use local pressure and a tranexamic acid rinse, since her INR is in range\"; \"Finish the fluconazole, then have her INR checked next week\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0287",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (every five years) is too far off to compete, and the stem's \"Panoramic image one year ago\" hints that a yearly one is now due.",
+          "suggestion": "Change C to \"A panoramic image every two years\", which is the European interval before the first keratocyst and so tests whether the student knows that a first cyst changes it. Reword the finding as \"Last panoramic image: healed, no new cysts\"."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "\"Their skin is prone to cancer\" has no one for \"Their\" to refer to; the sentence before is about the syndrome and the cysts.",
+          "suggestion": "Write: \"The skin of people with this syndrome is prone to cancer\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0279",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation (\"an empty or fluid-filled space\") and C's why line (\"Only surgery shows whether the space is empty or lined\") rest on the empty cavity, which OCY-15 says is not in its sources. OCY-20's quotes don't state it either.",
+          "suggestion": "Add a source for the empty cavity at surgery, or write \"a space with no true lining\" and \"Surgery shows whether the space has a lining\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says that the teeth \"have not moved\". In the image the two premolar roots sit on either side of the dark area and lean apart, so a careful student may think that they have been pushed. The stem gives no baseline to compare.",
+          "suggestion": "Add \"Roots are in the same position as on the image before braces\" to the findings, or say \"none is loose and the roots are not shortened\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line says \"This calls the space normal\", but B images it again in a year, which is watching, not calling it normal.",
+          "suggestion": "Write: \"This only watches the space. It is large, and an image can't rule out a cyst that would keep growing.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

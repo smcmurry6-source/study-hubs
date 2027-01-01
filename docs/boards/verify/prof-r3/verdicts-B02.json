@@ -1,0 +1,30 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Option D is the longest and the only one that packs in all three elements of the AAPD test (coverage = access, a provider explained condition/treatment/where to get it, months of inaction). A and C each knock out exactly one element, so a test-wise student picks the option that 'has everything' without knowing the definition.", "suggestion": "Make at least one distractor equally long and nearly complete, missing one element, e.g. C: 'A mother told by the pediatrician about the decay, its treatment and where to get it, who has no coverage, no car and no clinic on her bus line' (informed, but no adequate access), so students must know that access is required."},
+    {"check": "tags", "severity": "low", "detail": "Phase 'dx' fits poorly; this is an ethics/legal-obligation judgment.", "suggestion": "Tag phase 'prof'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem uses 'ADA Code' next to 'Americans with Disabilities Act', so 'ADA' can be read as either.", "suggestion": "Write 'the American Dental Association Code of Ethics and the Americans with Disabilities Act'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The dentist's own exposure to an HIV-positive patient's blood (OSHA post-exposure evaluation) is also in play; the stem limits the question to the patient's exposure, which is adequate, but the explanation could note the dentist's own follow-up is a separate duty.", "suggestion": "Add one sentence in the explanation: the dentist's own exposure is handled separately under OSHA's Bloodborne Pathogens standard."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Nothing in the box says the practice is a HIPAA covered entity (e.g., bills electronically); assumed but unstated.", "suggestion": "Optional: add 'The practice bills insurers electronically' to the box, or 'the practice, a HIPAA covered entity,' to the stem."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "Parts of the 2024 Section 1557 rule are in litigation; the language-access provisions of 92.201 are the stable part, so the key holds, but the item depends on the rule's current status.", "suggestion": "Re-check 45 CFR 92.201 status at each content review."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "medium", "detail": "The stem asks for 'everything the dentist must disclose', but the cited fact ICR-2 lists the diagnosis as part of the disclosure and option D omits it, so the keyed list is not literally 'everything'.", "suggestion": "Reword the stem to 'Besides her diagnosis, which list gives everything the dentist must disclose about the treatment choices before she decides?' (or add the diagnosis to D and to at least one distractor so D does not grow uniquely longer)."},
+    {"check": "giveaway", "severity": "low", "detail": "D repeats 'risks and benefits' twice, mirroring the full-disclosure pattern; the lists are of similar length otherwise.", "suggestion": "Keep option lengths matched after any stem edit."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A, C and D are single-factor and easily dismissed; B is the only multi-part 'four abilities' list, making the item easier than difficulty 2.", "suggestion": "Consider a stronger distractor such as 'Whether a court has declared her legally competent' (competence vs capacity), or retag difficulty 1."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The cited refusal guidance is from AAPD pediatric best practices applied to an adult; it is consistent with general informed-refusal principles, but an adult-care source would be cleaner.", "suggestion": "If available, add an adult-focused source (ADA or AMA Opinion on informed refusal) to the fact record."}
+  ]}
+]

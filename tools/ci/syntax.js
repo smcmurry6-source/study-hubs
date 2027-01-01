@@ -1,4 +1,4 @@
-// Static checks: every inline <script> and the widget scripts parse, no leftover merge-conflict markers.
+// Static checks: every inline <script>, the widget scripts and generated game bundles parse; no leftover merge-conflict markers.
 const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), os = require('os');
 const root = path.resolve(__dirname, '../..');
 const pages = ['index.html', 'review/index.html', 'about/index.html', ...fs.readdirSync(path.join(root, 'hubs')).map(h => `hubs/${h}/index.html`)].filter(p => fs.existsSync(path.join(root, p)));
@@ -25,7 +25,7 @@ for (const t of ['tools/preview/runtime/preview.js', 'tools/preview/transform.js
 for (const h of fs.readdirSync(path.join(root, 'hubs'))) for (const f of ['figures.js', 'arcade.js']) { const w = `hubs/${h}/content/${f}`; if (fs.existsSync(path.join(root, w))) check(path.join(root, w), w); }
 for (const w of ['widget/v3.js', 'widget/archive.js', 'widget/eggs.js', 'widget/clicks.js', 'widget/replies.js', 'widget/linkask.js', 'widget/ranks.js', 'widget/ranks-hub.js', 'widget/prize.js', 'widget/rankup.js', 'widget/drill.js', 'widget/pet.js', 'widget/fx.js', 'widget/highlight.js', 'widget/podcast.js', 'widget/tour.js', 'widget/games.js', 'widget/teeth.js', 'widget/cases.js', 'widget/qhealth.js',
   /* the hub engine (the core and its three parts), the dashboard and its data (hubs.js) */
-  'widget/hub.js', 'widget/hub-rewards.js', 'widget/hub-timmy.js', 'widget/hub-bank.js', 'widget/study-modes.js', 'widget/case-sets.js', 'widget/guide.js', 'widget/hub-art.js', 'widget/dash.js', 'widget/ideas.js', 'widget/ask.js', 'widget/hub-art/dash.js', 'widget/hub-art/class.js', 'widget/hub-art/board.js', 'widget/hub-art/shop.js', 'widget/hub-art/outfits.js', 'widget/journeys.js', 'widget/hub-art/journeys.js', 'widget/trophies.js', 'widget/hub-art/trophies.js', 'hubs.js',
+  'widget/hub.js', 'widget/hub-rewards.js', 'widget/hub-timmy.js', 'widget/hub-bank.js', 'widget/study-modes.js', 'widget/case-sets.js', 'widget/mock-exam.js', 'widget/guide.js', 'widget/hub-art.js', 'widget/dash.js', 'widget/ideas.js', 'widget/ask.js', 'widget/hub-art/dash.js', 'widget/hub-art/class.js', 'widget/hub-art/board.js', 'widget/hub-art/shop.js', 'widget/hub-art/outfits.js', 'widget/journeys.js', 'widget/hub-art/journeys.js', 'widget/trophies.js', 'widget/hub-art/trophies.js', 'hubs.js',
   /* Timmy's place: the renderer, its kit and one file per set (all on first use) */
   /* the bundles the dashboard and the engine's hubs load, and the slim database client inside one (tools/bundle/build.mjs) */
   'widget/hub.bundle.js', 'widget/dash.bundle.js', 'widget/rest.bundle.js', 'widget/hub-rest.bundle.js', 'widget/vendor/supabase-lite-2.117.2.js',
@@ -39,6 +39,11 @@ try {
   const st = hubStatus();
   for (const h of Object.keys(st).filter(h => st[h] === 'live' && !P.HUBS.includes(h))) { failed = true; console.error(`✗ sw.js: ${h} is a live hub and isn't in HUBS (its page and content wouldn't be kept for offline)`); }
 } catch (e) { failed = true; console.error('✗ sw.js: its lists could not be read: ' + e.message); }
+// generated game bundles (boards: hubs/boards/game/<bundle>.js, built by tools/build-boards.js)
+for (const h of fs.readdirSync(path.join(root, 'hubs'))) {
+  const g = path.join(root, 'hubs', h, 'game');
+  if (fs.existsSync(g)) for (const f of fs.readdirSync(g).filter(f => f.endsWith('.js')).sort()) check(path.join(g, f), `hubs/${h}/game/${f}`);
+}
 /* a hub's page says whether it has drawn figures (SH_HUB.figures: false when content/ has no figures.js): without it the
    engine asks for content/figures.js and .css every time a lecture with charts opens, and gets a 404 (2026-12-01); and a
    hub that says false while it has the file would never draw its charts' figures */

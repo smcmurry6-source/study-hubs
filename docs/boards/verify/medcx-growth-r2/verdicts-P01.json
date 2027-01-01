@@ -1,0 +1,97 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "A correctly uses ≥140 or ≥90. The BP-1 claim agrees, but the printed Table 1 excerpt uses >140 or >90, which excludes the boundary values. This does not affect 172/98.",
+        "suggestion": "Keep A and add the original ACC/AHA table showing the inclusive cutoffs to support its rationale."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C omits the qualifier 'routine' used in its rationale. Some injection techniques, such as intraligamentary injection, involve the periodontal tissues.",
+        "suggestion": "Specify a routine local anesthetic infiltration through noninfected tissue in C."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A gives the longest interval, but the physician's instruction to use 'appointment timing alone' to reduce bleeding risk can be read as ruling out local measures. That reading directly supports the wording of R06 D in the same case, where relying on timing alone is correctly rejected.",
+        "suggestion": "Limit the instruction to medication management. For example, 'Her physician advises keeping both drug schedules unchanged and timing the extraction to minimize apixaban's effect. Which appointment best fits this advice?'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A is unambiguous at six weeks, but the memory cue's 'within 3 months' can include the exact three-month point. ASA-4 explicitly says <3 months.",
+        "suggestion": "Use 'less than 3 months ago' for ASA IV in the cue and explanations, and frame the events as ASA examples."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "C is the recommended oral choice for this patient. The phrase 'fits her history' is less precise than the distinction being tested because B and D are alternatives without a stated contraindication in her history.",
+        "suggestion": "Ask which drug the AHA recommends as first-line oral prophylaxis for her extraction."
+      }
+    ]
+  }
+]

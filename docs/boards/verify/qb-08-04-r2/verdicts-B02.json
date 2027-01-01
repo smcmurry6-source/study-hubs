@@ -1,0 +1,35 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Key B never says what the ratio is of (blood levels), while D does. Because the interval contains the average, the average also has to lie within 80% to 125%, so D is a weaker consequence of B rather than plainly false. 'Really' and the explanation keep B the single best answer.",
+        "suggestion": "Write B as 'The 90% confidence interval for the ratio of average blood levels', and add to why D that the average falls in the range too, but that alone isn't enough to pass."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only option with statistical wording and its own number, so a test-wise student can pick it as the technical one.",
+        "suggestion": "Give another option similar wording, for example D: 'The average generic-to-brand ratio of blood levels'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  }
+]

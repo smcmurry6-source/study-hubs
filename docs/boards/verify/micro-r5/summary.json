@@ -1,0 +1,95 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "OBF-4 concerns gingival crevicular fluid. Neither the cheek versus enamel comparison nor any option uses that fact.",
+          "suggestion": "Remove OBF-4 from R01 and retain OBF-1 and OBF-2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for C assumes the student paired mannose with glucose. The option names only mannose.",
+          "suggestion": "Explain simply that mannose is not a constituent of sucrose."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Selecting D requires direct recall of the sugar unit in dextran. The stem supplies sucrose and dextran, so the student need not interpret any case findings.",
+          "suggestion": "Use cognitive level 1 for this recall item."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0103",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D is the best answer for the main source of the acquired pellicle, but the stem asks which materials form it without specifying predominance. Proteins of crevicular origin (C) can also enter the pellicle via whole saliva. OBF-4 establishes where crevicular fluid originates, not that its proteins stay at the gumline.",
+          "suggestion": "Ask which materials make up most of the initial coating on clean occlusal enamel. Explain that crevicular proteins can contribute but that salivary constituents predominate."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D is the best answer on occlusal enamel, but proteins from crevicular fluid (A) can also contribute to the acquired pellicle. The explanation identifies the main source more precisely than the stem does.",
+          "suggestion": "Ask which materials form most of the initial coating on clean occlusal enamel."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

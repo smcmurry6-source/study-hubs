@@ -1,0 +1,106 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B (\"will clear the sinus\") and C (\"can't help the sinus\") each carry an absolute promise, and A is the only measured statement, so a test-wise student can lean to A by tone.",
+    "suggestion": "Soften one of them, e.g. C: \"Please remove tooth 3 during the surgery. That treats the source and the sinus in one visit.\""
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "D's stated reason (\"bleeding adds to the swelling\") is not really false: blood in the tissue does add to swelling and bruising. The why line answers only \"The swelling comes from the chemical injury\", just after saying that plugging keeps the blood in the tissue.",
+    "suggestion": "Reword why D: \"Plugging the canal keeps the solution and the blood in the tissue, so the swelling and the injury get worse, not better.\""
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem ends \"CBCT shows no crack, but the post blurs the image\", which names the suspected diagnosis and says the test for it was inconclusive. A is the only option containing the word \"crack\". A student who does not recognize the pattern (post, single narrow deep pocket, dark area running up the root) can match the word and pick A, which undercuts a difficulty 3 diagnosis item.",
+    "suggestion": "Take the word out of both places. Stem: \"On CBCT, streaks from the post hide the root around it.\" A: \"Raise a small flap and inspect the root surface.\" Leave the crack for the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says a tract \"often opens beside a healthy neighbor\". The cited abstract supports only that the opening was directly over the diseased tooth in 20 of 100; it does not show in the quotes that the rest opened beside a healthy tooth.",
+    "suggestion": "Say \"so a tract often opens away from the tooth that feeds it, sometimes beside a healthy neighbor.\""
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Only the lay term \"gum boil\" is used, in the stem and the explanation. The exam calls this a sinus tract, and \"tract\" appears in option B without being introduced.",
+    "suggestion": "Write \"a painless gum boil (sinus tract)\" at first mention."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation teaches replanting on the field without the safeguards in cited fact EN-119: permanent teeth only, hold it by the crown, rinse it gently if dirty.",
+    "suggestion": "Add one sentence: \"Teach coaches to hold it by the crown, rinse it gently if dirty, and never put back a baby tooth.\""
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why C says spread cancer is \"one of the more often reported lesions mistaken for a root tip infection\". The quoted 31.5% is the share within \"MLMEPLs\", which appears to be the malignant lesions only, not all lesions mistaken for apical periodontitis.",
+    "suggestion": "Say \"Among cancers mistaken for a root tip infection, ones that spread from elsewhere are reported most often.\""
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue \"a short filling means leftover infection\" is too certain. A short filling makes infection the likelier cause but does not rule out another disease.",
+    "suggestion": "Change to \"a short filling points to leftover infection.\""
+   }
+  ]
+ }
+]

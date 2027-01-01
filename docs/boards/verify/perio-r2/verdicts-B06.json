@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "\"ADA\" is ambiguous in a diabetes item: most readers take it as the American Diabetes Association, while the cited source is the American Dental Association's Oral Health Topics page. The stem also hangs the answer on what one document lists ('Which step ... does the ADA suggest'). That document's health-history list (and dental diabetes guidance in general) also asks about type, duration, medicines and self-monitored glucose readings, so B (a home meter reading) can be argued to be an ADA-suggested step too. The test should be which value shows his control, not which line is on a web page.",
+        "suggestion": "Drop the attribution and ask about the content, e.g. 'Which information from his health history best shows how well his diabetes has been controlled over recent months?' If attribution stays, spell out 'American Dental Association'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option A is wrong only because of the absolute word 'only'. The American Dental Association's own question list includes how long he has had diabetes and which medicines he takes, so a test-wise student drops A because of 'only', not because of anything about A1C. 'Only' appears in no other option.",
+        "suggestion": "Replace A with a plausible wrong option the box sets up, e.g. 'Accept his report that his diabetes is under control'. Its why line: a patient's own word doesn't show his control; the A1C does."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box line 'Brought no lab results' points straight at a lab value (A1C) and away from the meter and fingerstick options.",
+        "suggestion": "Keep only 'says his diabetes is \"under control\"', or write 'No recent records available'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The box gives Stage III periodontitis findings (interdental CAL up to 5 mm, PD 5-6 mm) that the item never uses. The A1C also matters for grading under the 2017 AAP/EFP classification (diabetes with A1C of 7.0% or higher is a grade C modifier; below 7.0% is grade B), which is the clinical reason a dentist needs this number. The explanation leaves that out.",
+        "suggestion": "Add one sentence to the explanation: his A1C sets the grade modifier (7.0% or higher moves him to grade C). This ties the box to the question and makes the item more than recall."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "As written this is recall of what the guidance lists (cognitive level 1), not level 2. FK5 (host defense mechanisms) fits less well than FK6 (pathology to assess patient risk) for weighing a patient's glycemic control at the health history.",
+        "suggestion": "Tag it cognitive level 1 and FK6, or rewrite the stem as suggested and add the grading tie-in to justify level 2."
+      }
+    ]
+  }
+]

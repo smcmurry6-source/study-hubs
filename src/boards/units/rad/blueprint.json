@@ -1,0 +1,1560 @@
+{
+ "unit": "rad",
+ "items_total": 60,
+ "case_items": 30,
+ "plan": {
+  "cog": {
+   "1": 4,
+   "2": 36,
+   "3": 20
+  },
+  "negatives": {
+   "count": 6,
+   "concepts": [
+    "cell-response",
+    "limit-beam",
+    "display-limits",
+    "implant-phase",
+    "opaque-mass",
+    "switch-turnover"
+   ]
+  },
+  "notes": [
+   "Begin at b-rad-0101. Each standalone object and each case row occupies one slot. Row cog, phase and refs govern that slot. Concept refs are pooled. Name every required authority in the stem.",
+   "Use the indicated real image for CC7 interpretation. Case stim supplies it once. Row img identifies the view being read. Enable figures in the hub settings with the first published image.",
+   "No inference of laterality from unmarked views. Never key cavitation, vitality or histology from the image alone. Keep case decisions independent. Use verbal reports for prediction and selection.",
+   "Use the 2026 selection update and 2024 safety advice. Identify the 2012 ADA/FDA example as historical. No darkroom topics, exposure prescriptions or occupational limits."
+  ]
+ },
+ "sections": [
+  {
+   "sec": "rad-physics",
+   "standalone": 4,
+   "in_cases": 1,
+   "fk": [
+    "FK3",
+    "FK1"
+   ],
+   "cc": [
+    "CC6",
+    "CC10"
+   ]
+  },
+  {
+   "sec": "rad-selection",
+   "standalone": 3,
+   "in_cases": 4,
+   "fk": [
+    "FK3",
+    "FK10"
+   ],
+   "cc": [
+    "CC10"
+   ]
+  },
+  {
+   "sec": "rad-receptors",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK3"
+   ],
+   "cc": [
+    "CC6",
+    "CC10"
+   ]
+  },
+  {
+   "sec": "rad-intraoral",
+   "standalone": 3,
+   "in_cases": 3,
+   "fk": [
+    "FK3"
+   ],
+   "cc": [
+    "CC6",
+    "CC10"
+   ]
+  },
+  {
+   "sec": "rad-pano",
+   "standalone": 4,
+   "in_cases": 3,
+   "fk": [
+    "FK3",
+    "FK1"
+   ],
+   "cc": [
+    "CC7",
+    "CC6",
+    "CC10"
+   ]
+  },
+  {
+   "sec": "rad-cbct",
+   "standalone": 2,
+   "in_cases": 6,
+   "fk": [
+    "FK3",
+    "FK10"
+   ],
+   "cc": [
+    "CC10",
+    "CC6"
+   ]
+  },
+  {
+   "sec": "rad-landmarks",
+   "standalone": 2,
+   "in_cases": 2,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC5",
+    "CC6"
+   ]
+  },
+  {
+   "sec": "rad-reading",
+   "standalone": 3,
+   "in_cases": 6,
+   "fk": [
+    "FK1",
+    "FK10"
+   ],
+   "cc": [
+    "CC7",
+    "CC6",
+    "CC5"
+   ]
+  },
+  {
+   "sec": "rad-lesions",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK1"
+   ],
+   "cc": [
+    "CC7",
+    "CC5",
+    "CC6"
+   ]
+  },
+  {
+   "sec": "rad-safety",
+   "standalone": 3,
+   "in_cases": 3,
+   "fk": [
+    "FK3",
+    "FK1"
+   ],
+   "cc": [
+    "CC10"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "tube-spectrum",
+   "sec": "rad-physics",
+   "refs": [
+    "RXP-1",
+    "RXP-2",
+    "RXP-3",
+    "RXP-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "tube-spectrum",
+    "refs": [
+     "RXP-1",
+     "RXP-2",
+     "RXP-3",
+     "RXP-4"
+    ],
+    "cog": 1,
+    "focus": "Distinguish peaks from the continuous spectrum at a given tube potential."
+   }
+  },
+  {
+   "concept": "photon-fate",
+   "sec": "rad-physics",
+   "refs": [
+    "RXP-5",
+    "RXP-6",
+    "RXP-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "photon-fate",
+    "refs": [
+     "RXP-5",
+     "RXP-6",
+     "RXP-7"
+    ],
+    "cog": 2,
+    "focus": "Predict which interaction leaves a photon moving in a new direction."
+   }
+  },
+  {
+   "concept": "cell-response",
+   "sec": "rad-physics",
+   "refs": [
+    "RXP-8",
+    "RXP-9",
+    "RXP-10",
+    "RXP-13"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "standalone": {
+    "phase": "prev",
+    "concept": "cell-response",
+    "refs": [
+     "RXP-8",
+     "RXP-9",
+     "RXP-10",
+     "RXP-13"
+    ],
+    "cog": 2,
+    "focus": "Relate rapid division to injury and distinguish modeled risk from certainty."
+   }
+  },
+  {
+   "concept": "dose-quantity",
+   "sec": "rad-physics",
+   "refs": [
+    "RXP-11",
+    "RXP-12",
+    "RXS-4"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prev",
+   "standalone": {
+    "phase": "prev",
+    "concept": "dose-quantity",
+    "refs": [
+     "RXP-11",
+     "RXP-12",
+     "RXS-4"
+    ],
+    "cog": 2,
+    "focus": "Predict absorbed dose when exposed mass changes at fixed deposited energy."
+   }
+  },
+  {
+   "concept": "justify-view",
+   "sec": "rad-selection",
+   "refs": [
+    "RXS-1",
+    "RXS-2",
+    "RXS-3",
+    "RXS-5",
+    "RAD-1",
+    "CDX-3",
+    "EN-97",
+    "RXS-7"
+   ],
+   "hy": "Use the clinical question to judge whether earlier views suffice.",
+   "siblings": 3,
+   "cog": 3,
+   "phase": "plan",
+   "standalone": {
+    "phase": "plan",
+    "concept": "justify-view",
+    "refs": [
+     "RXS-1",
+     "RXS-2",
+     "RXS-3",
+     "RXS-5",
+     "RAD-1",
+     "CDX-3"
+    ],
+    "cog": 3,
+    "focus": "Separate a caries indication from nonspecific gingivitis under the named 2012 ADA/FDA guide."
+   }
+  },
+  {
+   "concept": "limit-beam",
+   "sec": "rad-selection",
+   "refs": [
+    "RXS-3",
+    "RXS-5",
+    "RXS-8",
+    "RXS-10"
+   ],
+   "hy": "Distinguish field size from exposure time.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prev",
+   "standalone": {
+    "phase": "prev",
+    "concept": "limit-beam",
+    "refs": [
+     "RXS-3",
+     "RXS-5",
+     "RXS-8",
+     "RXS-10"
+    ],
+    "cog": 2,
+    "focus": "Identify the child-specific change alongside field restriction."
+   }
+  },
+  {
+   "concept": "recall-timing",
+   "sec": "rad-selection",
+   "refs": [
+    "CAR-12"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "fu",
+   "standalone": {
+    "phase": "fu",
+    "concept": "recall-timing",
+    "refs": [
+     "CAR-12"
+    ],
+    "cog": 2,
+    "focus": "Compare AAPD moderate-risk review timing and the range for new images."
+   }
+  },
+  {
+   "concept": "capture-method",
+   "sec": "rad-receptors",
+   "refs": [
+    "RXQ-2",
+    "RXQ-3",
+    "RXQ-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "capture-method",
+    "refs": [
+     "RXQ-2",
+     "RXQ-3",
+     "RXQ-10"
+    ],
+    "cog": 1,
+    "focus": "Identify a receptor by the need for a separate scan."
+   }
+  },
+  {
+   "concept": "plate-artifact",
+   "sec": "rad-receptors",
+   "refs": [
+    "RXQ-5",
+    "RXQ-6",
+    "RXQ-7",
+    "RXQ-8",
+    "RXQ-3"
+   ],
+   "hy": "Recognize avoidable loss of stored information.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "plate-artifact",
+    "refs": [
+     "RXQ-5",
+     "RXQ-6",
+     "RXQ-7",
+     "RXQ-8"
+    ],
+    "cog": 2,
+    "focus": "Distinguish a residual projection from a mark on the active surface."
+   }
+  },
+  {
+   "concept": "display-limits",
+   "sec": "rad-receptors",
+   "refs": [
+    "RXQ-4",
+    "RXQ-9",
+    "RXS-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "standalone": {
+    "phase": "prev",
+    "concept": "display-limits",
+    "refs": [
+     "RXQ-4",
+     "RXQ-9",
+     "RXS-9"
+    ],
+    "cog": 2,
+    "focus": "Separate display adjustments from changes to patient exposure."
+   }
+  },
+  {
+   "concept": "beam-axis",
+   "sec": "rad-intraoral",
+   "refs": [
+    "RXQ-11",
+    "RXQ-12",
+    "RXQ-13",
+    "RXQ-18"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "beam-axis",
+    "refs": [
+     "RXQ-11",
+     "RXQ-12",
+     "RXQ-13"
+    ],
+    "cog": 2,
+    "focus": "Plan the beam direction when a torus impedes parallel placement."
+   }
+  },
+  {
+   "concept": "contact-overlap",
+   "sec": "rad-intraoral",
+   "refs": [
+    "RXQ-14",
+    "RXQ-16",
+    "RXQ-18"
+   ],
+   "hy": "Separate beam angle from placement.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "contact-overlap",
+    "refs": [
+     "RXQ-14",
+     "RXQ-16",
+     "RXQ-18"
+    ],
+    "cog": 2,
+    "focus": "Distinguish a horizontal error from vertical length distortion."
+   }
+  },
+  {
+   "concept": "coverage-loss",
+   "sec": "rad-intraoral",
+   "refs": [
+    "RXQ-15",
+    "RXQ-16",
+    "RXQ-17",
+    "RXQ-32"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "coverage-loss",
+    "refs": [
+     "RXQ-15",
+     "RXQ-16",
+     "RXQ-17",
+     "RXQ-32"
+    ],
+    "cog": 3,
+    "focus": "Use recurrence at a fixed screen location to consider a masking artifact."
+   }
+  },
+  {
+   "concept": "trough-position",
+   "sec": "rad-pano",
+   "refs": [
+    "RXQ-19",
+    "RXQ-20",
+    "RXQ-21",
+    "RXQ-24"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "trough-position",
+    "refs": [
+     "RXQ-19",
+     "RXQ-20",
+     "RXQ-21",
+     "RXQ-24"
+    ],
+    "cog": 2,
+    "focus": "Predict anterior width after displacement relative to the focal trough."
+   }
+  },
+  {
+   "concept": "chin-angle",
+   "sec": "rad-pano",
+   "refs": [
+    "RXQ-22",
+    "RXQ-23",
+    "RXQ-24",
+    "RXI-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "chin-angle",
+    "refs": [
+     "RXQ-22",
+     "RXQ-23",
+     "RXQ-24",
+     "RXI-5"
+    ],
+    "cog": 2,
+    "focus": "Read the occlusal curve and choose the positioning correction.",
+    "img": "img-rad-0005"
+   }
+  },
+  {
+   "concept": "ghost-geometry",
+   "sec": "rad-pano",
+   "refs": [
+    "RXQ-27",
+    "RXQ-28",
+    "RXQ-29"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "ghost-geometry",
+    "refs": [
+     "RXQ-27",
+     "RXQ-28",
+     "RXQ-29"
+    ],
+    "cog": 3,
+    "focus": "Relate a faint contralateral earring projection to the tube and rotation center. Avoid absolute rules."
+   }
+  },
+  {
+   "concept": "spine-shadow",
+   "sec": "rad-pano",
+   "refs": [
+    "RXQ-25",
+    "RXQ-26",
+    "RXQ-30",
+    "RXI-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "spine-shadow",
+    "refs": [
+     "RXQ-25",
+     "RXQ-26",
+     "RXQ-30",
+     "RXI-6"
+    ],
+    "cog": 2,
+    "focus": "Distinguish a midline opacity from tongue position and motion.",
+    "img": "img-rad-0006"
+   }
+  },
+  {
+   "concept": "scan-benefit",
+   "sec": "rad-cbct",
+   "refs": [
+    "RXS-7",
+    "TMD-7",
+    "TMD-8",
+    "RAD-2",
+    "TMX-9",
+    "TMX-10"
+   ],
+   "hy": "Weigh the added information against exposure.",
+   "siblings": 3,
+   "cog": 3,
+   "phase": "plan",
+   "standalone": {
+    "phase": "plan",
+    "concept": "scan-benefit",
+    "refs": [
+     "RXS-7",
+     "TMD-7",
+     "TMD-8"
+    ],
+    "cog": 3,
+    "focus": "Weigh an adolescent’s crepitation and a bland panoramic study against the need for bony detail."
+   }
+  },
+  {
+   "concept": "implant-phase",
+   "sec": "rad-cbct",
+   "refs": [
+    "IMP-4",
+    "RXS-7",
+    "IMP-10",
+    "RXS-16"
+   ],
+   "hy": "The indication changes with the stage of care.",
+   "siblings": 3,
+   "cog": 2,
+   "phase": "fu",
+   "standalone": {
+    "phase": "fu",
+    "concept": "implant-phase",
+    "refs": [
+     "IMP-4",
+     "RXS-7",
+     "RXS-16"
+    ],
+    "cog": 2,
+    "focus": "Apply ACP guidance at uncomplicated implant review."
+   }
+  },
+  {
+   "concept": "socket-outline",
+   "sec": "rad-landmarks",
+   "refs": [
+    "PDL-11",
+    "EN-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "socket-outline",
+    "refs": [
+     "PDL-11",
+     "EN-8"
+    ],
+    "cog": 1,
+    "focus": "Connect the lamina dura with the tissue forming the socket."
+   }
+  },
+  {
+   "concept": "foramen-mimic",
+   "sec": "rad-landmarks",
+   "refs": [
+    "RXD-1",
+    "RXD-2",
+    "RXD-15",
+    "RXD-16",
+    "CNV-9",
+    "EN-8",
+    "IMP-10"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "foramen-mimic",
+    "refs": [
+     "RXD-1",
+     "RXD-2",
+     "RXD-15",
+     "RXD-16",
+     "CNV-9"
+    ],
+    "cog": 2,
+    "focus": "Compare an incidental midline CBCT finding with a premolar-region mimic."
+   }
+  },
+  {
+   "concept": "early-caries",
+   "sec": "rad-reading",
+   "refs": [
+    "CDX-1",
+    "CDX-3",
+    "CDX-4",
+    "RST-9",
+    "RXI-2"
+   ],
+   "hy": "Detection and treatment thresholds differ.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "early-caries",
+    "refs": [
+     "CDX-1",
+     "CDX-3",
+     "CDX-4"
+    ],
+    "cog": 3,
+    "focus": "Apply Cochrane sensitivity to surfaces with known enamel disease, keeping uncertainty explicit."
+   }
+  },
+  {
+   "concept": "bone-severity",
+   "sec": "rad-reading",
+   "refs": [
+    "PS-3",
+    "PS-4",
+    "PS-5"
+   ],
+   "hy": "Use attachment data when available.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "bone-severity",
+    "refs": [
+     "PS-3",
+     "PS-4",
+     "PS-5"
+    ],
+    "cog": 2,
+    "focus": "Estimate initial severity with no attachment measurement and no complexity modifiers."
+   }
+  },
+  {
+   "concept": "apical-correlation",
+   "sec": "rad-reading",
+   "refs": [
+    "EN-8",
+    "EN-9",
+    "EN-10",
+    "EN-17",
+    "EN-21",
+    "EN-27",
+    "RXI-3"
+   ],
+   "hy": "Clinical and radiographic findings can diverge.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "apical-correlation",
+    "refs": [
+     "EN-8",
+     "EN-9",
+     "EN-10",
+     "EN-17",
+     "EN-21",
+     "EN-27"
+    ],
+    "cog": 3,
+    "focus": "Interpret percussion pain with a normal-width ligament space."
+   }
+  },
+  {
+   "concept": "apical-pattern",
+   "sec": "rad-lesions",
+   "refs": [
+    "RXD-3",
+    "RXD-4",
+    "RXD-10",
+    "EN-12",
+    "RXD-11",
+    "RXI-3"
+   ],
+   "hy": "Relate density to tooth status.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "apical-pattern",
+    "refs": [
+     "RXD-3",
+     "RXD-4",
+     "RXD-10",
+     "EN-12"
+    ],
+    "cog": 2,
+    "focus": "Contrast a persistent extraction-site lucency with changes at a vital tooth."
+   }
+  },
+  {
+   "concept": "jaw-pattern",
+   "sec": "rad-lesions",
+   "refs": [
+    "RXD-5",
+    "RXD-6",
+    "RXD-7",
+    "RXD-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "jaw-pattern",
+    "refs": [
+     "RXD-5",
+     "RXD-6",
+     "RXD-7",
+     "RXD-8"
+    ],
+    "cog": 3,
+    "focus": "Use expansion, locularity and tooth displacement to rank possibilities without assigning histology.",
+    "img": "img-opath-0004"
+   }
+  },
+  {
+   "concept": "opaque-mass",
+   "sec": "rad-lesions",
+   "refs": [
+    "RXD-11",
+    "RXD-12",
+    "RXD-13",
+    "RXD-14",
+    "EN-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "standalone": {
+    "phase": "dx",
+    "concept": "opaque-mass",
+    "refs": [
+     "RXD-11",
+     "RXD-12",
+     "RXD-13",
+     "RXD-14",
+     "EN-12"
+    ],
+    "cog": 2,
+    "focus": "Use root fusion or toothlike structures to distinguish opaque masses."
+   }
+  },
+  {
+   "concept": "sensor-turnover",
+   "sec": "rad-safety",
+   "refs": [
+    "RXS-11",
+    "RXS-12",
+    "RXS-13"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "standalone": {
+    "phase": "prev",
+    "concept": "sensor-turnover",
+    "refs": [
+     "RXS-11",
+     "RXS-12",
+     "RXS-13"
+    ],
+    "cog": 2,
+    "focus": "Choose CDC handling for a sensor compatible with high-level disinfection."
+   }
+  },
+  {
+   "concept": "switch-turnover",
+   "sec": "rad-safety",
+   "refs": [
+    "ES-1",
+    "ES-2",
+    "HH-1",
+    "RXS-14",
+    "RXS-15"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prev",
+   "standalone": {
+    "phase": "prev",
+    "concept": "switch-turnover",
+    "refs": [
+     "ES-1",
+     "ES-2",
+     "HH-1",
+     "RXS-14",
+     "RXS-15"
+    ],
+    "cog": 2,
+    "focus": "Apply CDC guidance to a switch contaminated under its barrier."
+   }
+  },
+  {
+   "concept": "pregnancy-role",
+   "sec": "rad-safety",
+   "refs": [
+    "PG-1",
+    "PG-5",
+    "RXS-6"
+   ],
+   "hy": "Separate patient advice from staff protection.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "prev",
+   "standalone": {
+    "phase": "prev",
+    "concept": "pregnancy-role",
+    "refs": [
+     "PG-1",
+     "PG-5",
+     "RXS-6"
+    ],
+    "cog": 2,
+    "focus": "Distinguish ADA patient shielding advice from facility precautions for a pregnant operator."
+   }
+  },
+  {
+   "concept": "proximal-site",
+   "sec": "rad-reading",
+   "refs": [
+    "CDX-3",
+    "RXI-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "root-displacement",
+   "sec": "rad-reading",
+   "refs": [
+    "EN-10",
+    "RXD-3",
+    "EN-17",
+    "RXI-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "additional-view",
+   "sec": "rad-cbct",
+   "refs": [
+    "EN-97",
+    "RXS-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "holder-processing",
+   "sec": "rad-safety",
+   "refs": [
+    "RXS-11",
+    "RXS-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prev"
+  },
+  {
+   "concept": "palatal-air",
+   "sec": "rad-pano",
+   "refs": [
+    "RXQ-25",
+    "RXQ-26",
+    "RXQ-22",
+    "RXI-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "diagnostic-utility",
+   "sec": "rad-pano",
+   "refs": [
+    "RXQ-25",
+    "RXQ-31",
+    "RXS-3",
+    "RXS-10",
+    "RXI-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "plan"
+  },
+  {
+   "concept": "localization",
+   "sec": "rad-intraoral",
+   "refs": [
+    "OSC-4",
+    "RXQ-11",
+    "RXS-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "nerve-course",
+   "sec": "rad-landmarks",
+   "refs": [
+    "CNV-9",
+    "IMP-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx"
+  },
+  {
+   "concept": "furcation-limits",
+   "sec": "rad-reading",
+   "refs": [
+    "RAD-1",
+    "RAD-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  },
+  {
+   "concept": "canal-warning",
+   "sec": "rad-cbct",
+   "refs": [
+    "TMX-9",
+    "TMX-10",
+    "RXS-17"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx"
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-rad-0001",
+   "units": [
+    "rad"
+   ],
+   "box": {
+    "patient": "Female, 16 years old",
+    "cc": "\"Food gets stuck on the upper right.\" (2 months)",
+    "hx": [
+     "High caries risk per AAPD assessment.",
+     "Last caries review with images six months ago."
+    ],
+    "findings": [
+     "Posterior contacts are closed.",
+     "No spontaneous pain."
+    ]
+   },
+   "stim": [
+    "img-rad-0002"
+   ],
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "proximal-site",
+     "refs": [
+      "CDX-3",
+      "RXI-2"
+     ],
+     "cog": 2,
+     "focus": "Locate the suspicious upper premolar surface relative to the neighboring premolar. No side or number inference.",
+     "img": "img-rad-0002"
+    },
+    {
+     "phase": "dx",
+     "concept": "early-caries",
+     "refs": [
+      "CDX-3",
+      "CDX-4",
+      "RST-9",
+      "RXI-2"
+     ],
+     "cog": 3,
+     "focus": "Identify the clinical information still needed before deciding to restore. Do not infer cavitation.",
+     "img": "img-rad-0002"
+    },
+    {
+     "phase": "dx",
+     "concept": "contact-overlap",
+     "refs": [
+      "RXQ-14",
+      "RXQ-16"
+     ],
+     "cog": 2,
+     "focus": "Predict the effect of a horizontal alignment error on a separate posterior view."
+    },
+    {
+     "phase": "fu",
+     "concept": "recall-timing",
+     "refs": [
+      "CAR-12"
+     ],
+     "cog": 2,
+     "focus": "Use stable high risk to separate the next AAPD recall from radiograph timing."
+    }
+   ]
+  },
+  {
+   "id": "c-rad-0002",
+   "units": [
+    "rad"
+   ],
+   "box": {
+    "patient": "Male, 33 years old",
+    "cc": "\"My front teeth have moved.\" (8 months)",
+    "hx": [
+     "Remote injury to lower incisors."
+    ],
+    "findings": [
+     "Neither lower central incisor responds to repeated cold or electric testing.",
+     "Adjacent teeth respond normally.",
+     "No tenderness to percussion or palpation."
+    ]
+   },
+   "stim": [
+    "img-rad-0003"
+   ],
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "root-displacement",
+     "refs": [
+      "EN-10",
+      "RXD-3",
+      "EN-17",
+      "RXI-3"
+     ],
+     "cog": 2,
+     "focus": "Describe the position of the roots relative to the lucency. Its lower extent is outside the image.",
+     "img": "img-rad-0003"
+    },
+    {
+     "phase": "dx",
+     "concept": "apical-correlation",
+     "refs": [
+      "EN-8",
+      "EN-10",
+      "EN-17",
+      "EN-27",
+      "RXI-3"
+     ],
+     "cog": 3,
+     "focus": "Integrate sensibility, lack of symptoms and apical appearance. Avoid a definitive tissue diagnosis.",
+     "img": "img-rad-0003"
+    },
+    {
+     "phase": "dx",
+     "concept": "apical-pattern",
+     "refs": [
+      "RXD-3",
+      "RXD-10",
+      "RXD-11",
+      "EN-12",
+      "RXI-3"
+     ],
+     "cog": 3,
+     "focus": "Compare expected vitality and mineralization in the differential.",
+     "img": "img-rad-0003"
+    },
+    {
+     "phase": "plan",
+     "concept": "additional-view",
+     "refs": [
+      "EN-97",
+      "RXS-7"
+     ],
+     "cog": 3,
+     "focus": "Given persistent diagnostic doubt after adequate two-dimensional views, weigh added imaging."
+    },
+    {
+     "phase": "prev",
+     "concept": "holder-processing",
+     "refs": [
+      "RXS-11",
+      "RXS-12"
+     ],
+     "cog": 1,
+     "focus": "Select reprocessing for the reusable heat-tolerant positioning device."
+    }
+   ]
+  },
+  {
+   "id": "c-rad-0003",
+   "units": [
+    "rad"
+   ],
+   "box": {
+    "patient": "Female, 59 years old",
+    "cc": "\"I need my missing teeth replaced.\" (1 year)",
+    "hx": [
+     "Several implants and fixed restorations."
+    ],
+    "findings": [
+     "Upper posterior edentulous space.",
+     "The referring clinician also suspects an extra unerupted tooth near the upper incisors."
+    ]
+   },
+   "stim": [
+    "img-rad-0004"
+   ],
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "palatal-air",
+     "refs": [
+      "RXQ-25",
+      "RXQ-26",
+      "RXQ-22",
+      "RXI-4"
+     ],
+     "cog": 2,
+     "focus": "Identify the cause of the dark band over the upper roots.",
+     "img": "img-rad-0004"
+    },
+    {
+     "phase": "plan",
+     "concept": "diagnostic-utility",
+     "refs": [
+      "RXQ-25",
+      "RXQ-31",
+      "RXS-3",
+      "RXS-10",
+      "RXI-4"
+     ],
+     "cog": 3,
+     "focus": "Weigh obscuration of the actual region of interest before considering another exposure.",
+     "img": "img-rad-0004"
+    },
+    {
+     "phase": "dx",
+     "concept": "localization",
+     "refs": [
+      "OSC-4",
+      "RXQ-11",
+      "RXS-7"
+     ],
+     "cog": 2,
+     "focus": "Plan parallax localization if a supplemental view confirms an extra tooth."
+    },
+    {
+     "phase": "prev",
+     "concept": "limit-beam",
+     "refs": [
+      "RXS-5",
+      "RXS-10",
+      "RXS-3"
+     ],
+     "cog": 2,
+     "focus": "Distinguish limiting the beam from positioning the patient for an indicated intraoral view."
+    }
+   ]
+  },
+  {
+   "id": "c-rad-0004",
+   "units": [
+    "rad"
+   ],
+   "box": {
+    "patient": "Male, 57 years old",
+    "cc": "\"I want an implant.\" (Lower premolar lost 2 years ago)",
+    "hx": [
+     "No prior implant surgery."
+    ],
+    "findings": [
+     "Healed mandibular premolar site.",
+     "Initial panoramic study leaves the course of the adjacent nerve uncertain."
+    ]
+   },
+   "stim": [],
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "nerve-course",
+     "refs": [
+      "CNV-9",
+      "IMP-10"
+     ],
+     "cog": 2,
+     "focus": "Trace the branch supplying the chin and lower lip."
+    },
+    {
+     "phase": "dx",
+     "concept": "foramen-mimic",
+     "refs": [
+      "RXD-1",
+      "RXD-2",
+      "EN-8",
+      "IMP-10"
+     ],
+     "cog": 3,
+     "focus": "Consider a round lucency near an adjacent normally responsive premolar with intact socket outline."
+    },
+    {
+     "phase": "plan",
+     "concept": "implant-phase",
+     "refs": [
+      "IMP-4",
+      "IMP-10",
+      "RXS-7",
+      "RXS-16"
+     ],
+     "cog": 3,
+     "focus": "Use ACP guidance when preoperative boundaries remain unclear."
+    },
+    {
+     "phase": "fu",
+     "concept": "implant-phase",
+     "refs": [
+      "IMP-4",
+      "RXS-7",
+      "RXS-16"
+     ],
+     "cog": 2,
+     "focus": "Introduce new postoperative numbness and an inconclusive periapical view. Apply ACP guidance."
+    }
+   ]
+  },
+  {
+   "id": "c-rad-0005",
+   "units": [
+    "rad"
+   ],
+   "box": {
+    "patient": "Female, 31 years old",
+    "cc": "\"It hurts to bite.\" (3 days)",
+    "hx": [
+     "Pregnant, 10 weeks."
+    ],
+    "findings": [
+     "Tooth 30 tender to percussion.",
+     "Old bitewing excludes the apices.",
+     "The office uses phosphor plates."
+    ]
+   },
+   "stim": [],
+   "items": [
+    {
+     "phase": "clear",
+     "concept": "pregnancy-role",
+     "refs": [
+      "PG-1",
+      "PG-5",
+      "RXS-6"
+     ],
+     "cog": 2,
+     "focus": "Counsel the patient about timing and shielding under ADA guidance."
+    },
+    {
+     "phase": "dx",
+     "concept": "justify-view",
+     "refs": [
+      "EN-97",
+      "RXS-1",
+      "RXS-5",
+      "RXS-7"
+     ],
+     "cog": 3,
+     "focus": "Select an initial study for suspected apical disease given the previous coverage."
+    },
+    {
+     "phase": "dx",
+     "concept": "beam-axis",
+     "refs": [
+      "RXQ-11",
+      "RXQ-12",
+      "RXQ-18"
+     ],
+     "cog": 2,
+     "focus": "Predict elongation from inadequate vertical angulation in a bisecting projection."
+    },
+    {
+     "phase": "dx",
+     "concept": "plate-artifact",
+     "refs": [
+      "RXQ-3",
+      "RXQ-5",
+      "RXQ-8"
+     ],
+     "cog": 2,
+     "focus": "Predict the effect of leaving an exposed plate uncovered by a window."
+    }
+   ]
+  },
+  {
+   "id": "c-rad-0006",
+   "units": [
+    "rad"
+   ],
+   "box": {
+    "patient": "Male, 62 years old",
+    "cc": "\"Food catches by my back tooth.\" (3 months)",
+    "hx": [
+     "Previous periodontal treatment."
+    ],
+    "findings": [
+     "Deep distal pocket and clinical furcation involvement at tooth 19.",
+     "Interdental attachment measurements are available.",
+     "The referral includes a recent diagnostic bitewing."
+    ]
+   },
+   "stim": [],
+   "items": [
+    {
+     "phase": "plan",
+     "concept": "justify-view",
+     "refs": [
+      "RXS-1",
+      "RXS-2",
+      "RXS-5",
+      "RAD-1"
+     ],
+     "cog": 3,
+     "focus": "Assess the existing view against the periodontal examination before prescribing more imaging."
+    },
+    {
+     "phase": "dx",
+     "concept": "bone-severity",
+     "refs": [
+      "PS-3",
+      "PS-4",
+      "PS-5"
+     ],
+     "cog": 2,
+     "focus": "Choose the initial severity measure when both attachment and bone data exist."
+    },
+    {
+     "phase": "dx",
+     "concept": "furcation-limits",
+     "refs": [
+      "RAD-1",
+      "RAD-2"
+     ],
+     "cog": 3,
+     "focus": "Reconcile probing with a smaller apparent defect on the existing image."
+    },
+    {
+     "phase": "plan",
+     "concept": "scan-benefit",
+     "refs": [
+      "RAD-2",
+      "RXS-7"
+     ],
+     "cog": 3,
+     "focus": "Consider the value of resolving uncertain anatomy before surgery against risk and cost."
+    },
+    {
+     "phase": "prev",
+     "concept": "switch-turnover",
+     "refs": [
+      "ES-1",
+      "ES-2",
+      "RXS-14",
+      "RXS-15"
+     ],
+     "cog": 2,
+     "focus": "Select CDC disinfection for a visibly bloody uncovered control after cleaning."
+    }
+   ]
+  },
+  {
+   "id": "c-rad-0007",
+   "units": [
+    "rad"
+   ],
+   "box": {
+    "patient": "Male, 24 years old",
+    "cc": "\"My wisdom tooth aches.\" (1 week)",
+    "hx": [
+     "Referred for third molar assessment."
+    ],
+    "findings": [
+     "Impacted mandibular third molar.",
+     "Panoramic report describes root darkening and loss of the white canal border.",
+     "A second faint image of a single earring appears higher on the opposite side."
+    ]
+   },
+   "stim": [],
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "ghost-geometry",
+     "refs": [
+      "RXQ-27",
+      "RXQ-28",
+      "RXQ-29"
+     ],
+     "cog": 2,
+     "focus": "Explain the duplicate projection based on the reported positions."
+    },
+    {
+     "phase": "dx",
+     "concept": "canal-warning",
+     "refs": [
+      "TMX-9",
+      "TMX-10",
+      "RXS-17"
+     ],
+     "cog": 3,
+     "focus": "Interpret the two proximity signs without predicting definite injury."
+    },
+    {
+     "phase": "plan",
+     "concept": "scan-benefit",
+     "refs": [
+      "TMX-9",
+      "TMX-10",
+      "RXS-7"
+     ],
+     "cog": 3,
+     "focus": "Use AAOMS evidence when three-dimensional localization would alter the approach. Avoid a prevention guarantee."
+    },
+    {
+     "phase": "prev",
+     "concept": "dose-quantity",
+     "refs": [
+      "RXP-11",
+      "RXP-12",
+      "RXS-4"
+     ],
+     "cog": 2,
+     "focus": "Identify the quantity in a report combining doses across tissues using sensitivity weights."
+    }
+   ]
+  }
+ ]
+}

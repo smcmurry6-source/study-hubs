@@ -1,0 +1,80 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "'Based on Khandelwal 2017' asks the student to reason from a named review, which no board item does and which is not needed: 6 mm exceeds every cutoff in the cited record.",
+    "suggestion": "'How should this opening be managed?'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation and why lines lean on the same named review.",
+    "suggestion": "Say 'commonly cited cutoffs of about 3 to 5 mm'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The stem says 'Under ADA guidance', but the ADA records cited cover only cytology, staining and light adjuncts; the advice to excise after repeated nondiagnostic incisional biopsies comes from the AHNS 2026 review (BX-5).",
+    "suggestion": "Drop 'Under ADA guidance' and ask 'Given two nondiagnostic incisional biopsies, which step is most appropriate?'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Two incisional biopsies of a 6 mm papule without removing it is clinically odd.",
+    "suggestion": "Make the lesion somewhat larger (e.g. 9 mm) or use one nondiagnostic biopsy that disagrees with the clinical impression."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A repeats what already failed and B and D are non-diagnostic adjuncts, so C is easy.",
+    "suggestion": "Add a believable alternative such as observation with re-examination in 2 weeks."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The stem says 'According to Avila-Ortiz', but that meta-analysis (PPS-12) reports millimeter differences with ridge preservation. 'Up to about half, more on the facial side' comes from the other record (EXO-12, a narrative review), so the attribution is false.",
+    "suggestion": "Delete the attribution: 'If it were left ungrafted, which change in ridge width could follow?'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Planning posterior implants with CBCT 'unavailable' may suggest that proceeding on a panoramic alone is acceptable; cross-sectional imaging is the usual standard. The margin is also not said to be measured from the implant's distal surface.",
+    "suggestion": "'Before CBCT is obtained, what preliminary margin ... from the implant's distal surface ...?'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "No verbatim quote under IE-2 or IE-3 covers residual defects at a patch, hemodialysis grafts or bicuspid aortic valve; only the record claims do.",
+    "suggestion": "Add the AHA 2021 quotes for these three points."
+   }
+  ]
+ }
+]

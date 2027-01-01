@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "The stem calls the panoramic view 'negative', but the box says only that it 'shows no clear displacement'. A film without displacement can still show a fracture line, so the two statements do not match.", "suggestion": "Change the finding to 'Panoramic radiograph shows no definite fracture line'."},
+      {"check": "giveaway", "severity": "medium", "detail": "The stem cites 'limitations cited by Pickrell 2017' (not exam style, and students cannot know the paper) and asks for a 'radiographic step'. This tells students the panoramic is inadequate and removes A, which is not a radiographic step. B and C are weak, so D can be picked with little content knowledge.", "suggestion": "Use 'CT is not available. Which imaging step is most appropriate next?' Replace A with a plausible imaging choice such as 'Obtain periapical radiographs of the left molars'."},
+      {"check": "citation", "severity": "low", "detail": "No printed verbatim quote supports the keyed point (one-plane display, add a view at right angles). Only the claim summary states it.", "suggestion": "Attach the source sentence to MFX-9."},
+      {"check": "rationale", "severity": "low", "detail": "With malocclusion, trismus and retromolar bruising, the explanation should say that referral for CT and surgical evaluation follows if suspicion persists.", "suggestion": "Add one sentence, and name the usual second view (PA mandible)."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "medium", "detail": "The stem asks which 'cardiac history' warrants prophylaxis, but B (hemodialysis arteriovenous graft) is not a cardiac history, so it can be discarded from the wording alone.", "suggestion": "Change to 'which history warrants', or replace B with a cardiac-type history such as 'Coronary artery stent placed 3 months ago'."},
+      {"check": "style", "severity": "low", "detail": "C, 'Bicuspid aortic valve with native disease on routine cardiology care', is awkward and redundant.", "suggestion": "'Bicuspid aortic valve with mild regurgitation'."},
+      {"check": "citation", "severity": "low", "detail": "The printed quotes do not include the keyed criterion (residual defect at or next to a prosthetic patch or device) or the graft and bicuspid valve exclusions. Only the claim summaries state them.", "suggestion": "Add those verbatim sentences to IE-2 and IE-3."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "B (excise the entire lesion) is unsafe for the lesion described: a firm, red and white plaque present 5 months in a former smoker is suspicious for carcinoma. The item's own fact BX-5 says excisional biopsy should be avoided when malignancy is a concern, to keep the borders for definitive resection. Lesion size is not given either. The best step for a general dentist (referral for repeat, deeper or multiple incisional biopsies of the red and firm areas) is not offered.", "suggestion": "Either key 'Refer for repeat incisional biopsies from the red and firm areas', or make the lesion small (size stated), soft, not indurated and low in suspicion before keying excision."},
+      {"check": "rationale", "severity": "medium", "detail": "The stem presents the step as following from the ADA 2026 living guideline, but the cited ADA records cover only adjuncts (cytology, vital staining, light-based). The excision advice comes from the AHNS review.", "suggestion": "Remove 'the ADA 2026 living guideline' from the stem."},
+      {"check": "giveaway", "severity": "low", "detail": "D (reassurance) and C (stain plus 6-month wait) are weak, and the stem's 'two discordant' biopsies signals that more tissue is needed. B is the only option that gets it.", "suggestion": "Offer at least one other tissue-sampling option, such as 'Repeat punch biopsy of the white area only'."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "current", "severity": "medium", "detail": "The why line for D says tracheotomy may be required if the airway cannot otherwise be secured. Under ATLS the emergency surgical airway is cricothyroidotomy, and tracheostomy is not the primary survey fallback. The rationale also never names the preferred route (orotracheal intubation with cervical spine restriction).", "suggestion": "'Use orotracheal intubation with in-line stabilization; if that fails, a surgical airway (cricothyroidotomy).'"},
+      {"check": "style", "severity": "low", "detail": "A, 'Watching breathing rate and full sentences', reads oddly.", "suggestion": "'Monitoring respiratory rate and ability to speak in sentences'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "The stem's 'elective extraction' rules out D (IV-E) without any knowledge of the patient's conditions.", "suggestion": "Say 'before the planned extraction', and write the option as 'ASA IV E'."},
+      {"check": "citation", "severity": "low", "detail": "The ASA-3 quote stops before ESRD on regularly scheduled dialysis and stroke more than 3 months ago, the two criteria the explanation relies on.", "suggestion": "Extend the quote."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "The keyed option A, 'Chlorhexidine rinse yields lower NNT than routine care', has no meaning: routine care has no NNT, since NNT describes a treatment against a control. The intended point (the NNT is lower in high-risk third molar surgery than after routine extraction) is not what A says, so no option is accurate as written.", "suggestion": "A: 'The number needed to treat with chlorhexidine is lower for this surgery than for routine extraction'."},
+      {"check": "style", "severity": "medium", "detail": "The stem tests two named reviews ('Cochrane 2022 and Ghosh 2022') and unrelated true/false statements. The patient's question (gel instead of rinse) is answered only by a distractor.", "suggestion": "Drop the author names and ask 'Which counseling statement is most accurate?' with all options about prevention for this surgery."},
+      {"check": "giveaway", "severity": "low", "detail": "B uses the absolute 'no fatal allergy risk', and D is an obviously false epidemiology statement.", "suggestion": "Replace with plausible claims, for example about preoperative antibiotics for a healthy patient."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A is the only gentle option ('loosely', 'nearby'). The others sound plainly damaging ('into the lesion center', 'tightly', 'toothed'), and A and C are mirror opposites, so it can be answered without biopsy knowledge.", "suggestion": "Use plausible wrong steps such as 'Using a laser for a bloodless field' or 'Holding the nodule with fine tissue forceps', and drop the loose/tight pairing."},
+      {"check": "ambiguity", "severity": "low", "detail": "'Nearby' in A and 'on the surface' in C do not say where the suture goes.", "suggestion": "'Placing a deep, loosely tied traction suture beside the specimen'."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "D is the only option that is not a finding about the tooth or its effect on reduction. It is a nerve sign of the fracture itself, so it stands out as the exception.", "suggestion": "Make the exception a tooth finding that does not require removal, such as 'No response to pulp sensibility testing on the day of injury' (check against a source)."},
+      {"check": "ambiguity", "severity": "low", "detail": "'On the same side' has no referent.", "suggestion": "'Ipsilateral to the fracture' if D is kept."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "A is the only option that treats today; B, C and D all delay care, so urgency alone points to A.", "suggestion": "Make one distractor another treat-now plan, such as 'Proceed now without further BP checks'."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem's 'pediatric site frequency in Pickrell 2017' points straight to the condyle, and B is where the two option pairs meet (bilateral in A and B, condylar in B and D). A named review in the stem is also not exam style.", "suggestion": "Ask 'Which additional fracture pattern is most likely?' with no source or frequency cue, and replace D or C so 'bilateral' plus 'condyle' is not the obvious overlap."},
+      {"check": "giveaway", "severity": "low", "detail": "The stem states 'symphyseal injury', interpreting the box for the student.", "suggestion": "Leave the step between teeth 24 and 25 to be interpreted."}
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0014",
+  "file": "img-rad-0014.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Panoramic view with a full row of erupted small teeth and many tooth crowns lying unerupted at different angles in both jaws, crowded most in the front of the lower jaw.",
+  "shows": "Retained primary teeth with multiple unerupted permanent and supernumerary teeth. Cleidocranial dysplasia diagnosed clinically and on films: absent clavicles on the chest radiograph and delayed closure of the fontanelles.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3292823/",
+  "figure": "Fig. 2: orthopantomogram showing impacted supernumeraries",
+  "title": "Cleidocranial dysplasia presenting with retained deciduous teeth in a 15-year-old girl: a case report",
+  "author": "Nagarathna C, Shakuntala BS, Mathew S, et al.",
+  "date": "2012",
+  "license": {
+    "name": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "changes": "Cropped at the edges; resized; converted to WebP.",
+  "credit": "Nagarathna C et al., CC BY 2.0",
+  "sha256": "6a1063d3bd860b091a4ebf422d9e3f30f862be9d342b002d4fab40ccb9f95fc4",
+  "width": 1000,
+  "height": 733
+}

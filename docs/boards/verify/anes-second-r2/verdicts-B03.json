@@ -1,0 +1,31 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "D offers pulse oximetry 'as backup', but an oximeter cannot back up oxygen delivery, so D is easy to discard.", "suggestion": "Reword D to 'Sedate today with continuous pulse oximetry, adding oxygen only if saturation falls'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "Key C, 'Reconsider fasting times', is not an action for a patient who has already fasted and is about to be sedated: it does not say whether to proceed, delay or reassess. It is also the only hedged option among firm proceed or wait choices, which marks it out. The box gives no GI symptom status, which current GLP-1 perioperative guidance uses to decide.", "suggestion": "Make C an action, e.g. 'Do not rely on those minimums; reassess aspiration risk before sedating, since her drug slows emptying', and add GI symptom status (and dose phase) to the box, with A to D phrased in parallel."},
+      {"check": "style", "severity": "low", "detail": "The explanation phrase 'without any set longer fast being named' reads like an authoring note.", "suggestion": "Say 'no specific longer fast has been set'."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "D, 'Slower onset than a conventional block', is also defensible for Akinosi: a randomized trial (Goldberg et al., J Endod 2008) found slower pulpal onset with both Gow-Gates and Vazirani-Akinosi than with the conventional inferior alveolar block. Why D and the explanation say the drawback belongs to Gow-Gates, not Akinosi.", "suggestion": "Replace D with a clearly false feature, such as 'Higher positive aspiration rate than a conventional block', and remove the onset claim from the explanation and why D."},
+      {"check": "ambiguity", "severity": "medium", "detail": "A 16 mm opening one week after an extraction could be a deep space infection, where injecting through the area is unsafe. The box rules out only fever and dysphagia, and the explanation blames a 'recent mandibular injection' that the box never mentions.", "suggestion": "Add to Findings 'no swelling, erythema or purulence', state that the extraction was done under an inferior alveolar block, and have the explanation say infection was excluded."},
+      {"check": "distractor", "severity": "low", "detail": "B and C ('Required contact...') are not disadvantages and fall to the single fact that Akinosi does not touch bone, which also gives A away.", "suggestion": "Use drawbacks of other blocks that sound plausible, such as 'Misses the lingual nerve'."}
+    ]
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "FSP-5",
+    "verdict": "fix",
+    "problem": "Claim overstates complications as inevitable ('producing descending necrotizing mediastinitis, empyema, and necrotizing fasciitis') whereas cite[0] states complications 'include mediastinitis, necrotizing fasciitis, and empyema'; also 'descending necrotizing' and 'skull base' do not appear in the attached quotes (both appear elsewhere in the cached sources, with 'extends from the skull base' immediately preceding cite[2]).",
+    "fix": "Soften 'producing descending necrotizing mediastinitis, empyema, and necrotizing fasciitis' to 'risking complications including mediastinitis, necrotizing fasciitis, and empyema' (or attach the descending necrotizing mediastinitis sentence from anat-deep-neck-2023), and expand cite[2] to include the immediately preceding sentence containing 'extends from the skull base to the mediastinum'."
+  },
+  {
+    "id": "FSP-6",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "SAL-1",
+    "verdict": "fix",
+    "problem": "Status is set to 'partial', but every statement inside claim is supported by the attached quotes; conditions marks it partial only because classic retromandibular vein/external carotid artery layering (which is not asserted in claim) is absent from the cached sources. Per src/boards/facts/README.md, 'partial' applies when only part of the claim is verified.",
+    "fix": "Change status from 'partial' to 'verified', and reword conditions as a standard do-not-key caveat (e.g., 'Layered traversal of the retromandibular vein and external carotid artery bifurcation deep to CN VII inside the parotid parenchyma is not stated in the assigned cached sources; do not key it from this record.')."
+  },
+  {
+    "id": "SAL-3",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "EMB-9",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "EMB-10",
+    "verdict": "fix",
+    "problem": "Two wording distortions against attached quotes: (1) 'maternal smoking (OR ~1.3, amplified seven-fold in fetuses lacking GSTT1/GSTM1)' implies multiplying OR 1.3 by 7 (~9.1), whereas cite[3] states smoking mothers with GSTT1/GSTM1-null fetuses had 'a seven-fold increased risk of orofacial clefts' overall; (2) 'high-dose periconceptional folic acid lowers cleft risk' adds unquoted 'periconceptional' (absent from anat-cleft-genetics-2023) and broadens cite[5]'s stated protective effect on 'CLP' to all 'cleft risk'.",
+    "fix": "Change the smoking clause to 'maternal smoking (OR ~1.3 for CLP, rising to a ~7-fold increased risk of orofacial clefts in fetuses lacking active GSTT1/GSTM1)' and change the folic acid clause to 'high-dose folic acid supplementation lowers CLP risk' (dropping 'periconceptional' unless sourced)."
+  },
+  {
+    "id": "EMB-11",
+    "verdict": "fix",
+    "problem": "Claim and conditions introduce unquoted extras and drop source qualifiers: (1) for Treacher Collins syndrome, cite[0] says 'In severe cases... cleft malformations may be present' and 'hearing disorders', whereas claim lists 'cleft palate' unconditionally and adds unquoted 'conductive' hearing loss; (2) claim labels hemifacial microsomia a 'neurocristopathy' (term absent from source) while omitting cite[3]'s adjacent discussion of disturbed blood flow/localized ischemia and multifactorial etiology; (3) conditions adds 'Stickler syndrome', which does not appear in either cited source.",
+    "fix": "Qualify Treacher Collins in claim to note 'hearing impairment' (without unquoted 'conductive') and 'cleft malformations in severe cases'; replace 'neurocristopathies' with 'first- and second-pharyngeal-arch anomalies' (noting hemifacial microsomia's heterogeneous/vascular-ischemic and neural-crest-derivative etiology in conditions); and remove the unsourced 'Stickler syndrome' reference from conditions."
+  },
+  {
+    "id": "EMB-12",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "EMB-13",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "EDP-8",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "EDP-9",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "EDP-10",
+    "verdict": "fix",
+    "problem": "Claim conflates animal and hydrostatic-pressure quantitative thresholds directly onto human thermal cooling/heating A-delta responses: in anat-thermal-dentin-2025 (cite[2]), the ~460 um/s outward and -850 um/s inward single-tubule threshold velocities come from ref [140] (Andrew & Matthews 2000, an intradental nerve study in cats), and the human mean pain thresholds (3.29 +/- 2.36 outward vs 5.75 +/- 3.62 nL/(s*mm^2) inward, ref [144] Charoenlarp et al. 2007) were measured under negative/positive hydrostatic pressure with wide SDs—none of which is disclosed in claim or conditions.",
+    "fix": "Remove or clearly attribute the numerical thresholds: keep the qualitative hydrodynamic directional rule in claim (outward flow excites A-delta fibers more strongly and at lower threshold than inward flow), and move the quantitative benchmarks to conditions noting that ~460 vs -850 um/s are single-tubule animal (cat) estimates and 3.29 +/- 2.36 vs 5.75 +/- 3.62 nL/(s*mm^2) are human hydrostatic-pressure pain means (do not key exact numerical cutoffs)."
+  },
+  {
+    "id": "PDL-3",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "PDL-4",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "ERP-6",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "ERP-7",
+    "verdict": "fix",
+    "problem": "Claim writes 'primary retention (arrest before gingival emergence from space loss or follicle resorption failure)', which misstates/flips cite[2] ('failure in the dental follicle's ability to initiate resorption of the overlying bone'—it is overlying bone resorption that fails, not resorption of the follicle). Claim also generalizes molar-specific primary/secondary retention quotes without noting molars and presents ~1 in 2,000 natal-tooth incidence from a single cited study (Cohen [23]) without flagging it in conditions' single-study caveat.",
+    "fix": "Replace 'follicle resorption failure' with 'failure of the dental follicle to initiate overlying bone resorption', specify primary/secondary retention as described for molars (especially permanent molars for secondary retention), and add the ~1 in 2,000 natal-tooth figure (Cohen [23]) to conditions' list of individual-study figures not to key as universal rates."
+  },
+  {
+    "id": "MRP-4",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "MRP-6",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "MRP-7",
+    "verdict": "pass",
+    "problem": "",
+    "fix": ""
+  },
+  {
+    "id": "MRP-8",
+    "verdict": "fix",
+    "problem": "Claim ('C-shaped root and canal morphology ..., which ... shows the highest non-Vertucci variation (>20%) in Chinese cohorts') and conditions ('C-shaped canal prevalence varies strongly by population (e.g., >20% non-Vertucci configurations in Chinese cohorts)') conflate C-shaped canal prevalence specifically with all root canal configurations outside Vertucci's classification, which is what cite[3]'s >20% figure actually measures.",
+    "fix": "Separate the two clauses in claim and conditions so C-shaped canals are stated as most common in mandibular second molars (and rare in other teeth), while >20% in Chinese cohorts is accurately attributed to all non-Vertucci root canal configurations overall rather than C-shaped canals alone."
+  },
+  {
+    "id": "MRP-10",
+    "verdict": "fix",
+    "problem": "Two defects around the furcation measurements from anat-primary-pulp-2022: (1) conditions misstates the analyzed sample as '151 extracted primary molars'—151 teeth were collected, 47 were excluded for caries/trauma/wear, and only 104 were analyzed (including 29 mandibular first primary molars, P1MI); (2) claim presents this small in vitro CBCT study's mean (0.81 +/- 0.17 mm) and P1MI shortest-furcation ranking as a general anatomical fact while omitting conflicting studies cited immediately after cite[3] in Section 4.3 (Dabawala et al. 2D bitewing P1MI 1.59 +/- 0.31 mm; Selvakumer et al. P1MI 1.98 +/- 1.88 mm > P2MI 1.88 +/- 0.60 mm, reversing the order).",
+    "fix": "Keep the general statement in claim that primary molar furcation floors are thin and carry perforation risk (without stating 0.81 +/- 0.17 mm as a universal mean), and update conditions to report the correct analyzed sample (104 of 151 collected primary molars; n=29 P1MI), note the conflicting thicknesses and tooth rankings across studies cited in Section 4.3, and warn not to key a single study's millimeter mean."
+  }
+]

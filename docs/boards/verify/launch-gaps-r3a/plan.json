@@ -1,0 +1,23 @@
+{
+  "kind": "unit",
+  "unit": "endo",
+  "itemsFile": "docs/boards/verify/qb-05-items.cjs",
+  "highRisk": [
+    "b-gpath-0245"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 2,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 13,
+  "prepared": "2027-01-01"
+}

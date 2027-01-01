@@ -1,0 +1,23 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Numbers check out (sensitivity 36/40 = 90%, specificity 128/160 = 80%, FNR 4/40 = 10%). But the why line for B is vague ('divides by a denominator other than the 40'): 53% is 36/68, the PPV, which is R03's key.","suggestion":"Name it: 'B: 53% is 36/68, the positive predictive value (true positives over all positives), not the sensitivity.'"},
+ {"check":"ambiguity","severity":"low","detail":"In the case set, R02's explanation works out specificity (128/160 = 80%), which R03 and R05 then use; this helps later items slightly.","suggestion":"Optional: drop the specificity arithmetic from R02's explanation and say only that 80% is the specificity."}
+]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Key is correct (PPV falls with prevalence; sensitivity and specificity unchanged). The stem says 'white lesions' while the box describes 'oral lesions' in the validation study; 'same kinds' is what guards against the spectrum effect, so the wording should match.","suggestion":"Say 'the same kinds of oral lesions as in the study'."}
+]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Arithmetic verified: risks 0.20 and 0.15, ARR 0.05, NNT 20; 1/0.25 = 4, 1/0.20 = 5, 40 - 30 = 10. The explanation does not note that the RR's 95% CI includes 1 (R07), so this NNT is a point estimate whose interval includes no benefit or harm.","suggestion":"Add one clause: 'a point estimate only; the trial's interval includes no effect.'"}
+]},
+{"id":"R07","verdict":"pass","issues":[]},
+{"id":"R08","verdict":"pass","issues":[]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'The dentist restates her question ... her fluoride toothpaste' leaves 'her' unclear: the question and the toothpaste are the patient's, not the dentist's.","suggestion":"'The dentist restates the patient's question: in adults with dry mouth and recent caries, does adding the new rinse, compared with fluoride toothpaste alone, ...' and make option A 'Fluoride toothpaste alone'."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"Cognitive level 3 is generous for applying a definition with one-component distractors; difficulty 1 fits.","suggestion":"Consider cognitive level 2."}
+]}
+]

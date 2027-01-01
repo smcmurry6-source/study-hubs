@@ -1,0 +1,119 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "CAR-12 states that both age tables agree, but the excerpts show only Table 3. The patient is 9, so the older-child row is the most useful evidence for C.",
+        "suggestion": "Include the moderate-risk recall and radiograph entries from the AAPD pathway for children aged 6 and older."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem scopes the decision to historical periodontal guidance. Under that narrow reading A is defensible for the periodontal assessment. B addresses an independent caries question, and its affirmative indication is supported here by CDX-3 rather than the cited 2012 periodontal passage.",
+        "suggestion": "Ask which plan best addresses both periodontal and caries needs at recall. If retaining the historical framing, cite the 2012 caries selection guidance alongside RAD-1."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "A and D both identify Compton scattering. RXP-7 supports partial energy transfer and a lower-energy photon but does not explicitly establish why a photon that loses energy cannot continue straight ahead. The angle is the entire distinction between A and D.",
+        "suggestion": "Add a reference or diagram linking nonzero Compton energy loss to nonzero deflection in the usual free-electron model. Drop RXP-5, which addresses penetration."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B is the only tentative inference ('may be'). A and C assert definite anatomy or pathology, and D imposes a prerequisite with 'unless'. This makes the key conspicuous even to students unfamiliar with the signs.",
+        "suggestion": "Use parallel risk interpretations. For example, contrast increased injury risk with unchanged risk, a likely interradicular course, and likely existing compression, using comparable qualifiers throughout."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The shared report also describes an earring projection, so 'the two panoramic findings' leaves the intended pair implicit.",
+        "suggestion": "Specify 'the two findings at the third molar'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D restates the planning goal in the stem, while A claims a 'proven reduction' and B proposes solving the localization question with the views already described as inconclusive.",
+        "suggestion": "Keep the management-changing indication in the stem and make the options parallel imaging plans, with each giving a plausible reason."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The culture comparison is unnecessary to select C. Claiming a population risk model can identify exactly which cells will become malignant makes the unsupported statement conspicuous through ordinary reasoning about prediction.",
+        "suggestion": "Use a more plausible misconception about the linear no-threshold model, such as a threshold below which it predicts no excess risk. Revise B to avoid having two directly opposite options, and update the rationale and cue."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The reason B is least appropriate is defaulting to an adult setting without assessing size. Its why line says 'by default', but B itself does not. An appropriate time for a large adolescent could coincide with an adult setting.",
+        "suggestion": "Write B as 'Use the adult exposure time by default with a narrower field.'"
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A is correct for observed characteristic peaks, but 70 kV barely exceeds the tungsten K-shell threshold. Prominent K peaks should not be assumed for a typical filtered dental beam at this voltage.",
+        "suggestion": "Frame the peaks as an observed feature of a supplied spectrum, or omit the voltage and describe C as the endpoint mechanism without specifying 70 keV."
+      }
+    ]
+  }
+]

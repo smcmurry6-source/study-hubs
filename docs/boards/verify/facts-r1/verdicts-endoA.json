@@ -1,0 +1,563 @@
+[
+ {
+  "id": "EN-8",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "Cited AAE 2013 newsletter was not readable (check: unread), so the quote is unconfirmed.",
+   "Conditions cite 'BDJ Table 1', a source that is not in this record's cites; the cite is the AAE newsletter. The note and the cite disagree."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Intended content: normal apical tissues are not tender to percussion or palpation, with an intact lamina dura and a uniform PDL space. Name the real source (the AAE page or the BDJ table) and add a quote that was checked.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-17",
+  "quotes": "ok",
+  "supported": "no",
+  "problems": [
+   "The claim is not a fact: it says that thresholds, EPT interpretation and bite-test wording 'require source-specific review'. It states nothing an item could key.",
+   "The cited sentence is in the abstract (file line 4), not the Introduction. The Introduction (lines 5-7) adds that all current pulp tests have shortcomings in accuracy, reliability and reproducibility. sources.json lists this source as Jafarzadeh and Rosenberg (Int Endod J 2010), but the text read is Chen and Abbott, 'Dental Pulp Testing: A Review', Int J Dent 2009 (file lines 1-4); fix the source entry."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "All current pulp tests have shortcomings in accuracy, reliability and reproducibility, so a result is read together with the history, the exam and the radiographs, never alone.",
+  "conditions": "Source is a 2009 narrative review of pulp tests (read in full text; quotes checked against it). It gives no universal refrigerant temperature or EPT threshold and nothing on the other technique details in the old claim: do not key those. Metadata: the file is Chen and Abbott 2009, not Jafarzadeh and Rosenberg 2010.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-18",
+  "quotes": "problem",
+  "supported": "yes",
+  "problems": [
+   "Quote 'sensory response' is two words from the abstract and says nothing about blood flow; it does not support the second half of the claim. Line 21 does: thermal and electric tests 'do not detect or measure blood supply'. Line 24: results are qualitative sensory manifestations used to estimate pulp health.",
+   "Loc says Introduction; the text is in section 2.1.1 (lines 19-24). sources.json lists this source as Jafarzadeh and Rosenberg (Int Endod J 2010), but the text read is Chen and Abbott, 'Dental Pulp Testing: A Review', Int J Dent 2009 (file lines 1-4); fix the source entry."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2009 narrative review of pulp tests (read in full text; quotes checked against it). Sensibility is not histologic diagnosis (line 26: the relationship is weak and inconsistent) and not a direct vitality measure. Do not key a single test as proof of pulp health.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "given that they do not detect or measure blood supply to the dental pulp"
+   }
+  ]
+ },
+ {
+  "id": "EN-19",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Supported by the abstract (line 4): vitality tests examine pulp blood flow, LDF and pulse oximetry are examples, and practical issues remain 'before vitality tests can replace sensibility tests'; line 131: no vitality test proven superior in all aspects. The quote is in the abstract, not a section called 'Pulp vitality testing'. sources.json lists this source as Jafarzadeh and Rosenberg (Int Endod J 2010), but the text read is Chen and Abbott, 'Dental Pulp Testing: A Review', Int J Dent 2009 (file lines 1-4); fix the source entry."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2009 narrative review of pulp tests (read in full text; quotes checked against it). It describes evidence to 2009, not a current device recommendation. LDF has signal-contamination and obstruction false results (line 96). Do not key LDF or pulse oximetry as routine office tests.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-20",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE antibiotics statement was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The readable pulp-test review does not discuss antibiotics. The claim also says local debridement 'addresses the source', a treatment statement beyond the quote."
+  ],
+  "status": "unverified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Do not extend this to all odontogenic infections or to trauma prophylaxis. Antibiotic decisions are a prescribing topic, so risk is raised to high.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-21",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The claim goes beyond the quote: 'a normal image does not exclude symptomatic apical periodontitis' is an inference from 'normal width of the periodontal ligament'."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Radiographic visibility depends on lesion stage, projection and anatomy.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-22",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The claim's list (referral, prior treatment, medications) goes beyond the quote 'duration of pain, location, onset'. Chen and Abbott (line 33) only says history is hard to get because pain is subjective."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Patient descriptions can be imprecise and must be reconciled with examination findings.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-23",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Use clinically comparable control teeth and interpret results with the full exam.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-24",
+  "quotes": "problem",
+  "supported": "yes",
+  "problems": [
+   "Quote 'thermal and electric tests' does not support the claim; replace it with line 21's statement that they do not measure blood supply. Applying a thermal stimulus: line 43. How long the response lasts: lines 24-25 (normal does not linger; irreversible lingers). sources.json lists this source as Jafarzadeh and Rosenberg (Int Endod J 2010), but the text read is Chen and Abbott, 'Dental Pulp Testing: A Review', Int J Dent 2009 (file lines 1-4); fix the source entry."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2009 narrative review of pulp tests (read in full text; quotes checked against it). Technique, restoration coverage and patient response affect interpretation. Do not key a refrigerant temperature or a response time.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "given that they do not detect or measure blood supply to the dental pulp"
+   }
+  ]
+ },
+ {
+  "id": "EN-25",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Supported: current conducted to adjacent teeth, and periodontal tissues or necrotic or inflamed pulp remnants, causing false responses (line 77); gingival control because false positives were likely (line 120).",
+   "'Does not distinguish a healthy pulp from an inflamed one by itself' is not stated for EPT specifically; the source says a response shows innervation, and the nature of the response, history and findings decide healthy or inflamed (line 24), and that sensory results correlate weakly with histology (line 26). Reword to what the source says. sources.json lists this source as Jafarzadeh and Rosenberg (Int Endod J 2010), but the text read is Chen and Abbott, 'Dental Pulp Testing: A Review', Int J Dent 2009 (file lines 1-4); fix the source entry."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "An electric pulp test response shows only that nerve fibers in the pulp respond; it does not by itself show whether the pulp is healthy or inflamed. False responses can occur when the current reaches adjacent teeth (for example, through touching metal restorations) or the periodontal tissues.",
+  "conditions": "Source is a 2009 narrative review of pulp tests (read in full text; quotes checked against it). Use isolation and a control tooth; EPT is not a stand-alone diagnosis. EPT is also unreliable in immature teeth and in calcified canals (line 73).",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-26",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Supported: traumatized teeth can have no response for a time (line 19; 4-6 weeks or more for valid results, line 75); recently traumatized teeth may not respond to EPT (line 74); pulp canal calcification can block the response (line 73). 'One negative test alone does not establish necrosis' follows from these false results; line 25 says absence of response is 'usually associated with the likelihood' of necrosis, not proof. The quote is from the vitality subsection; loc says sensibility testing. sources.json lists this source as Jafarzadeh and Rosenberg (Int Endod J 2010), but the text read is Chen and Abbott, 'Dental Pulp Testing: A Review', Int J Dent 2009 (file lines 1-4); fix the source entry."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2009 narrative review of pulp tests (read in full text; quotes checked against it). Trauma follow-up needs repeat clinical and radiographic review. Do not key a single negative cold or EPT as proof of necrosis.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-27",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "Readable sources do not cover percussion and palpation as pulp-independent tests."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Percussion tenderness is not specific to endodontic disease and needs a differential diagnosis.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-28",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Supported (Bite Tests section): bite tests on individual cusps reproduce symptoms and help isolate the fractured cusp. Not supported: 'does not alone prove crack depth or pulp status' is not in the source, and the source itself says pain on sudden release 'confirms the diagnosis' and that pain on biting or release is 'indicative that the cusp is cracked'. The caveat is a reasonable teaching point from outside the source.",
+   "Quote 'bite test' is two words and a loose support; use a fuller line. Source is a 3-page review in a pharmacy and bioallied sciences journal."
+  ],
+  "status": "partial",
+  "risk": "medium",
+  "claim": "A bite test on one cusp at a time (wood stick, Tooth Slooth or similar) can reproduce the pain of an incomplete fracture and help find the cracked cusp; pain on biting or on release is indicative of a cracked cusp.",
+  "conditions": "Source is a short 2012 review (about 3 pages, JPBS), not a guideline. Key only that the bite test helps localize the cracked cusp. The source calls pain on release confirmatory; the caveat that it does not alone show crack depth or pulp status is not in the source, so do not key an item on it. Use with transillumination, magnification, probing and radiographs.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "If there is pain on biting or release of biting pressure, it is indicative that the cusp is cracked."
+   }
+  ]
+ },
+ {
+  "id": "EN-29",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The claim names bitewings and CBCT, which the cited quote (new periapicals, at least 2) does not cover. The repo has another imaging source (endo-imaging-2025) that may be the right cite."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Use the smallest field of view and justified imaging selection; not a routine CBCT indication.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-30",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The readable pulp-test review (lines 24-25) says a normal pulp responds without an exaggerated or lingering response, but it does not use the AAE category and is not cited."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Normal is a clinical category and does not assert histologically normal tissue.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-31",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The readable pulp-test review (line 25) gives mild short-lived pain for reversible pulpitis but is not cited and does not mention sweet stimuli or radiographs."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Reassess after the cause is managed because the diagnosis may change.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-32",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "Quote is the two words 'lingering pain' (loose). The readable review (line 25) says severe lingering pain indicates irreversible pulpitis, but it is not cited; 'percussion can still be normal' and 'referred pain' are not supported by any text read."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. An exact lingering-time threshold is not universal and should not be keyed without a named source.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-33",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Absence of symptoms does not establish pulpal health when objective findings indicate advanced disease.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-34",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The readable review (line 25) says absence of response is usually associated with necrosis, a pulpless tooth, or previous root canal therapy, but it is not cited."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Trauma, calcification and test technique can produce false negative sensibility results.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-35",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The readable review (line 25) links no response with previous root canal therapy, but is not cited; 'obturated' is the AAE definition only."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Evaluate the apical status separately; do not use a pulp test to infer the quality of the prior treatment.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-36",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Record prior treatment details because response interpretation varies with the remaining pulp.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-37",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "Duplicate of EN-8 (same claim, same source)."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Compare percussion and palpation with baseline control teeth.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-38",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. The radiographic appearance depends on stage and projection.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-39",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Confirm that the finding is apical and evaluate nonendodontic radiolucent differentials.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-40",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it."
+  ],
+  "status": "unverified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Assess systemic involvement, airway risk and spread, and provide urgent source control. Risk stays high.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-41",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The gutta-percha tracing statement is supported for the VRF context in endo-vrf-2022 (line 70), a different source and problem, and is not cited here."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. The sinus tract origin must be confirmed because a periodontal source can mimic an endodontic tract.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-42",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE source was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. The radiopacity requires a differential diagnosis and is not itself a pulpal diagnosis.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-43",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Supported: pain on biting (Dental History), cold sensitivity (Dental History; 'hypersensitivity to cold stimuli'), vitality tests usually positive (end of Bite Tests), definition 'vital posterior tooth'; pain on release of pressure (Bite Tests).",
+   "Overstated: 'sharp' pain is not in the source, and 'especially when pressure is released' is not; the source gives pain on biting or on release as equal findings. The source also says symptoms are very variable and the patient may stay asymptomatic for a long time."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "An incomplete cracked tooth (a vital posterior tooth) can cause pain on biting or when biting pressure is released, and may be sensitive to cold or sweets while the pulp stays vital.",
+  "conditions": "Source is a short 2012 review (JPBS, about 3 pages), not a guideline. Symptoms vary a great deal and can be absent; they depend on crack direction, depth and pulp involvement. Do not key 'sharp' pain or release pain as the typical or required finding.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-44",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Bite test on separate cusps and transillumination disrupted by a crack are both stated (Bite Tests, Transillumination). The source also notes transillumination without magnification makes craze lines look like structural cracks and hides subtle color changes; add to conditions."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a short 2012 review (JPBS), not a guideline. Transillumination can overcall: craze lines can look like structural cracks, so use a fiber-optic light with magnification. Neither result alone establishes crack depth or restorability (a caution beyond the source, so do not key it as sourced).",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-45",
+  "quotes": "ok",
+  "supported": "partly",
+  "problems": [
+   "Supported: a localized periodontal defect where a crack extends below the gingiva; careful probing to find an isolated pocket; 'isolated deep probing often indicates the presence of split tooth, which predicts a poor prognosis' (Periodontal probing).",
+   "Not in this source: 'narrow' defect and 'vertical root fracture'. A deep narrow isolated pocket in VRF is in endo-vrf-2022 (lines 33, 72), not cited here."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "A localized periodontal probing defect can mark a crack that extends below the gingiva. An isolated deep probing depth often points to a split tooth, which has a poor prognosis.",
+  "conditions": "Source is a short 2012 review (JPBS). It does not mention vertical root fracture here; for a deep, narrow, isolated pocket in VRF key EN-46. Distinguish a fracture defect from periodontal disease and from a draining sinus tract (a caution beyond the source).",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-46",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Supported by endo-vrf-2022: deep narrow pocket (lines 33, 72; 64-93%), coronally placed sinus tract (line 29, 35-42%), swelling (line 296), tenderness (line 134, 27% and 29% in one study), periradicular halo and J-shaped lesions (line 151); radiographs 'do not always reveal' the line and 'no evident radiographic finding' is possible (lines 37, 139); CBCT limited by artifacts, no consensus for treated teeth (line 41). In early stages no deep probing may be seen (lines 33, 72)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2022 narrative review (MDPI J Pers Med) drawing on case reports and case series; the percentages come from a few studies. Signs vary by stage: early fractures may show no pocket and no radiographic change. CBCT can miss a fracture and is affected by metal and filling-material artifacts. No single sign is pathognomonic: diagnosis combines history, probing and imaging.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-47",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE cracked teeth publication was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The readable VRF review supports part of this: a VRF 'usually leads to tooth extraction' (line 3) and treatments include root amputation, hemisection and extraction (line 314). Nothing read says single-rooted teeth are 'often nonrestorable' or that the choice depends on single versus multiple roots. Consider citing endo-vrf-2022 for the readable part."
+  ],
+  "status": "unverified",
+  "risk": "high",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Prognosis depends on fracture location, tooth anatomy, periodontal support and restorability; refer complex cases. Risk stays high (extraction decision).",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-48",
+  "quotes": "ok",
+  "supported": "yes",
+  "problems": [
+   "Supported (Introduction): pain in one tooth may be referred from another tooth or orofacial structures; the Discussion says the patient's interpretation may not match where the pathology is. The source is a two-patient case report, not a review."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2012 case report of two patients (Restor Dent Endod), not a review or guideline. A mismatch between the tooth the patient points to and the true source is the lesson; the source says misdiagnosis leads to unnecessary treatment. Do not key irreversible treatment without converging findings.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-49",
+  "quotes": "problem",
+  "supported": "partly",
+  "problems": [
+   "Quote 'trigeminal neuralgia' is only the term and supports nothing; use the Discussion text.",
+   "'Electric or shock-like' is not in the source, which says sudden, sharp, severe, unilateral, stabbing, shooting or burning, lasting seconds to minutes, with trigger zones. Light touch, chewing and tooth brushing are stated. Local anesthetic can stop attacks and mislead toward a dental diagnosis (stated). Referral: the case was sent to oral medicine and treated with carbamazepine; no general referral rule is stated."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "Trigeminal neuralgia can mimic toothache. It gives sudden, severe, stabbing, one-sided pain lasting seconds to minutes, with trigger zones that light touch, chewing or brushing can set off. When the dental exam is inconclusive, consider it. Local anesthetic or dental treatment can stop the pain for a while and falsely suggest a dental cause.",
+  "conditions": "Source is a 2012 case report of two patients, not a guideline. Do not key 'electric' or 'shock-like' wording, drug therapy (carbamazepine appears in one case only) or a referral rule as sourced; the case was referred to oral medicine.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "Attacks can be provoked by such innocuous stimuli as taking, chewing, tooth brushing or light touch."
+   }
+  ]
+ },
+ {
+  "id": "EN-50",
+  "quotes": "problem",
+  "supported": "yes",
+  "problems": [
+   "Quote is just the term 'burning mouth syndrome'; replace it with the definition. The Discussion supports the claim: burning mouth syndrome mimicked pain in a root-treated molar and was diagnosed after dental causes were excluded; more common in postmenopausal women."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "Source is a 2012 case report of two patients, not a guideline. Definition used: burning pain in the tongue or other oral mucosa with normal signs and labs for at least 4 to 6 months. Exclusion of local, medication and systemic causes is not covered by the source; do not key it as sourced.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "Burning mouth syndrome is defined as burning pain in the tongue or other oral mucous membrane associated with normal signs and laboratory findings lasting at least 4 to 6 months."
+   }
+  ]
+ },
+ {
+  "id": "EN-51",
+  "quotes": "problem",
+  "supported": "partly",
+  "problems": [
+   "The cited quote 'maxillary teeth' occurs only inside a reference title (file line 339), not in the text, so it supports nothing; the 'exact' check is a false hit.",
+   "'Unilateral maxillary pressure or toothache' is not supported: the source says patients often have no dental pain (line 132) and ODS can be asymptomatic in about 15% (line 267). Supported: ODS most commonly presents unilaterally (lines 8, 28, 284), is one of the most common causes of unilateral maxillary sinus disease (line 11), and suspected cases with sinus opacification should be referred for endodontic testing and imaging (line 243)."
+  ],
+  "status": "verified",
+  "risk": "medium",
+  "claim": "Odontogenic sinusitis most commonly presents on one side and is a common cause of one-sided maxillary sinus disease. Patients often have no dental pain, so a pain-free tooth does not rule it out, and the sinus findings and the dental evaluation are considered together.",
+  "conditions": "Source is a 2022 state-of-the-art review by an otolaryngology group, not an endodontic guideline. Do not key toothache or facial pressure as a presenting feature: the source says dental pain is often absent. This differential does not justify endodontic treatment without dental evidence.",
+  "quote_fixes": [
+   {
+    "cite": 0,
+    "quote": "most commonly presents unilaterally"
+   }
+  ]
+ },
+ {
+  "id": "EN-52",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE vital pulp therapy statement was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Eligibility depends on examination of the exposed pulp, restorability, asepsis and the patient's circumstances.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-53",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE glossary was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "Quote 'without exposing the pulp' is a short fragment and is not confirmed."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Use the cited glossary definition and current caries-management guidance before keying treatment selection.",
+  "quote_fixes": []
+ },
+ {
+  "id": "EN-54",
+  "quotes": "problem",
+  "supported": "unreadable",
+  "problems": [
+   "The cited AAE glossary was not readable (check: unread); the quote is unconfirmed and nothing in the claim is confirmed against it.",
+   "The claim adds 'small exposure' and 'suitable for preservation', which the short quote does not cover."
+  ],
+  "status": "unverified",
+  "risk": "medium",
+  "claim": null,
+  "conditions": "The cited source could not be read from here, so nothing in this record is confirmed against it. Do not key an item on it until it is read and the quote checked. Case selection, contamination, hemostasis and definitive restoration affect the decision and prognosis.",
+  "quote_fixes": []
+ }
+]

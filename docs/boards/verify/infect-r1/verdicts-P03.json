@@ -1,0 +1,18 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Memory cue says 'anyone on the sewer who handles amalgam' must have a separator, but 40 CFR 441.10 also exempts (after a one-time certification) offices that do not place amalgam and remove it only in limited emergency circumstances (WA-8). 'Handles' overstates the reach.", "suggestion": "Reword the cue: 'EPA separators: any office on the sewer that places or routinely removes amalgam, except exclusive ortho, perio, prosth, OMS, oral path, OMR practices and mobile units.'"},
+    {"check": "tags", "severity": "low", "detail": "Cognitive level 3 is generous: the item is applying a list of exemptions, closer to level 2.", "suggestion": "Tag cognitive level 2."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Option C bundles two features (NIOSH certification and fit testing) and is the only option naming the word 'respirator', which a test-wise student can match to 'airborne precautions'.", "suggestion": "Optionally trim C to 'NIOSH certification as a respirator with a fit-tested seal' and give one distractor comparable technical wording (e.g., 'Electrostatic filter layers that block spatter droplets')."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "Options A, B and C are plainly false statements (TB 'travels in blood', surgical masks stop 'under half' of bacteria, N95s 'meant for hospitals'), while D is the only true statement. A student can answer by spotting the one true fact without reasoning about the patient's active TB, so the case box adds nothing. A in particular is implausible to any dental student.", "suggestion": "Replace A and B with true-but-insufficient or plausible misconceptions tied to the case, e.g. 'After 1 week of four-drug therapy he is no longer infectious', 'Hand scaling without an ultrasonic avoids the aerosol risk', or 'Rifampin reduces the effect of local anesthetics'. Keep D as the key."},
+    {"check": "ambiguity", "severity": "low", "detail": "The item relies on him still being infectious 10 days into therapy but never says so; infectiousness depends on clinical response and sputum results, which the box omits.", "suggestion": "Add to the box: 'Sputum smear positive at diagnosis; physician has not yet documented that he is noninfectious.'"},
+    {"check": "giveaway", "severity": "low", "detail": "R03 (same batch) teaches that surgical masks filter >95% of exhaled bacteria and are not respirators, which directly refutes R04's option B if the two appear together.", "suggestion": "Avoid serving R03 and R04 back to back, or rewrite B as above."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation's aside that HazCom is 'a regulation enforced by law' is accurate but irrelevant to the timing question and pads the explanation.", "suggestion": "Drop the aside or move it to a separate regulation-vs-recommendation item."}
+  ]}
+]

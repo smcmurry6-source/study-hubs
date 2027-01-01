@@ -1,0 +1,67 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D is the best hypothetical pattern. However, 'repeat' and 'follow-up' imply the same large, root-displacing lesion in two repeatedly nonresponsive incisors. That presentation would be unusual for periapical cemento-osseous dysplasia.",
+        "suggestion": "Frame this as an alternative presentation at the same site. Ask which combination of pulp responses and radiographic features would favor dysplasia if the initial findings were different."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem explicitly rules out every further two-dimensional projection. B, C and D are all two-dimensional, leaving A by elimination without applying either guideline or evaluating the imaging problem.",
+        "suggestion": "Describe a specific unresolved finding after the existing views, such as persistent overlap with the apices despite a horizontal tube shift and an inconclusive occlusal view. Retain the effect on treatment. Replace one distractor with a large-field CBCT so the learner must also consider exposure and field size."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-97 and RXS-7 support considering CBCT when lower-exposure imaging is inadequate. Neither excerpt specifies the limited field of view in A.",
+        "suggestion": "Add a source recommending the smallest field that covers the region of interest, and specify that the full lesion and relevant adjacent structures fit within that field."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

@@ -1,0 +1,88 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "C is the next letter in the specified ADA mnemonic, but the explanation and A's dismissal teach checking the pulse first and delaying the breathing assessment in an unresponsive adult. EM-4 lists the mnemonic and does not establish that clinical timing. Healthcare provider BLS calls for assessing breathing and pulse simultaneously within 10 seconds.",
+        "suggestion": "Ask which component follows positioning in the ADA mnemonic. Keep C for that question and distinguish the mnemonic from actual BLS in the explanation, A's rationale and the cue. In practice summon help, activate the emergency response and obtain an AED, check breathing and pulse together for no more than 10 seconds, and start CPR if breathing is absent or abnormal and no definite pulse is felt."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The shared box describes a planned injection. Only R02 explicitly says he lost consciousness, while this stem starts with 'The episode' and implies unconsciousness from the recovery time.",
+        "suggestion": "State that he briefly lost consciousness after becoming pale and nauseated during the injection so the question stands on its own."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "B's explanation categorically excludes focal neurologic symptoms with syncope. Transient focal symptoms can occasionally accompany syncope, and EM-6 supports urgent action for stroke signs without establishing this exclusion. C remains the best response.",
+        "suggestion": "Explain that new unilateral weakness and slurred speech after apparent recovery are stroke warning signs. Positioning and observation must not delay calling 911, even if the symptoms resolve."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The ASA-3 claim supports A and D, but its quoted excerpt ends before the remote MI and coronary stent examples.",
+        "suggestion": "Include the portion of the ASA III examples covering events more than three months ago."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "The memory cue, explanation and C's rationale list cephalexin for penicillin allergy without a crucial AHA restriction. That can direct a student to use cephalexin after penicillin-associated anaphylaxis, angioedema or urticaria. D is correct for this patient.",
+        "suggestion": "Add the AHA warning to the explanation and C's rationale and cite it. Avoid cephalosporins after anaphylaxis, angioedema or urticaria from penicillin or ampicillin. Limit the cue to the first-line drug for this nonallergic patient or include that exception."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "IE-5 and IE-6 cover drug selection, but neither establishes the prosthetic valve and extraction indications asserted in the explanation.",
+        "suggestion": "Also cite IE-2 and IE-4 from R08 for the patient and procedure criteria."
+      }
+    ]
+  }
+]

@@ -1,0 +1,73 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The box says only that the symptoms began 'as the needle went in'. The explanation, the why lines for A, C and D, and the memory cue all treat that as proof that no solution had been deposited ('neither an allergy to the solution nor toxicity from it can start before the solution is deposited'). The box does not say that. Many dentists deposit a few drops as the needle enters the tissue, so this teaches a false equation (needle entry = no solution). The key still holds on the autonomic prodrome and the recovery lying down, but the timing argument rests on a fact the box doesn't give.",
+        "suggestion": "Add the fact to the box, for example: 'as the needle touched her gum, before the dentist had begun to inject'. Or keep the box and rewrite the explanation, the why lines and the cue to argue from the signs (pallor, sweating and nausea are the vasovagal prodrome; no rash, hives, swelling or wheezing; recovered lying down) rather than from 'before any solution'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A uses 'passed within minutes as she lay back, with no treatment' against toxicity. Mild CNS toxicity from a small intravascular dose is also brief and usually ends without treatment, so that point doesn't separate A from B. The early toxicity signs in LA-7 (tinnitus, circumoral numbness or tingling, blurred vision, tremor, talkativeness) are the better contrast with her pallor, sweating and nausea.",
+        "suggestion": "In A's why line, say that her signs were the autonomic prodrome of a faint (pallor, sweating, nausea), not the early CNS signs of toxicity such as tinnitus, circumoral tingling or tremor."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "LA-65 is about amide allergy being exceedingly rare, but the patient's label is 'Novocaine' (procaine, an ester). The item never says that patients use 'Novocaine' for any dental anesthetic, so a careful student may wonder whether the rarity of amide allergy applies.",
+        "suggestion": "Add one clause to the explanation: patients often call any dental anesthetic 'Novocaine', and whatever she was given, the episode's timing and signs point to a faint, not an allergy."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B (up to the lidocaine maximum) and D (1:50,000 to 'overcome blunting', a made-up premise) are easy to eliminate, so the item comes down to A versus C. C is a good distractor, so the item still tests the content (levonordefrin is enhanced too), but it discriminates less than a four-way item.",
+        "suggestion": "Consider replacing B or D with a more tempting wrong plan, for example 'Lidocaine with epinephrine 1:100,000, given rapidly so that less is needed' or 'Mepivacaine 2% with levonordefrin 1:20,000, limited to one cartridge'. Keep the stem's 'wants a vasoconstrictor', which rules out plain mepivacaine."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the MSA nerve 'is absent in many patients' but not what supplies the mesiobuccal aspect then. Usually it is the PSA nerve, so the PSA block would cover it, which is why the stem rightly says 'most likely'. The why lines for A, C and D state an absolute ('covers the whole first molar except its mesiobuccal aspect') that the LA-29 conditions warn against.",
+        "suggestion": "Explanation: 'in patients whose MSA nerve supplies it; where that nerve is absent, the PSA block usually covers it too'. Why lines: 'the one part the PSA block may miss' instead of the absolute wording."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the only hedged, cautious option, and the three distractors are straw men that no clinical student would pick: A (aspiration confirms nerve contact), B ('safe to deposit at a rapid rate'; every student knows to inject slowly) and D ('a wasted step'). A test-wise student picks C without knowing about false-negative aspiration, so the item barely discriminates. The explanation's 'the tempting wrong answer is a rapid deposit' admits there is no real lure.",
+        "suggestion": "Replace at least two distractors with misconceptions students actually hold, each distinct: e.g., 'The needle tip lies outside any blood vessel' (the direct misreading of a clear cartridge) and 'Only an arterial puncture would have drawn blood into the cartridge'. B could stay as the third. Update the why lines and the 'tempting wrong answer' sentence to match, and keep to LA-37's allowed scope (no keying of what to do after a positive aspiration)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 2 overstates the item with its current distractors; it plays as difficulty 1.",
+        "suggestion": "Keep difficulty 2 only once the distractors are strengthened; otherwise tag it 1."
+      }
+    ]
+  }
+]

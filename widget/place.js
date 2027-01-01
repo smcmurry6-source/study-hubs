@@ -829,13 +829,13 @@
      (get_my_collections) and pays a finished collection's (claim_collections_v2: 1,000 XP and 1,000 crowns, once). A
      collection's drawings are fetched only when its card comes near the screen (its set's file, as the customizer
      does). A collection whose every piece is a gift (Halloween 2026's) is finished for everyone and pays nothing. ---------- */
-  var COLL_KINDS = [["season", "Holidays and seasons", "Each set is in the shop in its own season, and now and then on a throwback day."],
+  var COLL_KINDS = [["boards", "INBDE rewards", ""], ["season", "Holidays and seasons", "Each set is in the shop in its own season, and now and then on a throwback day."],
     ["collection", "Year-round collections", "In the shop’s daily and weekly picks all year."], ["costumes", "Rare costumes", ""]];
   function collPays(){ var G = W.shGame, n = G && G.prizes && G.prizes.collection; return S.collPays || n || 1000; }
   function collList(){
-    var SETS = TP.SETS || {}, out = [], piece = function(it){ return { id: it.id, n: it.n, kind: it.kind, rarity: rarOf(it.rarity), price: it.price }; };
+    var SETS = TP.SETS || {}, out = [], piece = function(it){ return { id: it.id, n: it.n, kind: it.kind, rarity: rarOf(it.rarity), price: it.price, group: it.group, how: it.how, goal: it.goal }; };
     (SETS.seasons || []).forEach(function(se){ out.push({ k: se.k, kind: "season", n: se.n, about: se.when, gift: !!se.gift, items: (se.items || []).map(piece) }); });
-    (SETS.collections || []).forEach(function(co){ out.push({ k: co.k, kind: "collection", n: co.n, about: co.note, items: (co.items || []).map(piece) }); });
+    (SETS.collections || []).forEach(function(co){ out.push({ k: co.k, groups: co.groups, kind: co.groups ? "boards" : "collection", n: co.n, about: co.note, items: (co.items || []).map(piece) }); });
     var cos = TP.OUTFITS.filter(function(x){ return x.costume && x.id; });
     if (cos.length) out.push({ k: "costumes", kind: "costumes", n: "Rare costumes", about: "Timmy wears one now and then. Spot him in it and it comes into your shop.",
       items: cos.map(function(x){ return { id: x.id, n: cardName(x.n), kind: "outfit", rarity: rarOf(x.rarity), price: x.price }; }) });
@@ -845,6 +845,7 @@
   function collName(k){ var c = TP ? collList().filter(function(x){ return x.k === k; })[0] : null; return c ? c.n : ""; }
   function takeColl(d){
     if (!d || d.ok === false || !Array.isArray(d.collections)) return false;
+    if (d.boards) S.boards = d.boards;
     S.coll = {}; d.collections.forEach(function(c){ if (c && c.k) S.coll[c.k] = c; });
     if (d.pays > 0) S.collPays = d.pays;
     return true;
@@ -880,20 +881,35 @@
     if (c.done) return '<p class="tco-st is-paid">' + ICON.check + "<span>Finished</span></p>";
     /* a season's dates as sets.mjs words them ("October", "The week of Easter"): only "The"/"After" go lowercase mid-sentence */
     var when = String(c.about || "").replace(/^(The|After) /, function(w){ return w.toLowerCase(); });
-    var where = c.kind === "season" ? (S.seasons.indexOf(c.k) >= 0 ? "On sale now: " : "Back in the shop: ") + when + "." : c.kind === "collection" ? "Turns up in the daily and weekly picks." : "Spot Timmy in one, then it’s in your shop.";
+    var where = c.groups ? "Every piece you earn stays yours." : c.kind === "season" ? (S.seasons.indexOf(c.k) >= 0 ? "On sale now: " : "Back in the shop: ") + when + "." : c.kind === "collection" ? "Turns up in the daily and weekly picks." : "Spot Timmy in one, then it’s in your shop.";
     /* a piece added to a collection after its bonus was paid: it's unfinished again, and the bonus stays paid */
     return '<p class="tco-st"><b>' + left + " to go</b>" + (sv && sv.paid ? " (bonus already earned)" : S.coll ? " for +" + pay + " XP and " + pay + " crowns" : "") + '<span class="tco-where">' + esc(where) + "</span></p>";
+  }
+  function pieceCount(it){
+    return S.own[it.id] ? "Yours" : Math.min(it.goal, (S.boards && S.boards[it.id]) | 0) + " of " + it.goal;
+  }
+  function boardsPieces(c){
+    return c.groups.map(function(name, i){
+      var items = c.items.filter(function(it){ return it.group === i; });
+      var note = ["Each finished region needs 30 INBDE answers on record.", "Finish the story to light every window.", "A strong unit has at least 80% of its questions right on your latest try."][i];
+      return '<details class="tco-group"><summary>' + esc(name) + ' <span class="num">' + items.filter(function(it){ return S.own[it.id]; }).length + ' of ' + items.length + '</span></summary>' +
+        '<p class="tco-gn">' + note + '</p><ul class="tco-pieces">' +
+        items.map(function(it){
+          return '<li class="tco-p r-' + it.rarity.toLowerCase() + (S.own[it.id] ? ' is-own' : '') + '" data-id="' + esc(it.id) + '">' +
+            '<span class="tco-pic" aria-hidden="true"></span><span class="tco-pn">' + esc(it.n) + '</span><small>' + esc(it.how) + '</small><b class="num">' + pieceCount(it) + '</b></li>';
+        }).join("") + '</ul></details>';
+    }).join("");
   }
   function collCard(c, i){
     var sale = c.kind === "season" && S.seasons.indexOf(c.k) >= 0, pct = Math.round(c.have / c.items.length * 100), id = "tco-" + c.k;
     return '<section class="tco' + (c.done ? " is-done" : "") + '" data-k="' + esc(c.k) + '" aria-labelledby="' + esc(id) + '" style="--i:' + i + '">' +
       '<div class="tco-top"><span class="tco-cover" aria-hidden="true"></span><div class="tco-txt"><h5 id="' + esc(id) + '">' + esc(c.n) + (sale ? ' <span class="tco-chip">In the shop now</span>' : "") + "</h5>" +
-        (c.kind === "season" ? "" : '<p class="tco-about">' + esc(c.about) + "</p>") +
+        (c.groups ? '<a class="tco-about" href="' + esc(BASE + '../hubs/boards/') + '">' + esc(c.about) + '</a>' : c.kind === "season" ? "" : '<p class="tco-about">' + esc(c.about) + "</p>") +
         '<p class="tco-prog"><span class="tco-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></span><span class="num">' + c.have + " of " + c.items.length + "</span></p></div></div>" +
-      '<ul class="tco-pieces" aria-label="' + esc(c.n) + '">' + c.items.map(function(it){ var own = !!S.own[it.id];
+      (c.groups ? boardsPieces(c) : '<ul class="tco-pieces" aria-label="' + esc(c.n) + '">' + c.items.map(function(it){ var own = !!S.own[it.id];
         return '<li class="tco-p r-' + it.rarity.toLowerCase() + (own ? " is-own" : "") + '" data-id="' + esc(it.id) + '" title="' + esc(cardName(it.n) + " · " + it.rarity + (own ? " · yours" : " · " + num(it.price) + " crowns")) + '">' +
           '<span class="tco-pic" aria-hidden="true"></span><span class="tco-pn">' + esc(cardName(it.n)) + "</span>" +
-          '<span class="tpv-sr">' + (own ? ", yours" : ", not yet: " + esc(it.rarity) + ", " + num(it.price) + " crowns") + "</span></li>"; }).join("") + "</ul>" +
+          '<span class="tpv-sr">' + (own ? ", yours" : ", not yet: " + esc(it.rarity) + ", " + num(it.price) + " crowns") + "</span></li>"; }).join("") + "</ul>") +
       '<div class="tco-foot" aria-live="polite">' + collStatus(c) + "</div></section>";
   }
   function collHead(list){
@@ -907,7 +923,7 @@
   function collHTML(){
     var list = collList(), sale = function(c){ return c.kind === "season" && S.seasons.indexOf(c.k) >= 0 ? 0 : 1; }, i = 0;
     V.collList = list;
-    return '<div class="tpv-mhead"><h3 id="tpvO">Your collections</h3><p>Every holiday set, year-round collection and rare costume, and what you have of each</p></div>' +
+    return '<div class="tpv-mhead"><h3 id="tpvO">Your collections</h3><p>INBDE rewards, holiday sets, year-round collections and rare costumes</p></div>' +
       '<div class="tco-headin">' + collHead(list) + "</div>" +
       COLL_KINDS.map(function(g){
         var cs = list.filter(function(c){ return c.kind === g[0]; }).map(function(c, j){ return [c, j]; }).sort(function(a, b){ return sale(a[0]) - sale(b[0]) || a[1] - b[1]; }).map(function(x){ return x[0]; });
@@ -945,7 +961,11 @@
   function collRefresh(){
     var ov = V && $(".tpv-over", V.dlg); if (!ov || ov.hidden || !V.collList) return;
     V.collList = collList();
-    V.collList.forEach(function(c){ var f = $('.tco[data-k="' + c.k + '"] .tco-foot', ov); if (f && !f.contains(D.activeElement)) f.innerHTML = collStatus(c); });
+    V.collList.forEach(function(c){
+      if (c.groups) c.items.forEach(function(it){
+        var n = $('.tco-group [data-id="' + it.id + '"] b', ov); if (n) n.textContent = pieceCount(it);
+      });
+      var f = $('.tco[data-k="' + c.k + '"] .tco-foot', ov); if (f && !f.contains(D.activeElement)) f.innerHTML = collStatus(c); });
     var h = $(".tco-headin", ov); if (h) h.innerHTML = collHead(V.collList);
   }
   function collClaim(btn){

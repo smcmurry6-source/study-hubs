@@ -1,0 +1,236 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0252",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B says 'an antibiotic', but its why line rebuts 'an ordinary antibiotic'. Tuberculosis drugs are antibiotics too, and about 2 weeks of effective TB treatment is a familiar (if rough) marker for becoming noninfectious, so a strong student could argue with the option as worded.",
+          "suggestion": "Name the drug in B: 'Mask him, stop here, and rebook him after 2 weeks of amoxicillin', and start the why line 'Amoxicillin wouldn't cure tuberculosis...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0262",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says he 'needs to be seen promptly'. New walking and hand signs over 2 months with a tilted neck suggest cord compression, which calls for same-day evaluation; 'promptly' could be read as a routine referral.",
+          "suggestion": "Change to 'He needs to be seen today, with his neck kept neutral until then.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The hand clumsiness that separates A from C and D is in the AAI-1 claim, but the printed quotes give only neck pain, torticollis, gait disturbance and weakness.",
+          "suggestion": "Add a quote that names clumsiness or loss of hand coordination to AAI-1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0256",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Nothing in the box makes low blood sugar plausible (no diabetes, no missed meal), while the catheter gets its own line, so the catheter half of the 2 x 2 options is easy to pick by matching.",
+          "suggestion": "Optionally add 'Type 2 diabetes; glipizide' to the history. The key still holds, because BP 212/118 with pulse 48 and a T4 injury isn't low blood sugar."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The T6 threshold used in the explanation and the memory cue is correct, but none of the printed SCI-1 quotes states it.",
+          "suggestion": "Add a quote giving the T6 level to SCI-1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0249",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says she was started on 'one blood pressure drug', then asks 'Which drug should the dentist call that physician about today?'. The options are four possible identities of that one drug, which takes a second reading to see.",
+          "suggestion": "End with: 'Which new drug would be a reason to call that physician today?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation makes metoprolol tempting because 'beta-blockers can weaken the response to epinephrine'. That applies mainly to nonselective beta-blockers; metoprolol is beta-1 selective, and no cited fact covers the point.",
+          "suggestion": "Say 'some beta-blockers can weaken the response to epinephrine', or cite a fact for it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0258",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Options A, C and D each give a time span in years, but keyed option B gives none for the change ('It used to take a hill. Now...'). Unstable angina means a recent change, and being the only option without a time also makes B stand out. B is still the single best answer because the other three are plainly stable.",
+          "suggestion": "Reword B: 'Last month it took a hill. Now my walk to the mailbox does it. A tablet stops it.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option A doesn't say what ends the pain, while B, C and D do.",
+          "suggestion": "Add relief to A, for example '...always on the second flight of stairs. Rest ends it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0248",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0257",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to call 911 but never mentions oxygen, although her SpO2 is 89% and cited fact SCD-8 gives a 94-98% target.",
+          "suggestion": "Change to 'It can worsen fast, so give oxygen and call 911.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0255",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Only A and C concern the thyroid, and the box states the thyroid is underactive, so most students can reach A by matching the disease name without using the triazolam. Difficulty 2 and cognitive level 3 look slightly high.",
+          "suggestion": "Set difficulty to 1 or cognitive level to 2, or leave as is if live data supports 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0261",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0250",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box doesn't list her medicines. Many patients with hereditary angioedema take long-term preventive treatment, which can change whether extra short-term prevention is needed.",
+          "suggestion": "Change the second history line to 'No other conditions; no daily medicines; no drug allergies'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0263",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says the thyroid is making too much \"on its own\". In Graves disease, which the box names, antibodies that stimulate the TSH receptor drive the gland; it is independent of TSH, not acting by itself. The key is unaffected.",
+          "suggestion": "Reword C: \"Correct. In Graves disease, antibodies drive the thyroid to make too much hormone, so the pituitary cuts back TSH.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B lists hypothyroid signs (cold, tired, gaining weight, slow pulse). They are correct, but none of the cited records (GBC-11, END-4, END-3) states them; GBC-11 supports only the high TSH pattern.",
+          "suggestion": "Cite a fact record that lists hypothyroid signs, or shorten B to \"This is the pattern of an underactive thyroid, which doesn't fit her weight loss, heat and fast pulse.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box reports 'no response to cold or EPT' on a tooth with a full-coverage crown. An EPT cannot be done through a crown (the probe needs tooth structure, and a metal-based crown conducts to the gingiva), and cold through a crown is unreliable. The explanation then leans on that result ('typically does not respond to cold or EPT'), which may teach that testing a crowned, root-filled tooth this way is meaningful.",
+        "suggestion": "Change the finding to 'no response to cold' only, or say that pulp testing was not done because the canals are filled. The key does not depend on it."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and the C why line list 'an access' as previously initiated therapy. EN-7's claim adds 'access', but its verbatim quote names only pulpotomy and pulpectomy, and EN-36's AAE quote says only 'partial endodontic therapy'.",
+        "suggestion": "Drop 'access' or cite a source that names it; 'a pulpotomy or pulpectomy' is enough."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation calls the radiolucency one 'of pulpal origin' in a tooth whose pulp was removed six years ago; the AAE term applies, but 'pulpal origin' reads oddly for a root-filled tooth.",
+        "suggestion": "Say 'of endodontic origin (the root canal system)'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says the lesion 'persists', but the box never says a lesion was there when the tooth was treated six years ago; it could be a new lesion. The key does not change, but the stem assumes a fact the box lacks.",
+        "suggestion": "Reword to 'Which is the most likely cause of the lesion at the mesiobuccal root of tooth 3?' or add to the box that a lesion of similar size was present before the root canal treatment."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "On a straight periapical, MB1 and MB2 usually superimpose, so 'one canal filled in each root' cannot really be read from one straight view. Students may learn that a single straight periapical rules out a filled MB2.",
+        "suggestion": "Make the finding 'Periapical radiographs, including a mesially angled view:' or 'Limited-field CBCT:' before 'root filling in three canals, one in each root'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The D why line says he has no halo-shaped lesion, but the box does not describe the lesion's shape, only its size and position.",
+        "suggestion": "Describe the lesion in the box as 'a round, well-defined 4 mm radiolucency at the apex of the mesiobuccal root'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Key B ('A second mesiobuccal canal left uncleaned and unfilled') is the longest and most specific option.",
+        "suggestion": "Shorten it to 'A missed second mesiobuccal canal'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The B why line gives a mechanism ('the missed canal keeps the infection going'). EN-86 is marked partial and says not to key the mechanism from it; only EN-95's general statement (failure from persistent intracanal infection) supports it.",
+        "suggestion": "Cite EN-95 for the mechanism, or say 'a missed canal is a frequent cause of failure (AAE)'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The B and C why lines rest on what the ESE S3 guideline 'does not suggest' rather than on the clinical reason, and the C line leaves out that the ESE says intentional replantation could still be considered as a clinical option. A US INBDE candidate may find a European guideline statement less convincing than the reasoning.",
+        "suggestion": "C: 'Intentional replantation is kept for teeth that cannot be retreated or reached surgically; here the missed canal can be reached through the crown.' B: 'Root resection gives up a root that retreatment could save.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, C and D are framed around this patient ('His age of 61', 'Being male rather than female', 'The intact margins of his crown'), while key B is the only general statement ('A larger lesion before treatment'). The odd one out stands out.",
+        "suggestion": "Make all four general ('Older patient age', 'Male sex', 'A larger preoperative lesion', 'A well-sealed coronal restoration'), or all four about him."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'age and sex do not matter' is stronger than the source ('have not been shown to have a significant effect').",
+        "suggestion": "'Bigger lesion, worse odds; age and sex show no proven effect.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Case-set leak: the later stems name R06's answer. R07 asks 'whether tooth 14 has a crack', R08 says 'how a worsening crack would show', and R09 says 'the crack stops short of the pulp chamber floor'. A student who can read ahead or go back answers R06 (C, Cracked tooth) without knowing the content.",
+        "suggestion": "Either lock R06's answer before R07 is shown (no going back in the case-set player), or reword the later stems: R07 'Which added examination would best help confirm the most likely diagnosis?'; R08 'She asks how her condition could get worse. Which finding at a later visit would most suggest that tooth 14 had split?'; R09 can stay if R06 is locked, or else R06 should be moved out of the set as a stand-alone item."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B is close to defensible: the AAE definition of symptomatic apical periodontitis includes a painful response to biting, and the bite test hurts. The stem's 'best explains why' resolves it, but the B why line ('names inflamed apical tissues, not a cause') is hard to follow.",
+        "suggestion": "Rewrite the B why line: 'Inflamed apical tissues would make percussion of the whole tooth hurt; here percussion is normal and only one cusp hurts, worse on release, which is the pattern of a crack.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The large MOD amalgam blocks transmitted light too, so transillumination of tooth 14 is limited to the remaining walls; a definitive look often needs the old restoration removed and the cavity inspected under magnification (with a dye). The why for A blames the amalgam for degrading CBCT but the explanation is silent about its effect on the key.",
+        "suggestion": "Add to the explanation: 'If the crack is not seen, removing the old amalgam and inspecting the floor and walls under magnification is the next step.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The A why line (CBCT misses fine cracks; metal artifacts) is supported only by EN-46, which is about vertical root fractures, not coronal cracks.",
+        "suggestion": "Cite the AAE/AAOMR CBCT position statement or a cracked-tooth source for coronal cracks."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem names the crack, giving away R06's answer (see R06).",
+        "suggestion": "'Which added examination would best help confirm the most likely diagnosis in tooth 14?'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The most specific sign of a split tooth is segments that move apart. An isolated deep probing defect can also mean a crack that has run onto the root without a split. The explanation presents the probing defect as if it were the defining finding.",
+        "suggestion": "Add: 'Segments that move apart confirm a split; an isolated deep probing defect along the crack is the warning sign on probing.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'that the crack had split tooth 14' is awkward.",
+        "suggestion": "'would most suggest that tooth 14 had split?'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Phase 'plan' fits a warning sign at a later visit less well than follow-up; cognitive level 3 is high for recognizing a sign.",
+        "suggestion": "Phase 'fu'; cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key pairs 'onlay' with 'without delay', while the only crown option is delayed. The item tests timing, but a student may come away thinking an onlay is preferred to a crown for a cracked, root-filled molar in a clencher, where US teaching usually favors full coverage. The key is also the only option with a positive timing word.",
+        "suggestion": "Make B 'A cuspal-coverage restoration (onlay or crown) placed without delay', and keep A as the delayed crown."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 (systems-level structure and function) fits a restoration choice less well than FK3 (technologies and materials).",
+        "suggestion": "FK3."
+      }
+    ]
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0206",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (79%) only falls out if the dose is first rounded to 11 mg (11/14 = 0.79 mg/kg). A student who computes 0.5 mL x 22.6 mg/mL = 11.3 mg gets 0.81 mg/kg, so the misread would be 81%. The key is unaffected (16% either way).",
+          "suggestion": "Optional: change D to 81% and use 11.3 mg in the explanation and D's why line, or leave it as is, since the explanation says 'about 11 mg'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'The most tempting wrong answer reads 0.79 mg/kg as 79%.' Nothing in the item supports ranking D as the most tempting; C (using a full 1 mL, 22.6 mg) is at least as likely an error.",
+          "suggestion": "Reword to 'A common slip is to read 0.79 mg/kg as 79%; it still has to be divided by 5 mg/kg.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for A relies on 15 mg/kg as the immediate-admission level. That is in the NRT-15 claim text, but none of the verbatim quotes printed under it contains the 15 mg/kg row.",
+          "suggestion": "Add the source's '> 15 mg/kg' treatment-table row as a quote on NRT-15. No change to the item is needed."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "A's why line says etching is not a way to clean off cement. The cited record supports thorough cleaning before bonding but has no quote about etching failing to remove cement; the statement is correct from general knowledge.",
+          "suggestion": "Optional: rest A's why line on the cited point only (the preparation is cleaned thoroughly before any bonding step, and etching is part of bonding)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box calls the 'mesial gingival margin' slightly tacky without saying the tissue there is dentin. On a moderately deep maxillary molar lesion that margin may be in enamel; tackiness implies dentin, so the key still holds.",
+          "suggestion": "Optional: 'dentin at both the pulpal wall and the mesial gingival margin is slightly tacky without deforming.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "A's why line (stepwise removal starts by leaving soft dentin under a temporary in a deep lesion) is accurate, but the printed quotes do not describe the stepwise technique; RST-7 mentions it only in the claim, on the point marked partial.",
+          "suggestion": "Optional: also cite a record that defines stepwise removal."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

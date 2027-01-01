@@ -1,0 +1,14 @@
+[
+ {"id": "R01", "verdict": "fix", "issues": [
+  {"check": "key", "severity": "high", "detail": "D ('Questionable ratings fail more often than hopeless ones') reads naturally as questionable teeth being lost more often than hopeless teeth, which is false. The intended meaning is that predictions of loss are wrong more often. C and D are therefore both defensible answers to the NOT stem.", "suggestion": "D: 'Predicted loss is wrong more often for questionable than for hopeless teeth'."},
+  {"check": "ambiguity", "severity": "medium", "detail": "'NOT supported by the cited studies' refers to studies the student never sees.", "suggestion": "'Which statement about current periodontal prognosis systems is NOT accurate?'"},
+  {"check": "giveaway", "severity": "medium", "detail": "A and B both say the systems do better with retained teeth, and C is the mirror image of A, so C can be picked by internal consistency.", "suggestion": "Replace A or B with an independent true statement, e.g. 'Many teeth rated hopeless are retained with maintenance'."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "distractor", "severity": "low", "detail": "A (treatment 'can then replace her metformin') is a strawman, and only the key is hedged ('may help').", "suggestion": "A: 'No, but expect no effect on her A1C either way'."},
+  {"check": "style", "severity": "low", "detail": "'My gums swell when I chew' is an odd complaint.", "suggestion": "'My gums are swollen and bleed when I chew.'"}
+ ]},
+ {"id": "R03", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "The box labels tooth 15 'nonrestorable... judged hopeless' and tooth 30 'vital, restorable'. Extracting only 15 is common sense, so D needs no knowledge of the guideline. It is also the only softly worded option ('Consider').", "suggestion": "Remove the verdict labels and give findings to judge, or test a real decision (timing of a hopeless tooth vs management of a questionable one) with options that each fit a plausible plan."}
+ ]}
+]

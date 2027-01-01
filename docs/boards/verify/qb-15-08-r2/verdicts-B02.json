@@ -1,0 +1,26 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The case against A and C rests on \"The motor never reached its torque limit\", but the explanation, why B and why D turn this into \"the torque stayed low\" and \"little torque on it\". The stem does not say that. If the limit was set above what the file can bear, a caught tip can twist the file apart without the motor ever reaching the limit, and the remedy would be exactly A, a lower limit. So why A (\"the torque never reached the limit it had\") does not refute A; it can be read as supporting it. D remains best because of the curve, the fixed depth and a break well back from the tip.",
+    "suggestion": "Change the stem to \"The motor was set to the maker's torque limit, and its display showed low torque the whole time.\" Then rewrite why A and why C to say the torque stayed low, so the tip had not caught, and add that the break lies back at the curve, not at the tip."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The file is new and turns at one depth for only \"several seconds\". In bench tests a new nickel-titanium file usually survives longer than that before fatigue breaks it, so a careful student may doubt fatigue.",
+    "suggestion": "Make the time longer (\"for most of a minute\") or say the file had already been used in other curved canals."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem gives the break's position (several millimeters from the tip), a main clue for bending at the curve over twisting at the tip, but neither the explanation nor any why line uses it.",
+    "suggestion": "Add a sentence: \"It broke back at the curve, where the bending is greatest, not at the tip, where a file that catches usually twists off.\""
+   }
+  ]
+ }
+]

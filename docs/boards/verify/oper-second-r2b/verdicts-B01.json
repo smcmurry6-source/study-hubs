@@ -1,0 +1,146 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B ('with no bond to the tooth') contradicts a stem that asks how the material adheres, so it can be struck at once.",
+    "suggestion": "Replace B with a bonded mechanism, e.g., a hybrid layer of resin infiltrating collagen."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only option that removes the leftover layer; A, C and D all act on or through it, so 'clean off the old temporary cement' can be chosen without any dental knowledge.",
+    "suggestion": "Make every option a way of handling the residue that a student could believe, e.g., leave it because the cement is eugenol-free, rinse with water spray only, clean with pumice slurry until no film remains, or rely on phosphoric acid etching to remove it."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "A one-step recall tagged cognitive level 3, difficulty 2.",
+    "suggestion": "Tag as level 2, difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The count turns on a tooth at exactly 1.0 mm (B if the cutoff is '1 mm or less', A if 'less than 1 mm'), and textbooks also quote 0.5 and 2 mm thresholds; the stem names no source, and estimates cannot reliably separate 1.0 from 1.1 mm.",
+    "suggestion": "State the threshold wording or source, or use values clearly on each side (e.g., 0.7 and 0.8 mm versus 1.7 mm or more), or ask which single tooth is at critical risk."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The pooled 0.47/0.88 figures cover imaging methods together (radiographs and some CBCT), not bitewings alone.",
+    "suggestion": "Say 'imaging, mostly radiographs' in the explanation."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option worded with 'could'; the others say 'likely'. 'A lesion ... about half of them' also disagrees in number.",
+    "suggestion": "Word all four with the same degree of certainty and write 'about half of enamel lesions are missed'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'This seal' has no antecedent in the stem.",
+    "suggestion": "Write 'this cap aims to ...'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Reparative dentin is described as atubular without qualification (it ranges from atubular to irregularly tubular), and why B places that detail beside the AAE glossary as if the glossary said it.",
+    "suggestion": "Write 'irregular, often atubular' and separate it from the glossary statement."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C is contradicted by the stem, which describes a single coffee whose timing alone changes.",
+    "suggestion": "Replace C with a plausible mechanism, e.g., sipping lowers salivary buffering capacity."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The stem credits 'current ADA selective caries removal principles', but the cited ADA definitions only say removal stops at soft or firm dentin; the hard-margin rule comes from the BDJ 2023 guide and consensus statements. Read literally against the ADA wording, B could be defended.",
+    "suggestion": "Write 'Following current consensus principles of selective caries removal' and attribute the hard periphery to that consensus in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A, B and C describe other treatments or nothing peroxide does, so D is the only option involving a chemical reaction of the stain.",
+    "suggestion": "Offer competing peroxide mechanisms, e.g., dissolves the organic pellicle, chelates metal ions, or demineralizes enamel to release stain."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Lighten these teeth more readily than metal-containing stains' compares teeth with stains.",
+    "suggestion": "Write 'Why does it remove this color more readily than metal-containing stains?'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Hard' dentin in the box points to 'hypermineralized' and rules out A's demineralized zone.",
+    "suggestion": "Replace A with a feature compatible with hard dentin, e.g., an acid-resistant cementum layer."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B and D both rest on a single increment and C uses 'any' and 'every', leaving A as the familiar answer.",
+    "suggestion": "Offer other real stress-control ideas as distractors, e.g., a high-irradiance short cure of each layer or placing each increment against opposing walls."
+   }
+  ]
+ }
+]

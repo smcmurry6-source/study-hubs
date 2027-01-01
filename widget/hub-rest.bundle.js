@@ -162,7 +162,7 @@ playRankUp("trophy", masteryCard(i, H.hub), mockBusy);
 function hubCases(badges, m){
 var byHub = {}, here = H.hub;
 badges.forEach(function(b){ var i = String(b).indexOf(":"); if (i < 0) return; var k = b.slice(0, i), hb = b.slice(i + 1);
-if (HUB_TROPHIES.some(function(t){ return t.k === k; }) || TROPHIES.some(function(t){ return t.k === k; })) (byHub[hb] = byHub[hb] || {})[k] = 1; });
+if (R.hubTrophies(hb).some(function(t){ return t.k === k; }) || TROPHIES.some(function(t){ return t.k === k; })) (byHub[hb] = byHub[hb] || {})[k] = 1; });
 var mine = byHub[here] = byHub[here] || {};
 for (var i = 0; i <= m.lvl; i++) mine[MASTERY[i].k] = 1;
 var row = (mastery || []).filter(function(r){ return r.hub === here; })[0];
@@ -170,10 +170,10 @@ if (m.bank && row && row.seen >= m.bank) mine["seen-all"] = 1;
 (mastery || []).forEach(function(r){ if (r.seen > 0 && /^[a-z0-9-]+$/.test(r.hub) && HUB_NAMES[r.hub]) byHub[r.hub] = byHub[r.hub] || {}; });
 var hubs = Object.keys(byHub).filter(function(hb){ return hb === here || HUB_NAMES[hb]; }).sort(function(a, b){ return (a === here ? -1 : b === here ? 1 : 0) || (a < b ? -1 : 1); });
 return '<div class="sh-trophies-h"><span>Hub trophies</span></div>' + hubs.map(function(hb){
-var got = byHub[hb], n = HUB_TROPHIES.filter(function(t){ return got[t.k]; }).length;
-var found = TROPHIES.filter(function(t){ return t.secret && got[t.k] && !HUB_TROPHIES.some(function(x){ return x.k === t.k; }); });
-return '<details class="sh-hubcase"' + (hb === here ? ' open' : '') + '><summary><span>' + esc(hubName(hb)) + (hb === here ? ' <em>this hub</em>' : '') + '</span><b>' + n + ' / ' + HUB_TROPHIES.length + '</b></summary>' +
-'<div class="sh-trophies">' + HUB_TROPHIES.map(function(t){
+var got = byHub[hb], n = R.hubTrophies(hb).filter(function(t){ return got[t.k]; }).length;
+var found = TROPHIES.filter(function(t){ return t.secret && got[t.k] && !R.hubTrophies(hb).some(function(x){ return x.k === t.k; }); });
+return '<details class="sh-hubcase"' + (hb === here ? ' open' : '') + '><summary><span>' + esc(hubName(hb)) + (hb === here ? ' <em>this hub</em>' : '') + '</span><b>' + n + ' / ' + R.hubTrophies(hb).length + '</b></summary>' +
+'<div class="sh-trophies">' + R.hubTrophies(hb).map(function(t){
 var e = !!got[t.k], hidden = t.secret && !e;
 return '<button type="button" class="sh-trophy' + (e ? ' is-earned' : '') + '" data-htrophy="' + t.k + '" data-hub="' + esc(hb) + '" title="' + esc(hidden ? "Secret: tap for a clue" : t.d) + '">' +
 '<span class="sh-trophy-medal"' + (e && t.c ? ' style="color:' + t.c + '"' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
@@ -1533,7 +1533,7 @@ todo.forEach(function(b){ anim(b[0], [{ width: b[1] }, { width: b[2] }], { durat
 }
 var NAV_ATTRS = ["data-mode", "data-sub", "data-lec", "data-go", "data-qs", "data-view"];
 var NAV_SEL = NAV_ATTRS.map(function(a){ return "[" + a + "]"; }).join(", ") + ', [role="tab"]';
-var NAV_SKIP = ".qcard, #shstat-root, .gm-stage, [data-overlay], .sh-mk, .sh-ru";
+var NAV_SKIP = ".qcard, #shstat-root, .gm-stage, [data-overlay], .sh-mk, .sh-ru, .dp-game";
 var nav = null;
 function navClick(e){
 var b = e.target && e.target.closest ? e.target.closest(NAV_SEL) : null;
@@ -2724,6 +2724,13 @@ take(spread.map(hyItem), n);
 take(due, n); take(missed, n); take(near.map(hyItem), n); take(far.map(hyItem), n);
 return shuffle(out);
 }
+function prune(s){
+var in_ = {}, P = pool(), was = JSON.stringify(s.res); if (!P.length) return s;
+P.forEach(function(p){ in_[p.id] = 1; });
+s.items.forEach(function(it){ if (in_[it.id]) { if (s.res[it.id] === "x") delete s.res[it.id]; } else if (!has(s, it.id)) s.res[it.id] = "x"; });
+if (JSON.stringify(s.res) !== was) { if (round(s).length) finishCheck(s); saveSet(s); }
+return s;
+}
 function finishCheck(s){
 if (firstOpen(s) >= 0) return;
 if (!s.done) { s.done = true; markDay(); }
@@ -2731,7 +2738,7 @@ if (!s.done) { s.done = true; markDay(); }
 window.shDrill = {
 set: function(cb){
 if (!H || !hook()) { cb(null); return; }
-var s = loadSet(); if (s) { cb(s); return; }
+var s = loadSet(); if (s) { cb(prune(s)); return; }
 function choose(){
 var s2 = loadSet();
 if (!s2) {
@@ -4198,7 +4205,7 @@ p_choice: typeof d.choice === "number" ? d.choice : null,
 p_picks: order || (Array.isArray(d.picks) && d.picks.length ? d.picks : null),
 p_self: d.self ? isCorrect : null,
 p_v: (window.shQH && window.shQH.version && window.shQH.version(qid)) || null,
-p_ctx: d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim: isCorrect
+p_ctx: d.ctx === "game" ? "arcade" : d.ctx || null, p_request: gameId(), p_session: d.session || null, p_claim: isCorrect
 };
 var slim = { qid: qid, ctx: d.ctx || "", choice: args.p_choice, picks: Array.isArray(d.picks) && d.picks.length ? d.picks : null };
 if (d.session) {
@@ -4426,10 +4433,10 @@ return id;
 }, function(){ return null; });
 } catch (e) { return Promise.resolve(null); }
 },
-finishSession: function(id, score, total){
+finishSession: function(id, score, total, resumed){
 if (!supabase || AUTOMATED || !id) return Promise.resolve(null);
 var wait = gamePending[id] || []; delete gamePending[id];
-var info = sessionInfo[id] || {};
+var info = sessionInfo[id] || resumed || {};
 var args = { p_visitor: VISITOR_ID, p_session: id, p_score: score == null ? null : score, p_total: total == null ? null : total };
 return Promise.all(wait).then(function(){
 if (sessionWaiting(id)) { sessionHold(args, info); return { ok: true, held: true }; }
@@ -4478,11 +4485,11 @@ answerV2(d, isCorrect);
 var prevStreak = sessionCorrectStreak;
 if (isCorrect) {
 sessionCorrectStreak++;
-if (sessionCorrectStreak > 0 && sessionCorrectStreak % 5 === 0 && extraOn("sh_pref_cheers")) {
+if (sessionCorrectStreak > 0 && sessionCorrectStreak % 5 === 0 && !d.quiet && extraOn("sh_pref_cheers")) {
 fireConfetti();
 showStreakToast(shGreet(sessionCorrectStreak + " in a row") + "!", ICON_FLAME, { kind: "streak", ms: 3200 });
 }
-if (sessionCorrectStreak >= NUKE_STREAK_THRESHOLD && !nukeReady && nukePref() !== "off") {
+if (sessionCorrectStreak >= NUKE_STREAK_THRESHOLD && !nukeReady && !d.quiet && nukePref() !== "off") {
 nukeReady = true;
 safeRpc("record_nuke_unlock", { p_hub: HUB, p_visitor: VISITOR_ID });
 showNukeBadge();
@@ -4491,7 +4498,7 @@ showStreakToast(shGreet("Tactical nuke ready"), '<span class="sh-nuke-icon sh-nu
 } else {
 sessionCorrectStreak = 0;
 }
-try { document.dispatchEvent(new CustomEvent("sh:streak", { detail: { n: sessionCorrectStreak, prev: prevStreak } })); } catch (e) {}
+if (!d.quiet) try { document.dispatchEvent(new CustomEvent("sh:streak", { detail: { n: sessionCorrectStreak, prev: prevStreak } })); } catch (e) {}
 });
 var syncAnsweredNow = {}, lastSync = 0, syncBusy = false, bootstrapSyncPending = true;
 var qhHist = null;

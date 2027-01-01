@@ -1,0 +1,32 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"tags","severity":"low","detail":"Tagged cognitive level 3, but the item is straight recall of the ADA 2018 SDF frequency; nothing in the box changes the answer.","suggestion":"Retag cognitive level 1 (recall), or rewrite the stem so the box facts (primary teeth, cavitated coronal lesions) select which regimen applies."},
+{"check":"ambiguity","severity":"low","detail":"'His cavitated lesions' includes tooth T, which R02 then teaches is a poor SDF candidate (spontaneous night pain). The stem's plan contradicts the next item.","suggestion":"Say 'for the cavitated lesions on teeth E, F, K and L'."},
+{"check":"style","severity":"low","detail":"'How often does the ADA 2018 guideline apply it' is awkward wording: a guideline recommends, it does not apply.","suggestion":"'How often does the ADA 2018 guideline recommend applying it to arrest these lesions?'"}
+]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"Option D ('starts with no trigger') closely echoes the box ('without any trigger'), and it is the only option that names a symptom.","suggestion":"Reword D as 'Spontaneous pain that wakes him at night', or give one distractor a symptom too (e.g., 'Brief pain on chewing that stops at once')."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"C and D are an opposite pair (permanent black vs temporary brown), which points test-wise students to one of the two. Also, R04 later in the same set says the treated lesions turned 'dark and hard'; if items are visible together, R04 reveals R03's answer.","suggestion":"Make one distractor another plausible color change (e.g., 'Gray discoloration of the surrounding enamel only'), and in R04 say 'appear arrested' rather than describing the color."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"B (excavate, then reapply) still ends in reapplication, and the AAPD guide calls excavation optional rather than wrong; a stronger student could argue it is acceptable. The key holds because 'not necessary' makes C the simpler next step in an uncooperative 3-year-old.","suggestion":"Change B to something clearly off-guideline, such as 'Place an interim restoration without reapplying', or have the why line note that excavation adds a procedure the guide does not require."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"B ('Unassignable without a culture') is implausible; few students would pick it, so the item is effectively three options.","suggestion":"Replace B with a plausible error, e.g., 'Moderate risk, raised to high only if a new lesion appears at recall', or 'Low risk, because tooth 22's lesion is arrested'."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"B and C are mirror images (the same two numbers swapped), a pattern that tells test-wise students the key is one of the two.","suggestion":"Vary the distractor values (e.g., C: 'Roots at about 4.5, enamel at about 5.5') so that no pair is a pure swap."}
+]},
+{"id":"R07","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"The stem 'Which of the facial root lesions ... is active?' uses a singular verb, which implies exactly one lesion is active and rules out A (Neither) and C (Both) on grammar alone, leaving a 50/50.","suggestion":"Reword to 'Which of the facial root lesions on teeth 22 and 27, if any, are active?'"},
+{"check":"ambiguity","severity":"low","detail":"Tooth 27's lesion sits next to an existing root restoration, so it could be read as a secondary (recurrent) lesion. That does not change its activity, but a student may wonder whether the item is asking about it.","suggestion":"Optionally state 'adjacent to the margin of the existing root restoration' so the context is clear."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"'Her root lesions' includes tooth 22's lesion, which R07 shows is arrested and needs no arresting treatment.","suggestion":"Say 'her active root lesions' or 'her root caries'."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"B's why line rejects the inlay only because the guideline does not study indirect materials. That is a weak reason; the clinical reason (a conservative restoration of a small root lesion in a xerostomic, high-risk patient) is stronger.","suggestion":"Add that an indirect inlay is overtreatment for a small root lesion and gives none of glass ionomer's fluoride release and moisture tolerance."}
+]}
+]

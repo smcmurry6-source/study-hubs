@@ -1,0 +1,65 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem already identifies tooth 14 and asks for localization within it. A is the only option that identifies any part of the tooth. B and C describe the whole tooth, and D identifies only a side. A student can select the most anatomically specific answer without knowing the diagnostic value of cusp loading.",
+        "suggestion": "Give another option comparable anatomic precision. For example, add a marked occlusal contact on the distobuccal cusp to the findings and replace C with that finding. Explain why reproducing the familiar pain under isolated loading is more informative than a contact mark alone."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The finding of normal percussion is in the box, but the cited records do not address what percussion assesses in A.",
+        "suggestion": "Add EN-14, already used in R06, and explain that percussion assesses tenderness of the supporting tissues and cannot visualize the fracture line."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C describes tenderness to both percussion and biting as new, although biting already reproduces her pain at baseline.",
+        "suggestion": "Change C to 'New tenderness to vertical percussion' to make the change from baseline clear."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D is the best offered plan for timely cuspal coverage. The crack ending short of the chamber floor does not establish that sufficient sound coronal structure remains for an onlay, a case-specific choice under EN-115.",
+        "suggestion": "State that sound axial walls and accessible margins remain after removal of the amalgam, or key prompt cuspal coverage without specifying the design."
+      }
+    ]
+  }
+]

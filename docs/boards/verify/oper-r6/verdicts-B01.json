@@ -1,0 +1,110 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Only C gives the concentration two ways and uses the abbreviation NaF where B spells out sodium fluoride. The extra parenthetical draws attention to the key.",
+        "suggestion": "Use '1.1% sodium fluoride toothpaste or gel at least once daily' in C and keep the conversion to 5,000 ppm fluoride ion in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for D implies that cavitation and food packing settle the decision to restore. RST-5 addresses material selection once that decision has been made. R04 also discusses nonrestorative management of cavitated root lesions.",
+        "suggestion": "Start with 'Once restoration of this vital tooth has been selected, the ADA suggests either resin-modified or conventional glass ionomer for the root lesion.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem can be read as asking whether any reviewed trial found an increase. A and the repeated statement that 'the trials' detected no difference imply a uniform result. PRP-7 reports that multiple trials found no significant difference and describes the general pattern. It provides neither a pooled significance test nor a result for every trial.",
+        "suggestion": "Ask 'According to the 2025 systematic review, which outcomes generally showed a statistically significant increase when liners were omitted?' Keep A and describe the general finding across trials in the explanation and option feedback. Mention the limited study quality and avoid implying proven equivalence."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem supplies the trial population and asks students to recall the findings. They can select A without interpreting tooth 19's findings, which weakens the level 3 tag.",
+        "suggestion": "Lower the cognitive level or ask what evidence-based counseling the dentist should give about omitting a liner on tooth 19."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's feedback stops at omission from the approximal list. NRT-6 supplies the more specific reason the panel discourages 10% CPP-ACP when other options are accessible.",
+        "suggestion": "Explain that the panel suggests avoiding 10% CPP-ACP for noncavitated coronal lesions when fluoride interventions, sealants or resin infiltration are accessible."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A's 'Every 1 month' is awkward.",
+        "suggestion": "Use 'Every month' in A."
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "If these separate cases are presented in sequence with immediate feedback, R07's explanation and memory cue teach the exact 2022 review comparison used to distinguish D from B here.",
+        "suggestion": "Keep R07 and R12 in separate practice sessions or defer feedback until both have been answered."
+      }
+    ]
+  }
+]

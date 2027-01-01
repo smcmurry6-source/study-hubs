@@ -1,0 +1,11 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low",
+     "detail": "A (the key) is the only option without a 'because' clause; B, C and D all read 'It is/Its gauge is ..., because ...'. The key stands out by form, though the difference doesn't tell a student why it is right.",
+     "suggestion": "Optional: give A the same shape, e.g. 'It could be nearly full or fairly low, because the pressure holds while any liquid is left', or take 'because' out of one or two distractors."},
+    {"check": "citation", "severity": "low",
+     "detail": "The 745 psi figure is correct for nitrous oxide at about 70 F (20-21 C), but neither printed fact record gives it. The key doesn't depend on the number, only on the two gauges matching in the same room.",
+     "suggestion": "Optional: add the nominal 745 psi to PRS-6 so the stem's number has a source. No change to the item is needed."}
+  ]}
+]

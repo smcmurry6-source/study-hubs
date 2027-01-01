@@ -1,0 +1,33 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"Option B builds its own refutation into the wording ('without demineralization') while the box states soft dentin at the base, so it eliminates itself without content knowledge.","suggestion":"Shorten B to 'Marginal gap from polymerization shrinkage' so the student has to reason that a gap alone does not explain soft dentin and a radiolucency."},
+{"check":"ambiguity","severity":"low","detail":"A radiolucency at a composite margin can also be a low-radiopacity adhesive or liner. The key still holds because soft dentin and plaque are in the box, but the explanation leans on the radiograph as if it were conclusive.","suggestion":"In the explanation, call the soft, plaque-covered dentin the deciding sign and the radiolucency supporting evidence."}
+]},
+{"id":"R02","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"Case-set cross-cue: the key's wording 'Remove the caries at the ditch' tells the student that the R01 defect is caries, which gives away R01's key (D, secondary caries) when both items are visible or answered in sequence before feedback.","suggestion":"Reword D without naming the diagnosis, e.g. 'Excavate the defect at the mesio-occlusal margin and repair it with composite'."},
+{"check":"ambiguity","severity":"low","detail":"Repair is the best answer only if the carious dentin is confined to the margin. The box gives the ditch as 1 mm with soft dentin 'at its base' but never says how far the lesion runs under the restoration, or whether the margin is occlusal or in the proximal box.","suggestion":"Add to the findings: 'explorer and radiograph show the soft dentin is limited to the margin; the remainder of the restoration is well bonded.'"},
+{"check":"rationale","severity":"low","detail":"B's 'why' line calls the ditch 'cavitated' and 'not cleansable', but the box never uses those words.","suggestion":"Say in the box that the ditch is cavitated and catches an explorer, or soften the 'why' line to match the box."}
+]},
+{"id":"R03","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"The stem asks for a 'factor in his history', but A is the only option that is a clinical judgment ('high caries risk') rather than a fact stated in the box. B, C and D are copied straight from the history, so A stands out as the synthesized, sophisticated choice, and 'high' carries the answer.","suggestion":"Make every option a concrete history item and have the student infer caries risk, e.g. A 'His three new carious lesions in the past 2 years' (or 'His 3 to 4 regular sodas a day'), B 'His smoking history', C 'His reflux disease', D 'His age'."},
+{"check":"rationale","severity":"low","detail":"The 'why' lines for B, C and D rest only on 'not among the predictors the meta-analysis identified'. The source was read from its abstract only, and a variable not reported is not the same as one tested and found not to matter.","suggestion":"Add the clinical reason to each: he quit smoking 10 years ago; reflux erodes enamel but is not a major cause of composite failure; age alone is not a failure predictor once caries risk is accounted for."}
+]},
+{"id":"R04","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"Odd one out: A, B and D all begin 'Replace it' and only C says 'Leave it in place', so a test-wise student picks C without knowing FDA's position. D (hypertension as an FDA risk group) is also implausible, which makes the item easier still (difficulty 1).","suggestion":"Balance the options, e.g. two 'leave' options and two 'replace' options: 'Leave it in place, since FDA does not recommend removing intact amalgam' (key); 'Leave it, but FDA says no new amalgam should be placed in any adult' (wrong); 'Replace it, since removal lowers his overall mercury vapor exposure'; 'Replace it, since amalgam over 10 years old should be removed per FDA'."},
+{"check":"citation","severity":"low","detail":"The fact record notes that the 2020 FDA announcement URL no longer resolves, and the ADA page phrases the groups as people in whom amalgam should be 'avoided'. The key itself is fine.","suggestion":"Cite the current FDA Dental Amalgam Fillings page by its title in the explanation instead of '2020 recommendations' alone, or say 'FDA's current recommendations (2020)'."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"tags","severity":"low","detail":"The item uses nothing from the patient box; it is a stand-alone recall of a conversion fact placed inside a case set.","suggestion":"Acceptable as is. If case items should use the case, tie it in, e.g. ask which product strength to dispense given her timeline."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"A 4-year-old composite in a 3-cups-a-day coffee drinker may carry surface stain that peroxide removes, so slight apparent lightening is possible. The ADA's 'do not change color' supports B as the best answer, but a strong student could hesitate.","suggestion":"Optionally add 'polished, with no surface stain' to the tooth 8 finding."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"D uses the absolute 'only', which no other option uses, so it is easy to eliminate.","suggestion":"Reword D as 'It usually persists until a potassium nitrate gel is applied'."},
+{"check":"rationale","severity":"low","detail":"D's 'why' line cites the ADA's point that potassium nitrate pretreatment needs further research. That is about preventing sensitivity, not about whether sensitivity clears without treatment.","suggestion":"Rest D's 'why' line on the transient, self-limiting course (it clears by about day 4 after treatment without any agent) and drop or qualify the pretreatment point."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"Within the case set, R06 teaches that composite keeps its shade, which eliminates R08's B and half the reasoning for A, so the two items overlap.","suggestion":"Acceptable. Alternatively rewrite B around a different misconception, e.g. 'Before whitening, so the composite seals the chip from the peroxide'."},
+{"check":"rationale","severity":"low","detail":"The explanation leaves out shade rebound: the bleached shade settles over about 1 to 2 weeks, which is a second reason to delay the shade match. 'Delayed for a time' is vague but matches the fact record's guidance not to give a number for vital bleaching.","suggestion":"Add a sentence on letting the shade stabilize before matching."}
+]}
+]

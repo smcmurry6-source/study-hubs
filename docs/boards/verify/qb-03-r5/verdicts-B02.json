@@ -1,0 +1,32 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box rules out the angles (no retromolar bruising) but reports nothing from a condylar exam, so the condyles are reached partly by exclusion and by age-related frequency. The key still holds: bilateral early molar contact argues against C and D, and the absent retromolar bruising argues against B.", "suggestion": "Optional: add one condylar finding, e.g. 'tender in front of both ears', if an easier item is wanted; otherwise leave it."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'About' is in the stem and repeated in all four options.", "suggestion": "Drop 'About' from the options (0.5%, 5%, 20%, 50%) or from the stem."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The cited quotes establish that endospores are dehydrated, have a cortex and coat, and resist heat and chemicals, but none explicitly says that the dehydrated core and layers cause the resistance, which is what the stem asks ('best explains why'). The link is standard microbiology and correct.", "suggestion": "Add a source quote that ties core dehydration (and the cortex and coat) to heat and chemical resistance."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "No time frame is given for the loss; ridge-width figures depend on the follow-up time. The answer does not change, since B is the only choice with both the right ceiling and the right side.", "suggestion": "Add a time frame if the source supports one, e.g. 'over the following year'."},
+    {"check": "citation", "severity": "low", "detail": "The stem applies the 'up to half' figure to tooth 7, while the cited record gives it for single-tooth extractions in general and says incisor areas resorb less than molar areas. A careful student could use that to argue for C. 'Up to' keeps B correct, and losses near half are reported at anterior sites too.", "suggestion": "Ask about a single-tooth extraction in general, or use a premolar or molar site; or say in the explanation that the figure is an upper limit and that molar sites lose more on average."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The explanation says the liver makes less of both clotting and anticlotting proteins and that the INR reflects only part of the change. This is correct, but the cited quotes only say hemostasis is 'rebalanced' and that the PT doesn't describe it; none mentions the anticlotting proteins.", "suggestion": "Add a source quote on reduced protein C, protein S and antithrombin in cirrhosis."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation covers closure only and leaves out what a general dentist also does: refer promptly if not trained in flap closure, and give sinus precautions (no nose blowing, no straws or smoking).", "suggestion": "Add a short sentence on prompt referral and sinus precautions, if a cited record supports it."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem negates nearly every removal criterion in a row (firm, intact, no drainage, no radiolucency, no interference with reduction), which steers test-wise students toward keeping the tooth. These facts are needed for a single best answer, so this is acceptable.", "suggestion": "Optional: move the findings into a patient box so they read as exam findings instead of a checklist."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option C's 'along the occlusal plane' suggests frictional keratosis or linea alba, which makes the cheek easier to dismiss for a reason the item isn't testing.", "suggestion": "Use 'Buccal mucosa near the molars' or just 'Buccal mucosa'."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Why B gives the certainty for each product against placebo (moderate) but not for the head-to-head comparison, which the record rates low-certainty (2 trials). That is the reason 'neither has proved better' is not the same as 'they are equal'.", "suggestion": "Say 'The two trials that compared them gave low-certainty evidence and did not show the gel to be better.'"},
+    {"check": "style", "severity": "low", "detail": "The box writes 'mmHg'; the other items in the batch write 'mm Hg'.", "suggestion": "Change to 'BP 118/72 mm Hg'."}
+  ]}
+]

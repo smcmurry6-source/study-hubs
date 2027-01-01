@@ -1,0 +1,218 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0215",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem gives the ball as '5 mm wide' and says only that it 'measures 6 mm' on the image. A panoramic image can enlarge width and height by different amounts, and the measurement being corrected (crest to canal) is vertical. The cited method (RXI-24) divides ball height by ball height. As written, the stem points the reader to the ball's width.",
+          "suggestion": "Say 'A metal ball 5 mm in diameter was held at the site. On the image, the ball is 6 mm tall', and add to the explanation that the vertical size is used because the bone height is vertical."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0217",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "The head movement in the key (D) does not produce the beam angle the stem asks for at this site. For an upper MOLAR the beam enters from the cheek, nearly at right angles to the front-to-back plane of the head. Tipping the chin down turns the head about its left-right axis, so it changes the vertical angle for a beam from the front (incisors) but hardly at all for a beam from the side: a 30 degree chin tip gives only about 5 degrees at a horizontal angle of 80 degrees. For a molar, the head has to lean sideways, with the top of the head toward the unit. The explanation ('with the chin down, a level beam meets the upper teeth from above') and why C ('makes the beam come from below') have the same error. A student who follows this would get an elongated molar image.",
+          "suggestion": "Simplest: change the site to an upper front tooth ('An upper central incisor image needs the beam to come from above') and keep the options; in why C, 'a lower tooth' becomes 'a lower front tooth'. Or keep the molar and change C and D to 'have the patient lean the head away from the unit' and 'lean the head toward the unit', with the key on toward. Also limit RXS-24's 'chin down for an upper view' condition to front teeth."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The lead-in asks only 'Which setup protects the dentist best?'. In C and D the unit is level with the shield in place, so they protect the dentist equally; they differ only in the image angle. Read literally, C is as correct as D, and its own why line concedes 'The unit is right'.",
+          "suggestion": "Ask for both things: 'Which setup gives this angle and protects the dentist best?'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The direction of the head tip, which decides between C and D, is not in any printed quote. RXS-24 gives it only as a condition, described as geometry plus a page that could not be quoted.",
+          "suggestion": "Add a quotable source for the head position by tooth region, or label the direction as worked-out geometry in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Beam aimed higher' in the key can mean moving the cone up or pointing the beam upward (changing the vertical angle). The fix for this cone cut is to move the cone up so it covers the sensor, not to change the angle.",
+          "suggestion": "Use 'with the cone moved up' in D and 'with the cone moved down' in B."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The key keeps 'the sensor in the same place' and the explanation implies this uncovers the upper bone. In the image the sensor sits low: the bite tab is above its center, and the lower first molar's cusp-to-crest distance, measured up from the upper molar's cusps, reaches about the top edge of the sensor. Raising the beam alone may show little of the upper crest. D is still clearly the best option.",
+          "suggestion": "Drop 'and the sensor in the same place' from B and D, or add to the explanation that the dentist should also check that the sensor reaches the upper bone."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited facts support the cone cut and when to retake, but no quote gives the direction of the correction (move the beam toward the blank band), which decides between B and D.",
+          "suggestion": "Add a source line for the direction, or say in the explanation that it follows from the blank band being the part the beam missed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "SCR-3 (definitions of PPV and NPV) supports nothing the key, the explanation or the why lines say; none of them uses predictive values.",
+          "suggestion": "Remove SCR-3, or add a sentence that a positive call is less trustworthy where decay is rare."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "17 divided by 3.1 is 5.48, so the slip that B and D are built on gives about 5.5, not 'about 5'. A student who makes it may look for 5.5 or 6.",
+          "suggestion": "Change B to 'About 5.5 days' and D to 'About 5.5 years', and in why D use 'about 17,000 microsieverts'. In the explanation, say 'about 5.5'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0216",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation adds 'whether it is damaging the next root', but the stem and option C mention only that the canine can't be located.",
+          "suggestion": "Write 'and whether it could be damaging the next root', or leave that clause out."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The two 2026 quotes under RXS-22 are fragments ('Patients without evidence', 'surfaces cannot be visualized or') that don't show the claim on their own. Only the 2012 quote states it in full.",
+          "suggestion": "Quote the full 2026 Table 2 sentence, so the current guideline carries the claim."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says only 'bitewings'. Some panoramic units take extraoral bitewings, which this rule would not cover, so the key assumes a sensor inside the mouth without saying so.",
+          "suggestion": "In the explanation, write 'Standard bitewings use a sensor inside the mouth', or put 'standard bitewings' in the stem."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The rule and the ADA position are both given, so the only outside knowledge needed is that a bitewing is taken inside the mouth and a panoramic image is not. The rest is reading the rule closely.",
+          "suggestion": "Lower the difficulty to 1, or keep 2 and accept it as an item on applying a rule."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

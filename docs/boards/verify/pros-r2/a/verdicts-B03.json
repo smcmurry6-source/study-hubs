@@ -1,0 +1,36 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The stem announces that the gap is 'far wider than McLean's widely cited limit', which points straight at the consequences of a marginal gap (option A). It also asks for a measurement that can't be made with an explorer. The 120 µm figure is trivia here: it adds nothing to the diagnosis.","suggestion":"Drop the McLean clause and let the box findings (explorer drops in, soft dentin, radiolucency under the margin) carry the diagnosis, e.g. 'What most likely explains the findings at the distal margin of tooth 12?'"},
+{"check":"distractor","severity":"low","detail":"B's 'why' line rests partly on 'the box records no dry mouth', but amlodipine and metoprolol are both linked to xerostomia. The stronger reason is that the lesion is confined to the open margin.","suggestion":"Lead B's why line with the site argument (the lesion is confined to the open margin, not spread across exposed roots); keep the no-dry-mouth point second."}
+]},
+{"id":"R02","verdict":"fix","issues":[
+{"check":"ambiguity","severity":"medium","detail":"An 'esthetic try-in scheduled for the next day' after the final impression is not a realistic timeline: a lab can't return a crown in one day. The detail exists only to eliminate ferric sulfate (D), so students may be confused about what is being tried in.","suggestion":"Make the next-day event plausible, e.g. 'he gives a client presentation tomorrow and the provisional crown will be evaluated for esthetics at that time' or 'the provisional's esthetics will be checked at a visit tomorrow', or simply say the margin is in his smile line and gingival staining must be avoided."},
+{"check":"rationale","severity":"low","detail":"The explanation cites 'a 2016 review' by year. That reads as source-tracking rather than teaching. 'Contraindicated with beta-blockers' is one review's absolute statement, and metoprolol is cardioselective.","suggestion":"Say 'epinephrine cord is avoided in uncontrolled hypertension and in patients taking beta-blockers' without naming the review's year."}
+]},
+{"id":"R03","verdict":"fix","issues":[
+{"check":"ambiguity","severity":"medium","detail":"The stem says the sulcus was rinsed, and the rationale uses that rinse to rule out hemostatic residue (A). It never explains why the same rinse would not also remove latex contamination (B). R02 established that an aluminum chloride cord was used, so A is a live alternative, and the item relies on an unstated asymmetry: water does not reliably remove the sulfur contamination from latex, while it does remove aluminum chloride.","suggestion":"State in the explanation and in B's why line that rinsing with water does not reliably remove the latex contamination (it needs cleaning, e.g. with hydrogen peroxide or chlorhexidine, per a cited source), or remove the cord or hemostatic from the scenario."},
+{"check":"citation","severity":"medium","detail":"IMR-5's own conditions note that the cited 2011 study found no inhibition from cords handled with latex gloves under clinical-like conditions, which is close to this scenario (the gloves touched while the cord was removed). The cited source only partly supports the key's mechanism.","suggestion":"Emphasize direct glove contact with the prepared tooth surface (already in the stem). Add a source showing direct latex contact with the preparation inhibits PVS, or soften the explanation to 'the most commonly accepted cause'."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"D (translucency) is easy to eliminate because it is not a Munsell dimension. The stem's lighting and moisture details are padding that the question never uses.","suggestion":"Optionally replace D with a more tempting order distractor, or trim the stem to the question."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"B's 'shared equally' is an extreme qualifier that makes it easy to eliminate.","suggestion":"Reword B as 'The technician's, after confirming with the dentist by phone' to make it more tempting."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation doesn't mention that forced eruption usually needs a supracrestal fiberotomy, or minor gingival recontouring afterward, and a stabilization period. A student may think forced eruption alone finishes the job.","suggestion":"Add a clause: 'with a fiberotomy and a retention period, so bone and gingiva are not pulled coronally with the root'."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation calls retention 'the post's only job'. That absolute is slightly overstated: a post also anchors the core against displacement under function, which is still retention.","suggestion":"Say 'the post's job is to retain the core'."}
+]},
+{"id":"R08","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"Three of the four options are metal posts (cast gold, titanium, stainless steel) with essentially the same 'why' (far stiffer than dentin). The key is the odd one out, so students can answer without knowing the content, and B, C and D are effectively the same answer.","suggestion":"Replace one metal distractor with a nonmetal stiff post, e.g. 'Prefabricated zirconia post' (esthetic but very stiff, about 200 GPa, and associated with unrestorable root fractures), so the item tests modulus rather than metal versus nonmetal."},
+{"check":"style","severity":"low","detail":"The stem 'A prefabricated or custom post will be chosen before the core is built' is awkward.","suggestion":"Rephrase: 'Which post for tooth 8 carries the lowest risk of root fracture?'"}
+]},
+{"id":"R09","verdict":"pass","issues":[
+{"check":"current","severity":"low","detail":"Many texts teach 4-5 mm of gutta-percha (minimum 4 mm). '3-5 mm' follows one source, and no competing option conflicts with it.","suggestion":"Optionally state 'about 4-5 mm (never less than 3 mm)' in the explanation."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+{"check":"style","severity":"low","detail":"B's why line is a sentence fragment ('Trusting a self-adhesive cement to bond on its own: ...').","suggestion":"Rewrite: 'A self-adhesive cement alone does not bond durably to glass ceramics; they still need the HF etch and silane.'"}
+]}
+]

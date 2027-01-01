@@ -1,0 +1,35 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Option D states the computed 3 mm deficit, which tells the student there is a space shortage. Option C ('observation alone for twelve more months') is a weak distractor.", "suggestion": "Reword D to 'Analyze diagnostic records to plan space regaining' and make C 'Reassess with a radiograph in six months'."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A is the only hedged option ('can lessen', 'may still be needed'). B ('reliably predict'), C ('corrects ... without') and D ('finishes early, halting') are all flat overclaims, so a test-wise student can pick A without knowing anything about Class III growth.", "suggestion": "Make the distractors equally measured, e.g. B 'Baseline tracings usually identify who will avoid surgery', C 'Waiting until growth ends usually gives the best chance of avoiding surgery', D 'Early maxillary protraction usually removes the later surgical need'. Keep the four the same length and tone."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A and B are near-identical loop designs, so both can be eliminated as a pair, and the name 'transpalatal arch' itself signals that it crosses both sides. Acceptable for a level 1, difficulty 1 recall item.", "suggestion": "Optional: swap A for 'Lower lingual holding arch' style phrasing only if the stem is inverted (which is bilateral), or leave as is."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "medium", "detail": "The keyed counseling point (D, easing crowding) does not address this child's problem: no crowding is recorded, and the complaint and findings are a functional shift with posterior crossbite. The most relevant counseling (early correction improves function and reduces mandibular asymmetry, OSC-10) appears only in the explanation.", "suggestion": "Replace D with 'Early correction can improve function and reduce jaw asymmetry' and cite OSC-10, or add documented crowding to the Findings."},
+    {"check": "giveaway", "severity": "medium", "detail": "D is the only hedged option ('can ease') against 'confirms', 'improves' and 'primarily serves to prevent', and it echoes 'narrow' from the Findings.", "suggestion": "Give the distractors the same tone, e.g. 'Early correction can lower the later risk of TMD', and avoid 'narrow' only in the key."},
+    {"check": "ambiguity", "severity": "low", "detail": "The stem has the dentist recommending orthodontic assessment although the box says orthodontic records already confirm a narrow maxilla.", "suggestion": "Stem: 'While discussing possible palatal expansion, which counseling point is most accurate?'"}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The classic division 2 picture (upper central incisors retroclined, laterals often flared) is never mentioned. The line 'All four upper incisors share a uniform axial inclination' is artificial and describes only the less typical pattern.", "suggestion": "Add to the explanation that the central incisors are typically retroclined while the laterals may be proclined, and consider dropping the 'uniform inclination' finding."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "D is the only benign assessment option. A and B defeat themselves through their purpose clauses (extracting canines 'to preserve total arch length', a space maintainer 'to relieve the crowding'), and C defers checking until the second molars erupt. The key can be picked by 'assess first' alone.", "suggestion": "Use plausible management distractors without self-refuting clauses, e.g. A 'Extract mandibular primary canines to align the incisors', B 'Place a lower lingual holding arch at this visit', C 'Reduce the mesial surfaces of the primary canines now'."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "The complaint is that the appliance presses into the gums and only A does anything sensible about it. B (remove permanently with no replacement plan) and C and D (both leave the appliance 'unchanged') can be rejected with no dental knowledge.", "suggestion": "Use competing real actions, e.g. 'Remove the appliance and monitor tooth 28 without a maintainer', 'Trim the loop free of the abutment contact and keep the band', 'Replace it with a distal shoe'. Drop 'unchanged' and 'without planning replacement'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Until adjacent permanent teeth erupt' is the AAPD wording, but tooth 30, the obvious adjacent permanent tooth, has already erupted and the clinical concern is tooth 29.", "suggestion": "Write 'hold gain until tooth 29 and adjacent permanent teeth erupt'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Pure definition matching with 'no overlap' stated in the box; difficulty 2 is generous.", "suggestion": "Tag difficulty 1."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B is a promise to the parent rather than a next clinical step and is easy to discard.", "suggestion": "Replace B with a plausible action such as 'Apply a space maintainer and reassess in a year'."},
+    {"check": "style", "severity": "low", "detail": "The box is nearly a clone of R01 (midline supernumerary, tooth 9 erupted, tooth E exfoliated), so seeing one primes the other.", "suggestion": "Vary the obstructed tooth details or keep the two apart in any set."}
+  ]}
+]

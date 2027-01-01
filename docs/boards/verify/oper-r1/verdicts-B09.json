@@ -1,0 +1,29 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"Option A specifies 35% hydrogen peroxide with heat, but its why line and the explanation speak of 30-35% peroxide generally and never say that heat (thermocatalytic bleaching) is itself the added risk factor for external cervical resorption, which is the textbook reason A is worst.","suggestion":"Why A: 'High-concentration peroxide activated by heat (thermocatalytic) is the combination most linked to external cervical resorption; it is no longer recommended.'"},
+{"check":"giveaway","severity":"low","detail":"The options pair up (A/C peroxide, B/D perborate) and only C and D mention a barrier. A student can pick the option that has both 'perborate' and 'barrier' by elimination, without knowing the resorption point.","suggestion":"Mention the barrier in A as well (e.g., 'over a barrier, activated by heat') so the barrier stops being a cue and the item tests the choice of agent."}
+]},
+{"id":"R02","verdict":"fix","issues":[
+{"check":"ambiguity","severity":"medium","detail":"Key C says microabrasion 'masks deeper lesions less well', but the box never says how deep the lesions are (only 'opaque, chalky, hard, intact'). The cited source supports less masking than infiltration in general (less refractive-index reduction, recurrence), not specifically for deeper lesions. As written, the key leans on a fact that is not in the case.","suggestion":"Either add depth to the findings (e.g., 'lesions extend well into the enamel on transillumination') or reword C to 'It removes enamel and masks the lesions less well than infiltration'."},
+{"check":"rationale","severity":"low","detail":"The stem and explanation present infiltration's superiority as settled. The cited fact itself notes that clinical RCT evidence is limited (one 2022 systematic review).","suggestion":"Soften the explanation to 'current reviews favor resin infiltration'."},
+{"check":"tags","severity":"low","detail":"Cognitive level 3 is high. The item asks for a recall-level comparison of the two techniques, and the case details (cetirizine, allergic rhinitis) play no part.","suggestion":"Tag it cognitive level 2, or make the case drive the decision (e.g., depth or time since debonding)."}
+]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"D is the only option that adds a protective step. A, B and C each do nothing or harm the cement, so test-wise students lean to D.","suggestion":"Acceptable as written. Optionally replace B with a plausible but wrong protective step (e.g., 'Finish and polish it with a wet diamond right away')."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"Many texts describe self-adhesive resin cements' adhesion to tooth as mainly micromechanical, with only weak chemical interaction. A well-read student could hesitate over A, although D is clearly the best exception.","suggestion":"Why A: 'bonds micromechanically and chemically: its acidic phosphate monomers ... interact with hydroxyapatite', which matches the classification the source uses."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation's strength ranking and the memory cue leave out leucite-reinforced glass ceramic (option A), even though it is a distractor. Why A also never says what leucite ceramic is indicated for (veneers, inlays, anterior single crowns) or that it is weaker than lithium disilicate.","suggestion":"Make the ladder 'feldspathic < leucite-reinforced < lithium disilicate < zirconia', and in why A say it is limited to single units."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The stem's 'lighten' is echoed only by the key's 'lighter forms', and B is the only option that names a chemical mechanism. A, C and D each describe a different technique (bleaching does not deposit anything, microabrasion, resin infiltration).","suggestion":"Reword B to 'It oxidizes the double bonds of organic chromogens' (drop 'to lighter forms'). Optionally make one distractor a chemical mechanism too (e.g., 'It reduces metal sulfides to colorless ions')."},
+{"check":"style","severity":"low","detail":"'organic chromogens' double bonds' is an awkward possessive.","suggestion":"'the double bonds of organic chromogens'"}
+]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The box says the child cooperates only for a brief knee-to-knee exam and screams. Hand excavation and glass ionomer placement in four teeth may not be feasible; silver diamine fluoride is the other AAPD-supported interim option. It is not offered, so C stays the best answer, but students who know SDF may be uneasy.","suggestion":"Add to the box that he tolerates short procedures in a knee-to-knee position, or note SDF in the explanation as an alternative interim measure. Do not add it as an option."},
+{"check":"giveaway","severity":"low","detail":"The stem's 'while he waits' is echoed by 'interim' in the key only.","suggestion":"Drop 'interim' from C ('Hand excavation and high-viscosity glass ionomer'), or describe A as 'Defer treatment until the general anesthesia visit'."}
+]}
+]

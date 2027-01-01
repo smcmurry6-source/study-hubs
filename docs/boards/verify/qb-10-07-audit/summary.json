@@ -1,0 +1,348 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 13,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0236",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and the why for C say things no cited fact covers: low thyroid hormone slowing growth and puberty, and low growth hormone not affecting the aorta. Both are true, but unsourced here.",
+          "suggestion": "Add a fact on hypothyroidism and growth hormone deficiency as causes of short stature, or leave as common knowledge."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale",
+        "copy",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The first foundation knowledge tag is FK2 (physics and chemistry). The item tests which patients with iron deficiency are likely to be bleeding, which is disease and risk.",
+          "suggestion": "Make FK6 the main tag and drop FK2."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Iron pills refill his stores whatever the cause' is overstated: poor absorption or fast ongoing bleeding can stop iron pills from working. The cited fact says only that a good response does not show where the iron went.",
+          "suggestion": "Write 'Iron pills can refill his stores even while he is still bleeding slowly, so feeling well does not settle it.'"
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The why for B says 'At his age and with no periods', which reads oddly about a man.",
+          "suggestion": "Write 'A man has no monthly blood loss to explain low iron, so hidden bleeding is a common cause and has to be ruled out.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "GPS-1 (cracks at the mouth corners) supports nothing in the item.",
+          "suggestion": "Drop GPS-1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0239",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Choice A can be reached by elimination without knowing the cystic fibrosis rule. C (emphysema) and D (asthma) are plainly not infections, and B is defused by general knowledge that HIV does not spread by sitting nearby, plus 'no detectable virus'. A is also the only choice that shares the patient's disease, so a student who spots cystic fibrosis in the vignette sees the match at once.",
+          "suggestion": "Test the rule itself. For example: 'Another patient with cystic fibrosis is booked at the same time. What is the best plan?' with choices such as: take each straight to a separate room, both masked (key); seat them together, since they carry the same germs; seat them 3 feet apart with masks; mask only the one who is coughing."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Better still, book them on different days' is not in GIM-28 or its quotes.",
+          "suggestion": "Cite a source for separate scheduling or cut the sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0244",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the gene 'must be on another chromosome', while GGD-33 says father to son makes X-linked inheritance 'very unlikely' because the mother could carry a change. The clear family of Carl's wife makes this acceptable, but the wording is absolute.",
+          "suggestion": "Keep the sentence about his wife's family right beside the claim, or write 'the gene is almost certainly on another chromosome'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0237",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense alone gets to C. The stem asks what was there before the fall. A is the injury itself, and B and D just describe the small, crooked jaw whose date is in question. C is the only finding away from the jaw and the only one that a fall plainly could not cause, so a student who has never heard of craniofacial microsomia still picks it.",
+          "suggestion": "Ask for the diagnosis: 'Which condition best explains all of the findings?' with choices such as: craniofacial microsomia (key); an old fracture of the left condyle; juvenile arthritis of the left joint; overgrowth of the right condyle. The old fracture then becomes a real competitor that only the ear finding rules out."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says a condyle broken at age 3 can stop growing. The only quote offered is follow-up advice 'to exclude asymmetries and ankylosis', which supports it only indirectly.",
+          "suggestion": "Add a quote that says directly that an early condylar fracture can disturb growth of the jaw."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0240",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem gives the answer away. It asks what shows that people 'live longer', and B and C are about tumors, so only A and D measure life or death. D is then the only choice of the four with no comparison group, though the stem promises a randomized trial. A reader with no training in surrogates or trial design would choose A.",
+          "suggestion": "Drop 'randomized' from the stem and make every choice a comparison. For example, change D to 'Two-year survival was 53% on the drug and 40% in patients treated ten years earlier'. Or ask what is wrong with the claim 'it shrank tumors in half of patients, so it will help him live longer'."
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "A gives two percentages with no confidence interval, p value or group size, so 47% against 60% could be chance in a small trial. The explanation does not mention this.",
+          "suggestion": "Add the group sizes or a confidence interval to A, or say in the explanation that the trial must also be large enough to rule out chance."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is weak: the stem says that Ana has a second, unchanged copy, so 'none of her collagen is normal' contradicts it.",
+          "suggestion": "Replace D with a belief a student might hold, such as 'Neither, because both changes affect the same gene'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Ana makes about half the usual amount of collagen' and 'the mildest form' are sourced for COL1A1. The stem says only 'a gene for type I collagen', which could also be COL1A2, where losing one copy acts differently.",
+          "suggestion": "Name the gene in the stem: 'the COL1A1 gene, which makes a type I collagen chain'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0243",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The word 'urgent' in the stem turns the item into a ranking by how serious each choice sounds. Kidney damage obviously outranks fear and fluid, so the most tempting wrong answer (D, prednisone) drops out with no knowledge of renal crisis. A is ruled out by the listed readings. C is also the only choice that points to the history ('from her disease').",
+          "suggestion": "Ask 'What is the most likely cause of this blood pressure?' and reword C as 'Sudden damage to small kidney vessels', without 'her disease'. The early, widespread disease, the prednisone dose and the sudden rise still make C the single best answer."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why for B does not answer the stem. The stem asks which cause is most urgent, but B is rejected for being rare and less likely. An adrenal tumor with a pressure of 178/106 and a headache is also urgent, so a student could fairly argue the point.",
+          "suggestion": "Changing the stem to 'most likely cause' makes the why for B correct as written."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'The kidneys can fail within days' is not in GIM-27 or its quotes.",
+          "suggestion": "Write 'the kidneys can fail quickly', or add a source for the time course."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0232",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Core antibody comes from infection, never from the vaccine' is followed by 'The result can also be a false alarm'. The first sentence reads as if a positive test always proves infection.",
+          "suggestion": "Write 'True core antibody comes from infection, never from the vaccine', and move the false alarm sentence next to it."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (the antibody blocks the drug) is the weakest choice, and few students will consider it.",
+          "suggestion": "Try 'The drug could give a false negative on later hepatitis B tests' or another worry tied to losing B cells, once it is checked against a source."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Tooth 30 needs extraction and the infusion is two weeks away, but the explanation says only to use standard precautions. It misses the obvious practical point, timing.",
+          "suggestion": "Add a short clause on asking the rheumatologist about the timing of the extraction, with a source."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0241",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for A says what a slipped lens fits but never why it is wrong here.",
+          "suggestion": "Add 'It does not notch the incisors or explain her hearing loss.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only choice that describes active disease ('inflamed'), which hints at an infection. The other three are fixed traits.",
+          "suggestion": "Shorten C to 'Cloudy corneas' and keep 'inflamed' for the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0238",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Watery stools for four weeks' echoes rotavirus, which students know as a cause of diarrhea, so some could pick C by association and not because it is the live vaccine.",
+          "suggestion": "Keep the finding, since it is part of the picture, but consider 'Poor feeding and loose stools' to weaken the echo."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0242",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (nerves in the lower back) is not believable as a cause of pauses in breathing, so the item works as three choices.",
+          "suggestion": "Replace A with something nearer the breathing pathway, such as 'The windpipe in the neck' or 'The nerves to the diaphragm', and check it is clearly wrong."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Her children are at risk only if their father is a carrier too' leaves out what they are at risk of. They could still be carriers if he is not, and a father with the disease would also put them at risk.",
+          "suggestion": "Write 'Her children could have the disease only if their father also has an altered copy'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Tested as a child, and she does not have the disease' may make a student wonder if that test already showed her carrier status. The third bullet settles it, but only by inference.",
+          "suggestion": "Write 'Normal sweat test as a child'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -30,7 +30,7 @@
      node tools/figures/site/build.mjs --check   fail if any is stale (CI-friendly)
 
    What goes in:
-   - the drawings in this folder: icons.mjs, emblems.mjs, mastheads.mjs, medals.mjs, rewards.mjs (all hand-drawn SVG in
+   - the drawings in this folder: icons.mjs, emblems.mjs, units.mjs (the boards hub's units), mastheads.mjs, medals.mjs, rewards.mjs (all hand-drawn SVG in
      Timmy's ink style, style.mjs);
    - Timmy's place (place.mjs, redesign phase 4 part C): a kit, not a picture, so its source goes into
      tools/preview/design/place.js (window.SH_PLACE) as is, after every combination it can draw is checked here;
@@ -53,6 +53,7 @@ async function load(f, empty){ try { return await import(f); } catch (e) { if (d
 const { INK, C, TINTS, HUBS } = await import("./style.mjs");
 const { ICONS } = await load("./icons.mjs", { ICONS: {} });
 const { EMBLEMS } = await load("./emblems.mjs", { EMBLEMS: {} });
+const { UNITS } = await load("./units.mjs", { UNITS: {} });
 const { MASTHEADS } = await load("./mastheads.mjs", { MASTHEADS: {} });
 const { medal, TROPHIES, silhouette, MEDAL_LEVELS } = await load("./medals.mjs", { medal: () => "", TROPHIES: {}, silhouette: () => "", MEDAL_LEVELS: ["Bronze", "Silver", "Gold", "Crown"] });
 const { FLAME, XP } = await import("./rewards.mjs");
@@ -72,11 +73,11 @@ const { stageKit } = await import("./stage.mjs");
 const { recapKit } = await import("./recap.mjs");
 /* the sets of Timmy's place: sets.mjs lists every piece (the shop's catalog has the same rows), and each set's drawings
    are one pack in packs/<set>.mjs (a function handed the kit's tools). A set with no pack yet isn't drawn; --strict fails on one. */
-const { SEASONS, RANKS, COLLECTIONS, COSTUMES } = await import("./sets.mjs");
+const { SEASONS, RANKS, CROWN_HARBOR, COLLECTIONS, COSTUMES } = await import("./sets.mjs");
 const SETS = { seasons: SEASONS.map((s) => ({ k: s.k, n: s.n, when: s.when, gift: !!s.gift, items: s.items })), ranks: RANKS,
-  collections: COLLECTIONS.map((s) => ({ k: s.k, n: s.n, note: s.note, items: s.items })) };
+  collections: [CROWN_HARBOR, ...COLLECTIONS.map((s) => ({ k: s.k, n: s.n, note: s.note, items: s.items }))] };
 const PACKS = [], onlyPack = process.argv.includes("--pack") ? process.argv[process.argv.indexOf("--pack") + 1] : "";   // --pack <set> --dry: check one set while drawing it, write nothing
-for (const k of SEASONS.map((s) => s.k).concat(["ranks"], COLLECTIONS.map((s) => s.k)).filter((k) => !onlyPack || k === onlyPack)) {
+for (const k of SEASONS.map((s) => s.k).concat(["ranks", CROWN_HARBOR.k], COLLECTIONS.map((s) => s.k)).filter((k) => !onlyPack || k === onlyPack)) {
   const file = path.join(path.dirname(fileURLToPath(import.meta.url)), "packs", k + ".mjs");
   if (fs.existsSync(file)) PACKS.push({ k, pack: (await import(pathToFileURL(file).href)).pack });
 }
@@ -154,6 +155,7 @@ const all = [], bad = [];
 const add = (where, s) => all.push([where, s]);
 for (const [k, v] of Object.entries(ICONS)) add("icon " + k, v.body);
 for (const [k, v] of Object.entries(EMBLEMS)) add("emblem " + k, v.body);
+for (const [k, v] of Object.entries(UNITS)) add("boards unit " + k, v);
 for (const [k, v] of Object.entries(MASTHEADS)) add("masthead " + k, v.body);
 for (const [h, ms] of Object.entries(medals)) ms.forEach((m, i) => add("medal " + h + " " + (i + 1), m));
 for (const [k, v] of Object.entries(trophies)) { add("trophy " + k, v.body); add("silhouette " + k, v.sil); }
@@ -176,7 +178,7 @@ if (placeKit) {
   const want = {}, kinds = { home: K.HOMES, scene: K.SCENES, yard: K.YARD, outfit: K.OUTFITS };
   for (const se of SEASONS) for (const it of se.items) want[it.id] = { kind: it.kind, set: se.k };
   for (const r of RANKS) { want[r.outfit[0]] = { kind: "outfit", set: "ranks" }; want[r.yard[0]] = { kind: "yard", set: "ranks" }; }
-  for (const co of COLLECTIONS) for (const it of co.items) want[it.id] = { kind: it.kind, set: co.k };
+  for (const co of SETS.collections) for (const it of co.items) want[it.id] = { kind: it.kind, set: co.k };
   const drawnSets = new Set(PACKS.map((x) => x.k)), missing = [...new Set(Object.values(want).map((w) => w.set))].filter((k) => !drawnSets.has(k));
   for (const [id, w] of Object.entries(want)) if (drawnSets.has(w.set) && !kinds[w.kind].some((x) => x.k === id)) bad.push("set " + w.set + ": " + w.kind + " " + id + " isn't drawn (packs/" + w.set + ".mjs)");
   for (const [kind, list] of Object.entries(kinds)) for (const x of list) if (x.set && !(want[x.k] && want[x.k].kind === kind)) bad.push("pack piece " + x.k + " (" + kind + ") isn't in sets.mjs");
@@ -362,6 +364,9 @@ for (const h of PAGED) {
   outs.push([path.join(root, "widget/hub-art/" + h + ".js"), engineHead + "window.SH_HUB_ART_HUB = " +
     JSON.stringify(Object.assign({ hub: h, tint: TINTS[h], emblem: EMBLEMS[h], masthead: MASTHEADS[h] }, arcades[h] ? { games: arcades[h], gamesViewBox: ARCADE_VIEWBOX.join(" ") } : {})) + ";\n"]);
 }
+/* the boards hub's unit pictures, in a file of their own: only the hub's pages draw them (hubs/boards/pages.js), and the
+   dashboard, which loads boards.js for its masthead, doesn't need them (5 KB over the wire) */
+outs.push([path.join(root, "widget/hub-art/boards-units.js"), engineHead + "window.SH_HUB_ART_HUB.units = " + JSON.stringify(UNITS) + ";\n"]);
 /* the new dashboard (widget/dash.js, redesign phase 3) shows every hub at once, so it gets every tint and emblem in one
    file; a hub's masthead still comes from that hub's own file, loaded when its tab is opened */
 outs.push([path.join(root, "widget/hub-art/dash.js"), engineHead + "window.SH_DASH_ART = " +

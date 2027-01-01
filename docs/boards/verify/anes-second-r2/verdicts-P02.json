@@ -1,0 +1,140 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "'Time-log midazolam only' is never believable, and the keyed option is simply the more cautious choice on both axes, so it can be picked without knowing the AAPD rule or the 4.4 mg/kg figure.",
+    "suggestion": "Make the dose the test: give four numeric plans (e.g. 110 mg unadjusted; a figure below 110 mg; 175 mg from the 7 mg/kg label; 195 mg) with one shared documentation clause, or replace the 'midazolam only' options with believable alternatives."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The chief complaint says the 'crown feels loose', which implies an existing loose crown, but the findings show a fractured cusp and a crown that is only planned.",
+    "suggestion": "Use 'A piece of my lower left back tooth feels loose.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "Neither verbatim quote under VC-7 mentions nitrous oxide (they cover epinephrine anesthetic and a 24-hour deferral), yet the key rests entirely on nitrous oxide being contraindicated after cocaine. This is at best a soft textbook-level caution.",
+    "suggestion": "Cite a source that states the nitrous oxide caution and give its reason, or retarget the item to a supported point such as deferring elective care for 24 hours or avoiding epinephrine cord."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation and why B give no reason for avoiding nitrous oxide; 'sympathomimetic' is offered as if it explains it.",
+    "suggestion": "State the mechanism the source relies on, or drop the nitrous oxide claim."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The other three options are visibly drug-free of epinephrine (benzocaine, plain, alum), so B falls out by elimination.",
+    "suggestion": "Use distractors that sound risky but are acceptable."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A and D are mirror images ('... is reasonable if sulfite sensitivity is suspected'), so the exception is obviously one of the pair, and 'with epinephrine' versus 'plain' decides it.",
+    "suggestion": "Replace D with a different true statement, e.g. 'A true allergy to an amide anesthetic is exceedingly rare'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A ('no caution') and C ('forbids') are absolute and easy to discard, leaving B versus D.",
+    "suggestion": "Soften A and C, e.g. 'no dose restraint needed' and 'requires halving the maximum'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem has a 30-gauge needle used for an inferior alveolar block without comment. Standard teaching is not to use 30-gauge needles for this block (breakage, deflection), so the item models unsafe practice.",
+    "suggestion": "Use a 27-gauge needle and ask about the bevel against the vessel wall, or move the 30-gauge needle to a buccal infiltration."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "'Check for numbness' after nitrous oxide alone is not a believable step.",
+    "suggestion": "Use 'Test the tooth with a gentle probe; if tolerated, prepare without anesthetic'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Methylene blue given IV is EMS or hospital care; the stem says EMS is called but not who gives it.",
+    "suggestion": "Say 'what dose should the responding team give'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The key 'Reconsider fasting times' gives no decision: at the chair, 7 hours after toast, it does not say whether to proceed, delay or assess further.",
+    "suggestion": "Make A actionable, e.g. 'Hold off and reassess her aspiration risk (GI symptoms, prescriber or anesthesia input), since her drug slows emptying'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A is the only hedged option; C and D rest on flat claims ('unaffected', 'any solid food') and A is the only one that uses the well-known fact that GLP-1 drugs slow emptying.",
+    "suggestion": "Remove the 'since' clauses and offer concrete plans (proceed as scheduled; wait 1 more hour; delay and reassess aspiration risk; give an antacid and proceed)."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'After bilateral mandibular blocks for extracting ...' can read as adding bupivacaine on top of blocks already given, which raises a total-dose question the box does not address.",
+    "suggestion": "'For bilateral mandibular blocks ..., the dentist considers ...'"
+   }
+  ]
+ }
+]

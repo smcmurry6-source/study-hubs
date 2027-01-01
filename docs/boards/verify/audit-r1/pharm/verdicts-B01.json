@@ -1,0 +1,55 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "citation", "severity": "low", "detail": "The why line for A says shielding is no longer recommended 'in pregnancy or otherwise'; the cited record is the pregnancy page only.", "suggestion": "Cite the ADA radiography recommendation for all patients, or drop 'or otherwise'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The key B is the longest and most hedged option ('lowest dose, shortest time'), C ('Not at all') contradicts the stem premise that her obstetrician agrees to ibuprofen, and A ('for as long as the pain lasts') is plainly reckless.", "suggestion": "Make all four parallel limits, for example: A. Up to 2,400 mg a day, with monitoring only after 7 days; B. Lowest dose and shortest time, with monitoring considered past 48 hours (key); C. A single dose only, with no repeat until delivery; D. Usual adult doses until 36 weeks."},
+      {"check": "ambiguity", "severity": "medium", "detail": "'Fluid checks' in B does not say whose fluid or what kind; it can be read as maternal hydration or edema.", "suggestion": "'...considering amniotic fluid ultrasound if use passes 48 hours.'"},
+      {"check": "rationale", "severity": "low", "detail": "Nothing says acetaminophen is the usual first choice for pain in pregnancy, so a student may take ibuprofen to be routine at 26 weeks.", "suggestion": "Add one sentence to the explanation with a cited fact."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A, C and D all start with 'Take it' and B alone says 'Avoid it' in a third-trimester patient, so the key is the visible odd one out.", "suggestion": "Add a second 'avoid' option with a wrong reason, for example replace A with 'Avoid it now, because it first starts to affect the fetal kidneys at 30 weeks', and update its why line."},
+      {"check": "rationale", "severity": "low", "detail": "No alternative for her pain is named after telling her to avoid ibuprofen.", "suggestion": "Add that acetaminophen is the usual alternative and that the tooth needs to be seen, with a cited fact."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {"check": "rationale", "severity": "low", "detail": "The explanation calls clindamycin 'the guideline's choice for a penicillin allergy'. Per AB-5 it is an option only after anaphylaxis, angioedema or hives (cephalexin otherwise).", "suggestion": "'an option after a severe penicillin reaction'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {"check": "rationale", "severity": "low", "detail": "'Chosen on the belief that a COX-2 inhibitor is safe' suggests the belief is baseless, yet EPR-3 (RES-5 conditions) lists celecoxib as usually tolerated; the reason to avoid it here is the US label contraindication.", "suggestion": "'Celecoxib is often tolerated, but its US label still contraindicates it after aspirin-triggered asthma or hives.'"},
+      {"check": "giveaway", "severity": "low", "detail": "B is the only non-NSAID among the four.", "suggestion": "Optional: use 'Acetaminophen 1,000 mg' in place of one NSAID to test the dose limit."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "B combines the elements repeated most across options (nystatin, inhaler continued, rinse), a convergence cue.", "suggestion": "Optional: change D to 'Fluconazole, with the inhaler stopped' only if a cited fact supports why it is inferior; otherwise leave."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {"check": "rationale", "severity": "medium", "detail": "The explanation, why line D and memory cue say oxybutynin dries the mouth because it is a 'urologic drug'. The reason is its antimuscarinic (anticholinergic) action; many urologic drugs do not do this much, and the mechanism is the testable point.", "suggestion": "Explanation and why D: 'Oxybutynin is an antimuscarinic; blocking muscarinic receptors on the salivary glands reduces saliva.' Cue: 'Dry mouth: look for anticholinergic drugs.' Add a fact record from the oxybutynin label."}
+    ]
+  }
+]

@@ -1,0 +1,282 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The next item's stem calls the tumor \"this carcinoma\", which rules out options A and B (both sarcomas) for anyone who sees the set together or goes back.",
+          "suggestion": "In R02 say \"this tumor\" or \"her diagnosis\" instead of \"this carcinoma\", or lock R01 before R02 is shown."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0109",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Key D reads \"Malignant cells through the lining\". \"Through\" is the usual word for a tumor that has penetrated a layer, so the key's main phrase can be read as invasion, the opposite of carcinoma in situ. Only the tail \"with none beneath it\" rescues it.",
+          "suggestion": "Reword D: \"Malignant cells filling the full thickness of the lining, with none beneath it\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C all open with malignant cells \"beneath the lining\"; D is the only one that does not. A student can pick the odd one out, and the three distractors all fail for the same reason.",
+          "suggestion": "Vary the distractors' openings, for example \"No malignant cells in the lymph nodes\", \"Invasion that stops short of muscle\", \"Invading cells that rarely divide\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem \"would have made this carcinoma in situ\" can be misread: \"this carcinoma in situ\" looks like a noun phrase naming her diagnosis.",
+          "suggestion": "\"Which finding, in place of hers, would have made the diagnosis carcinoma in situ?\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"However much of its thickness they fill\" blurs the usual teaching that carcinoma in situ is full-thickness (or near full-thickness) change, with lesser involvement graded as dysplasia. NEO-4 supports confinement only.",
+          "suggestion": "Drop the clause: \"In carcinoma in situ, the malignant cells stay within the epithelium.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem calls the node \"regional\", the word that defines N, so placing the node takes little more than matching the term.",
+          "suggestion": "Optional: \"in a cervical node on the same side of the neck\"; keep \"regional\" for the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box says \"On both sides\" with one finding, which removes D at once, and the cephalometric line (mandibular retrusion) points to Class II without reading the molar landmarks.",
+          "suggestion": "Optional: give the right and left molar relations on separate lines, and bring in the cephalometric result in R07's stem, where it is needed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only A and D pair a division with its matching incisor tilt, so a student who knows the definitions has two live options before opening the photograph. The photograph still decides between them, and it is clear at 300 px.",
+          "suggestion": "Acceptable as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only hedged option; A, B and D all begin \"It works\" and make a promise. Test-wise students will lean to C.",
+          "suggestion": "Reword one distractor in a cautious form, for example \"Results vary, but a larger setback reliably predicts a better one\"."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option B uses \"further back\" for physical distance.",
+          "suggestion": "Use \"farther back\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0156",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The text places the lesion only behind the first molar (\"It fills the jaw behind the first molar\"; B's why: \"This area lies behind the first molar\"). In the image the lucency also runs forward under tooth 30 to about the second premolar and reaches up between tooth 30's short roots. A student who sees that has a fair reason to doubt C's location and to like A (\"arching up between the roots\"), and no why line deals with it.",
+          "suggestion": "Explanation: \"It is centered behind the first molar, rises into the ramus and also reaches forward under the first molar's roots.\" Option C: \"Several chambers, mostly behind the first molar: ameloblastoma\". A's why: add that the dark area does reach the first molar's roots, but it is divided, has displaced a molar and seems to have shortened roots. B's why: \"This area is centered behind the first molar.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "At 300 px the partitions are faint; the clearest are near the top of the ramus and beside the displaced molar. A phone reader could call this one chamber.",
+          "suggestion": "Make sure the image can be enlarged, and say in the explanation where to look for the partitions."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0146",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"How even her arches are\" is vague: \"even\" can mean level as well as symmetrical.",
+          "suggestion": "\"Which record best shows whether each arch is symmetrical and lets the dentist measure the space available for her teeth?\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The next item's \"If the orthodontist selects palatal expansion\" hints at the \"refer now\" half of the key when the set is seen together. The side still has to be read from the photograph.",
+          "suggestion": "Acceptable, or lock R12 before R13 is shown."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0149",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and all four why lines only repeat that the AAPD lists canines and second molars. None says why the distractors fit poorly at this stage: first molars and lateral incisors normally erupt in the early mixed dentition.",
+          "suggestion": "Add that reason to the explanation and to the why lines for A, B and D."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item asks for recall of a guideline list, and the case adds nothing to the reasoning.",
+          "suggestion": "Set cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

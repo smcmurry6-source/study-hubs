@@ -1,0 +1,32 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The exception is a very widely known fact, so the item is easy.",
+    "suggestion": "A subtler false statement, such as one about sensitivity rising at lower concentrations, would test more."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Eugenol-free temporary cement cleaned off' matters mainly for resin bonding and points toward D.",
+    "suggestion": "Drop that finding, or keep it and accept the cue."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Choosing resin cement for a thin etchable ceramic is standard recall-and-apply; difficulty 3 is high.",
+    "suggestion": "Retag difficulty 2."
+   }
+  ]
+ }
+]

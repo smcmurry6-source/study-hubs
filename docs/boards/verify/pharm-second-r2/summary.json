@@ -1,0 +1,118 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0187",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "ambiguity",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "The item turns on 8 versus 9 years. The label says 'to the age of 8', but much teaching says to avoid tetracyclines in children UNDER 8, and under that rule C (8-year-old) is also an exception, giving two defensible answers.",
+          "suggestion": "Change C to a clearly affected age (e.g., a 6-year-old) and D to a clearly unaffected one (e.g., a 12-year-old); update the why lines and the 'most tempting wrong answer' sentence."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "The key turns on 8 versus 9 years. Many references state the rule as 'children younger than 8', under which C (8-year-old) is also an exception, giving two defensible answers; the near-identical C and D also signal where the answer lies.",
+          "suggestion": "Use clear cases: C 'A 5-year-old child' and D 'A 12-year-old child', and update the why lines and memory cue."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Short doxycycline courses are now accepted at any age for some serious infections, which the explanation covers only as 'benefits outweigh risks'.",
+          "suggestion": "Add one sentence noting this for doxycycline."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0183",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C all end in extraction, so D stands out as the only conservative plan.",
+          "suggestion": "Make one distractor another non-extraction plan, e.g., 'Retreat both root canals before restoring the tooth'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that does not end in extraction, so it stands out as the odd one.",
+          "suggestion": "Replace one extraction option with another nonsurgical but wrong plan, e.g. 'Leave the tooth untouched until symptoms appear'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0186",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Pure recall of an interval; the patient box does not change the answer.",
+          "suggestion": "No change required."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of a fixed interval but is tagged cognitive level 3.",
+          "suggestion": "Tag level 1 or 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0182",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The key comes from the 2015 chairside guide; the newest ADA position in the cited facts (2026) stresses shared decision making with the orthopedic team, which the explanation does not mention.",
+          "suggestion": "Add a sentence on the 2026 position."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

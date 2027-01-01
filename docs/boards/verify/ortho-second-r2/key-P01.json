@@ -1,0 +1,51 @@
+{
+ "R01": {
+  "item": "b-ortho-0161",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-ortho-0178",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-ortho-0179",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ },
+ "R04": {
+  "item": "b-ortho-0116",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": true,
+  "changed": false
+ },
+ "R05": {
+  "item": "b-ortho-0117",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": true,
+  "changed": false
+ },
+ "R06": {
+  "item": "b-ortho-0118",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": true,
+  "changed": false
+ },
+ "R07": {
+  "item": "b-ortho-0119",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": true,
+  "changed": true
+ }
+}

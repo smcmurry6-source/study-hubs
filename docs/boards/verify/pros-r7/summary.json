@@ -1,0 +1,77 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0140",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0141",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "A is the best design in the cited review, but the explanation attributes accommodation of 25° of divergence to self-alignment alone. Standard inserts for the original Locator system allow up to 10° per implant relative to the seating path (20° total). A student could incorrectly select standard inserts for this patient.",
+          "suggestion": "Keep A and distinguish self-alignment during seating from the insert's angular allowance in the explanation. For the original Locator system, specify extended-range inserts as needed after assessing each implant against the common path of insertion. Cite the relevant system instructions for the insert limits, which IMP-27 does not distinguish."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The IMP-27 quote supporting D's load-distribution rationale ends midword at 'wide load distributi'.",
+          "suggestion": "Complete the quotation or omit the incidental load-distribution clause from D's rationale. The intact V-shaped ridge quotation explains why D is wrong."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B is supported by the named review. At 25° of total divergence, however, the original Locator system exceeds the usual 20° total limit of its standard inserts. The explanation mentions self-alignment without distinguishing the insert range.",
+          "suggestion": "Keep B and add a sentence to its explanation. With the original Locator system, this 25° divergence calls for extended-range inserts."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

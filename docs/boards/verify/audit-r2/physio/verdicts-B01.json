@@ -1,0 +1,43 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue ('Follow the sugar first, then the acid') does not state the rule.",
+        "suggestion": "Use: 'Less saliva, slower sugar clearance and slower pH recovery.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box lists no medications, although antiplatelet or anticoagulant drugs could explain bruising and gingival bleeding, and drugs are the usual cause of dry mouth.",
+        "suggestion": "Add 'Takes no medications' to the history."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The vitamin options are out of order (B12, B2, B9, B3).",
+        "suggestion": "Order them B2, B3, B9, B12."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  }
+]

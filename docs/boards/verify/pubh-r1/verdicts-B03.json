@@ -1,0 +1,27 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Each completes' a mailed questionnaire implies a 100% response rate, which is unrealistic for a mailed survey. It is what keeps nonresponse or volunteer bias (B) from being a real rival, but students may not notice the wording.", "suggestion": "Optionally add 'All 600 return the questionnaire' so that ruling out B rests on something the stem says outright."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Students are taught that the odds ratio approximates the relative risk when the outcome is rare, which is the case here, so some will defend A. The why line for A says only that a case-control study cannot give a relative risk.", "suggestion": "Add to A's why: 'its odds ratio only approximates the relative risk when the disease is rare; it does not give the relative risk directly.'"},
+    {"check": "rationale", "severity": "low", "detail": "B's reason ('subjects are selected by whether they have the cancer') restates what a case-control study is rather than why it fits.", "suggestion": "Consider: 'because subjects are selected by outcome, so a rare, slow-developing cancer needs no long follow-up.'"}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation calls the patient 'her', but the stem gives no sex. The numbers check out: a 95% CI of 0.01 to 0.07 gives SE about 0.015 and z about 2.6, so P about 0.009, which fits the stated P = 0.01.", "suggestion": "Replace 'to her' with 'to the patient'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem's phrase 'newly diagnosed' appears again only in the key, B ('A cohort of newly diagnosed patients').", "suggestion": "Shorten B to 'A cohort study following patients forward', or add a similar qualifier to a distractor (e.g. D 'A cross-sectional survey of newly diagnosed patients')."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem's 'enroll' appears again only in the key, C ('at enrollment').", "suggestion": "Optionally end C at 'so selection bias can enter', or use 'enrollment' in one distractor too."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The numbers check out. On the log scale, the diamond 0.74 to 0.95 is centered on 0.84, trial E 0.78 to 1.08 on 0.92, and trial A 0.30 to 1.01 on 0.55. Inverse-variance weights give trial E about 59%, and the other four combined come to a pooled RR of about 0.74, which fits A's 0.55 carrying little weight. The only flaw: 'Read as the Cochrane Handbook advises' is an unusual stem phrase that points students toward the Handbook's warning about the heterogeneity test (C).", "suggestion": "Optionally drop the phrase; the item stands without it."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "Option A is worded as a property of prevalence ('Counting both new and long-standing decay...'), while B, C and D are uses of the survey, so the options aren't parallel.", "suggestion": "Reword A as a use, e.g. 'Reporting all untreated decay present on the exam day, whether new or long-standing'."}
+  ]}
+]

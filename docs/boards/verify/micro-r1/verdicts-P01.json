@@ -1,0 +1,20 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[]},
+  {"id":"R04","verdict":"fix","issues":[
+    {"check":"rationale","severity":"medium","detail":"The A rationale says that AIDS causes CD4 loss. IDF-8 describes profound CD4 lymphopenia as a feature of AIDS. HIV infection drives the depletion, which can lead to AIDS. The key is sound, but the causal sequence matters in a question asking what accounts for the findings.","suggestion":"In both the explanation and A rationale, attribute acquired loss of CD4 helper T cells to HIV infection. Cite VRL-9 alongside IDF-8 for the direction of causation."}
+  ]},
+  {"id":"R05","verdict":"pass","issues":[
+    {"check":"giveaway","severity":"low","detail":"A is the only pair whose first and second entries each recur in the same position elsewhere. D also reverses A exactly. Together these patterns make A easier to guess.","suggestion":"Consider making D 'Ergosterol and chitin' to balance the first entries and remove the exact reversal of the key. Update its explanation accordingly."}
+  ]},
+  {"id":"R06","verdict":"pass","issues":[]},
+  {"id":"R07","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"high","detail":"The findings explicitly locate the defect in phagocytes, and D alone mentions phagocytes. The normal IgA and T-dependent antibody results also rule out B and C almost word for word. A student can select D without knowing what superoxide does.","suggestion":"Keep the distinction between uptake and killing, but put phagocyte function in several options. For example, replace B and C with impaired phagocyte chemotaxis and impaired bacterial engulfment, and shorten D to 'Reduced superoxide production.' Revise the rationales and cite the added mechanisms."}
+  ]},
+  {"id":"R08","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"high","detail":"A alone addresses why the total count is high. B and C contradict the explicit normal secretory IgA and pending treatment, and D describes an antibody defect despite preserved immunoglobulins. The wording allows elimination without understanding leukemia.","suggestion":"Give competing explanations for the elevated count. For example, contrast expansion of poorly functioning leukemic cells with reactive expansion of normally functioning cells during an infection. Supply a differential or other finding that discriminates between them and update the rationales."},
+    {"check":"ambiguity","severity":"medium","detail":"A is the best listed answer, but newly diagnosed CML with leukocytosis gives little evidence that this patient lacks effective leukocytes. In chronic-phase CML many circulating granulocytes can mature and function. IDF-10 supports a possible mechanism, and the case gives no phase or differential to favor it.","suggestion":"Specify CML in blast phase with numerous circulating blasts and a low absolute count of mature neutrophils, with supporting evidence for that presentation. Explain how the differential reconciles infection risk with leukocytosis."}
+  ]},
+  {"id":"R09","verdict":"pass","issues":[]}
+]

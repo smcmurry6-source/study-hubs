@@ -1,0 +1,132 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A ('epinephrine cartridges carry a metabisulfite preservative') and C ('dilute epinephrine cartridges omit the preservative') directly contradict each other, so the exception is one of the two. B is true by definition ('plain' means no vasoconstrictor).",
+        "suggestion": "Recast as a positive question ('Which anesthetic is most appropriate for her today?': 3% mepivacaine plain; 2% lidocaine with epinephrine 1:200,000; 4% articaine with epinephrine 1:200,000; 2% mepivacaine with levonordefrin), or replace A and B with statements that do not mirror C or define themselves."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks about 'statements about her reported reaction', but B is a drug-content fact, not a statement about her reaction.",
+        "suggestion": "Ask 'each of the following statements relevant to her anesthetic choice is accurate EXCEPT one'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C alone uses absolute words ('all', 'any'), and the stem asks about clearance while the key is mainly a statement about caution.",
+        "suggestion": "Make the options parallel, for example 'Mostly cleared in plasma, but caution is still advised in severe liver disease' / 'Mostly cleared by hepatic P450, so half-life at least doubles' / 'Mostly cleared in plasma, so no liver precaution applies' / 'Mostly cleared in plasma to an active metabolite that accumulates'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key speaks of 'severe' liver disease, but the box gives only cirrhosis treated with lactulose, with no severity stated.",
+        "suggestion": "Write 'decompensated cirrhosis' in the history."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem is wordy for a level 1 recall item ('Which membrane event fails to occur at that anesthetized segment, halting a propagating action potential?').",
+        "suggestion": "Ask 'Which membrane event is prevented?'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and C are direct opposites and A and D are weak, so the item narrows to slower versus faster onset.",
+        "suggestion": "Replace C with 'Increasing the risk of a true allergic reaction'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "None of the distractors is plausible: no vasoconstrictor has been deposited before injecting (A), a large-gauge needle would not block blood entry (C), and a topical gel cannot seal a deep vessel (D). B can be chosen by common sense with no knowledge of false-negative aspiration.",
+        "suggestion": "Use believable misconceptions, for example 'A 25-gauge needle too narrow to return blood', 'Blood clotting at once inside the needle lumen', 'Positive pressure from the self-aspirating plunger keeping blood out'. Check that no replacement (such as a disengaged harpoon) is also a true cause."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which factor best explains this finding while the needle tip stays inside a vessel?' is awkward and asserts a fact the dentist could not know at the time.",
+        "suggestion": "Write 'Aspiration is negative, although the needle tip is in fact inside a vessel. Which best explains this?'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A is a non sequitur: she never received topical lidocaine, so there is nothing to cross-react with, and its why line does not say why A is wrong. D (simple injection-site irritation) has some clinical appeal because the ulcers are also where the infiltration was given.",
+        "suggestion": "Replace A with 'Allergy to the injected amide anesthetic', and add to the explanation that the ulcers sit where the gel was applied, so an agent change is the prudent choice."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is one-step class recall; difficulty 2 and level 2 overstate it.",
+        "suggestion": "Tag difficulty 1, cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'infiltrated beside the swelling (roughly pH 5.2)' can be read as the pH of the anesthetic solution rather than of the tissue.",
+        "suggestion": "Write 'infiltrated into the inflamed tissue beside the swelling, where the pH is about 5.2'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and C are mirror images, and D's 'guarantees complete' is an absolute found only in a distractor.",
+        "suggestion": "Change D to 'Infection speeds vascular removal of the drug before it can act'."
+      }
+    ]
+  }
+]

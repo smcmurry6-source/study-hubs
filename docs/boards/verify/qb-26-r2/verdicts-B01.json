@@ -1,0 +1,212 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "New sentence: 'refer those patients' has no clear antecedent; the item is about following known diabetes, so 'those' could be read as the patients the office is already following.",
+    "suggestion": "End with: 'so send anyone who needs screening or a diagnosis for a laboratory test.'"
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R17",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R18",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R19",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R20",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R21",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "New safety sentence ties calling 911 to 'the cause isn't certain'. The epinephrine advice depends on that, but a threatened airway needs 911 even when hereditary angioedema is already known.",
+    "suggestion": "'If a swelling threatens the airway, call 911; if the cause isn't certain, give epinephrine too.'"
+   }
+  ]
+ },
+ {
+  "id": "R22",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R23",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R24",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'or the root starts to resorb' is broader than the cited record (EN-174), which names inflammatory resorption. Replacement resorption (fusion to bone) after an intrusion is not a reason to start a root canal.",
+    "suggestion": "'...or infection starts to eat away the root (inflammatory resorption).'"
+   }
+  ]
+ },
+ {
+  "id": "R25",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R26",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R27",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R28",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The new line names new pouches and strips but not a new spore test, although the stem says this week's spore test was in the failed load. That test can't stand for the week either.",
+    "suggestion": "'Use new pouches, strips and spore test, because ones that went through the failed cycle can't check the new one.'"
+   }
+  ]
+ },
+ {
+  "id": "R29",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R30",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The new wording puts 'side-view neck radiographs, level and bent forward' right before 'Tell her not to bend her neck forward.' It never says who takes the bent-forward view, so it reads as a contradiction. A dental student with a cephalometric unit could take it as something to do in the office, in a patient who may already have cord compression (weaker grip, shocks on flexion). 'Level' is also an unclear word for the neutral position.",
+    "suggestion": "'Call her physician today, who can order side-view neck radiographs, with the head straight and then carefully bent forward, to look for the slip. Until then, tell her not to bend her neck forward, and don't take these views in the dental office.'"
+   }
+  ]
+ },
+ {
+  "id": "R31",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R32",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R33",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R34",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R35",
+  "verdict": "pass",
+  "issues": []
+ }
+]

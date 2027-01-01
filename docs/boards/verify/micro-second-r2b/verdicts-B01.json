@@ -1,0 +1,115 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Only D can explain a larger lesion in dentin than in enamel: B contradicts the box, and A and C would not produce that difference. It can be solved by logic alone.",
+    "suggestion": "Offer competing real mechanisms, e.g. lateral spread along the dentinoenamel junction with faster demineralization of dentin (key); enamel remineralizing only at the surface; reactionary dentin formation; pulpal inflammation resorbing dentin."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Galactose and mannose are not parts of sucrose, so the choice is really glucose versus fructose.",
+    "suggestion": "Use products or enzymes as alternatives, e.g. 'the fructose unit, which is built into dextran'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The three distractors are not coatings on enamel, so D stands out.",
+    "suggestion": "Add a near miss such as 'deposition of bacterial glucan on the enamel'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "No microbiology is needed: C is contradicted by the stem's data, D by the same pattern at three standardized visits, and B makes no sense for a ratio, leaving A.",
+    "suggestion": "Ask for the specific local factor, e.g. why Y colonizes enamel: a non-shedding surface with pellicle receptors (key) versus epithelial shedding favoring Y, higher salivary IgA on enamel only, or a lower oxygen level on an exposed smooth surface."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option that involves making acid, so it is very easy once 'dissolve enamel' is read as acid.",
+    "suggestion": "Add an acid-related distractor, e.g. greater breakdown of salivary urea by each cell."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation's second sentence (water retention 'even before any mineral accumulates') does not help explain why B is the exception.",
+    "suggestion": "Say that calcium and phosphate must precipitate in the plaque for it to become calculus."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box already states a documented delayed allergic contact dermatitis to the material, so the item is recall of the type IV mechanism.",
+    "suggestion": "Replace that finding with patch-test timing or omit 'delayed'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "'Directs it toward higher concentrations' is the definition of chemotaxis, so difficulty 2 is generous.",
+    "suggestion": "Tag difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'After switching alone' reads awkwardly.",
+    "suggestion": "'As a result of class switching alone, ...'"
+   }
+  ]
+ }
+]

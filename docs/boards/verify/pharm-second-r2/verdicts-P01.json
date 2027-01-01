@@ -1,0 +1,15 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A is the only option that does not end in extraction, so it stands out as the odd one.", "suggestion": "Replace one extraction option with another nonsurgical but wrong plan, e.g. 'Leave the tooth untouched until symptoms appear'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "This is recall of a fixed interval but is tagged cognitive level 3.", "suggestion": "Tag level 1 or 2."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "high", "detail": "The key turns on 8 versus 9 years. Many references state the rule as 'children younger than 8', under which C (8-year-old) is also an exception, giving two defensible answers; the near-identical C and D also signal where the answer lies.", "suggestion": "Use clear cases: C 'A 5-year-old child' and D 'A 12-year-old child', and update the why lines and memory cue."},
+    {"check": "current", "severity": "low", "detail": "Short doxycycline courses are now accepted at any age for some serious infections, which the explanation covers only as 'benefits outweigh risks'.", "suggestion": "Add one sentence noting this for doxycycline."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "The key comes from the 2015 chairside guide; the newest ADA position in the cited facts (2026) stresses shared decision making with the orthopedic team, which the explanation does not mention.", "suggestion": "Add a sentence on the 2026 position."}
+  ]}
+]

@@ -1,0 +1,1042 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 15,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0307",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says the file was spinning 'at one depth' and choice C says to keep it moving up and down, so C reads as the plain opposite of the fault described. The stem also rules out A (the torque limit was never reached), and B (faster) and D (press harder) sound reckless to anyone. No knowledge of cyclic fatigue is needed.",
+          "suggestion": "Delete 'at one depth' and say only that the tip was never caught and the torque limit was never reached. Replace B and D with changes that sound careful but do not address fatigue, for example 'Widen the top of the canal and keep the same motion' or 'Hold the file still at full length for a few seconds', after checking them against a source."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0247",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Choice C is the only balanced, two-sentence, two-part answer, and the longest. A ('Yes... harming your arteries') and B ('nothing to do with each other') are absolutes, and D promises a cure. A test-wise student picks C without knowing the AHA statement.",
+          "suggestion": "Even out length and tone, for example: A 'Probably, since a raised test points to the gums'; B 'No, the studies have found no link'; C 'That hasn't been shown, though the two are linked'; D 'It can, if the test falls after treatment'. Move the keep-your-teeth advice to the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "That gum treatment helps keep teeth (C, called 'a proven reason' in its why line) and that inflammation can fall after gum treatment (D's why line) are not in either cited record.",
+          "suggestion": "Cite a record for both or remove them."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0302",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The findings say a groove 'runs under the gum into the pocket', and A is the only choice that mentions a groove ('sealing the groove'). The word match answers the item without knowing what a palatogingival groove is or why the normal pulp matters, and the difficulty tag of 3 is then too high.",
+          "suggestion": "Keep the finding, but remove the match: word the key as 'Cleaning and smoothing or sealing the root defect' and put the groove in a wrong choice too, such as 'Root canal treatment first, then sealing the groove', which makes the pulp test decide."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "D's why line (a fracture is usually seen in a root-filled or heavily restored tooth) and the explanation's list of causes of a narrow pocket are not in EN-210.",
+          "suggestion": "Add a vertical root fracture record to the citations."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0303",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says an antibiotic is added for fever, spreading swelling or swollen nodes, and leaves out immunocompromised patients, whom EN-61's conditions say must not be dropped from this rule.",
+          "suggestion": "Add 'or when the patient's immune system is weak', or note that he is otherwise healthy."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The definition of a flare-up, and D's why line that it does not mean the treatment failed, are not in the cited records.",
+          "suggestion": "Cite a flare-up record."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0305",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue states flatly that amoxicillin 'does not stop a flare-up'. The support is one 2001 trial of 70 patients with 7 flare-ups, read as an abstract. The key's 'hasn't been shown' is the right strength.",
+          "suggestion": "Cue: 'Amoxicillin before treating a quiet, dead tooth: not shown to prevent a flare-up'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('a tooth like yours won't flare up') is an absolute that is easily ruled out.",
+          "suggestion": "Soften it: 'No, because flare-ups come only in teeth that already hurt'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0306",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks 'What else should he get' without naming the goal, which is relief right now. The reader has to infer it from the explanation.",
+          "suggestion": "Ask: 'Which addition would relieve his pain soonest?' or 'What else should he get for the pain right now?'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "C's why line is not backed for toothache: RX-5's advice against corticosteroids is for surgical extraction.",
+          "suggestion": "Keep only the slow onset and the first-line point, or cite a record on steroids for toothache."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0251",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense answers this. The stem shows overgrown scars from piercings and a mother with one, and B says 'another such scar could form'. C and D both say 'It is safe', and D ('these scars form only on the ears') is not believable.",
+          "suggestion": "Use choices a partly informed student would weigh, such as 'Pierce it from the inside, since keloids form only in skin' and 'Go ahead, since a small hole is too minor a wound', and shorten B to 'Avoid the piercing'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'The tendency doesn't fade when one scar settles' and 'The tendency stays with her' carry the case against A but are not in GPR-10. 'Can form another at any new wound' is also stronger than the record's 'may'.",
+          "suggestion": "Cite support or say 'A settled scar doesn't mean that the next wound will heal normally', and use 'may'."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "After 'Her mother has one too', 'She asks her dentist' could mean the mother.",
+          "suggestion": "Write 'The patient asks her dentist'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0248",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the cautious 'put it off and ask the oncologist' choice, which is right in nearly any cancer item. The bump is harmless-looking and unchanged for a year, A has the dentist stopping a cancer drug, and B is oddly timed. A student who has never heard of bevacizumab picks C.",
+          "suggestion": "Make the choices turn on the drug's effect and the interval, with oncology in more than one: 'Remove it today; his counts are normal', 'Remove it 2 weeks after a dose, if his oncologist agrees', 'Remove it at least 28 days after a dose, if his oncologist agrees', 'Remove it today with an antibiotic'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Bevacizumab for colon cancer is normally given with chemotherapy, so 'No other medicines' is an unlikely history.",
+          "suggestion": "Name the chemotherapy given with it, or delete 'No other medicines'; the normal counts still hold."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0252",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Foundation knowledge FK2 (physics and chemistry) does not fit thrombocytopenia from chemotherapy.",
+          "suggestion": "Retag to FK6 (pathology) or FK8 (pharmacology)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only choice that gathers information, and B restates the outdated letter, so A leans toward the safe pick. The student still has to recognize petechiae and the dates.",
+          "suggestion": "Change C to another check, such as 'Ask his physician for a copy of the last blood count'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0246",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (too few platelets) and D (platelets that don't stick) have the same bleeding pattern, so they cancel each other and leave two choices.",
+          "suggestion": "Acceptable as is; or replace one with 'Clots that break down too fast', if a source supports its why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line says weak vessels bleed 'not into joints'. That is too absolute: scurvy can cause joint bleeding.",
+          "suggestion": "Write 'Weak vessels bleed mostly into the skin and mucosa'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0301",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The choices argue the case themselves. D says 'before they break', which supplies the reason; A adds its own flaw ('leave the surface bare'); B treats healthy pulps; C waits for pain. D can be picked without knowing that a tubercle holds pulp.",
+          "suggestion": "Use neutral wording: A 'Grind them level and polish them', B 'Start root canal treatment on both teeth', C 'Check them with cold and radiographs every 6 months', D 'Build up resin around them now'. Keep the reasons in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0249",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0245",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem shows a low platelet count and D is the only choice whose name means low platelets ('thrombocytopenia'). A and B do not lower platelets at all, so the name alone nearly answers the item.",
+          "suggestion": "Ask for the mechanism: 'Immune destruction of platelets', 'Leukemia cells crowding the marrow', 'Marrow failure affecting all blood cells', 'A missing clotting factor'. The isolated low count then decides."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Bleeding is likely at a count this low' is stronger than LIV-3, which found bleeding in 12.9% of cases below 50,000/uL.",
+          "suggestion": "Write 'because the risk of bleeding is higher at a count this low'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0250",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the signs together 'mean too much cortisol'. They strongly suggest it; tests confirm it. 'The usual cause from outside the body is steroid medicine' is also awkward.",
+          "suggestion": "Write 'together suggest too much cortisol. Steroid medicine is a common cause'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Must not be stopped suddenly' is only hinted at in END-16's conditions, with no quote.",
+          "suggestion": "Cite the adrenal suppression record too."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0304",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Any new crown here needs a new core first, so read literally D also comes before the crown.",
+          "suggestion": "Ask 'What should be done about the canals before the new crown?' and word D 'Nothing; bond a new core over the old fillings'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not say that the support is one 1991 study on extracted teeth and that later studies differ on how much leakage matters in patients (EN-211's conditions). 'Bone changes show up late' is also uncited.",
+          "suggestion": "Add a short clause, such as 'Studies differ on how much this matters, but 7 months is long past the 3 months tested', and cite the radiograph claim."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0269",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The case shows two medicine lists that disagree and the stem adds that the extraction can wait, so D ('Find out... what he really takes') is the obvious careful answer with no knowledge of apixaban, denosumab or the INR. A argues for itself with a weak reason ('since he manages his own pills'), and A, B and C each act on one unverified list.",
+          "suggestion": "Drop 'The extraction can wait a few days' and make the wrong choices check something too, e.g. 'Ask his pharmacy to confirm the apixaban fill date, then plan from its list' and 'Have him bring in his pill bottles and plan from those' (which misses the clinic injection). Keep the INR choice."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0206",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (half a dose today, half next month) is not something a clinician or parent would consider, so it adds little.",
+          "suggestion": "Replace it with 'Give her the first dose at 6 months only if she is exposed', or 'Wait for the routine dose at 12 months; no one else needs to do anything'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line, 'People who are immune don't bring measles to her', is absolute; vaccine protection is very high but not total.",
+          "suggestion": "'People who are immune are very unlikely to bring measles to her.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0264",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (a double dose) and C (wait for the next checkup) are weak, leaving B as the only real competitor. C also sounds careless beside D's 'today'.",
+          "suggestion": "Replace A with 'Extract the tooth now and have him restart apixaban next week', or C with 'Rebook the extraction and tell him to stay off apixaban until then'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0265",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D ('Nothing until his platelets recover') is implausible for a man who can't eat, and A and B fall together as NSAIDs once one is ruled out.",
+          "suggestion": "Replace D with 'More of the numbing rinse, used more often'; the stem already says that it lasts only minutes."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0267",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C asks for 15 minutes of rest when he has already had 10 uneventful minutes, and the explanation speaks of 'Resting first', so the added rest is slight.",
+          "suggestion": "Word C as 'Wait until he has felt well for 30 minutes, then do the preparation'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0268",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem answers both halves of the two-by-two. 'Gets short of breath when she lies flat' rules out A and B by common sense, and 'mild fear' with a 'small filling' makes coaching the plainly 'safest' choice over a knock-out pill. No knowledge of COPD or triazolam is needed to reach C.",
+          "suggestion": "Delete the line about lying flat so the student must know that the supine position lowers oxygen in COPD, and make the fear moderate. Consider one sedative choice that sounds protective, such as 'Triazolam at half the dose, with the chair upright and her oxygen on'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0276",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only choice that is a trial, the only one that compares the two adhesives, and one of two with years of follow-up. Anyone who knows that a head-to-head trial beats opinion, a bench test or an uncontrolled series picks it without knowing why cervical lesions matter, which is the point being taught.",
+          "suggestion": "Make D match it: 'A trial of both adhesives in Class I fillings over several years'. Then only the knowledge of retention separates C from D; adjust D's why line to keep the cavity-wall reason."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C says 'cervical lesions', but the explanation depends on noncarious ones with no undercuts.",
+          "suggestion": "Write 'noncarious cervical lesions' in C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0320",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Each wrong choice covers one finding, and the negatives (no hives, no ear pain or blisters) remove A and C outright, so D can be reached by elimination. That makes difficulty 3 generous.",
+          "suggestion": "Swap Ramsay Hunt syndrome for a closer match such as sarcoidosis or Crohn disease of the lip (the stem already has the negatives to exclude them), or lower the difficulty to 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0208",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The stain is on the surface, so it polishes off' is a little stronger than the cited fact (most of it polishes off), and her tongue is stained too, which polishing does not treat.",
+          "suggestion": "'Most of this stain is on the surface and polishes off; the tongue clears after she stops the rinse.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0271",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The history says sickle cell disease with a recent crisis, and C is the only choice that names 'Sickled cells'. Word matching gives the answer. The stem also removes every usual cause, the 2-3 mm probing removes A, and B (folic acid) and D (hydroxyurea toxic to the pulp) are not causes of pulp death that anyone would consider.",
+          "suggestion": "Ask for the decision instead: 'What is the best plan for tooth 24?' with choices such as root canal treatment planned with his hematologist (key), recheck in 3 months because crisis damage recovers, antibiotics alone, and extraction. If the cause is kept, say 'Blocked vessels inside the pulp' and replace B and D with plausible causes."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0253",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only message that repeats the stem's facts (cuts and periods) and asks a real question. A is generic, C offers a label and D only wants a signature, so B wins on common sense with no knowledge of what a prothrombin time misses.",
+          "suggestion": "Put the same history in C: 'Small cuts and her periods bleed too long. Please repeat the prothrombin time.' Then the student must know that this test does not look for von Willebrand disease. Give D a clinical request too, such as asking for a platelet count only."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The stem says that her periods are 'very heavy', but B says that they 'bleed too long'. Heavy and prolonged are different histories.",
+          "suggestion": "B: 'Small cuts bleed for hours and her periods are very heavy. What is the cause?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0321",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks about growth and D is the only entry with a real measurement. A announces its own faults ('by eye', 'no scale'), and B and C give no size at all. Anyone can answer this without dental knowledge.",
+          "suggestion": "Use near misses without the self-criticism: '6 mm by probe, left cheek' (one dimension, no exact spot), 'About 6 x 4 mm, left cheek, level with tooth 19' (estimated), and 'Left cheek, level with tooth 19; photo in the chart'. Keep D as the one entry with both measured dimensions and the spot."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0270",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem states the answer: the daughter says 'She's easy in the mornings', and the patient was 'Calmer when her daughter came in'. Those two lines alone leave only C, so the third element (one request at a time) is never tested and no knowledge of dementia care is needed.",
+          "suggestion": "Remove at least the daughter's quote about mornings (the 4:30 p.m. time and moderate Alzheimer disease are enough for a student who knows sundowning), and offer a second choice with a morning visit and her daughter beside her but all the steps explained first, so the communication rule decides."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0275",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Sipping sweet coffee all morning is itself a high-risk condition on the ADA form (frequent or prolonged sugar between meals), but the explanation mentions it only as something to treat.",
+          "suggestion": "Add: 'Her all-morning sweet coffee is a second high-risk finding.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cue, 'New cavities outrank a saliva test', can read as a claim that past caries predicts better, which the fact's conditions warn against. The form's rule is the real support.",
+          "suggestion": "'On the ADA form, three new cavities mean high risk; a low mutans count doesn't cancel them.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0266",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The complaint is 'I felt woozy when I stood up', the blood pressures show the drop, and D is the only choice about standing up ('let her sit before standing'). Juice and nitrous oxide are ruled out by the stem itself (better once seated; calm), so common sense gives D.",
+          "suggestion": "Use wrong choices aimed at the same event, such as 'Raise the chair to upright quickly, then have her stand with help', 'Keep her flat for 10 minutes after treatment, then stand' and 'Book shorter visits and keep the same routine'. Or ask what explains the episode, with vasovagal syncope, low blood sugar and orthostatic hypotension as choices, and remove 'when I stood up' from the complaint."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0301",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, C and D all use tooth 9, which the findings describe as mostly composite, so B is the only choice that avoids the visibly bad tooth. Choice C still needs real knowledge to reject.",
+          "suggestion": "Replace A with a choice that avoids tooth 9, such as 'Tooth 11, after a full-crown preparation'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0304",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only choice that is courteous, explains itself and still treats him. A and D both pull 28 sound teeth, and B hands him to someone who will. Anyone can pick C by tone, without knowing the limits of autonomy.",
+          "suggestion": "Test the principle: say that the dentist declines and offers to treat the cavities, then ask which reasoning supports this, with choices such as 'Autonomy covers only accepted treatment', 'Consent is valid only in writing', 'Autonomy never applies to elective care' and 'A dentist may refuse any request without a reason'."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The explanation says 'the first answer'. That points to the wrong choice if the choices are shown in another order.",
+          "suggestion": "Name it: 'makes going ahead with his consent tempting'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0276",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0277",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "This can be answered by common sense: people lose teeth and get fillings, but an extracted tooth does not return. C is also the only choice in which the remains have more than the record, and the only one with the word 'Natural'. No dental or forensic knowledge is needed.",
+          "suggestion": "Ask for a judgment that the facts teach. For example, give the tooth 19 mismatch in the stem and ask what it means once a charting error is excluded (rules the match out / explained by time / needs more matching teeth to outweigh it / inconclusive without DNA)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0299",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem states both tests (never without front teeth; most of the ridge healed first) and each choice spells out its own sequence. A and C leave her without front teeth and B allows no healing, so D follows by logic alone, without knowing about immediate dentures.",
+          "suggestion": "Drop the two criteria from the question. Describe the D sequence in the stem and ask for its main advantage over taking all the teeth out on delivery day, or ask what she must be told to expect afterward (a reline as the ridge shrinks)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says 'leaves her toothless for weeks', but she keeps her lower teeth.",
+          "suggestion": "Write 'leaves her without upper teeth for weeks'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0300",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The stem asks for a trial 'before the final crowns', and C is the final crowns, so the stem itself rules C out.",
+          "suggestion": "Change the stem to 'before the final crowns are cemented for good'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is weakened twice: it is removable and worn only at night. A student can reject it on the night-only detail and miss the point about removable appliances.",
+          "suggestion": "Make D 'A removable splint, worn day and night for a month' and trim its why line to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0222",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (bottle-fed babies only) is unlike the other three choices and easy to discard.",
+          "suggestion": "Use 'It lowers IQ only when other fluoride sources are added'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0305",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem sets 'complete dentures' against 'crowns on all the teeth of a patient with no missing teeth', and A simply repeats that mismatch. B is a straw man ('Patients can't judge a denture') and C rests on the patient not minding. The answer can be read off the stem.",
+          "suggestion": "Keep the stem, but offer believable appraisal errors: 'The trials support it, because a full-mouth case is like a denture', 'The trials show that a facebow is needed when teeth are present', 'The trials would apply if they had enrolled more people', and the key."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The why line for C says 'His permission', but the stem never gives the patient's sex.",
+          "suggestion": "Write 'The patient's permission'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0252",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C repeats what the findings say has already failed, and 'Extraoral' answers the chief complaint ('in my mouth') by its name alone.",
+          "suggestion": "Replace C with 'A standard panoramic image', which he also tolerates and which makes the student know why extraoral bitewings are better for contacts."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says that the machine is 'a newer model' but not that it can take extraoral bitewings; the explanation says only that 'many' can.",
+          "suggestion": "Add 'which can take several kinds of image' to the history."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0303",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cue and explanation teach wearing the base a little longer each day. The cited case wore training bases for a week, out only to eat and sleep; it does not describe lengthening sessions.",
+          "suggestion": "Cite a source for graded wear, or write 'practice with a plain base before the new denture'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0275",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the sum of the good parts of the others: one name (A), the device and dose (B, C) and 'Say it back' (C). Each feature appears in most choices and only D has them all, so matching the choices gives the key with no knowledge of closed-loop communication.",
+          "suggestion": "Keep the name and drug in every choice and vary one thing, or ask for the missing step: the dentist says 'Maria, bring the epinephrine auto-injector, 0.3 milligrams', Maria runs off without speaking, and the question asks what was missing."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited TeamSTEPPS fact supports naming one person and the repeat-back. Nothing cited says that the order must include device, dose or route, which is the only reason given for rejecting much of A.",
+          "suggestion": "Add a source for drug, dose and route in verbal orders, or soften the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0306",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says that the trials took only firm implants and left out grinders, and the next sentence gives a grinder whose implant was not firm. D ('patients like this weren't studied') restates those two sentences, so no knowledge of appraisal or implants is needed.",
+          "suggestion": "Do not point out the mismatch. Give the entry criteria among other trial details (number of trials, follow-up, age range) and describe the patient with several features, so that the student has to find the one that matters."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 is too high for a question whose stem supplies the reasoning.",
+          "suggestion": "Use difficulty 2, or make the stem harder as above."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited Cochrane fact says only 'selected patients'. It does not show that grinders and implants that were not firm were excluded, and 'it hints that the researchers were worried' is a guess.",
+          "suggestion": "Cite the review's exclusion criteria or call the review hypothetical, and cut the guess."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0302",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Her old denture never bothered her and was probably acrylic too. A careful student may take this as evidence against a resin allergy, and the explanation never addresses it.",
+          "suggestion": "Add a sentence: an allergy can develop later, and a new denture can hold more leftover monomer than an old one."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "'A softer bite' in A has no clear meaning, and the bite is already correct.",
+          "suggestion": "Write 'Remake it in the same resin'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls fluconazole 'a stronger antifungal'. The difference is that it is systemic.",
+          "suggestion": "Write 'An antifungal pill is tempting'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0221",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A ('the two effects cancel out') has no believable reasoning behind it.",
+          "suggestion": "Use 'Either one, because risk times frequency is about equal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0278",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why lines for B and C overstate the law. 'A court is for an adult who can't decide' and 'A parent's authority ends ... unless a court gives it back' teach that only a court can give a parent authority. Many states let a close relative, often a parent, decide as a surrogate for an adult who lacks capacity, and a health care power of attorney also works without a court. The cited facts do not support 'only a court'.",
+          "suggestion": "B: 'No court order is needed when an adult can decide for himself.' C: 'Being his parent does not give her authority over an adult who can decide for himself.' Add that the rules for adults who can't decide vary by state."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The findings list all four parts of capacity as met and say that no guardian exists, so D is nearly stated.",
+          "suggestion": "Shorten the finding to what he says about the filling in his own words and let the student recognize capacity."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

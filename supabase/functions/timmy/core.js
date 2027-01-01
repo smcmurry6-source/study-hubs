@@ -200,7 +200,7 @@ export function buildCorpus(hub, data, prefix){
   // the exam facts
   lines.push("<exam_facts>");
   let x = 0;
-  for (const e of core.exams || []) { const t = clean(`${e.label || e.id}: ${e.date || "date not set"}${e.time ? ", " + e.time : ""}${e.closes ? " to " + e.closes : ""}`); lines.push(`[${unit("X" + (++x), { kind: "exam", lec: "", text: safe(t), go: { v: "home" }, label: "Exam" })}] ${safe(t)}`); }
+  for (const e of core.exams || []) { const t = clean(`${e.label || e.id}: ${e.date || (core.examNote && core.examNote !== e.label ? core.examNote + ", no date announced" : "no date announced")}${e.time ? ", " + e.time : ""}${e.closes ? " to " + e.closes : ""}`); lines.push(`[${unit("X" + (++x), { kind: "exam", lec: "", text: safe(t), go: { v: "home" }, label: "Exam" })}] ${safe(t)}`); }
   for (const p of core.examInfo || []) { const t = clean(Array.isArray(p) ? p.join(": ") : String(p)); if (t) lines.push(`[${unit("X" + (++x), { kind: "exam", lec: "", text: safe(t), go: { v: "home" }, label: "Exam" })}] ${safe(t)}`); }
   for (const d of core.courseDates || []) { const t = clean(`${d.date}: ${d.label}`); lines.push(`[${unit("X" + (++x), { kind: "exam", lec: "", text: safe(t), go: { v: "home" }, label: "Course dates" })}] ${safe(t)}`); }
   lines.push("</exam_facts>");
@@ -299,8 +299,10 @@ export function buildCorpus(hub, data, prefix){
   };
   /* a hub of courses (core.json's groups, Review of Systems): each lecture's course, and every lecture of some courses,
      for course() below */
-  const groupOf = new Map();
-  if (Array.isArray(core.groups) && core.groups.length) for (const l of core.lectures || []) if (l && l.group) groupOf.set(l.id, String(l.group));
+  /* core.json's timmyParts "lecture" (Boards, Sam 2026-12-16: a group of nine units passed the 95,000-token prompt): each
+     lecture is its own course here, so a question reads one unit's notes first; the groups still order Notes */
+  const groupOf = new Map(), byLec = core.timmyParts === "lecture";
+  if (Array.isArray(core.groups) && core.groups.length) for (const l of core.lectures || []) if (l && l.group) groupOf.set(l.id, byLec ? String(l.id) : String(l.group));
   const course = gs => lectures.filter(l => (gs || []).includes(groupOf.get(l.id))).map(l => l.id);
   return { hub, title: core.title || hub, prefix, lectures, units, text, part, groupOf, course };
 }

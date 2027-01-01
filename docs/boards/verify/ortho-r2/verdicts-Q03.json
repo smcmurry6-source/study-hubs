@@ -1,0 +1,24 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, B and C all continue splint use. D stands out on two counts because it alone stops wear and seeks clinical review. The timing of review gets little testing once a student recognizes the need to stop.",
+        "suggestion": "Change B to 'Pause wear for two nights, then retry the splint at home.' Update its rationale to explain why the patient should contact the prescriber before resuming use."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  }
+]

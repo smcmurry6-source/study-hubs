@@ -1,0 +1,78 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pubh",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pubh-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and B are weak, so the item is really a before-or-after eruption choice that the stem's wording ('only if he swallows it') already tilts toward C.",
+          "suggestion": "Replace B with a more tempting option, such as 'Mainly by coating enamel with a film that keeps plaque acids off it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The ADA 2010 schedule is named and the explanation covers the 2025 FDA action, but the stem says nothing about other water sources (preschool), which a prescriber would check.",
+          "suggestion": "Add to the box that preschool water comes from the same utility."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (home use) does not fit 'at today's visit' and B is weak, leaving C against D.",
+          "suggestion": "Replace B with a second in-office or gel option, such as '1.1% sodium fluoride gel in a tray'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

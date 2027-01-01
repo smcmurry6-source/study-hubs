@@ -1,0 +1,49 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The last sentence about D could be read as predicting a weaker net hepatic glycogenolytic stimulus than at baseline. Lower insulin also relieves inhibition of glycogenolysis. The relative changes in the two hormones are unspecified.",
+        "suggestion": "Compare D directly with B. With insulin falling in both choices, D lacks the expected rise in glucagon that stimulates hepatic glycogen breakdown."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

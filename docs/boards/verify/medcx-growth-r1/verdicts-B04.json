@@ -1,0 +1,36 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "C is clinically reasonable. RES-1 supports the control assessment, but the only RES-2 quote recommending postponement comes from a pediatric review. The patient is 37.",
+        "suggestion": "Add an adult dental reference for elective deferral or describe postponement pending review of control as a clinical judgment based on the recurrent wheezing."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RES-4 correctly summarizes the contraindication, but its quoted contraindications sentence stops at aspirin. B and D both depend on the extension to other NSAIDs such as naproxen.",
+        "suggestion": "Include the rest of the label sentence covering other NSAIDs so the quote directly supports both distractors."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  }
+]

@@ -1,0 +1,155 @@
+/* The sheets of a night that aren't a question: who's at the door, the way down, what you pick up on it, the quiet stops and the pay;
+   and the practice by day. Each one is drawn from the night as it is and only says what was tapped. */
+'use strict';
+const { esc, pic, count } = require('./kit.js'), { DEF, FAMILIES, say } = require('../data/instruments.js'), STAFF = require('../data/staff.js'), THINGS = require('../data/things.js'), CHARMS = require('../data/charms.js'), ROOMS = require('../data/rooms.js'), WORDS = require('../data/words.js');
+const TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), GERM = require('../data/germs.js'), { scene } = require('../data/scenes.js'), nights = require('../rules/night.js'), NIGHT = require('../data/night-rooms.js');
+
+const def = c => DEF[c.id][c.up ? 1 : 0];
+/* one thing to tap: its picture, its name and its words. side: a price, or what it costs to play */
+const row = ({ at, art, name, text, note = '', side = '', cls = '', off = false, more = '' }) => `<button type="button" class="dp-big ${cls}" ${at} ${off ? 'disabled' : ''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span>${note}</div>${side}</button>`;
+const energy = n => `<div class="dp-e" role="img" aria-label="costs ${n} energy">${n}</div>`, price = n => `<div class="dp-price">$${n}</div>`;
+const list = rows => `<div class="dp-cards3">${rows.join('')}</div>`, lesson = t => t ? `<p class="dp-new"><b>New</b>${esc(t)}</p>` : '', lead = t => `<p class="dp-lead">${t}</p>`;
+const foot = (...b) => `<div class="dp-foot">${b.join('')}</div>`, go = (id, t, more = '') => `<button type="button" class="dp-go" id="dp-${id}" ${more}>${t}</button>`, plain = (id, t) => `<button type="button" class="dp-plain" id="dp-${id}">${t}</button>`;
+/* the special words in these, explained once under them */
+function gloss(texts) {
+  const all = texts.join(' '), on = Object.keys(WORDS).filter(w => new RegExp(`\\b${w}\\b`).test(all)); return on.length ? `<div class="dp-gloss">${on.map(w => `<p><b>${w}</b> ${WORDS[w]}</p>`).join('')}</div>` : '';
+}
+const health = n => `Timmy has ${n.hp} of ${n.max} health.`;
+/* a button that has to be tapped twice, the second time once there's been time to read what it says now: a double tap is one tap */
+const twice = (b, text, then) => { let at = 0; b.onclick = () => { if (at) { if (performance.now() - at > 700) then(); return; } at = performance.now(); b.textContent = text; b.style.pointerEvents = 'none'; setTimeout(() => { b.style.pointerEvents = ''; }, 710); }; };
+const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b.onclick = () => f(b.dataset[key]); });
+
+/* ---------- tonight ---------- */
+/* t: tonight as main.js planned it. This is the first night's, with nothing on it to choose, and what's there until the second script brings the whole one (tonight.js) */
+function tonight(page, save, t, { onGo, onBack }) {
+  const first = t.night === 1;
+  page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-h">The first night</h1>' + lead('Marlo’s in the chair with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.') : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story || t.last ? t.what : `Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1] || t.again}`)}</div>
+    ${foot(go('down', first ? 'Send Timmy down' : 'Headlamp on, and in'), plain('toPrac', first ? 'Look around first' : 'Back to the practice'))}`, 'Tonight');
+  page.$('down').onclick = () => onGo(); page.$('toPrac').onclick = onBack;
+}
+/* a night was left in the middle */
+function resume(page, night, number, given, { onCarry, onEnd, onBack }) {
+  const s = night.fight, on = s && s.foes.filter(f => !f.down).map(f => esc(f.name)), left = night.path.stops.length - 1 - night.at;
+  const where = s ? `Turn ${s.turn} against ${on.length > 1 ? on.slice(0, -1).join(', ') + ' and ' + on.at(-1) : on[0]}.` : night.region === 'finale' ? 'Halfway, by a fire.' : night.at < 0 ? 'At the top of the path.' : left ? `${count(left, 'stop')} from the end of the path.` : 'At the end of the path.';
+  page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2>${lead(`Night ${number}. ${where} He has ${s ? s.hp : night.hp} of ${s ? s.max : night.max} health.${given ? ` You’ve earned $${given} so far.` : ''}`)}</div>
+    ${foot(go('carry', 'Carry on'), plain('toPrac', 'Look around the practice'), plain('give', 'End this night'))}`, 'Welcome back');
+  page.$('toPrac').onclick = onBack;
+  page.$('carry').onclick = () => { onCarry(); }; twice(page.$('give'), 'Click again to end it. You keep what you’ve earned.', onEnd);
+}
+
+/* ---------- the way down ---------- */
+const STOPS = {
+  germ: ['Germs', 'One, two or three of them. Clear them out and take an instrument.'], tough: ['A tough germ', 'Harder than the others, but it drops a charm.'], camp: ['Camp', 'Sleep to heal, or make an instrument better.'],
+  peddler: ['The peddler', 'Instruments and charms, for what you’ve earned tonight.'], encounter: ['Someone to meet', 'They’ll offer money, a rest or a trade, and you pick one.'], boss: ['The end of the path', 'Clear this one and the night is won.'],
+};
+/* two Gingis and a Trep: what Amara's picture shows */
+const names = who => { const l = [...new Set(who)].map(id => { const k = who.filter(x => x === id).length, n = GERM.of(id).name; return k > 1 ? `${n} ×${k}` : n; }); return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : l[0]; };
+const YOUR = { germ: 'Fight the germs', tough: 'Fight the tough germ', camp: 'Go to the camp', peddler: 'Visit the peddler', encounter: 'Go and say hello', boss: 'Face it' };
+/* Bridgeworks (WORLD.md): once a night, over the next stop to the one after */
+const CAR = ' The cable car goes there first, once a night. What it goes over comes after.';
+/* the Canals (WORLD.md): the way bends, so what's past the next bend isn't known until he's round it. Ripples show from anywhere */
+const BEND = ['Round the bend', 'You can’t see from here what it is.'], RIPPLES = ' Ripples! There’s a side canal here.';
+let looked = '';      // the last map there was: each night's first draws itself, and each stop done lights up, once
+function map(page, n, { text, gave, art, sky, trail, W, sound, again, onGo, onPolish, onTrim, onStalls }) {
+  const stops = n.path.stops.map(st => st[0]), next = n.at + 1, H = stops.length, car = nights.cable(n) ? next + 1 : -1, end = nights.last(n); let at = next;
+  const bent = (s, i) => n.region === 'canals' && i > next + 1 && s.kind !== 'boss', known = (s, i) => bent(s, i) ? BEND : s.kind === 'boss' ? [GERM.GERMS[end].name, STOPS.boss[1]] : STOPS[s.kind];
+  const stop = (s, i) => `<button type="button" class="dp-stop ${i === next ? 'dp-can' : i === car ? 'dp-car' : i < next ? 'dp-been' : ''}" data-stop="${i}" aria-label="${esc(known(s, i)[0])}, stop ${i + 1} of ${H}${i === next ? ', next' : i === car ? ', by cable car' : i < next ? ', done' : ''}${s.bleeding ? ', bleeding' : ''}${s.side ? ', ripples by it' : ''}" aria-pressed="false"></button>`;
+  const p = page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at < 0 ? 'The way down' : next === H - 1 ? 'The last stop' : 'Further down'}</h2>${sky ? `<p class="dp-sky">${esc(sky)}</p>` : ''}${gave || ''}${lesson(text)}<div class="dp-map" style="--high:${trail ? trail.high(H) : H * 56}">${art ? `<img src="${art}" alt="">` : ''}${stops.map(stop).join('')}</div></div>
+    <div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere', 'Go')}${onPolish ? plain('freePol', 'Polish an instrument, on the house') : ''}${onTrim ? plain('trim', 'Leave one at home with Theo') : ''}${onStalls ? plain('stalls', 'Try a stall') : ''}</div>`, 'The way down'); if (onStalls) page.$('stalls').onclick = onStalls; if (onTrim) page.$('trim').onclick = onTrim; if (onPolish) page.$('freePol').onclick = onPolish;
+  const is = [n.region, H, n.at, n.bag[0].u, n.asked, n.path.stops.flat().map(s => s.kind)].join(), way = trail && trail.trail(p.querySelector('.dp-map'), n, { W, sound, again, bent, boss: end, tough: i => nights.tough(n, i), small: GERM.byRegion(n.region, 'small')[0], fresh: looked !== is }); looked = is;
+  // without the second script it's a list of small pictures, straight down
+  (way ? way.spots : stops.map((s, i) => [50, (i + .5) / H * 100, 20, 60 / H])).forEach(([x, y, w, h], i) => { const b = p.querySelector(`[data-stop="${i}"]`); b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; if (!way) b.innerHTML = bent(stops[i], i) ? '?' : pic(stops[i].kind); });
+  function show(i) {
+    const s = stops[i], [name, says] = known(s, i), b = page.$('goThere'); at = i; p.querySelectorAll('.dp-stop').forEach(b => b.setAttribute('aria-pressed', +b.dataset.stop === i));
+    page.$('stopSays').innerHTML = `<b>${esc(name)}</b> ${s.who && s.kind !== 'boss' && !bent(s, i) ? `Amara saw ${esc(names(s.who))}.` : esc(says)}${s.bleeding ? ' It’s bleeding here: clear it, and it heals into flowers.' : ''}${s.side ? RIPPLES : ''}${i === car ? CAR : ''}`; b.disabled = i !== next && i !== car; b.textContent = i === next ? YOUR[s.kind] : i === car ? 'Take the cable car' : i < next ? 'You’re past that' : 'Not yet';
+  }
+  each(p, 'stop', v => show(+v)); show(next);
+  /* once he's off there's nothing else to press */
+  page.$('goThere').onclick = () => { if (at === next || at === car) { const k = at - next; p.querySelectorAll('button').forEach(b => { b.disabled = true; }); onGo(k, () => way && way.walk(k)); } };
+  return { step(d) { show((at + d + H) % H); p.querySelector(`[data-stop="${at}"]`).focus({ preventScroll: true }); } };
+}
+
+/* ---------- what you pick up ---------- */
+function pick(page, n, { text, title, onTake, onReroll }) {
+  const p = page.sheet(`<div class="dp-body"><h2>${title}</h2>${lesson(text)}${list(n.offer.map((o, k) => row({ at: `data-take="${k}"`, art: o.id, name: def(o).name, text: say(o.id, o.up), side: energy(def(o).cost), cls: 'dp-' + def(o).family })))}${gloss(n.offer.map(o => say(o.id, o.up)))}</div>
+    ${foot(n.rolls > 0 ? plain('reroll', `See ${n.offer.length === 5 ? 'five' : 'three'} others (${n.rolls} left)`) : '', plain('skip', 'Leave them all'))}`, title);
+  each(p, 'take', k => onTake(+k)); page.$('skip').onclick = () => onTake(null); if (n.rolls > 0) page.$('reroll').onclick = onReroll;
+}
+function charm(page, n, { text, onTake }) {
+  const p = page.sheet(`<div class="dp-body"><h2>${n.offer.length > 1 ? 'Pick a charm' : 'A charm'}</h2>${lesson(text)}${list(n.offer.map((id, k) => row({ at: `data-take="${k}"`, art: id, name: CHARMS[id].name, text: CHARMS[id].text, side: CHARMS[id].rare ? '<div class="dp-rare">Rare</div>' : '' })))}${gloss(n.offer.map(id => CHARMS[id].text))}</div>${foot(plain('skip', 'Leave it'))}`, 'Pick a charm');
+  each(p, 'take', k => onTake(+k)); page.$('skip').onclick = () => onTake(null);
+}
+/* the bag, the same ones together: [{ c, n }] */
+function kinds(bag) { const m = new Map(); bag.forEach(c => { const k = c.id + (c.up ? '+' : ''); if (m.has(k)) m.get(k).n++; else m.set(k, { c, n: 1 }); }); const f = ['scaling', 'handpiece', 'medicine', 'prevention', 'restoration']; return [...m.values()].sort((a, b) => f.indexOf(def(a.c).family) - f.indexOf(def(b.c).family) || (a.c.id < b.c.id ? -1 : 1)); }
+/* one of what's in the bag. better: it's to be upgraded, so it says what it would become. back: the way out, if there is one */
+function choose(page, n, { title, line, act, better, back, onTake, onBack }) {
+  const from = kinds(n.bag.filter(c => !better || !c.up)); let at = null;
+  const p = page.sheet(`<div class="dp-body"><h2>${esc(title)}</h2>${lead(esc(line))}<div class="dp-bag" role="group" aria-label="Your instruments">${from.map(({ c, n }, i) => `<button type="button" class="dp-slot dp-${def(c).family}" data-slot="${i}" aria-pressed="false" aria-label="${esc(def(c).name)}${n > 1 ? `, ${n} of them` : ''}"><div class="dp-pic">${pic(c.id)}</div>${n > 1 ? `<u>×${n}</u>` : ''}<span>${esc(def(c).name)}</span></button>`).join('')}</div></div>
+    <div class="dp-foot"><p class="dp-about" id="dp-slotSays" aria-live="polite">Pick one to see it.</p>${go('slotGo', esc(act), 'disabled')}${back ? plain('slotBack', esc(back)) : ''}</div>`, title);
+  each(p, 'slot', i => { const c = from[i].c; at = c.u; p.querySelectorAll('.dp-slot').forEach(b => b.setAttribute('aria-pressed', b.dataset.slot === i)); const d = DEF[c.id];
+    page.$('slotSays').innerHTML = better ? `<b>${esc(d[1].name)}</b> ${esc(say(c.id, 1))}${d[1].cost !== d[0].cost ? ` Costs ${d[1].cost}, not ${d[0].cost}.` : ''}` : `<b>${esc(def(c).name)}</b> ${esc(say(c.id, c.up))}`; page.$('slotGo').disabled = false; });
+  page.$('slotGo').onclick = () => at !== null && onTake(at); if (back) page.$('slotBack').onclick = onBack;
+}
+
+/* ---------- the quiet stops ---------- */
+function camp(page, n, { text, heal, pal, onRest, onPolish, onClean, onTalk }) {
+  const able = n.bag.some(c => !c.up), p = page.sheet(`<div class="dp-body"><h2>The Lamplighter’s camp</h2>${text ? lesson(text) : lead('There’s soup, and room by the fire.')}${list([
+    row({ at: 'data-camp="rest"', art: 'mittens', name: 'Sleep', text: heal ? `Heal ${heal}. ${health(n)}` : 'Timmy is at full health already.' }),
+    row({ at: 'data-camp="polish"', art: 'polisher', name: 'Polish an instrument', text: able ? 'Make one better for the rest of tonight.' : 'Every one is as good as it gets.', off: !able }),
+    ...(pal ? [`<button type="button" class="dp-big" data-camp="talk"><div class="dp-pic dp-pal"><img src="${pal.face}" alt=""></div><div><b>Sit with ${esc(pal.name)}</b><span>${pal.text}</span></div></button>`] : []),
+    ...(n.free && n.bag.length > 5 ? [row({ at: 'data-camp="clean"', art: 'lunchbox', name: 'Spring cleaning', text: 'Leave one instrument here for free. You can still sleep or polish.' })] : [])])}</div>`, 'Camp');
+  each(p, 'camp', k => ({ rest: onRest, polish: onPolish, clean: onClean, talk: onTalk })[k]());
+}
+function peddler(page, n, { text, money, onBuy, onSell, onLeave }) {
+  const s = n.shop, shut = s.gone || n.bag.length <= 5, p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>The peddler</h2><strong aria-label="$${money} tonight">$${money}</strong></div>${text ? lesson(text) : lead(money < Math.min(s.remove, ...s.goods.map(g => g.price)) ? 'Nothing here for what tonight has paid so far. Looking is free.' : 'Everything on the shell is for sale.')}${list([
+    ...s.goods.map((g, k) => { const d = g.what === 'charm' ? { name: CHARMS[g.id].name, text: CHARMS[g.id].text } : { name: def(g).name, text: `${say(g.id, g.up)} Costs ${def(g).cost} energy.` }; return row({ at: `data-buy="${k}"`, art: g.id, ...d, side: g.sold ? '<div class="dp-price">Yours</div>' : price(g.price), cls: g.sold ? 'dp-built' : g.price > money ? 'dp-poor' : g.what === 'charm' ? '' : 'dp-' + def(g).family, off: g.sold || g.price > money }); }),
+    row({ at: 'data-sell', art: 'lunchbox', name: 'Take one off my hands', text: s.gone ? 'Done. The snail has it now.' : n.bag.length <= 5 ? 'You need every one you have.' : 'Leave one instrument behind, so the good ones turn up more often.', side: s.gone ? '' : price(s.remove), cls: s.gone ? 'dp-built' : s.remove > money || shut ? 'dp-poor' : '', off: shut || s.remove > money })])}</div>${foot(go('leaveShop', 'Carry on down'))}`, 'The peddler');
+  each(p, 'buy', k => onBuy(+k)); p.querySelector('[data-sell]').onclick = onSell; page.$('leaveShop').onclick = onLeave;
+}
+function encounter(page, n, { onMeet, onLeave }) {
+  const s = scene(n.meeting.scene), p = page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id, k) => { const t = { ...TRADES[id], ...s.as[id] }, can = nights.fair(n, id), c = t.cost || {}, why = can ? '' : c.money > nights.money(n) ? `You have $${nights.money(n)} tonight: $${c.money - nights.money(n)} short.` : c.health >= n.hp ? `Timmy has ${n.hp} health, and it costs ${c.health}.` : 'Every instrument is as good as it gets.'; return row({ at: `data-meet="${k}"`, art: t.pic, name: t.name, text: t.text + (can && id === 'rest' && n.hp >= n.max ? ' Timmy’s at full health already.' : ''), note: why ? `<span class="dp-shut">${esc(why)}</span>` : '', side: c.money ? price(c.money) : '', cls: can ? '' : 'dp-poor dp-locked', off: !can }); }))}</div>${foot(plain('walkOn', 'Wave and walk on'))}`, 'Someone to meet');
+  each(p, 'meet', k => onMeet(+k)); page.$('walkOn').onclick = onLeave;
+}
+
+/* ---------- the story ---------- */
+/* one scene, a line at a time. name: the patient's, or everybody's who speaks, each under their own; face(kind, talking): their picture; onDone: read to the end, or skipped.
+   The player is Timmy, so a line of 'you' is his: he's there across from whoever it is for the whole of it, and the one who isn't talking stands back (game/timmy.webp, tools/pocket/bake/timtalk.js) */
+const MOOD = kind => /glad|laugh/.test(kind) ? 2 : /worried|sorry|sad/.test(kind) ? 4 : 0;
+function talk(page, { name, lines, face, still, onLine, onDone }) {
+  let at = -1, turn = 0, spoke; const one = who => who === 'you' ? 'Timmy' : typeof name === 'string' ? name : name[who], p = page.sheet(`<div class="dp-body dp-talk"><b class="dp-who" id="dp-who"></b><p id="dp-says" aria-live="polite"></p></div><div class="dp-foot dp-two">${plain('skipTalk', 'Skip')}${go('more', 'Go on')}</div>`, one(lines[0][0])), cast = document.createElement('div'); cast.className = 'dp-cast'; cast.innerHTML = '<i class="dp-me"></i><img class="dp-face2" alt="">'; p.prepend(cast); const [me, pic] = cast.children;
+  if (!lines.some(l => l[0] === 'you' || /Timmy/.test(l[2]))) me.remove();
+  function next() {
+    if (++at >= lines.length) return onDone(); const [who, kind, words] = lines[at], mine = who === 'you', n = ++turn, mood = MOOD(kind), say = on => { if (mine) me.style.setProperty('--f', mood + on); else pic.src = face(kind, !!on); }; onLine(at);
+    page.$('who').textContent = who ? one(who) : ''; page.$('who').hidden = !who; page.$('says').textContent = words; page.$('says').classList.toggle('dp-told', !who); if (at === lines.length - 1) { page.$('more').textContent = 'Carry on'; page.$('skipTalk').hidden = true; }
+    cast.classList.toggle('dp-mine', mine); cast.classList.toggle('dp-hop', !!who && who !== spoke); spoke = who || spoke; pic.src = face(kind, false); me.style.setProperty('--f', mood);
+    if (who && !still) for (let i = 1, k = Math.min(16, 4 + words.length / 9); i <= k; i++) setTimeout(() => { if (n === turn && pic.isConnected) say(+(i < k - 1 && i % 2 === 1)); }, i * 135);
+  }
+  page.$('more').onclick = next; page.$('skipTalk').onclick = onDone; next(); page.layout();
+}
+
+/* ---------- the end of a night ---------- */
+/* the plain one, for when the second script (pay.js) couldn't be fetched. e: how it ended (main.js wrap) */
+function pay(page, sound, { e, n, to, at, onDone }) {
+  page.sheet(`<div class="dp-body"><h2>${e.won ? at.better || 'The gums feel better' : 'Timmy needs a nap'}</h2>${lead(`${n.right} of ${count(n.asked, 'question')} right.${e.won ? ` Home with ${n.hp} health.` : ' You keep everything your answers earned.'}`)}
+    <div class="dp-pay">${e.pay.lines.map(l => `<div><span>${esc(l[0])}</span><span>${l[1] < 0 ? '−' : ''}$${Math.abs(l[1])}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum">$${e.pay.total}</span></div></div></div>${foot(go('on', esc(to)))}`, e.won ? 'Pocket cleared' : 'The end of the night');
+  page.$('on').onclick = onDone; sound.play('pay');
+}
+
+/* ---------- to look at, any time (the bag is ui/bag.js) ---------- */
+/* a germ: its habit and its moves, which come round in order. sees: whether the next one can be seen */
+function about(f, sees) {
+  const g = GERM.of(f.id), habit = g.habit || GERM.of(g.of).habit, moves = f.moves || g.moves;
+  return `<h2 id="dp-aboutH">${esc(f.name)}</h2>${g.latin && f.name !== 'Gingivalis' ? `<p class="dp-latin"><i>${esc(g.latin)}</i></p>` : ''}<p class="dp-lead">${esc(habit)}</p><h3>Its moves, in order</h3><ol class="dp-moves">${moves.map((m, i) => `<li class="${sees && i === f.move % moves.length ? 'dp-next' : ''}">${esc(m.name)}</li>`).join('')}</ol>`;
+}
+
+/* ---------- the practice ---------- */
+/* who's in today. people: day.js list */
+function waiting(page, people, { onCall, onCarry, onMore, onBack, onPaper }) {
+  const someone = ({ at, g, text, side = '', cls = '' }) => `<button type="button" class="dp-big dp-someone ${cls}" ${at}><div class="dp-pic dp-room">${g.face('sore') ? `<img src="${g.face('sore')}" alt="">` : ''}</div><div><b>${esc(g.name)}, ${g.age}</b><span>${esc(text)}</span></div>${side}</button>`;
+  const on = people.chair, wait = people.waiting;
+  const sofa = wait.length ? list(wait.map(g => someone({ at: `data-call="${esc(g.id)}" ${on ? 'disabled' : ''}`, g, text: g.says, side: `<div class="dp-n"><b>${g.n}</b>${g.n > 1 ? 'questions' : 'question'}</div>` })))
+    : `<p class="dp-lead">You’ve seen everyone who was waiting. More come tomorrow.</p>${people.more ? `<div class="dp-foot dp-inline">${plain('another', 'See who else could come in today')}</div>` : ''}`;
+  const p = page.sheet(`<div class="dp-body">${on ? `<h2>In the chair</h2>${list([someone({ at: 'data-carry', g: on, text: on.text, cls: 'dp-built' })])}` : ''}${on && !wait.length ? '' : `<h2>In the waiting room</h2>${sofa}`}<div class="dp-foot dp-inline">${plain('paper', 'Read The Harbor Molar')}</div></div>${foot(plain('toPrac', 'Back to the practice'))}`, 'The waiting room');
+  each(p, 'call', onCall); if (on) p.querySelector('[data-carry]').onclick = onCarry; if (page.$('another')) page.$('another').onclick = onMore; page.$('paper').onclick = onPaper; page.$('toPrac').onclick = onBack;
+}
+module.exports = { go, tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, about, waiting, foot, plain, lesson, twice, each, lead, list, price };

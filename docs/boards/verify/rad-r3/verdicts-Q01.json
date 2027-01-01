@@ -1,0 +1,75 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-10, EN-17 and RXD-3 concern diagnosis and pulp testing. None helps distinguish the projected root positions in A–D, and the cyst reference may suggest a diagnosis the cropped image cannot establish.",
+        "suggestion": "Retain the image and RXI-3 for root displacement. Reserve the diagnostic references for the questions that use them."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem explicitly rules out all further two-dimensional projections. A, C and D are exactly those projections, so B is the only remaining modality even for a student who does not know when CBCT is appropriate.",
+        "suggestion": "Describe the persistent superimposition on adequate periapical, shifted and occlusal views and the treatment decision that depends on depth. Remove the blanket exclusion. Include a larger-field CBCT alternative if field selection is to be tested, with a source supporting field size."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The manufacturer's stated compatibility with ‘steam processing’ points directly to D, the only steam method. A student can match steam with an autoclave without knowing the CDC rule for a reusable intraoral holder.",
+        "suggestion": "Describe the holder as reusable and heat-tolerant. Word D as ‘Clean it and heat-sterilize it according to the manufacturer's instructions’ or retain the autoclave option and explain steam in the rationale."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B is the best consensus answer, but ‘which clinical assessment is still needed’ is broad enough to invite C as part of evaluating the patient's food impaction complaint.",
+        "suggestion": "Ask which findings most directly guide the decision to restore this proximal lesion under the 2019 consensus."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]

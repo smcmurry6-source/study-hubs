@@ -1,0 +1,104 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C names a category the AAPD form does recognize. It is the frequency for this child that fails to qualify, and the stem leaves the patient-specific reading implicit.",
+        "suggestion": "Ask which entry is NOT supported when completing the AAPD form for this child."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "D uses “deep carious dentin” where EN-53 specifically cautions against keying depth. The glossary defines the retained layer by thinness and the risk of exposing the pulp on further excavation. The memory cue also fits B because sound dentin can still separate the material from the pulp.",
+        "suggestion": "Change D to “A thin layer of residual carious dentin.” Use a cue such as “Which carious dentin was left to avoid pulp exposure?”"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The D feedback frames the mistake as choosing the painful tooth first. Tooth J needs prompt evaluation even though it is ineligible for silver diamine fluoride.",
+        "suggestion": "Say that spontaneous pain and depth rule out silver diamine fluoride on J and that J needs prompt assessment for definitive treatment."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "medium",
+        "detail": "C reproduces the opening of the EN-55 glossary definition almost word for word, dropping only “The” and “vital” from “The removal of a small portion of the vital coronal pulp.”",
+        "suggestion": "Ask which vital pulp tissue the procedure aims to preserve. Use parallel options contrasting residual crown and root tissue with root tissue alone, apical tissue alone, and no remaining pulp."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "C is the only option without a concentration and the only one qualified by “alone.” In a negative stem those two cues single out the key without requiring knowledge of ADA recommendations.",
+        "suggestion": "Move the stand-alone condition to the stem and present all four options as product and route without percentages. Keep the recommended concentrations in the feedback."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B and D both rely on the original consent to extract tooth S. B adds notification, but the two choices test essentially the same misconception.",
+        "suggestion": "Replace D with a distinct consent error, such as obtaining the child’s assent in place of parental permission, and update its feedback."
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": []
+  }
+]

@@ -20,6 +20,11 @@ for (const hub of readdirSync(join(ROOT, "hubs"))) {
   if (JSON.parse(readFileSync(join(c, "core.json"), "utf8")).audio === "off") { console.log(`${hub}: audio off, skipped`); continue; }
   for (const [key, r] of Object.entries(JSON.parse(readFileSync(mp, "utf8")).files || {})) want.push({ hub, key, path: `hubs/${hub}/audio/${r.file}.mp3`, bytes: r.bytes });
 }
+/* a hub's game: its content/game.json, once its files are up (tools/pocket/push.mjs) */
+for (const hub of readdirSync(join(ROOT, "hubs"))) {
+  const gp = join(ROOT, "hubs", hub, "content", "game.json"); if (!existsSync(gp)) continue;
+  const g = JSON.parse(readFileSync(gp, "utf8")); if (g.up) for (const [key, r] of Object.entries(g.files || {})) want.push({ hub, key, path: `hubs/${hub}/game/${r.file}`, bytes: r.bytes });
+}
 if (!want.length) { console.log("No hub names a recording."); process.exit(0); }
 let site = null;
 try { site = JSON.parse(execFileSync("curl", ["-fsS", "--max-time", "30", `${AUDIO_SITE}manifest.json?t=${Date.now()}`], { encoding: "utf8" })).files; }

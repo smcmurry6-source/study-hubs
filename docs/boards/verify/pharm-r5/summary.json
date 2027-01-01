@@ -1,0 +1,156 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Stem asks about quitting aids in a case where the chief complaint is a fractured tooth; fine as a prevention item, but nortriptyline is a recognized second-line agent, and the explanation only says it is 'not first-line'.",
+          "suggestion": "Optionally say nortriptyline is a second-line option."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Last denosumab dose was 2 months ago; AAOMS says surgery can be timed 3-4 months after the last dose if held. No option tests this, so key C stays best, but the explanation does not acknowledge the timing nuance. Option A's 'contraindicated' is an absolute-word cue.",
+          "suggestion": "Soften A to 'discouraged' and optionally mention timing in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Explanation says denosumab's risk is 'several times' the bisphosphonates'; the cited fact says almost an order of magnitude higher (0.3% vs <=0.05%).",
+          "suggestion": "Say 'several times to about tenfold higher' or just '0.3% at 10 years, still far below cancer-dose risk'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R05's explanation and memory cue state metronidazole + warfarin raises INR, which tips off R08 option C later in the set.",
+          "suggestion": "Drop the metronidazole mention from the memory cue."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Acetaminophen can itself raise INR with sustained higher doses on warfarin; the stem gives no duration or daily maximum.",
+          "suggestion": "Optionally note a short course and 3 g/day maximum."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Regular acetaminophen use can also raise the INR on warfarin; the item does not mention that a short course at full dose is the accepted choice.",
+          "suggestion": "Optionally add 'short course' to the rationale."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No verbatim quote for clindamycin 300 mg four times a day is among the cited quotes (only azithromycin's); the key rests on the AB-5 claim.",
+          "suggestion": "Add a clindamycin quote from the guideline's Table 2 footnotes."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

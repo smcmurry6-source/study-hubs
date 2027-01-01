@@ -1,0 +1,14 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Case-set leak: R02's stem opens with \"Autoclave B's repeat spore test also grows\", which tells a student reading ahead that the first step was a retest (C), not an immediate recall and repair (A) or keeping it in use (D). R03's \"Once autoclave B is back in service\" also implies it was taken out of service.", "suggestion": "Reword R02's stem so it does not name the first step (e.g. \"After the steps for a first positive, autoclave B's spore test grows again...\" still leaks; better: present R02's second positive inside R02 only as a new finding without saying 'repeat', or make sure the case-set UI reveals R02's stem only after R01 is answered)."},
+    {"check": "ambiguity", "severity": "low", "detail": "Recall after a single positive is optional for non-implantable items only; the box does not say whether any load from autoclave B that week contained an implantable device, which would change the answer toward recall.", "suggestion": "Add to the box: \"No implantable devices were processed in autoclave B this week.\""},
+    {"check": "rationale", "severity": "low", "detail": "Memory cue \"Recall waits for a second positive\" overstates CDC: after a first positive with normal mechanical/chemical results recall is not required for steam, but the conservative approach (treat as nonsterile) remains an acceptable option.", "suggestion": "\"Recall is required after a second positive (optional after the first, for steam).\""}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C is the only option that echoes the box's \"last negative test\" wording together with \"three\" and \"empty-chamber\"; a test-wise student can lean on the specific-sounding option. Option lengths are otherwise balanced (A and D are as long).", "suggestion": "Optional: let B or D borrow \"since its last negative test\" wording with a different wrong element (e.g. one full-load spore test) to blunt the echo."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Cognitive level 3 is generous: the item is direct recall of CDC VI.F.7 (biological indicator in every implant load, hold until result) with little case reasoning.", "suggestion": "Tag cognitive level 2 (or 1)."},
+    {"check": "giveaway", "severity": "low", "detail": "C's \"then store it until surgery\" after an unwrapped flash cycle is an easy eliminator for anyone who knows unwrapped items are for immediate use.", "suggestion": "Optional: make C a wrapped cycle with a chemical indicator released at once, so it is wrong only for lacking the load's biological indicator."}
+  ]}
+]

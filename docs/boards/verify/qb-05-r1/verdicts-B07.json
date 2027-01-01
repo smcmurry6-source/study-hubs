@@ -1,0 +1,182 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option A is defensible from the item's own evidence. The systematic-review figures in PDX-16 are 98.3% (CI 96.8-99.1) for implant single crowns and 94.4% (CI 91.2-96.5) for multi-unit tooth-supported FDPs at 5 years: about 4 points apart, favoring the implant, with confidence intervals that do not overlap. A student who knows these numbers can argue 'survives clearly longer', and the explanation hides the gap behind 'mid to high 90s for both'.",
+    "suggestion": "Make A and D plainly false (e.g. A 'The implant crown survives about twice as long, ...') or put the comparison in the stem, and give the numbers in the explanation: about 98% versus 94% at 5 years, both high and treated as equivalent, so survival alone does not decide."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why-A says 'the reviews describe implant-supported and tooth-supported survival as equivalent'. The quoted equivalence sentence is from the introduction of Bischof et al. 2024, a cohort study, not from the systematic reviews, which only supply the separate percentages.",
+    "suggestion": "Reword: 'A 2024 study summarizing these reviews calls the survival rates equivalent.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The options intersect on C: 'only the bridge' appears in three options and 'similar' in two, so C is the option sharing the most features.",
+    "suggestion": "Optional: pair two survival statements with two tooth-cost statements (2 x 2)."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK1 (structure and function) is a weak fit for an item about comparing survival evidence and tooth reduction.",
+    "suggestion": "Recheck the foundation knowledge tag."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Key B ('of the implant site') repeats the stem's exact phrase 'the implant site'; no other option does.",
+    "suggestion": "Use 'of the site' in B and C, or 'of the mandible' in B and D."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "IMP-4 notes that the AAOMR advised against cross-sectional imaging when the exam and conventional films already show adequate bone and boundaries. This box (wide ridge, about 13 mm to the canal) comes close to that exception, and the explanation does not mention it.",
+    "suggestion": "Add one sentence: the panoramic distance is only an estimate and does not show ridge width or lingual contour, so the site assessment still calls for cross-sectional imaging."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The arithmetic treats implant length as the whole osteotomy depth. Many drills cut slightly past the nominal length, which clinically comes out of the same margin.",
+    "suggestion": "Add to the explanation: 'check the drill system, since drill tips can cut deeper than the implant length', or have the stem say the platform is placed level with the crest."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "The stem says only 'In meta-analysis evidence', but B is dismissed on one 2013 meta-analysis (5 studies, RR 0.90) that itself calls for further study. Later pooled evidence is not uniform: from memory, a 2022 meta-analysis (Al Ansari, Shahwan, Chrcanovic, Materials) reported significantly higher odds of implant failure in diabetic patients (OR about 1.8). As worded, 'his type 2 diabetes' can be defended from meta-analysis evidence. Only his good control argues against it, and the cited analysis did not separate glycemic control.",
+    "suggestion": "Verify the newer meta-analysis, then either name the source in the stem ('In a 2013 meta-analysis of smoking, radiotherapy, diabetes and osteoporosis, ...') or ask which part of his history is 'most consistently' associated with failure. In the explanation and why-B, say pooled results on diabetes are mixed and his is well controlled."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Explanation: 'odds about 2.4 times higher' misstates OR 2.402, which is 2.4 times the odds (140% higher).",
+    "suggestion": "Change to 'odds about 2.4 times those of nonsmokers'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why-A and why-C, and 'Neither his age nor the fracture ... was among the factors these analyses found to raise failure', treat factors the cited analyses did not report on as if they had been tested. Why-A's detour through periodontitis is also hard to follow, since he has no periodontitis history.",
+    "suggestion": "Say plainly that the cited analyses did not identify a fracture or young adult age as a risk factor, and shorten why-A to: 'A root fracture is a local cause of tooth loss; no pooled evidence cited here links it to implant failure.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 3 is high for recalling one risk factor, and FK1 is a weak fit for a risk-factor item.",
+    "suggestion": "Consider cognitive level 2 and recheck the FK tag."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A is the only screw-retained option; B, C and D are all cement-retained. The item asks for 'design and reason', but once a student picks the design the reason half tests nothing, and the odd one out is the key.",
+    "suggestion": "Replace B or C with a screw-retained option that has a wrong reason, e.g. 'Screw-retained, because its screw is less likely to loosen than a cemented crown is to debond' or 'Screw-retained, for a more passive fit than cementation gives', and add its why line (screw loosening is the main drawback; passive fit is an advantage of cementation)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem fixes the margin at 3 mm deep without saying it cannot be changed. A custom abutment that brings the margin coronal, or extraoral cementation, is a recognized way to keep a cemented design (PCR-7), and screw retention also needs a favorable access position, which is not stated.",
+    "suggestion": "Add 'the margin cannot be moved coronally and the screw access would exit through the central fossa'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'At the implant, the crown's margin will sit...' is awkward and does not say the restoration stage has been reached.",
+    "suggestion": "'The implant has integrated. The margin of its crown will sit 3 mm below the mucosa. Which ...'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "No option gives the outcome (caries prevented), the element most often confused with the time over which it is measured.",
+    "suggestion": "Optional: replace B with 'Caries prevented' and explain that it is the O."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why-B is thin: rural children getting half the preventive care at equal need is also underuse, which is part of 'effective'. 'Here the program delivers the care' does not answer that.",
+    "suggestion": "Reword why-B: 'Underuse is an effectiveness problem, but the finding here is a difference between groups with equal need, defined by where they live, which is what equity names.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The measure counts sealants received by the 10th birthdate, but the stem says only that the child 'turns 10 this year' with teeth 19 and 30 unsealed. If those were sealed before the birthday, the child would meet both rates.",
+    "suggestion": "State 'On the 10th birthday, teeth 19 and 30 are sound and have never been sealed.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'ever sealed' without the cutoff in the specification.",
+    "suggestion": "Add 'by the 10th birthdate' to the explanation and memory cue."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation ends 'but 24 degrees is past all of them'. The cited facts do not support 'all', and it is probably false for this tooth: from memory, Shillingburg's textbook table lists about 24 degrees mesiodistally (about 22 overall) for mandibular molars, which is exactly the mesial-distal convergence of tooth 30 described here. The key still holds because the stem gives the 10 to 20 degree range.",
+    "suggestion": "Delete the universal claim: 'Sources give different ranges (some accept about 6 to 16 degrees, and some textbooks allow more on mandibular molars), so use the range the question names.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Memory cue 'Past 20 degrees, retention drops' implies a threshold, but the explanation and TPR-4 describe retention falling steadily as convergence rises.",
+    "suggestion": "'More convergence, less retention; past 20 degrees, consider auxiliary retention features.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'With less retention' and 'with more retention' have no comparator.",
+    "suggestion": "Say 'less retention than within the range' in the options or stem."
+   }
+  ]
+ }
+]

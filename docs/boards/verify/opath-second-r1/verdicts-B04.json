@@ -1,0 +1,40 @@
+[
+ {"id": "R01", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "The stem asks about a 'pigmented oral finding', but D is amelanotic (not pigmented). 'Amelanotic' is also a word used for melanoma, so it presupposes the very diagnosis being weighed. Read by base rates, an unpigmented gingival mass is far more often reactive than melanoma, which makes 'LEAST likely' muddy.", "suggestion": "Ask 'Which oral finding is LEAST concerning for mucosal melanoma?' and reword D as 'Persistent, unexplained pink, ulcerated mass on the maxillary gingiva'."},
+  {"check": "giveaway", "severity": "low", "detail": "C and D carry alarm words ('Unexplained', 'Persistent') that B lacks.", "suggestion": "Drop the adjectives or give B a parallel one, e.g. 'Long-standing'."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "A is the only 'absence' option among 'presence' features.", "suggestion": "A: 'Negative S-100 immunostain'; write the others as results in the same form."},
+  {"check": "style", "severity": "low", "detail": "The chief complaint of a 2-day-old is not attributed to a parent.", "suggestion": "Add '(mother)'."}
+ ]},
+ {"id": "R03", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "B is the only option that addresses a cause, and the box points at it twice (biting habit, fractured sharp edge). C ('unencapsulated adipose tissue') and D ('latent papillomavirus') clearly fit no firm pink cheek nodule. Common sense answers it without identifying an irritation fibroma.", "suggestion": "Use plausible management choices, e.g. 'Smooth or restore the fractured edge of tooth 30' (key), 'Re-excise with wider margins', 'Inject intralesional corticosteroid at the site', 'Remove the adjacent minor salivary glands'."}
+ ]},
+ {"id": "R04", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "The box's negatives remove each distractor in turn (no genital sores or eye redness: Behcet; no chronic diarrhea: celiac and Crohn). 'On schedule' also echoes 'Cyclic'. Because PFAPA is named in the stem, the vignette does no other work.", "suggestion": "Do not name PFAPA. Trim the negatives and ask 'Which test is most important before attributing these episodes to a periodic fever syndrome?' Key: serial absolute neutrophil counts. Distractors: tissue transglutaminase serology, HSV PCR, HLA-B51 typing."},
+  {"check": "rationale", "severity": "low", "detail": "'Require excluding cyclic neutropenia first' adds an order that the cited criteria do not state.", "suggestion": "Delete 'first' in the explanation and memory cue."}
+ ]},
+ {"id": "R05", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "The stem asks for 'genotypes' (plural) and D is a single genotype.", "suggestion": "D: 'HPV 16 and 18'."}
+ ]},
+ {"id": "R06", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "B (same risk as reverse smoking, excise the whole palate) and D (premalignant fungal plaque) are implausible. A is the only option that advises quitting. The box's '(conventional, never reverse)' telegraphs the discriminator and knocks out B. Only C competes.", "suggestion": "Shorten the history to 'Smokes a pipe daily for 25 years'. Use parallel plausible options, e.g. 'Low risk; stop smoking and recheck, biopsy if it persists' (key), 'Low risk; continue routine annual recall, no change needed', 'High risk; incisional biopsy now', 'Moderate risk; brush cytology and recheck in 6 months'."},
+  {"check": "style", "severity": "low", "detail": "'My roof of mouth' reads as a typo.", "suggestion": "'The roof of my mouth looks pale and bumpy.'"},
+  {"check": "rationale", "severity": "low", "detail": "Keyed management lacks a re-evaluation step: a palate that does not resolve after cessation needs biopsy.", "suggestion": "Add that to option A and the explanation."}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "B (reactive vascular proliferation) and D (bacterial infection) exclude each other, which narrows the exception to one of the two.", "suggestion": "Replace B with another true feature, e.g. 'Often bleeds easily on minor trauma' (with a supporting fact)."}
+ ]},
+ {"id": "R08", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "A, C and D are three forms of the same mechanism (blood held inside vessels), so B stands out as the only different answer. D (Sturge-Weber in a 61-year-old with a 5 mm macule) is not a believable option.", "suggestion": "Ask the next step instead: 'Biopsy the lesion' (key), 'Photograph and recheck in 12 months', 'Reassure: venous varix', 'Record as physiologic pigmentation'."}
+ ]},
+ {"id": "R09", "verdict": "fix", "issues": [
+  {"check": "current", "severity": "medium", "detail": "'Early prophylactic thyroidectomy planned' in an 8-year-old with MEN2B is wrong teaching. Prophylactic surgery is advised in the first year of life (the cited report says before 6 months); at age 8 medullary carcinoma is expected and must be evaluated.", "suggestion": "Write 'Thyroidectomy is planned', or change the age to infancy."},
+  {"check": "giveaway", "severity": "medium", "detail": "The box's negatives each cancel a distractor (no nosebleeds: AVMs; no abdominal pain: polyposis; no fatigue or skin darkening: adrenal insufficiency).", "suggestion": "Remove those negatives and keep only findings a clinician would record for this child."},
+  {"check": "style", "severity": "low", "detail": "The chief complaint is in a parent's voice but not attributed.", "suggestion": "Add '(mother)'."}
+ ]},
+ {"id": "R10", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "The box rules out every distractor by name: never used tobacco (A), only occasional acetaminophen (B), no lip or perioral macules and no childhood freckling (D). C is left by elimination with no knowledge of adrenal physiology.", "suggestion": "Use competing mechanisms the box does not cancel outright, e.g. iron deposition from hereditary hemochromatosis (fatigue and bronze skin), melanin from post-inflammatory change, melanocytic proliferation. Delete the planted negatives."},
+  {"check": "current", "severity": "medium", "detail": "'Easy bruising' is a sign of glucocorticoid excess (Cushing syndrome), not of primary adrenal insufficiency. Teaching it as part of Addison disease misleads, even though one cited review lists it.", "suggestion": "Replace with salt craving, weight loss, nausea or orthostatic dizziness in both the box and the explanation."}
+ ]}
+]

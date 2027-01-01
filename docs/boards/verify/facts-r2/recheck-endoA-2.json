@@ -1,0 +1,96 @@
+[
+ {
+  "id": "EN-32",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-33",
+  "verdict": "fix",
+  "problems": [
+   "Claim says 'despite objective deep caries or likely pulp exposure' as if present; source (line ~) says only these cases 'may have had trauma or deep caries that would likely result in exposure'. 'objective' is not in that sentence."
+  ],
+  "claim": "Asymptomatic irreversible pulpitis is a clinical category with no reported symptoms and usually normal thermal responses, in a tooth that may have had trauma or deep caries likely to result in pulp exposure.",
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-34",
+  "verdict": "fix",
+  "problems": [
+   "Conditions say 'Cold and EPT are the source's listed pulp tests'; the source's clinical testing list is cold, electric pulp test and heat."
+  ],
+  "claim": null,
+  "conditions": "AAE Colleagues newsletter, Fall 2013 (a 2013 summary of the 2008 AAE consensus terms; clinical categories, not a guideline for treatment). The source says necrotic pulp is also asymptomatic, that necrosis alone does not cause apical periodontitis unless the canal is infected, and that calcification, recent trauma or a tooth that is just not responding can give non-responsive results, so testing must be comparative. The source's listed pulp tests are cold, electric pulp test and heat.",
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-35",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-36",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-38",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-39",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-40",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-41",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ },
+ {
+  "id": "EN-42",
+  "verdict": "ok",
+  "problems": [],
+  "claim": null,
+  "conditions": null,
+  "status": null,
+  "risk": null
+ }
+]

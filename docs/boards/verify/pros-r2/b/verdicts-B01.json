@@ -1,0 +1,24 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The box singles out 'broad, firm buccal shelves', which echoes the key; the item is recall and doesn't otherwise use the case.","suggestion":"Describe the buccal shelves neutrally, or describe every mandibular landmark in the same detail (e.g. 'retromolar pads well defined; external oblique ridges palpable')."}]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"Option A says 'the vibrating line', but many texts describe an anterior and a posterior vibrating line, with the border at the posterior ('ah') line. The box's 'ah' finding supports A, but the wording is loose.","suggestion":"Write 'Along the posterior vibrating line (seen on \"ah\"), through both hamular notches', or say in the explanation that the 'ah' line is the posterior vibrating line."}]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The key depends on taking about 3 mm from the 2-4 mm range. 69 is the only option inside 68-70, so the item works, but a single rest-position method is treated as enough to set the OVD.","suggestion":"Optionally add 'as a starting value, to be checked with phonetics' to the explanation."}]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"citation","severity":"low","detail":"CDN-15's claim says 'labial surface' 8-10 mm in front of the papilla, but its quote and the stem say 'incisal edges'.","suggestion":"Change the fact record's claim to 'incisal edges' to match its quote."},
+{"check":"rationale","severity":"low","detail":"The 'why' for D says reports run 7.7-10 mm, but the record also notes 5-8 mm in some reports.","suggestion":"Write 'most reports run about 8-10 mm'."}]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"tags","severity":"low","detail":"Tagged phase 'fu' (follow-up), but a wax try-in is part of treatment.","suggestion":"Change the phase to 'tx'."}]},
+{"id":"R06","verdict":"fix","issues":[
+{"check":"style","severity":"medium","detail":"Only 3 options (A-C); the style requires 4. Newton has only three types, so as written the item can't have a fourth Newton option.","suggestion":"Add a plausible fourth option that isn't a Newton type (e.g. 'Not denture stomatitis: erythematous lichen planus' or 'Chronic hyperplastic candidiasis'), or rewrite the stem so its 4 options are diagnoses and describe the Newton type in the explanation."}]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The 2x2 grid lets students rule out the two 'worn overnight' options first, so the item comes down to choosing a drug.","suggestion":"Acceptable. Or replace one 'worn overnight' option with another plan (e.g. 'Topical miconazole gel, daily cleaning, dentures out overnight', which also interacts with warfarin)."},
+{"check":"rationale","severity":"low","detail":"The explanation leaves out disinfecting the cracked, stained denture and fixing its poor fit, which are part of managing denture stomatitis.","suggestion":"Add a clause: soak or disinfect the denture, and correct the fit (see R09)."}]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"Option C (a normal closest speaking space) contradicts 'audible contact' in the stem itself, so it is weak.","suggestion":"Replace C with a stronger option, e.g. 'Mandibular incisors set too far labially' (which causes a whistle, not contact)."}]},
+{"id":"R09","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"Options A, B and D all start 'Keep both dentures' / end 'keep both dentures'; C is the only one that doesn't, so a test-wise student picks it without knowing the ACP red flags. The stem's 'According to the ACP' with 'evaluate' in the key also echoes the source's 'evaluated ... for replacement'.","suggestion":"Reword the distractors so they don't share 'keep', e.g. A 'Reline both dentures chairside', B 'Switch to a zinc-free adhesive used once a day', D 'Repair the maxillary crack and reline the mandibular denture'."}]},
+{"id":"R10","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"Her diabetes, and metformin's link to low vitamin B12, are other possible causes of neuropathy. C still holds (stop the cream, physician evaluates), but the explanation doesn't mention them.","suggestion":"Add a line: the physician will also consider diabetic neuropathy and B12 deficiency, which is why the physician evaluates her rather than the dentist assuming a cause."}]}
+]

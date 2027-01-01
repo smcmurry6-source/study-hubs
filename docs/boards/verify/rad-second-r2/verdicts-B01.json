@@ -1,0 +1,109 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box never says a panoramic radiograph was taken, and no image appears in the item text; the stem's description alone carries the question.",
+        "suggestion": "Add 'Panoramic radiograph (shown)' to Current Findings and confirm the image ships with the set."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "With a recent image on file and ALARA named, B is the only sensible no-new-exposure choice: A judges apices from crowns and C and D add exposure for no stated reason.",
+        "suggestion": "Use harder options, e.g. 'Report the apices as normal from the panoramic view', 'Check the recent periapical for apical detail first', 'Take a new periapical since the panoramic is flawed', 'Take a limited CBCT of the anterior maxilla'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "'Root length comparison' and 'Root axis comparison' are not localization methods and paralleling is an acquisition technique, so D is the only real choice.",
+        "suggestion": "Test the rule instead: the extra tooth shifts in the same (or opposite) direction as the tube; where does it lie (palatal, labial, in line with the roots, cannot be told)?"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "R02 mentions one recent periapical image on file, while R03 has two.",
+        "suggestion": "Say a second angled periapical was then obtained."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Knowing that a rectangular collimator limits field size is recall.",
+        "suggestion": "Set cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Neither the box nor the stem says a radiograph was taken or is shown, yet the stem refers to 'the radiolucency'; without the image the item cannot be answered except by guessing from 'My front teeth have moved'.",
+        "suggestion": "Add 'Periapical radiograph of the lower incisors (shown): apical radiolucency' to Current Findings without describing root position, and confirm the image ships with the item."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The apical radiolucency that separates D from B (normal apical tissues) is not stated in the box or this stem; it appears only in R05's stem and the explanation. Without it, B fits nonresponsive, painless teeth.",
+        "suggestion": "State the apical radiolucency in the box or in this stem."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option that pairs persisting uncertainty with an effect on treatment, the familiar CBCT justification formula.",
+        "suggestion": "Give a distractor similar wording, e.g. 'The source is clear but the lesion is large, which may affect follow-up'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Heat-tolerant' in the stem echoes 'heat sterilize' in the key, which is also the longest option.",
+        "suggestion": "Shorten D to 'Clean it and heat sterilize it'."
+      }
+    ]
+  }
+]

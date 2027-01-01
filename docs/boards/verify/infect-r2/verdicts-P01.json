@@ -1,0 +1,21 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"D's why line ties the OSHA duty to the 72-hour HIV PEP window, which comes from PHS/ADA guidance rather than the OSHA standard. It is accurate, but it mixes the two sources in an item framed as 'under the OSHA standard'.","suggestion":"Lead D's why with 'the standard says immediately' and present the 72-hour PEP point as supporting clinical context (as the explanation already does)."},
+ {"check":"giveaway","severity":"low","detail":"Only A carries a qualifier ('with consent') that matches the regulation's wording. Test-wise students may pick it as the 'careful' option.","suggestion":"Add a comparable qualifier to one distractor, e.g. B 'Requiring her to be tested for HIV, without her consent, before an evaluation is offered'."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"B and D are both 'postpone' options. D's 'only until' qualifier and B's built-in justification ('since standard precautions cannot prevent TB spread while he is infectious') make B read as the reasoned answer.","suggestion":"Shorten B to 'Postpone it until his physician confirms he is noninfectious' and give D a similar-length rationale clause."},
+ {"check":"ambiguity","severity":"low","detail":"The vitals (BP 134/86) are irrelevant noise, which is acceptable. The box does say the cleaning is non-urgent ('due for a cleaning'), and the key depends on that, so it is covered.","suggestion":"None required."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The case-set box's 'Patient' is the infection-control coordinator, not a dental patient. The box structure is kept, but the Patient/Chief Complaint labels are strained.","suggestion":"Acceptable for an office-management case. Optionally relabel the box as a scenario if the template allows it."},
+ {"check":"rationale","severity":"low","detail":"The memory cue 'Recall waits for a second positive' leaves out CDC's exception for implantables: items other than implantables need not be recalled after a single positive.","suggestion":"Memory cue: 'First positive: out of service, look for operator error, retest; recall (except implants) waits for a second positive.'"}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Case-set interplay: R04's stem ('Autoclave B's repeat spore test also grows') confirms that a retest was the step taken. If a student can read R04 while still on R03, this points to R03's key A over C (recall and repair without a retest).","suggestion":"Make sure the case-set player reveals R04's stem only after R03 is answered, or reword it: 'Suppose a second spore test from autoclave B also grows...'."},
+ {"check":"style","severity":"low","detail":"'What must happen' overstates CDC category II recommendations as requirements.","suggestion":"'Under CDC guidance, what should happen before autoclave B is used for patient instruments again?'"}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'An implantable device' is vague for a dental office (most dental implants arrive presterilized from the manufacturer).","suggestion":"Name an item that would plausibly be reprocessed in the office, e.g. 'a reusable titanium bone-fixation screw kit to be implanted', or say 'an implantable device that must be sterilized in the office'."}
+]}
+]

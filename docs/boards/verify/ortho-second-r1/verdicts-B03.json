@@ -1,0 +1,36 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The findings (disc contour, effusion) can only come from imaging, but no modality is named.", "suggestion": "Begin the findings with 'MRI shows'."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "A ('alone establishes'), B ('excludes') and C ('confirm') are absolute claims, and D is the only measured option and the only one that says to investigate. It can be picked without knowing TMD or neuralgia features.", "suggestion": "Ask for the next step with actions of equal tone, e.g. 'Refer promptly for neurologic evaluation and imaging', 'Refer to neurology routinely if attacks persist after three months', 'Treat as primary trigeminal neuralgia and recall in one month', 'Manage as temporalis myalgia with self-care'."},
+    {"check": "rationale", "severity": "medium", "detail": "New chin numbness with shock-like pain at 63 is a red flag for a secondary cause (tumor, metastasis, demyelination). The item frames it only as 'atypical for TMD', with no sense of urgency or of secondary neuralgia.", "suggestion": "State in the key or explanation that sensory loss calls for prompt evaluation to exclude a secondary cause, and add a citation that supports this."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation says the temporalis ache is 'unchanged by chewing', but the box says that of the attacks, not the ache.", "suggestion": "Add 'ache does not change with jaw use' to the findings or remove the phrase."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "'Intermittent closed locking' is how DC/TMD describes disc displacement WITH reduction with intermittent locking, in which MRI may show recapture (D). A persistent lock is needed to key A cleanly.", "suggestion": "Change the finding to 'Persistent limited opening (for example 30 mm) since the click stopped 3 weeks ago' and remove 'intermittent'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The box says the bracket is still bonded and the wire still spans, which rules out A and B at once. The item is very easy.", "suggestion": "Replace B with a plausible module role, e.g. 'Guiding the tooth with force from an elastic chain across the arch', or keep it as a difficulty 1 item."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "In this NOT question, D is the only absolute statement ('rules out'), so test-wise students pick it without knowing what panoramic films show.", "suggestion": "Reword D to a measured but false claim, e.g. 'A panoramic radiograph is usually adequate for detecting early condylar degeneration'."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem says direct removal is at a 'perfused' site, which contradicts B outright, and A and C endorse the word 'purely'. D is left by logic, and 'combined' is the plain rebuttal of 'purely'.", "suggestion": "Remove 'perfused' from the stem and rewrite B as another tenable rebuttal, e.g. 'Inaccurate, because compression sites resorb mainly by the undermining route from the start'."},
+    {"check": "rationale", "severity": "low", "detail": "'Focal vessel occlusion leads to combined resorption routes' compresses the logic: occlusion causes undermining resorption at those sites while perfused sites resorb frontally.", "suggestion": "Reword D to 'Inaccurate, because some sites are usually occluded and resorb by undermining'."}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "B, C and D are all irreversible treatments with promises ('eliminate', 'prevents', 'will silence'). A is the only conservative choice and the only one citing research, so 'pick the conservative option' answers it.", "suggestion": "Use conservative but unnecessary distractors, e.g. 'Fit a soft night splint to stop progression', 'Begin jaw physical therapy to remove the click', 'Obtain an MRI to stage the disc before advising'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The patient box plays no part in the answer, and 'slides chin toward the left side without resistance' is odd wording.", "suggestion": "Make it a standalone item or tie the question to a deviation finding."},
+    {"check": "tags", "severity": "low", "detail": "This is direct anatomy recall, not cognitive level 3.", "suggestion": "Tag cognitive level 1."}
+  ]},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "C answers the parent's question in its own words ('Do not rely on absent pain'), is the only two-part, hedged option, and faces an 'excluding' claim (A) and a 'wait for symptoms' option (D).", "suggestion": "Make four parallel imaging plans, e.g. 'Obtain contrast-enhanced MRI', 'Repeat panoramic radiography yearly', 'Obtain cone-beam CT to assess inflammation', 'Obtain noncontrast open and closed MRI only if opening decreases'."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "D is the only universal claim ('single uniform ... across completed cases'), so it stands out as the exception. Its wording is also stilted.", "suggestion": "Use a realistic false statement, e.g. 'Retainer wear can usually stop once the teeth have stayed aligned for a few months'."}
+  ]}
+]

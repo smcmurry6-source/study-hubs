@@ -1,0 +1,133 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Option A: the explanation says the plaque is monitored and biopsied but omits medical referral, although the why line and DVC-16 stress bone marrow failure (a main cause of death).",
+    "suggestion": "Add that he should be referred to a physician for a blood count and hematology evaluation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box already states that the material wipes off and leaves a red, slightly bleeding surface. That removes B and C, and D for anyone who knows materia alba leaves normal mucosa, so the photograph is not needed. Difficulty 1 fits; cognitive level 2 is generous.",
+    "suggestion": "Optionally move the wipe result out of the shared box and into this stem, or use distractors that also wipe off (for example, a chemical burn slough)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Case set: later items reveal this diagnosis (R04 offers three antifungals; R05 says 'the same organism' and 'the infection'). This matters only if students can go back and change answers.",
+    "suggestion": "Lock earlier answers in this set, or accept the leak."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Key B is the only option written as drug classes ('Steroid inhaler', 'recent antibiotic'), which are the very categories that predispose. The distractors use drug or disease names, so B stands out and the student need not recognize fluticasone as a corticosteroid or amoxicillin with clavulanate as an antibiotic.",
+    "suggestion": "Write all options with the box's names, for example B: 'Fluticasone inhaler and amoxicillin with clavulanate'."
+   },
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C (warfarin and metoprolol) and D (acetaminophen and osteoarthritis) are filler that almost no one would choose, so the item is effectively a giveaway.",
+    "suggestion": "Use plausible pairs from the box, for example 'Salmeterol inhaler and metoprolol' and 'Chronic obstructive pulmonary disease and warfarin', and update the why lines."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cited records support that azoles potentiate warfarin and give the nystatin dose. None covers miconazole buccal tablets specifically; CDN-23 covers miconazole as a class member in a denture stomatitis review. The teaching is correct.",
+    "suggestion": "Optionally cite the miconazole buccal tablet label's warfarin warning."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The plaque was 'missed at the first visit', yet the stem asserts it 'has been there for months' without saying how that is known.",
+    "suggestion": "Write 'which he says has been there for months'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is weak: the stem already says no sharp tooth or biting habit was found and the plaque cleared with antifungal treatment. 'Adherent' in D also echoes 'stays in place when wiped'.",
+    "suggestion": "Optionally replace A with a more plausible white-and-red lesion, such as plaque-type lichen planus."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box gives the stretch test result, which alone identifies leukoedema, so this is close to recall.",
+    "suggestion": "Acceptable for difficulty 2; no change needed."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B is weak because the stem places the areas 'at the apices' and 'lateral periodontal cysts' contradicts that by name.",
+    "suggestion": "Consider 'Periapical granulomas' as the distractor in place of B."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Case set: asking how the areas will look 'many years from now' before R09 hints that they will be left in place, which cues the no-treatment answer in R09.",
+    "suggestion": "Place the management item (R09) before this one."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R08, which comes just before, implies the areas persist for years, a mild cue toward B.",
+    "suggestion": "Swap the order of R08 and R09."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

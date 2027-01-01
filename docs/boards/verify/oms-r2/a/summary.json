@@ -1,0 +1,471 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0118",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The shared box puts the step between teeth 22 and 23 (left canine and lateral incisor, a parasymphysis fracture mesial to the mental foramen, which sits near teeth 20/21) yet lists numbness of the left lower lip and chin. Lip and chin anesthesia classically points to a fracture between the mandibular and mental foramina (the cited MFX-6 quote: 'injury to the inferior alveolar nerve distal to the mandibular foramen'). Option C's why line ('Lip numbness is a sign of the mandible injury (inferior alveolar nerve)') then teaches a location-sign link the box contradicts.",
+          "suggestion": "Either move the step to between teeth 20 and 21 (body, at/behind the mental foramen; rename tooth 22 to tooth 21 in R02/R04) or drop the lip and chin numbness from the box and rewrite option C around another fracture sign."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C are all jaw-examination steps and D is the only option of a different category (and the only one naming a protocol), so it stands out as the odd one out.",
+          "suggestion": "Make one distractor a non-jaw general step (e.g. 'Record a full set of vital signs and a medical history' or 'Assess his Glasgow Coma Scale score') so D is not the lone systemic option."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why lines A and D imply the absence of retromolar ecchymosis rules out an angle fracture; it lowers the likelihood but does not exclude one. The contralateral angle is also a classic partner of a parasymphysis fracture, so the key rests on the right preauricular tenderness.",
+          "suggestion": "Reword A/D: 'he has no retromolar ecchymosis, and his tender spot and limited opening are preauricular, which points to the condyle rather than the angle.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "See R01: the 22/23 fracture site sits mesial to the mental foramen, which strains the box's lip numbness.",
+          "suggestion": "Follow the R01 fix (tooth numbers) if the box is changed."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "With 'tenderness in front of the right ear' printed in the box, the item is closer to cognitive level 2 than 3.",
+          "suggestion": "Tag cognitive level 2, or add deviation of the chin on opening toward the right as the condylar sign instead of stating the tender spot directly."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'where every kind of imaging is available' strongly cues the most advanced modality; B (MRI) and C (periapicals of 21-24) are weak distractors.",
+          "suggestion": "Keep the availability clause (it excludes the panoramic fallback) but consider replacing C with 'A panoramic radiograph plus a reverse Towne view' to make the plain-film option more defensible-looking."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "With neck soreness after an alcohol-related assault, the ED would image the cervical spine as well; the explanation does not mention it.",
+          "suggestion": "Add one clause: the cervical spine is cleared (clinically or with CT) at the same visit."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's list of healthy findings is echoed by the word 'healthy' only in the key D.",
+          "suggestion": "Reword D: 'Keep it, as it may help stabilize the fracture.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not mention that a tooth kept in the line is followed with pulp testing, since it can become nonvital later.",
+          "suggestion": "Add: 'and its pulp is retested during follow-up.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D are mirror images ('aerobes dominating' vs 'anaerobes dominating'), so students narrow to two by form, and A and B are weak.",
+          "suggestion": "Replace one weak distractor with a plausible bacterial one, e.g. 'Mostly anaerobes from the start, with no aerobic species'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Viridans streptococci are facultative, not strictly aerobic; 'aerobic streptococci' in C is loose, and early cellulitis is classically streptococcus-predominant, which a student may know.",
+          "suggestion": "Write 'Mostly streptococci, with them dominating more as it spreads' and keep the why line about anaerobes taking over."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0113",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The explanation says the ADA 2019 guideline 'likewise sends airway risk to the emergency department', but the printed AB-4 quote only gives urgent conservative treatment plus amoxicillin for systemic involvement (fascial space involvement included), which reads closer to options A/D than to the key; no quote supports the ED referral claim.",
+          "suggestion": "Add the ADA guideline's verbatim sentence on referring rapidly spreading infection or airway risk to urgent care/ED, or delete the ADA sentence from the explanation."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A US board item keys a Scottish guideline (SDCEP, whose source says 999) and the key says 911, mixing jurisdictions.",
+          "suggestion": "Drop 'According to SDCEP guidance' from the stem (e.g. 'Which is the most appropriate action for him now?') and keep SDCEP as a citation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "He meets SIRS/sepsis criteria (39.1 °C, pulse 112, respirations 22) with hyperglycemia, another SDCEP trigger for calling emergency services, which the explanation does not mention.",
+          "suggestion": "Add: 'his fever, tachycardia and tachypnea also suggest sepsis.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box gives the brand name 'Zometa®'.",
+          "suggestion": "Use the generic name alone: 'Zoledronic acid 4 mg IV every 4 weeks'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box states 'no radiation to the head or neck' and 'no lesion suggesting metastasis in the jaws', lining up exactly with the AAOMS exclusions, which makes C and D easy to drop.",
+          "suggestion": "Acceptable for a dx item; optionally state the radiation site only ('radiation to the lumbar spine') and let the student infer."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key C is the longest option, and the box's 'roots and periodontium sound; canals treatable' lists exactly what root retention needs.",
+          "suggestion": "Shorten C ('Root canal treatment of tooth 3, then decoronate and keep the roots') or lengthen A/D slightly."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only 'avoid' option against three 'place one' options.",
+          "suggestion": "Optionally make one distractor another non-placement plan (e.g. 'Stop zoledronic acid for 3 months, then place one')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0143",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Stem asks students to recall a named meta-analysis (Avila-Ortiz); the board tests the principle, not the author.",
+          "suggestion": "Rephrase as 'Compared with extraction alone, what does grafting the socket at extraction do to the ridge?' and keep the citation in the explanation."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('kept its full width and height') is an implausible absolute that few will pick.",
+          "suggestion": "Replace B with a plausible near-miss, e.g. 'More width was kept, but height loss was unchanged' (the mirror of A)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0140",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0133",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The item keys a 2000 UK NICE technology appraisal on a US board exam. US practice (AAOMS) also supports removing some asymptomatic teeth at high risk of disease, so the item teaches a UK-only frame that a general dentist in the US doesn't use, and the 26-year-old date isn't flagged as possibly out of date.",
+          "suggestion": "Either reframe around the principle shared by NICE and AAOMS (recurrent pericoronitis is an accepted indication for removal) without naming NICE, or keep NICE but say in the explanation that US guidance (AAOMS) differs for asymptomatic at-risk teeth."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Testing a named foreign guideline's wording is low yield for the INBDE.",
+          "suggestion": "If NICE stays, lower its priority or tag it as background."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and C are exact mirror images (surface cells vs. below the epithelium), which tells test-wise students that one of the pair is the key.",
+          "suggestion": "Replace C with an unrelated plausible distractor, e.g. 'Its false-negative rate is too high to rule out cancer' (and fix that why line)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Commercial brush systems claim 'transepithelial' sampling, so 'only surface cells' can be argued; the architecture point is what makes B right.",
+          "suggestion": "Word B as 'It yields dispersed epithelial cells without tissue architecture' so it holds whatever brush is used."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (a 5 mm punch removing a 2.5 x 1.5 cm patch in one core) is clearly impossible from the box and works as a throwaway.",
+          "suggestion": "Replace with 'A 5 mm punch from the center of the ulcer' paired with a why line on sampling the most suspicious margin, or 'Brush cytology first, biopsy if positive'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three options are 'Cutting the sample with ...' and C is the odd one out ('Holding'), which makes the set uneven.",
+          "suggestion": "Make every option parallel, e.g. C 'Grasping the sample with toothed forceps while cutting it free with a scalpel'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0137",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "Only 3 options (A-C), but the format needs 4. Seddon has just three classes, so a fourth class can't be added as written.",
+          "suggestion": "Rewrite to give four options, e.g. 'Which describes neurotmesis?' with four structural descriptions, or use Sunderland grades, or a clinical scenario (a lingual nerve seen transected at third molar surgery: which class, and what management?) with four management choices."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'LEAST likely to recover without surgical repair' is a negative stacked on a negative, which confuses more than it tests.",
+          "suggestion": "Ask positively: 'Which class has the poorest prognosis unless surgically repaired?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0135",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem names a source ('Following Khandelwal 2017'), which tests a citation more than management; the 1.5 mm and 2 mm cutoff is still clear.",
+          "suggestion": "Drop the author from the stem ('What is the best management...') and cite it in the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Key B ('let it heal') leaves out the usual sinus precautions and protecting the clot (a suture over the socket, no nose-blowing), and the box reports a nose-blowing test, which is usually discouraged after an OAC.",
+          "suggestion": "Word B as 'Protect the clot (suture over the socket, sinus precautions) and let it heal' and make the finding a Valsalva test done once at the chair."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0142",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B ('small... causing no symptoms') is plainly the odd one out; that fits the difficulty-1 tag but is easy.",
+          "suggestion": "Optional: make B 'A large mandibular torus causing no symptoms in a dentate patient with no prosthesis planned' so size doesn't give it away."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Between teeth 26 and 27' could be read as splitting the papilla; standard teaching puts the vertical release at a line angle (here the mesial line angle of the canine, tooth 27), not through the papilla.",
+          "suggestion": "Word B as 'At the mesial line angle of tooth 27 (the canine)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C (necrotizing periodontitis) is implausible for this box: no papilla necrosis, pain or bleeding, normal gingival color, a single 9 mm pocket. Almost no examinee will pick it, so the item works as a three-option question.",
+        "suggestion": "Replace C with a more tempting option, such as 'Vertical root fracture' or 'Symptomatic apical periodontitis'. Either one also makes students weigh the narrow isolated pocket and the 'no fracture seen' finding."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Two options (A and D) both conclude 'Grade B'. The stem asks only 'which grade', so a test-wise student drops both B options as mutually exclusive and is left with A versus C. The 2.5 mm line in the box then points to C. The same pattern (the doubled conclusion is never the key) repeats in R08 and R09.",
+        "suggestion": "Make the doubled grade the key's grade, so the reason has to decide. For example, replace D with 'Grade C, because his interdental CAL of 6 mm is 5 mm or more' (a staging measure misused for grading)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D carries the only absolute word ('always'), which marks it as wrong.",
+        "suggestion": "Drop D as suggested above, or reword it without 'always'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The 2.5 mm change is measured between two periapical radiographs taken 5 years apart. Nothing says they are comparable in projection, and a careful student may doubt a 2.5 mm difference on unstandardized films.",
+        "suggestion": "Add 'comparable projection' to the history line, or give the direct evidence as CAL from the 5-year-old chart (for example, 'CAL 3.5 mm in the chart from 5 years ago')."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "B ('No stage can be set until interdental CAL is measured') is defensible. She is a new patient sitting in the chair, and CAL is only 'not yet recorded', so it is not unavailable. The chart's RBL fallback is meant for when CAL is not available, and staging is set primarily from CAL. Many faculty would teach that a new patient is staged after a complete periodontal exam, not from another office's records. 'Using her records' in the stem only partly closes this gap.",
+        "suggestion": "Make CAL genuinely unavailable, for example 'CEJs obscured by subgingival restorations; CAL can't be determined', or change the stem to 'Which stage do her radiographs indicate?'. Replace B with a different wrong stage reason, such as 'Stage III: her deepest pocket is 5 mm'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only option that gives a numeric band ('15%-33%'), and that band visibly contains the box's 20%. A student can match the numbers without knowing the stage I/II cutoffs.",
+        "suggestion": "Phrase all four options in the same form without bands, for example 'Stage I, from her radiographic bone loss' and 'Stage II, from her radiographic bone loss', or give A a band as well ('Stage I: under 33% bone loss')."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D ('Stage III: her bone loss is radiographically visible') rests on a reason no one would accept, so it is a weak distractor.",
+        "suggestion": "Use 'Stage III: her deepest probing depth is 5 mm' or 'Stage III: she has 28 teeth, not 32'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged FK1. Staging periodontitis is tagged FK6 elsewhere in this batch (R07, R08).",
+        "suggestion": "Tag FK6."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged FK5 (host defense). Identifying the drug that causes an adverse oral effect is pharmacology.",
+        "suggestion": "Tag FK8 (+FK6)."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The item hinges on a 0.6 mm cervical step, which sits 0.1 mm above the 0.5 mm cutoff. A step cannot be measured to a tenth of a millimeter with a periodontal probe, and the explanation admits that the 'tempting wrong answer' is treating 0.6 mm as too small. This turns the item into a reading trap on an unrealistic number rather than a test of the notation.",
+        "suggestion": "Give a clinically realistic finding, for example 'a 1 mm root-surface concavity (cervical step) apical to the CEJ'. Keep the key A+."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box gives tooth 10's gingival thickness, keratinized tissue width and interproximal attachment loss (RT2), but no item in the set uses them. They work as harmless noise, but they look like leftovers from a dropped item.",
+        "suggestion": "Keep them as realistic context or add an item on the full description (RT2, thin phenotype). Otherwise trim them."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "B ('improves the outlook, since the canal is already treated') and D ('matters only while he keeps taking phenytoin') are implausible. Any student rules them out without knowing the endo-periodontal prognosis groups, which leaves only A and C. The box also already states 'a pathologic communication between the root canal system and the periodontal tissues', the definition, so the item tests little beyond 'a fractured root is bad'.",
+        "suggestion": "Replace B and D with plausible wrong outlooks, for example 'It is fair if the root canal is retreated and the post removed' and 'It depends mainly on his periodontitis stage and grade, not on the fracture'. Consider describing the fracture by signs (narrow isolated pocket, J-shaped radiolucency) instead of naming the communication."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option D names phenytoin next to a dental finding. In a case set answered before any feedback, this hints at R04's key.",
+        "suggestion": "Drop the phenytoin reference when replacing D."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Two options (A and D) both conclude 'Stage II'. A test-wise student drops them and is left with III versus IV. B's vague 'a molar has furcation involvement' then loses to C's specific 'Class II furcation', which echoes the box word for word. The box also lists every other stage III complexity factor as absent, which points straight at the furcation.",
+        "suggestion": "Put the doubled conclusion on the key's stage, for example replace D with 'Stage III, because his deepest probing depth is 5 mm' (wrong reason: PD 5 mm or less is stage II complexity). Keep one Stage II option."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Two options (B and C) both conclude 'Grade B', so they eliminate each other. A ('Grade C, because of heavy biofilm') is weak, which leaves D. D is also the only option with a worked number (0.2), the most specific choice. Together these let a student answer without knowing the 0.25 cutoff.",
+        "suggestion": "Double the key's grade instead, for example replace B with 'Grade A, because she neither smokes nor has diabetes' (a modifier that cannot lower the grade by itself). Keep C ('Grade B, the default')."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key depends on the under-0.25 cutoff for grade A, but fact PS-9 notes that the cutoff quote has not been added yet. The cutoff itself is correct (AAP chart: under 0.25 / 0.25-1.0 / over 1.0).",
+        "suggestion": "Add the verbatim quote for the % bone loss / age cutoffs to PS-9."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem assumes she has periodontitis, but the box gives CAL only at one site (2 mm). The case definition needs interdental CAL at 2 or more non-adjacent teeth.",
+        "suggestion": "Add a line such as 'Interdental CAL 1-2 mm at several non-adjacent teeth'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks what is 'consistent with' one named 2025 systematic review. Board-style items test accepted knowledge, not the findings of one paper, and students cannot be expected to know that review. The content itself (2D radiographs vary and tend to underestimate furcation defects; CBCT is accurate but chosen case by case) is general knowledge and can stand alone.",
+        "suggestion": "Drop the review from the stem: 'Each of the following statements about imaging the furcation at tooth 19 is true EXCEPT one. Which is the EXCEPTION?' Keep the review as the cited source."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The keyed false statement (C) is the only option with absolute wording ('closely and consistently'). The true statements are all hedged ('tend to', 'case by case', 'high accuracy'), so a test-wise student picks the absolute one as the EXCEPTION without any imaging knowledge.",
+        "suggestion": "Word C at the same strength as the others, for example '2D radiographs usually show furcation defects at about their clinical size'. Or make one true statement equally firm."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient box adds nothing: all four options are general statements, and nothing about this patient changes the answer. The why line for A also reads awkwardly ('weighing risk and benefit and cost and benefit').",
+        "suggestion": "Either tie an option to the case (for example, whether CBCT is warranted for this mandibular molar) or present it as a stand-alone item. Reword A's why line to 'weighing risk against benefit and cost against benefit'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged FK1. Imaging accuracy fits FK3 (technologies) or FK10 (research and evidence) better.",
+        "suggestion": "Tag FK3 (+FK10)."
+      }
+    ]
+  }
+]

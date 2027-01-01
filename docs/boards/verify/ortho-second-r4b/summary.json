@@ -1,0 +1,115 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option D is too defensible for this patient. The box says the crowding is 'mild' and gives no amount. Standard orthodontic teaching, based on longitudinal arch-space data, is that about 2 mm or less of lower incisor crowding at this stage commonly resolves on its own as intercanine width increases. A student who knows this can fairly choose 'It often clears fully, though in some children it remains'. The why line for D says the studies did not find full clearing, but the cited quotes (DEV-6) say only that crowding 'tended to decrease' and do not address whether mild cases cleared.",
+          "suggestion": "Take the case out of the range said to self-correct: replace 'mild mandibular incisor crowding' with a measured amount such as '4 mm of mandibular incisor crowding'. Or replace D with a clearly wrong course, and reword its why line to claim only what the source supports ('the studies reported a tendency to less crowding; they do not support expecting full clearing')."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Which answer matches studies that followed children over those years?' reads as recall of a study rather than counseling a parent.",
+          "suggestion": "Ask 'Which answer to his mother is best supported by long-term studies of children this age?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0159",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'the jaws tend to grow longer', which can be read as greater jaw length rather than a longer period of growth.",
+          "suggestion": "Write 'growth tends to continue for longer and is less predictable'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C ranks family history below his own pain conditions, but no cited quote makes that comparison, and TMD-2's own quote lists genes among possible contributors. A is still the best answer because OFP-7 names other pain conditions as part of the evaluation.",
+          "suggestion": "Add to C's why line that genes may contribute, but a relative's jaw pain would not help sort out his own pain, while other pain conditions are a named part of the TMD history."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Worse after tough foods; easing with rest' is not parallel.",
+          "suggestion": "Write 'Worse after tough foods; better with rest'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The mother asks whether taking out the canines would help, but the explanation never says the item is not recommending extraction. A student could take it as support for extracting for a 2 mm shortage, which is often just observed at this age.",
+          "suggestion": "Add one sentence: 'This describes a tradeoff, not a reason to extract; the choice needs a full space analysis.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'a reported change in arch length after removal' is vague about who reported it and how typical it is.",
+          "suggestion": "Write 'the change in arch length expected after removal of the lower primary canines'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "One subtraction plus one recalled fact is closer to cognitive level 2 than level 3.",
+          "suggestion": "Consider cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

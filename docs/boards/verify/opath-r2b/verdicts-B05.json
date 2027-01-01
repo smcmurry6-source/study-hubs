@@ -1,0 +1,14 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is single-fact recall, so cognitive level 2 is generous.",
+    "suggestion": "Tag it cognitive level 1."
+   }
+  ]
+ }
+]

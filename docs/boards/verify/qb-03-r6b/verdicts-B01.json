@@ -1,0 +1,164 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and the why lines for B and D rule out allergy on timing alone. The box also gives the other half of the argument (no rash, hives, swelling or wheezing), and it is never used. Topical anesthetic could have been on the tissue before the needle, so timing alone is not airtight.",
+        "suggestion": "Add to the explanation, or to D's why line: \"and she had no rash, hives, swelling or wheezing.\""
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Quick recovery on lying back is used as evidence for A, but no printed SYN record says that reclining relieves presyncope. SYN-3 lists nausea only among postsyncopal symptoms. The teaching itself is correct.",
+        "suggestion": "Cite the record on supine positioning for vasovagal syncope, if the fact base has one."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says \"each vasoconstrictor\" without naming the two drugs, and \"how does her risk ... to each vasoconstrictor differ\" can be misread as asking how the two drugs differ from each other.",
+        "suggestion": "Reword: \"Compared with a patient who takes no medications, how does she differ in her risk of an exaggerated blood pressure response to epinephrine and to levonordefrin?\""
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The levonordefrin half of the key rests on VC-5, whose only printed quote on that drug is about dogs. The printed interaction labels (Septocaine, Xylocaine) are for epinephrine products. The key agrees with standard teaching and with labeling for levonordefrin-containing anesthetics, but the printed support is thin.",
+        "suggestion": "Add a quote from the tricyclic interaction warning in the mepivacaine with levonordefrin label."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The item is recall: only the tooth number is needed from the patient box, and the fractured palatal cusp serves only to make A tempting. This is acceptable for a case-set item at cognitive level 2.",
+        "suggestion": "No change required."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "B beats C only if a 30-gauge needle gives more false-negative aspirations than a 25-gauge one. No printed quote mentions gauge or bevel position. The quotes say only that false negatives occur; the two causes appear just in LA-37's Conditions note. The gauge effect is also disputed: bench and clinical comparisons have found that blood can be aspirated through 25-, 27- and 30-gauge needles without a clinically important difference. C's why line (\"so blood comes back more easily\") and the explanation state it as settled.",
+        "suggestion": "Add the review's verbatim sentence naming the bevel against the vessel wall and the small-gauge needle to LA-37. Soften C's why line to \"a wider needle is generally considered more reliable for aspiration.\" If the quote can't be added, hold gauge constant and test bevel position alone."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The 2 x 2 options pair two risk factors, and the key is the one with both. A student who knows only the bevel point still has a 50% guess, and the remaining step is whether 30 gauge is thinner than 25.",
+        "suggestion": "Acceptable at difficulty 2; consider difficulty 1."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The last sentence of the explanation says the wrong answer \"reads 25 gauge as the thinner needle.\" An option doesn't read anything; the student does.",
+        "suggestion": "Reword: \"The most tempting wrong answer is C, for a student who takes 25 gauge to be the thinner needle.\""
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue ends \"Choose a plain solution\" with no condition, so read alone it tells students to avoid vasoconstrictors in general.",
+        "suggestion": "Reword: \"In sulfite sensitivity, choose a plain solution.\""
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Two supporting statements have no printed fact behind them: that dried apricots are often preserved with sulfites (the main clue in the box), and that epinephrine relaxes the airways. Both are correct.",
+        "suggestion": "Cite a source for sulfites in dried fruit and one for epinephrine's bronchodilation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Methylparaben (A) is wrong because of US cartridge contents, but neither the box nor the stem says the cartridges were from the US. LA-65 notes that methylparaben is still used in some formulations elsewhere.",
+        "suggestion": "Add \"US\" to the history line: \"Has only had US dental cartridges with epinephrine.\""
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option that describes disease. The other three are neutral descriptions of a healthy tooth, so a student can pick C without knowing the criteria for teeth in a fracture line.",
+        "suggestion": "Make a distractor sound more worrying without meeting a criterion, for example \"It responds weakly to cold just after the injury\" (supported by a cited fact), or lower the difficulty to 1."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation says many people assume a third molar should come out during fracture treatment. MFX-8 doesn't support that.",
+        "suggestion": "Reword: \"The most tempting wrong answer is the third molar, but tooth type alone is not a reason for removal.\""
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The key says \"Hold it,\" while the explanation says only that her aspiration risk \"is reassessed before any sedation,\" and LA-80 says only that modifications \"should be considered.\" Holding is the best choice for a symptomatic patient in a dental office, but the text never says what holding involves or what comes next.",
+        "suggestion": "Add: \"Hold today's elective sedation until her aspiration risk is reassessed, with her prescriber or an anesthesia provider if needed.\""
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The recent dose increase is in the box but never used. Delayed emptying and stomach symptoms are more of a concern while the dose is being raised.",
+        "suggestion": "Mention it in the explanation beside her nausea and early fullness, with a cited source."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line doesn't refute A's claim that only an injection today matters. It says the dose is weekly and then repeats the class effect.",
+        "suggestion": "Reword: \"A weekly drug keeps acting between injections, so its effect on stomach emptying isn't limited to the injection day.\""
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The keyed option doesn't say who does the testing. The explanation and D's why line both depend on it being an allergist, but \"Refer her for skin testing\" leaves this out.",
+        "suggestion": "Reword C: \"Refer her to an allergist for skin testing and, if needed, a challenge\"; check that it doesn't become the longest option."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation credits plain mepivacaine only with avoiding sulfite. It doesn't say that mepivacaine is an amide like lidocaine, which is the clearest reason a chairside dose is unsafe while amide allergy is unresolved.",
+        "suggestion": "Add: \"Mepivacaine is also an amide, so it is not a safe stand-in until testing is done.\""
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A is weak: telling a patient with hives and wheezing that testing isn't worthwhile and then giving the same drug is easy to reject.",
+        "suggestion": "Make it more plausible, for example \"Treat it as a stress reaction, and use lidocaine with epinephrine slowly.\""
+      }
+    ]
+  }
+]

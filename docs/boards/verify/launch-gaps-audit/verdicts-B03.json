@@ -1,0 +1,241 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A, C and D all use tooth 9, which the findings describe as mostly composite, so B is the only choice that avoids the visibly bad tooth. Choice C still needs real knowledge to reject.",
+    "suggestion": "Replace A with a choice that avoids tooth 9, such as 'Tooth 11, after a full-crown preparation'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only choice that is courteous, explains itself and still treats him. A and D both pull 28 sound teeth, and B hands him to someone who will. Anyone can pick C by tone, without knowing the limits of autonomy.",
+    "suggestion": "Test the principle: say that the dentist declines and offers to treat the cavities, then ask which reasoning supports this, with choices such as 'Autonomy covers only accepted treatment', 'Consent is valid only in writing', 'Autonomy never applies to elective care' and 'A dentist may refuse any request without a reason'."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The explanation says 'the first answer'. That points to the wrong choice if the choices are shown in another order.",
+    "suggestion": "Name it: 'makes going ahead with his consent tempting'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "This can be answered by common sense: people lose teeth and get fillings, but an extracted tooth does not return. C is also the only choice in which the remains have more than the record, and the only one with the word 'Natural'. No dental or forensic knowledge is needed.",
+    "suggestion": "Ask for a judgment that the facts teach. For example, give the tooth 19 mismatch in the stem and ask what it means once a charting error is excluded (rules the match out / explained by time / needs more matching teeth to outweigh it / inconclusive without DNA)."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem states both tests (never without front teeth; most of the ridge healed first) and each choice spells out its own sequence. A and C leave her without front teeth and B allows no healing, so D follows by logic alone, without knowing about immediate dentures.",
+    "suggestion": "Drop the two criteria from the question. Describe the D sequence in the stem and ask for its main advantage over taking all the teeth out on delivery day, or ask what she must be told to expect afterward (a reline as the ridge shrinks)."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for C says 'leaves her toothless for weeks', but she keeps her lower teeth.",
+    "suggestion": "Write 'leaves her without upper teeth for weeks'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The stem asks for a trial 'before the final crowns', and C is the final crowns, so the stem itself rules C out.",
+    "suggestion": "Change the stem to 'before the final crowns are cemented for good'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D is weakened twice: it is removable and worn only at night. A student can reject it on the night-only detail and miss the point about removable appliances.",
+    "suggestion": "Make D 'A removable splint, worn day and night for a month' and trim its why line to match."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (bottle-fed babies only) is unlike the other three choices and easy to discard.",
+    "suggestion": "Use 'It lowers IQ only when other fluoride sources are added'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem sets 'complete dentures' against 'crowns on all the teeth of a patient with no missing teeth', and A simply repeats that mismatch. B is a straw man ('Patients can't judge a denture') and C rests on the patient not minding. The answer can be read off the stem.",
+    "suggestion": "Keep the stem, but offer believable appraisal errors: 'The trials support it, because a full-mouth case is like a denture', 'The trials show that a facebow is needed when teeth are present', 'The trials would apply if they had enrolled more people', and the key."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The why line for C says 'His permission', but the stem never gives the patient's sex.",
+    "suggestion": "Write 'The patient's permission'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C repeats what the findings say has already failed, and 'Extraoral' answers the chief complaint ('in my mouth') by its name alone.",
+    "suggestion": "Replace C with 'A standard panoramic image', which he also tolerates and which makes the student know why extraoral bitewings are better for contacts."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem says that the machine is 'a newer model' but not that it can take extraoral bitewings; the explanation says only that 'many' can.",
+    "suggestion": "Add 'which can take several kinds of image' to the history."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cue and explanation teach wearing the base a little longer each day. The cited case wore training bases for a week, out only to eat and sleep; it does not describe lengthening sessions.",
+    "suggestion": "Cite a source for graded wear, or write 'practice with a plain base before the new denture'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D is the sum of the good parts of the others: one name (A), the device and dose (B, C) and 'Say it back' (C). Each feature appears in most choices and only D has them all, so matching the choices gives the key with no knowledge of closed-loop communication.",
+    "suggestion": "Keep the name and drug in every choice and vary one thing, or ask for the missing step: the dentist says 'Maria, bring the epinephrine auto-injector, 0.3 milligrams', Maria runs off without speaking, and the question asks what was missing."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cited TeamSTEPPS fact supports naming one person and the repeat-back. Nothing cited says that the order must include device, dose or route, which is the only reason given for rejecting much of A.",
+    "suggestion": "Add a source for drug, dose and route in verbal orders, or soften the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem says that the trials took only firm implants and left out grinders, and the next sentence gives a grinder whose implant was not firm. D ('patients like this weren't studied') restates those two sentences, so no knowledge of appraisal or implants is needed.",
+    "suggestion": "Do not point out the mismatch. Give the entry criteria among other trial details (number of trials, follow-up, age range) and describe the patient with several features, so that the student has to find the one that matters."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 is too high for a question whose stem supplies the reasoning.",
+    "suggestion": "Use difficulty 2, or make the stem harder as above."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cited Cochrane fact says only 'selected patients'. It does not show that grinders and implants that were not firm were excluded, and 'it hints that the researchers were worried' is a guess.",
+    "suggestion": "Cite the review's exclusion criteria or call the review hypothetical, and cut the guess."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Her old denture never bothered her and was probably acrylic too. A careful student may take this as evidence against a resin allergy, and the explanation never addresses it.",
+    "suggestion": "Add a sentence: an allergy can develop later, and a new denture can hold more leftover monomer than an old one."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "'A softer bite' in A has no clear meaning, and the bite is already correct.",
+    "suggestion": "Write 'Remake it in the same resin'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls fluconazole 'a stronger antifungal'. The difference is that it is systemic.",
+    "suggestion": "Write 'An antifungal pill is tempting'."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A ('the two effects cancel out') has no believable reasoning behind it.",
+    "suggestion": "Use 'Either one, because risk times frequency is about equal'."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The why lines for B and C overstate the law. 'A court is for an adult who can't decide' and 'A parent's authority ends ... unless a court gives it back' teach that only a court can give a parent authority. Many states let a close relative, often a parent, decide as a surrogate for an adult who lacks capacity, and a health care power of attorney also works without a court. The cited facts do not support 'only a court'.",
+    "suggestion": "B: 'No court order is needed when an adult can decide for himself.' C: 'Being his parent does not give her authority over an adult who can decide for himself.' Add that the rules for adults who can't decide vary by state."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The findings list all four parts of capacity as met and say that no guardian exists, so D is nearly stated.",
+    "suggestion": "Shorten the finding to what he says about the filling in his own words and let the student recognize capacity."
+   }
+  ]
+ }
+]

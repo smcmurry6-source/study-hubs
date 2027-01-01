@@ -1,0 +1,21 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "DC/TMD calls the within-muscle spreading subtype 'myofascial pain'; 'without referral' is not its label, and the A/B with/without pairing points to those two options.", "suggestion": "Change A to 'Myofascial pain', keeping B as 'Myofascial pain with referral'."},
+    {"check": "rationale", "severity": "low", "detail": "The memory cue covers only referral and misses the local myalgia versus myofascial pain step the item turns on.", "suggestion": "'Under the finger: local; past the finger but inside the muscle: myofascial; outside the muscle: referral.'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Very easy; the three distractors are plainly not the job of a retainer.", "suggestion": "Acceptable at difficulty 1."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "B's 'Leave the sound untreated' is awkward, since 'sound' also means healthy in dentistry.", "suggestion": "'Leave the clicking untreated while function is normal'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "B is the only non-radiograph, and the stem asks for direct measurement.", "suggestion": "Replace one radiograph with 'Intraoral photographs'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "First molars and lateral incisors have erupted by late mixed dentition, so A, C and D can be ruled out by eruption timing alone.", "suggestion": "Mention eruption timing in the why lines, or use third molars in one distractor."},
+    {"check": "ambiguity", "severity": "low", "detail": "This item jumps several years ahead, then the next goes back to the initial visit.", "suggestion": "Move this item to the end of the case set."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": []}
+]

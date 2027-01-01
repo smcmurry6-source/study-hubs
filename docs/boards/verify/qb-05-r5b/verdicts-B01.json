@@ -1,0 +1,120 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only option that asks about the ache at all. A (braces), B (a relative's clicking jaw) and D (sleeping side) are plainly not parts of a pain history, so a student can pick C from the words 'pain history' without checking what the record already contains. The intended skill, spotting the missing piece, is never tested.",
+    "suggestion": "Make the distractors true pain-history questions the box already answers, e.g. A 'When did the ache start?' (3 weeks), B 'Where do you feel the ache?' (left cheek), D 'Does anything make it worse?' (chewing), and rewrite their why lines to point to where the record answers each."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Missing one core part' is not strictly true: severity, frequency or pattern over the day, and other pain conditions (named in the cited fact OFP-7) are also absent from the box. The key still stands because none of those is offered.",
+    "suggestion": "Use 'Which question adds a core part of the pain history that her record lacks?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (move the same gum chewing to the other side) is a weak distractor, since the box flags hours of daily gum chewing as the habit to change.",
+    "suggestion": "Consider a more tempting option, such as a strict liquid diet with the jaw kept still for several weeks, with a matching why line."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'The most tempting wrong answer reshapes her teeth' is awkward: an answer does not reshape teeth.",
+    "suggestion": "Say 'Reshaping her teeth is tempting if the bite is blamed, but it cannot be undone.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation ('how far its roots have formed') and the memory cue ('check its roots') use the plural, but tooth 20, a mandibular second premolar, normally has one root.",
+    "suggestion": "Change to 'how far its root has formed' and 'check its root'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'(Parent, three months)' has no clear meaning beside an extraction eight months ago.",
+    "suggestion": "State what the three months refers to, e.g. 'concerned for three months', or delete it."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "AAPD (OSP-8) calls for a diagnostic analysis with records before any decision to regain space. The explanation mentions the record review, but the stem does not say whether it has been done.",
+    "suggestion": "Add to the stem: 'Orthodontic records show no other problems.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R08's stem opens 'After the lost space is regained, a band-and-loop space maintainer is cemented', which reveals this item's key (regain, then retain) to anyone who can look ahead or go back in the set.",
+    "suggestion": "Lock answers in order, or reword R08 to 'Later, a band-and-loop space maintainer is cemented on tooth 19.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (regain, then no retention) is defeated by common sense and shares its first half with the key, which narrows the choice to A or D for anyone who does the subtraction.",
+    "suggestion": "Acceptable as is. A stronger alternative would be to regain 1 mm and then retain it."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "This is a pure classification recall item. Nothing in the patient box is needed to answer it.",
+    "suggestion": "Acceptable at cognitive level 1. To use the case, ask which listed appliance is fixed and bilateral for her lower arch."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The appliance choice sits oddly in this case. R07 has the dentist considering a lingual holding arch, then a band and loop appears with no explanation. Its loop would rest against tooth L, which is near its normal exfoliation age in a 10-year-old, so the abutment may soon be lost.",
+    "suggestion": "Use the lingual holding arch from R07 with a loose band on tooth 19, or add that tooth L is firm with substantial root remaining."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the longest option and the only one with an inspection step and a condition ('if sound'), so it reads as the careful answer.",
+    "suggestion": "Shorten it to 'Take it off, check it and the tooth, then recement it', or give a distractor a similar condition."
+   }
+  ]
+ }
+]

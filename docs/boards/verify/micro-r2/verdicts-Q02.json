@@ -1,0 +1,85 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D is correct for the respective targets of E6 and E7. The singular “it” could suggest both proteins act on the same tumor suppressor or that all tumor suppressor activity falls uniformly.",
+        "suggestion": "Ask how each viral protein affects the activity of its own tumor suppressor target."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "D uses “yeast growth pattern” for a chain of attached buds. In fungal morphology, the unicellular yeast form can be distinguished from the pseudohyphal form. A student using that distinction could select D as unsupported along with B. MYC-6 supports the ability of yeasts to produce the chains.",
+        "suggestion": "Change D to “A budding yeast can produce these structures.” Explain that a yeast can form pseudohyphae when daughter cells remain attached."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "The stem asks why the proportions “might” differ. The rationale for A only establishes that preferential clearance from enamel was not measured. That does not rule out differential mechanical clearance as a possible local influence under B. OBF-2 describes clearance in general.",
+        "suggestion": "State that the two samples show different species proportions and ask which conclusion the comparison best supports. Phrase B as “The surfaces provide distinct microbial habitats.” Then the finding supports B without establishing the direction of clearance in A."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "B is difficult to exclude with the broad criterion “binds directly.” Salivary agglutinin (gp340) can also recognize lipoteichoic acid. OMI-1 establishes D as the specific S. mutans adhesin, but OMI-6 only describes inflammation and does not exclude binding by B or address its role on enamel.",
+        "suggestion": "Ask which component is the established S. mutans surface adhesin for tooth-bound salivary agglutinin. Replace B with a component without this binding overlap, or cite evidence distinguishing general gp340 recognition from P1-mediated attachment to the pellicle."
+      }
+    ]
+  }
+]

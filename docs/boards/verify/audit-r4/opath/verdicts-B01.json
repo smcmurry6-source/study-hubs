@@ -1,0 +1,100 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem hands over every weight and cutoff, so the item is simple addition (3 + 1 + 0) plus the threshold of 4. '4 points' and 'criteria met' each appear twice and meet only in the key B, so it can also be found by convergence. It does not test the level 3 reasoning it is tagged with.",
+        "suggestion": "Test something a dentist uses, without reciting the rule. For example, give a negative anti-SSA and a low salivary flow and ask which added finding would let her meet the criteria (answer: labial salivary gland biopsy with a focus score of at least 1; distractors: Schirmer test of 5 mm or less, abnormal ocular staining, positive anti-SSB)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The cited PGL-5 record is about drug-induced pigmentation and does not support anything in why C about hydroxychloroquine's uses or its lack of sialogogue action.",
+        "suggestion": "Drop PGL-5 from this item or cite a record on Sjogren drug therapy."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem says 'The photograph shows today's sore', but the item as given has no photograph, image reference or description of one. The findings give only tenderness and size, with nothing on the ulcer's base, border or halo. If no image is attached outside this batch file, the item is broken; if one is, it could not be checked here.",
+        "suggestion": "Confirm that an image is attached and shows a small round ulcer with a yellow-gray base and red halo on labial or buccal mucosa. Otherwise delete the sentence and put that description in the findings."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why B say recurrent intraoral herpes favors the lip border. The lip border is the site of herpes labialis; recurrent intraoral herpes is on the hard palate and attached gingiva.",
+        "suggestion": "'Recurrent herpes returns on the lip border (herpes labialis) or, inside the mouth, on the hard palate and attached gingiva.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The opening sentence 'The swelling is suspected to be a minor salivary gland tumor' states the key of the previous item. This matters if students can see this stem or go back before feedback.",
+        "suggestion": "Delete the sentence and ask only about salivary gland tumors of the palate, or make sure the case set locks each answer before showing the next item."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Polymorphous adenocarcinoma, the main palatal mimic with perineural invasion and possible cribriform areas, is not mentioned, so the cue may teach that cribriform growth around nerves can only be adenoid cystic carcinoma.",
+        "suggestion": "Add one sentence to the explanation naming polymorphous adenocarcinoma as the look-alike and how it differs (varied growth patterns, uniform bland nuclei)."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem names adenoid cystic carcinoma, the key of the previous item. 'Why her checkups must go on' also points to late recurrence, and key C is where 'first-site return is frequent' and 'late' meet.",
+        "suggestion": "Make sure the previous answer is locked before this stem is shown, and balance the options as a 2 x 2 of local recurrence (frequent or rare) by distant spread (early or late)."
+      }
+    ]
+  }
+]

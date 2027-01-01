@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0009",
+  "file": "img-rad-0009.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Panoramic radiograph with an L marker. A large dark area with a scalloped edge and faint internal partitions lies in the body of the lower jaw on the image right, under the molars and premolars.",
+  "shows": "Ameloblastoma of the left mandibular body (the article's case 83, BRAF V600E): soap-bubble radiolucency with well-defined, non-sclerotic margins. Read by eye, not in the article: the lower left first molar has lost most of its roots, compared with the right one. All tumors in the series were confirmed by histology.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13248253/",
+  "figure": "Fig. 4, panel a: case 83, soap-bubble radiolucency in the left mandibular body",
+  "title": "BRAF and RAS mutations in Vietnamese patients with ameloblastoma",
+  "author": "Hoang KA, Nguyen CTK, Ho CQ, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to panel a without its letter; resized; converted to WebP.",
+  "credit": "Hoang KA et al., CC BY 4.0",
+  "sha256": "46d8635a2ed908e529b9c2059a1e2e2e0a8e30660b4af77d2b7b2a9eac98340c",
+  "width": 1000,
+  "height": 343
+}

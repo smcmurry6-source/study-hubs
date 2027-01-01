@@ -1,0 +1,12 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"fix","issues":[
+    {"check":"distractor","severity":"high","detail":"D describes the origin of the very lesion named in A. A residual radicular cyst is still a radicular cyst of pulpal origin. Extraction changes the preferred descriptive term but does not exclude the diagnosis as worded in D. RXD-4 supports this overlap. The stem asks which lesion leads the differential, so both choices can refer to the same lesion.","suggestion":"Ask which term most specifically describes a suspected inflammatory periapical cyst persisting at this site after extraction. Revise the D rationale to acknowledge that radicular describes its origin while residual specifies its persistence after extraction."}
+  ]},
+  {"id":"R03","verdict":"pass","issues":[
+    {"check":"ambiguity","severity":"low","detail":"C is less precise than B, but RXD-15 says the genial tubercles can account for the opaque rim surrounding the lucency. The stem asks about the entire CBCT finding.","suggestion":"Ask which landmarks correspond to the two radiolucent centers, respectively, so that the first target clearly excludes the rim."}
+  ]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[]}
+]

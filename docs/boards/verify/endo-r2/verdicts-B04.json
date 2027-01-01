@@ -1,0 +1,169 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "In this EXCEPT item the three true statements are all hedged (A 'may give no response', B 'is the usual finding', C 'points to'), and only the keyed false statement D is flat and absolute ('shows how inflamed the pulp is'). A test-wise student can pick D from the wording alone.",
+        "suggestion": "Give D the same hedged register as the others, e.g. 'A lower electric pulp test reading generally means a more inflamed pulp'. Or make one or two true statements as definite as D, e.g. B 'A tooth with pulp necrosis does not respond to cold'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quotes printed under EN-25 ('false positives were likely') and EN-26 ('no response to a stimulus') do not themselves support the claims the key and option A rest on: that the EPT does not grade inflammation, and that a traumatized vital tooth can fail to respond. The claims are right; the quoted lines are thin.",
+        "suggestion": "Quote the review's line that the relationship between sensory response and histology is weak or inconsistent (for D), and its line on false negatives after trauma (for A)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "D tests the same fact as R07's key (an EPT or cold response shows only that pulp nerves respond). If both are in the bank, one item's feedback answers the other.",
+        "suggestion": "Accept the overlap knowingly, or change R01's false statement to a misreading that no other item tests, e.g. 'A single negative cold test confirms pulp necrosis' (EN-26). If you do, check that it does not clash with option A."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "This item's key is given away by later stems in the same case set (R04 'Suppose the full pulpotomy is done... bleeding from the canal orifices'; R06 'after the pulpotomy'). The edit belongs in those stems and is listed under R04 and R06.",
+        "suggestion": "See R04 and R06."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key depends on the ESE's split (spontaneous pain: full pulpotomy, not partial). The AAE's 2021 statement, the US body for this exam, lists partial and complete pulpotomy for irreversible pulpitis without that split, and the ESE suggestion rests on limited evidence. The stem's anchor to the ESE keeps D the single best answer, but the item tests one guideline's line more than a general-dentist decision.",
+        "suggestion": "Keep the ESE anchor in the stem, as now. Optionally add 'on limited evidence' to the explanation so students do not take it as a firm rule that partial pulpotomy fails in spontaneous pain."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Its stem ('Suppose the full pulpotomy is done and bleeding from the canal orifices continues...') states R03's keyed answer outright. In a case set where students can see or return to the other items, R03 can be answered without knowing the ESE guideline.",
+        "suggestion": "Present this hemostasis item only after R03 is answered and locked, or take it out of the case set as a standalone item with its own short stem (e.g. 'A permanent molar with symptomatic irreversible pulpitis is treated by full pulpotomy...'). Do not just write 'a pulpotomy': after a partial pulpotomy, extending to a full pulpotomy would compete with B."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option A's 'then cap the pulp' reads oddly after a full pulpotomy, where the material goes over the radicular pulp at the orifices.",
+        "suggestion": "'Apply ferric sulfate to stop the bleeding, then place the capping material over the radicular pulp'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The two EN-57 quotes ('MTA is one of many tricalcium silicates'; '85-100% at 1-2 years') support neither 'contemporary choice' nor 'ahead of calcium hydroxide, glass ionomer and resin', which the why lines for A, C and D rely on. EN-57's conditions also warn against keying a comparison between materials.",
+        "suggestion": "Quote the statement's line that names calcium silicate cements as the contemporary VPT materials. Have the why lines for A, C and D say that the statement does not name these as its contemporary pulp-contact material, without leaning on the success-rate comparison."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Recalling which material a named statement describes is cognitive level 1, not 2.",
+        "suggestion": "Tag cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Fourteen months after the pulpotomy' tells a student going back to R03 that a pulpotomy, not a pulp cap, was done, which narrows R03 to C or D.",
+        "suggestion": "'Fourteen months after the vital pulp treatment, ...'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Same fact as R01's key and memory cue ('EPT only says the nerves answer'). Each item is fine alone, but they answer each other.",
+        "suggestion": "Keep one of the two on this fact, or change R01's false statement (see R01)."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The why line for A says 'no tooth is tender', but the box records only percussion and palpation. A cracked tooth is excluded by a bite test, which is not in the findings.",
+        "suggestion": "Add 'no pain on biting a bite stick or on release' to the findings for the upper right teeth."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Each attack is sharp, lasts a few seconds...' is history, but it sits under Current Findings.",
+        "suggestion": "Move the attack description to the History section and keep 'light touch to the right upper lip sets off an attack' as the examined finding."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, B and C all draw a firm conclusion ('It shows', 'It rules out', 'It shows'). The key D is the only cautious, non-committal option ('It does not show'), so it can be picked by form alone. The absolute wording appears only in the distractors.",
+        "suggestion": "Hedge at least one distractor while keeping it wrong, e.g. C 'It makes one of the restored teeth the likely source' and A 'It suggests the pain is periodontal rather than pulpal'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option B ('It rules out trigeminal neuralgia as the cause') names the diagnosis that is R08's key. In the case set it tells a student, before or while answering R08, that trigeminal neuralgia is the condition being weighed.",
+        "suggestion": "Reword B without naming the condition, e.g. 'It rules out a neuropathic cause of the pain' (this covers both nondental options in R08). Then update B's why line."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quote under EN-49 is about triggers. It does not support the claim that the key rests on, that local anesthetic can stop trigeminal neuralgia for a while.",
+        "suggestion": "Quote the case report's sentence on anesthetic or dental treatment giving temporary relief."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "All three distractors are irreversible or invasive dental treatments on teeth that test normal, so B, the only conservative option, stands out. B's 'nondental' also tells a student going back to R08 that the answer there is nondental (C or D).",
+        "suggestion": "Use one more plausible wrong next step, e.g. 'Reassure her that the new restorations will settle and review in 3 months', or 'Adjust the occlusion of the new restorations'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Evaluate for a nondental cause' does not say who does it. For suspected trigeminal neuralgia a general dentist refers the patient, and the workup includes imaging for a secondary cause.",
+        "suggestion": "'No further dental treatment; refer for evaluation of a nondental cause (oral medicine, orofacial pain or neurology)'."
+      }
+    ]
+  }
+]

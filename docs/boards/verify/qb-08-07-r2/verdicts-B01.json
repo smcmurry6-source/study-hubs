@@ -1,0 +1,85 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The options converge on the key. 'Stop using the lot and follow the notice' appears in A, B and D, and 'least serious class' appears in B and C, so B is the only option that has the most repeated half on both sides. A test-wise student can pick B without knowing how recall classes are numbered, and C stands out as the only option with a different action.",
+        "suggestion": "Balance the halves. Change A to 'It is the middle class: use up the lot if the cartridges look normal', which gives two 'stop' and two 'use up' options, and rewrite A's why line to say that both the class and the action are wrong."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key (B) is the longest option, and D's reason (prednisone weakens the enamel) is a weak distractor.",
+        "suggestion": "Shorten B's reason to 'because saliva flow often stays very low', and give D a more believable wrong reason, such as 'because prednisone dries the mouth'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which one might the patient still be taking' is loose. Read literally, oxycodone, alprazolam or tramadol might also be missing, for example if bought illegally or filled in a state whose data was not searched. Methadone from a program is still clearly the best answer.",
+        "suggestion": "Ask 'Which daily medicine, taken as directed, is most likely to be missing from the report?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Pharmacies tell the state about every controlled drug they dispense' is too absolute. Which schedules are reported varies by state, and the cited record itself says the rules vary.",
+        "suggestion": "Write 'Pharmacies report the controlled drugs they dispense, including these three, to the state.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Opioid addiction' in option C is not the current clinical term.",
+        "suggestion": "Use 'opioid use disorder' in option C, with 'addiction' in the explanation if a plain word is wanted."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line calls eye irritation and cold sores dupilumab's 'usual problems', but the cited label's list starts with injection site reactions.",
+        "suggestion": "Write 'Its label lists eye irritation and cold sores, not thrush.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Nothing in the box rules out iron (C). It started the same day as the bismuth, so the timing fits both, and the flat surface rules out only A and B. The choice between C and D rests entirely on the claim that swallowed iron tablets never darken the tongue, which the student is not given and could reasonably dispute, since iron is well known for black staining.",
+        "suggestion": "Let the history separate them: for example, 'Iron tablets, daily for 2 years' and 'Bismuth subsalicylate, started 5 days ago'. Then add to C's why line that two years of iron came before a color that is 2 days old."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "C's why line states as an absolute that iron tablets 'darken the stool, not the tongue', but neither cited record (XE-6, WRL-30) mentions iron.",
+        "suggestion": "Cite a verified record on iron and staining, or soften the line to 'Iron tablets are known for darkening the stool' and rest the exclusion on the changed timing."
+      }
+    ]
+  }
+]

@@ -68,3 +68,7 @@ it, and adds only its own toggles (`SH_HUB.bank.only`). The single-file hubs arc
 - **Pinned questions**: the hub sets `window.SH_PINS = true`, the shared widget then adds a Pin button beside Report on every card
   (`window.shPins`, saved in `sh_pins_<hub>` and synced across devices by `set_pins` / `get_my_pins` (migration_v46), `sh:pins` event,
   which refreshes the chip counts). `STATE.ui.qlec` may be `'all'`, one id or an array of ids.
+
+**On the boards hub the panel starts folded** (the redesign Sam asked for, 2026-12-31: show things "in a way that is more digestible"):
+the six sets come first and "Choose units and filters" opens the panel. The removable tags stay on screen either way
+([boards](../hubs/boards.md)).

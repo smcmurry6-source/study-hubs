@@ -1,0 +1,291 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pubh",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pubh-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D (coverage after a full year enrolled) has no basis in any Medicare rule and is easy to discard, so the item works as three options.",
+          "suggestion": "Optionally replace D with a plausible confusion such as 'Part D pays for them as part of her drug benefit' or 'Medigap fills the gap left by Parts A and B'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key D uses the textbook phrase 'statutory dental exclusion', which a test-wise student can pick on wording alone; the distractors are all plausible, so the cue is mild.",
+          "suggestion": "Optionally reword D to 'They are excluded from Parts A and B by law' so it is no more formal than A to C."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option not phrased as a payment mechanism ('Part A pays...', 'Part B pays...', 'They become covered...'), and 'statutory' is a specific, authoritative-sounding word found only in the key.",
+          "suggestion": "Parallel the form, e.g. C: 'Parts A and B exclude them by statute, with no exception for routine fillings', or give a distractor a similarly specific legal term."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style",
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C ('with no records shared by her providers') is phrased oddly, unlike how anyone would describe coverage, which flags it as wrong without the student knowing the documented-coordination condition.",
+          "suggestion": "Reword C in parallel with A, e.g. 'The exam and treatment for tooth 30, billed without any note from her cardiologist', or 'The exam and treatment for tooth 30, with no conditions attached'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The hospital-stay-only route is the tempting distractor in R02 (A), R03 (D) and R04 (D); students who did R02 see it coming in later items.",
+          "suggestion": "Vary the main distractor in R04 (e.g. Part D or Medigap) so the set does not lean on the same trap three times."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D ('with no records shared by her providers') reads as a strawman: it describes a missing condition, not a coverage scope, and is grammatically odd next to A to C, so the item works as a 3-option question.",
+          "suggestion": "Rewrite D as a plausible coverage claim, e.g. 'Tooth 30's treatment, whether or not her providers document their coordination', keeping its why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says these services 'carry Part B's 20% coinsurance after the deductible' as if always true; if the linked dental care were furnished as an inpatient service it would fall under Part A. The cited fact supports the Part B cost only for Part B-covered dental services.",
+          "suggestion": "Say 'when billed under Part B, she pays Part B's 20% coinsurance after the deductible'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C ('with no records shared by her providers') adds an odd negative condition to the same content as A, so a test-wise student drops it as the obviously qualified twin of A without knowing the coordination requirement.",
+          "suggestion": "Replace C with a distractor of its own, e.g. 'Tooth 30's treatment plus the fillings on teeth 22, 27 and 28, since all are done before surgery'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the services carry Part B's 20% coinsurance after the deductible, but the box says she is also enrolled in Medicaid; for many dual eligibles (e.g., QMB) Medicaid pays Medicare cost sharing, so 'she pays 20%' may not hold for this patient.",
+          "suggestion": "Say 'Part B's usual deductible and 20% coinsurance apply (Medicaid may pay these for dual eligibles)'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only hedged, 'it depends' option ('each plan sets'), while A and B assert fixed CMS rules; test-wise students favor the hedge.",
+          "suggestion": "Acceptable as is; optionally hedge one distractor too (e.g. 'Through a benefit CMS allows only for dual-eligible members')."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only 'it depends' option and echoes 'her state' from the stem, which test-wise students tend to pick.",
+          "suggestion": "Optionally make one distractor state-specific too, e.g. 'Whatever adult benefits her state chooses, above a federal floor of emergency extractions'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Also in her state's Medicaid program' does not say she has full Medicaid benefits; a partial dual (for example QMB-only) gets help with Medicare cost sharing but no Medicaid dental benefit at all. Key B still stands as the best answer.",
+          "suggestion": "In the box, write 'also has full benefits in her state's Medicaid program'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged cc CC54 while the sibling financing items R02-R04 (same topic: who pays for an older adult's dental care) are tagged CC40.",
+          "suggestion": "Align with R02-R04 (CC40) unless CC54 is intentional for Medicaid."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "current",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The 'at least 2 applications a year' quote comes from the ADA Oral Health Topics page, not the 2013 recommendation text (which, for elevated-risk patients, gives varnish every 3 to 6 months). The key is consistent with both, but the explanation credits the frequency to the 2013 recommendations.",
+          "suggestion": "Say 'the ADA notes varnish needs at least two applications a year' rather than crediting the frequency to the 2013 recommendations, or cite the guideline's every-3-to-6-months interval."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The stem correctly names the ADA 2013 topical fluoride recommendations, but for an older adult with active root caries, later ADA guidance (2018 nonfluoride caries-preventive agents; the 2023 nonrestorative caries treatment guideline: 38% silver diamine fluoride, 5,000 ppm toothpaste for root lesions) is what a dentist would use today. The key is correct as asked; the explanation could point to it.",
+          "suggestion": "Add one line to the explanation that prescription 5,000 ppm (1.1% sodium fluoride) toothpaste, the '0.5% home paste' in the 2013 list, is the usual home measure for root caries in older adults."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C ('suit her as an adult') and D ('enough on its own') carry implausibility cues; C is answerable by anyone who knows tablets are for children.",
+          "suggestion": "Optionally replace C with a more tempting distractor, e.g. 'Over-the-counter 0.05% sodium fluoride rinse replaces varnish for her'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Absolute or restrictive wording appears only in distractors ('reserved for' in B, 'enough on its own' in D), which cues elimination.",
+          "suggestion": "Soften one, e.g. D: 'Fluoride prophylaxis paste at each cleaning meets the recommendation', B: 'Fluoride varnish is recommended mainly for children younger than 6 years'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The B 'why' line ('Varnish is the only professional fluoride the ADA lists under age 6') teaches the answer to R10 in the next case set if items are served in order.",
+          "suggestion": "Shorten B's why to 'The ADA lists varnish for patients 6 or older too, adults included.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "key",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "Recomputed: age 4 = 3-to-6 row; tap water 0.2 ppm = below-0.3 column; ADA 2010 schedule gives 0.50 mg fluoride ion a day (= 1.1 mg sodium fluoride). Key C agrees. Distractor values check out: 0.25 mg (3-6 y at 0.3-0.6 ppm, or 6 mo-3 y below 0.3), 1.0 mg (6-16 y below 0.3), none (above 0.6). The box rules out a fluoride multivitamin; it does not say whether his preschool water is fluoridated.",
+          "suggestion": "Optionally add 'water at preschool is from the same utility' so all of his drinking-water sources are accounted for, as the schedule requires."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Computed independently: age 4 is the 3-6 row; 0.2 ppm is the <0.3 column; ADA 2010 dose = 0.50 mg F ion/day, matching key C (A none = >0.6 ppm; B 0.25 = 3-6 y at 0.3-0.6 or 6 mo-3 y at <0.3; D 1.0 = 6-16 y at <0.3). No disagreement. Minor: the ADA asks prescribers to account for all fluoride sources; the box gives home tap water and a fluoride-free multivitamin but not the preschool's water source (4 days a week).",
+          "suggestion": "Add to the box: 'preschool is in the same town and uses the same water supply'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pubh-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged cc CC39 / fk FK9, while R06 (the same ADA 2013 topical fluoride content) is tagged CC53 / FK7.",
+          "suggestion": "Make the content-category tags match R06's for the same topic, or confirm that the difference is deliberate."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B says 'for home use' while the stem asks what to use 'at today's visit', so B can be eliminated on wording alone.",
+          "suggestion": "Drop 'at today's visit' from the stem, or change it to 'which fluoride product do the ADA's 2013 recommendations support for him?'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged cc CC39 while R06, testing the same ADA 2013 topical fluoride recommendations, is CC53.",
+          "suggestion": "Align the competency tags of R06 and R10."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

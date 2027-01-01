@@ -1,0 +1,104 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 9,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for A singles out the mandibular bridge even though A makes no claim about the prosthesis. This introduces an unnecessary association between bridge placement and bone sarcoma.",
+          "suggestion": "Explain that a primary bone sarcoma originates in bone, whereas this biopsy shows a tumor arising in the mucosal epithelium."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "NEO-4 supports D and the distinction from B. The listed records omit the direct support for the descriptions of intercellular bridges in A and keratin production in C.",
+          "suggestion": "Add NEO-10 from this case set to support A and C. NEO-7 on metastasis can be omitted."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0110",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D is the best interpretation, but moderately differentiated squamous carcinomas can also produce keratin and show intercellular bridges. The box does not indicate how closely or consistently the tumor resembles normal epithelium.",
+          "suggestion": "Specify that most tumor cells closely resemble the normal surface lining cells and show abundant keratinization. Keep the explanation's wording that the findings favor a grade."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A is the best interpretation, but it states a definite grade. The biopsy gives no degree of resemblance or extent of keratinization. Moderately differentiated tumors can retain both keratin and intercellular bridges. NEO-10 describes an association, and the explanation appropriately says “favor.” C’s reasoning about invasion is wrong, but that alone does not establish the grade.",
+          "suggestion": "Specify that most tumor cells closely resemble mature squamous cells, with abundant keratinization and minimal nuclear pleomorphism. Ask which interpretation the biopsy most strongly supports."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0111",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D correctly limits the inference to what the two specimens demonstrate. However, the request for a clinical TNM interpretation and the phrase 'leave M undetermined' can suggest a formal MX designation, which current AJCC TNM does not use. C's 'presumed absent' also blurs the distinction between clinical cM0 and proof that distant disease is absent. Neither NEO-11 nor NEO-12 supplies rules for assigning cM0.",
+          "suggestion": "Ask what the two pathology reports establish. Pair 'distant spread ruled out by these biopsies' in A and C with 'distant sites not assessed by these biopsies' in B and D. Explain that the regional deposit informs N and that the clinician uses the full pretreatment assessment to evaluate M. Avoid implying that cM0 requires a distant-site biopsy."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B correctly limits the inference to two biopsies. “Leave M undetermined” in the explanation could be mistaken for a formal MX designation, which is obsolete in current AJCC staging.",
+          "suggestion": "End with “Neither biopsy assesses distant disease. Clinical staging also considers the history, examination and any available imaging.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

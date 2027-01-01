@@ -1,0 +1,700 @@
+{
+ "unit": "gpath",
+ "items_total": 36,
+ "case_items": 11,
+ "plan": {
+  "cog": {
+   "1": 3,
+   "2": 23,
+   "3": 10
+  },
+  "negatives": {
+   "count": 4,
+   "concepts": [
+    "oxidative-injury",
+    "resolution-signals",
+    "tnm-extent",
+    "distributive-shock"
+   ]
+  },
+  "notes": [
+   "Start at b-gpath-0101. Write the cases first and one standalone for each concept. Only designated standalones use negative wording.",
+   "Each case row adds one sibling. Concept refs pool both slots. Select the facts needed for the key and all alternatives. Use a clinical setting for every mechanism.",
+   "Keep decisions independent. No drug adjustments, treatment thresholds, numerical cancer stages or diagnoses based on isolated oral signs."
+  ]
+ },
+ "sections": [
+  {
+   "sec": "gpath-injury",
+   "standalone": 3,
+   "in_cases": 0,
+   "fk": [
+    "FK6",
+    "FK5"
+   ],
+   "cc": [
+    "CC4",
+    "CC8"
+   ]
+  },
+  {
+   "sec": "gpath-inflammation",
+   "standalone": 4,
+   "in_cases": 1,
+   "fk": [
+    "FK5",
+    "FK6"
+   ],
+   "cc": [
+    "CC4",
+    "CC8"
+   ]
+  },
+  {
+   "sec": "gpath-repair",
+   "standalone": 3,
+   "in_cases": 2,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC4",
+    "CC9"
+   ]
+  },
+  {
+   "sec": "gpath-hemostasis",
+   "standalone": 5,
+   "in_cases": 3,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC8",
+    "CC4"
+   ]
+  },
+  {
+   "sec": "gpath-neoplasia",
+   "standalone": 4,
+   "in_cases": 4,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC4",
+    "CC8"
+   ]
+  },
+  {
+   "sec": "gpath-flow",
+   "standalone": 3,
+   "in_cases": 0,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC8",
+    "CC9"
+   ]
+  },
+  {
+   "sec": "gpath-systemic",
+   "standalone": 3,
+   "in_cases": 1,
+   "fk": [
+    "FK6"
+   ],
+   "cc": [
+    "CC9",
+    "CC8"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "death-response",
+   "sec": "gpath-injury",
+   "refs": [
+    "GPJ-3",
+    "GPJ-4",
+    "GPJ-5",
+    "GPJ-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Contrast cell death after sustained pressure over bone with removal of tissue between developing digits."
+  },
+  {
+   "concept": "nk-effector",
+   "sec": "gpath-injury",
+   "refs": [
+    "GPJ-7",
+    "GPJ-8",
+    "GPJ-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Identify the pore-forming molecule released by an NK cell responding to a virus-infected target."
+  },
+  {
+   "concept": "oxidative-injury",
+   "sec": "gpath-injury",
+   "refs": [
+    "GPJ-1",
+    "GPJ-2",
+    "GPJ-3",
+    "GPJ-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Relate a rise in free radicals to DNA injury and programmed cell death without assuming necrosis."
+  },
+  {
+   "concept": "vascular-signs",
+   "sec": "gpath-inflammation",
+   "refs": [
+    "GPI-1",
+    "GPI-2",
+    "GPI-3",
+    "GPI-4",
+    "GPI-5"
+   ],
+   "hy": "A red margin and swelling have different vascular explanations.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish increased local blood flow from sensitization of nerves after a soft tissue injury."
+  },
+  {
+   "concept": "resolution-signals",
+   "sec": "gpath-inflammation",
+   "refs": [
+    "GPI-6",
+    "GPI-7",
+    "GPI-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Separate recruitment by chemokines from resolution and phagocytosis in an inflamed site."
+  },
+  {
+   "concept": "persistent-trigger",
+   "sec": "gpath-inflammation",
+   "refs": [
+    "GPI-9",
+    "GPI-10",
+    "GPI-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "fu",
+   "focus": "Reconcile apparent surface closure with continuing deep infection and predict the effect of a persistent trigger."
+  },
+  {
+   "concept": "granuloma-repair",
+   "sec": "gpath-inflammation",
+   "refs": [
+    "GPI-7",
+    "GPI-10",
+    "GPI-11",
+    "GPR-2",
+    "GPR-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish a walled-off infectious focus from vascular tissue filling a wound."
+  },
+  {
+   "concept": "wound-closure",
+   "sec": "gpath-repair",
+   "refs": [
+    "GPR-1",
+    "GPR-5",
+    "GPR-6"
+   ],
+   "hy": "The distance between wound edges changes the work of repair.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Identify primary union at a closely approximated surgical incision."
+  },
+  {
+   "concept": "vascular-repair",
+   "sec": "gpath-repair",
+   "refs": [
+    "GPR-2",
+    "GPR-3",
+    "GPR-4",
+    "GPR-7"
+   ],
+   "hy": "Vessels and matrix identify the tissue filling a gap.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "fu",
+   "focus": "Connect a pale mature scar to changes in the capillaries during healing."
+  },
+  {
+   "concept": "repair-matrix",
+   "sec": "gpath-repair",
+   "refs": [
+    "GPR-1",
+    "GPR-2",
+    "GPR-3",
+    "GPR-7",
+    "GPR-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Identify the cell that deposits collagen in a healing wound."
+  },
+  {
+   "concept": "platelet-plug",
+   "sec": "gpath-hemostasis",
+   "refs": [
+    "GHE-1",
+    "GHE-2",
+    "GHE-6",
+    "GHE-7",
+    "GHE-11",
+    "GHE-16"
+   ],
+   "hy": "A platelet count cannot describe factor production.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish fewer platelets during marrow suppression from impaired activation on aspirin."
+  },
+  {
+   "concept": "clot-stability",
+   "sec": "gpath-hemostasis",
+   "refs": [
+    "GHE-2",
+    "GHE-3",
+    "GHE-4",
+    "GHE-5",
+    "GHE-17",
+    "GHE-18"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Follow the two arms of the classic model to X and distinguish making fibrin from stabilizing or removing it."
+  },
+  {
+   "concept": "factor-deficit",
+   "sec": "gpath-hemostasis",
+   "refs": [
+    "GHE-2",
+    "GHE-3",
+    "GHE-18"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Identify the deficient factor in documented hemophilia B with joint bleeding."
+  },
+  {
+   "concept": "monitoring-assay",
+   "sec": "gpath-hemostasis",
+   "refs": [
+    "GHE-8",
+    "GHE-9",
+    "GHE-10",
+    "GHE-11"
+   ],
+   "hy": "A warfarin result needs the correct assay and direction.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "clear",
+   "focus": "Interpret the laboratory protocol for continuous heparin treatment of thromboembolism. Keep both monitoring options valid."
+  },
+  {
+   "concept": "thrombus-route",
+   "sec": "gpath-hemostasis",
+   "refs": [
+    "GHE-12",
+    "GHE-13",
+    "GHE-14",
+    "GHE-15"
+   ],
+   "hy": "Clot origin helps predict the threatened circulation.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Combine stasis after prolonged sitting with a confirmed leg DVT to predict where an embolus could lodge."
+  },
+  {
+   "concept": "tumor-origin",
+   "sec": "gpath-neoplasia",
+   "refs": [
+    "NEO-1",
+    "NEO-2",
+    "NEO-3",
+    "NEO-5",
+    "NEO-6",
+    "NEO-16"
+   ],
+   "hy": "Origin and invaded tissue may differ.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Classify a malignancy arising from glandular epithelium."
+  },
+  {
+   "concept": "local-invasion",
+   "sec": "gpath-neoplasia",
+   "refs": [
+    "NEO-2",
+    "NEO-3",
+    "NEO-4",
+    "NEO-7",
+    "NEO-16"
+   ],
+   "hy": "Invasion and metastasis are distinct findings.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish an in situ epithelial lesion from invasive disease without relying on distant spread."
+  },
+  {
+   "concept": "differentiation",
+   "sec": "gpath-neoplasia",
+   "refs": [
+    "NEO-8",
+    "NEO-9",
+    "NEO-10",
+    "NEO-11",
+    "NEO-12"
+   ],
+   "hy": "Microscopic resemblance can coexist with invasion.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Interpret loss of normal resemblance as evidence about differentiation."
+  },
+  {
+   "concept": "tnm-extent",
+   "sec": "gpath-neoplasia",
+   "refs": [
+    "NEO-7",
+    "NEO-11",
+    "NEO-12",
+    "NEO-13",
+    "NEO-14",
+    "NEO-15",
+    "NEO-16"
+   ],
+   "hy": "Regional spread has a distinct place in TNM.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Separate evidence of distant spread from growth mechanisms and a history of carcinogen exposure."
+  },
+  {
+   "concept": "edema-forces",
+   "sec": "gpath-flow",
+   "refs": [
+    "GFL-6",
+    "GFL-7",
+    "GFL-8",
+    "GFL-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Contrast a drop in plasma proteins with raised pulmonary capillary pressure as contributors to edema."
+  },
+  {
+   "concept": "shock-mechanism",
+   "sec": "gpath-flow",
+   "refs": [
+    "GFL-1",
+    "GFL-2",
+    "GFL-3",
+    "GFL-4",
+    "GFL-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Use pericardial fluid and impaired filling to distinguish obstructive shock from muscle failure after infarction."
+  },
+  {
+   "concept": "distributive-shock",
+   "sec": "gpath-flow",
+   "refs": [
+    "GFL-1",
+    "GFL-2",
+    "GFL-3",
+    "GFL-4",
+    "GFL-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Relate a documented episode of anaphylactic shock to changes in vessel caliber and permeability."
+  },
+  {
+   "concept": "anemia-pattern",
+   "sec": "gpath-systemic",
+   "refs": [
+    "GPS-1",
+    "GPS-2",
+    "GPS-3",
+    "GPS-4",
+    "GPS-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Integrate angular cheilitis, tongue burning and small pale erythrocytes to identify a compatible deficiency."
+  },
+  {
+   "concept": "collagen-deficiency",
+   "sec": "gpath-systemic",
+   "refs": [
+    "GPS-6",
+    "GPS-9",
+    "GPR-2"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Relate gingival bleeding with confirmed scurvy to the material needed for wound repair."
+  },
+  {
+   "concept": "diabetes-repair",
+   "sec": "gpath-systemic",
+   "refs": [
+    "GPS-6",
+    "GPS-7",
+    "GPS-8",
+    "GPS-9"
+   ],
+   "hy": "The history can place oral findings in a systemic context.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "clear",
+   "focus": "Relate high blood glucose in type 2 diabetes to insulin response and secretion."
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-gpath-0001",
+   "units": [
+    "gpath"
+   ],
+   "box": {
+    "patient": "Female, 54 years old",
+    "cc": "“I bit my cheek three days ago and it still hurts.”",
+    "hx": [
+     "Type 2 diabetes. Reports increased thirst and frequent urination over the past month.",
+     "Metformin.",
+     "Crown on tooth 30 placed two years ago."
+    ],
+    "findings": [
+     "Buccal wound with separated edges, a red rim and local swelling.",
+     "Generalized periodontal disease."
+    ]
+   },
+   "items": [
+    {
+     "phase": "clear",
+     "concept": "diabetes-repair",
+     "refs": [
+      "GPS-6",
+      "GPS-7",
+      "GPS-8",
+      "GPS-9"
+     ],
+     "cog": 3,
+     "focus": "Connect the metabolic symptoms and periodontal findings to a potential healing problem without predicting a definite outcome."
+    },
+    {
+     "phase": "dx",
+     "concept": "vascular-signs",
+     "refs": [
+      "GPI-1",
+      "GPI-2",
+      "GPI-3",
+      "GPI-4",
+      "GPI-5"
+     ],
+     "cog": 2,
+     "focus": "Account for swelling adjacent to the bite without assuming infection."
+    },
+    {
+     "phase": "plan",
+     "concept": "wound-closure",
+     "refs": [
+      "GPR-1",
+      "GPR-5",
+      "GPR-6"
+     ],
+     "cog": 3,
+     "focus": "Compare the expected contribution of contraction and gap filling if the margins remain apart with an otherwise similar approximated wound."
+    },
+    {
+     "phase": "fu",
+     "concept": "vascular-repair",
+     "refs": [
+      "GPR-2",
+      "GPR-3",
+      "GPR-4",
+      "GPR-7"
+     ],
+     "cog": 2,
+     "focus": "At follow-up, add new capillaries in developing connective tissue and identify the repair process."
+    }
+   ]
+  },
+  {
+   "id": "c-gpath-0002",
+   "units": [
+    "gpath"
+   ],
+   "box": {
+    "patient": "Male, 71 years old",
+    "cc": "“My gums have bled when I brush for a week.”",
+    "hx": [
+     "Atrial fibrillation.",
+     "Warfarin.",
+     "Uses a mandibular partial denture."
+    ],
+    "findings": [
+     "Localized gingival inflammation near tooth 22.",
+     "Medical report lists a platelet count within the reference interval and a higher INR than at the last visit."
+    ]
+   },
+   "items": [
+    {
+     "phase": "clear",
+     "concept": "thrombus-route",
+     "refs": [
+      "GHE-12",
+      "GHE-14",
+      "GHE-15"
+     ],
+     "cog": 3,
+     "focus": "Trace the potential cerebral route of a clot arising from pooled blood in the left atrium. Do not presume a current clot."
+    },
+    {
+     "phase": "dx",
+     "concept": "monitoring-assay",
+     "refs": [
+      "GHE-8",
+      "GHE-9",
+      "GHE-11"
+     ],
+     "cog": 2,
+     "focus": "Interpret the change in INR without assigning a target or judging procedural safety."
+    },
+    {
+     "phase": "dx",
+     "concept": "platelet-plug",
+     "refs": [
+      "GHE-1",
+      "GHE-2",
+      "GHE-6",
+      "GHE-7",
+      "GHE-11",
+      "GHE-16"
+     ],
+     "cog": 3,
+     "focus": "Explain how warfarin can affect clot formation despite the platelet count. Avoid attributing the bleeding solely to the drug."
+    }
+   ]
+  },
+  {
+   "id": "c-gpath-0003",
+   "units": [
+    "gpath"
+   ],
+   "box": {
+    "patient": "Female, 62 years old",
+    "cc": "“The sore under my tongue has been there for six weeks.”",
+    "hx": [
+     "No chronic conditions reported.",
+     "Mandibular bridge placed last year.",
+     "Smokes cigarettes."
+    ],
+    "findings": [
+     "Ulcer on the floor of the mouth. Biopsy shows malignant cells arising from squamous epithelium, extending into underlying connective tissue.",
+     "Tumor cells resemble the surface cells and show keratin formation and intercellular bridges."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "tumor-origin",
+     "refs": [
+      "NEO-3",
+      "NEO-5",
+      "NEO-6",
+      "NEO-16"
+     ],
+     "cog": 2,
+     "focus": "Classify the tumor by its lining of origin despite involvement of connective tissue."
+    },
+    {
+     "phase": "dx",
+     "concept": "local-invasion",
+     "refs": [
+      "NEO-3",
+      "NEO-4",
+      "NEO-7",
+      "NEO-16"
+     ],
+     "cog": 2,
+     "focus": "Identify the observation that excludes an in situ lesion."
+    },
+    {
+     "phase": "dx",
+     "concept": "differentiation",
+     "refs": [
+      "NEO-8",
+      "NEO-9",
+      "NEO-10",
+      "NEO-11",
+      "NEO-12"
+     ],
+     "cog": 3,
+     "focus": "Reconcile the growth pattern with the features favoring well-differentiated cells. Avoid individual prognoses."
+    },
+    {
+     "phase": "plan",
+     "concept": "tnm-extent",
+     "refs": [
+      "NEO-7",
+      "NEO-11",
+      "NEO-12",
+      "NEO-16"
+     ],
+     "cog": 3,
+     "focus": "Add confirmed involvement of a regional cervical node during pretreatment workup and separate its clinical TNM component from direct extension and distant disease."
+    }
+   ]
+  }
+ ]
+}

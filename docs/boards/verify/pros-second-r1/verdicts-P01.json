@@ -1,0 +1,35 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "current", "severity": "high", "detail": "The explanation and memory cue teach that prior periodontitis raises peri-implantitis but not implant loss, on one review of a few prospective studies. From reviewer knowledge, larger meta-analyses (e.g. Chrcanovic 2014, Sgolastra 2015; not in the cited record) found significantly more implant failure with a history of periodontitis, which makes C defensible.", "suggestion": "Replace C with a factor that is clearly not established (e.g. 'History of mild asthma') or drop periodontitis as the trap, and remove 'not proven loss' from the cue."},
+      {"check": "style", "severity": "medium", "detail": "'Based on the 2013 meta-analysis and 2016 systematic review' names no authors and asks the student to know papers by year; 'history factor' is unidiomatic.", "suggestion": "'Which part of her history has the clearest pooled evidence of raising the risk of implant failure?'"},
+      {"check": "ambiguity", "severity": "low", "detail": "Nothing says whether the radiation field and dose included this mandible or maxilla, and the explanation does not mention osteoradionecrosis assessment before implant surgery.", "suggestion": "Add that the radiotherapy field included the jaws and note that dose review comes before surgery."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "tags", "severity": "medium", "detail": "The item tests one state's copy-versus-original rule and retention period. A national board would not ask this, and students may carry 4 years to other states.", "suggestion": "Retarget to the general principle (the work authorization is a signed, dated legal prescription, with content and retention set by state law), using Florida only as an example in the explanation."},
+      {"check": "style", "severity": "low", "detail": "'Practice in Florida' sits in the patient's history.", "suggestion": "Put the location in the stem only."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "B (titanium alloy) is filler, since no titanium is listed.", "suggestion": "Optionally say '35% copper, silver and tin' and offer another realistic category or a second composition-based trap."},
+      {"check": "style", "severity": "low", "detail": "'35% other non-noble metals' can suggest that gold and palladium are non-noble.", "suggestion": "'35% base metals'."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "tags", "severity": "medium", "detail": "The item asks for exact percentages to one decimal from named reviews, with near-identical rivals (94.7, 94.4, 98.3, 98.7). That is citation recall, not board-level judgment.", "suggestion": "Ask what to tell her, e.g. which statement about 5-year survival and its meaning is accurate (implant crown at least comparable to a tooth-supported FDP; survival means still in place, not complication-free)."},
+      {"check": "giveaway", "severity": "medium", "detail": "C is the only option in which the implant crown outlasts the tooth-supported FDP by a believable margin, so a student with that general idea picks it without knowing any figure.", "suggestion": "If numbers are kept, offer more than one pair with the implant higher, or retarget as above."}
+    ]
+  }
+]

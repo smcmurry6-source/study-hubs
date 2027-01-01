@@ -1,0 +1,89 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The supplied facts support C, but none defines symptomatic apical periodontitis for A and D or asymptomatic irreversible pulpitis for B. EN-8 defines normal apical tissues, which does not establish the positive criteria for A.",
+        "suggestion": "Add the AAE diagnostic records for both distractor diagnoses, including pain on biting, percussion or palpation for symptomatic apical periodontitis."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "The memory cue puts root canal treatment alongside B as a way to keep the pulp vital. EN-100 lists both treatments for spontaneous pain, but only full pulpotomy preserves vital radicular pulp.",
+        "suggestion": "Use 'To preserve vital radicular pulp, consider full pulpotomy if tissue assessment and bleeding control permit.' Keep root canal treatment as a separate alternative in the explanation."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "D is dismissed as though radiographic extension to the pulp establishes an actual exposure. The box reports no operative finding. EN-53 defines indirect capping and expressly limits its use for treatment selection.",
+        "suggestion": "Explain that EN-100 suggests full pulpotomy or root canal treatment for this spontaneous pain presentation. If exposure is intended to rule out D, say that caries removal has exposed vital pulp."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem jumps from new biting tenderness to completed root canal treatment. The choice of D is sound after treatment, but the sequence could imply that biting tenderness alone established the indication.",
+        "suggestion": "Omit the symptom and say that root canal treatment has since been completed through the MOD composite, or give a confirmed indication."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says the pulp in D 'would give lingering pain to cold.' EN-4 lists lingering thermal pain as a descriptor, not a required finding. A brief response by itself cannot exclude symptomatic irreversible pulpitis.",
+        "suggestion": "Explain that symmetric brief cold responses, a reproducible lip trigger and seconds-long paroxysms collectively favor B over D."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A alone uses the tentative 'also fits' while B, C and D each infer a specific source. Its wording signals the cautious answer before the student evaluates the anesthetic response.",
+        "suggestion": "Use parallel statements about how the response affects the differential. For example, pair A, 'A nondental cause remains plausible,' with B, 'A restored tooth becomes the likely source,' C, 'A lesion of the lip becomes more likely,' and D, 'Referred dental pain becomes more likely.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-49's claim supports A and B, but the printed quotation addresses triggers only. It does not document temporary suppression by local anesthesia, the central point of the item.",
+        "suggestion": "Include the passage about transient anesthetic relief alongside the trigger quotation."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

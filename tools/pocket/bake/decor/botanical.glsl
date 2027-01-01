@@ -1,0 +1,31 @@
+#ifdef D_fig
+void model(vec3 p){A(cone(p,vec3(0,.6,0),vec3(0,8,0),3.8,5.),TILE,p.y>6.6?.16:.0);A(cylY(p-vec3(0,8.6,0),4.2,.3),WOODD,-.1);A(cap(p,vec3(0,8,0),vec3(.8,20,-.4),.8),BARK,.1);A(cap(p,vec3(.4,14,0),vec3(-3,22,1.),.6),BARK,.05);for(float i=0.;i<15.;i++){float a=i*2.4,y=13.+i*1.25,r=5.4-.12*i;vec3 t=vec3(cos(a)*r*.62+.4,y,sin(a)*r*.62),v=p-t;v.xz=rot(a)*v.xz;v.xy=rot(-.55)*v.xy;A(ell(v,vec3(3.6,.75,2.3))*.75,LEAF,(abs(v.z)<.3?.3:.02)+.2*(h11(i)-.5));}}
+#endif
+#ifdef D_bench
+void model(vec3 p){FB vec3 q=p;for(float s=-1.;s<2.;s+=2.){vec3 r=q-vec3(s*11.,0,0);A(cap(r,vec3(0,.6,4),vec3(0,7.4,3.4),.75),TEAL,-.05);A(cap(r,vec3(0,.6,-4.6),vec3(0,16.4,-4.6),.75),TEAL,-.05);A(cap(r,vec3(0,11,-4.4),vec3(0,11,3.4),.7),TEAL,.1);A(max(torX(r-vec3(0,9.,3.),2.,.6),2.-r.z),TEAL,.05);A(sph(r-vec3(0,17.2,-4.6),1.1),TEAL,.2);}for(float i=0.;i<4.;i++)rb(q,vec3(-12,7,-3.6+i*2.2),vec3(12,8.3,-1.9+i*2.2),.3,WOOD,.12+.06*sin(q.x*.9+i*3.));for(float i=0.;i<3.;i++)rb(q,vec3(-11.6,9.8+i*2.4,-5.2),vec3(11.6,11.5+i*2.4,-4.2),.3,WOOD,.05+.06*sin(q.x*.8+i*2.));A(rbox(q-vec3(-7.6,10.4,-1.4),vec3(2.8,2.6,1.4),1.1),LEAF,.12);A(rbox(q-vec3(-7.6,10.4,-.4),vec3(1.2,1.2,.9),.5),CORAL,.15);}
+#endif
+#ifdef D_fountain
+void model(vec3 p){float l=length(p.xz),a=atan(p.z,p.x),t=P[0]*1.571;A(max(max(l-10.,-(l-8.6)),abs(p.y-2.)-2.)-.4,STONE,mod(a*4.77,1.)<.12?-.25:.06);A(cylY(p-vec3(0,2.6,0),8.8,.3),BLUEG,.1+.16*sin(l*2.2-t),.12);A(cone(p,vec3(0,2,0),vec3(0,10,0),2.2,1.2),STONE,.02);A(max(sph(p-vec3(0,14.6,0),5.4),p.y-11.4)*.85,STONE,.06);A(cylY(p-vec3(0,11.3,0),4.6,.25),BLUEG,.15+.15*sin(l*2.6-t),.12);A(cone(p,vec3(0,11,0),vec3(0,16.6,0),1.1,.8),STONE,.05);
+  A(ell(p-vec3(0,18.2,0),vec3(1.5,1.9,1.3)),TOOTHY,.05);A(ell(p-vec3(.7,16.8,.9),vec3(.7,1.3,.7)),TOOTHY,.05);for(float i=0.;i<8.;i++){float b=i*.785+.2,k=fract(h11(i)+P[0]*.25);A(sph(p-vec3(cos(b)*(5.+k),11.2-k*k*8.,sin(b)*(5.+k)),.75-.2*k),BLUEG,.55,.4);A(cap(p,vec3(cos(b)*4.9,11.3,sin(b)*4.9),vec3(cos(b)*6.,4.,sin(b)*6.),.24),GLASS,.25,.2);}for(float i=0.;i<4.;i++){vec3 c=p-vec3(cos(i*1.7+.6)*7.2,3.1,sin(i*1.7+.6)*7.2);A(cylY(c,1.5,.15),LEAF,.12);A(sph(c-vec3(.3,.6,0),.65),PINK,.25);}}
+#endif
+#ifdef D_cacti
+void model(vec3 p){for(float i=0.;i<3.;i++){vec3 c=p-vec3(-4.4+i*4.4,0,.5*sin(i*3.));A(cone(c,vec3(0,.6,0),vec3(0,3.6,0),1.5,2.1),i<1.?CORAL:i<2.?TILEB:AMBERG,c.y>2.9?.2:.0);if(i<1.){A(cap(c,vec3(0,4,0),vec3(0,10,0),1.7),TEAL,.16*sin(atan(c.z,c.x)*8.));A(cap(c,vec3(1,7,0),vec3(3,7.4,0),.8),TEAL);A(cap(c,vec3(3,7.4,0),vec3(3,9.6,0),.8),TEAL,.1);A(sph(c-vec3(0,12,0),.9),PINK,.25);}else if(i<2.){A(ell(c-vec3(0,5.8,0),vec3(2.5,2.6,2.5)),LEAF,.2*sin(atan(c.z,c.x)*9.));A(sph(c-vec3(0,8.6,0),1.),CORAL,.25);}else{A(ell(c-vec3(0,7.2,0),vec3(1.9,3.4,.9)),MOSS,.05+(h21(floor(c.xy*1.2))>.8?.4:0.));vec3 e=c-vec3(1.4,11.4,0);e.xy=rot(.5)*e.xy;A(ell(e,vec3(1.3,2.1,.7)),MOSS,.1);A(sph(c-vec3(2.2,13.4,0),.7),AMBERG,.25);}}}
+#endif
+#ifdef D_dome
+void model(vec3 p){A(cylY(p-vec3(0,.9,0),3.6,.7)-.2,WOODD,.1);for(float i=0.;i<3.;i++){float a=i*2.1;A(cap(p,vec3(cos(a)*2.6,1,sin(a)*2.6),vec3(cos(a)*3.,7,sin(a)*3.),.5),WOODD,.05);}A(cylY(p-vec3(0,7.6,0),3.8,.6)-.2,WOOD,.15);A(ell(p-vec3(0,8.6,0),vec3(3.,1.3,3.)),MOSS,.1);A(cap(p,vec3(0,9,0),vec3(.2,13.4,.2),.4),LEAF,.2,.2);for(float i=0.;i<5.;i++){float a=i*1.257;A(ell(p-vec3(cos(a)*1.3,14.2,sin(a)*1.3+.2),vec3(1.2,.8,1.2)),CORAL,.2,.5);}A(sph(p-vec3(0,14.8,.3),.8),AMBERG,.5,1.);A(max(max(abs(length(vec3(p.xz,max(p.y-14.,0.)*.9))-3.6)-.25,8.-p.y),(mod(atan(p.z,p.x)+.5,1.571)>.22?1.:-1.)),GLASS,.4,.2);A(sph(p-vec3(0,18.4,0),.7),BRASS,.3);}
+#endif
+#ifdef D_orchid
+void model(vec3 p){for(float i=0.;i<3.;i++){float a=i*2.1+.5;A(cap(p,vec3(cos(a)*3.,.4,sin(a)*3.),vec3(cos(a)*1.8,10,sin(a)*1.8),.45),BRASS,.05);}A(cylY(p-vec3(0,10.2,0),3.,.4)-.2,WHITE,.05);A(cone(p,vec3(0,11,0),vec3(0,13.4,0),1.6,2.1),LILAC,.08);for(float i=0.;i<4.;i++){vec3 v=p-vec3(cos(i*1.6)*2.2,14.2,sin(i*1.6)*2.2);v.xz=rot(i*1.6)*v.xz;A(ell(v,vec3(2.6,.6,1.1)),LEAF,.05);}for(float s=0.;s<2.;s++){vec3 a=vec3(0,13,0),b=vec3(1.6-s*3.6,21.-s*1.4,.4),c=vec3(4.-s*7.6,22.4-s*2.4,1.2);A(cap(p,a,b,.35),LEAF,.1);A(cap(p,b,c,.3),LEAF,.1);for(float i=0.;i<3.;i++){vec3 f=p-mix(b,c,i*.5)-vec3(0,-1.1,.6);A(max(length(f.xy)-(1.1+.5*cos(atan(f.y,f.x)*5.)),abs(f.z)-.6)*.6,s<1.?PINK:FLOW,.2);A(sph(f-vec3(0,0,.6),.5),AMBERG,.3);}}}
+#endif
+#ifdef D_trellis
+void model(vec3 p){WQ vec2 g=vec2(q.x+q.y,q.x-q.y)*.7071;float m=min(abs(mod(g.x,3.6)-1.8),abs(mod(g.y,3.6)-1.8))-.4;A(max(max(m,abs(q.z-.6)-.4),max(abs(q.x)-6.,abs(q.y-11.)-10.))*.7,WHITE,-.06);A(max(max(abs(q.x)-6.8,abs(q.y-11.)-10.8),-max(abs(q.x)-5.8,abs(q.y-11.)-9.8))+max(abs(q.z-.7)-.7,0.),WHITE,.05);for(float i=0.;i<26.;i++){float y=1.6+i*.72,x=5.*sin(y*.55)*(.5+.5*h11(i+3.))+2.6*(h11(i)-.5);vec3 v=q-vec3(x,y,1.7+h11(i+9.));A(ell(v,vec3(1.55,1.25,.7)),LEAF,.02+.3*(h11(i+5.)-.4));if(mod(i,5.)<1.)A(sph(v-vec3(1.3,.8,.8),.95),LILAC,.25);}}
+#endif
+#ifdef D_ferns
+void model(vec3 p){WQ for(float s=-1.;s<2.;s+=2.){vec3 r=q-vec3(s*3.6,0,0);A(cap(r,vec3(0,11.4,0),vec3(0,11.4,3.),.45),INK,.2);for(float i=-1.;i<2.;i+=2.)A(cap(r,vec3(0,11.2,3),vec3(i*1.6,7,3),.22),ROPE,.1);A(cone(r,vec3(0,5,3),vec3(0,6.8,3),1.2,1.8),s<0.?CORAL:TEAL,.08);for(float i=0.;i<9.;i++){float a=i*.7+.1;vec3 e=vec3(cos(a)*3.1,4.2-h11(i+s)*2.4,3.+sin(a)*2.6);A(cap(r,vec3(cos(a)*1.2,7.4,3.+sin(a)*1.1),e,.62),LEAF,.12*sin(r.y*5.)+.05);}}}
+#endif
+#ifdef D_pressed
+void model(vec3 p){WQ for(float s=-1.;s<2.;s+=2.){float y=s<0.?.2:1.2;vec3 r=q-vec3(s*3.5,y,0);rb(r,vec3(-2.9,0,0),vec3(2.9,9.6,1.1),.3,s<0.?WOOD:WOODD,.12);bx(r,vec3(-2.2,.8,0),vec3(2.2,8.8,1.5),PAPER,.05);vec2 u=r.xy-vec2(0,4.6);float d=abs(u.x)-.22;if(s<0.)d=min(d,max(abs(mod(u.y-abs(u.x)*.8,1.5)-.75)-.26,abs(u.x)-1.6+.25*u.y));else d=min(d,length(vec2(u.x*1.1,u.y-.8)/vec2(1.5,2.4))-1.);if(max(d,abs(u.y)-3.2)<0.)bx(r,vec3(-2,.9,0),vec3(2,8.6,1.6),s<0.?LEAF:CORAL,abs(u.x)<.25?-.2:.05);}}
+#endif
+#ifdef D_mossrug
+void model(vec3 p){float a=atan(p.z,p.x),l=length(p.xz),r=9.2+.8*sin(a*5.)+.5*sin(a*3.+1.);A(max(l-r,abs(p.y-.2)-.7-.5*n3(p*.9))*.6,l>r-1.5?LEAF:MOSS,.24*(fbm(p*1.1)-.5)*2.+(h21(floor(p.xz*.8))>.94?.35:0.));for(float i=0.;i<6.;i++){float b=i*1.05+.3,k=3.+4.6*h11(i);A(sph(p-vec3(cos(b)*k,1.1,sin(b)*k),.75),mod(i,2.)<1.?FLOW:AMBERG,.25);}}
+#endif

@@ -1,0 +1,6 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "The explanation stops at Maria saying the order back. The cited record has a last step: the leader confirms that it was heard right.", "suggestion": "Add 'and the dentist answers \"that's right\"' after the repeat-back."},
+  {"check": "giveaway", "severity": "low", "detail": "'Maria nods' points fairly directly at the missing spoken reply, so the item plays easier than difficulty 2.", "suggestion": "Keep the nod, since the reasoning needs it, and consider difficulty 1."}
+ ]}
+]

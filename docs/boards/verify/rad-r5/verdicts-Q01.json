@@ -1,0 +1,63 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for B gives the relative positions of the lingual and inferior alveolar nerves. Position alone does not explain why the proposed parent branch is wrong.",
+        "suggestion": "State directly that the mental nerve branches from the inferior alveolar nerve in the mandibular canal. The lingual nerve does not give rise to it."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The cited records support superimposition and normal apical tissues. They do not directly address the separate point in A about identifying a granuloma by its radiographic shape.",
+        "suggestion": "Add a reference on the limits of radiographic differentiation of periapical lesions or keep the explanation for A focused on the normal apical findings."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RXS-3 supports justifying exposures in general. The more specific ADA recommendation to use existing images, which directly supports C over B, appears in RXS-5 under R08.",
+        "suggestion": "Also cite RXS-5 for R06 so students can trace the recommendation to review the prior periapical image."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  }
+]

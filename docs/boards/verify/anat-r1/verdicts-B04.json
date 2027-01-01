@@ -1,0 +1,176 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem asks for both 'vascular anatomy and clinical risk of this injury,' but only Option D answers both parts; Options B and C state only anatomy and Option A describes a surgical maneuver (bilateral ligation) rather than the risk of this unilateral injury. Option D also directly echoes 'expanding hematoma' from Current Findings and 'airway' from the stem ('emergent airway stabilization'), enabling a test-wise student to pick D without knowing lingual vascular anatomy.",
+        "suggestion": "Either focus the stem solely on the vascular anatomy relevant to surgical hemostasis, or make all four options follow the same two-part anatomy-plus-clinical-risk structure using plausible risks without verbatim echoing 'expanding hematoma' and 'airway' exclusively in the key."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The acute emergency laboratory result ('Emergency laboratory testing reveals an INR of 3.4') is placed under Background and/or Patient History rather than Current Findings.",
+        "suggestion": "Move the current emergency INR of 3.4 to Current Findings."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "Current Findings ('Buccopharyngeal fascia remains intact posteriorly without retropharyngeal fluid extension') and the Explanation ('bordered posteriorly by the retropharyngeal buccopharyngeal boundary') misstate the position of the buccopharyngeal fascia relative to the parapharyngeal space. Per FSP-3 and FSP-4, the buccopharyngeal fascia forms the anterior boundary of the retropharyngeal space and the medial pharyngeal wall of the parapharyngeal space, whereas the parapharyngeal space is bordered posteriorly by the prevertebral fascia/paravertebral muscles and communicates posteromedially with the retropharyngeal space.",
+        "suggestion": "Revise Current Findings to state 'No fluid extension posteromedially into the retropharyngeal space' and revise the Explanation to state that the parapharyngeal space is bordered medially by the buccopharyngeal fascia/pharyngeal constrictors, posteriorly by the cervical vertebrae and paravertebral muscles, and communicates posteromedially with the retropharyngeal space."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Because both Current Findings and the stem explicitly name the 'poststyloid compartment of the parapharyngeal space,' the item tests pure anatomical recall without requiring vignette interpretation, making cognitive level 1 more accurate than 2.",
+        "suggestion": "Change cognitive level from 2 to 1, or rewrite the stem to test compartment identification from clinical/imaging features rather than repeating 'poststyloid compartment' in the stem."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The option set has a strong convergence cue and an unbalanced second clause: Option A is the only choice combining 'CN V3' with 'exits via foramen ovale' (allowing students who know only V3's foramen to eliminate B, C, and D without knowing the venous pathway), and the repeated phrases across options ('valveless', 'ophthalmic and pterygoid plexus veins', 'CN V3', 'exits via foramen ovale') uniquely intersect on A. In addition, both B and D have factually correct first clauses, leaving no distractor with a wrong venous pathway paired with the correct V3/foramen ovale explanation.",
+        "suggestion": "Restructure the four options as a clean 2x2 matrix pairing two venous pathways (one correct valveless ophthalmic/pterygoid plexus route, one incorrect valved/petrosal route) with two trigeminal explanations (V3 exiting foramen ovale vs. V2 exiting foramen ovale or V3 traversing the lateral cavernous sinus wall)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option D refers to 'the lateral sinus wall,' which could be misread as the transverse/sigmoid dural venous sinus (historically called the lateral sinus) rather than the lateral wall of the cavernous sinus.",
+        "suggestion": "Specify 'lateral cavernous sinus wall' in Option D."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem phrase 'upward elevation' is slightly redundant because elevation already denotes upward movement.",
+        "suggestion": "Change 'upward elevation' to 'elevation' or 'superior displacement'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "All three distractors (A, C, and D) are false in both clauses, so knowing either the lateral buccinator rule or the medial drainage rule alone eliminates every distractor. In addition, Current Findings verbatim state 'beyond the muscle attachment' (directly eliminating C) and describe extraoral mid-cheek swelling without intraoral fluctuance (eliminating A), while Option B is the only choice containing the hedged qualifier 'typically.'",
+        "suggestion": "Restructure the options as a balanced 2x2 matrix where one distractor pairs the correct lateral buccinator route with an incorrect medial drainage rule and another pairs an incorrect lateral route with the correct medial rule; remove the phrase 'beyond the muscle attachment' from Findings and align qualifiers across options."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Options B and D use active voice ('sublingual abscesses typically drain intraorally'; 'submandibular abscesses drain intraorally'), which ambiguously suggests spontaneous sinus-tract drainage rather than surgical incision and drainage ('are drained intraorally/extraorally,' as supported by FSP-6 and the Explanation).",
+        "suggestion": "Use passive voice for surgical drainage in the options (e.g., 'are typically drained intraorally' / 'require extraoral transcervical drainage')."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Options A ('mylohyoid blocks') and C ('of buccinator') omit the definite article 'the,' and obtaining a CT scan for an afebrile, uncomplicated buccal space infection with no systemic or airway red flags is clinically atypical.",
+        "suggestion": "Add 'the' before 'mylohyoid' and 'buccinator,' and omit the CT finding from Current Findings (relying on clinical localization of extraoral cheek swelling and shallow buccal vestibule)."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "medium",
+        "detail": "Option B ('Elongation of collateral ligaments and posterior-band thinning permitting anterior disc recapture') misstates the causal biomechanics and reads as if the disc is recaptured anteriorly. Per JNT-6 and the item's own Explanation, elongation of the discal collateral ligaments (and inferior retrodiscal lamina) plus posterior-band thinning permit anterior disc displacement at closure, after which the disc reduces/recaptures onto the condyle during opening.",
+        "suggestion": "Revise Option B to 'Elongation of collateral ligaments and posterior-band thinning permitting anterior disc displacement with reduction on opening' (or 'permitting anterior disc displacement that recaptures on opening')."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option C uses 'permanently anterior displaced disc' instead of the adverb 'anteriorly.'",
+        "suggestion": "Change 'permanently anterior displaced disc' to 'permanently anteriorly displaced disc'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Current Findings give an unusually specific measurement ('extending 9 mm medially from the lateral margin') that is referenced exclusively by Option B ('Extension past 5 mm medially'), creating a strong lexical and numerical cue. Distractors C ('strictly ipsilateral') and D ('drain only the tip,' further cued by Findings noting the tip is uninvolved) also rely on absolute words absent from the key.",
+        "suggestion": "Have at least one distractor (such as C) also address the medial extension (e.g., 'Extension past 5 mm medially remains ipsilateral because the fibrous lingual septum blocks cross-midline lymphatics') or describe the lesion's medial reach in Findings without verbatim echoing 'medially,' and remove the absolute word 'only' from Option D."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks 'Based on preoperative CTA and pooled meta-analysis data, which statement accurately describes the most common course...', conflating this patient's individual preoperative CTA (whose findings report no arterial course and cannot establish population prevalence) with published CTA cohort studies from VAS-2. Furthermore, routine orthognathic surgery in a healthy adult does not normally involve preoperative CTA, making the test modality feel artificial.",
+        "suggestion": "Remove 'Based on preoperative CTA and pooled meta-analysis data' from the stem (ask simply 'Which statement accurately describes the most common course of the maxillary artery from the infratemporal fossa into the pterygopalatine fossa?') and replace preoperative CTA in the patient box with standard preoperative surgical planning or CBCT."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The patient box does not need to be interpreted to answer this general population-anatomy question, so cognitive level 1 is more accurate than 2.",
+        "suggestion": "Change cognitive level from 2 to 1 (or incorporate a specific imaging finding in the patient box that must be interpreted)."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Current Findings verbatim state 'bilateral submandibular' (immediately eliminating C and D), 'Floor of the mouth is woody and raised' (eliminating A's buccal spaces), and 'displacing the tongue superiorly and posteriorly,' while the stem refers to 'emergent airway management'—all directly echoed exclusively in Option B ('posterior tongue displacement obstructing the airway'). Moreover, all three distractors are false on both halves, allowing a student to select B purely by word matching without knowing Ludwig's angina.",
+        "suggestion": "Remove the explicit mechanism ('displacing the tongue superiorly and posteriorly') from Current Findings (describe observable exam signs such as an elevated, woody oral floor and inability to visualize the posterior oropharynx), and build a balanced 2x2 option set so distractors share plausible partial elements and airway terminology."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem opening 'Before deferring outpatient extraction for emergent airway management' awkwardly implies performing an intermediate action before deferring care.",
+        "suggestion": "Rephrase to 'When deferring outpatient extraction for emergent airway management, which combination...'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Current Findings state 'Left lateral excursion demonstrates symmetric right nonworking-side mediotrusion,' which is slightly imprecise because symmetry requires comparing both right and left excursions.",
+        "suggestion": "Change 'symmetric right nonworking-side mediotrusion' to 'smooth right nonworking-side mediotrusion' (or describe bilateral lateral excursions as symmetric)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Because the stem directly names 'anterior condylar translation' and 'excessive protrusion,' it can be answered from recall without interpreting the patient box, making cognitive level 1 more accurate than 2.",
+        "suggestion": "Change cognitive level from 2 to 1."
+      }
+    ]
+  }
+]

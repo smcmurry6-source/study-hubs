@@ -1,0 +1,110 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The explanation and C count between-meal sugar and call the lesions new. The box gives coffee frequency without meal timing and dates only the restorations. The measured flow establishes hyposalivation, but CAR-6 does not define the severity of subjective xerostomia from that cutoff.",
+        "suggestion": "Specify that she sips the sweetened coffee between meals and that tooth 11 was sound at the visit 20 months ago. Count that lesion plus the two recent restorations and describe the low flow separately as supporting evidence."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "C gives 5,000 ppm without naming the analyte. That concentration refers to fluoride ion, whereas 1.1% refers to sodium fluoride.",
+        "suggestion": "Use '1.1% sodium fluoride toothpaste or gel (5,000 ppm fluoride) at least once daily' to match NRT-5."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A uses 'similar' for both outcomes. PRP-7 reports no statistically significant differences, and the studies did not establish equivalence. The explanation is more precise than the choices.",
+        "suggestion": "Ask which outcomes increased significantly when liners were omitted. Use the four combinations of sensitivity and failure, with 'Neither outcome' as A."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "LX-1 names glutaraldehyde as a delayed contact allergen, but the printed quotations support the other three options and omit the evidence for A.",
+        "suggestion": "Include the CDC passage identifying glutaraldehyde as a cause of allergic contact dermatitis."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "CAR-12 reports identical recall intervals in both age groups, but the quoted AAPD rows all come from Table 3 for younger children. The patient is 15.",
+        "suggestion": "Quote the corresponding older-child and adolescent pathway in Table 4 to support B and the comparisons with the other risk tiers."
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "high",
+        "detail": "C is dismissed on the false premise that direct composite veneers always remove sound enamel. Additive direct veneers can mask lesions without drilling. The stem asks only about appearance without drilling, and the excerpts do not establish that D masks better than additive veneers.",
+        "suggestion": "Specify that he wants to retain the existing contours without any covering restoration, or replace C with a nonrestorative treatment studied in the review. Explain that a veneer adds a covering layer even when no preparation is required."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue describes all white spots as air-filled and promises disappearance. EST-9 allows saliva in the pores and supports improved masking. The B rationale also treats microabrasion as a stain treatment even though EST-10 documents improvement in superficial white spots.",
+        "suggestion": "Explain that microabrasion can improve superficial defects but produced less durable masking in the review. Use a cue such as 'Resin fills enamel pores and reduces optical contrast.'"
+      }
+    ]
+  }
+]

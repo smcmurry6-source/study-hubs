@@ -1,0 +1,23 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option D (coverage after a full year enrolled) has no basis in any Medicare rule and is easy to discard, so the item works as three options.", "suggestion": "Optionally replace D with a plausible confusion such as 'Part D pays for them as part of her drug benefit' or 'Medigap fills the gap left by Parts A and B'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Option C ('with no records shared by her providers') is phrased oddly, unlike how anyone would describe coverage, which flags it as wrong without the student knowing the documented-coordination condition.", "suggestion": "Reword C in parallel with A, e.g. 'The exam and treatment for tooth 30, billed without any note from her cardiologist', or 'The exam and treatment for tooth 30, with no conditions attached'."},
+    {"check": "style", "severity": "low", "detail": "The hospital-stay-only route is the tempting distractor in R02 (A), R03 (D) and R04 (D); students who did R02 see it coming in later items.", "suggestion": "Vary the main distractor in R04 (e.g. Part D or Medigap) so the set does not lean on the same trap three times."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "D is the only 'it depends' option and echoes 'her state' from the stem, which test-wise students tend to pick.", "suggestion": "Optionally make one distractor state-specific too, e.g. 'Whatever adult benefits her state chooses, above a federal floor of emergency extractions'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The 'at least 2 applications a year' quote comes from the ADA Oral Health Topics page, not the 2013 recommendation text (which, for elevated-risk patients, gives varnish every 3 to 6 months). The key is consistent with both, but the explanation credits the frequency to the 2013 recommendations.", "suggestion": "Say 'the ADA notes varnish needs at least two applications a year' rather than crediting the frequency to the 2013 recommendations, or cite the guideline's every-3-to-6-months interval."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": []},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Tagged cc CC39 / fk FK9, while R06 (the same ADA 2013 topical fluoride content) is tagged CC53 / FK7.", "suggestion": "Make the content-category tags match R06's for the same topic, or confirm that the difference is deliberate."}
+  ]}
+]

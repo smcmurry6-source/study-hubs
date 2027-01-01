@@ -1,0 +1,17 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The options are built from paired halves: 'under 0.05%' appears in B and C and 'holidays lack consensus' in A and C, so C is found by picking the two repeated halves.", "suggestion": "Give four distinct statements, or balance the pairs fully (e.g., make D 'about 5%; holidays are due after 4 years' and add a second 'under 0.05%' item only with a matching repeat of the other half)."},
+    {"check": "ambiguity", "severity": "low", "detail": "'Overall MRONJ risk' does not say for whom; under 0.05% is the figure for osteoporosis dosing only.", "suggestion": "'Her MRONJ risk is ...'."},
+    {"check": "tags", "severity": "low", "detail": "Phase tag is '-' although the item is pre-extraction counseling.", "suggestion": "phase plan."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "Difficulty 3 is generous for choosing epinephrine over a steroid, aminophylline and an antihistamine.", "suggestion": "Difficulty 2."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "C is the only hedged option with a physician consult; A ('as a routine step'), B ('contraindicates it') and D ('as usual') are all flat rules, so 'consult and individualize' wins without knowing anything about cirrhosis or platelets.", "suggestion": "Put the physician in every option, e.g. A 'With his physician, transfuse to 50,000/µL, then extract'; B 'With his physician, defer until the count exceeds 50,000/µL'; C 'With his physician, extract without transfusion, using local hemostatics'; D 'With his physician, correct the INR with vitamin K, then extract'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A and D both begin 'Use a spacer', and D's 'rinsing unneeded' is easy to reject, which points to A.", "suggestion": "Replace D with a different mechanism, e.g. 'Switch to a breath-activated inhaler and skip the rinse'."},
+    {"check": "style", "severity": "low", "detail": "The chief complaint duration '(6 months)' for a routine cleaning is unclear.", "suggestion": "'(last cleaning 6 months ago)' in the history."}
+  ]}
+]

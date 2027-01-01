@@ -1,0 +1,68 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation for A assumes that choosing mannose means pairing it with glucose. The option names only one unit and leaves its partner unspecified.",
+          "suggestion": "Say that sucrose contains glucose and fructose, so it supplies no mannose unit for dextran synthesis."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0103",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "A is clinically sound, but the stem asks which source accounts for most of the occlusal coating. OBF-5 establishes that saliva forms a layer on clean teeth. OBF-4 describes crevicular fluid contents and location only. Neither establishes the contribution of crevicular proteins claimed in D's rationale or the relative amounts on occlusal enamel that distinguish A from D.",
+          "suggestion": "Cite a source on the relative contributions of saliva and crevicular fluid to the acquired enamel pellicle, or ask which materials saliva deposits on clean enamel and explain D by identifying the different fluid source."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "B is the best answer, but the comparison with A goes beyond the cited evidence. OBF-4 locates crevicular fluid and describes its contents. It does not establish that its proteins enter the occlusal pellicle. OBF-5 describes a salivary coating without comparing the relative contributions of saliva and crevicular fluid, which the stem asks students to do with 'most.'",
+          "suggestion": "Ask which materials coat clean occlusal enamel before bacterial attachment. Explain A by locating crevicular fluid at the gingival margin and identifying saliva as the source of the coating described in OBF-5. Remove the claims about relative contributions or cite a source addressing pellicle composition by site."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,603 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Additional' has nothing stated to be additional to.",
+          "suggestion": "Write 'Besides its presence, which radiographic features of tooth 20...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (regain, then remove the appliance with no retention) is a throwaway.",
+          "suggestion": "Replace it with 'Extract the primary first molar to gain room'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0110",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C (crown and loop) and D (band and loop) are the same kind of appliance, so both can be discarded together, and B is plainly removable. The key falls out by elimination.",
+          "suggestion": "Ask which appliance suits bilateral loss in the mandible, with options lingual holding arch, Nance appliance, band and loop and removable partial denture."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0111",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem calls it a 'cemented' maintainer and C is the only option about the band seal, so the key echoes the stem.",
+          "suggestion": "Say 'the maintainer' in the stem, or add a cement-related element to one distractor."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Which pair matters most' is a judgement call: AAPD also lists appliance integrity and soft tissue injury.",
+          "suggestion": "Ask 'Which pair best detects loss of retention and eruption interference?' or similar."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Casts are the only option that is not a radiograph, and 'direct measurement' points to them.",
+          "suggestion": "Offer intraoral photographs or periapical films instead of one cephalogram."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0149",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "First molars and lateral incisors are already erupted by late mixed dentition, so B follows from eruption sequence alone.",
+          "suggestion": "Acceptable; difficulty could be 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B are implausible waits, and the findings describe the shift plainly.",
+          "suggestion": "Replace A with 'Selectively grind the primary canines and reassess' only if it can be made clearly second best."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recalling the midpalatal suture is level 1 recall.",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0151",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (waiting until growth ends to make sutural widening easier) is implausible on its face.",
+          "suggestion": "Replace with 'The shift will likely correct itself when the permanent teeth erupt'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0161",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Hydrochlorothiazide is listed, which invites a parotid source, but the explanation never mentions that salivary gland infection is a leading possibility for warm red preauricular swelling.",
+          "suggestion": "Add one sentence naming parotid sialadenitis (and joint infection) among the reasons for prompt medical evaluation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation names no causes (parotid or joint infection) and no simple chairside check, so it teaches little beyond 'refer'.",
+          "suggestion": "Add that preauricular redness and warmth can mean parotid or joint infection, and that hydrochlorothiazide dryness can contribute to sialadenitis."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0116",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem asks about distribution 'during a typical episode'. Only D and A ask about location, and A says 'between episodes', so reading alone gives D.",
+          "suggestion": "Ask what finding on further history or exam would change the myalgia subtype, or offer location questions that all refer to an episode (spread beyond the muscle, felt at a distant site, moves to the other side, felt inside the teeth)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0118",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Cutting down the hours of gum chewing is common sense, and the other three options all keep the habit going, so no TMD knowledge is needed.",
+          "suggestion": "Ask which initial plan is appropriate and use competing real measures (reduce gum chewing and soft diet; hard stabilization splint full time; occlusal adjustment; arthrocentesis), or merge into one self-care item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only sensory finding among three jaw-mechanics findings, and the item repeats the point of R03.",
+          "suggestion": "Add a non-neural but plausible distractor such as 'ache that now spreads to the temple'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0159",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only hedged statement ('may still be needed'); A, C and D each promise a favorable prediction, so a test-wise student picks B without knowing Class III growth.",
+          "suggestion": "Make the distractors equally cautious, e.g. 'Surgery may be avoided if the molar relation becomes Class I this year', 'Surgery can be planned once the first phase ends at about age 12'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0160",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "D asks about 'bite changes', which is a legitimate facial pain history question (a new bite change points to joint disease), so it is partly defensible; the why line only argues that braces and bite do not cause TMD.",
+          "suggestion": "Change D to 'Did you wear braces as a teenager?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only option that asks about pain at all, while the stem asks to complete the pain history.",
+          "suggestion": "Make the distractors pain questions that are already answered or less useful, e.g. about which foods, what time of day, or how it felt as a child."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0150",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recognizing that examination comes before treatment is level 2, not level 3.",
+          "suggestion": "Set cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0169",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A ('Investigate the position of tooth 11 further') is the only cautious, non-committal option: B and D act on an unproven problem and C is plain delay. It can be picked without knowing anything about canines, and it does not say how to investigate.",
+          "suggestion": "Name the step ('Obtain 3D or second-angle radiographs to localize tooth 11 and arrange orthodontic assessment') and replace D with another specific, believable action such as 'Extract tooth H and recheck in a year without further imaging'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint speaks of 'Her' tooth but does not say who is talking.",
+          "suggestion": "Add '(mother)' or put it in the patient's own words."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0178",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The two 'Not yet' options fall to the premise that damage can be silent, and 'rule it out' is an absolute that marks D.",
+          "suggestion": "Reword D to 'a panoramic radiograph is enough to check for it'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D share 'Yes: damage can be silent' while B and C are clearly wrong, leaving a two-way choice.",
+          "suggestion": "Give one 'Not yet' option a more believable reason, e.g. a normal panoramic radiograph."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-ortho-0172",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C's 'after a few months of alignment' can be read as a few months of treatment rather than a few months after the braces come off.",
+          "suggestion": "Write 'Retainer wear can usually stop a few months after the braces come off'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "C is obviously false to any student, so difficulty 2 is high.",
+          "suggestion": "Tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Brief swallowing contact' in the box and 'Tongue contact on swallowing' in C do not say what the tongue touches.",
+          "suggestion": "Write 'tongue briefly presses between the incisors when swallowing'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0176",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The stem asks what best reflects 'AAPD guidance', but every supporting record (no treatment for a painless click, bite not a proven cause, limited splint evidence) comes from the general TMD page, not from AAPD. Nothing shown says AAPD holds this view on occlusion.",
+          "suggestion": "Ask which statement 'best reflects current evidence', or cite the NIDCR guidance by name."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only hedged, two-sided statement ('often lessens ... though in some children it increases'). A, C and D each make one flat claim, and D does not really answer what to expect, so B can be picked on form alone.",
+          "suggestion": "Give the distractors the same shape, for example 'It often worsens with time, though in some children it eases', and replace D with a believable forecast."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "No time span is given. Crowding that eases in the mixed dentition can still increase in late adolescence, so 'lessens with time' is open-ended.",
+          "suggestion": "Add 'over the mixed dentition years' to the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0175",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0170",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Usually enough' marks A as the false statement, and R02's wrong option about a panoramic radiograph ruling damage out teaches the same point.",
+          "suggestion": "Reword A as 'A panoramic radiograph shows early condylar change as well as cone-beam CT does'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box says 'Normal dental exam' beside a history of a chipped tooth 8.",
+          "suggestion": "Write 'Tooth 8 restored; otherwise normal dental exam'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0167",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B and C both make him wait until age seven, so they fall together, and D (full fixed appliances in a 5-year-old with only primary teeth) is not believable. A is left without needing the guidance.",
+          "suggestion": "Make the other distractors plausible and different, for example 'Recheck yearly until the first molars erupt, then refer' and 'Reassure, because shifts in the primary dentition usually correct themselves'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0179",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D share the overclaim 'are enough to diagnose', which a test-wise student discards together.",
+          "suggestion": "Reword one, e.g., 'The brief one-sided shocks establish classic trigeminal neuralgia' and 'The temporalis tenderness supports myalgia as the cause'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not say that new chin numbness in a 63-year-old is a warning sign that needs prompt medical work-up, including for malignancy, or what 'another pathology' could mean.",
+          "suggestion": "Add one sentence on the numb-chin warning sign and prompt referral."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D both say 'is enough to diagnose', which reads as overreach and can be struck out.",
+          "suggestion": "Vary the wording, e.g. C: 'The brief shocks establish classic trigeminal neuralgia'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "No mention that sensory loss raises concern for secondary neuralgia or a lesion along the nerve (tumor, multiple sclerosis) needing imaging.",
+          "suggestion": "Add one sentence on secondary causes and referral for MRI."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

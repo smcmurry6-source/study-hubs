@@ -1,0 +1,20 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "high", "detail": "'Extensively metabolized by hepatocytes' does not mean very low oral bioavailability: that needs a high first-pass extraction, and many extensively metabolized, fully absorbed drugs are mostly bioavailable by mouth. The premises do not support 'Oral is very low' and teach a wrong rule.", "suggestion": "Finding: 'The liver removes about 90% of the drug on its first pass'. D: 'Oral is about 10%; IV is 100%', with matching options and explanation."},
+    {"check": "style", "severity": "low", "detail": "Drug properties are listed as patient history and findings.", "suggestion": "Move them into the stem."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation and why A mention that the force points at the apical fibers but not why they are not the main resistance.", "suggestion": "Add that the oblique group is by far the largest and suspends the root, converting load into tension on bone."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "With an intact membrane and 'no proton leak', the existing gradient can drive ATP synthase briefly after oxygen is removed, so B is arguable; the stem gives no time point.", "suggestion": "Stem: 'After oxygen is removed and the existing proton gradient has been used up, ...'."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "A (blocking mucosal invasion) is the only option unrelated to acid or sugar, and C and D are nearly the same action, so the key is obvious without any knowledge of saliva.", "suggestion": "Use choices that all touch enamel or plaque, e.g. buffering by bicarbonate, clearing sugar, converting urea to ammonia, and (key) forming the enamel pellicle."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": []}
+]

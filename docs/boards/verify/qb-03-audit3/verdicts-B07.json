@@ -1,0 +1,37 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"tags","severity":"low","detail":"The item tests which drugs cause gingival enlargement, but it is tagged FK5 (host defense). It is a pharmacology item (adverse drug effects).","suggestion":"Change the foundation knowledge tag to FK8 (pharmacology)."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The findings say \"Generalized gingival redness\" with bleeding at 28% of sites. Under the 2018 classification, bleeding at 10%-30% of sites is localized gingivitis and over 30% is generalized, so a careful student may see a mismatch.","suggestion":"Drop \"Generalized\" (\"Gingival redness; bleeding on probing at 28% of sites\"), or raise the bleeding to about 35%."},
+{"check":"tags","severity":"low","detail":"FK1 (structure and function) is a loose fit for a question about when to order radiographs.","suggestion":"Consider FK2 (physics and chemistry behind technologies such as imaging)."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation says the cone-beam statement \"is a true comparison, so it is not the exception\" without saying what is compared, so it teaches nothing on its own.","suggestion":"Say: \"Cone-beam CT does give a higher radiation dose than a panoramic view, so that statement is accurate.\""},
+{"check":"tags","severity":"low","detail":"FK1 (structure and function) is a loose fit for choosing between imaging methods.","suggestion":"Consider FK2 (imaging technology)."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"style","severity":"low","detail":"Choices A, C and D use \"closed\" as a bare adverb (\"Disc displaced anteriorly closed\", \"Disc centered closed\"), which is hard to read; only B says \"closed and open views\".","suggestion":"Reword in parallel, for example C: \"Disc anterior in the closed view, between eminence and condyle in the open view\"."}
+]},
+{"id":"R05","verdict":"fix","issues":[
+{"check":"citation","severity":"medium","detail":"The key (D) rests on the claim that a sensory deficit in suspected trigeminal neuralgia points to another disease. The only support, OFP-3, is a DC/TMD statement that sensory deficits are not typical TMD signs. None of the trigeminal neuralgia facts (OFP-4, OFP-5, OFP-6) mentions sensory loss, so the explanation's \"Loss of sensation does not [fit the usual picture]\" is not supported by the cited records, although it is clinically accepted.","suggestion":"Add and cite a verified fact from a trigeminal neuralgia source saying that sensory loss is a red flag for a secondary cause (such as a tumor or multiple sclerosis) and calls for neuroimaging, then name that in the explanation."},
+{"check":"distractor","severity":"low","detail":"Choice A: an ache on pressing the temporalis in a 63-year-old can make a student think of giant cell arteritis, which is also another underlying disease. D is still best, since he has no headache, jaw claudication or visual symptoms, but the why line for A only rules out TMD.","suggestion":"Move the finding to the masseter (\"Ache on pressing the masseter\") in the findings, choice A and the explanation."},
+{"check":"rationale","severity":"low","detail":"The why line for A ends \"It isn't a sensory deficit either\", which only restates the key. The explanation's \"Loss of sensation\" and the cue's \"numbness\" are also stronger than the finding, reduced light touch.","suggestion":"Delete that last sentence of A, and use \"reduced sensation\" in the explanation."},
+{"check":"tags","severity":"low","detail":"Difficulty 3 looks high: B and C restate features of the presenting jolts, so the choice is really between a muscle ache and a neurologic deficit.","suggestion":"Set difficulty to 2."}
+]},
+{"id":"R06","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"Answerable without the material. A and C tell a parent to skip checks for a child with arthritis by inferring that no pain means no damage, which test sense rejects. B and D then share the same first sentence, and B claims a plain panoramic view \"rules it out\", an absolute that marks it wrong beside contrast MRI.","suggestion":"Make B parallel and more plausible: \"Yes: damage can be silent. If imaging is needed, cone-beam CT is the reference.\" Its why line can say that cone-beam CT shows bony change well, while contrast MRI also shows active joint inflammation. Update the last sentence of the explanation to match."},
+{"check":"copy","severity":"low","detail":"Choice D is a reply to a parent, but \"contrast MRI is the reference\" is jargon and leaves out what it is a reference for.","suggestion":"Use \"contrast MRI is the best test\" (and the same wording in B)."},
+{"check":"rationale","severity":"low","detail":"The explanation says joint damage can occur without pain but omits the stronger cited finding: imaging shows TMJ degeneration in the majority of children with this condition, regardless of pain.","suggestion":"Add that finding; it is the best answer to the parent's question."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The why lines for B, C and D all say only that the guideline names regenerative surgery, and the explanation calls open flap debridement the most tempting wrong answer without saying why it falls short. A student who missed the item learns the rule but not the reason.","suggestion":"Give each a specific reason from a supported fact: for D, that flap access cleans the defect but does not aim to rebuild lost attachment and bone in the furcation; for C, that a 6 mm bleeding pocket remains after steps 1 and 2; for B, that tunneling opens the furcation for cleaning rather than aiming to close it."},
+{"check":"giveaway","severity":"low","detail":"Choice D's \"without regenerative materials\" is the direct negation of A, which points test-wise students to that pair.","suggestion":"Shorten D to \"Open flap debridement of the root and furcation surfaces\"."},
+{"check":"copy","severity":"low","detail":"The cue ends with a guideline recommendation number, \"(EFP S3 R3.11)\", which students don't need to remember.","suggestion":"Cut the parenthesis from the cue."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation says a splint \"treats a joint that shows no disorder\". That is overstated: a stable opening click can be disc displacement with reduction, which is common in people without symptoms. The cited fact says only that a painless click is common, considered normal and needs no treatment.","suggestion":"Change it to \"which treats a joint that doesn't need treatment\"."},
+{"check":"copy","severity":"low","detail":"The cue warns against \"irreversible fixes\", but no choice offers one (C is a soft splint), and the explanation mentions braces although she has none.","suggestion":"Cue: \"Painless, stable click with full motion: observe, and don't blame the bite.\" Drop \"or braces\" from the explanation, or say it is a general point."},
+{"check":"tags","severity":"low","detail":"FK1 (structure and function) is a loose fit for a question about the cause and management of a TMJ sound.","suggestion":"Consider FK6 (pathology), as in R05 and R06."}
+]}
+]

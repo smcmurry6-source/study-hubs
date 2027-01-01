@@ -1,0 +1,140 @@
+[
+ {
+  "id": "FLU-12",
+  "verdict": "fix",
+  "problem": "Two parts of the claim are carried by no quote: that FDA sent notices to four companies (quote 2 starts at 'labeled for use...'), and the gut-microbiome concern. Both are in the release, so add the cites. Also the notices announced an intention to take enforcement action; they were not themselves a sale restriction.",
+  "fix": "Add cites (fda-fluoride-2025): 'The FDA sent notices to four companies outlining the agency’s intention to take enforcement action against those marketing unapproved fluoride-containing ingestible drugs' and 'it may also alter the gut microbiome, which may have broader health implications.' Claim wording: '...sending notices to four companies stating its intention to take enforcement action against those marketing them for children under 3 or for older children at low or moderate caries risk...'. Without the microbiome cite, drop 'cited possible gut-microbiome effects'."
+ },
+ {
+  "id": "FLU-13",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "FLU-14",
+  "verdict": "fix",
+  "problem": "The CRS quote stops at 'under TSCA', so 'ordered EPA to start a TSCA rulemaking' is not carried. 'N.D. Cal.' and 'unpublished' are not quoted either (both are in the memorandum's caption). 'The appeals court did not decide whether 0.7 mg/L is an unreasonable risk' is an inference: the memorandum rules on procedure (party presentation, record, standing) and never says so.",
+  "fix": "Extend the CRS quote to: '...under TSCA and ordered EPA to initiate a rulemaking pursuant to TSCA Section 6(a).' Add ca9-fww-2026 quotes 'NOT FOR PUBLICATION' and 'Appeal from the United States District Court for the Northern District of California'. Reword the last sentence: 'The memorandum ruled on procedural grounds and reached no conclusion of its own on whether 0.7 mg/L is an unreasonable risk.'"
+ },
+ {
+  "id": "FLU-15",
+  "verdict": "fix",
+  "problem": "'As of 2026-12-11 the 4.0 mg/L MCL is unchanged' goes beyond the sources: EPA's page was last updated 2026-08-03, and no cite quotes the 4.0 mg/L MCL. The comment deadline and Federal Register date are also not quoted (they are in the sources).",
+  "fix": "Add cite (epa-fluoride-dw, Background): 'EPA previously set the maximum contaminant level (MCL) for fluoride at 4.0 milligrams per liter' and (fr-epa-fluoride-2026, Dates) 'Comments must be received on or before'. Reword: 'As of EPA's page (last updated August 3, 2026), the MCL remains 4.0 mg/L (set 1986, last reviewed 2024).'"
+ },
+ {
+  "id": "FLU-16",
+  "verdict": "fix",
+  "problem": "'CDC calls fluoridation cost-effective and equitable' is carried by no quote (the CDC page says so, line 23). Otherwise the partial status and conditions are right.",
+  "fix": "Add cite (cdc-fluoridation-about): 'It is a practical, cost-effective, and equitable way for communities to improve their residents’ oral health regardless of age, education, or income.' Keep status partial."
+ },
+ {
+  "id": "FLU-17",
+  "verdict": "fix",
+  "problem": "'Utah was the first state' is in no quote (neither CRS nor the bill says 'first'). The claim drops CRS's qualifier: Florida's law prohibits local governments from 'unilaterally' adding fluoride. 'Elsewhere, fluoridation remains a state or local decision' is not quoted (CRS line 136 says the decision 'is made by a state or local government').",
+  "fix": "Claim: 'State bans (2025): Utah prohibited adding fluoride to public water systems (H.B. 81, signed March 2025, effective May 7, 2025) and lets pharmacists prescribe fluoride. In May 2025 Florida enacted a law prohibiting local governments from \"unilaterally\" adding fluoride to public drinking water (CRS). Elsewhere, whether to fluoridate is a state or local decision.' Drop 'first' unless a primary source is added. Add CRS quote: 'community’s water supply is made by a state or local government'."
+ },
+ {
+  "id": "CPG-1",
+  "verdict": "pass",
+  "problem": "",
+  "fix": "Optional: USPSTF defines fluoride-deficient water as <0.6 ppm F (source line 117, '(<0.6 parts fluoride per million parts water [ppm F])'). Quoting it would make the supplement threshold explicit."
+ },
+ {
+  "id": "CPG-2",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "CPG-3",
+  "verdict": "fix",
+  "problem": "The claim narrows the 'almost three times' comparison to low-income children, but the quote (Key points) speaks of children generally. The source's Results restrict it to low-income children aged 7-11 (mean DFFM 0.82 without sealants), not 6-11, while the claim's header implies every figure is for ages 6-11.",
+  "fix": "Replace the Key points quote with the Results quote: 'Among low-income children aged 7–11 years, the mean DFFM was almost three times higher among children without sealants (0.82) than among children with sealants.' Claim: 'Among low-income children aged 7-11, those without sealants had almost three times more decayed or filled first molars (mean 0.82) than those with sealants.'"
+ },
+ {
+  "id": "ACD-2",
+  "verdict": "fix",
+  "problem": "Two parts are carried by no quote: the three designation types, and the population-group examples ('low-income or Medicaid-eligible people'). Appendix B Part II gives no such examples; it requires that access barriers prevent the group from using the area's dental providers. The ratios, the 40-minute rule, the 1,500:1 correctional threshold and the shortage formula are carried, and the eCFR 'less than 5,000:1' slip is handled in conditions.",
+  "fix": "Replace the e.g. with: 'a population group whose access barriers prevent it from using the area's dentists'. Add ecfr-42-5 quotes 'Access barriers prevent the population group from use of the area's dental providers.' and 'designation of geographic areas, population groups, medical facilities, and other public facilities'."
+ },
+ {
+  "id": "ACD-4",
+  "verdict": "pass",
+  "problem": "",
+  "fix": "Minor: 'earlier reports gave about 7,000-7,500' in conditions has no source; drop it or cite one. 'Counts include HPSAs proposed for withdrawal' is in Endnote 1, which no cite quotes."
+ },
+ {
+  "id": "ACD-7",
+  "verdict": "fix",
+  "problem": "No quote carries 'Minnesota was the first state to license them by statute'. The history line shows only that 150A.105 was new in 2009, and the ADA piece doesn't say 'first'. 'Midlevel' is also unquoted. The scope that conditions call unsupported is in the statute (Subd. 4). 'The ADA opposes dental therapy' is broader than the source: the piece reports the ADA opposing ALEC's 2024 model act, though it quotes the ADA that dental therapy 'does not increase access to care'.",
+  "fix": "Claim: 'Minnesota authorized licensed dental therapists by statute in 2009 (Minn. Stat. 150A.105)...'. Drop 'first' (unless a source is added) and 'midlevel'. Add scope cites from Subd. 4: 'application of topical preventive or prophylactic agents, including fluoride varnishes and pit and fissure sealants' (general supervision), and 'restoration of primary and permanent teeth' and 'extractions of primary teeth' (indirect supervision). The status can then be verified. ADA sentence: 'In 2024 the ADA opposed ALEC's model dental therapy legislation, saying dental therapy does not increase access to care in an appropriate, timely and economically feasible way.'"
+ },
+ {
+  "id": "ACD-9",
+  "verdict": "fix",
+  "problem": "'Women were more likely than men' is a significance statement that the quote only implies through its numbers. The source states it outright.",
+  "fix": "Add cite (nchs-db435): 'In both 2019 and 2020, women were more likely than men to have had a dental visit.' Otherwise correct."
+ },
+ {
+  "id": "ACD-10",
+  "verdict": "pass",
+  "problem": "",
+  "fix": "Minor: for children, only the 400%+ FPL group differed. Below 100% (84.0%), 100-199% (83.6%) and 200-399% (86.5%) showed no differences (nchs-hus-dental), so 'rise with income' holds only loosely for children. Consider saying so in conditions."
+ },
+ {
+  "id": "ACD-11",
+  "verdict": "fix",
+  "problem": "'EDs generally cannot provide definitive dental care' is carried by no source. The ADA quote says the ED habit keeps people from choosing a dentist who can treat the underlying problem, and HCUP speaks of 'less definitive' urgent care after delays. 'The ADA promotes referral from EDs to dentists' and the e.g. (caries, periodontal disease) are unquoted, though both are in the sources.",
+  "fix": "Reword: 'ED visits for dental pain often leave the underlying problem untreated; the ADA runs an Emergency Department Referral Program to refer these patients to dentists.' Add the ada-ed-referrals quote 'Many of these visits can be referred to local dentists and clinics' and the hcup-dental-ed quote 'ED visits for nontraumatic dental conditions, including dental caries, periodontitis, gingivitis and partial loss of teeth'."
+ },
+ {
+  "id": "FIN-1",
+  "verdict": "fix",
+  "problem": "Two parts of the claim are carried by no quote: 'under 21' (the EPSDT age) and 'and when medically necessary' (clause (r)(3)(A)(ii) is not quoted). As worded, 'when medically necessary' is also loose: the statute says 'at such other intervals, indicated as medically necessary, to determine the existence of a suspected illness or condition'.",
+  "fix": "Add usc-1396d quotes 'for individuals who are eligible under the plan and are under the age of 21' (1396d(a)(4)(B)) and '(ii) at such other intervals, indicated as medically necessary, to determine the existence of a suspected illness or condition'. Claim wording: '...at intervals meeting reasonable standards of dental practice (set by each state after consulting recognized dental organizations) and at other intervals indicated as medically necessary to determine whether a suspected illness or condition exists...'."
+ },
+ {
+  "id": "FIN-2",
+  "verdict": "fix",
+  "problem": "A qualifier is missing. 1396d(r)(5) requires coverage of 'such other necessary health care, diagnostic services, treatment, and other measures described in subsection (a)' even when the state plan doesn't cover them. 'Any medically necessary service' drops the limit to services in the 1905(a) categories. The quote begins after that phrase.",
+  "fix": "Extend the quote to begin 'Such other necessary health care, diagnostic services, treatment, and other measures described in subsection (a) to correct or ameliorate...'. Claim: '...any necessary service within the Medicaid-coverable categories of section 1905(a) needed to correct or ameliorate a condition found at screening must be covered, even if the state's plan does not otherwise cover it.'"
+ },
+ {
+  "id": "FIN-3",
+  "verdict": "pass",
+  "problem": "",
+  "fix": ""
+ },
+ {
+  "id": "FIN-4",
+  "verdict": "pass",
+  "problem": "",
+  "fix": "Optional: quote the InsureKidsNow sentence from conditions ('States are also required to post a listing of all participating Medicaid and CHIP dental providers and benefit packages on InsureKidsNow.gov.')."
+ },
+ {
+  "id": "FIN-5",
+  "verdict": "fix",
+  "problem": "Medicare.gov's quote says 'In most cases' Medicare doesn't cover cleanings, fillings, extractions, dentures and implants, but the claim states flatly that they are not covered. Extractions and other treatment are covered when inextricably linked to covered care (FIN-6), so an item keyed on 'extractions are never covered' would be wrong.",
+  "fix": "Claim: '...so in most cases routine cleanings, fillings, extractions, dentures and implants are not covered (exceptions: the inpatient-hospital exception below and services inextricably linked to covered medical care, FIN-6).'"
+ },
+ {
+  "id": "FIN-6",
+  "verdict": "fix",
+  "problem": "Valvuloplasty, ridge reconstruction at tumor removal, and splints for a covered condition such as jaw dislocation are in the claim, but no cite quotes them (they are on the CMS page). The conditions' year-by-year chronology (2023 transplant/valve/head and neck; 2024 chemo/CAR T/antiresorptives; 2025 dialysis) and the claim's 'Since CMS's 2023-2025 physician fee schedule rules' have no source: the page only links the CY2023-2025 PFS final rules.",
+  "fix": "Add cms-medicare-dental quotes 'Valvuloplasty procedures', 'Dental ridge reconstruction done as a result of and at the same time as surgery to remove a tumor.' and 'Dental splints, only when used as part of covered treatment of a covered medical condition such as dislocated jaw joints.' Change the opener to 'Under CMS policy (Medicare Dental Coverage page, read 2026-12-11)...'. Mark the year-by-year chronology in conditions as unverified, or source it from the PFS final rules."
+ },
+ {
+  "id": "FIN-8",
+  "verdict": "fix",
+  "problem": "The quote is scoped to adults ('Separate dental plans can have waiting periods before they start to cover services for adults'), but the claim generalizes: 'Stand-alone dental plans can impose waiting periods'. As written, the claim could key waiting periods for children's pediatric EHB dental coverage, which the source does not say.",
+  "fix": "Claim: 'Stand-alone dental plans can have waiting periods before they cover services for adults (HealthCare.gov).'"
+ },
+ {
+  "id": "FIN-14",
+  "verdict": "fix",
+  "problem": "'A far larger private share than for health care overall' is carried by no quote. The 80% quote says 'these two payers' without naming them; the names are in the preceding sentence.",
+  "fix": "Add cms-nhe-highlights quotes 'Private Health Insurance (31 percent share)' and 'Out-of-Pocket (11 percent share)' (overall about 42% vs 80% for dental), or drop the comparison. Extend the 80% quote to start at 'Out-of-pocket spending increased 5.8 percent in 2024' so the two payers are named."
+ }
+]

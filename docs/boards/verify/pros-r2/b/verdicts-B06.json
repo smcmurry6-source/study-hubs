@@ -1,0 +1,11 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "B (type 2) is defensible to a student who knows Buser/ITI Treatment Guide teaching: early implant placement (4-8 weeks) with simultaneous contour augmentation (GBR) is widely recommended for anterior maxillary sockets with a damaged facial wall. The key rests on the 2004 Hammerle consensus sentence, but the stem says only 'the ITI consensus' and B does not say whether augmentation is done.", "suggestion": "Anchor the stem to the source: 'According to the 2004 ITI consensus statement on implants in extraction sockets...' and make B explicitly 'Place after soft tissue healing, about 4-8 weeks, without bone augmentation (type 2)', or reword A/B so the choice is clearly augmentation-before-placement vs. not."},
+    {"check": "giveaway", "severity": "low", "detail": "A is the only option that contains an action plus a rationale ('Augment, then place after bone healing') and spans two types; D's 'ungrafted' points students to the graft/no-graft contrast, making A stand out.", "suggestion": "Give each option a parallel 'action + type' form of similar length (e.g., C 'Place at extraction with a gap graft (type 1)')."},
+    {"check": "style", "severity": "low", "detail": "Hypertension/lisinopril history is irrelevant filler (acceptable as INBDE realism); the 9 mm isolated probing depth plus CBCT already tells the story. No change required.", "suggestion": "Optional: none."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The ranking rests on one sentence in a 2025 narrative review summarizing FEA studies, not on the primary FEA papers or a standard textbook. Some textbook teaching treats the complete palatal plate as equally or more rigid, so A is tempting; the stem's 'in finite element models' qualifier protects the key.", "suggestion": "Keep the 'in finite element models' qualifier; if possible add a citation to a primary FEA study or McCracken/Carr's statement that the AP strap is the most rigid connector."},
+    {"check": "tags", "severity": "low", "detail": "Recalling a research ranking is cognitive level 1-2 recall rather than application; 'phase plan' is acceptable.", "suggestion": "Consider cognitive level 1."}
+  ]}
+]

@@ -1,0 +1,133 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photograph shows quite red mucosa bordering the white patch, especially on the image's right. A student could read it as mixed red and white, while R05 calls the patch evenly white. No option here offers a mixed lesion, so key C is unaffected.",
+          "suggestion": "Add to Findings: 'The patch is evenly white; the mucosa around it is of normal color.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box removes each of A, B and D with its own matching line (nothing touches the area; does not fade on stretching; negative smear and no change with nystatin), so C can be reached by elimination. This follows from a diagnosis of exclusion and is acceptable.",
+          "suggestion": "Optional: fold 'no tooth, restoration or appliance touches the area' into a general examination line."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The 'why' line for the keyed option starts with 'Correct.' (also in R02 to R05). The repo's every-choice-gets-a-why rule says not to start with Correct or Wrong.",
+          "suggestion": "Drop 'Correct.' from the keyed option's why line in all five items, unless the boards hub's own convention differs."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D's text ('dysplasia would have made the patch partly red') and its why line link red areas with concern just before R05, whose key is new red areas. B and D also share the 'would have made the patch' frame, which marks them as a pair of overclaims.",
+          "suggestion": "Change D to a non-color claim, for example 'Extra keratin is expected; dysplasia would have let the patch rub off'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (recheck in 6 months) is easy to discard. A is also the only option with no test or delay before tissue is taken, so the item is easier than cognitive level 3 suggests.",
+          "suggestion": "Make B 'Photograph the patch and compare it again in 2 to 4 weeks', or tag it level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (switch to smokeless tobacco) attracts almost no one, and B can be chosen on general health knowledge. This is tolerable for a difficulty 1 prevention item. D mixes a helpful act (stop beer) with an inadequate one, but B is still clearly best.",
+          "suggestion": "Replace C with a more plausible choice, for example 'Stop the weekend beers and keep smoking habits as they are while the patch is checked often', and keep D about cutting down cigarettes only."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem says 'The patch stays evenly white' and then asks which change at a later visit is most worrying. Keyed option D is new speckled red areas, which contradicts the stem. A literal reader can rule D out, and A to C are the only options consistent with the premise.",
+          "suggestion": "Reword: 'Suppose a biopsy finds no dysplasia or cancer. The patch is still evenly white, and he is now checked regularly. Which change at a later visit would raise the most concern for cancer?' or simply delete 'The patch stays evenly white'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Testing' is vague after R03, which offered dye and brush tests that cannot show there is no dysplasia.",
+          "suggestion": "Say 'Suppose the biopsy finds no dysplasia or cancer.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says flatly that a fading edge is not a known higher-risk feature. None of the cited facts addresses margin definition.",
+          "suggestion": "Soften to 'A less distinct edge alone says less than new red areas.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

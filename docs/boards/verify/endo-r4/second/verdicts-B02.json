@@ -1,0 +1,84 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Distractor C (partial pulpotomy) is wrong only under the named ESE 2023 S3 guideline. The AAE's 2021 vital pulp therapy statement, the US standard an INBDE writer would follow, lists partial or complete pulpotomy for irreversible pulpitis without a split by symptoms, and the item's own why line for C says so. The ESE marks the split as a suggestion on limited evidence. So the item uses as its trap a treatment that is acceptable under the governing US guideline, and students may learn 'partial pulpotomy is wrong with spontaneous pain' as a rule.",
+        "suggestion": "Replace C with an option that is wrong under both the ESE and the AAE for a tooth with spontaneous pain and a radiographic pulp exposure, e.g. 'Stepwise (two-visit) caries excavation'. Then drop the AAE parenthetical from the why line. Alternatively keep C, but reword the explanation so it says plainly that the AAE accepts partial pulpotomy here and that only the ESE draws this line."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why line A rule out indirect capping because 'her caries already reaches the pulp'. Caries that reaches the pulp on a radiograph is not yet a clinical exposure. The decisive reason is spontaneous pain, which rules out indirect capping under both guidelines.",
+        "suggestion": "Lead with spontaneous pain in A's why line: 'Indirect pulp capping is for a pulp expected to recover (no spontaneous pain); she has spontaneous pain, and the radiograph shows caries reaching the pulp.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why lines for A, B and D rely on the AAE statement reporting calcium silicate cements 'ahead of' calcium hydroxide, glass ionomer and resin. No verbatim quote shows that comparison; the quotes show only 'MTA is one of many tricalcium silicates' and the 85-100% range, and EN-57's own conditions warn against keying a comparison between materials. EN-55 (pulpotomy definitions) does not bear on this item.",
+        "suggestion": "Add the statement's quote that compares calcium silicates with calcium hydroxide and other materials, or rest the why lines on 'not the contemporary material the statement names'. Drop EN-55 from this item."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Within a few minutes' is vague. 'The exposed pulp' reads like a direct pulp cap, but in this case set R02 keys a full pulpotomy, which leaves pulp stumps at the canal orifices.",
+        "suggestion": "Write 'Bleeding from the remaining pulp tissue stops within 5 minutes under a sodium hypochlorite-soaked pellet.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Cracked tooth (A) is a distractor, and her history fits one in part (brief sharp pain, recent restorations replaced without relief). But the box has no bite test, and A's why line rules a crack out because 'no tooth is tender', which rests only on percussion and palpation. Cracked teeth often test normal to percussion. The lip-touch trigger still makes B clearly best.",
+        "suggestion": "Add to the findings: 'Bite test on each upper right tooth: no pain on biting or release.' Reword A's why line to cite the bite test and the lip trigger."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and C's why line contrast burning mouth syndrome as pain 'that goes on for months' with her seconds-long attacks. Her complaint has also lasted 4 months, so the wording muddles the real contrast, which is continuous burning against paroxysmal attacks.",
+        "suggestion": "Write 'a constant, often daily burning of the tongue or mucosa, not seconds-long attacks set off by touch.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Distractors A and B carry their own faulty reasoning in their wording: 'to see if the pain stops' and 'since that is where the pain is felt'. That marks them as wrong for any test-taker. C is then ruled out by the box's explicit 'no exposed root surfaces or cervical lesions', so D can be reached by elimination with no knowledge of trigeminal neuralgia or nonodontogenic pain.",
+        "suggestion": "Drop the built-in justifications and use actions a dentist might plausibly but wrongly take. Examples: 'Root canal treatment of tooth 4', 'Replace the two new upper right restorations', 'Occlusal adjustment of the upper right teeth', or 'Amoxicillin for 7 days and review'. Keep D."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK6 (body defenses and response to environmental factors) fits poorly with recognizing a neuropathic, nondental pain and stopping treatment. FK1 (systems-level structure and function, the trigeminal nerve) fits better, as used for R05.",
+        "suggestion": "Retag as FK1."
+      }
+    ]
+  }
+]

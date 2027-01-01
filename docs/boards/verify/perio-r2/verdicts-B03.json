@@ -1,0 +1,169 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C and D both begin 'A periodontal abscess', so a test-wise student can narrow the item to C/D without knowing the diagnosis (the repeated diagnosis is almost always the key). Between them, 'can wait ... since it drains' is the obviously unsafe choice, so D can be picked from the option pattern alone. The item also tests two things at once (diagnosis and urgency), and only C/D vary on urgency.",
+        "suggestion": "Make the four options four different diagnoses, each with a feature to rule it out, e.g. A endodontic abscess from a necrotic pulp, B necrotizing periodontitis, C endo-periodontal lesion, D periodontal abscess in a pre-existing pocket. Move the 'drainage does not make it harmless, treat now' teaching into the explanation or a separate management item. Or keep the diagnosis + urgency format but give all four options both parts (e.g. 'endodontic abscess: refer for root canal treatment')."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the longest option and the only one with a justification clause after a colon.",
+        "suggestion": "Balance option lengths once the options are rewritten."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "C's 'furcation involvement is no reason to extract' is nearly the EFP S3 sentence word for word ('Furcation involvement is no reason for extraction'). It is a short guideline phrase, not a prep question, but it is also the only option phrased like a guideline, which helps students who have seen it.",
+        "suggestion": "Paraphrase, e.g. 'No: treat it periodontally; molars with Class II furcations do well enough after treatment to keep.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "A's why line answers 'an implant will outlast the molar' only by citing survival of treated molars. No cited fact compares implant and tooth survival, or mentions her higher peri-implantitis risk as a periodontitis patient.",
+        "suggestion": "Add a fact on implant survival or peri-implantitis risk in periodontitis patients, or reword A's why line to say only what PR-6 supports."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is generous for applying one guideline statement. The item also tests the same point as R10 (a furcation-involved tooth 3 is not doomed) in the same batch.",
+        "suggestion": "Consider cognitive level 2. Make sure R02 and R10 are not served back to back, or move R10 toward patient-factor prognosis only."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem 'Which answer fits the EFP S3 guideline?' does not say what is being answered. Also, for this patient (stage III, a recent abscess, a residual 6 mm pocket, two Class II furcations), A's 'from 3 to 12 months' could be read as allowing her to move to yearly visits, when her risk would keep her near 3 months.",
+        "suggestion": "Stem: 'Which response to her request about supportive care visits fits the EFP S3 guideline?' Key: 'Keep her supportive care visits, at an interval set by her risk (3 to 12 months)'. Add to the explanation that her risk profile points to the short end."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line reasons that because causation has not been shown, no claim about prevention is supported. The more accurate reason is that no trial has shown periodontal treatment prevents heart attacks. PSY-2 does not address treatment trials at all.",
+        "suggestion": "Reword: 'No study has shown that treating periodontitis prevents heart attacks; the link is an association.' Ideally cite a source on intervention trials (e.g. the AHA 2012 scientific statement)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only hedged 'linked to both, but not proven' option. B, C and D each make a firm claim, a familiar test-wise pattern.",
+        "suggestion": "Optional: make one distractor hedged too, e.g. 'Periodontitis is linked to heart disease, but diabetes only causes periodontitis, not the reverse.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The phase is tagged 'dx', but the item is about risk-factor control in supportive care (management or follow-up).",
+        "suggestion": "Retag the phase as 'fu' (or 'plan')."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which risk-factor step' overloads 'step', which in EFP S3 means the steps of therapy (option C uses 'step 1' in that sense).",
+        "suggestion": "Stem: 'Which risk-factor intervention does the EFP S3 guideline recommend continuing in his supportive care?'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and D both contain 'treated periodontitis patient', which points to the key's pair. B is also slightly the longest option.",
+        "suggestion": "Optional: reword C as 'Health on a reduced periodontium in a non-periodontitis patient' so that three options share the reduced-periodontium frame."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue ('low-dose doxycycline, photodynamic therapy or routine antibiotics, no') reads as a firm prohibition. PT-11's condition says these are weak recommendations against and must never be taught as contraindicated. The explanation gets this right, but the cue does not.",
+        "suggestion": "Cue: 'Supportive care: plaque removal, yes; EFP suggests not adding low-dose doxycycline or photodynamic therapy, and antibiotics are not routine.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "D's why line cites PT-7, which is about systemic antibiotics as an adjunct to subgingival instrumentation (step 2), not supportive care. The principle carries over, but the source does not state it for supportive care.",
+        "suggestion": "Say in D's why line that the guideline's caution against routine systemic antibiotics comes from active therapy and applies even more in supportive care, or cite a supportive-care statement."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option without a named agent, repeats 'routine'/'routinely', and is slightly the longest.",
+        "suggestion": "Shorten C to 'Professional plaque removal alone, with no routine adjunct'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A ('basing the need for images on her periodontal exam') and D ('every 3 years, whatever her exam shows') are direct logical opposites, so in a NOT item a test-wise student knows the key is A or D. D also carries the only absolute ('whatever her exam shows'), the classic marker of the false statement. The item can be answered from the option pattern without knowing that the ADA/FDA guide sets no fixed interval for periodontal recall images.",
+        "suggestion": "Replace A with a different consistent statement that does not mirror D, e.g. 'Bitewing images to assess the interproximal bony crests' or 'Images of implant 19 to compare with its baseline'. Drop 'whatever her exam shows' from D, e.g. 'A full-mouth series on a fixed 3-year cycle'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks for an 'approach', but B and C are kinds of images, not approaches, so the options are not parallel. The stem also says 'periodontal radiographs' while the case's main finding is peri-implantitis at implant 19.",
+        "suggestion": "Stem: 'Which plan for her radiographs is NOT consistent with the ADA/FDA selection guide?', and phrase every option as a plan ('Taking images that show ...')."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the inclusive, hedged 'both count and it can change' option, while A, B and D each make a single firm claim (one factor decides, likely loss, fixed forever). D is weak: few students would pick 'set now ... whatever she does'.",
+        "suggestion": "Make D more plausible, e.g. 'Its prognosis is poor because her smoking outweighs the tooth's findings' (patient factors only, the mirror of A)."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for a principle-recall item. The point overlaps with R02 (a furcation-involved tooth 3 is not hopeless) in the same batch.",
+        "suggestion": "Consider cognitive level 2. Lean the item on her own patient factors (smoking 3 a day, 4-month supportive care) to separate it from R02."
+      }
+    ]
+  }
+]

@@ -1,0 +1,97 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only non-interventional option among three active treatments.",
+    "suggestion": "Optionally make one distractor another waiting plan, such as review at 1 year with no earlier follow-up."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Tests the same point as R01 (open-apex avulsion: watch, no root canal treatment), so seeing one answers the other.",
+    "suggestion": "Change the follow-up findings in one of them so that necrosis with infection is present and treatment is the answer."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Only D includes follow-up reassessment, which marks it as the fuller plan beside A.",
+    "suggestion": "A: 'Non-selective removal to hard dentin, restoration, and follow-up'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The stem asks for the reason 'Under ADA guidance', but the no-blood-supply reason comes from the AAE 2017 guidance (EN-20). The ADA guideline (AB-3) advises against adjunctive antibiotics on benefit and harm grounds, not this mechanism.",
+    "suggestion": "Change the lead-in to 'Which reason best explains why local treatment comes first?' or attribute it to AAE guidance."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the longest option and the only one that names the airway, which mirrors the dyspnea in the box.",
+    "suggestion": "A: 'Hospital admission for airway monitoring and IV antibiotics, delaying drainage until swelling localizes'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "EN-62's conditions note says not to key airway wording from that source; airway support rests only on the AB-4 claim, whose printed quote does not mention it.",
+    "suggestion": "Add a quote that supports airway risk going to the emergency department."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "The lead-in about sodium hypochlorite extrusion has no bearing on any option and may suggest that chlorhexidine is being weighed as a safer substitute. The explanation and memory cue then bolt extrusion prevention onto a chlorhexidine fact ('Prevent NaOCl extrusion with technique, CHX cannot dissolve tissue'), which teaches a link that does not exist.",
+    "suggestion": "Drop the first sentence of the stem. Memory cue: 'CHX kills bacteria but dissolves no tissue and leaves the smear layer; NaOCl dissolves tissue, EDTA removes the smear layer.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Azithromycin and clindamycin are kept for reactions with those three severe features due to higher resistance and C. difficile risk' blurs why they are used (severe allergy) with why they are second choice.",
+    "suggestion": "'Azithromycin or clindamycin is used only after those reactions; they are less preferred because of resistance and C. difficile risk.'"
+   }
+  ]
+ }
+]

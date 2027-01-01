@@ -1,0 +1,98 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The image also shows smaller scooped-out areas on the distal of the upper second premolar and the mesial of the upper first molar (the source names them too), but the explanation never mentions them. A student who spots them can't tell whether they read the image correctly.",
+    "suggestion": "Add a sentence: 'The two upper roots facing each other in front of it show smaller areas like this, so check them too.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Option A's why line starts 'This root also keeps a smooth outline', but it is read first, so 'also' refers to nothing. Enlarged, that root has a faint gray shade at its neck, which the line doesn't address.",
+    "suggestion": "Write: 'The outline of this root is unbroken. The faint shade at its neck doesn't cut into the edge, and the dark space beside it is the gap above the bone.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on the dark area lying against the distal side of tooth 9's root. The enlarged image shows this, but the cited record EN-121 only describes a large apical lucency at tooth 10.",
+    "suggestion": "Add to EN-121's conditions that the spread to tooth 9's root, with normal bone between teeth 8 and 9, was read by eye."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation ends by using 'a large dark area at the root end' as evidence for the fold over the fall. A pulp that died after the fall could become infected and give the same dark area, so it doesn't separate A from B. The fold does.",
+    "suggestion": "End the sentence at 'a path for bacteria that was there before she fell', or say the dark area shows the pulp is infected, not just slow to respond after an injury."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Refer for a genetic workup even if the shoulders seem normal' is sound advice, but the cited records only support that findings vary, not the referral.",
+    "suggestion": "Cite a record that supports genetic referral, or mark that sentence as standard teaching in RXD-24's conditions."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Option A's why line says this view can't show a little wear at a root end, which half concedes A. The image refutes A more directly: the lateral incisor's root is at least as long as the incisor beside it, and the canine's root is full length.",
+    "suggestion": "Write: 'Slow lesions can also wear root ends down, but neither root looks shortened here. What stands out is that both lean apart.'"
+   }
+  ]
+ }
+]

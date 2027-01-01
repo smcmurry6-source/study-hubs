@@ -1,0 +1,10 @@
+[
+ {"id": "R01", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "D (chlorhexidine kills bacteria without dissolving tissue or removing the smear layer) directly contradicts C (chlorhexidine alone replaces NaOCl and EDTA). Only one of the two can be true, so in a NOT question the key is found by logic alone. B reinforces it, and C's sweeping 'alone ... safely' wording also stands out.", "suggestion": "Replace D with a true statement on another topic, e.g. 'Sodium hypochlorite and chlorhexidine form a precipitate if not rinsed between' (EN-76), and reword C without 'safely', e.g. 'Chlorhexidine dissolves necrotic tissue about as well as sodium hypochlorite'."},
+  {"check": "style", "severity": "low", "detail": "The opening sentence about switching irrigants to lower extrusion risk plays no part in answering the question.", "suggestion": "Drop it or ask which irrigant claim the clinician should reject."}
+ ]},
+ {"id": "R02", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "D ('Extract tooth 9 instead of maintaining a replanted tooth') is a throwaway and is not an endodontic plan, which is what the stem asks for. Its why line argues about primary teeth, which D never mentions.", "suggestion": "Replace with a plausible endodontic option, e.g. 'Begin a revitalization procedure when the splint is removed', and rewrite the why line."},
+  {"check": "ambiguity", "severity": "low", "detail": "Timing is muddled: the chief complaint reads as an acute visit at 30 minutes, while the findings list 'today' and a '2-week passive flexible splint' without saying whether it was just placed or has been worn.", "suggestion": "'Tooth 9 replanted and seated; passive flexible splint placed today.'"}
+ ]}
+]

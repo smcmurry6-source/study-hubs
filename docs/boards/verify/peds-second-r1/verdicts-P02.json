@@ -1,0 +1,40 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The counseling half of A and C ('dentinal and osseous anesthesia lasts longer') is irrelevant to preventing soft-tissue injury and physiologically backward, so A and C fall away on common sense. 'Unilateral versus bilateral' is then intuitive, which leaves little to test.", "suggestion": "Use counseling points a caregiver might really be given, e.g. 'biting risk ends once the tooth sensation returns', 'offer a soft snack early to check sensation', or ask which block-free technique or precaution lowers the risk."},
+      {"check": "ambiguity", "severity": "low", "detail": "'Soft-tissue anesthesia lasts longer' names no comparator.", "suggestion": "'Lip numbness outlasts tooth numbness'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "In a 'NOT supported' item, D is the only sweeping claim ('bars all local anesthetics under age 2') and is self-evidently false, so it can be picked without knowing any FDA or AAPD limit.", "suggestion": "Rewrite as a best-advice item on the father's actual question, with a non-drug measure (chilled teething ring, gum massage) as key against benzocaine gel, viscous lidocaine and another tempting remedy."},
+      {"check": "ambiguity", "severity": "medium", "detail": "A (amide dose under 6 months) and B (articaine under 4) have nothing to do with rubbing a teething gel on an 18-month-old, so the stem's 'to counsel the father accurately' does not match the options.", "suggestion": "Keep every option about what may go on this child's gums."},
+      {"check": "citation", "severity": "low", "detail": "The quote given for the 30% amide reduction does not include the under-6-months condition; only the claim line does.", "suggestion": "Extend the quote to include the age."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "A child still sluggish and less responsive than baseline after 6 minutes of 100% oxygen, following nitrous oxide alone (onset and recovery 2 to 3 minutes), is abnormal. The keyed action is only to keep giving oxygen, with no assessment of airway, breathing, oxygen saturation or other causes, which teaches an incomplete and potentially unsafe response.", "suggestion": "Either soften the finding ('still feels slightly lightheaded') or make the key 'Continue 100% oxygen, monitor and assess her until baseline returns', and say in the explanation that persistent depression needs a search for another cause."},
+      {"check": "giveaway", "severity": "medium", "detail": "'Provide postoperative analgesia' as the reason for giving oxygen (A, C) is implausible, and discharging a sluggish child (C, D) is plainly unsafe, so B can be reached by common sense.", "suggestion": "Use rival reasons such as 'flush nitrous oxide from the operatory' or 'reverse respiratory depression', and rival actions such as 'stop oxygen at 5 minutes and observe on room air'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The box says the mother asks about a fee, and B is the only option that answers it ('at no cost') and the only one that adds 'verify comprehension'. A's 'scheduling fee' is implausible.", "suggestion": "Drop the fee question from the box or put 'no cost' in more than one option, e.g. 'Offer free help by letting her son interpret', 'Offer a free translated form and obtain her signature', 'Offer a free app-based translation and confirm with teach-back'."},
+      {"check": "ambiguity", "severity": "low", "detail": "'Vitality testing planned' for primary tooth E is out of place: thermal and electric pulp tests are unreliable in primary teeth.", "suggestion": "Delete the phrase."}
+    ]
+  }
+]

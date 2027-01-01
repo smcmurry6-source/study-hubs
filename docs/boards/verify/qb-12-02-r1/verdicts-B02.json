@@ -1,0 +1,20 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box gives a 14 lb weight loss with no time frame, so the link to stopping methimazole 3 months ago is left to inference.", "suggestion": "\"Has lost 14 lb since then though she eats more\"."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "In options A, C and D \"it\" is never named. The stem says only that none has chest pain now, so a reader must infer that \"it\" is their angina.", "suggestion": "In the stem: \"Each describes their chest pain over the past few weeks.\""},
+    {"check": "citation", "severity": "low", "detail": "EM-14 supports A and D, but no printed fact covers why B (stent 14 months ago, no symptoms) is stable or why C (nitroglycerin before known effort) is accepted use. Both lines are clinically correct.", "suggestion": "Cite a fact on preventive nitroglycerin before effort, and one on elective care after a stent."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The why for C says nobody can know \"until he is checked elsewhere\", while the key and the cited rule turn on another day or occasion, not another place.", "suggestion": "\"nobody can know that until he is checked again on another day.\""}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "\"Neck\" is in the findings and only in option A, so a student can match the word without knowing about atlantoaxial instability.", "suggestion": "Shorten A to \"Pressure on the upper spinal cord\"."},
+    {"check": "rationale", "severity": "low", "detail": "The explanation never says how soon he should be seen. New gait and hand signs with a tilted neck suggest cord compression and need prompt evaluation, not a routine referral.", "suggestion": "Add \"He needs to be seen promptly, with his neck kept neutral until then.\""}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The why for C says \"No limit applies once the thyroid is controlled.\" Read as written, this is false and unsafe: the usual maximum doses of epinephrine and lidocaine still apply to her. It also disagrees with key A (\"in the usual amount\"). The cited fact END-1 supports normal vasoconstrictor concentrations, not the absence of a limit.", "suggestion": "\"A controlled thyroid adds no extra limit beyond the usual maximum dose, and half a cartridge may not numb the tooth.\""}
+  ]}
+]

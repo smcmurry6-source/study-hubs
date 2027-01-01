@@ -5,14 +5,12 @@
 //   node tools/ci/card.js
 //   node tools/ci/card.js --shots <dir>    also save pictures of the made-up hub's card after a miss and its notes (for a PR)
 // 1. In Node: the answer keys (tools/xp/keys.js) don't change for fixed or pin, since a key is the authored index and the
-//    page records the authored index; nor for refs, cue or a NOT/LEAST fmt. And Review of Systems' content has nothing that
-//    would draw differently: every EXCEPT stem has the word in capitals, and no question has pin or refs. Its only fixed
-//    questions are statement-and-reason items (the Alternate review questions, 2026-12-02), whose five choices read in a
-//    set order and so keep the authored one.
+//    page records the authored index; nor for refs, cue or a NOT/LEAST fmt. And every such stem in the boards
+//    hub's bank has the word in capitals already.
 // 2. In a browser: a made-up hub (hubs/card-fixture/, served from memory beside the real site, never written to disk).
 //    Its chips link to the right sources; fixed and pin hold over 20 renders while the other choices still shuffle; NOT and
 //    LEAST show in capitals; the cue shows after a miss, right under the verdict, and never after a right answer. Then
-//    Review of Systems: no facts.json fetched and no chips drawn.
+//    an ordinary made-up hub (plain-hub.js): no facts.json fetched and no chips drawn.
 // The browser leaves navigator.webdriver alone, so the widget sends nothing, and every request off 127.0.0.1 is answered
 // here (and the browser goes through tools/ci/no-leaks.js's refusing proxy): nothing reaches the class's data.
 'use strict';
@@ -24,7 +22,7 @@ let checks = 0;
 function ok(cond, what){ checks++; if (!cond) problems.push(what); return !!cond; }
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
-/* ---------- 1. the answer keys, and Review of Systems' content ---------- */
+/* ---------- 1. the answer keys, and a real bank's NOT/EXCEPT/LEAST stems ---------- */
 {
   const base = { id: 'k1', lec: 'fx', type: 'mcq', stem: 'Which dose?', choices: ['1 mg', '2 mg', '3 mg', 'None of these'], answer: 1, ex: 'Two.', why: ['a', 'b', 'c', 'd'] };
   const multi = { id: 'k2', lec: 'fx', type: 'multi', stem: 'Which apply?', choices: ['A', 'B', 'C', 'None of these'], correct: [0, 2], ex: 'A and C.', why: ['a', 'b', 'c', 'd'] };
@@ -34,15 +32,11 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
       ok(same(KEYS.keyFor(Object.assign({}, q, extra)), k), `tools/xp/keys.js: ${q.type} key changed with ${JSON.stringify(extra)} (keys are authored indexes, so it must not)`);
   }
   ok(same(KEYS.keyFor(base).answer, [1]), 'tools/xp/keys.js: a one-choice key is the authored index');
-  const ros = JSON.parse(fs.readFileSync(path.join(ROOT, 'hubs/review-of-systems/content/questions.json'), 'utf8'));
+  /* a real bank, the boards hub's: every NOT/EXCEPT/LEAST stem has its word in capitals already, as the card shows it */
+  const bank = JSON.parse(fs.readFileSync(path.join(ROOT, 'hubs/boards/content/questions.json'), 'utf8'));
   const NEG = { except: 'EXCEPT', not: 'NOT', least: 'LEAST' };
-  const neg = ros.filter(q => NEG[q.fmt]);
-  ok(neg.length > 0 && neg.every(q => new RegExp(`\\b${NEG[q.fmt]}\\b`).test(q.stem)), `Review of Systems: an EXCEPT/NOT/LEAST stem without its word in capitals would now be capitalized: ${neg.filter(q => !new RegExp(`\\b${NEG[q.fmt]}\\b`).test(q.stem)).map(q => q.id).join(', ')}`);
-  ok(!ros.some(q => q.pin || q.refs || q.fmt === 'least'), 'Review of Systems: a question has pin, refs or fmt "least" (this check assumes it draws as before)');
-  /* fixed only where the choices read in a set order: the statement-and-reason items' five */
-  const REASON = /^(Both the statement and the reason|The statement is|Neither the statement)/;
-  const oddFixed = ros.filter(q => q.fixed && !(q.choices.length === 5 && q.choices.every(c => REASON.test(c))));
-  ok(oddFixed.length === 0, `Review of Systems: fixed on a question that isn't a statement-and-reason item (its choices would stop shuffling): ${oddFixed.map(q => q.id).join(', ')}`);
+  const neg = bank.filter(q => NEG[q.fmt]), odd = neg.filter(q => !new RegExp(`\\b${NEG[q.fmt]}\\b`).test(q.stem));
+  ok(neg.length > 0 && !odd.length, `the boards hub: a NOT/EXCEPT/LEAST stem without its word in capitals would be capitalized: ${odd.map(q => q.id).join(', ')}`);
 }
 
 /* ---------- 2. the made-up hub ---------- */
@@ -82,10 +76,12 @@ const FILES = {
   'content/facts.json': JSON.stringify(FACTS)
 };
 const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
-const served = [];
+const served = []; let plain = null;
 const server = http.createServer((req, res) => {
   let u = decodeURIComponent(req.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html';
   served.push(u);
+  const other = plain && plain.file(u);
+  if (other) { res.writeHead(200, { 'Content-Type': other.contentType }); return res.end(other.body); }
   const own = u.startsWith(`/hubs/${HUB}/`) ? u.slice(`/hubs/${HUB}/`.length) : null;
   if (own != null) {
     if (!(own in FILES)) { res.writeHead(404); return res.end(); }
@@ -98,6 +94,7 @@ const server = http.createServer((req, res) => {
 const BASE = () => `http://127.0.0.1:${server.address().port}/`;
 
 async function browserChecks(){
+  plain = await require('./plain-hub.js')();
   let chromium, noLeaks;
   try { ({ chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright')); noLeaks = require('./no-leaks.js'); }
   catch (e) { console.log('  (no Playwright: the browser checks are skipped; CI runs them)'); return; }
@@ -189,26 +186,22 @@ async function browserChecks(){
     ok(!errs.length, `the made-up hub: page errors: ${errs.join(' | ')}`);
     await context.close();
 
-    /* Review of Systems: no refs, so no facts.json and no chips */
+    /* an ordinary hub: no refs, so no facts.json and no chips */
     const c2 = await browser.newContext({ viewport: { width: 420, height: 900 } });
     await noLeaks(c2);
     if (c2.routeWebSocket) await c2.routeWebSocket(/.*/, ws => ws.close());
     await c2.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => route.fulfill({ status: /supabase\.co/.test(route.request().url()) ? 200 : 204, contentType: 'application/json', body: /supabase\.co/.test(route.request().url()) ? 'null' : '' }));
-    /* an archived hub (Review of Systems since 2026-12-10, its page kept until boards launches) opens "This hub is archived"
-       over the page (widget/v3.js): press "Keep browsing" whenever it comes, as smoke.js does */
-    await c2.addInitScript(() => { try { new MutationObserver(() => { const b = document.querySelector('.sh-archived-stay'); if (b) b.click(); })
-      .observe(document, { childList: true, subtree: true }); } catch (e) {} });
     const p2 = await c2.newPage(), e2 = [];
     p2.on('pageerror', e => e2.push(e.message));
-    await p2.goto(BASE() + 'hubs/review-of-systems/index.html#questions');
+    await p2.goto(BASE().slice(0, -1) + plain.path + 'index.html#questions');
     await p2.waitForSelector('.qcard .ch', { timeout: 20000 });
     await p2.click('.qcard .qc-choices .ch');
     await p2.waitForSelector('.qcard .qc-result:not([hidden])');
     await p2.evaluate(() => { location.hash = '#notes'; });
     await p2.waitForSelector('.reading-prose', { timeout: 15000 });
-    ok(!served.some(u => u === '/hubs/review-of-systems/content/facts.json'), 'Review of Systems fetched a facts.json (a hub without refs fetches nothing)');
-    ok(await p2.evaluate(() => !document.querySelector('.src-chips, .src-chip')), 'Review of Systems drew a source chip');
-    ok(!e2.length, `Review of Systems: page errors: ${e2.join(' | ')}`);
+    ok(!served.some(u => u === plain.path + 'content/facts.json'), 'the ordinary hub fetched a facts.json (a hub without refs fetches nothing)');
+    ok(await p2.evaluate(() => !document.querySelector('.src-chips, .src-chip')), 'the ordinary hub drew a source chip');
+    ok(!e2.length, `the ordinary hub: page errors: ${e2.join(' | ')}`);
     await c2.close();
   } finally { await browser.close(); }
 }

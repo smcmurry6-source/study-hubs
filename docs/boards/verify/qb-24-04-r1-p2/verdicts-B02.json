@@ -1,0 +1,134 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Options B and D offer 'a view from the same beam angle' as the second view. The stem asks for a second view that would add depth information, so repeating the identical projection rules itself out by logic, with no knowledge of parallax. That leaves A and C, which differ only in whether the tip points up or down, plainly visible on the image. The localization half of the item tests nothing, and the explanation's claim that the same angle is 'the tempting error' is not believable.",
+    "suggestion": "Test the rule itself. For example: 'Which way does its tip point, and how would it move relative to tooth 8 on a second view if it is palatal?' with pairs of down/up and 'the same way as the tube' / 'opposite to the tube' (key: down, the same way as the tube). Add a cited fact for the direction of movement, because OSC-4 only names the parallax rule."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and memory cue say to compare how the two teeth move but never say which movement means palatal and which means facial, although the stem asks how to tell them apart.",
+    "suggestion": "Add one sentence: the tooth that moves the same way as the tube is the palatal one; the one that moves the opposite way is facial (with a supporting citation)."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Shared box: '(Parent, eight months)' can be misread, since it does not say what the eight months refers to. 'Plays soccer.' also has a period that the other bullets lack.",
+    "suggestion": "Put the duration in the quote or history, e.g. 'Tooth 9 came in eight months ago', if that is what is meant, and drop the period."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Tagged cognitive level 2, but the item is direct recall of one AAPD sentence (six months, clinical plus radiographic). Nothing in the box has to be interpreted.",
+    "suggestion": "Tag it cognitive level 1, or have the student apply the interval to a dated visit."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not say what happened to retained tooth E when the extra tooth was removed; R03 later says it exfoliated.",
+    "suggestion": "Optional: 'After the extra tooth is removed and tooth E is left to exfoliate, ...', if that is the intended plan."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Remains in its original position' does not say how this was established. An unerupted tooth's position can only be judged on a radiograph.",
+    "suggestion": "Write 'a radiograph shows tooth 8 still in its original position a year after the extra tooth was removed'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The screen-reader text says the dark area is around an unerupted premolar's crown and 'attached at the neck of the tooth', which states the defining feature of a dentigerous cyst. The alt text of the other images in this batch stays neutral.",
+    "suggestion": "Describe the position only: an unerupted tooth low in the bone, a large round well-defined dark area, and the neighboring teeth. Drop 'attached at the neck of the tooth'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue 'Find the crown inside the dark area: that tooth names the cyst' can be read as meaning that any lucency around a crown is a dentigerous cyst. The explanation says the image is not proof but names only a cyst from a primary molar as a mimic; an odontogenic keratocyst or unicystic ameloblastoma can also surround a crown.",
+    "suggestion": "Limit the cue to finding the tooth, e.g. 'Find whose crown is inside the dark area; the microscope confirms the cyst', and mention the other pericoronal mimics if a cited fact supports it."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 1 looks too easy: the student must identify a displaced premolar on a blurred cropped panoramic image and tell tooth 20 from tooth 21.",
+    "suggestion": "Tag it difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem and explanation speak of 'areas', and the explanation calls radicular cysts 'round lucencies', but the image shows one joined, shallow W-shaped radiolucency. The explanation never describes what is on the radiograph.",
+    "suggestion": "Add a sentence such as 'The radiograph shows a shallow radiolucency running across the apices of teeth 24 and 25', and use 'area' or 'joined areas' throughout the set."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says root canal treatment would 'leave the areas unchanged'. R07 teaches that these areas do change, maturing to radiopaque.",
+    "suggestion": "Write 'and would not treat the areas' or 'and would not alter their course'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why line D's infection risk rests on one case report of florid disease, where the risk was tied to densely mineralized tissue. Her lesion is still radiolucent, so this reason fits weakly. The first reason (the diagnosis is already clear) is enough for the key.",
+    "suggestion": "Lead with the diagnosis being clear without tissue, and soften the rest to 'surgery would add risk for no benefit'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation and why line B say normal bone fills in after an infected pulp is treated. That is correct, but none of the cited facts supports it.",
+    "suggestion": "Add a cited fact on periapical healing after root canal treatment."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue capitalizes BLAST, which has no link to fusion with the root, so the emphasis does not help recall.",
+    "suggestion": "Tie the cue to the contrast, e.g. 'Cementoblastoma: cemented to the root. Cemento-osseous dysplasia: separate from it.'"
+   }
+  ]
+ }
+]

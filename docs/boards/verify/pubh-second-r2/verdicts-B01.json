@@ -1,0 +1,82 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem asks whether Medicare will pay; A, B and D all say it will in some way and only C says it will not, so C stands out as the odd one.",
+    "suggestion": "Give two 'covered' and two 'not covered' options, for example 'Not covered until her Part B deductible is met' or 'Not covered because root surfaces are billed to Part D'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C ('with no records shared by her providers') is contrived and easy to discard, and it repeats B's treatment wording.",
+    "suggestion": "Replace with a realistic limit, such as 'Extraction of tooth 30 only, never treatment that keeps the tooth'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "B, 'an added benefit whose dental coverage each plan chooses to set', is muddled.",
+    "suggestion": "'Through an optional extra benefit that some plans choose to offer'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B, C and D are easy to reject ('enough on its own', 'reserved for children'), so A follows by elimination.",
+    "suggestion": "Add a closer distractor, such as a single yearly varnish application."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "R05's explanation already says varnish is the only professional option under age 6, so the two items overlap if served close together.",
+    "suggestion": "Keep R05 away from this item, or cut that sentence from R05."
+   }
+  ]
+ }
+]

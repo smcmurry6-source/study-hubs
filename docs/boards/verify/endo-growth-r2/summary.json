@@ -1,0 +1,316 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0173",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only finding localized to a cusp. A and D concern the whole tooth and B concerns an entire side. The stem asks for localization within tooth 14, so the spatial scale of the answers strongly cues C.",
+          "suggestion": "Replace A with a second cusp-specific finding, such as a wear facet on the distobuccal cusp. Explain that the facet marks past loading whereas selective bite testing reproduces her complaint."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem already identifies tooth 14 and asks for localization within it. A is the only option that identifies any part of the tooth. B and C describe the whole tooth, and D identifies only a side. A student can select the most anatomically specific answer without knowing the diagnostic value of cusp loading.",
+          "suggestion": "Give another option comparable anatomic precision. For example, add a marked occlusal contact on the distobuccal cusp to the findings and replace C with that finding. Explain why reproducing the familiar pain under isolated loading is more informative than a contact mark alone."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The finding of normal percussion is in the box, but the cited records do not address what percussion assesses in A.",
+          "suggestion": "Add EN-14, already used in R06, and explain that percussion assesses tenderness of the supporting tissues and cannot visualize the fracture line."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B describes new tenderness to both percussion and biting, although the initial bite test already reproduced pain.",
+          "suggestion": "Use 'New tenderness to vertical percussion' for B so the change from baseline is clear."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C describes tenderness to both percussion and biting as new, although biting already reproduces her pain at baseline.",
+          "suggestion": "Change C to 'New tenderness to vertical percussion' to make the change from baseline clear."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D is the best offered plan for timely cuspal coverage. The crack ending short of the chamber floor does not establish that sufficient sound coronal structure remains for an onlay, a case-specific choice under EN-115.",
+          "suggestion": "State that sound axial walls and accessible margins remain after removal of the amalgam, or key prompt cuspal coverage without specifying the design."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The rationale for A infers that tooth 8 can be kept. The intact crown and periodontal findings favor retention, but extraction also removes the source and EN-98 makes patient preference relevant.",
+          "suggestion": "State that tooth 8 is restorable and that she prefers to keep it. This makes the reason to prefer D over A explicit."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0172",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0110",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "C makes a prevalence claim about amoxicillin resistance. Neither EN-20 nor EN-94 addresses susceptibility rates. The explanation shows that resistance is unnecessary for persistence, which does not establish whether most canal bacteria are resistant.",
+          "suggestion": "Change C to 'Persistence of the infection proves that the canal bacteria resist amoxicillin.' The existing explanation about susceptible bacteria surviving inadequate drug exposure then directly refutes C."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "A makes a claim about the prevalence of amoxicillin resistance. Neither EN-20 nor EN-94 reports susceptibility data. The observation that susceptible organisms can persist explains D but does not refute the claim that most organisms are resistant.",
+          "suggestion": "Replace A with a mechanism the records address, such as “Oral antibiotics require blood flow inside the pulp to reach the tissues around the root.” Explain that those tissues have their own vascular supply."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D says the drug cannot reach the canal, whereas the explanation says it cannot reliably reach canal bacteria. EN-20 specifically describes advanced liquefaction necrosis, which the case does not directly document.",
+          "suggestion": "Use the more precise wording in D, such as “Loss of pulpal blood flow limits antibiotic delivery to bacteria in the canal.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The rationale for A lists biting as a possible independent trigger and then broadly says tooth 19 is not tender. The box reports negative percussion and palpation only. Those findings and the film support C under EN-8.",
+          "suggestion": "Add that biting is painless or limit the explanation for A to the absence of reported bite pain and the negative percussion and palpation findings."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation for B rules out tenderness more broadly than the examination documents. EN-9 includes pain on biting even when percussion and palpation are negative. D still best fits the reported findings.",
+          "suggestion": "Add that biting on tooth 19 is painless to the clinical findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0133",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0176",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Selecting C tests the chemical classification of a dental material. FK6 describes the underlying pathology in the case, but this item asks only what type of cement MTA is.",
+          "suggestion": "Use the foundation knowledge category for chemistry and dental materials."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The rationale for C says waiting delays the coronal seal. A core or interim restoration can already provide a seal while the crown is pending. EN-114 specifically supports prompt definitive restoration.",
+          "suggestion": "Say that the post retains the core and that waiting for healing delays definitive cuspal coverage."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The rationale for D assumes that waiting for a crown delays the coronal seal. A bonded core could already seal the access while the cusps remain unprotected.",
+          "suggestion": "Keep the point that a post retains a core and explain that waiting delays definitive cuspal coverage."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0175",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-peds-0146",
+  "key": "B",
+  "sure": [
+   61,
+   67
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "An unerupted upper first permanent molar at age 6 with a bitewing asking about its front edge against tooth J suggests classic ectopic eruption, though the lower molars only just erupting and normal gum over both sides also fit normal timing with a clear path.",
+   "Lower first molars are erupting while the upper ones are missing at age 6, and asking where the front edge of tooth 14 sits against tooth J on a bitewing suggests ectopic eruption caught on the back of J, though 'Is that normal?' leaves room for a normal path."
+  ]
+ }
+]

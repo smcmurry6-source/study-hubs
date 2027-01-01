@@ -1,0 +1,14 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "D alone begins with 'They', so the options are not parallel.", "suggestion": "D: 'Most teeth later lost are correctly flagged in advance'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "C and D extract a firm molar, so extracting the hopeless tooth and keeping the other is easy to guess; only B tests the timing rule.", "suggestion": "For example, D: 'Keep tooth 15 until step 3 and schedule tooth 30 for root resection now'."},
+    {"check": "style", "severity": "low", "detail": "Starting every option with 'Consider' makes B ('Consider no extraction until...') awkward.", "suggestion": "Move 'consider' into the stem and begin options with the action."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The box writes 'mobility >=2'.", "suggestion": "Use 'mobility of degree 2 or more'."}
+  ]}
+]

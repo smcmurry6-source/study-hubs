@@ -1,0 +1,133 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph shows a brown, defective-looking lower molar and what look like dark areas on the upper molars. The box describes only an intact amalgam in tooth 30 and says it is not seen clearly, so a student may read the visible tooth as a sharp or carious irritant.",
+    "suggestion": "Add a short finding that no sharp or broken tooth edge touches the lesions, or crop the image."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph appears to show dark material or staining on the upper molars of the same side, but the box names only the tooth 30 amalgam. This does not change the key, because the left side has no restorations.",
+    "suggestion": "State whether tooth 30 is the only restoration on the right side."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation, why D and the memory cue present an antifungal as routinely given with the topical corticosteroid. WRL-14 supports this from one review, but many clinicians add an antifungal only when candidiasis is present or develops.",
+    "suggestion": "Say an antifungal is often added, or is added if Candida appears, and soften 'antifungal alongside' in the cue."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "WRL-14 does not support why B (systemic corticosteroid kept for severe or widespread disease) or why C (tacrolimus as second line). Both claims are clinically correct.",
+    "suggestion": "Cite a record that covers second-line and systemic therapy."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem never says she was treated, so 'without drugs' in A and 'The same medicines' in C have no referent. C could even be read as her levothyroxine and lisinopril.",
+    "suggestion": "Start the stem 'Four months after treatment' and write C as 'Continued daily mouth medicine for life, to keep the soreness away' without naming the drug, which would give away R04."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C ('every day for life') is easy to discard.",
+    "suggestion": "Offer a time-limited but still unneeded option, such as continuing the medicine until the white lines clear."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box does not say the patch is uniformly white, and the photograph shows red mucosa along its irregular edges. R10 later assumes a homogeneous baseline.",
+    "suggestion": "Add 'evenly white, with no red areas within it' to the findings."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The key B is the only option that commits to nothing. A, C and D each make a categorical claim ('Dysplasia is present', 'Invasion is ruled out', 'Dysplasia is ruled out'), so a test-wise student can pick B without knowing that leukoplakia is a clinical term.",
+    "suggestion": "Soften at least two distractors into plausible hedged claims, for example 'Extra keratin is the expected finding; dysplasia is unlikely', 'Some dysplasia is expected; its grade is still unknown' and 'Dysplasia is possible; invasion would have made the patch firm'. Update the why lines to match."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem removes both cytology exceptions (he accepts any test, a surgeon is nearby) and C's 6-month delay is implausible, so A is fairly easy.",
+    "suggestion": "Shorten C to a 2-week recheck only if the why line is rewritten to say the patch has already persisted for months; otherwise leave as is."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is readily picked from general knowledge: A is implausible and B and C are weak. The difficulty 1 tag reflects this.",
+    "suggestion": "Optionally replace A with a more tempting choice, such as switching to nicotine-containing electronic cigarettes with no plan to stop, and add a why line that fits."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The student-facing explanation names 'a 2025 meta-analysis (Pimenta-Barros)' although it quotes no number.",
+    "suggestion": "Say 'in a recent meta-analysis' or drop the attribution."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The answer assumes the starting patch is homogeneous, which the box does not state.",
+    "suggestion": "Put 'an evenly white patch' in the stem or the box findings."
+   }
+  ]
+ }
+]

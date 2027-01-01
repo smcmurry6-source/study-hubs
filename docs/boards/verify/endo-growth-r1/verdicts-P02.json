@@ -1,0 +1,84 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation for B says that the pulp ‘would give lingering pain to cold.’ EN-4 lists lingering thermal pain as a descriptor, and the B rationale itself allows spontaneous pain. A brief response alone cannot exclude symptomatic irreversible pulpitis.",
+        "suggestion": "Say that the symmetric brief cold responses and seconds-long attacks triggered by touching the lip favor C over B. Describe lingering thermal pain as a common finding in B."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C alone offers a qualified possibility (‘also fits’). A, B and D each try to localize the source from the same nonspecific observation. The unmatched ‘also’ cues the cautious answer even without knowing how anesthesia affects neuralgic attacks.",
+        "suggestion": "Ask which mechanism could account for relief given the lip trigger and normal dental tests. Use parallel mechanisms for all four options, including temporary blockade of sensory input from the trigger zone for C."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, B and C all repeat ‘of tooth 14’ from the stem. D is the only option without that ending.",
+        "suggestion": "Remove ‘of tooth 14’ from A through C. The stem already identifies the tooth."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The imaging limitations in EN-46 concern vertical root fractures. B applies them to a fine coronal crack beside an amalgam. The artifact concern is reasonable, but the record provides indirect support for this application.",
+        "suggestion": "Cite a source on CBCT detection of coronal cracks in restored teeth or focus B on the potential for metal artifacts to obscure detail."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B alone explicitly places the finding ‘by the crack.’ That wording supplies the connection the student is asked to infer and makes B stand out from the three unlocalized changes.",
+        "suggestion": "Use ‘An isolated 8-mm probing depth on the palatal surface’ for B. The baseline 2–3 mm measurements already establish the change."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item asks the student to interpret a diagnostic finding. No management decision is requested, despite the ‘phase plan’ tag.",
+        "suggestion": "Change the phase to dx."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation drops the MOD qualifier from A and B when it says a bonded composite or new amalgam does not cover the cusps. Cuspal coverage depends on restoration design, and a bonded composite can also be used for cusp coverage.",
+        "suggestion": "Describe A and B as intracoronal MOD restorations in the options and refer to ‘the two intracoronal MOD restorations’ in the explanation."
+      }
+    ]
+  }
+]

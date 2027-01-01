@@ -1,0 +1,253 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Option A is the only hedged, compound option ('with or without fluoride varnish'), which marks it as the careful answer.",
+    "suggestion": "Shorten A to 'A resin-based pit-and-fissure sealant' and keep the varnish point in the explanation, or give one distractor a similar qualifier."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Stem says 'ADA and AAPD guidelines'; the 2018 nonrestorative guideline is ADA alone, the 2016 sealant guideline is ADA/AAPD. Not wrong, but loose.",
+    "suggestion": "'According to the ADA 2018 and ADA/AAPD 2016 guidelines'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line B says CPP-ACP is simply 'not among the treatments the ADA lists'; the ADA actually suggests AGAINST 10% CPP-ACP for noncavitated coronal lesions when other agents are available (NRT-6), which is the stronger teaching point.",
+    "suggestion": "B: 'The ADA 2018 panel suggests not using 10% CPP-ACP for noncavitated coronal lesions when fluoride, sealants or resin infiltration are available.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 3 is high for recalling a ranked list once the lesion is named in the stem as a distal lesion.",
+    "suggestion": "Cognitive level 2."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem hands over the risk level, so the case box (sports drinks, snacking, recent restorations, mother's caries, once-daily brushing) is not used; the item becomes pure recall.",
+    "suggestion": "Optional: ask for the recall interval 'based on his caries risk' so the student has to classify him as high risk first (difficulty 2)."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The lesions are 2 months after debonding, plaque-covered with inflamed gingiva (active). Infiltration is usually done after plaque control and a remineralization period; the item does not say so, and could teach that infiltration is the immediate step.",
+    "suggestion": "Add one line to the explanation: control plaque and gingivitis (and allow some months of remineralization) before infiltrating; or add 'once his plaque control has improved' to the stem."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line C says covering the lesions 'removes sound enamel'; direct composite veneers can be placed with little or no preparation. The real reason is that the stem excludes drilling and veneers are more invasive and costly than needed.",
+    "suggestion": "C: 'Veneers usually need some enamel reduction and cover rather than treat the lesion; the micro-invasive infiltration masks it without preparation.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'No fluoride exposure' (moderate risk) is assumed from unfluoridated well water, but the box does not say whether she uses fluoride toothpaste, and well water can contain natural fluoride. Why line C asserts no fluoride exposure.",
+    "suggestion": "Add 'no fluoride toothpaste used' to the history, or reword C's why to 'even if her water counted as no fluoride exposure (moderate risk)...'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The 1 mm threshold rests on one narrative review, and a radiographic RDT estimate is imprecise. The stem's 'generally' hedges this adequately.",
+    "suggestion": "None needed; keep 'generally' in the stem and key."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Tagged CC21 while the companion carious-tissue-removal items (R08) are CC30; inconsistent content-category tagging within the case set.",
+    "suggestion": "Align the cc tag with R08 (or confirm CC21 is intended for treatment planning)."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'In the ADA's terms of soft, firm and hard dentin' can read as if the ADA 2023 guideline sets the peripheral end point; that end point comes from the BDJ 2023 guide/ICCC consensus, not ADA.",
+    "suggestion": "'Using the terms soft, firm and hard dentin, to what end point...'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "R07 teaches 'prioritize selective over non-selective (to hard dentin)', and R08 keys hard dentin; students may see a contradiction.",
+    "suggestion": "Add to the explanation: selective removal still takes the periphery to hard dentin; only the pulpal wall is left softer."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem defines the key: 'Placing a material straight onto it, with no pulp tissue removed' is the glossary definition of a direct pulp cap, and it explicitly rules out both pulpotomies. 'Straight onto' echoes 'direct' only in option C, so the item is answerable from the wording.",
+    "suggestion": "Describe the action without the defining words, e.g. 'Hemostasis is reached with a saline-moistened pellet and calcium silicate cement is placed over the exposure; what is this procedure?' Pulpotomy options then require knowing no tissue was removed."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why lines A, B and D are circular ('a separate vital pulp therapy technique') and do not teach what separates them: indirect capping covers a thin layer of remaining dentin with no exposure; partial pulpotomy removes 1-3 mm of coronal pulp; complete pulpotomy removes the coronal pulp to the canal orifices.",
+    "suggestion": "Rewrite each why line with the defining feature of that procedure."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The lesion is occlusal-distal; 'while the mesial outline is extended' implies extension into sound tooth, which conflicts with the minimal-intervention teaching of R07/R08 in the same set.",
+    "suggestion": "'While the bur refines the mesial wall of the preparation...' or similar."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 3 with difficulty 1 for a definition item is inconsistent.",
+    "suggestion": "Cognitive level 1-2."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "In an 81-year-old, 'advanced cavitated lesions: facial of teeth 6 and 11' reads as cervical/root caries, for which ADA 2018 has a separate root-surface recommendation (e.g., annual 38% SDF, 5,000 ppm fluoride). The explanation relies on the lesions being coronal, but the box never says so.",
+    "suggestion": "Write 'coronal' in the findings: 'Advanced cavitated coronal lesions (enamel margins, no root surface involved): facial of teeth 6 and 11, occlusal of tooth 19.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "BP written 'mmHg'; the rest of the batch uses 'mm Hg'.",
+    "suggestion": "'132/78 mm Hg'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "SDF on the facial of teeth 6 and 11 will stain visible anterior surfaces; the explanation mentions blackening but the item could note informed consent on esthetics.",
+    "suggestion": "Keep; optionally add 'esthetic consent matters on teeth 6 and 11'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option C (wait until fully erupted) is common practice; it is wrong only per the guideline the stem names. Acceptable because the stem names ADA/AAPD 2016.",
+    "suggestion": "None required; the why line already cites the guideline."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "RMGIC is also top-tier for posterior Class II and non-amalgam; it is absent from the options, so there is no second key, but the explanation says 'which leaves resin composite' as if it were the only one.",
+    "suggestion": "Explanation: 'which leaves resin composite (or RMGIC, not offered here)'."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The memory cue says 'Anterior Class III (permanent or primary) = nano or hybrid composite'; the cited facts support only permanent teeth (RST-5). The primary-teeth claim is unsupported here.",
+    "suggestion": "Drop '(permanent or primary)' or cite the primary chairside guide's Class III recommendation."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Two options are resin composite subtypes (A and C); a test-wise student picks between the pair.",
+    "suggestion": "Replace A with a non-composite material the guideline did not rank for anterior Class III (e.g., dental amalgam), or accept the pair."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "A 1 mm subgingival Class V margin is routinely isolated with a retraction cord or a 212 retainer clamp, so 'cannot be kept dry' is the item's inference, not a stated fact. Without it, hybrid composite (A) is equally ranked by ADA 2023 and defensible.",
+    "suggestion": "Add to the findings: 'bleeding is not controlled with cord, and a rubber dam retainer cannot be seated' (or 'isolation cannot be achieved'), so the footnote clearly applies."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem asks for 'most appropriate' when the guideline lists three equal options; the key rests only on the 'may be preferable' footnote.",
+    "suggestion": "Stem: 'Given that isolation cannot be achieved, which material does the ADA 2023 guideline note may be preferable?'"
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Some textbooks recommend roughening plus a longer etch on sclerotic dentin, so C is not absurd; the key still follows the cited evidence and C's why explains it.",
+    "suggestion": "Optional: change C to 'Etch the dentin longer instead of roughening it' to make it clearly the inferior choice."
+   }
+  ]
+ }
+]

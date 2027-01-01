@@ -1,0 +1,144 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stated benefit (a more reliable impression and bite over healed posterior ridge) is inferred; CDN-47 supports only that the posterior sites heal first while the front teeth stay.",
+    "suggestion": "Add a supporting quote on the healed posterior ridge, or mark this sentence as clinical reasoning."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Last seen 3 years ago' does not say by whom. The reasoning about tooth 3 depends on the date of the last dental record, not the last sighting.",
+    "suggestion": "Say 'whose last dental visit was 3 years ago'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Early' loading is never defined, though IMP-16 advises naming the scheme. The key does not depend on it.",
+    "suggestion": "Add '(1 week to 2 months after placement)' after 'early'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Option C read literally leaves out his right to refuse treatment; the explanation and the why line supply it.",
+    "suggestion": "Optional: 'His right to choose doesn't extend to treatment outside accepted care'; watch the length."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Takes several kinds of image' leaves it unstated whether this machine can take extraoral bitewings, which the key needs.",
+    "suggestion": "Optional: say in the explanation that the office should confirm its machine has the bitewing program."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D says it 'answers the question', but the explanation says small lesions can be missed.",
+    "suggestion": "Change to 'it can show the contacts between his back teeth'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The scenario is anaphylaxis, yet neither the stem nor the explanation mentions the call to 911. 'Which step was missed?' may make a careful student look for it.",
+    "suggestion": "Add to the stem that another team member is already calling 911, or ask 'Which step in giving the order was missed?'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "OCC-22 says the evidence covers 'mostly' conventional complete dentures, while the key says 'only dentures'. It is true of the reviews as the stem describes them.",
+    "suggestion": "No change needed if the stem keeps its limit to complete dentures."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "CDN-45 is a single case report, and the explanation states the benefit without saying how thin the evidence is.",
+    "suggestion": "Add 'The evidence is mostly case reports'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Home use of the base has no safety instruction; the source patient took it out to eat and sleep.",
+    "suggestion": "Add 'He takes it out to eat and sleep'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option B has a grain of truth: the NTP assessed total fluoride exposure from all sources. Its why line only says that no such conclusion was drawn.",
+    "suggestion": "Say in why B that the review looked at total exposure but did not conclude that 0.7 mg/L water plus other sources lowers IQ."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cited facts cover capacity and guardianship, but none states directly that an adult without a guardian is presumed able to consent or that a parent has no authority by default.",
+    "suggestion": "Add a fact on the presumption of capacity in adults."
+   }
+  ]
+ }
+]

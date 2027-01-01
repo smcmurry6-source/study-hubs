@@ -1,0 +1,181 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem does not name the classification it is asking about. The key and every 'why' line depend on the 2017 AAP/EFP staging chart.",
+        "suggestion": "Reword as 'Under the 2017 AAP/EFP classification, which stage fits his periodontitis?'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which finding in his record, on its own, supports grade C?' implies only one finding does, but his 12 cigarettes a day is also a grade C modifier (the explanation says so). It is not an option, so the key holds, but the stem wording is loose.",
+        "suggestion": "Use 'Which of these findings, on its own, supports grade C?'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option C: five teeth lost to periodontitis over 2019-2024 could be argued to show 'periods of rapid progression' (the grade C case phenotype). Its 'why' line only says tooth loss is a staging criterion.",
+        "suggestion": "Add to C's 'why' line: tooth loss is not a grading criterion. Direct evidence is a change in CAL or bone loss over 5 years; indirect evidence is % bone loss divided by age and the case phenotype."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "A's 'why' line (0.79 falls inside grade B's 0.25-1.0) rests on PS-9. That record's own note says the cut-offs have no quote yet.",
+        "suggestion": "Add the chart's quote for the % bone loss / age cut-offs to PS-9."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The two sources disagree. The box says 'No periodontal chart or radiograph from the past five years', while the stem says 'No earlier charts or radiographs exist'. Also, the 2019-2024 extractions would normally have had radiographs.",
+        "suggestion": "Make the box read 'No earlier periodontal charts or radiographs are available' (as in the second case) and drop the stem's first sentence, or make the two match."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "This item gives away R01's key. The explanation says 'the 2022 stage IV guideline follows for the periodontal part of his care' and the memory cue says 'Stage IV starts the same way'. Both state his stage. Case items also appear one at a time (bank, drill, misses), so a student who meets R03 first learns R01's answer.",
+        "suggestion": "Say it without naming his stage: 'These endpoints come from the EFP S3 guideline for stages I-III; the 2022 stage IV guideline uses the same steps and endpoints for the periodontal part of care, so they apply at every stage.' Change the memory cue to 'Endpoint: no pocket over 4 mm that bleeds, none 6 mm or more. Miss it, consider step 3, at any stage.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "In the INBDE numbering, FK7 is biology of microorganisms, a poor fit for a question on therapy endpoints at reevaluation.",
+        "suggestion": "Make FK6 primary and drop FK7, unless the bank's FK numbering differs."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Carranza's prognosis chapter, which follows Kwok and Caton, lists 'plaque and calculus' as a local factor and 'plaque control' as an overall, patient-level factor. A bare 'Plaque on 55% of tooth surfaces' can be read either way. The other options are clearly tooth-level, so A is still the best answer.",
+        "suggestion": "Make A clearly patient-level: 'His plaque control: plaque on 55% of all tooth surfaces'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Which factors count as general and which as local in Kwok and Caton rests on a secondary paper's paraphrase (PR-1's note: not the original 2007 paper).",
+        "suggestion": "Cite Kwok and Caton 2007 (J Periodontol) or Carranza's prognosis chapter directly when available."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for an item that sorts a finding into a named system's category.",
+        "suggestion": "Tag cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only 'Generalized' option; the two 'Localized' options (B, C) are both wrong. R08 has the same pattern (the key is the only 'Localized' option and both 'Generalized' options are wrong). Across the bank, 'the conclusion that appears once is the key' works every time.",
+        "suggestion": "In one of the two extent items, make the key one of the two options that share a conclusion. For example, in R08 use two 'Localized' options with different reasons, one of them the key."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'under 30% = localized, otherwise generalized' leaves out the molar/incisor pattern, which option A offers.",
+        "suggestion": "Use 'Count teeth with attachment loss: under 30% = localized, 30% or more = generalized; molar/incisor pattern only when the disease is confined to those teeth.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key (C) is the only option that carries a worked figure (0.7), and it is slightly the longest. The distractors carry sweeping words ('at any level', 'each', 'not counted', 'until'), so a test-wise student can pick C without knowing the cut-offs.",
+        "suggestion": "Give the distractors specific wrong numbers, e.g. A: 'Grade C: her HbA1c of 6.8% is over the 6.5% diagnostic cutoff for diabetes'; D: 'Grade A: a ratio of 0.7 is under the 1.0 cutoff'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Part of the key (0.7 = grade B) rests on PS-9's cut-offs, which have no quote yet. The other parts (start at B, the two modifiers) are quoted in PS-7 and PS-10.",
+        "suggestion": "Add the chart's quote for the cut-offs (<0.25, 0.25-1.0, >1.0) to PS-9."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's 'why' line leaves out that grade A also needs a non-smoker, and she smokes 5 a day.",
+        "suggestion": "Add: 'and smoking fewer than 10 a day is itself a grade B modifier.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Nothing in the box supports A's premise, 'teeth in both arches are involved'. Both sites described (teeth 3 and 14) are maxillary. A student can rule A out on that alone instead of on the extent rule.",
+        "suggestion": "Change the box finding to 'Attachment loss on 8 of the 28 teeth, in both arches (molars, premolars and canines)', so A is wrong only for its reasoning."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only 'Localized' option and both 'Generalized' options are wrong: the same pattern as R05 (see there).",
+        "suggestion": "Change the pattern in one of the two items, e.g. add a second 'Localized' option here with a wrong reason ('Localized: only 2 teeth have pockets of 5 mm or more') in place of A or C."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D's 'why' line is weak. The stem asks only about staging, but the line leans on grading (% bone loss divided by age). PS-3 says stage is set by CAL first, with bone loss used only when CAL is unavailable, so 'staging relies on probing' is partly defensible. D is still wrong because the stage's complexity factors (vertical bone loss of 3 mm or more) and bone loss into the middle third are radiographic findings.",
+        "suggestion": "Rewrite D's 'why' line: 'Staging also needs radiographs: bone loss into the middle third and vertical defects of 3 mm or more, both on the staging chart, are read from them (and % bone loss divided by age sets the grade).'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'she has no furcation involvement', but the box only rules out Class II or III involvement.",
+        "suggestion": "Say 'she has no Class II or III furcation involvement'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C's 'why' line calls her 6 mm pocket 'a stage III complexity factor', which hints at R06's key if this item is met first (case items appear one at a time in the bank and drill).",
+        "suggestion": "Say 'a staging complexity factor found by probing' without naming the stage."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "In the INBDE numbering, FK1 (molecular, cellular and systems-level structure and function) does not fit a question on choosing an imaging method.",
+        "suggestion": "Tag FK3 (physics and chemistry of technologies, including radiography), or FK10 if the point is weighing a systematic review, unless the bank's FK numbering differs."
+      }
+    ]
+  }
+]

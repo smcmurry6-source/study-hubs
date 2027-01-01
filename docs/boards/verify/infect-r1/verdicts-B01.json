@@ -1,0 +1,21 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The case box casts a staff member (the infection-control coordinator) as the 'Patient' and the Chief Complaint is a report, not a patient's words. The format fits awkwardly, but the content is sound.","suggestion":"Accept as an office-scenario box, or relabel the field (for example 'Person') if the format allows."},
+ {"check":"giveaway","severity":"low","detail":"The box line 'Pouches are stacked flat in the trays on busy days' points straight at operator error, which nudges students toward B.","suggestion":"Optional: bury it among other neutral workflow details so it reads less like a planted clue."}]},
+{"id":"R03","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"Case-set leak: R03's stem ('The staff stops stacking pouches and corrects how the trays are loaded, but the repeat spore test ... also grows') tells the student that R02's path was to review loading and retest. If both items can be seen before R02 is answered, that gives away R02's key (B).","suggestion":"Make sure R03's stem is shown only after R02 is answered. If the format can't guarantee that, reword it neutrally, e.g. 'A second spore test from autoclave B, run after the first result, also grows.'"},
+ {"check":"rationale","severity":"medium","detail":"The explanation's last sentence, 'This is the same conservative handling CDC applies to any positive test from a method other than steam', is inaccurate. CDC's conservative approach for non-steam methods treats items as nonsterile and recalls or quarantines them after a single positive, until a repeat BI is known. It does not include the repair/exact-cause requirement or the three empty-chamber challenges that SM-3 attaches to a repeat steam positive. The sentence mixes up two different rules.","suggestion":"Delete the sentence, or replace it with: 'For sterilizers other than steam, CDC treats even a first positive this conservatively: items since the last negative test are considered nonsterile and recalled or held.'"}]},
+{"id":"R04","verdict":"pass","issues":[]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation says 'CDC sets 500 CFU/mL'. The fact record notes that 500 CFU/mL is the EPA drinking-water standard, which CDC adopts. The item doesn't teach that origin, though it is a commonly tested point.","suggestion":"Add to the explanation: '500 CFU/mL, the EPA standard for drinking water that CDC adopts for treatment water.'"},
+ {"check":"style","severity":"low","detail":"The box again casts the dentist-owner as 'Patient', and the history header reads 'Background and/or Patient History' rather than 'History'.","suggestion":"Keep the header consistent with the house format."}]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The key is the only option that says 'sterile' twice (solution and device). D softens this by also saying 'sterile water'.","suggestion":"Optional: rephrase D as 'Sterile saline placed in a freshly disinfected reservoir bottle' so both options are equally 'sterile'."}]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Only the key adds a second, verifying step ('then retest'), which makes it look more complete than the single-action distractors.","suggestion":"Optional: give one distractor a follow-up too, e.g. C 'Extend each line's start-of-day flush from 2 to 5 minutes, then retest'."}]},
+{"id":"R08","verdict":"pass","issues":[]},
+{"id":"R09","verdict":"pass","issues":[]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Positive for circulating hepatitis C virus' is a roundabout way to say HCV RNA positive, which is the trigger CDC 2020 names.","suggestion":"Write 'The source patient's HCV RNA test is positive'."}]}
+]

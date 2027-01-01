@@ -1,0 +1,39 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "D says infection 'of the socket', although the cheek swelling, node and fever show it has spread beyond the socket.", "suggestion": "D: 'Postoperative infection of the extraction site'."},
+    {"check": "tags", "severity": "low", "detail": "Phase is '-' on a diagnosis item; other items in this batch are also untagged.", "suggestion": "Set phase dx here and fill the other missing phases."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "Naming two reviews in the stem (Sarikov 2014, Tank 2025) is unlike a board item and the answer does not depend on them.", "suggestion": "Drop the lead-in: 'What is the best management now?'"}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A, C and D all delay or downgrade care for a lethargic, febrile patient with an eye swelling shut, so B can be chosen without any dental knowledge.", "suggestion": "Include a believable urgent rival, e.g. 'Extract tooth 11, drain, start antibiotics and recheck tomorrow'."},
+    {"check": "ambiguity", "severity": "medium", "detail": "The key, 'Send him to a hospital specialist immediately', leaves open that a dizzy, lethargic, possibly septic patient gets himself there; the explanation says emergency services.", "suggestion": "B: 'Call emergency services for immediate hospital transfer'."},
+    {"check": "style", "severity": "low", "detail": "The stem keys on UK guidance for a US board exam, and 'My cheek swelled shut' is odd wording.", "suggestion": "Drop the FGDP/FDS lead-in (cite it in the explanation) and use 'My eye is swelling shut and I feel dizzy'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "This is pure recall (the box plays no part in the answer) but is tagged cognitive level 2.", "suggestion": "Tag level 1, or drop the patient box."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Position B and class II are each the most repeated value across the options, so their combination (A) can be guessed.", "suggestion": "Use a full grid: B/II, B/III, C/II, C/III."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The next item's stem ('Further imaging confirms...') shows that more imaging was done.", "suggestion": "Keep the case set locked in order so the next stem cannot be read before this is answered."},
+    {"check": "style", "severity": "low", "detail": "'the AAOMS review' is not identified, and the advice to use CBCT when signs are present is mostly from the cited study.", "suggestion": "Stem: 'which next imaging step is most appropriate'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "'Observation with no further review' is a strawman.", "suggestion": "D: 'Observation with yearly radiographic review'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'within some weeks' in the key is vague.", "suggestion": "B: 'refer if not resolving by about 4 to 6 weeks'."},
+    {"check": "rationale", "severity": "low", "detail": "Why A speaks of 'numbness after extraction', but the previous item had him undergo coronectomy.", "suggestion": "Say 'after third molar surgery'."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The cited fatal reactions followed socket irrigation, not the gel, and the cited Cochrane review says intrasocket gels do not appear to cause adverse effects; yet the key pins 'rare severe allergy' on the gel 'according to' both sources.", "suggestion": "Make the harm claim about intra-alveolar chlorhexidine in general: stem 'which statement about putting chlorhexidine in the socket is accurate', and explain that the fatal cases were with irrigation and that Ghosh extends the caution to intra-alveolar use."}
+  ]},
+  {"id": "R11", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "D, 'Watching breathing rate and full sentences', reads awkwardly.", "suggestion": "D: 'Monitoring respiratory rate and ability to speak in sentences'."}
+  ]},
+  {"id": "R12", "verdict": "pass", "issues": []}
+]

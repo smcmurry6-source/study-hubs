@@ -1,0 +1,137 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Answerable without knowing anything about laser fluorescence. The findings say the filling is 'stained brown all over', and D (polish) is the only choice that deals with stain. A and B are already ruled out by the box itself (no shadow, edges closed and hard), and C is ruled out by the low enamel reading, so a student reaches D by elimination without knowing that stain raises the reading.",
+        "suggestion": "Make the stain one finding among several instead of the headline (for example 'composite filling, several years old, brown surface stain; margins closed and hard') and replace C with a choice that someone who doesn't know the stain effect would pick, such as 'Take a second bitewing at a different angle to look for decay under the filling'. Its why: the device is reacting to the stain, and another image adds dose without explaining the reading."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why A says decay under the whole filling 'would usually show as a shadow on the bitewing or a soft edge', and the explanation leans on the clear bitewing. No cited record supports 'usually', and CDX-9 says radiographs can't easily separate a restoration from its interface with the tooth.",
+        "suggestion": "Soften why A: 'Nothing here points to decay under the filling: no shadow on the bitewing, no soft or open edge. The stain explains the reading.' Keep the advice to look again if the edge still reads high after polishing."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C counts lost teeth but gives no follow-up time. Few root-filled teeth are lost in the first year or two, so a careful student may think the study in C could not show a difference.",
+        "suggestion": "Add the same time frame to B and C, for example '...and compare how many teeth are lost over 10 years' and '...how many teeth are retreated over 10 years'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem states both halves of the mismatch in plain numbers: the label is for 'age 12 and up' and the patient is '6-year-old'. Anyone can see that the software wasn't made for this child and pick A, the only choice that sets the software aside. The one piece of dental knowledge in the item (tooth S is a primary molar) is never needed. C and D both keep relying on the software, so they fall for the same reason.",
+        "suggestion": "Take the age out of the stem's label and let the tooth letter carry the mismatch: 'Its label covers bitewings and periapicals of permanent teeth... On a 9-year-old's bitewing, the dentist sees a faint shadow on tooth S...'. The student then has to know that S is a primary tooth. Put 'age 12 and up' in the explanation."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the result can't count either way but never says the software shouldn't be relied on, or run, for patients outside its label. That is the habit the item should leave behind.",
+        "suggestion": "Add one sentence: 'For a child this age, use a version cleared for primary teeth or read the image without the software.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem says only that 'something in the soft tissue has calcified' and doesn't say where to look. The crop also shows many small bright flecks over the ramus and angle, which is just how the item describes tonsil stones ('a cluster of small, bright white spots over the ramus'), so a student who notices the flecks first has a fair case for D. Why D has to explain them away as 'the pattern of the bone', and no cited record supports that reading (RXI-26 covers only the band).",
+        "suggestion": "Put an arrow or a box on the band and ask 'What is the calcified structure at the arrow most likely to be, and what should the dentist do?'. That tests recognition without naming the shape or the site, and takes the flecks out of play."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The image is only 243 x 278 pixels, smaller than a 300 px phone view, so enlarging it adds no detail. The band is a faint pair of gray lines lying between the brighter back edge of the ramus and the ear lobe shadow, and it is easy to miss or to confuse with the edge of the ramus.",
+        "suggestion": "Cut the crop again from the largest version of the source figure (at least 600 px wide), tighter on the ramus and the area behind it, with the arrow above. If the source has no larger version, use a clearer case."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why A says a salivary stone is 'a round or oval lump, not a long band' as a flat rule (stones in the duct can be elongated), and 'Most form in the submandibular gland' isn't in the cited records.",
+        "suggestion": "Say 'A stone is usually a round or oval lump. Submandibular stones show near the body of the jaw or in front of its angle, not behind the ramus.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "Why D says dense bone 'blends into the bone around it'. The cited record says the opposite: RXD-12 calls idiopathic osteosclerosis a 'defined' opacity and quotes 'a well-defined radiopaque, round, elliptical or spiculated mass'. What separates it from this image is the missing dark rim and the missing tooth shape, not a blurred border.",
+        "suggestion": "Rewrite why D: 'Dense bone is a solid white patch with no dark rim around it and no tooth shape. This has the outline of a crown inside a dark sac.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the crown 'overlaps the root above it' and that this doesn't prove harm. On the image the root of the tooth at the left edge seems to stop at the sac and its end can't be seen, so resorption can't be ruled out either. Students are told not to worry but not how to check, even though leaving the tooth depends on it not harming its neighbors.",
+        "suggestion": "Say 'The end of the root above it can't be seen here, so check that root with an image from another angle before deciding to leave the extra tooth.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Answerable with arithmetic alone. The stem supplies both doses, both image counts, the assumption that each image has an equal share, and even the reminder to count the extra images. The one radiology fact worth knowing (a rectangular collimator cuts the dose to about one fifth) is handed over, so someone with no dental training gets B.",
+        "suggestion": "Ask for the judgment and take the doses out of the stem: 'An office switches from a round to a rectangular collimator. Cone cuts go up, and each full-mouth series now takes 24 images instead of 19. The manager wants to go back to round to protect patients. What should the dentist say?' Key: keep the rectangular one and train the staff, because the dose per patient is still far lower. Wrong choices: go back because the retakes cancel the savings; go back until cone cuts fall to the old rate; keep it but stop retaking cone cuts. Move the 171, 35 and one quarter math to the explanation."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK10 (research methods and analysis) is a loose fit for a question about how collimation and retakes change the dose.",
+        "suggestion": "Consider FK3 (physics of technologies and materials), as the other radiation physics items in this batch use."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Treat with varnish and follow' gives no interval, though the cited guideline (NRT-4) does. Without it the teaching is a little thin for a student who has to act on it.",
+        "suggestion": "In the explanation, say 'for example with 5% sodium fluoride varnish every 3 to 6 months'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "img-oms-0001",
+  "file": "img-oms-0001.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph, lower right jaw",
+  "alt": "Part of a panoramic radiograph of the lower right jaw. A third molar lies almost flat, with its crown against the back of the second molar and its roots pointing to the left of the image. A thin white line runs from the bottom of the image up to the upper left. The root ends meet this line, with no gap visible between them.",
+  "shows": "Impacted lower right third molar (48 / #32) lying almost horizontally, its root ends reaching the upper border of the mandibular canal with no bone visible between them. The source calls the tooth intimately related to the inferior alveolar nerve on this radiograph and found the nerve crossing its mesial roots on CBCT. Whether the root crosses or only meets the canal can't be read here, and neither can the canal's second border.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10945869/",
+  "figure": "Figure 1, panel A",
+  "title": "Coronectomy of impacted mandibular third molars: a clinical and radiological retrospective case series study with 2-9 years of follow-up",
+  "author": "Bernabeu-Mira JC, Peñarrocha-Oltra D, Peñarrocha-Diago M",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "changes": "Cropped to the third molar, the back of the second molar and the nerve canal; panel letter cropped out; enlarged five times; converted to WebP.",
+  "credit": "Bernabeu-Mira JC et al., CC BY 2.5",
+  "sha256": "267ac423642da49903cb79d176953a649bdb837d8c1ad292a76993f13a00ce48",
+  "width": 740,
+  "height": 730
+}

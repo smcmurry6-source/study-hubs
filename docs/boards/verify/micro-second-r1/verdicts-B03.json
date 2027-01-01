@@ -1,0 +1,68 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem says the agent has no DNA or RNA. A (dividing cells) and C (reverse transcriptase) need nucleic acid, and D (driving cell division) does not even answer how new particles are made. B is the only protein-based choice, so no knowledge of prions is needed.",
+        "suggestion": "Replace A, C and D with protein-centered mechanisms, for example 'Mutating the host prion gene so new protein is made misfolded', 'Cleaving normal host protein into infectious fragments' and 'Raising transcription of the host prion gene until protein clumps'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is direct recall tagged cognitive level 3.",
+        "suggestion": "Tag level 2."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A (antiseptic 'restores' sterility) is absurd and even concedes that sterility was lost, D turns on 'only', and C is the one cautious statement and spells out its own reason ('after losing aseptic handling').",
+        "suggestion": "Use believable claims of similar tone, for example 'The forceps stay sterile until they touch blood or saliva', 'The forceps stay sterile because the surface was disinfected first' (in place of B or A) and 'The forceps are now high-level disinfected, which equals sterile'. Shorten C to 'Their sterility can no longer be assured'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D is the only option that mentions resistance, the one quality a sterilizer test would need. A contradicts the stem (preferred over fungal spores because they match them), and B and C describe activity that a dormant spore cannot show.",
+        "suggestion": "Give each distractor a believable testing reason, for example 'They die more easily than other microbes, confirming the minimum temperature', 'They are the most common pathogens on dental instruments' and 'They multiply during the cycle, which magnifies any failure'."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "'Confusing the process with germination reverses dormancy' is garbled and says that a confusion reverses dormancy. Neither the key ('preserve bacterial genomes') nor the explanation states the actual logic: if highly resistant spores are killed, less resistant organisms are expected to be killed too.",
+        "suggestion": "Make D 'They are highly resistant to moist heat, so killing them is a demanding test'. Replace the last sentence of the explanation with that logic, and change the memory cue to 'Kill the toughest spores to show the cycle works'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "high",
+        "detail": "Chronic myelogenous leukemia is now treated with tyrosine kinase inhibitors such as imatinib, not routine cytotoxic chemotherapy. In chronic phase the high white count is largely functioning granulocytes and opportunistic Candida is not a typical hazard. The item teaches an outdated treatment and a misleading link.",
+        "suggestion": "Change the history to 'Acute myeloid leukemia, receiving induction chemotherapy' and the findings to 'High total WBC, mostly blasts; low absolute neutrophil count'. Update the explanation, why lines and facts (the current CML record will not support this)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B is the only acquired defect. A, C and D are inherited disorders, and C (X-linked agammaglobulinemia) does not fit a 58-year-old woman, so B follows from the box without knowing the mechanism.",
+        "suggestion": "Use acquired or leukemia-plausible alternatives, for example 'Loss of antibody-producing plasma cells', 'Excess neutrophil killing that depletes normal oral flora' and 'Depletion of complement proteins'."
+      }
+    ]
+  }
+]

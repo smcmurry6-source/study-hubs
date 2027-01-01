@@ -1,0 +1,24 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The stem says \"that drug\"; the drug's name appears only in the chief complaint, so a student who reads the stem first has to hunt for it.","suggestion":"Write \"Which part of her history rules out pilocarpine?\""},
+ {"check":"giveaway","severity":"low","detail":"The asthma line is the only history item described in detail and as poorly controlled; the thyroid, diabetes and finger lines are bare. The detail is needed for the key, but it stands out.","suggestion":"Give one other line similar detail, e.g. \"Type 2 diabetes, takes metformin; last A1C 7.9%\"."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A palatal injection 9 days ago in a healthy 24-year-old already leans toward necrotizing sialometaplasia (C) without the photo. The yearly cold sores keep A alive, so the photo (one deep crater, not a cluster of shallow sores) still does the deciding.","suggestion":"Acceptable as is. To lean harder on the photo, make the injection less prominent, e.g. \"Upper molar filled 9 days ago with local anesthetic\"."},
+ {"check":"rationale","severity":"low","detail":"The explanation leaves out the main microscope trap in the cited record (ULV-19): duct squamous metaplasia can be misread as squamous cell or mucoepidermoid carcinoma. That is also the reason a biopsy report matters here.","suggestion":"Add one sentence: \"The ducts can turn squamous, which can be mistaken for cancer; the kept lobule outlines help tell them apart.\""},
+ {"check":"citation","severity":"low","detail":"The why line for B (thrush: white coating or red surface, no crater) has no cited record, and \"shallow raw areas\" in D is not in ULV-14's quotes. Both statements are correct.","suggestion":"Attach a candidiasis record, and one that describes pemphigoid erosions."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"D is the only option about the course of the weakness; A, B and C are all accompanying ear or taste symptoms, so D stands out as the odd one. It still takes knowledge that A-C fit Bell palsy.","suggestion":"Optional: make one distractor about the course too, e.g. \"The weakness reached its worst within two days\"."},
+ {"check":"ambiguity","severity":"low","detail":"The findings give the eyebrow and eye but nothing about the lower face, so the full half-face pattern is only implied by \"Right face weakness\".","suggestion":"Add \"Right corner of the mouth droops\" to the findings."}
+]},
+{"id":"R04","verdict":"fix","issues":[
+ {"check":"ambiguity","severity":"medium","detail":"The explanation and why line reject D (hyperparathyroidism) because the bone would look washed out overall and the white line around the roots would be lost, but the box never says what the rest of the bone or the lamina dura looks like. Several rimless dark spots, bone pain and fatigue in a 71-year-old woman also fit brown tumors, so the student is not given the finding the item uses to rule D out. A is still best because of the anemia and infections.","suggestion":"Add to the radiograph line: \"the rest of the bone and the white lines around the roots look normal\"."},
+ {"check":"giveaway","severity":"low","detail":"Options are not parallel. C is the only one that names a disease, and B's tail \"with nothing else wrong\" rules itself out, since the box already lists bone lesions. The \"from Paget disease\" tail is doing real work, because bone-resorption markers can also be raised in myeloma.","suggestion":"B: \"Low iron stores\". C: \"High alkaline phosphatase, with normal calcium and blood counts\" (needs a source, since FOB-9 says not to key alkaline phosphatase), or keep C and accept the mismatch."},
+ {"check":"rationale","severity":"low","detail":"\"It shows up on serum protein electrophoresis\" is stated without limits; in light-chain myeloma the serum electrophoresis can look normal and free light chains or urine testing are needed.","suggestion":"Say \"It usually shows up on serum protein electrophoresis\"."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The why line for B (rubbing thickens keratin into a white patch) and the band of lymphocytes in A have no quote in the cited records. Both are correct.","suggestion":"Attach a frictional keratosis record and a lichen planus histology record."},
+ {"check":"giveaway","severity":"low","detail":"The keyed option C is the longest by a few characters and the only one that describes invasion. The difference is small.","suggestion":"Optional: lengthen A slightly, e.g. \"A dense band of lymphocytes just under the surface layer\"."}
+]}
+]

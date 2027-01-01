@@ -1,0 +1,924 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D correctly identifies the acquired defect, but “AIDS causes profound loss” blurs the causal sequence. HIV depletes CD4 cells, and AIDS is the advanced stage of HIV infection. IDF-8 describes the depletion as a feature of AIDS.",
+          "suggestion": "Reword D’s explanation to say that advanced HIV infection has depleted her CD4 helper T cells despite the normal measured immunoglobulins."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The A rationale says that AIDS causes CD4 loss. IDF-8 describes profound CD4 lymphopenia as a feature of AIDS. HIV infection drives the depletion, which can lead to AIDS. The key is sound, but the causal sequence matters in a question asking what accounts for the findings.",
+          "suggestion": "In both the explanation and A rationale, attribute acquired loss of CD4 helper T cells to HIV infection. Cite VRL-9 alongside IDF-8 for the direction of causation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A alone combines the most frequently offered first component (chitin in A and C) with the most frequently offered second component (peptidoglycan in A and D). This gives test-wise students a cue.",
+          "suggestion": "Use a balanced set of pairings, for example chitin or ergosterol first and peptidoglycan or a bacterial wall distractor such as teichoic acid second. Update the explanations and supporting facts accordingly."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C is best for the inflammatory surface LPS described in BCT-5. The verb “supply” could also suggest biosynthesis, which involves the inner membrane in D before LPS reaches the surface.",
+          "suggestion": "Ask which cell fraction normally contains the lipid A of surface LPS in these bacteria."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "“Supplies the repeating units” makes C defensible alongside A. Intact sucrose is the substrate that donates glucosyl units during dextran synthesis. As the explanation for C acknowledges, sucrose supplies the starting material. A identifies the sugar incorporated in the polymer, but the stem asks about its source.",
+          "suggestion": "Ask “Which sugar forms the repeating units of the dextran that plaque bacteria make from her drink’s sucrose?” Keep A and explain that the enzyme transfers the glucose portion of sucrose to dextran and releases fructose."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C calls the measured quantity a 'signal' without identifying its source. Oxygen and nutrients can also serve as signals for gene regulation.",
+          "suggestion": "Clarify C with a measured extracellular product, for example, 'The response starts when a bacterial secretion reaches a threshold concentration.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's explanation could distinguish the first isotype secreted from the predominant isotype more explicitly. ADP-6 mentions early IgM in both responses.",
+          "suggestion": "Explain that IgM may appear early on reexposure, while IgG usually dominates the recall response to a protein."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and B pair 'sessile' with 'transit,' which makes both awkward in a question about a single cell traveling between teeth. The explanation for B also calls the whole sequence a feature of established growth.",
+          "suggestion": "Use parallel options such as 'Sessile, then loosely bound' and 'Planktonic, then loosely bound.' In B's rationale, specify that sessile cells remain attached and stable binding occurs later."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0119",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A says the cheek receives crevicular fluid. Its explanation addresses where that fluid originates. Fluid from the sulcus can mix into saliva and reach the cheek, so OBF-4 does not refute A as worded.",
+          "suggestion": "Change A to 'The cheek produces gingival crevicular fluid.' Explain that the fluid arises in the gingival space between tooth and gingiva."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The explanation categorically rules out selective enamel clearance. OBF-2 describes clearance by mixing and swallowing without comparing clearance rates on cheek and enamel.",
+          "suggestion": "Explain that chewing helps mix microbes into saliva and the vignette gives no evidence for preferential clearance from enamel. Remove the categorical claim."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B largely restates the observation that the samples differ. The explanation supplies the missing idea of distinct habitats.",
+          "suggestion": "Move the ecological explanation into B, for example, 'Local surface conditions favor different species.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0121",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B is the intended exception, but the broad word 'function' leaves room for the plaque matrix to serve as a scaffold for mineral deposition. OBF-12 establishes that plaque calcifies. The fact that the matrix works before mineralization does not exclude its participation later.",
+          "suggestion": "Ask which process requires mineral deposition beyond the properties of the hydrated gel and channels. Retain B and explain that calculus formation requires calcification."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 seems high because the case supplies the diagnosis of delayed allergic contact dermatitis to the same material and D is the sole type IV pathway.",
+          "suggestion": "Consider difficulty 2 if retaining the documented diagnosis."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0116",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The shared history explicitly calls the penicillin hives 'confirmed IgE-mediated.' D is the only option mentioning IgE, so a student can match the term without knowing the event that triggers degranulation.",
+          "suggestion": "Keep the confirmed mechanism and make A another IgE event, such as 'IgE bound to mast cell Fc receptors.' Explain that receptor occupancy primes mast cells and subsequent cross-linking triggers histamine release."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0129",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0124",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "D alone repeats the stem's ordered pattern of less glucose and more fructose as less dextran and more lactic acid. The stem even names acid fermentation in the second position. A student can match the directions and the word acid without identifying either sugar's product.",
+          "suggestion": "Describe separate tracer experiments with labeled glucose and fructose from sucrose. Ask which pair of products would carry the respective labels and vary the product identities across options."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The cue assigns each sugar its own product, and the explanation for D treats both yields as certain. OMI-2 gives dextran as one possible fate of glucose, and OMI-3 gives lactate as one of several possible acids. Glucose can also be fermented. Unchanged other pathways do not identify the polymer or acid in the pathways being measured.",
+          "suggestion": "Ask which products could be formed in the specified pathways. If retaining the quantitative prediction, specify a dextran-producing glucan pathway and homolactic fermentation with fixed yields. Limit the cue to the pathways in this example."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is the only choice labeled an adhesin. The stem asks what binds as the bacterium attaches, so the functional label supplies the answer even if the student has never learned the P1–agglutinin interaction.",
+          "suggestion": "Use the neutral name 'Protein P1' in C and include a second named bacterial surface protein with a different binding partner as a distractor. Explain the ligand specificity of both proteins with supporting citations."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A is the best answer, but 'inhibits the enzyme' leaves the direct interaction implicit. D can also impede transpeptidation indirectly by masking the substrate.",
+          "suggestion": "Say the drug 'binds to and inhibits the enzyme that joins peptides on neighboring sugar chains' to make the intended distinction explicit."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0128",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D alone repeats the small size of the opening from the findings. A and C instead describe relative rates of widening.",
+          "suggestion": "Word D in parallel with C, for example 'The lesion in dentin widens faster than the opening.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0144",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0138",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0137",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The premise says reverse transcription is blocked “in both viruses” and asks about the very reaction named by that term. B follows from the premise even if the student has no idea whether HBV normally uses reverse transcriptase.",
+          "suggestion": "Ask which of HIV and HBV normally synthesize DNA from an RNA template during replication. Keep the four combinations, remove the stipulated blockade and revise the explanations to address enzyme use. Reassess the level 3 and difficulty 3 tags for this recall task."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0140",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0135",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0142",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B is the best answer, but D and the memory cue imply that partitions distinguish true mold hyphae from yeast pseudohyphae. Pseudohyphae also have septa at the junctions of attached cells. MYC-7 establishes that septate hyphae have partitions without making that feature discriminatory.",
+          "suggestion": "Change D to “They have parallel walls without constrictions at the septa.” Explain the contrast with constricted junctions between elongated buds in B, revise the cue accordingly and cite the distinguishing morphology."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0141",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Asking explicitly for a “sterol” makes B and C easy to discard by their chemical class alone. Only A and D even have sterol names.",
+          "suggestion": "Ask which component is characteristic of the yeast plasma membrane. This keeps D unique while testing the wall versus membrane distinction in B and C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem repeats the entire relevant history, so the chipped restoration, tooth number and other case details play no role in selecting A.",
+          "suggestion": "Use the stem as a standalone recall question, or refer to “the virus in this patient’s history” to make the history necessary."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0143",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0136",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem specifies that the proteins “promote growth.” D is the only pair in which both changes plainly favor tumor growth. A and B point in conflicting directions and C opposes growth. A student can select D by word meaning without knowing anything about HPV.",
+          "suggestion": "Ask which host proteins E6 and E7 respectively inactivate. Use p53 and pRb as the key, include their reversed pairing and other plausible protein targets, and add citations for those specific interactions. Update the rationales and cue to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0155",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The class I MHC finding supporting B would be unusual in a routine dermatology report on watchband dermatitis.",
+          "suggestion": "Frame antigen presentation and granzyme-mediated apoptosis as observations from an experimental study of the skin reaction."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0149",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0148",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0151",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The question names secretory IgA and asks for a recalled property. Selecting C requires no application of the salivary finding.",
+          "suggestion": "Consider cognitive level 1, consistent with the direct recall task in R03."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0146",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0153",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem identifies both the recipient's anti-A and the transfused cells as the cells that clumped. D follows from knowing that transfused cells come from the donor, even without using the blood types.",
+          "suggestion": "Keep the ABO history and ask which antibody and target caused the hemolysis. Pair recipient anti-A or anti-B with donor or recipient red cells across the four options. Key recipient anti-A binding donor red cells."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation for D calls the recipient's erythrocytes 'type B cells,' which could be confused with B lymphocytes in this immunology set.",
+          "suggestion": "Use 'her type B red blood cells.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0150",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A is a site within D, and D is part of B. All three distractors involve the heavy-chain constant region. C is the sole Fab option, so the epitope-binding clue alone bypasses the class-switching task.",
+          "suggestion": "Ask what happens to the heavy-chain variable and constant regions during switching alone. Offer the four combinations of preserved or changed regions. Key preserved variable and changed constant, then explain retention of epitope specificity."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0154",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The findings explicitly identify circulating immune complexes, and only A says that complexes formed. Word matching gives away the answer without requiring the intended distinction between soluble and fixed antigen.",
+          "suggestion": "Describe granular IgG and complement deposits in glomeruli and small vessel walls, leaving the site of initial binding for the student to infer. Phrase A as 'IgG bound soluble antigen in circulation' and update the explanation to present prior complex formation as an inference."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0156",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "D alone mentions phagocytes, the very cells identified as defective in the findings. The extra normal IgA and T-dependent antibody results also rule out C and B almost word for word and argue against A. A student can select D without knowing what superoxide does.",
+          "suggestion": "Remove the antibody screening line and replace at least two distractors with other phagocyte defects, such as impaired migration and impaired engulfment. Retain normal uptake with defective intracellular killing and explain why each alternative fails."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The findings explicitly locate the defect in phagocytes, and D alone mentions phagocytes. The normal IgA and T-dependent antibody results also rule out B and C almost word for word. A student can select D without knowing what superoxide does.",
+          "suggestion": "Keep the distinction between uptake and killing, but put phagocyte function in several options. For example, replace B and C with impaired phagocyte chemotaxis and impaired bacterial engulfment, and shorten D to 'Reduced superoxide production.' Revise the rationales and cite the added mechanisms."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0158",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0160",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B and D describe essentially the same endospore mechanism at different levels of detail. SPO-4 itself describes a dormant bacterial form that protects its genome. Both why lines reject a bacterial survival form for the same reason.",
+          "suggestion": "Keep B and replace D with a distinct misconception about prions, such as 'The protein repairs itself after heating.' Explain that templating the misfolding of host protein differs from repairing heat damage."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0159",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0157",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C alone addresses the elevated count that the stem specifically asks students to reconcile. B and D directly contradict 'treatment pending' and 'normal ... secretory IgA,' and A offers no reason for leukocytosis. The options do little to test the distinction between cell number and function.",
+          "suggestion": "Make several options account for the high count. For example, ask what the count implies about host defense and contrast expansion of poorly functioning myeloid cells with an assumed increase in effective phagocytes. State the functional limitation in C and update the why lines."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A alone addresses why the total count is high. B and C contradict the explicit normal secretory IgA and pending treatment, and D describes an antibody defect despite preserved immunoglobulins. The wording allows elimination without understanding leukemia.",
+          "suggestion": "Give competing explanations for the elevated count. For example, contrast expansion of poorly functioning leukemic cells with reactive expansion of normally functioning cells during an infection. Supply a differential or other finding that discriminates between them and update the rationales."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "A is the best listed answer, but newly diagnosed CML with leukocytosis gives little evidence that this patient lacks effective leukocytes. In chronic-phase CML many circulating granulocytes can mature and function. IDF-10 supports a possible mechanism, and the case gives no phase or differential to favor it.",
+          "suggestion": "Specify CML in blast phase with numerous circulating blasts and a low absolute count of mature neutrophils, with supporting evidence for that presentation. Explain how the differential reconciles infection risk with leukocytosis."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

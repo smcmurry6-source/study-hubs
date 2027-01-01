@@ -1,0 +1,84 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why D says the mechanism-based scheme uses only malformation, disruption and deformation and gives no reason dysplasia is wrong. The standard morphogenesis classification also includes dysplasia (abnormal cell organization within a tissue), so the line teaches an incomplete scheme.",
+    "suggestion": "Rewrite why D: 'Dysplasia is abnormal organization of cells within a tissue (for example, dentin dysplasia), not bending of a root by outside force.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A bent root reads as 'deformed' in lay English, and crowding is the only history offered.",
+    "suggestion": "Acceptable for a classification item; optionally give a second history detail that does not apply."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Tooth 6 appears necrotic with a periapical lesion but the box gives no caries or trauma to explain it.",
+    "suggestion": "Drop the pulpal findings or add their cause."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B and D claim that molecules above 800 Da favor passive diffusion. Anyone knows small molecules diffuse better, so both fall without content knowledge, leaving buccal vs sublingual.",
+    "suggestion": "Make the second dimension non-obvious, or use four sites (sublingual, buccal, hard palate, attached gingiva) with one variable."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The patient has a newly prescribed transmucosal vasodilator, but the history lists no angina or other indication; a dental box should not omit it.",
+    "suggestion": "Add 'Stable angina pectoris' to the history."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Takes it as the label directs' and the probing depths add nothing, and the stem ('in general') does not use the patient.",
+    "suggestion": "Trim the box or tie the question to where she should place the tablet."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The 87% two-canal figure covers all maxillary first premolars, including two-rooted ones; 'two separate canals' also implies Type IV in every case.",
+    "suggestion": "Say most single-rooted maxillary first premolars still have two canals, and drop 'separate' from C."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Basal bone persists' is stated flatly; severe long-term resorption can reach basal bone.",
+    "suggestion": "Say basal bone is largely retained."
+   }
+  ]
+ }
+]

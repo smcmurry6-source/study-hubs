@@ -1,0 +1,116 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why line B calls it 'the inorganic smear layer'. The smear layer has both organic and inorganic parts. Hypochlorite removes the organic part, and EDTA is needed for the mineral part. As written, the line suggests the smear layer is purely inorganic.",
+        "suggestion": "B: 'Sodium hypochlorite dissolves organic tissue and kills bacteria; it cannot remove the smear layer's inorganic (mineral) part, which needs a chelator such as EDTA.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 (structure and function) is a loose fit for the chemistry of irrigants. Chelating calcium and dissolving tissue are about how a material is used. This is pure recall, so cognitive level 2 is generous.",
+        "suggestion": "Tag FK3 (+FK7 for the antimicrobial action) and set cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key turns on one sentence: the AAE says immunocompromised patients should be medicated. That sentence appears only in EN-61's paraphrased Conditions note. None of the verbatim quotes contains it, and EN-61's one quote ('evidence of systemic involvement') supports A/B rather than C.",
+        "suggestion": "Add the AAE sentence on immunocompromised patients and predisposing conditions to EN-61 as a verbatim quote, so the key's deciding fact is anchored in the source."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "Only the 2017 AAE guidance is cited. The more recent ADA 2019 guideline on antibiotics for pulpal and periapical pain and swelling also leaves immunocompromised patients out of its 'no antibiotic' recommendations. It agrees with the key, and students preparing for the INBDE are likely to know it.",
+        "suggestion": "Add one sentence to the explanation: the ADA's 2019 guideline also excludes immunocompromised patients from its no-antibiotic recommendations."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The item tells students to prescribe for a patient on tacrolimus without any caution about interactions. Clarithromycin, erythromycin and metronidazole can raise tacrolimus levels. No drug is keyed, which correctly follows the record's 'do not key a drug' condition, but the teaching point is missing.",
+        "suggestion": "Optionally add a closing sentence to the explanation: choose an antibiotic that does not raise tacrolimus levels (avoid macrolides such as clarithromycin), with her transplant team informed. Do not key a drug."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the slightly longest option, and the only one whose clause names the standout detail in the box ('because she is immunosuppressed'). A test-wise student may pick it for that reason alone.",
+        "suggestion": "Trim C to 'Debridement and drainage, with an antibiotic today', or give B and D an equally specific clause."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is an antibiotic decision, but FK8 (pharmacology) is not tagged.",
+        "suggestion": "Add FK8 as a secondary tag."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "B says chlorhexidine 'can replace' sodium hypochlorite as the main irrigant. Because 'can' is permissive, a well-read student could argue the statement is true in the rare patient allergic to sodium hypochlorite, where chlorhexidine is the usual substitute. Then all four statements could be called true.",
+        "suggestion": "Make B false outright: 'Chlorhexidine dissolves organic tissue, so it can replace sodium hypochlorite as the main irrigant', or 'Chlorhexidine is an equal substitute for sodium hypochlorite in routine cases'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "As in R01, FK1 is a weak fit for irrigant chemistry. This item also tests the same fact (EN-76) as R01's option D.",
+        "suggestion": "Tag FK3 (+FK7). Keep R01 and R03 in different sets or sessions so one does not cue the other."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, B and C all describe forcing or binding: 'wedged', 'firm, steady pressure', 'bound snugly'. D is the only option with safety words ('loose', 'gentle'), the mirror image of the other three. Common sense picks it without any endodontic knowledge. A and C also mean nearly the same thing (a needle that binds), so both drop out together.",
+        "suggestion": "Make each distractor change one element of the safe technique, so the student has to know every element: A 'A loose needle placed at working length, with gentle pressure'; B 'A loose needle 2 mm short of working length, with firm pressure to flush debris'; C 'A needle bound in the canal 2 mm short of working length, with gentle pressure'; D (key) 'A loose needle 2 mm short of working length, with gentle pressure'. Do not add negative-pressure irrigation as a distractor, since it is a valid low-extrusion technique."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "As written, this is a recall item, so cognitive level 2 overstates it. FK1 is a weak fit for irrigation technique.",
+        "suggestion": "If the distractors are rewritten as above, cognitive level 2 becomes reasonable. Retag FK3."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-119 paraphrases the 60-minute line as 'whatever the storage'. The guideline's point is that dry time counts toward the total even if the tooth is later put in a medium. The explanation is consistent with the guideline, but the record's wording could be misread as 'storage media do not help'.",
+        "suggestion": "Reword EN-119: 'more than 60 minutes of total extra-oral dry time, even if the tooth was later placed in a medium'."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The explanation's first sentence follows the IADT wording almost word for word ('immediate replantation at the place of the accident is the best treatment'). It is attributed to the IADT, so this is acceptable, but it could be paraphrased.",
+        "suggestion": "Paraphrase, e.g. 'The IADT's first choice is to put the tooth back in at the scene.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK6 (pathology) is a stretch for first-aid advice. The underlying science is PDL cell survival.",
+        "suggestion": "Consider FK1 (PDL cell biology) as the primary FK, with FK6 secondary."
+      }
+    ]
+  }
+]

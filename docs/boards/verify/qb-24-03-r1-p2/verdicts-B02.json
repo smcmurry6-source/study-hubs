@@ -1,0 +1,90 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The image record (RXI-11) says no diagnosis from the image alone, and the stem gives no words such as bony masses or age. The item stays inside the limit only because it asks for a referral and the explanation says 'suggest'.",
+    "suggestion": "Keep the wording at 'suggest'; adding the patient's age or 'hard, painless swellings at both jaw angles' would make it safer."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The shortened roots of tooth 30 are visible and favor ameloblastoma, but the explanation never mentions them.",
+    "suggestion": "Add 'and the roots of tooth 30 look shortened'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why-B speaks of 'a crowd of extra unerupted ones', but many of the unerupted teeth are normal permanent teeth, not extra ones.",
+    "suggestion": "Write 'a crowd of unerupted permanent and extra teeth'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three of the four options start with 'Roots spread apart', so B can be dropped without reading the image.",
+    "suggestion": "Pair the options two and two: two with spread roots and two with parallel roots."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "A ends in a dangling phrase, 'affecting treatment', which reads as tacked on.",
+    "suggestion": "Write 'Angled periapical views leave the source uncertain, and the answer would change treatment.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'heat-tolerant' in the stem points to the only heat-based option, the autoclave.",
+    "suggestion": "The qualifier is needed for a single answer; a harder version would list the holder's material or label and let the student decide it tolerates heat."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never gives the reason behind the rule: the holder is a semicritical item that tolerates heat. 'The holder has its own processing requirements' teaches little.",
+    "suggestion": "Replace that sentence with 'It is a semicritical item, and semicritical items that tolerate heat are heat sterilized.'"
+   }
+  ]
+ }
+]

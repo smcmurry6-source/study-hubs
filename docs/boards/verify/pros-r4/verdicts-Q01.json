@@ -1,0 +1,113 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's explanation uses false positives and false negatives to infer something about the lengths of missed loops. IMP-10 reports detection errors without stratifying them by length. The memory cue also drops the review-specific qualification on 4 mm.",
+        "suggestion": "Say that the negative film gives no reliable estimate of loop length. Keep the 4 mm figure attributed to the 2010 review in the cue and distinguish it from patient-specific cross-sectional assessment."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "C and the cue generalize the 40-degree limit to Locator-type studs. For the classic system this requires extended-range inserts and a suitable path of insertion. Standard inserts generally accommodate only about 20 degrees of total divergence. The explanation also overstates D by predicting failure of all ball designs at 25 degrees.",
+        "suggestion": "Specify an extended-range self-aligning stud rated for up to 40 degrees of total divergence and a conventional parallel-axis ball/O-ring in D. Describe excessive angulation as a risk for poor seating and wear. Limit the cue to the specified components and cite their instructions."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "high",
+        "detail": "D has 4.4 mm of height and a ratio of exactly 0.40. The Heliyon paper in TPR-6 includes equality as an indication for auxiliary features, but the commonly taught Goodacre minimum ratio of 0.4 is met at equality. Under that convention both C and D satisfy the stated dimensional criteria. The stem names no convention.",
+        "suggestion": "Change D to 4.4 mm and 0.38. Adjust its rationale and explain that the cited paper uses an inclusive cutoff if retaining that detail in the cue."
+      },
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "In this batch R05 is still under the shared case heading for a patient edentulous for 25 years. Four natural molar crown preparations cannot belong to that case.",
+        "suggestion": "End the case after R04 and present R05 as a standalone question about four unrelated preparations."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation and cue turn LAB-9's increased risk into a guaranteed sequence of cement washout and recurrent caries above a marginal gap threshold. A and D also assume findings are confined to this site throughout the mouth. No other surfaces are described.",
+        "suggestion": "Keep B as the most likely mechanism. Say that an open margin can promote cement loss and plaque retention. Explain that soft dentin and a radiolucency adjacent to the restoration favor recurrent caries over erosion or primary root caries, with no reported xerostomia."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The box says tooth 12 shows, but B is excluded on the assumption that the distal gingiva itself is visible and any stain will show at the meeting. These are different smile-line findings. Ferric sulfate is otherwise an effective option for active bleeding.",
+        "suggestion": "Specify mild oozing and visible distal gingiva on smiling, with a patient request to avoid visible staining before the meeting. Say ferric sulfate could leave visible staining."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B calls ferric sulfate the strongest hemostatic without comparative evidence in IMR-10. C implies that plain cord gives up all bleeding control despite mechanical compression.",
+        "suggestion": "Call B an effective hemostatic. Say C offers compression but lacks the added astringent effect of a medicated cord."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "high",
+        "detail": "D is correct for the Munsell-based sequence in LAB-6. In a conventional hue-grouped shade guide workflow, B is also a defensible first selection. The viewing conditions do not specify a guide or protocol.",
+        "suggestion": "Ask which dimension is selected first using the Munsell shade-matching sequence described by Sikri. Qualify the explanation and cue accordingly."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Only C repeats the stem's prescription concept as 'the prescriber,' hinting at the answer through wording.",
+        "suggestion": "Use parallel choices naming the responsible parties only. Keep the reasoning about prescribing in the explanation."
+      }
+    ]
+  }
+]

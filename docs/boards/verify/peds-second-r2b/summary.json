@@ -1,0 +1,276 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "peds",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-peds-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The 2x2 layout lets students take the 'consistent plus gradual' combination without much knowledge.",
+          "suggestion": "Accept at difficulty 1, or replace D with a different error such as 'Same team, with all new steps introduced at the first visit'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0182",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'ART' is not expanded in the stem.",
+          "suggestion": "'how does atraumatic restorative treatment (ART)...'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The vignette (drill fear, four cavities) is not needed to answer this literature-recall question.",
+          "suggestion": "Ask a decision the box supports, or drop the box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0170",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Keyed B says 'Review the consent elements with the mother by phone, then chart them'. It never obtains her consent, so it does not 'obtain authorization', and D (which records approval) can be argued for.",
+          "suggestion": "B: 'Cover every consent element by phone, get her consent, and chart both'; keep D as approval without disclosure."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0126",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box says the child bit on the 'holder', but option D praises holding the 'tab'.",
+          "suggestion": "Use the same word in both."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "This and R05 test the same descriptive-praise point, so seeing one helps with the other.",
+          "suggestion": "Keep them in separate sessions or retarget one."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0172",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem implies that rehearsing the signal as she sits down is premature, while the cited AAPD text says the signal is practiced before treatment. The chief complaint '(6 months)' on a routine checkup is also odd.",
+          "suggestion": "'The dentist is deciding when to introduce a raised-hand stop signal. ...' and drop '(6 months)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0178",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A says the father has yet to be told the consequences, but the box says he declined 'after hearing options'.",
+          "suggestion": "Box: 'Father declines the newly proposed extraction'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, C and D carry extreme wording ('today', 'ends the practice's further duty', 'now'), so B stands out.",
+          "suggestion": "Soften the distractors, e.g., 'Have him sign a refusal form and close the visit'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "A consent and refusal item is tagged FK4; the other consent items use FK9.",
+          "suggestion": "Retag FK9."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and C are both exposed-pulp (direct capping) options, which 'indirect' rules out together.",
+          "suggestion": "Replace C with 'Sound enamel over an unexcavated lesion'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0186",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0184",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The item has only three options; the format requires one best answer among four.",
+          "suggestion": "Add 'Class I only; a flush plane reliably becomes Class I' as a fourth option (the common oversimplification)."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Two of the three choices are pairs with Class III, which a flush plane is not linked to, so they are easy to discard.",
+          "suggestion": "Make one distractor a single predicted outcome, e.g. 'Class II should be expected'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A lateral cephalogram is not a believable way to assess one trapped molar.",
+          "suggestion": "Replace with 'No image now; re-examine in 1 year'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'No primary teeth remain' removes both mixed stages and age 11 removes adult, so it is very easy.",
+          "suggestion": "Acceptable as a recall item; tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

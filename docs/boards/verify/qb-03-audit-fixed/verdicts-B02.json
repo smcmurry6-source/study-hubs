@@ -1,0 +1,108 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem is hard to parse: 'which best describes the most ridge width that may be lost, and where?' asks for a maximum, a description and a site at once, and every choice then repeats 'Loss of up to'.",
+    "suggestion": "Ask: 'If the socket were left ungrafted instead, up to how much of the ridge width could be lost, and on which side would the loss be greater?' and shorten the choices to 'About half; facial side', and so on."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 2 is generous: the tooth and the grafting plan don't affect the answer, which is one recalled fact (amount and side).",
+    "suggestion": "Tag cognitive level 1."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Choice D can be picked by logic alone. The stem already says the tooth lies in the fracture line, and D ('firm and sound, but its socket opens into the fracture') only restates that, while A, B and C each add a separate problem (blocks reduction, loose, periapical radiolucency). If D were a reason, every tooth in the line would be removed and the question would have no point. A student who knows nothing about these fractures can choose the one healthy tooth that causes no trouble.",
+    "suggestion": "Test the decision directly instead of using a NOT stem: 'A mandibular fracture runs through the socket of tooth 30. The tooth is firm and intact, has no periapical radiolucency or drainage, and does not block reduction. How should it be managed?' Key: keep it while the fracture is reduced and fixed. Wrong choices: extract it before fixation to prevent infection; extract it once the fracture has united; keep it only if root canal treatment is done first."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem asks whether the gel is 'better', and A is the most cautious choice ('neither has proved better'), so a test-wise student may lean toward it. No choice says that both work but rinsing has proved better, which leaves the set lopsided.",
+    "suggestion": "Replace B or D with 'Both probably lower his risk, but rinsing has proved better'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for D says rinsing 'after it' lowers the risk with no timing. The cited regimen starts 24 hours after extraction, and a student could read this as rinsing right after surgery.",
+    "suggestion": "Write: 'Rinsing before the extraction, from 24 hours after it, or both also probably lowers the risk.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK1 (structure and function) doesn't fit an item about what trial evidence supports for an antiseptic.",
+    "suggestion": "Retag to FK10 (research methodology and evidence) or FK8 (pharmacology)."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for A says letting the soft tissue 'thicken' is tempting, a reason the stem never raises and the cited facts don't mention.",
+    "suggestion": "Write: 'Waiting for the socket to settle is tempting, yet delaying closure raises the risk of sinusitis and a chronic oroantral fistula.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "'(12.71% across all the leukoplakias studied)' can be read as the rate for all leukoplakias rather than for those on the tongue, with or without dysplasia.",
+    "suggestion": "Write: 'about 12.7% of tongue leukoplakias became malignant, a figure that includes lesions with and without dysplasia'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Early molar contacts on both sides' echoes 'Bilateral' in C and D, so A and B drop out by matching words. The student must still choose condyle over angle.",
+    "suggestion": "Write 'Molars touch first on closing; anterior open bite' and leave the student to infer that both sides are broken."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for A doesn't say what a single condylar fracture would look like, and the explanation never names the fracture already evident (step between teeth 24 and 25 with sublingual bruising).",
+    "suggestion": "Open the explanation with 'The step and sublingual bruising point to a fracture at the front of the mandible', and add to A that a one-sided fracture typically gives early contact on that side with deviation toward it, once a fact record supports it."
+   }
+  ]
+ }
+]

@@ -1,0 +1,233 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0187",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B places the nausea before unconsciousness. The chief complaint gives a duration but no explicit sequence, and SYN-3 also allows nausea during recovery.",
+          "suggestion": "State in the findings that he reported nausea as the syringe was prepared, before losing consciousness."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0181",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C says “the same risk estimate” without specifying the outcome. The item involves both vertebral fracture and jaw osteonecrosis risks, and the rationale for C addresses only the latter.",
+          "suggestion": "Change C to “Use the jaw osteonecrosis risk for cancer patients.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0180",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0183",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue 'Hives exclude cephalosporins' drops the culprit drug. Hives from an unrelated exposure would not trigger the IE-7 exclusion.",
+          "suggestion": "Specify 'Hives after a penicillin rule out cephalosporins for AHA endocarditis prophylaxis.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue “Hives exclude cephalosporins” loses the trigger. IE-7 concerns urticaria with penicillin or ampicillin. Hives from an unrelated exposure would not establish this exclusion.",
+          "suggestion": "Use “For AHA prophylaxis, avoid cephalosporins after hives from a penicillin.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0178",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D says to begin with BP checks, which could mean monitoring while awaiting consultation. Its explanation assumes pulpal treatment begins immediately.",
+          "suggestion": "Make D explicit with 'Start treatment with BP checks every 10–15 minutes.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C says to begin with BP checks but leaves out what is being started. Monitoring while awaiting consultation would be compatible with A, whereas the explanation assumes treatment has already begun.",
+          "suggestion": "Write C as “Start pulpotomy with BP checks every 10–15 minutes.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0185",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "R06 tests management of cardiac arrest but uses CC8, while R01 uses CC9 for an acute office emergency.",
+          "suggestion": "Check whether R06 should share the CC9 emergency tag with R01."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0177",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0184",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "At day 120, A and B have both already occurred, and C describes the current exam. The finding 'Transplant team reports incomplete recovery of immune function' then names both the criterion and the decision maker in D. A student can match the words and pick the only future event without knowing the AAPD rule.",
+          "suggestion": "Remove the team's conclusion about immune recovery. Retain chronic graft-versus-host disease and ongoing immunosuppression, and ask which criterion should guide scheduling. Include a plausible future milestone such as six months after transplant in place of A."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The finding “Transplant team reports incomplete recovery of immune function” supplies both the criterion and the decision maker in B. A, C and D describe milestones already met at this asymptomatic day-120 visit. A reader can pick B by matching the one unresolved finding without knowing the AAPD guidance.",
+          "suggestion": "Keep day 120, chronic graft-versus-host disease and the immunosuppressants. Omit the team’s explicit assessment and ask which additional information to obtain before scheduling. Use distinct candidate criteria such as documented immune recovery, a normal platelet count, completion of the first 100 days or resolution of oral lesions."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0182",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue 'At 20–30 weeks' can include week 30 and presents monitoring as the precaution throughout that range. PG-6 advises avoiding ibuprofen at about 30 weeks and later because of fetal ductal risk. The 48-hour threshold in C is correct at 24 weeks.",
+          "suggestion": "State that if an NSAID is necessary from about 20 weeks until before 30 weeks, use the lowest effective dose for the shortest time and consider ultrasound beyond 48 hours. Add that NSAIDs should be avoided from about 30 weeks onward."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "C correctly gives the 48-hour threshold at 24 weeks, but the memory cue “At 20–30 weeks” can include week 30 and teach monitoring as the response then. PG-6 specifically advises avoiding NSAIDs at about 30 weeks and later. The explanation omits that boundary.",
+          "suggestion": "Limit the cue to necessary treatment from about 20 weeks until before 30 weeks. Add that the lowest effective dose should be used for the shortest time, with ultrasound considered beyond 48 hours, and that NSAIDs should be avoided from about 30 weeks onward."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0186",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "'Oncology review pending' singles out B as the unresolved step in a question asking what remains before diagnosis. None of the other options involves that review.",
+          "suggestion": "Delete 'Oncology review pending' and let the student identify the need to exclude active local cancer from the consensus criteria."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "“Oncology review pending” signals which additional finding is missing. C is the only option tied to that pending review, weakening the test of the 2025 definition.",
+          "suggestion": "Remove the pending review. Retain the irradiation history, intact mucosa and radiographic necrosis so the student must identify the remaining diagnostic criterion."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0179",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

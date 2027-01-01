@@ -1,0 +1,170 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem explicitly states 'motor-innervated by the damaged vagus nerve', giving away the nerve localization that the entire patient vignette is built to test. A student can skip the clinical findings completely and answer pure recall (which also conflicts with cognitive level 2 and phase dx).",
+        "suggestion": "Replace 'the damaged vagus nerve' with 'the injured cranial nerve' so the student must first identify the left CN X lesion from the clinical box before selecting the spared muscle (A)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Current Findings states 'Touching the left posterior pharyngeal wall elicits minimal palatal contraction despite intact tactile awareness', which is slightly imprecise for a consensual reflex: with an intact left CN IX afferent and intact right CN X efferent, right-sided palatal contraction should still occur while the left side fails to elevate.",
+        "suggestion": "Revise the finding to 'Touching the left posterior pharyngeal wall elicits intact tactile awareness with brisk right-sided palatal elevation but minimal left-sided palatal contraction.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option B ('Isolated hypoglossal canal schwannoma compressing CN XII') is not a clinical syndrome (breaking syntactic parallelism with the stem's 'which clinical syndrome' and with options A, C, and D) and explicitly states 'Isolated... compressing CN XII' immediately after the stem asks to synthesize 'all cranial nerve and autonomic deficits', making it trivially self-eliminating.",
+        "suggestion": "Replace option B with a plausible multi-cranial-nerve skull-base syndrome that shares part of the deficit cluster (for example, Collet-Sicard syndrome affecting CN IX-XII without Horner's syndrome, or Tapia syndrome involving CN X and CN XII)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Current Findings explicitly states 'Diffuse extraoral swelling over the right mid-cheek... without localized intraoral mucosal fluctuance... CT reveals lateral cortical perforation beyond the muscle attachment', directly echoing option A's first clause ('Perforation beyond the buccinator attachment enters the buccal space'). Because every distractor (B, C, D) is already false in its first clause alone (B says 'on the vestibular side', C names the mylohyoid for lateral spread, D says 'stays confined to the vestibule'), test-takers can select A without knowing anything about the bolted-on second clause (medial floor-of-mouth space drainage), which is also clinically absent in this patient.",
+        "suggestion": "Make the item test a clean 2x2 matrix (e.g., pair a true first clause about buccinator/buccal space with a false medial drainage statement in one distractor, and vice versa) and avoid echoing 'beyond the muscle attachment' verbatim in Current Findings, or refocus the question solely on lateral cortical spread without tacking on an unrelated medial-space clause."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Options A ('sublingual abscesses typically drain intraorally') and C ('submandibular abscesses drain intraorally') ambiguously suggest spontaneous drainage rather than surgical incision and drainage, whereas cited fact FSP-6 refers to surgical management ('are drained intraorally' / 'extraorally and transcervically'). Additionally, 'beyond the buccinator attachment' is vague compared to 'inferior to the buccinator attachment' for a mandibular molar (tooth 30), and obtaining a CT for an afebrile, systemically stable mid-cheek swelling is somewhat contrived.",
+        "suggestion": "Use passive surgical phrasing ('are typically drained intraorally' / 'require extraoral drainage') and specify 'inferior to the buccinator attachment' for mandibular lateral cortical spread."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "In this two-part item, option C is the ONLY option whose second clause ('CN V3 exits via foramen ovale') is anatomically true; every distractor's second clause is unconditionally false even without reading the vignette (A: 'CN V3 travels inside the lateral sinus wall'; B: 'CN V2 exits via foramen ovale'; D: 'CN V3 exits via the superior orbital fissure'). A test-taker can pick C purely by spotting the single true trigeminal-foramen statement without diagnosing septic cavernous sinus thrombosis or knowing the valveless venous pathway.",
+        "suggestion": "Hold the true second clause ('CN V3 bypasses the sinus and exits via foramen ovale') constant in at least one distractor that has an incorrect venous mechanism (e.g., option D with 'valved' veins), and consider making option B's second clause anatomically true but irrelevant to V3 sparing (e.g., 'CN V2 exits via foramen rotundum') so students must evaluate both parts."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks 'Based on preoperative CTA and pooled meta-analysis data, which statement accurately describes the most common course of the maxillary artery...', which conflates this patient's own preoperative CTA (Current Findings states only that 'CTA visualizes both maxillary arteries' without reporting whether they course laterally or medially) with the published CTA imaging cohort (64.2%) cited in VAS-2, and awkwardly leaks meta-analysis fact-card framing into a clinical vignette.",
+        "suggestion": "Remove 'Based on preoperative CTA and pooled meta-analysis data' from the stem and frame it clinically (e.g., 'Before reviewing the patient's CTA slices, which course of the maxillary artery from the infratemporal fossa into the pterygopalatine fossa is most commonly expected?')."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Because no patient-specific clinical or imaging finding is needed to answer the question, it tests pure anatomic recall rather than clinical application.",
+        "suggestion": "Adjust cognitive level from 2 to 1 (or incorporate a patient-specific CTA/surgical risk finding that must be interpreted)."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem mentions 'emergent airway stabilization' and asks for 'the vascular anatomy and clinical risk of this injury', while Current Findings describes a 'Tense, expanding hematoma' with stridor. Option B ('...while expanding hematoma threatens the airway') is the ONLY option that addresses airway/clinical risk and directly echoes exact words ('expanding hematoma', 'airway') from the findings and stem; options A and D omit clinical risk altogether. A student can select B without knowing any lingual vascular anatomy.",
+        "suggestion": "Either remove the airway-threat clause from B and the 'clinical risk' prompt from the stem so all four options test lingual vascular anatomy/ligation consequences symmetrically, or make every option a parallel two-part statement pairing vascular anatomy with an airway or hemostasis risk."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The history explicitly identifies a procedure near the foramen ovale for trigeminal neuralgia causing isolated loss of general sensation, yet option D is the ONLY option stating that CN V3 carries general sensation (A assigns it to CN XII, B to CN IX, C to CN VII). Furthermore, D is the only option that does not erroneously assign 'taste' to filiform papillae (A and C both say 'filiform taste'). Because no distractor pairs the true CN V3 general-sensation clause with an incorrect taste nerve or papilla, students can answer D from 'trigeminal = V3 general sensation' alone without knowing CN VII/chorda tympani or papilla innervation.",
+        "suggestion": "Have one or two distractors keep 'CN V3 carries general sensation' true while varying the taste nerve or papilla type (for example, 'CN V3 carries general sensation; CN IX carries anterior fungiform taste' and 'CN V3 carries general sensation and filiform taste; CN VII carries fungiform taste') so both parts are tested."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "Current Findings explicitly states 'displacing the tongue superiorly and posteriorly' and the stem specifies 'emergent airway management', which is echoed ONLY in option A ('posterior tongue displacement obstructing the airway'). Meanwhile, every distractor is directly contradicted by the physical exam findings (B cites buccal space and masseteric edema; C says unilateral; D cites buccal and infraorbital spaces) and none mentions tongue displacement or airway obstruction. A student can pick A by surface text-matching without knowing the five spaces of Ludwig's angina.",
+        "suggestion": "Remove the explicit 'displacing the tongue superiorly and posteriorly' giveaway from Current Findings (or make all four options share the posterior-tongue airway mechanism while varying the fascial spaces, e.g., substituting parapharyngeal, retropharyngeal, or unilateral spaces) so the student must know the exact spaces defining Ludwig's angina."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem opening 'Before deferring outpatient extraction for emergent airway management' awkwardly implies delaying emergent referral to consider anatomy.",
+        "suggestion": "Reword to 'After immediately deferring outpatient extraction and activating emergent transfer for airway management, which combination of fascial spaces and anatomic mechanism best accounts for this presentation?'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tag 'phase clear' fits medical clearance less well than 'dx' for an anatomic localization question, and difficulty 3 / cognitive level 3 are overstated while the giveaway remains.",
+        "suggestion": "Change phase to 'dx' (or adjust the stem to test the clearance/referral decision directly) and ensure difficulty/cognitive level match the revised stem."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "Current Findings ('Buccopharyngeal fascia remains intact posteriorly without retropharyngeal fluid extension') and the Explanation ('bordered posteriorly by the retropharyngeal buccopharyngeal boundary') misstate the orientation of the buccopharyngeal fascia. Per cited facts FSP-3 and FSP-4, the parapharyngeal space is bordered posteriorly by the prevertebral fascia/cervical spine and paravertebral muscles, while the buccopharyngeal fascia invests the pharyngeal constrictors medially (and forms the anterior border of the retropharyngeal space).",
+        "suggestion": "Revise Current Findings to 'Prevertebral fascia remains intact posteriorly without posteromedial extension into the retropharyngeal space' and update the Explanation to state that the parapharyngeal space is bordered posteriorly by the cervical spine/paravertebral muscles (prevertebral fascia) and communicates posteromedially with the retropharyngeal space."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Because the stem explicitly names 'the poststyloid compartment of the parapharyngeal space', students can answer by direct recall without reading the vignette, which aligns with cognitive level 1 rather than 2.",
+        "suggestion": "Either reword the stem to reference 'the involved deep-neck compartment identified on CT' or change cognitive level from 2 to 1."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks 'An infranuclear lower motor neuron lesion of which cranial nerve and muscle best explains this tongue deviation?'—a lower motor neuron lesion affects a cranial nerve (or its motor nucleus), not a muscle.",
+        "suggestion": "Reword the stem to 'An infranuclear lower motor neuron lesion of which cranial nerve, weakening which muscle, best explains this tongue deviation?'"
+      },
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "The explanation identifies option D ('Right hypoglossal nerve supplying the right hyoglossus') as the main trap for confusing deviation direction, yet the patient box explicitly gives away left-sided injury ('left carotid endarterectomy' and 'visible left lingual atrophy and fasciculations'), neutralizing right-sided distractors C and D. Moreover, no distractor pairs 'left hypoglossal nerve' with another extrinsic tongue muscle (e.g., hyoglossus or styloglossus) and option A is the only option mentioning genioglossus, so identifying either left CN XII or genioglossus alone bypasses the other concept.",
+        "suggestion": "Replace option B or C with 'Left hypoglossal nerve supplying the left hyoglossus' (or left styloglossus) and change option D to 'Right hypoglossal nerve supplying the right genioglossus' so both laterality/nerve and primary protruding muscle are genuinely tested."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "In Why-C, 'whereas styloglossus elevates the tongue under CN XII control and does not produce left lingual atrophy' is awkwardly worded (a muscle itself does not 'produce atrophy').",
+        "suggestion": "Revise to 'CN IX supplies motor fibers only to stylopharyngeus and does not cause lingual atrophy; styloglossus elevates the tongue under CN XII control.'"
+      }
+    ]
+  }
+]

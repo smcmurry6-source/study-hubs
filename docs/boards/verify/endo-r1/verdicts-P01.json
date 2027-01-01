@@ -1,0 +1,216 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient box uses the abbreviation 'EPT' without spelling it out ('no response to cold or EPT'); the full term first appears only in R12 of a different case.",
+        "suggestion": "Write 'no response to cold or the electric pulp test (EPT)' in the Findings line for tooth 8."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for B cites 'spontaneous pain', and the why line for A says 'she has 2 days of painful swelling'. The box never says the pain is spontaneous or that the swelling hurts: the chief complaint mentions only swelling, and the only pain finding is tenderness to percussion.",
+        "suggestion": "Add a throbbing or spontaneous ache since the swelling began to the chief complaint or history, or remove 'spontaneous pain' and 'painful' from the why lines."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation rules out a chronic apical abscess because she has no sinus tract, but the box never says so. A localized fluctuant gingival swelling could be read as a parulis or a sinus tract opening.",
+        "suggestion": "Add 'no sinus tract' to the Findings line for tooth 8."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem ('Her canal is debrided and the swelling drained today') reveals R03's key, option C. If students can go back to R03 in the case set, it gives that answer away. B is also the only local or dental finding among three systemic ones, so the odd one out is easy to spot.",
+        "suggestion": "Check that the case set does not let students return to earlier items. Otherwise word the stem without naming the procedure, for example 'After definitive treatment of tooth 8 today, ...'. Think about making one distractor a local finding that still counts, for example 'Enlarged, tender submandibular lymph nodes'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 seems high for recalling the guideline's list of systemic signs.",
+        "suggestion": "Tag it as cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Two of the three distractors fall without any knowledge of the content. D ('The infection is viral') is implausible to any dental student. B uses the absolute 'all of the penicillins', and no other option has an absolute word. A is also weak. The key, C, is the longest option and the only one that names the necrotic pulp the student just diagnosed in R01. Test-wise students can pick C on its form alone.",
+        "suggestion": "Replace B with a resistance claim that has no absolute word, for example 'Most bacteria in infected root canals are resistant to amoxicillin'. Replace D with a plausible but wrong mechanism, for example 'The periapical bone around tooth 8 keeps oral antibiotics from reaching the lesion' (bone is vascularized). Keep the option lengths similar."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged 'phase dx', but the item asks why antibiotics fail and source control is needed, which is the treatment rationale.",
+        "suggestion": "Tag it as phase tx."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key's tail ('fever and malaise often come with it') repeats the two most striking findings in the box, which steers test-wise students to C. The distractors' reasons ('because a lesion is present', 'because the tooth has been broken for months') and A's absolute 'No apical diagnosis applies' can each be ruled out on logic alone.",
+        "suggestion": "Rewrite C so it does not echo the box, for example 'It is an acute apical abscess, even though the tooth broke months ago'. Make A's reason less absolute."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for C cites 'pus', but the box describes a firm, nonfluctuant swelling with no pus or drainage. The box also never says there is no sinus tract, which the why line for B relies on.",
+        "suggestion": "Drop 'pus' from the why line for C or add a finding that supports it. Add 'no sinus tract' to the Findings."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This tests the same concept as R02 (acute versus chronic apical abscess) in the same batch, so the two items overlap.",
+        "suggestion": "Think about having R06 test something R02 does not, for example how a spreading, indurated swelling (cellulitis) differs from a localized fluctuant abscess, if the source records support it."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and C both mean 'start an antibiotic now and delay source control' and fail for the same reason, and B and D are an opposite pair. A student who knows only 'treat the source now' is left with a 50/50 between B and D.",
+        "suggestion": "Replace A or C with a plan that is wrong for a different reason, for example 'Debride the canal and give a single preoperative dose of an antibiotic only'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem ('Which antibiotic ... suggest for him?') tells students an antibiotic is indicated, which reveals R07's key (D over B) if they can go back.",
+        "suggestion": "Check that the case set's navigation keeps students from changing R07 after they see R08, or open the stem with 'If an antibiotic is added, which one ...'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A could also teach that cephalexin shares a similar R1 side chain with amoxicillin, which is one more reason to avoid it after an amoxicillin reaction.",
+        "suggestion": "Optionally add that note to the why line for A, worded so it does not conflict with the guideline-based reason."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem asks 'Which change ...', but A ('still 38.6 °C') and B ('remain tender and enlarged') describe no change, so students can drop them on wording alone. C is also the only option that says 'Worsening' and the only one that names breathing.",
+        "suggestion": "Write A and B as changes that still do not point to deep space spread, for example 'Lymph nodes on the right side are now also tender', or change the stem to 'Which finding ...'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Worsening trismus' implies he already had trismus, but the box gives a maximal opening of 42 mm, which is normal.",
+        "suggestion": "Write 'New trismus (opening now 15 mm), with difficulty swallowing and breathing'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A rests only on the AAE table. Common oral surgery referral criteria (for example in Peterson's) also list a temperature above 101 °F, and his 38.6 °C (101.5 °F) is above that. C is still the strongest sign of deep space spread, but a student who knows those criteria may object.",
+        "suggestion": "Reword the why line for A: a persisting fever needs close review and may prompt referral, but it is less specific for deep fascial space spread than trismus with difficulty swallowing and breathing."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue ('Percussion pain = symptomatic apical periodontitis, whether the pulp is vital or not') and the why line for B overgeneralize. Tooth 8 in R02 is also tender to percussion but is keyed as an acute apical abscess, and percussion pain can also have a periodontal or occlusal cause.",
+        "suggestion": "Write the cue as 'Percussion pain of pulpal origin, with no swelling or sinus tract = symptomatic apical periodontitis, vital pulp or not'."
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only hedged option ('shows only ... not whether'), while A, B and D each make a confident claim, and test-wise students tend to pick the cautious statement.",
+        "suggestion": "Make one distractor a hedged but wrong statement, for example 'It shows only that the pulp still has a blood supply, not how inflamed it is' (EPT is a sensibility test and does not show blood flow)."
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Three of the four options (A, C, D) give amoxicillin, and C and D mean nearly the same thing (an antibiotic held back until the pain persists). Since two equivalent options cannot both be wrong for different reasons, students can drop C and D together, and the key is the odd one out (the only plan with no antibiotic at all). Students can answer from the option pattern without knowing the ADA recommendation.",
+        "suggestion": "Replace C with a plan that gives no antibiotic but is wrong for another reason, for example 'No antibiotic; cancel the appointment if the pain has settled by then', which is wrong because irreversible pulpitis still needs treatment of the pulp. Keep D as the delayed-prescription distractor."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The explanation says 'the AAE likewise says antibiotics do not relieve these diagnoses', citing EN-60. The conditions on EN-60 say it applies only after adequate local treatment and does not cover cases where local treatment cannot be done, which is exactly this 5-day wait. The record is stretched beyond what it supports.",
+        "suggestion": "Remove the AAE sentence, or support the point with EN-99 instead (ESE S3: pulp treatment rather than a systemic antibiotic for the emergency management of symptomatic pulpitis). AB-1 alone supports the key."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Pain that wakes him at night for 5 more days is handled only with analgesics. The explanation could note that the best course is an earlier pulpotomy or pulpectomy if one can be arranged.",
+        "suggestion": "Add one clause: if an earlier urgent visit can be found, removing the pulp sooner is better; either way, no antibiotic."
+      }
+    ]
+  },
+  {
+    "id": "R14",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks for an 'analgesic regimen', but every option gives a single dose with no interval or duration.",
+        "suggestion": "Change the stem to 'Which analgesic is the best first choice ...', or add intervals to every option (for example 'every 6 hours as needed')."
+      }
+    ]
+  }
+]

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The rationale for C assumes four separate doses. The history establishes four tablets, which could have been taken in fewer doses.",
+        "suggestion": "Say “Four 5 mg tablets supply 20 mg of oxycodone, equivalent to 30 MME.”"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for B shortens the CDC example to a stable benzodiazepine dose. The cited example specifies long-term, stable, low-dose therapy. The patient’s dose and duration are unknown.",
+        "suggestion": "Retain the low-dose and long-term qualifiers in the example and keep the decision based on adequate pain relief with ibuprofen."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "medium",
+        "detail": "The rationale for C calls 126/78 mm Hg normal. Under the 2017 ACC/AHA categories this reading is elevated because systolic pressure is 120–129 mm Hg and diastolic pressure is below 80 mm Hg.",
+        "suggestion": "Replace the first sentence with “Her resting blood pressure of 126/78 mm Hg does not rule out a drug interaction.”"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "If the case items are visible together, R07 identifies nystatin as thrush treatment and reinforces the inhaled use of fluticasone. Every distractor in R06 contains at least one of those two drugs.",
+        "suggestion": "Use a different antifungal and corticosteroid in A, B and D, or present R07 only after the R06 answer is locked."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C correctly identifies the drug class. Because this patient has asthma, students could benefit from a distinction between identifying these drugs and recommending them for her.",
+        "suggestion": "Keep the classification question. If discussing patient-specific use, cite the labels and note that both drugs are contraindicated in uncontrolled asthma and require caution in controlled asthma."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "IE-5 gives the correct 2 g cephalexin dose for D, but the quoted ADA excerpt confirms the drug choices only. The record itself flags this verification gap.",
+        "suggestion": "Add a direct AHA regimen table excerpt documenting the adult oral doses for A, B and D."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

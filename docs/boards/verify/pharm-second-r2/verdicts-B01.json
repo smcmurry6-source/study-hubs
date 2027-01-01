@@ -1,0 +1,43 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "high",
+    "detail": "The item turns on 8 versus 9 years. The label says 'to the age of 8', but much teaching says to avoid tetracyclines in children UNDER 8, and under that rule C (8-year-old) is also an exception, giving two defensible answers.",
+    "suggestion": "Change C to a clearly affected age (e.g., a 6-year-old) and D to a clearly unaffected one (e.g., a 12-year-old); update the why lines and the 'most tempting wrong answer' sentence."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A, B and C all end in extraction, so D stands out as the only conservative plan.",
+    "suggestion": "Make one distractor another non-extraction plan, e.g., 'Retreat both root canals before restoring the tooth'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Pure recall of an interval; the patient box does not change the answer.",
+    "suggestion": "No change required."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ }
+]

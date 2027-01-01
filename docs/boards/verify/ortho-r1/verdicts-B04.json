@@ -1,0 +1,13 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"pass","issues":[]},
+  {"id":"R03","verdict":"pass","issues":[{"check":"ambiguity","severity":"low","detail":"A assumes the interruption of perfusion persists. The stem says flow stops without distinguishing sustained compression from a transient interruption, and the cue sounds categorical even though OTM-8 describes mixed mechanisms.","suggestion":"Specify sustained loading and ask which timing and route are most likely at site A under the pressure-tension model."}]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[]},
+  {"id":"R06","verdict":"pass","issues":[]},
+  {"id":"R07","verdict":"fix","issues":[{"check":"giveaway","severity":"high","detail":"A is the only prediction of treatment success and the only strong assurance ('reliably prevents'). B, C and D are cautious statements about assessment factors, each directly cued by plaque, six weeks and crowding. The odd statement can be picked in the negative stem without knowing the evidence on malocclusion.","suggestion":"Ask which outcome the family can reasonably expect from a passive maintainer. Use parallel outcome choices such as preserving the remaining teeth's relative positions, recovering space already lost, relieving existing incisor crowding and preventing future malocclusion. Key preservation and explain the limits of the evidence."}]},
+  {"id":"R08","verdict":"pass","issues":[]},
+  {"id":"R09","verdict":"fix","issues":[{"check":"giveaway","severity":"medium","detail":"For this patient A and C give essentially the same advice, to stop while the teeth are straight and wait for movement. B also reduces wear, leaving D as the sole choice to continue and the only one invoking the orthodontist's authority.","suggestion":"Give the current prescription in the history and make all four choices concrete schedules. For example, with nightly wear prescribed, offer switching to alternate nights, increasing to full-time wear, stopping until movement occurs, or continuing nightly wear. Explain why a comfortable fit and stable alignment do not warrant changing that prescription."}]},
+  {"id":"R10","verdict":"pass","issues":[]},
+  {"id":"R11","verdict":"pass","issues":[]}
+]

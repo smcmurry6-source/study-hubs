@@ -1,0 +1,48 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C and D are trivially true of any AUC of 0.84, so B stands out.",
+    "suggestion": "Replace C with a subtler supported claim, e.g., 'Neither assay is shown to be superior overall by these values'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B (accept a positive screen as the diagnosis) is obviously wrong.",
+    "suggestion": "Replace with 'Screen all adults at longer intervals', which is a plausible cost-saving alternative."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box never names the condition or test, and the dry-mouth history plays no part in the answer.",
+    "suggestion": "Name the screened condition or trim the box to what is needed."
+   }
+  ]
+ }
+]

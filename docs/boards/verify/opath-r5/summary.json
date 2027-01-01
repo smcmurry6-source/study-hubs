@@ -1,0 +1,286 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A, C and D are each ruled out by a box line written for them ('not bony hard', the palate position, teeth 2-4 sound), so B is reachable by elimination.",
+          "suggestion": "Optionally drop 'not bony hard' and let 'firm, rubbery' and the off-midline site exclude the torus."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is recall of one percentage, not application; 'cognitive level 2' overstates it.",
+          "suggestion": "Tag cognitive level 1."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation calls the lump 'painless', but the box never says so (it reports tingling and reduced light touch).",
+          "suggestion": "Say 'this firm, persistent lump needs a biopsy', or add 'not painful' to the box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "'No mucous or squamous cells are seen' is there only to remove option C and signals that C is a planted distractor. D (Warthin tumor) is weak for a palatal lesion with a cribriform pattern.",
+          "suggestion": "Acceptable as is. If revised, describe what is seen (uniform small basaloid cells) instead of what is absent. Do not add polymorphous adenocarcinoma as an option, because it would also fit."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0126",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A test-wise student can pick D without knowing the tumor. It is the only option with no reassuring or limiting clause and it covers both failure sites. A ('both unlikely'), B ('would have shown by now') and C ('a yearly check of the neck is enough') each close off follow-up. A is also self-evidently odd next to a stem about follow-up.",
+          "suggestion": "Make the four options parallel claims about timing or site with no 'so ... is enough' clauses, e.g. 'Late return at the first site is the main risk; distant spread is rare' / 'Late spread to neck nodes is the main risk; distant spread is rare' / 'Both return and distant spread are mostly over after 5 years' / 'Return and distant spread can both appear after 5 years'. Update the why lines to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0106",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box says the photograph shows tooth 31 as an 'old, stained amalgam that extends onto the cheek surface, where it touches the right cheek'. In the image the dark posterior lower tooth is only partly visible, looks like a brown-stained or carious tooth with no identifiable amalgam, shows no restoration on a cheek surface, and lies beside the tongue rather than against the cheek lesion. A student reading the photo may doubt the box, and the case's contact-reaction reasoning (R06) rests on this claim.",
+          "suggestion": "Remove the pointer 'the dark tooth at the back of the lower arch in the photograph' and describe tooth 31 as an examination finding not shown in the picture, or use a photo where the amalgam and its contact are visible."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Lisinopril is a recognized cause of oral lichenoid drug reactions. 'No new medicines in the past 2 years' does not fully exclude it, and no rationale mentions it. The key is unaffected because no option offers a drug reaction.",
+          "suggestion": "Add one sentence to the explanation saying why a drug reaction is considered less likely or should still be reviewed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B, C and D are clearly weaker than A, since only A concerns lesion distribution. The item is easy for difficulty 2.",
+          "suggestion": "Acceptable. Optionally make one distractor about distribution, e.g. 'The right tongue erosion does not touch the amalgam'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Depends on the box's description of tooth 31, which the photograph does not support (see R05).",
+          "suggestion": "Fix the box as described for R05."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The cited fact gives first-line treatment as a topical corticosteroid together with an antifungal, while the keyed option names the corticosteroid alone. The explanation and why lines say the antifungal is 'often added', so A is still the single best answer.",
+          "suggestion": "Word the explanation to match the source: the antifungal is commonly given alongside because some patients have Candida superinfection."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0110",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by option convergence: 'No medicine' appears in B and C, and 'examine her mouth every year' appears in A and B, so their intersection B is the key. 'Daily medicine for life' and laser removal with no follow-up are also implausible on their face.",
+          "suggestion": "Use a balanced set, e.g. 'Continue the gel daily; examine every year' / 'No medicine; examine every year' / 'Continue the gel daily; return only if sore' / 'No medicine; return only if sore', and update the why lines."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Leukoedema and frictional keratosis are weak for a thick, well-demarcated floor-of-mouth plaque with nothing rubbing it; only chronic hyperplastic candidiasis really competes.",
+          "suggestion": "Acceptable. No change required."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The item depends on the student having named the patch correctly in R10. C and D carry obviously doubtful 'would have made' clauses.",
+          "suggestion": "Acceptable in a forward-only case. Optionally shorten C and D to plain claims."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The distractors (cut down, switch to smokeless tobacco, high-dose vitamin A) are easy to reject; difficulty 1 is accurate.",
+          "suggestion": "Acceptable."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for D says 'Agents have been tried for prevention', which does not say what agents or mention vitamin A.",
+          "suggestion": "Write 'Vitamin A and other chemopreventive drugs have been tried, but none has given a lasting effect without side effects.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and memory cue do not say what to do when red areas appear.",
+          "suggestion": "Add that new red areas call for a repeat biopsy (the cited AHNS review lists erythroplakia as a reason to re-biopsy or excise)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

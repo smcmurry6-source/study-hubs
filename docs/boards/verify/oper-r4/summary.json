@@ -1,0 +1,241 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale",
+        "ambiguity",
+        "tags",
+        "style",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A ('Unassignable without a culture') is implausible: no current risk tool asks for a culture, so nearly everyone can rule it out and the item works as a three-option item.",
+          "suggestion": "Replace A with something believable, e.g. 'Moderate risk, raised to high only if a new lesion appears at recall', or 'Low risk, because she brushes twice daily and her HbA1c is controlled'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation treats measured hyposalivation (0.08 mL/min, below the ADA's 0.1 mL/min line) as the form's 'severe dry mouth (xerostomia)' box. The two are not the same, and the cited facts separate them (xerostomia can occur with normal flow). The key still stands on the lesions-or-restorations count and the frequent sugar.",
+          "suggestion": "Say 'severe dry mouth, here confirmed by an unstimulated flow below the ADA's 0.1 mL/min hyposalivation line', and put the 3-in-36-months count first as the deciding condition."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The count of '3 or more lesions or restorations in 36 months' leans on the new lesions. The box gives no age for the arrested lesion on tooth 22, so only teeth 27 and 11 plus the two restorations clearly count. The total is still 4, so the key holds.",
+          "suggestion": "Optionally add 'all three lesions are new since her last exam 2 years ago' to the findings."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C (\"Unassignable without a culture\") is implausible: no one expects a bacterial culture on the ADA form, so the item is really three options.",
+          "suggestion": "Replace C with a plausible misreading, e.g. \"Moderate risk, raised to high only by the dentist's judgment\" or \"Low risk, because her coronal surfaces are caries-free on bitewings\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation counts \"new lesions\" toward three or more in 36 months without saying which ones. Tooth 22's lesion is arrested and has no date, so the count depends on teeth 27 and 11 (with the two restorations it still comes to four). It also treats 0.08 mL/min as the form's \"severe dry mouth\", but the form's item is clinical judgment, not a flow cutoff.",
+          "suggestion": "Name the lesions counted (tooth 27 active, tooth 11 cavitated, plus the two restorations) and say the measured hyposalivation supports checking severe dry mouth."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Applying a one-high-box-wins rule is closer to cognitive level 2 than 3.",
+          "suggestion": "Consider cognitive level 2."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A ('Unassignable without a culture') is not plausible: no student would think the ADA form needs a culture, so the item is really a three-option item.",
+          "suggestion": "Replace A with a plausible misreading, e.g. 'Moderate risk, raised to high only if a coronal lesion is present', or 'Low risk, because the bitewings show no coronal lesions'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says she drinks sugared coffee 4 to 5 times a day but not that it is between meals, which is the form's wording. The explanation also treats the measured 0.08 mL/min flow as the form's 'severe dry mouth', which the form leaves to the clinician. The key still stands, because the 3-or-more lesions/restorations item alone gives high risk.",
+          "suggestion": "Write 'sips coffee with two teaspoons of sugar between meals, 4 to 5 times a day', and say in the explanation that the measured hyposalivation supports checking 'severe dry mouth'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The options are not in a logical order (culture, moderate, high, low).",
+          "suggestion": "Order them Low, Moderate, High, then the fourth option."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The ADA forms date from 2009 and 2011 and are partly expert opinion. The stem names the form, so the item is fine, but the explanation could note the dentist's-judgment modifier.",
+          "suggestion": "Optional: add one clause on the dentist's judgment modifier."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "tags",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'The other options keep the right direction but give the wrong numbers.' That is true of A but not of D: D (root 4.5, enamel 5.0) puts the root LOWER, which is the wrong direction, as D's own why line says. The explanation and D's why line contradict each other.",
+          "suggestion": "Rewrite the explanation's last sentence: 'A keeps the right direction with impossible numbers (roots would dissolve in normal saliva); D makes roots harder to dissolve than enamel.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is pure recall of two numbers. The case adds nothing a student needs, so it doesn't use the case set.",
+          "suggestion": "Keep cognitive level 2, or tie the stem to her sugared coffee (e.g. which drop in plaque pH after each cup starts root demineralization but not enamel demineralization)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem ('why her exposed root surfaces decay more readily') gives away the direction: only A and C put the root's critical pH above enamel's. B is C's mirror image, a test-wise cue that one of the pair is the key. D has the root lower and is out on logic alone. A's numbers (root 7.0-7.5, at or above resting saliva pH) are absurd. A student can pick C without knowing either value.",
+          "suggestion": "Make every distractor put the root higher, with plausible but wrong numbers (e.g. root about 6.0 / enamel about 4.5; root about 6.2-6.7 / enamel about 4.0; root about 5.8 / enamel about 5.5). Or make the stem neutral ('Which pair of approximate critical pH values is correct?') and keep one reversed distractor."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'The other options keep the right direction but give the wrong numbers', but B reverses the direction (the explanation says so itself) and so does D, whose own why line says the root is lower.",
+          "suggestion": "Rewrite it as: 'A has the right direction but impossible values; B and D put the root's critical pH below enamel's.' Or rewrite it to match the new distractors."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Recalling two critical pH values is cognitive level 1 (recall), not 2.",
+          "suggestion": "Tag cognitive level 1, or rewrite the stem to apply the values (e.g. what the pH drop after her sugared coffee does to root and to enamel)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box describes each lesion with the textbook activity words (plaque-covered, matte, soft vs plaque-free, shiny, hard), so the item tests vocabulary matching. That is acceptable for difficulty 1.",
+          "suggestion": "For more depth, describe tooth 27 as 'leathery on gentle probing with a rounded explorer' and tooth 22 as 'hard, glossy', leaving the student to infer activity."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box gives the textbook activity signs word for word (plaque-covered, matte, soft against plaque-free, shiny, hard), so the item is easy. That fits its difficulty-1 tag, and the color distractor is a real misconception.",
+          "suggestion": "Optional: to make it harder, describe one sign indirectly (e.g. 'a rounded explorer meets a leathery surface')."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B calls chlorhexidine-thymol varnish \"the last-listed option ... ranked below\". The guideline prioritizes 5,000 ppm fluoride over all four alternatives but does not rank them among themselves, so 'last-listed' implies an order that doesn't exist. C's 'lower-ranked' has the same problem.",
+          "suggestion": "Say that each alternative is one the guideline ranks below daily 5,000 ppm fluoride, without suggesting an order among them."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only at-home, daily option and the only one that matches 'she uses OTC toothpaste' in the box. That is a mild cue, but it is also the clinical point.",
+          "suggestion": "Acceptable. Optionally make a distractor at-home too, e.g. 0.05% sodium fluoride rinse daily."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The guideline's wording is 'at least once per day'; option B says 'daily'. Same meaning, fine.",
+          "suggestion": "Optional: write 'at least once daily' to match the guideline."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Amalgam on the distal root of a canine (tooth 11) is a weak distractor on esthetic grounds alone, so students can drop it without knowing the guideline.",
+          "suggestion": "Consider 'Hybrid resin composite', which the guideline suggests for Class III and Class V but not for root caries, in place of amalgam or microfilled composite."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (microfilled composite) is a material the guideline never evaluates, so it is easy to rule out. The more testing distractor is hybrid resin composite, which the guideline suggests for Class III and Class V and which a student might carry over to this proximal lesion on a canine.",
+          "suggestion": "Change D to \"Hybrid resin composite\" and its why line to: suggested for Class III and V, but for root caries the guideline suggests glass ionomer."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A lesion on tooth 11's distal surface, under the contact, could be read as a Class III cavity, where the guideline suggests composite. The item depends on the box's word 'root'.",
+          "suggestion": "In the stem, say \"cavitated distal root-surface (root caries) lesion\" to make the category explicit."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C (pressed ceramic inlay for a small root lesion under the contact on a canine) is implausible and outside the guideline's scope of direct materials, so few students will weigh it.",
+          "suggestion": "Replace C with a direct material the guideline compared but did not suggest for root caries, e.g. 'Compomer' or 'Hybrid resin composite'. If hybrid composite, change D to keep the options distinct."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A distal root lesion under the contact of a canine could be read as a Class III cavity, for which the guideline suggests composite. The stem calls it a root lesion, so 'root caries' applies, but a short note would head off the challenge.",
+          "suggestion": "In the explanation, add that the lesion is on the root surface below the CEJ, so the guideline's root caries recommendation applies, not its Class III one."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

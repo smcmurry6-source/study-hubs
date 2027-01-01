@@ -1,0 +1,27 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"key","severity":"low","detail":"Numbers check out: A LR- = 0.02/0.75 = 0.027 (LR+ 3.9); B LR+ = 0.70/0.02 = 35, LR- = 0.30/0.98 = 0.31. A negative on A is the strongest rule-out even with this patient's high pretest probability (e.g., 60% pretest -> about 4% post-test). Key C confirmed.","suggestion":"Optionally add the LR- framing to the explanation (0.03 vs 0.31) to reinforce the reasoning."},
+ {"check":"style","severity":"low","detail":"The questionnaires' sensitivity/specificity are listed under Current Findings, but they are properties of tests the office owns, not patient findings.","suggestion":"Move the two questionnaires' validation figures into the stem."}
+]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Options pair a label with a definition; A (type II label + type I definition) is internally inconsistent, so it tests definition matching more than application to the scenario.","suggestion":"Consider plain options (Type I error, Type II error, Confounding, No error) so the student must apply the scenario."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"key","severity":"low","detail":"Worked independently: specificity 204/240 = 85.0%; sensitivity 48/60 = 80%; PPV 48/84 = 57.1%; NPV 204/216 = 94.4%. All options and why lines agree.","suggestion":"None."}
+]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[]},
+{"id":"R08","verdict":"fix","issues":[
+ {"check":"key","severity":"medium","detail":"The measure is a percentage. A rise from 41% to 48% shows a larger share of enrolled children used care, not necessarily 'more' children: if enrollment fell over the 2 years, the absolute number could stay flat or drop. Key D as worded overstates what the change supports, and the explanation repeats it ('more children using care').","suggestion":"Reword D to 'A larger share of enrolled children received at least one dental service' and adjust the explanation and why line D to match."},
+ {"check":"giveaway","severity":"low","detail":"The stem's parenthetical definition ('any dental service') is paraphrased almost directly in the key, so a student can match wording without knowing that utilization is not a quality or outcome measure.","suggestion":"Keep the definition but vary the key's wording, or make a distractor also paraphrase part of the stem (e.g., 'More enrolled children received preventive services')."},
+ {"check":"style","severity":"low","detail":"'DQA' is not spelled out.","suggestion":"Write 'Dental Quality Alliance (DQA)'."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"key","severity":"low","detail":"Worked independently: NPV 45/75 = 60%; 30/75 = 40%; sensitivity 120/150 = 80%; specificity 45/50 = 90% (PPV 120/125 = 96%, not offered). All options and why lines agree.","suggestion":"None."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Power 1 - 0.40 = 0.60 and A's 0.50 are correct. Why line B says lowering alpha 'does not lower beta'; more precisely, at a fixed sample size lowering alpha raises beta and so reduces power, which is the stronger teaching point.","suggestion":"Reword B's why: 'At the same sample size, lowering alpha raises beta, so power falls; it guards only against a type I error.'"}
+]}
+]

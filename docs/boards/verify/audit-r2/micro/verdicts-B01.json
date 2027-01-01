@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Carriage becoming thrush with falling CD4 count is one-step reasoning, and C is ruled out by the normal IgG and IgM in the box, so cognitive level 3 is generous.",
+        "suggestion": "Tag as cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box already says the CD4 count is markedly reduced, so D (helper T cells) follows from one recall step.",
+        "suggestion": "Describe the blood result as a low count of one lymphocyte subset identified by function, or lower the cognitive level tag."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem is hard to parse ('the wall material whose cross-linking penicillins inhibit in susceptible bacteria second') and does not use the patient.",
+        "suggestion": "Reword: 'Which pairing names a component of the Candida cell wall and then the bacterial wall polymer whose cross-linking penicillins block?'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Level 3 and difficulty 3 are high for recalling that CD4 cells recognize peptide on MHC II.",
+        "suggestion": "Tag as level 2, difficulty 2."
+      }
+    ]
+  }
+]

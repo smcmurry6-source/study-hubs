@@ -1,0 +1,83 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The PT-4 excerpt supporting A ends at “we suggest repe”. Its claim states the correct 4–5 mm recommendation, but the quoted text cuts off the intervention.",
+        "suggestion": "Complete the R3.1 quotation through the recommendation for repeated subgingival instrumentation."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "If feedback is immediate, R01’s explanation explicitly classifies this same 4 mm horizontal finding as Class II. That eliminates A and B here, although the student still needs the vertical subclass.",
+        "suggestion": "Release the explanations for R01 and R02 after both responses are recorded."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation for C calls 5 mm the greatest interdental CAL. Only the radiographic percentage is explicitly identified as the maximum across the dentition. The known CAL already establishes at least stage III, so this does not change the key.",
+        "suggestion": "Identify the 5 mm measurement as the greatest interdental CAL or say that at least one site has CAL of 5 mm."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A alone reports a calculated ratio and considers both modifier thresholds. B ignores smoking and bone loss, C uses the absolute “at any level,” and D requires records the box explicitly says are unavailable. A student can favor A on completeness without deciding where 0.7 falls or how the modifiers work.",
+        "suggestion": "Give the ratio in the stem and use parallel explanations. For example, contrast remaining at B with moving to C because of smoking, moving to C because of diabetes, or moving to C because the two B modifiers are mistakenly treated as cumulative. Update the option rationales."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B is the only option offering a balanced clinical judgment. A, C and D each impose a single imaging rule, with “whenever” in D especially conspicuous. This cues B even without interpreting the discrepancy.",
+        "suggestion": "Use parallel options describing specific reasons to consider imaging. Have B identify a treatment decision that depends on the unresolved anatomy and warrants the exposure and cost. Contrast it with documenting baseline anatomy, confirming a clinically evident shallow lesion, or repeating information already sufficient for planning."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The rationale for A equates deferring CBCT with dismissing the probing finding. A clinician can accept shallow involvement, treat it and defer imaging when further detail would not change care. The problem with A is using a negative periapical image as the deciding factor.",
+        "suggestion": "Explain that a negative periapical view alone cannot determine the incremental value of CBCT. Deferral is reasonable if additional information would not affect management."
+      }
+    ]
+  }
+]

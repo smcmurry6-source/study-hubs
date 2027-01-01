@@ -547,6 +547,64 @@
     document.documentElement.classList.remove("hx-fz-open");
     if (z.btn && z.btn.isConnected) z.btn.focus({ preventScroll: true });
   }
+  /* A photo or X-ray in a question, large (2027-01-01): a tap on it, or Enlarge under it, opens it over everything in a real
+     dialog, so it also sits above Crown Harbor's own sheets. It starts whole; a tap zooms in on that spot and out again,
+     + and - step, and it scrolls (or drags, with a mouse) both ways. Listened for before the page, so a tap never also
+     flips a flashcard or plays a card in the game. */
+  var PHOTO = "figure .bimg";
+  document.addEventListener("click", function(e){
+    var box = e.target.closest && e.target.closest(PHOTO), im = box && $("img", box);
+    if (!im || !(e.target === im || e.target.closest("[data-photo]"))) return;
+    e.preventDefault(); e.stopPropagation(); photoOpen(im, $("[data-photo]", box));
+  }, true);
+  function photoOpen(im, btn){
+    var dlg = document.createElement("dialog"), big = new Image(), steps = [1, 1.5, 2.5, 4], i = 0, drag = null, moved = false;
+    if (!dlg.showModal) { window.open(im.src, "_blank", "noopener"); return; }
+    dlg.className = "hx-figzoom hx-photo"; dlg.setAttribute("aria-label", "The image, enlarged");
+    dlg.innerHTML = '<div class="hx-fz-bar"><span class="hx-fz-t">Tap to zoom</span>' +
+      '<button type="button" data-fz="out" aria-label="Zoom out">−</button><button type="button" data-fz="fit">Fit</button>' +
+      '<button type="button" data-fz="in" aria-label="Zoom in">+</button><button type="button" data-fz="close" class="hx-fz-x">Close</button></div>' +
+      '<div class="hx-fz-body" tabindex="0"></div>';
+    var body = $(".hx-fz-body", dlg), W = im.naturalWidth || im.width, H = im.naturalHeight || im.height;
+    big.alt = im.alt; big.src = im.currentSrc || im.src; big.draggable = false; body.appendChild(big);
+    /* x, y: where on the image to keep in the middle, 0 to 1 */
+    function set(k, x, y){
+      i = Math.max(0, Math.min(steps.length - 1, k));
+      var fit = Math.min(body.clientWidth / W, body.clientHeight / H), w = Math.floor(W * fit * steps[i]);
+      big.style.width = w + "px"; dlg.classList.toggle("is-in", i > 0);
+      body.scrollLeft = (x == null ? .5 : x) * w - body.clientWidth / 2;
+      body.scrollTop = (y == null ? .5 : y) * w * H / W - body.clientHeight / 2;
+      $('[data-fz="out"]', dlg).disabled = i === 0; $('[data-fz="in"]', dlg).disabled = i === steps.length - 1;
+      $('[data-fz="fit"]', dlg).setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    }
+    function mid(){ var r = big.getBoundingClientRect(), b = body.getBoundingClientRect(); return [(b.left + b.width / 2 - r.left) / r.width, (b.top + b.height / 2 - r.top) / r.height]; }
+    function step(k){ var m = mid(); set(k, m[0], m[1]); }
+    function size(){ step(i); }
+    dlg.addEventListener("click", function(e){
+      e.stopPropagation();
+      if (e.target === big) { if (moved) return; var r = big.getBoundingClientRect(); if (i) set(0); else set(2, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); return; }
+      var c = e.target.closest("[data-fz]"), k = c && c.getAttribute("data-fz"); if (!k) return;
+      if (k === "close") dlg.close(); else if (k === "in") step(i + 1); else if (k === "out") step(i - 1); else set(0);
+    });
+    body.addEventListener("pointerdown", function(e){ moved = false; if (e.pointerType === "mouse" && i) drag = [e.clientX, e.clientY, body.scrollLeft, body.scrollTop]; });
+    dlg.addEventListener("pointermove", function(e){
+      if (!drag) return; var dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+      if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+      body.scrollLeft = drag[2] - dx; body.scrollTop = drag[3] - dy;
+    });
+    dlg.addEventListener("pointerup", function(){ drag = null; }); dlg.addEventListener("pointerleave", function(){ drag = null; });
+    /* the page behind (a question's 1-4 keys, the game's) hears nothing while it's open; the browser closes it on Escape */
+    function key(e){ e.stopPropagation(); if (e.key === "+" || e.key === "=") step(i + 1); else if (e.key === "-") step(i - 1); }
+    window.addEventListener("keydown", key, true); window.addEventListener("resize", size);
+    dlg.addEventListener("close", function(){
+      window.removeEventListener("keydown", key, true); window.removeEventListener("resize", size);
+      document.documentElement.classList.remove("hx-fz-open"); dlg.remove();
+      if (btn && btn.isConnected) btn.focus({ preventScroll: true });
+    });
+    document.body.appendChild(dlg); document.documentElement.classList.add("hx-fz-open"); dlg.showModal(); set(0);
+    $('[data-fz="close"]', dlg).focus();
+    track("fig-zoom:photo");
+  }
   /* a case set (core.json's cases: { id, box, items[, title, pcase, stim] }; vault/tasks/2026-11-22-boards-onto-the-engine.md,
      T-10): 2-6 questions on one patient, sharing one box. A question in one carries its id as `case`. Looked up by id,
      built again if the content was read again */
@@ -563,6 +621,19 @@
 
   /* ---------- the frame: the bar (top on a laptop, bottom on a phone, Timmy on it), the views ---------- */
   var VIEWS = [["home", "Home"], ["notes", "Notes"], ["questions", "Questions"], ["more", "More"]];
+  /* a hub with pages of its own (the boards hub, 2026-12-31): window.SH_HUB_EXT(HX), a script of its page's loaded before
+     this one, returns what it draws itself, and every part is optional. A hub without one is drawn as ever.
+       tabs    the pages in the bar, [[id, label, a phone's shorter label]], in place of VIEWS; a new id is drawn by pages[id]
+       pages   { home, notes, <new id>: function(el, sub) }: one that returns false leaves that page to the engine
+       alias   (parts of the hash) -> the hash to go to instead, or nothing (an address that has moved)
+       leave   (page, sub, next page, next sub), before the page changes
+       section (page, sub) -> its name in the analytics, or nothing
+       more    { hide: [ids of More's tiles], pages: { id: function(body, rest) }, words: { id: [title, line, its small print] } }
+       notes   (el, lec): a lecture's notes are drawn; noteList(lec) the list beside them; reveal(node) a search result or
+               Listen has reached that node; sections: true when it marks the notes read a section at a time
+       bank    (el, set): the Question Bank's page is drawn, its list still to come
+       tour    [steps] in place of the hub tour's */
+  var EXT = null;
   var shell = null, view = "", sub = "";
   function buildShell(){
     var name = esc(C.name || HUB);
@@ -574,7 +645,7 @@
         '<a id="sh-ribbon-back" class="hx-back" href="' + esc(C.back || "../../") + '" aria-label="All hubs"></a>' +
         '<a class="hx-name" href="#home">' + emblem("hx-emb") + "<span>" + name + "</span></a>" +
         '<nav class="hx-tabs" id="modeSwitch" aria-label="' + name + '">' + VIEWS.map(function(v){
-          return '<a class="hx-tab" href="#' + v[0] + '" data-mode="' + v[0] + '">' + icon(v[0], 22) + "<span>" + v[1] + "</span></a>"; }).join("") + "</nav>" +
+          return '<a class="hx-tab" href="#' + v[0] + '" data-mode="' + v[0] + '">' + icon(v[0], 22) + (v[2] ? '<span class="tb-l">' + v[1] + '</span><span class="tb-s" aria-hidden="true">' + v[2] + "</span></a>" : "<span>" + v[1] + "</span></a>"); }).join("") + "</nav>" +
         '<span class="hx-meters" aria-label="Today">' +
           '<span class="hx-meter hx-live" data-livem title="Studying ' + name + ' right now, you included"></span>' +
           '<span class="hx-meter" data-streakm title="Your streak"></span>' +
@@ -613,6 +684,7 @@
   /* ---------- routing ---------- */
   function parse(){
     var hsh = (location.hash || "").replace(/^#/, ""), parts = hsh.split("/");
+    var to = EXT && EXT.alias && EXT.alias(parts); if (to) { history.replaceState(null, "", "#" + to); parts = to.split("/"); }
     if (parts[0] === "more" && parts[1] === "arcade" && !hasArcade()) return ["more", ""];
     if (parts[0] === "timmy") return ["more", "timmy"];
     if (parts[0] === "drill") return ["questions", "drill"];
@@ -626,6 +698,7 @@
     if (view === "questions" && v !== "questions") leaving = HX.recapDue();
     if (view === "more" && /^arcade(\/|$)/.test(sub) && ARC && (v !== "more" || s !== sub)) { try { ARC.arcade.stopAll(); } catch (e) {} }
     var was = view, wasSub = sub;
+    if (EXT && EXT.leave && was) EXT.leave(was, wasSub, v, s);
     view = v; sub = s;
     var setOn = v === "more" && s === "settings", gear = $(".hx-set");
     if (gear) { if (setOn) gear.setAttribute("aria-current", "page"); else gear.removeAttribute("aria-current"); }
@@ -634,7 +707,7 @@
     docEl.classList.toggle("sh-mock-on", false);
     var el = $('.hx-view[data-view="' + v + '"]');
     STATE.ui.mode = v; saveState();
-    try { ({ home: renderHome, notes: renderNotes, questions: HX.renderQuestions, more: renderMore })[v](el, s); } catch (e) { el.innerHTML = '<div class="hx-page"><h1>Something went wrong</h1><p class="note">' + esc(e.message) + "</p></div>"; if (window.console) console.error(e); }
+    try { var own = EXT && EXT.pages && EXT.pages[v]; if (own) HOME_HP = null; if (!own || own(el, s) === false) ({ home: renderHome, notes: renderNotes, questions: HX.renderQuestions, more: renderMore })[v](el, s); } catch (e) { el.innerHTML = '<div class="hx-page"><h1>Something went wrong</h1><p class="note">' + esc(e.message) + "</p></div>"; if (window.console) console.error(e); }
     if (leaving) { HX.showLeftRecap(el, leaving); leaving = null; }
     /* the page slides in from the side its tab is on (a new page of the same view just rises); hub.css, .is-entering */
     /* on the view itself, not the page inside it: Notes and Questions draw their page again once their content is in */
@@ -654,6 +727,7 @@
   }
   window.addEventListener("hashchange", function(){ route(); window.scrollTo(0, 0); });
   function section(){
+    var own = EXT && EXT.section && EXT.section(view, sub); if (own) return own;
     if (view === "home") return "home/dashboard";
     if (view === "notes") return /\/sheet$/.test(sub) ? "compendium/cram/sheet" : "compendium/notes";   // a lecture's sheet counts with the cram sheet (sh_surface)
     if (view === "questions") {
@@ -914,6 +988,7 @@
      with a check, once its notes are done), how much of its bank you've tried (the bar: tried, and right on your latest
      try) and your accuracy */
   function lecListHTML(lec, onGuide){
+    if (EXT && EXT.noteList) return EXT.noteList(lec);
     var X = C.notes || {};
     var groups = [["on", LECS.filter(function(l){ return isExamLec(l.id); })], ["off", LECS.filter(function(l){ return !isExamLec(l.id); })]].filter(function(g){ return g[1].length; });
     var pick = onGuide ? GD.pick() : lecBadge(lec) + '<span class="lp-t"><b>' + esc(shortTitle(lec)) + "</b><small>" + esc(lecLabel(lec)) + " · change lecture</small></span>";
@@ -999,7 +1074,9 @@
     }); });
     $$("[data-lecnav]", el).forEach(function(a){ a.addEventListener("click", function(){ track("notes:" + a.getAttribute("data-lecnav")); }); });
     wireLecLinks(el);
-    wireRead(el, lec, hy);   // reading High yield to its end doesn't mark the whole lecture's notes done
+    wireRead(el, lec, hy || !!(EXT && EXT.sections));   // reading High yield to its end doesn't mark the whole lecture's notes done
+    if (EXT && EXT.sections) readStart(el, lec);
+    if (EXT && EXT.notes) EXT.notes(el, lec);
     /* the first visit's tip sits under the toolbar; while it shows, the toolbar's short "Select text to highlight it" hides (hub.css) */
     tip(el, "notes", "Select any words in the notes to highlight them; they stay on this device.", $(".reading > .toolbar", el));
   }
@@ -1107,6 +1184,7 @@
   function foldBtn(){ return '<button type="button" class="btn" data-ntall="fold" hidden>' + icon("menu", 18) + "<span>Collapse all</span></button>"; }
   /* open the folded topic a node is in, without saving it (Listen, a search result) */
   function revealTopic(node){
+    if (EXT && EXT.reveal && node) EXT.reveal(node);
     var b = node && node.closest ? node.closest(".nt-b[hidden]") : null, t = b && b.parentNode.__nt;
     if (!t) return;
     setTopic(t, true); if (FOLDS) FOLDS.sync();
@@ -1365,9 +1443,10 @@
     READ = null;
     if (isRead(lec.id) || !G || !G.ask || !G.live || !G.live()) return;
     var art = $(".reading", el), words = art ? (art.textContent.match(/\S+/g) || []).length : 0;
-    var r = READ = { hub: HUB, lec: lec.id, id: null, need: Math.min(15 * 60000, Math.max(60000, words / 600 * 60000)), active: 0, last: Date.now() };
+    var r = READ = { hub: HUB, lec: lec.id, id: null, need: EXT && EXT.sections ? 60000 : Math.min(15 * 60000, Math.max(60000, words / 600 * 60000)), active: 0, last: Date.now() };
     G.ask("notes_start_v2", { p_visitor: ls("sh_visitor_id"), p_hub: HUB, p_lec: lec.id }).then(function(id){ if (READ === r && typeof id === "string") r.id = id; });
   }
+  /* (a hub whose notes are marked done a section at a time, over days, only needs the server's minute: by then every section was marked by hand) */
   /* time with the notes in view: counted every few seconds while this lecture's notes are open and the page is visible */
   setInterval(function(){
     var r = READ, now = Date.now(); if (!r) return;
@@ -1535,7 +1614,11 @@
   function hyOff(){ return !!CORE && CORE.hy === false; }
   function likelyName(){ return courses() ? "High yield" : "High likelihood"; }
   function hasArcade(){ return !!(C.arcade && C.arcade.games && C.arcade.games.length); }
-  function moreList(){ return courses() ? MORE.map(function(m){ return m[0] === "hints" ? ["hints", "hints", hintsName(), "What each course stressed, and its highest-yield topics"] : m; }) : MORE; }
+  function moreList(){ return EXT && EXT.more ? extMore() : courses() ? MORE.map(function(m){ return m[0] === "hints" ? ["hints", "hints", hintsName(), "What each course stressed, and its highest-yield topics"] : m; }) : MORE; }
+  function extMore(){
+    var X = EXT.more, W = X.words || {};
+    return MORE.filter(function(m){ return (X.hide || []).indexOf(m[0]) < 0; }).map(function(m){ var w = W[m[0]]; return w ? [m[0], m[1], w[0], w[1]] : m; });
+  }
   var MORE = [
     ["timmy", "podcast", "Timmy Time", "The audio review, with likes and comments"],
     /* a hub's video (core.json's video: the Review of Systems cram session, 2026-12-02), played by widget/video.js */
@@ -1559,12 +1642,14 @@
     var back = '<a class="btn btn-text back" href="#more">' + icon("chevron", 18, "flip") + "More</a>";
     el.innerHTML = '<div class="hx-page more-page">' + back + "<h1>" + esc(page[2]) + '</h1><div class="more-body"><p class="note loading">Loading…</p></div></div>';
     var body = $(".more-body", el);
+    var own = EXT && EXT.more && (EXT.more.pages || {})[s]; if (own) { own(body, what); return; }
     ({ timmy: moreTimmy, video: moreVideo, hints: moreHints, cram: moreCram, side: moreSide, arcade: moreArcade, place: HX.morePlace, shop: HX.moreShop, stats: moreStats, settings: moreSettings, ideas: moreIdeas })[s](body, what);
   }
   /* More (Sam, 2026-11-06: "can use a spice up"): one tile per part, each on its own field of color with its drawing and
      a line of what's in it; Timmy Time is the big one, its host in headphones. Talk to us stays a list. */
   var MORE_FIELD = { timmy: "hub", video: "hub", hints: "sun", cram: "mint", side: "lilac", arcade: "peach", place: "mint", shop: "sun", stats: "sun", settings: "plain" };
   function moreMeta(k){
+    var own = EXT && EXT.more && (EXT.more.words || {})[k]; if (own && own[2]) return own[2];
     var pod = CORE.podcast, X = C.arcade || {}, x = HX.rankXp();
     return ({
       timmy: pod ? Math.round((pod.duration || 0) / 60) + " min" + (pod.chapters ? " · " + pl(pod.chapters.length, "chapter") : "") : "",
@@ -1587,7 +1672,7 @@
       return '<li class="mt f-' + f + (big ? " is-big" : "") + '"><a href="#more/' + m[0] + '"><span class="mt-art" aria-hidden="true">' + art + '</span><span class="mt-text"><b>' + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small>" +
         '<span class="mt-meta num">' + esc(moreMeta(m[0])) + "</span></span>" + icon("chevron", 20) + "</a></li>";
     };
-    el.innerHTML = '<div class="hx-page more"><h1>More</h1><p class="more-lede">Everything past the notes and the questions: the review, the games, your stats and your settings.</p>' +
+    el.innerHTML = '<div class="hx-page more"><h1>More</h1><p class="more-lede">' + esc((EXT && EXT.more || {}).lede || "Everything past the notes and the questions: the review, the games, your stats and your settings.") + '</p>' +
       '<nav aria-label="Study and play"><ul class="more-tiles">' + moreList().filter(function(m){ return (m[0] !== "timmy" || pod) && (m[0] !== "video" || (CORE.video && (CORE.video.parts || []).length)) && (m[0] !== "side" || !CORE.noSide) && (m[0] !== "shop" || HX.hasShop()) && (m[0] !== "arcade" || hasArcade()); }).map(tile).join("") + "</ul></nav>" +
       '<section class="panel menu talk" aria-labelledby="mwH"><h2 id="mwH">Talk to us</h2><ul class="rows">' +
         MORE_ROWS.map(function(m){ return '<li><a href="#more/' + m[0] + '">' + icon(m[1], 22) + "<span><b>" + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></span>" + icon("chevron", 18) + "</a></li>"; }).join("") +
@@ -1749,6 +1834,12 @@
     loadCss(WIDGET + "games.css"); loadCss(BASE + "arcade.css");
     return Promise.all([needQuestions(), needVariants(), needNotes(), needStudy(), loadScript(WIDGET + "games.js"), loadScript(BASE + "arcade.js")]).then(function(){
       if (!ARC && window.SH_ARCADE) ARC = window.SH_ARCADE({ esc: esc, state: STATE, save: saveState, toast: toast, questions: QS, lectures: LECS, lectureById: LBY, shuffled: shuffled,
+        studyDays: studyDayList, stats: function(){ return planStats; }, plan: CORE.plan,
+        readiness: function(id){
+          var items = QBL[id] || [];
+          return window.shPlan.readiness(id, { items: items, history: planHistory(items), stats: planStats, day: day(0) });
+        },
+        card: HX.card, refsHTML: refsHTML, cases: CORE.cases, parts: HX.qParts, day: day, whenWidget: whenWidget, loadScript: loadScript,
         record: HX.recordAnswer, worded: worded, lecLabel: lecLabel, lc: lc, sortSets: STUDY.sortSets || [], readings: NOTES.full, review: STUDY.review || [], figures: needFigures });
       /* Perio's arcade names them start / stop (Occlusion's and Heme & Endo's: startGame / stopAll) */
       var A0 = ARC && ARC.arcade;
@@ -1775,10 +1866,16 @@
       var art = function(g){ return GA[g.id] ? '<span class="game-pic">' + img(GA[g.id].body, "", "", AH.gamesViewBox) + "</span>" : '<span class="game-art" aria-hidden="true">' + icon(g.icon || "arcade", 30) + "</span>"; };
       var tile = function(g, k){ return '<li class="game c' + (k % 4) + (g.id === first ? " is-first" : "") + (GA[g.id] ? " has-pic" : "") + '">' + art(g) + '<div><h2>' + esc(g.name) + "</h2><p>" + esc(g.desc) + '</p><p class="note num">Your best: ' + fmt(best[g.id] || 0) + " · played " + pl(plays[g.id] || 0, "time") + '</p></div><button class="btn' + (g.id === first ? " btn-primary" : "") + '" type="button" data-game="' + esc(g.id) + '">' + icon("play", 18) + "Play</button></li>"; };
       body.innerHTML = '<div class="arcade-lobby"><ul class="ar-grid">' + games.map(tile).join("") + "</ul>" +
-        '<p class="note">' + esc(X.how || "") + "</p>" + arcadeEarnHTML() + "</div>" +
+        '<p class="note">' + esc(X.how || "") + "</p>" + (X.privateScores ? "" : arcadeEarnHTML()) + "</div>" +
         '<div id="panel-arcade" class="arcade-stage" hidden></div>';
       var stage = $("#panel-arcade", body), lobby = $(".arcade-lobby", body);
-      function back(){ try { ARC.arcade.stopAll(); } catch (e) {} stage.hidden = true; stage.innerHTML = ""; lobby.hidden = false; }
+      function back(){ try { ARC.arcade.stopAll(); } catch (e) {} stage.hidden = true; stage.innerHTML = ""; lobby.hidden = false;
+        // The game may have updated its local record while the lobby was hidden.
+        $$(".game", lobby).forEach(function(row){
+          var id = $("[data-game]", row).getAttribute("data-game");
+          $(".num", row).textContent = "Your best: " + fmt(best[id] || 0) + " · played " + pl(plays[id] || 0, "time");
+        });
+      }
       $$("[data-game]", body).forEach(function(b){ b.addEventListener("click", function(){ lobby.hidden = true; stage.hidden = false; track("arcade:open=" + b.getAttribute("data-game")); ARC.arcade.startGame(b.getAttribute("data-game")); stage.scrollIntoView({ block: "start" }); }); });
       /* the games' own Back buttons go to this lobby, not the live hub's */
       stage.addEventListener("click", function(e){ if (e.target.closest("[data-back]")) { e.stopPropagation(); e.preventDefault(); back(); } }, true);
@@ -2161,6 +2258,7 @@
   }
   function tourSteps(o){
     var press = function(hash){ return function(){ if (location.hash !== "#" + hash) location.hash = hash; }; };
+    if (EXT && EXT.tour) return EXT.tour(o, press);
     return [
       { title: "Welcome to " + (C.name || "this hub"), body: "<p>A quick look at where everything is, on the real buttons. It switches pages for you and takes about a minute.</p>" },
       { el: "#modeSwitch", title: "Four pages", body: "<ul><li><b>Home</b>: the countdown, where to go next and your progress.</li><li><b>Notes</b>: every lecture, to read or listen to, with its charts and three questions to check yourself.</li><li><b>Questions</b>: the whole bank, plus the daily drill, yesterday's misses, weak spots and the mock.</li><li><b>More</b>: Timmy Time, hints, the cram sheet, the arcade, stats and settings.</li></ul>" },
@@ -2296,6 +2394,7 @@
     needFigures: needFigures, needsFig: needsFig, caseBy: caseBy, hasCases: hasCases, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
     go: go, section: section, lecStat: lecStat, lecProgress: lecProgress, srsMisses: srsMisses,
     offlineHTML: offlineHTML, tip: tip, whenWidget: whenWidget, lecBadge: lecBadge, lecListHTML: lecListHTML, wireLecPick: wireLecPick, wireLecLinks: wireLecLinks,
+    needArcade: needArcade, drawNotes: drawNotes, setRead: setRead, countHTML: countHTML, cardsDue: cardsDue, progressText: progressText, setView: function(v, s){ view = v; sub = s; }, ext: function(){ return EXT; },
     followBtn: followBtn, wireFollow: wireFollow, recURL: recURL, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName, hyOff: hyOff
   };
   [["CORE", function(){ return CORE; }], ["QS", function(){ return QS; }], ["LECS", function(){ return LECS; }], ["GROUPS", function(){ return GROUPS; }],
@@ -2309,6 +2408,7 @@
     if (!PARTS[k]) throw new Error("widget/hub-" + k + ".js is not loaded: the page loads it before widget/hub.js");
     PARTS[k](HX);
   });
+  if (window.SH_HUB_EXT) { EXT = window.SH_HUB_EXT(HX) || null; if (EXT && EXT.tabs) VIEWS = EXT.tabs; }
   window.shHub = { go: go, state: function(){ return STATE; }, card: function(id){ var q = QBY[id]; return q ? HX.card(q, {}) : null; }, worded: worded };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

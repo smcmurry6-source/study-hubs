@@ -1,0 +1,214 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0160",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0161",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0162",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0163",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only plan that continues the drug the stem says already controls her pain and the only plan that declines an opioid. A, C and D all add an opioid. This makes the lorazepam history dispensable for a level 3 interaction question.",
+          "suggestion": "Keep B and give a second option that also continues ibuprofen and declines an opioid but uses an incorrect rationale. For example, have both options address whether stable benzodiazepine therapy categorically rules out an opioid if severe pain later proves refractory. Explain the CDC distinction in the feedback."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0171",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0173",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The first sentence for C mentions failure to wake as the trigger for repeated dosing. A patient can wake and still have inadequate ventilation, as the explanation for B recognizes.",
+          "suggestion": "Explain C directly by saying that she is awake and breathing normally, so scheduled dosing is unnecessary. Mention inadequate or recurrently depressed breathing as a reason to redose and support ventilation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0172",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The competency tag reads “CC25 (+)” with no secondary code after the plus sign.",
+          "suggestion": "Remove the empty parenthesis group or supply the intended secondary code."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0164",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem names amitriptyline and asks for a pair of possible drug effects. The patient findings and planned monitoring do not change the answer, so level 3 overstates the clinical reasoning required.",
+          "suggestion": "Tag this as level 2 unless the item is revised to require a patient-specific management decision."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B describes the potential interaction correctly. The reference notes uncertainty with chronic tricyclic therapy, so C could describe an actual observation in this patient even though it omits the risk.",
+          "suggestion": "Ask “For which vasoconstrictors should the dentist anticipate a possible exaggerated pressor response with amitriptyline?” Use epinephrine alone, both, neither, and levonordefrin alone as the four choices."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0165",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0166",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0178",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0177",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem already identifies exposure through breast milk. Selecting B only requires recalling the number of the lactation subsection, without interpreting the case.",
+          "suggestion": "Consider cognitive level 1 for this direct recall item."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0176",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A (nicotine patch) and C (nicotine gum) deliver the same active drug. The stem asks only about receptor action and first-line status, so both options must stand or fall together. Students can eliminate both without knowing which drug is a partial agonist.",
+          "suggestion": "Keep A and replace C with a distinct smoking cessation drug such as nortriptyline. Update the rationale and cite its second-line role and antidepressant mechanism."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

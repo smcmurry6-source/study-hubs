@@ -1,0 +1,210 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0286",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0292",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0288",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key depends on the 60-90 minute peak of an ordinary (immediate-release) levodopa tablet, but the stem says only 'levodopa'. With an extended-release product the timing that rules out C and D is less certain. The three-times-daily schedule makes immediate release the natural reading.",
+          "suggestion": "Say 'takes immediate-release levodopa at 7 am, noon and 5 pm'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0284",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A student can defend A by saying a rigid bridge splints the tooth and implant so they move as one unit. The why line mentions the ligament but doesn't say why joining them fails to equalize movement.",
+          "suggestion": "Extend A's why line: even when joined rigidly, the tooth end still gives more under load than the implant end."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem and options say only 'flexible joint'; the exam's own term, 'nonrigid connector', appears once in brackets in the explanation.",
+          "suggestion": "Use 'flexible (nonrigid) joint' in the stem or in options C and D."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0290",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Titanium is what is usually advised for people with a metal allergy' rests on a recommendation about bone plates and screws (ALY-5 conditions), but the explanation reads as if it were advice about dental implants.",
+          "suggestion": "Say 'titanium is what is recommended for bone plates and screws in people with a metal allergy', then draw the conclusion for the dental implant."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0283",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0289",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key assumes that the set putty was not relieved or spaced, but the stem never says so. The student has to infer it from 'a runny wash over the set putty'.",
+          "suggestion": "Add a neutral procedural detail, such as 'a runny wash over the set putty, with nothing done to the putty in between'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0287",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "Option A and the memory cue ('the weakest hold') state as absolute what the source says is 'generally' true; the explanation itself says 'generally'. Light stud inserts are also low in hold.",
+          "suggestion": "Make A 'They usually hold less firmly than other attachments' and the cue 'usually the weakest hold'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0291",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No printed record supports C's why line that chlorhexidine lowers bacterial numbers and doesn't feed them. The statement is correct.",
+          "suggestion": "Attach a chlorhexidine fact record to the item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0285",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C are the only two options that share a cause (the bite), so a test-wise student can guess that the cause is occlusal and choose between two. The item still requires knowing why the articulator is more accurate.",
+          "suggestion": "Optional: leave as is, or make another pair share a cause, for example two ways of relieving the base."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0294",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0293",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the usual arm would 'press on the tooth and stop the turn' but doesn't say what that does to the tooth, which is the clinical reason for the design.",
+          "suggestion": "Add that the tooth would be levered (torqued) each time the base sinks."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

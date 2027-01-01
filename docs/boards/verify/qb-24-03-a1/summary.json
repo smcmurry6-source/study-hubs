@@ -1,0 +1,468 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 18,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The explanation and the why line for C call the implant surfaces the \"front side\" and \"back side\". On a tooth or implant these can be read as facial and lingual, which a periapical radiograph cannot show.",
+          "suggestion": "Say \"mesial (front) side\" and \"distal (back) side\" the first time each is used."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A lists site 22 then site 24, but C reverses the order, so the two mixed choices are easy to misread as the same.",
+          "suggestion": "Write C as \"Site 22: peri-implant mucositis. Site 24: peri-implantitis.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0121",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the odd one out and can be picked without knowing the guide. A, C and D all describe the same thing (chosen images of areas with a finding or a named structure), while B alone is a blanket series, and \"fixed ... schedule\" flags it as the rigid, inappropriate choice.",
+          "suggestion": "Word B neutrally (\"A full-mouth series every 3 years as part of her recall\") and replace A, which largely repeats D, with a consistent choice that sounds wrong, such as \"No new periodontal images at a recall visit when the exam gives no reason for them\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D differ only in \"as they stood at diagnosis\" and \"as they stand at each review\". General sense favors the updated version, and D also combines the features the other choices share, so C does little work as a distractor.",
+          "suggestion": "Give C a clinical reason to tempt, for example \"The tooth's findings and her smoking count, but the prognosis changes only if the furcation class changes\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the broadest and most hedged choice, while A, C and D each commit to a specific claim (\"would have made\", \"is expected\"), so a test-wise student leans to B.",
+          "suggestion": "Make one wrong choice equally open, for example \"No cancer is implied; the finding can be anything from extra keratin to severe dysplasia\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"An oral surgeon practices in the same building\" points straight at the \"or refer him for one now\" in A. B and D also both end in \"take tissue if ...\", which marks tissue as the destination.",
+          "suggestion": "Keep the needed facts without naming a surgeon: \"He accepts any test that is advised and can travel to any appointment.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B says the ADA \"recommends against\" vital staining without saying that this is a conditional recommendation on very low certainty evidence (BX-3).",
+          "suggestion": "Write \"conditionally recommends against\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense answers this. Everyone knows that quitting beats cutting down, switching to another tobacco product or taking a high-dose vitamin, and the box shows 15 cigarettes a day for 35 years. D is also the only choice that offers support. The harder point, that quitting does not replace or delay the biopsy, appears only in the explanation.",
+          "suggestion": "Have every choice include quitting and test how it fits with the care of the patch, for example: \"Quit now, and have the biopsy without waiting\" (key); \"Quit now, and have a biopsy only if the patch is still there in 3 months\"; \"Have the biopsy, and quit only if it shows dysplasia\"; \"Quit now; once he stops, the patch no longer needs follow-up\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest choice and the only one with a \"but\" qualifier. It also uses \"speckled\", a word from the name of the higher-risk type.",
+          "suggestion": "Shorten C to \"New small red areas within the white, with the same outline\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0123",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls it a \"firm, painless lump\", but neither the patient box nor the stem says whether it hurts.",
+          "suggestion": "Add \"Not painful or tender\" to the Current Findings, or drop \"painless\" from the explanation."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem (\"suspected to be a minor salivary gland tumor\") states the answer to R09, which matters if students can read ahead or go back within the set.",
+          "suggestion": "Drop the first sentence; the question stands on \"According to National Cancer Institute (NCI) figures, about what share of salivary gland tumors of the palate are malignant?\", or lock R09 before R10 shows."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C only says that pleomorphic adenoma does not form nests of small dark cells with round spaces. It never says what this tumor does look like, and it is a little absolute, since cribriform areas can occur in it.",
+          "suggestion": "Say what to expect: a mix of duct-like cells with loose myxoid or cartilage-like tissue, which this image does not show. Add a supporting record, since SGL-8 has no histology."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The stem says that the image \"shows the biopsy of her swelling\", but the source specimen came from the parotid. The pattern is the same, but the attribution is not true.",
+          "suggestion": "Write \"A biopsy of the swelling shows the pattern in this image.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0126",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem gives away half of the answer. She is well at 5 years and asks why checkups \"must go on\", so the tumor must come back late, which rules out C. Of the rest, B is where the shared parts meet (\"return is frequent\" in A, B and C; \"tends to appear late\" in B and D), so it can be picked with no knowledge of this tumor.",
+          "suggestion": "Ask it neutrally: \"The biopsy confirmed adenoid cystic carcinoma. Which pattern after treatment is typical of this tumor?\" Move the 5-year point to the explanation, and vary the pairs so that B is not the overlap (for example, make D \"Return at the first site is rare, and distant spread is rare\")."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for D says that spread to the neck nodes is uncommon. The cited record (SGL-11) says nothing about neck nodes.",
+          "suggestion": "Add a source for it, or stop at \"The late danger is distant spread.\""
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem names adenoid cystic carcinoma, the answer to R11, which matters if students can read ahead or go back within the set.",
+          "suggestion": "Lock R11 before R12 shows, or keep them apart."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B says that the dark area \"reaches only tooth 9's root\", yet it plainly also lies around tooth 10. The stem limits the question to teeth 8 and 9, but a quick reader may reject B as false.",
+          "suggestion": "Write \"Of these two, it reaches only tooth 9: leave that pulp alone and retest it later.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK9 (behavioral science, ethics and practice) does not match what decides the item, which is seeing an open root end and knowing that a dead pulp stops root growth.",
+          "suggestion": "Use FK6 (or FK1) as the foundation tag, with FK9 at most secondary for the referral."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The image is very wide and short (818 x 310). At 300 px wide it is only about 114 px tall: both masses still show, but the unerupted teeth that the explanation relies on are hard to see.",
+          "suggestion": "Make sure this image can be enlarged on a phone, or crop the empty side margins."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation leaves out the shortened roots of tooth 30, which the image shows, its source reports and the cited records list as a sign of ameloblastoma. They also explain the loose tooth.",
+          "suggestion": "Add \"The roots of tooth 30 look shortened, which also fits.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The lesion fills the body, angle and ramus, yet the findings list only slight mobility and say nothing about facial or bony swelling, which a dentist would check and record.",
+          "suggestion": "Add a finding such as \"Firm, painless swelling at the right jaw angle\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D says that the image \"shows crowded teeth instead\". Crowding is not the finding; extra unerupted teeth and retained primary teeth are.",
+          "suggestion": "Write \"The image shows extra unerupted teeth, not several cysts.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The choices meet on D: \"roots spread apart\" is in A, C and D, and \"broad radiolucency\" is in A and D. The chief complaint also says that the teeth moved.",
+          "suggestion": "Change C to \"Parallel roots beside a broad radiolucency\", so that the shared parts no longer single out D."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The screen-reader text describes \"a gap between the two central incisors\", while the explanation says that the crowns nearly touch. The image shows crowns almost in contact, with the gap widening below them.",
+          "suggestion": "Change the alt text to \"The crowns of the two central incisors nearly touch\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0161",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The choices label themselves. B (\"the only periapical view taken so far\") and C (\"the first periapical view\") say that a simpler view is untried, and D says that the source is already \"established\". A alone states doubt that persists after the simpler views and affects treatment, so common sense picks it without the guideline.",
+          "suggestion": "Put \"One periapical view has been taken\" in the stem and strip the clues: A \"Angled periapical views still leave the source unclear\"; B \"A root tip overlaps the lesion on the periapical view\"; C \"The lower border of the lesion is cut off on the periapical view\"; D \"A lesion volume is wanted before treatment starts\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem calls the holder \"reusable, heat-tolerant\", and C is the only choice that uses heat (an autoclave), so the stem announces the answer.",
+          "suggestion": "Test the holder against the sensor instead: \"The holder is marked safe for steam; the barrier-covered digital sensor's instructions allow only high-level disinfection. How should each be processed between patients?\" Offer four pairings, with \"holder: clean and heat-sterilize; sensor: clean, high-level disinfect, new barrier\" as the key."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

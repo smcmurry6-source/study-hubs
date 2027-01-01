@@ -1,0 +1,21 @@
+{
+  "kind": "unit",
+  "unit": "perio",
+  "itemsFile": "src/boards/units/perio/items.js + src/boards/units/medcx/items.js (one case spans both)",
+  "highRisk": [],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 3,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-29"
+}

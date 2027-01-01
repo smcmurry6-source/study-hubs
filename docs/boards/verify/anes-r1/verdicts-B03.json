@@ -1,0 +1,164 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A (lidocaine with epinephrine 1:100,000) and B (articaine with epinephrine 1:100,000) carry the same vasoconstrictor at the same concentration, so for the question asked (which raises BP the most) they are interchangeable: neither can be the single best answer. C has half the epinephrine, so it cannot be 'the most' either. A test-wise student eliminates A, B and C and lands on D, the only non-epinephrine option, without knowing the tricyclic-levonordefrin interaction.",
+        "suggestion": "Replace B with a distractor that is not a duplicate, e.g. '2% lidocaine with epinephrine 1:50,000' (the highest epinephrine concentration, the most tempting wrong pick), or rephrase the stem to ask which vasoconstrictor's pressor effect amitriptyline exaggerates most and offer four different vasoconstrictor choices."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The key depends on levonordefrin being potentiated more than epinephrine, but none of the verbatim quotes says so: the Becker quote mentions only epinephrine ('prolong and exaggerate epinephrine activity'), and the label quotes concern epinephrine. The 'especially levonordefrin' part of VC-5 is unquoted.",
+        "suggestion": "Add the source sentence that singles out levonordefrin (the antidepressant article's or a mepivacaine/levonordefrin label's TCA warning) to VC-5, or cite a second source for it."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Raise her blood pressure the most' depends on dose; the stem gives no volume, so it is implicitly per cartridge.",
+        "suggestion": "Say 'per cartridge' or 'cartridge for cartridge' in the stem."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is generous: the item recalls one drug interaction once the TCA is recognized.",
+        "suggestion": "Consider cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (reassure her and finish the root planing) is implausible once ringing ears, perioral tingling and twitching are listed; it adds little discrimination.",
+        "suggestion": "Consider a misdiagnosis distractor instead, e.g. 'Have her breathe slowly into cupped hands for hyperventilation' (perioral tingling and twitching overlap with hyperventilation), whose why line explains that the dose already exceeds her maximum."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Secure her airway and ventilation' reads oddly for a conscious, talking patient; the usual first actions are stop the injection, position, support airway and breathing and give oxygen while monitoring.",
+        "suggestion": "Consider 'Stop injecting, give oxygen and support her airway and breathing'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "VC-7 generalizes the source's 'Avoid treatment at least 24 h from last drug use' to all stimulants, including amphetamines; the quote does not show which drug's row of Table 4 it comes from.",
+        "suggestion": "Confirm the 24-hour row applies to amphetamine/methamphetamine (not only cocaine) and quote the row label with it."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key rests on the AAPD lidocaine row (4.4 mg/kg, 2 mg/lb), but LA-5's verbatim quotes show only the mepivacaine and bupivacaine rows. The value is correct, but the record does not quote it.",
+        "suggestion": "Add the AAPD table's lidocaine row (and the footnote giving the manufacturer's 7 mg/kg) as quotes to LA-5."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why lines for A and B describe each technique's landmarks or target but never give the actual reason they fail here: both the conventional IANB and the Gow-Gates block need the mouth opened wide (Gow-Gates as wide as possible), which an 18-mm opening does not allow.",
+        "suggestion": "Add to A and B that the technique needs a wide-open mouth to see its landmarks and reach its target, so it is unsuitable at 18 mm (add a cited fact for it if needed)."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B (alkalinity) and D (acidity) are an opposite pair, which cues that one of them is the key, and D echoes 'epinephrine' from the stem.",
+        "suggestion": "Rephrase B so it is not the mirror image of D, e.g. 'Its sodium chloride content, which makes it hypertonic', and drop 'epinephrine' from D ('Its acidity, set to prolong the vasoconstrictor's shelf life')."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line rests only on 'not among the accessory nerves the reviews list'. The stronger reason is that a conventional IANB usually anesthetizes the lingual nerve too, so its fibers would already be blocked. The explanation also never says why the mylohyoid escapes a good block (it leaves the inferior alveolar nerve above the mandibular foramen, above the deposit).",
+        "suggestion": "Add to C that the lingual nerve is usually anesthetized by the same block, and add to the explanation that the mylohyoid branches off above the injection site (with a cited fact)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Numb except that pain is felt as its mesial canals are opened' reads like a hot tooth (irreversible pulpitis), the most common reason for pain on canal entry after a good IANB; the question works only because it asks for an accessory nerve.",
+        "suggestion": "State that the pulp is not inflamed (e.g. the tooth has a necrotic distal root or is being treated electively) or that lip and tongue are numb and the tooth does not respond to cold."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line says only that levonordefrin is a vasoconstrictor; it does not say that its cartridge contains a bisulfite antioxidant, which is the actual reason it is wrong.",
+        "suggestion": "Add 'and its cartridge contains a bisulfite antioxidant' to C's why line."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "high",
+        "detail": "D's why line says the infraorbital block's territory is 'facial and mucosal, not the pulps'. That teaches a false fact: an infraorbital (ASA) nerve block gives pulpal anesthesia to the maxillary central incisor through the canine on the injected side, and usually the premolars and the mesiobuccal root of the first molar. The cited record (LA-32, a maxillofacial review) only lists facial territory and its own conditions say it does not address pulps, so it cannot support 'not the pulps'.",
+        "suggestion": "Rewrite D's why line: 'The infraorbital block reaches the anterior pulps on one side only, and it numbs half of the upper lip, which is what the smile-line check must avoid.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "In the standard dental anesthesia text the 'anterior superior alveolar nerve block' is another name for the infraorbital nerve block, so B and D can read as the same injection. The source behind B (LA-31) describes a supraperiosteal injection over the canine.",
+        "suggestion": "Rename B to 'Supraperiosteal infiltration over the canine' (and adjust its why line) so B and D are clearly different techniques."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Based on the label maximum for patients under 70 kg' tells the student which rule applies, so D (the 600-mg limit at 70 kg or more) is ruled out by the stem rather than by knowledge of the weight threshold.",
+        "suggestion": "Say 'Based on the label maximum' only, and let the 55-kg weight decide which rule applies."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 3 is high for a one-step mg/kg calculation; R04's equivalent calculation is tagged 2.",
+        "suggestion": "Consider difficulty 2, or keep 3 only if the stem stops naming the under-70-kg rule."
+      }
+    ]
+  }
+]

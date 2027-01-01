@@ -1,0 +1,128 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D (nicotine stomatitis) is weak in a never-smoker with one normal-colored lump, and 'not bony hard' in the box reads as written only to remove C. Few students will pick either.",
+    "suggestion": "Consider a closer rival for D, such as necrotizing sialometaplasia or lymphoma, and say 'firm, rubbery' without 'not bony hard'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Most likely cause of the palatal swelling' is loose wording for a neoplasm.",
+    "suggestion": "Ask 'Which of the following is the most likely diagnosis?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "D's why calls the parotid 'the site with the lowest share' of malignant tumors. The cited fact compares only the parotid, submandibular, palate and sublingual sites, and some minor-gland sites (upper lip) have a similarly low or lower share.",
+    "suggestion": "Write: 'This is far too low; even in the parotid, about 20% to 25% are malignant.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'A growth like this... judged by its origin and site alone' is convoluted and relies on the student having carried 'salivary gland' over from the previous item. It also tells anyone who reads ahead that the lump is a neoplasm.",
+    "suggestion": "'About what proportion of salivary gland tumors of the palate are malignant, according to National Cancer Institute figures?' (place it so it cannot be seen before R01 is answered)."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Numeric options are out of order (20, >90, 50, 5).",
+    "suggestion": "Order them ascending: 5%, 20%, 50%, more than 90%."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Cribriform plus perineural spread is a textbook pairing, and 'No mucous or squamous cells are seen' exists only to strike B.",
+    "suggestion": "Optionally drop the last sentence of the findings to make B a live choice."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C and D are weak: a test-wise student expects 'No' to a request to stop follow-up, and C (new tumors in other glands) is implausible, so difficulty 3 is likely overstated.",
+    "suggestion": "Lower difficulty to 2, or make C closer, for example 'No; but visits can stop at 10 years if she stays well'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The film shows a molar below the occlusal plane with its crown inside the lucency, which can suggest a dentigerous cyst. The box does not say whether a molar is missing clinically, and C's why does not address this tooth.",
+    "suggestion": "Add the clinical tooth status (for example, which molar is not erupted) and add to C's why that the lucency extends far beyond this crown into the body and ramus, with marked expansion."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 1 and difficulty 1 are low for an item that first needs the radiographic diagnosis and then asks the student to tell four histologic pictures apart.",
+    "suggestion": "Use cognitive level 2, difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "high",
+    "detail": "C (resection) is the only radical operation; A, B and D are all tissue-sparing. Anyone asked which had the lower recurrence will pick resection without knowing the diagnosis, the meta-analysis or anything about ameloblastoma.",
+    "suggestion": "Ask for management instead, with closer options, for example: 'Which of the following is the most appropriate definitive treatment?' A. Enucleation with curettage; B. Marsupialization followed by enucleation; C. Resection with a margin of normal bone; D. Radiation therapy. Rewrite the whys to match and keep the recurrence figures in the explanation."
+   },
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "The stem tests recall of how a particular 2021 meta-analysis grouped operations ('belonged to the group with the lower pooled recurrence'). It is convoluted and is not a clinical decision a general dentist or the INBDE would ask.",
+    "suggestion": "Remove the study from the stem and ask the clinical question; cite the meta-analysis only in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation presents soft-tissue extension and cortical destruction as pointing to malignancy without saying that a large ameloblastoma can also breach cortex and extend into soft tissue (the cited OTU-2 quote says so). A is still the best answer because of the ragged, indistinct margin.",
+    "suggestion": "Add: 'A large ameloblastoma can also perforate cortex, so the ill-defined, ragged margin is the key warning sign.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B, C and D are plainly benign features, two of them visible on this case's film, so A is easy to spot.",
+    "suggestion": "Consider a closer distractor such as 'Resorption of the roots of adjacent teeth' in place of B or C."
+   }
+  ]
+ }
+]

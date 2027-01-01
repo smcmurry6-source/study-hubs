@@ -101,7 +101,7 @@
     if (ctx === "drill" && window.shDrill && window.shDrill.mark) { try { window.shDrill.mark(qid, correct); } catch (e) {} }
     bowlRun(qid, correct, ctx);
     more = more || {};
-    document.dispatchEvent(new CustomEvent(EVT, { detail: { qid: qid, lec: lecId, correct: !!correct, ctx: ctx || "bank", choice: (typeof choice === "number" ? choice : null), picks: (Array.isArray(picks) && picks.length ? picks.slice() : null),
+    document.dispatchEvent(new CustomEvent(EVT, { detail: { ...(more.conf ? { conf: more.conf } : {}), ...(more.quiet ? { quiet: true } : {}), qid: qid, lec: lecId, correct: !!correct, ctx: ctx || "bank", choice: (typeof choice === "number" ? choice : null), picks: (Array.isArray(picks) && picks.length ? picks.slice() : null),
       self: kind === "self", order: (kind === "order" && Array.isArray(more.order) ? more.order.slice() : null), session: more.session || (ctx === "arcade" ? arcSession() : null) || null } }));
     RANK.local += xp + (first ? 20 : 0);
     return { xp: xp, met: met, dayBonus: first, mult: mult };
@@ -114,7 +114,7 @@
      then (never with the page); it waits behind a rank-up or trophy card. Nothing at all with the eggs off or in Focus
      mode. No XP and nothing on the server (Sam, 2026-11-12). */
   function bowlRun(qid, correct, ctx){
-    if (ctx === "mock" || ctx === "arcade" || ls("sh_pref_eggs") === "off" || ls("sh_pref_focus") === "on") return;
+    if (ctx === "mock" || ctx === "arcade" || ctx === "game" || ls("sh_pref_eggs") === "off" || ls("sh_pref_focus") === "on") return;
     var d = day(0), key = HX.HUB + ":" + qid, t = null;
     try { t = JSON.parse(ls("sh_bowl_today") || "null"); } catch (e) {}
     if (!t || t.d !== d || !Array.isArray(t.q)) t = { d: d, q: [] };
@@ -224,7 +224,7 @@
       var wr = d.res || {}, wc = wr["class"] >= 5 ? " · " + fmt(wr["class"]) + " in the class have theirs" : "";
       prizeCard([{ t: "This week’s pennant", xp: d.xp, c: d.xp, src: "week", sub: fmt(wr.n || 100) + " questions since Monday. It’s flying at Timmy’s place" + wc }]);
       HX.say("A new pennant for my place!", "do-hop");
-    } else prizeCard([{ t: prizeName(d.src, d.res || {}), xp: d.xp, c: d.xp, src: d.src }]);
+    } else if (!d.harbor) prizeCard([{ t: prizeName(d.src, d.res || {}), xp: d.xp, c: d.xp, src: d.src }]);
     if (d.src === "nuke" || d.src === "boss" || d.src === "eve" || d.src === "top") HX.say(d.src === "nuke" ? "Ten thousand! Go spend it." : "Nice hit!", "do-hop");
     paintMeters();
   });
@@ -264,6 +264,93 @@
     var toasts = $("#hxToast"); if (!lines.length || !toasts || !window.shPrize) return;
     window.shPrize.show(lines, opts, { star: starSvg, coin: coinSvg, badge: badgeArt, calm: calmNow, after: toasts,
       target: function(){ return [$("#hxRank"), $("#hxXp")].filter(visible)[0]; } });
+  }
+  /* Boards awards are receipts from the server. A late reply can outlive the pay
+     sheet, in which case the gold card waits until the game is closed. */
+  if (HX.HUB === "boards") {
+    var harborQueue = [], harborTimer, harborStudy;
+    function nextHarborCard(){
+      clearTimeout(harborTimer);
+      if (!harborQueue.length) return;
+      if (!document.hidden && window.shPrize && !prizeBatch && !$(".dp-game, .hx-prize, .mock-bar [data-submit]") &&
+          !$$(".qcard:not(.is-answered)").some(visible)) {
+        var card = harborQueue.shift();
+        drawPrize([card], { kind: "collection" });
+      }
+      if (harborQueue.length) harborTimer = setTimeout(nextHarborCard, 800);
+    }
+    function updatePlace(sh){
+      if (!sh || !sh.inventory) return;
+      var boot = window.shBootstrap;
+      if (boot && boot.data) boot.data.shop = sh;
+      if (window.shPlace) window.shPlace.setup({ shop: sh });
+      document.dispatchEvent(new CustomEvent("sh:shop", { detail: { shop: sh } }));
+    }
+    function putPiece(piece, btn){
+      var G = window.shGame, v = ls("sh_visitor_id"), slot = piece.kind, shop;
+      btn.disabled = true;
+      G.ask("get_my_shop", { p_visitor: v }).then(function(sh){
+        if (!sh || !sh.inventory) return null;
+        shop = sh;
+        if (slot === "yard") {
+          var spots = ["left", "front", "corner", "side", "right"].map(function(s){ return "yard-" + s; });
+          slot = spots.filter(function(k){ return !sh.equipped[k] || sh.equipped[k] === piece.id; })[0];
+          if (!slot) {
+            btn.textContent = "Replace left piece";
+            if (!btn.dataset.replace) { btn.dataset.replace = "1"; btn.disabled = false; return null; }
+            slot = spots[0];
+          }
+        }
+        return G.ask("equip_item", { p_visitor: v, p_slot: slot, p_item: piece.id });
+      }).then(function(d){
+        if (!btn.disabled) return;
+        if (!d || !d.ok) { btn.disabled = false; btn.textContent = "Try again"; return; }
+        shop.equipped = d.equipped;
+        updatePlace(shop);
+        if (slot === "outfit" && window.shPet) window.shPet.setOutfit(piece.id);
+        btn.textContent = slot === "outfit" ? "Wearing it" : "In place";
+      });
+    }
+    function harborClaim(pay){
+      var G = window.shGame, v = ls("sh_visitor_id");
+      if (!G || !v) return;
+      return G.ask("claim_boards_rewards", { p_visitor: v }).then(function(r){
+        if (!r || !r.ok || !(r.pieces.length || r.badges.length || r.xp)) return;
+        if (G.setCrowns) G.setCrowns(r.crowns);
+        var sheet = pay && pay.isConnected && pay.closest('.dp-game[data-phase="end"], .dp-game[data-phase="bye"]');
+        var slot = sheet && h('<div class="dp-box" role="status"></div>');
+        if (slot) pay.before(slot);
+        r.pieces.forEach(function(it){
+          if (!slot) { harborQueue.push({ t: it.name, sub: "Crown Harbor · In your collection" }); return; }
+          var row = h('<p class="dp-reward"><b>' + esc(it.name) + '</b><button type="button" class="dp-go">' + (it.kind === "outfit" ? "Put it on" : "Put it out") + '</button></p>');
+          $("button", row).onclick = function(){ putPiece(it, this); };
+          slot.appendChild(row);
+        });
+        if (r.pieces.length) G.ask("get_my_shop", { p_visitor: v }).then(updatePlace);
+        r.badges.forEach(function(key){
+          if (RANK.p && RANK.p.badges && RANK.p.badges.indexOf(key) < 0) RANK.p.badges.push(key);
+          var R = window.shRanks, t = R && R.TROPHIES.concat(R.hubTrophies("boards")).filter(function(x){ return x.k === key.split(":")[0]; })[0];
+          var title = t ? t.n : "New trophy";
+          if (slot) slot.appendChild(h('<p>' + esc(title) + ' · Trophy · +25 crowns</p>'));
+          else harborQueue.push({ t: title, c: 25, sub: "New trophy" });
+        });
+        if (r.xp) {
+          document.dispatchEvent(new CustomEvent("sh:prize", { detail: { src: "collection", xp: r.xp, res: r, harbor: true } }));
+          if (slot) slot.appendChild(h('<p>Crown Harbor complete · +' + fmt(r.xp) + ' XP and crowns</p>'));
+          else harborQueue.push({ t: "Crown Harbor complete", xp: r.xp, c: r.xp });
+        }
+        nextHarborCard();
+      });
+    }
+    window.shBoardsRewards = harborClaim;
+    HX.whenWidget("shBootstrap", function(boot){ if (boot && boot.ready) boot.ready.then(function(){ harborClaim(); }); });
+    document.addEventListener("sh:session-paid", function(e){ if (e.detail.kind === "mock") harborClaim(); });
+    /* Let a run of questions settle. No claim on the answer write or during a night. */
+    document.addEventListener("sh:answer-paid", function(e){
+      if (/^(mock|arcade|game)$/.test(e.detail.ctx)) return;
+      clearTimeout(harborStudy);
+      harborStudy = setTimeout(function(){ if (!$(".dp-game")) harborClaim(); }, 8000);
+    });
   }
   /* today's goal, as the goal card says it: "20 questions · 8 days in a row" */
   function goalSub(){ var n = streakDays(), what = todayRec().k ? " questions and flashcards" : " questions"; return goal() + what + (n > 1 ? " · " + pl(n, "day") + " in a row" : ""); }
@@ -553,14 +640,24 @@
     var set, label = "Review due questions first";
     try { set = JSON.parse(ls("sh_drill_" + HX.HUB)); } catch (e) {}
     if (set && set.day === day(0) && set.items) {
-      var done = set.items.filter(function(q){ return set.res[q.id] != null; }).length;
-      label = done + " of " + set.items.length + (set.done ? " complete" : " done");
+      var live = set.items.filter(function(q){ return set.res[q.id] !== "x"; }), done = live.filter(function(q){ return set.res[q.id] != null; }).length;   /* "x": retired since (widget/drill.js) */
+      label = done + " of " + live.length + (set.done ? " complete" : " done");
     }
     return '<a class="today-plan" href="#questions/drill">' + icon(set && set.day === day(0) && set.done ? "check" : "drill", 22) +
       "<b>Today's " + fmt(plan.daily) + "</b><span>" + label + "</span></a>";
   }
+  /* today's [answers, right, sections held], without the sections of an exam still under way: their scores wait until it
+     ends, and so do today's XP and crowns, which a right answer pays more of */
+  function rightToday(t){
+    var n = t.n, r = t.r || 0, h = 0, d = day(0), all = STATE.exams || {};
+    Object.keys(all).forEach(function(k){
+      var x = all[k]; if (!x || x.end || !Array.isArray(x.done) || !Array.isArray(x.secs) || x.done.length >= x.secs.length) return;
+      x.done.forEach(function(m){ if (m.held && m.held[0] === d) { n -= m.held[1]; r -= m.held[2]; h++; } });
+    });
+    return [Math.max(0, n), Math.max(0, r), h];
+  }
   function todayPanel(){
-    var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null;
+    var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null, rt = rightToday(t);
     var cap = dn >= g ? "Goal met for today." : left === g ? "Your goal today: " + g + " questions or flashcards. One keeps your streak going." : left + " more meets today's goal.";
     /* what filling the ring pays (migration_v68): 5 XP and crowns a question of the goal */
     var G = window.shGame, ringPay = G && G.live && G.live() && G.prizes ? G.prizes.ring * g : 0;
@@ -570,13 +667,13 @@
       '<div class="big-ring"><div class="teeth-wrap">' + teethRing(dn, g) + '<p class="ring-num"><b class="num">' + fmt(dn) + '</b><span>of ' + g + '</span><span class="sr">' + (t.k ? " questions and flashcards today" : " questions today") + '</span></p></div><p class="ring-cap">' + esc(cap) + "</p></div>" +
       planLink() + '<ul class="today-stats">' +
         '<li class="ts-flame">' + flame(n, "ts-art") + '<span><b class="num">' + (n ? pl(n, "day") : "Not yet") + "</b><small>Streak</small></span></li>" +
-        '<li class="ts-xp">' + artSvg(A.xp, "0 0 24 24", "ts-art", "") + '<span><b class="num">+' + fmt(t.xp) + "</b><small>XP today</small></span></li>" +
-        '<li class="ts-right">' + icon("check", 26) + '<span><b class="num">' + fmt(t.r || 0) + " of " + fmt(t.n) + "</b><small>Right today</small></span></li>" +
+        '<li class="ts-xp">' + artSvg(A.xp, "0 0 24 24", "ts-art", "") + '<span><b class="num">' + (rt[2] ? "Held" : "+" + fmt(t.xp)) + "</b><small>" + (rt[2] ? "XP, until the exam ends" : "XP today") + "</small></span></li>" +
+        '<li class="ts-right">' + icon("check", 26) + '<span><b class="num">' + fmt(rt[1]) + " of " + fmt(rt[0]) + "</b><small>Right today</small></span></li>" +
         (t.k ? '<li class="ts-cards">' + icon("cards", 26) + '<span><b class="num">' + fmt(t.k) + "</b><small>" + (t.k === 1 ? "Flashcard" : "Flashcards") + " today</small></span></li>" : "") +
         /* the Shiny Gold Crowns you have (Sam, 2026-11-17), from the page's bootstrap, the shop's replies and every paying
            reply (migration_v68), and what this page saw you earn today: a tap opens the shop */
         (w ? '<li class="ts-crowns"><a href="#more/shop"' + (w.earned ? ' title="' + fmt(w.earned) + ' Shiny Gold Crowns earned in all"' : "") + ">" + HX.shopCoin(30) + '<span><b class="num">' + fmt(w.balance) + "</b><small>" + (w.balance === 1 ? "Gold crown" : "Gold crowns") + '<span class="sr"> to spend in Timmy’s shop</span></small>' +
-          (t.c > 0 ? '<small class="ts-plus">+' + fmt(t.c) + " today</small>" : "") + "</span></a></li>" : "") +
+          (t.c > 0 && !rt[2] ? '<small class="ts-plus">+' + fmt(t.c) + " today</small>" : "") + "</span></a></li>" : "") +
       "</ul>" + weekRow() +
       (hp !== null ? '<p class="today-pet">' + icon("tooth", 18) + "<span>Timmy has <b class=\"num\">" + hp + " HP</b></span></p>" : "") + "</div>";
   }

@@ -1,0 +1,34 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "key", "severity": "low", "detail": "Recomputed: a=60, b=40, c=60, d=200; OR = (60x200)/(40x60) = 12,000/2,400 = 5.0. Distractors check out: B = (60/100)/(60/260) = 0.600/0.231 = 2.6; C = (60/120)/(40/240) = 0.50/0.167 = 3.0; A = 2,400/12,000 = 0.20. No disagreement.", "suggestion": "None needed."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "Option B, 'Adults in the low-poverty group', uses CDC's jargon without defining it. 'Low poverty' means family income at or above 200% of the federal poverty level, but many students read 'low-poverty' as 'low-income'. A student who knows that lower income goes with more decay could pick B for the wrong reason and be marked wrong. The stem also asks about 'its comparison group', and B is itself the reference group, so B has no comparison group to be higher than.", "suggestion": "Reword B as 'Adults with family income at or above 200% of the federal poverty level' (or 'Adults in the highest income group'). The why line for B can stay as written."},
+    {"check": "giveaway", "severity": "low", "detail": "Options A, B and D are each the advantaged or reference side of their pair, and C is the only disadvantaged group. Students can answer from the general rule 'decay tracks disadvantage' without knowing the report. The item is acceptable as a test of that rule.", "suggestion": "Optionally replace one distractor with a disadvantaged-sounding group that was not higher in Table 11, so the item checks the actual pattern."},
+    {"check": "current", "severity": "low", "detail": "The figures are tied to the 2024 report (NHANES 2017-March 2020) and will date. The stem names the source and age band correctly, as OEP-4 requires.", "suggestion": "Keep the source named in the stem; check it again when the next surveillance report comes out."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "key", "severity": "low", "detail": "Recomputed: incidence proportion = 80/800 = 10%; prevalence on December 31 = (200+80)/1,000 = 28%. A = 80/1,000 = 8%; B = 200/1,000 = 20% (January 1); D = 280/800 = 35%. All agree. 'Root caries experience' (decayed or filled) cannot be lost, so prevalence counting old plus new cases is sound.", "suggestion": "None needed."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The key (B) is the only option with an absolute qualifier ('alone is enough'), which hints that it is the false statement in this EXCEPT item.", "suggestion": "Soften B, e.g. 'A positive screening result establishes the diagnosis', or add a qualifier to one of the true options."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "key", "severity": "low", "detail": "Recomputed: ARR = 0.20 - 0.12 = 0.08; RR = 0.12/0.20 = 0.60; RRR = 1 - 0.60 = 0.40 = 0.08/0.20. D = 0.08/0.12 = 0.667 (67%). All agree.", "suggestion": "None needed."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option A is weak: a survey that counted only the past year's diagnoses would give County B a lower count, not twice as many, so few students will pick it.", "suggestion": "Optionally replace it with 'County B has a higher incidence of oral cancer', which the stem's equal yearly diagnoses rule out."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "key", "severity": "low", "detail": "Recomputed: odds with gel = 72/48 = 1.5; odds with placebo = 48/72 = 0.667; OR = 2.25, as the stem says. RR = 0.60/0.40 = 1.5. The OR lies further from 1 than the RR, which supports key C. No disagreement.", "suggestion": "None needed."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation's sentence 'it would not favor the retirement town' is unclear. With every age-specific rate equal or higher in the college town, age adjustment would show the retirement town as equal or lower, so 'favor' can be read either way.", "suggestion": "Write: 'age-adjusted rates would show the retirement town's rate as no higher than the college town's.'"},
+    {"check": "style", "severity": "low", "detail": "MEA-8 defines a 'crude mortality rate' as deaths from all causes. The stem uses 'crude' for an unadjusted cause-specific rate. That is common usage but differs from the cited definition. The memory cue's '(Alaska vs Florida)' points to a CDC example that the item never shows.", "suggestion": "Write 'unadjusted (crude) oral cancer mortality rate', and drop the parenthetical from the cue or explain it."},
+    {"check": "giveaway", "severity": "low", "detail": "Key A's 'not higher risk by age' restates the stem's age-band fact, and A is the only option that mentions age.", "suggestion": "Optionally shorten A to 'The retirement town's older age structure explains the gap'."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "key", "severity": "low", "detail": "Recomputed: risk in users = 80/400 = 0.20; risk in nonusers = 10/200 = 0.05; RR = 4.0. OR = (80x190)/(320x10) = 15,200/3,200 = 4.75. A = 0.05/0.20 = 0.25; D = 80/10 = 8.0. All agree.", "suggestion": "None needed."}
+  ]}
+]

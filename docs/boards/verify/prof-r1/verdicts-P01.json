@@ -1,0 +1,65 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem pairs 'the ADA Code' (American Dental Association) with 'the Americans with Disabilities Act'. Two different 'ADA's in one sentence can confuse a reader.", "suggestion": "Write 'the American Dental Association Code' or 'the ADA (American Dental Association) Code' in this stem."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The box line ('sometime in the next few months' but 'has not picked a date') reads almost like the textbook definition of contemplation, so the item mostly tests reading the box.", "suggestion": "Acceptable at difficulty 1. To make it harder, drop 'has not picked a date' and let 'next few months' carry the item."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "Option C says 'disclose the dentist's status' without saying to whom. Code 2.E requires the dentist to give his or her status to the evaluating practitioner, not to the patient. Read as disclosure to the patient, C goes beyond the Code, and D ('keep the dentist's own status confidential', from the patient) becomes partly defensible.", "suggestion": "Reword C: 'Tell him now, refer him, give the dentist's status to the evaluating practitioner and submit to testing'. Reword D: 'Tell him now, refer him, and decline to share the dentist's status or be tested'."},
+    {"check": "giveaway", "severity": "low", "detail": "C is the most complete, four-part option. D is plainly a truncated version of it.", "suggestion": "Even out the lengths, for example give A and B a fourth clause as well."},
+    {"check": "style", "severity": "low", "detail": "In 'blood from the dentist's cut finger enters his mouth', 'his' could refer to the dentist.", "suggestion": "Write 'enters the patient's mouth'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Only the key uses the word 'valid', which echoes the regulation's wording.", "suggestion": "Drop 'valid' from B, or add a qualifier to another option."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A is the longest option and the only one without an absolute ('at once', 'bars', 'approval'). It also echoes the Code's 'oral health' language.", "suggestion": "Shorten A, for example 'Adequate notice and time to find another dentist, without harm to her oral health'. Soften one distractor's absolute."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "copy", "severity": "low", "detail": "The key closely paraphrases Advisory Opinion 1.B.1 ('free or for nominal cost ... whether or not the account is paid'). That is acceptable for a source-based item, but the phrasing is recognizable.", "suggestion": "Optional: 'Send the copies now at no more than a nominal charge, regardless of the balance'."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "30 + 30 days is the federal ceiling, and state law may require a faster response. The stem says 'Under HIPAA', which is adequate, but 'how long does the practice have' could invite a state-law objection.", "suggestion": "Write 'Under the federal HIPAA Privacy Rule, what is the longest the practice may take ...'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The Code says to consult the previous dentist 'if possible' and 'in accordance with applicable law'. Option A states the consultation without that qualifier.", "suggestion": "Write 'and, if possible, ask the first dentist about the circumstances'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem does not say what the attorney's letter is (a notice of claim or a records request). The cited source speaks of a 'notice letter'. The key holds either way, but the reasoning is cleaner if the letter is named.", "suggestion": "Write 'a letter from her attorney giving notice of a claim'."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "current", "severity": "medium", "detail": "The why line for C ('cannot come from one fall') and the memory cue ('Bruises of many colors mean many events') teach color-based bruise dating as reliable. Current forensic and AAP guidance holds that bruise color cannot reliably age a bruise. The report's criterion is 'injuries in different stages of healing', and bruising of the cheeks (a protected area, on both sides) is itself suspicious regardless of color.", "suggestion": "Reword C's why line and the cue around 'bilateral cheek bruising in different stages of healing, which a single fall onto the mouth does not explain'. Drop 'cannot come from one fall' and the many-colors cue."},
+    {"check": "ambiguity", "severity": "medium", "detail": "The box calls the upper lip laceration 'healing', but the fall was 'yesterday evening'. A healing laceration implies an injury older than the history given, which would make B a sign of a discrepant history as well.", "suggestion": "Describe the lip as 'a fresh 1 cm laceration of the upper lip'."}
+  ]},
+  {"id": "R11", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem repeats the 3.5 cm figure and the pattern from the box, so the item reduces to recalling one cutoff. That is fine at difficulty 1.", "suggestion": "None required."}
+  ]},
+  {"id": "R12", "verdict": "pass", "issues": []},
+  {"id": "R13", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'The reporting agency' is never defined in the box or the stem.", "suggestion": "Write 'child protective services' (or 'the agency authorized by law to receive child abuse reports') in the options."}
+  ]},
+  {"id": "R14", "verdict": "fix", "issues": [
+    {"check": "style", "severity": "medium", "detail": "This stand-alone item (a 17-year-old emancipated patient) sits under the 6-year-old abuse case box, so a student sees an unrelated patient box above it. It also has no patient box of its own.", "suggestion": "Move it out of the case set as a stand-alone item with its own Patient / Chief Complaint / History / Findings box."},
+    {"check": "giveaway", "severity": "low", "detail": "'Presents a court order of emancipation' gives the answer directly.", "suggestion": "Acceptable at difficulty 1. Optionally put the emancipation in the box history instead."}
+  ]},
+  {"id": "R15", "verdict": "fix", "issues": [
+    {"check": "style", "severity": "medium", "detail": "Like R14, this item (an anxious 4-year-old) sits under the 6-year-old abuse case box although it is unrelated to that patient.", "suggestion": "Make it a stand-alone item with its own patient box, or rewrite it around the 6-year-old in the case (for example, behavior guidance for repairing tooth E)."},
+    {"check": "citation", "severity": "low", "detail": "The explanation and C's why line say AAPD 'names'/'lists' nitrous oxide/oxygen among the techniques that require consent, but no quoted text mentions nitrous oxide. ICR-21 quotes only 'All other behavior guidance techniques require informed consent', and BEH-17 says nitrous is not quoted.", "suggestion": "Reword C's why line to 'falls under all other techniques, which AAPD says require informed consent', or add a quote that names nitrous oxide."}
+  ]},
+  {"id": "R16", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "Parts of the 2024 Section 1557 rule have been litigated. The language-access section (92.201) is quoted as printed and the key also rests on Title VI, so the risk is small.", "suggestion": "Recheck 92.201's status before each release."}
+  ]},
+  {"id": "R17", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "This is a convergence item. A, C and D are each B minus one element, and B is the longest list, containing every element that appears in any option. A test-wise student picks the most inclusive list without knowing the content.", "suggestion": "Recast it as one missing element, for example 'The dentist has explained the diagnosis, the extraction's risks and benefits, and root canal treatment as an alternative. What else must be disclosed?', keyed 'the risks and benefits of no treatment'. Use distractors such as the fee schedule, the dentist's complication rate and success statistics for implants. Or make every list the same length, each with a different element swapped."},
+    {"check": "citation", "severity": "medium", "detail": "A is wrong only because it omits the diagnosis, but neither quote (AAPD or AMA 2.1.1) contains 'diagnosis'. Only the claim text states it.", "suggestion": "Add a quote that names the diagnosis as a disclosure element, or do not key a distractor on its omission."},
+    {"check": "ambiguity", "severity": "low", "detail": "'Everything the dentist must disclose' names no source, and legal disclosure standards vary by state.", "suggestion": "Write 'Under the ADA/AAPD informed consent guidance, which list ...'."}
+  ]},
+  {"id": "R18", "verdict": "pass", "issues": []},
+  {"id": "R19", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "The three distractors are transparently wrong (agreeing with the dentist, English ability, family opinion), so difficulty 2 and cognitive level 3 are generous.", "suggestion": "Tag difficulty 1, or replace D with a closer distractor such as 'a formal court finding of competence'."}
+  ]},
+  {"id": "R20", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The why lines for B and C rest on her being a 'competent adult', but nothing in the box or stem says the dentist found she has capacity. R19 gives only the test, not the result.", "suggestion": "Add to the stem: 'The dentist finds she has decision-making capacity. After a full discussion ...'."}
+  ]}
+]

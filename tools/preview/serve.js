@@ -6,7 +6,7 @@
 //   node tools/preview/serve.js --latency 400        add 400 ms to every response (a slow connection, besides
 //                                                   Chrome DevTools' throttling)
 //   SH_STAGING_URL=https://<ref>.supabase.co SH_STAGING_KEY=sb_publishable_... node tools/preview/serve.js --data staging
-// Open a test account directly: /?persona=missed, /hubs/review-of-systems/?persona=high-xp&now=2026-11-19T21:00
+// Open a test account directly: /?persona=missed, /hubs/boards/?persona=high-xp&now=2026-11-19T21:00
 // Claude Code cloud sessions: run it in the background and call report_preview_port with the port it prints.
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), zlib = require('zlib');
@@ -56,7 +56,11 @@ function start(opts){
       if (!built) {
         const body = T.transformFile(rel, fs.readFileSync(file), o);
         if (body !== null) return send(200, body, type);
-      } else if (/^(text|application\/(javascript|json|manifest))|svg/.test(type)) return send(200, fs.readFileSync(file), type);
+      } else if (/^(text|application\/(javascript|json|manifest))|svg/.test(type)) {
+        const body = fs.readFileSync(file), why = T.unsafe(rel, body);
+        if (why) { console.error(`refused ${rel}: ${why}`); return send(403, `Refused: ${why}. Only serve a folder tools/preview/build.js wrote; to see this checkout, leave out --dir.`); }
+        return send(200, body, type);
+      }
       /* media: byte ranges, so narration can seek */
       const range = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
       if (range) {

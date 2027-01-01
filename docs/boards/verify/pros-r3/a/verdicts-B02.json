@@ -1,0 +1,25 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The stem names McLean's limit but gives no number and no measurement, so the reference adds nothing to the reasoning; A is also the only option that names caries, which soft dentin plus a radiolucency point to directly.","suggestion":"Either drop the McLean clause or give a number (e.g., 'an opening several hundred micrometers wide, far past the commonly cited 120 um limit') so the fact is actually tested."},
+{"check":"ambiguity","severity":"low","detail":"On an 11-year-old crown, the 'opening' the explorer drops into could be the carious cavity itself rather than an original marginal gap; A asserts cement dissolution as the first step, which the box cannot confirm.","suggestion":"Word A as 'Plaque retention at the open margin, causing recurrent caries' so it doesn't assume the sequence."}]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"Metoprolol is beta-1 selective; the classic epinephrine interaction (unopposed alpha, reflex bradycardia) is with nonselective beta-blockers. The explanation correctly leans on his uncontrolled hypertension (148/92 on two drugs), but a student could over-learn 'any beta-blocker = no epinephrine'.","suggestion":"Keep the rationale on the elevated BP and the large, unpredictable dose from a soaked cord; avoid implying the cardioselective beta-blocker alone is the contraindication."},
+{"check":"distractor","severity":"low","detail":"D's case rests entirely on the meeting tomorrow; the distal of tooth 12 will be under a provisional and a 1-2 day stain may be barely visible. Still, A and D each have a clear stated reason to be worse, so B stands as best.","suggestion":"Optionally add 'the distal papilla of tooth 12 shows when he smiles' to the box to firm up D's why."}]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation and A's why say the sulcus was rinsed 'thoroughly', but the stem only says 'rinsed with water'. The argument against A depends on how thorough the rinse was.","suggestion":"Put 'rinsed thoroughly with water' in the stem."},
+{"check":"giveaway","severity":"low","detail":"The latex-glove contact is the only unusual event in the stem, and B is the only option tied to it, which makes the item easy.","suggestion":"Acceptable for difficulty 2; optionally mention the retraction agent (aluminum chloride from R02) in the stem to make A more tempting."}]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The order depends on the shade system: VITA 3D-Master is value-first, but VITA Classical's own instructions start with the hue group. The key (value first) is the standard textbook/Munsell teaching, but the stem names no system.","suggestion":"Add 'using a value-oriented (Munsell-based) approach' or 'a 3D-Master guide' to the stem."},
+{"check":"style","severity":"low","detail":"The lighting, moisture and 5-second details in the stem are correct but irrelevant to the question asked.","suggestion":"Fine as realistic context; could be trimmed."}]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"A echoes the stem's word 'prescription' ('as the prescriber'), cueing the key; the item is easy and only loosely connected to the case.","suggestion":"Shorten A to 'The dentist's' or give each option a parallel reason clause of similar length."}]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"Forced eruption brings the bone and gingiva along unless a supracrestal fiberotomy is done (and often a small crown-lengthening touch-up follows); A as written doesn't say so, and a strong student might argue the deficit is only 0.5-1.5 mm.","suggestion":"Word A as 'Orthodontic forced eruption of tooth 8 with fiberotomy' and mention in the explanation that the gingival margins of 7 and 9 stay level."}]},
+{"id":"R07","verdict":"pass","issues":[]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"B and D are opposites (stiffer vs matched modulus), which signals that one of them is the key.","suggestion":"Replace B with a different stiff-post property, e.g., 'A cast gold post and core custom-fitted to the canal'."},
+{"check":"current","severity":"low","detail":"The fiber-post fracture advantage is mainly from in vitro data; clinical trials show similar survival for fiber and metal posts. The explanation says 'less likely', which is how the source puts it.","suggestion":"Optionally add 'in laboratory studies' or 'failures are more often restorable' to the explanation."}]},
+{"id":"R09","verdict":"pass","issues":[
+{"check":"current","severity":"low","detail":"Many US texts teach 4-5 mm minimum; 3-5 mm matches the cited source and doesn't conflict with any option.","suggestion":"Optionally phrase C as 'About 4-5 mm (never less than 3 mm)'."}]},
+{"id":"R10","verdict":"pass","issues":[]}
+]

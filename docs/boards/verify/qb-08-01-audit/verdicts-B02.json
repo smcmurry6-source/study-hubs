@@ -1,0 +1,44 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "D's why line says loperamide \"is unsafe until C. difficile is ruled out or treated\". The guideline says only that antimotility drugs given without considering or treating C. difficile have led to bad outcomes.",
+    "suggestion": "Say \"loperamide should be held until C. difficile is ruled out or treated\"."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D can be picked by common sense. A (try the suspect drug alone at home) is plainly reckless, B drops the label untested, and C changes nothing, so \"refer her for an allergy evaluation\" is the only careful choice, and it echoes \"allergy label\" in the stem. The history also points there (no details recalled, no infection today, surgery not until spring). The fact worth testing, that penicillin allergy fades, is not needed.",
+    "suggestion": "Test the fact instead: keep the case and ask what she can be told about her allergy, with D as \"Most people with a true penicillin allergy tolerate it again after 10 years, so testing is worthwhile\" against choices such as \"it is lifelong\", \"each year without the drug makes a reaction more likely\" and \"testing is useful only within a year of the reaction\". If the present stem stays, replace A with a plausible plan, such as \"Keep the label, and use azithromycin instead of clindamycin\"."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "C's why line says clindamycin has \"a higher risk\" of C. difficile infection without saying than what, and no quoted passage makes the comparison.",
+    "suggestion": "Name the comparison (\"than amoxicillin\") and cite a source for it, or say \"a drug with a boxed warning for C. difficile infection\"."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The alert software is only the setting; choosing the pair is a drug interaction question, so FK10 fits poorly.",
+    "suggestion": "Tag FK8."
+   }
+  ]
+ }
+]

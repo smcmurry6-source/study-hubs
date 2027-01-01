@@ -1,0 +1,1631 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box pre-answers B with 'Tooth 18 occlusal only; 30 right side', and states the contact with tooth 19 outright.",
+          "suggestion": "Describe where each restoration sits without flagging why it matters."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Nothing says what to do if the red area persists after replacement.",
+          "suggestion": "Add that a lesion persisting after 1 to 2 months needs re-evaluation and possibly another biopsy."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says applying the 5 mm cutoff for small tumors would upstage this lesion to T3, but that cutoff separates T1 from T2.",
+          "suggestion": "Delete the 5 mm clause."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'3.2 cm wide' is not staging language.",
+          "suggestion": "'3.2 cm in greatest dimension'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A student could argue for B because skin is uninvolved in oral-only disease, so a skin Nikolsky test would often be negative. B and C also differ by only one word.",
+          "suggestion": "Ask 'Which positive finding would be LEAST useful'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue 'gingival Nikolsky flips a coin' overstates the source, which says it is often positive in both.",
+          "suggestion": "'Gingival Nikolsky can be positive in either.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0189",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "C versus D depends on tongue ranking above floor of mouth. Standard teaching lists floor of mouth as a highest-risk site, and the cited confidence intervals overlap (tongue 8.09 to 18.07, floor of mouth 2.81 to 8.34). The sex and site figures also come from separate subgroup analyses. D is defensible.",
+          "suggestion": "Replace floor of mouth with a clearly lower-risk site such as buccal mucosa, or test non-homogeneous versus homogeneous or dysplasia instead, and revise the explanation and cue."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem asks students to answer according to one named 2025 meta-analysis, which is not exam style.",
+          "suggestion": "Remove the author and keep the citation in the explanation."
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "The key stacks two separate pooled results (site and sex) that the meta-analysis never combined, as the explanation admits. Many textbooks still teach floor of mouth as the highest-risk site, and the tongue (95% CI 8.09-18.07) and floor of mouth (2.81-8.34) intervals overlap slightly, so D is defensible for anyone who has not memorized this paper.",
+          "suggestion": "Test a feature every source agrees on: four leukoplakias at the same site, keyed to the non-homogeneous (speckled) one, or to dysplasia."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'According to the 2025 Pimenta-Barros meta-analysis' makes the item recall of one author's numbers.",
+          "suggestion": "Drop the attribution once the tested feature is uncontroversial."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks for 'which target antigen' (singular), which points away from the two-antigen options A and C. D is clearly a pemphigoid target, so B follows from grammar.",
+          "suggestion": "'Which antigen profile do the autoantibodies recognize?'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Pemphigus foliaceus usually spares the mouth, so dental relevance is limited.",
+          "suggestion": "Consider asking the pemphigus vulgaris target, or note oral sparing in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0188",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A (stop the whole mixture and follow up) is the only sensible advice. B (keep chewing), C (a drug instead of stopping) and D (drop only the lime) can be dismissed without knowing that areca nut is carcinogenic. A is also the only option with follow-up.",
+          "suggestion": "Make all options plausible, for example 'Stop chewing; no follow-up needed because there is no dysplasia', 'Have the plaque excised; the habit can continue', 'Keep tobacco out and recheck yearly'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0194",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "B, C and D each close the case on a flawed premise, and B and C say the same thing (pemphigoid excluded). D contradicts the subepithelial split. A is the only option that keeps investigating, so no knowledge of DIF sensitivity is needed.",
+          "suggestion": "Use plausible next steps, such as 'Repeat DIF from the center of the gingival erosion', 'Send a formalin-fixed sample for DIF' and 'Order serology alone and accept a negative result'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Rule out' in C can be read as 'investigate for'.",
+          "suggestion": "Say 'Exclude' or rewrite the option."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and C are a matched 'shaped rete ridges' pair, which narrows the choice to two.",
+          "suggestion": "Optionally use a dysplasia feature that does not mirror another option, such as 'Loss of basal cell polarity'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0196",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "Standard teaching is that a small lateral tongue carcinoma drains mainly to the same side, and an 8 mm medial extension is far from the midline. C is therefore highly defensible. A rests on a single imaging review's 5 mm guide, and C's nodes are certainly at risk. Depth of invasion, which the same source calls the strongest predictor, is not given.",
+          "suggestion": "Key the ipsilateral submandibular and jugulodigastric nodes for a clearly lateral lesion, or move the lesion to or across the midline to test bilateral drainage."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Extending 8 mm medially' does not say from where. The explanation assumes from the lateral border.",
+          "suggestion": "'...extending 8 mm medial to the lateral border'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Absolute or ordering words ('exclusively', 'only', 'first') appear only in distractors.",
+          "suggestion": "Make the options parallel."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Later criteria (AAOMP 2016) accept multifocal symmetric desquamative gingivitis differently, so the 2003 rule should not read as the only current standard.",
+          "suggestion": "Add a short note in the explanation after checking the source."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says the cheeks are normal and B describes cheek striae, which may read as contradictory.",
+          "suggestion": "'Which finding, if present, would be needed...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0201",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "style",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says 'suspected jaw malignancy', yet B (condensing osteitis) and C (cementoblastoma) are benign, and B's 'carious root apex' contradicts the intact teeth in the box. Only A and D are real choices, and myeloma is unlikely at 34.",
+          "suggestion": "Use four findings that could each suggest a malignancy, such as a floating-teeth lytic lesion or a moth-eaten destructive radiolucency."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box does not single out osteosarcoma as the leading diagnosis. After radiation, pain, swelling, paresthesia and ulceration also fit a second primary carcinoma or osteoradionecrosis. 'Ulceration over intact teeth' also makes no anatomic sense.",
+          "suggestion": "Add a finding that points to sarcoma (for example a bone-forming lesion) or name osteosarcoma in the stem. Write 'gingival ulceration adjacent to teeth 18 and 19'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Ulceration over intact teeth 18 and 19' is not a sensible finding.",
+          "suggestion": "'Ulcerated gingiva at teeth 18 and 19; the teeth are intact'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C specifies a carious root apex although the box says the teeth are intact, so it is removed at a glance.",
+          "suggestion": "'Poorly marginated periapical sclerosis'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0207",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "giveaway",
+        "current",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "The stem asks for 'the recommended' regimen without naming a source. The IDSA 2016 candidiasis guideline gives fluconazole 100 to 200 mg daily for 7 to 14 days, so D (at least 7 days) is defensible. Only the FDA label supports 'at least 14 days'.",
+          "suggestion": "Say 'According to FDA labeling' and replace D with a regimen that no guideline supports, or key 7 to 14 days per IDSA and rework the options."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A combines the most repeated value in every part (200 mg load in A, C, D; 100 mg daily in A, D; 14 days in A, B, C), so it can be picked by pattern.",
+          "suggestion": "Balance each component across the options."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "For mild thrush from an inhaled corticosteroid, topical therapy is usually first line, and rinsing after inhaler use is not mentioned.",
+          "suggestion": "Add both points to the explanation."
+        },
+        {
+          "check": "key",
+          "severity": "high",
+          "detail": "The stem asks for 'the recommended' regimen with no source. IDSA 2016 recommends fluconazole 100-200 mg daily for 7-14 days for moderate to severe oropharyngeal candidiasis (topicals first for mild disease), so C (100 mg daily, at least 7 days) and A (200 mg daily, at least 14 days) can be defended. B is uniquely right only under FDA labeling.",
+          "suggestion": "Stem: 'According to FDA labeling, which fluconazole regimen is used for oropharyngeal candidiasis?' and change A to a dose clearly outside any guidance (e.g. 400 mg then 400 mg daily)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence cue: B is the only option built from the most frequent value of each part (200 mg load in A-C, 100 mg daily in B-C, 14 days in A, B, D).",
+          "suggestion": "Balance the parts so no option is the majority combination, e.g. include two options with a 100 mg load and two with 7 days."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "No mention that topical therapy is usual first line or that she should rinse after fluticasone, the cause of this infection.",
+          "suggestion": "Add one sentence on topical first line and inhaler rinsing."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0203",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Malignancy risk increases inversely with gland size' is garbled.",
+          "suggestion": "'The smaller the gland, the more likely a tumor is malignant.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The 'four adults' framing adds nothing, and 'increases inversely with gland size' in the explanation is awkward.",
+          "suggestion": "'The smaller the gland, the more likely a tumor is malignant.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'In the WHO 2022 summary' adds nothing and is not exam style.",
+          "suggestion": "'Mutations in which gene most commonly drive this lesion?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0205",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'According to a Medicine 2016 review' asks students to recall a figure by journal and year, which is not exam style. The patient box plays no part.",
+          "suggestion": "'About what percentage of patients with Sjogren disease develop non-Hodgkin lymphoma?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 20% 'overstates the population lymphoma risk fourfold'. It overstates the risk in Sjogren patients (about 5%) fourfold, not the population risk.",
+          "suggestion": "'...because it overstates the risk in Sjogren disease about fourfold.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says 'Sjogren syndrome' and the box says 'Sjogren disease'.",
+          "suggestion": "Use one term."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Explanation says 'About 20% is the most tempting wrong choice because it overstates the population lymphoma risk fourfold.' This is wrong: 20% overstates the risk in Sjogren patients (about 5%) fourfold, not the population risk.",
+          "suggestion": "'About 20% is tempting but is roughly four times the reported 5% in patients with Sjogren disease.'"
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'According to a Medicine 2016 review' names a journal and year. A student cannot use it, it reads as 'a medicine review', and 5% is standard teaching.",
+          "suggestion": "'About what percentage of patients with Sjogren disease develop non-Hodgkin lymphoma?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says 'Sjogren syndrome' while the box says 'Sjogren disease' (the current term).",
+          "suggestion": "Use 'Sjogren disease' throughout; mention persistent gland enlargement as the warning sign in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The 3% to 7% yearly figure is an older estimate that the NCI summary still carries. Some newer cohorts report lower rates.",
+          "suggestion": "Keep 'Based on National Cancer Institute estimates' and note this in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0204",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "A presents sugar-free soda as protective for a patient with dry mouth and active cervical caries. Diet sodas are acidic and erosive, more so with low saliva, so a good student could choose A as the exception. The NIDCR wording is not a reason to teach it unqualified.",
+          "suggestion": "Change A to 'Selecting sugar-free gum and candy' and add a caution about acidic drinks."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B ('once yearly') is the only option that reduces care for a high-risk patient, so it is obvious without any knowledge of Sjogren disease.",
+          "suggestion": "Make the exception a plausible error, such as 'Using an alcohol-containing mouthrinse to freshen the mouth' or 'Sucking lemon drops to stimulate saliva' (verify against a source)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0202",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Teeth 13 to 15 sound and vital' removes A at once.",
+          "suggestion": "Optionally replace A with a plausible alternative such as 'Observe and remeasure in 3 months'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (root canal on tooth 14) is removed by 'teeth 13 to 15 sound and vital' and B is weak, leaving mainly A versus D.",
+          "suggestion": "Consider 'Observe and remeasure in 3 months' in place of C."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0206",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B, 'Biopsy with a course of antibiotics', is not a definitive treatment and is weak filler.",
+          "suggestion": "'Apicoectomy of the mass, keeping the tooth without follow-up' or 'Enucleation leaving the root in place'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0200",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The item asks for an exact pooled figure from 'the Front Oncol 2021 meta-analysis', which is journal trivia. The patient box and his wish for smaller surgery are never used.",
+          "suggestion": "Ask which counseling statement is best, keyed to 'Conservative surgery carries a clearly higher recurrence than resection', or at least drop the journal name."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation frames the choice as preference and never says resection with margins is usual for conventional intraosseous ameloblastoma.",
+          "suggestion": "Add one sentence."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The item only tests memory of one journal's pooled figure ('Front Oncol 2021'). The patient box plays no part. Widely taught recurrence after curettage of multicystic ameloblastoma is 50% or more, so D (60%) looks right to a student who has not memorized this paper.",
+          "suggestion": "Ask a counseling question that uses the box, e.g. 'What should he be told about the smaller surgery?' Key: it recurs considerably more often than resection (about 30% vs 12% pooled) and needs long-term follow-up. Put the numbers in the explanation and drop the journal from the stem."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Chief complaint 'I want the smaller surgery if it works well. (1 month)' has an odd duration, and the box does not give the tumor type (unicystic or conventional), which matters for counseling.",
+          "suggestion": "State 'conventional ameloblastoma' and reword the complaint."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0211",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'non-projecting surface' points straight to 'papilloma' (D), a name that already means a projecting growth, and 'squamous' echoes the tissue-of-origin idea in the stem.",
+          "suggestion": "Ask which lesion 'typically has a rough, pebbly or papillary surface', or describe the lesions without the name cue."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Smooth, non-projecting surface' in a set of exophytic growths reads oddly, since every exophytic lesion projects above the mucosa.",
+          "suggestion": "Write 'a smooth surface without papillary projections'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0217",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Keyed option A is general and does not name the first thing to do for unexplained oral hairy leukoplakia, which is HIV testing and medical referral. 'No known HIV' does not say the patient has been tested.",
+          "suggestion": "A: 'Refer for HIV testing and immune evaluation'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (HPV-16 oropharynx screening) is weak once the stem gives EBV. In the why line for B, 'Prolonged antifungals evaluate suspected chronic hyperplastic candidiasis' is garbled.",
+          "suggestion": "B why line: 'A therapeutic antifungal course helps evaluate suspected chronic hyperplastic candidiasis; EBV-confirmed hairy leukoplakia will not clear with it.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B 'Work up for an occult underlying condition' is vaguer than the real step.",
+          "suggestion": "'Refer for HIV testing and evaluation of immune status'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why-line D 'Prolonged antifungals evaluate suspected chronic hyperplastic candidiasis' is garbled.",
+          "suggestion": "'An antifungal trial is used for suspected candidal leukoplakia; this lesion is EBV-driven and will not clear with it.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is self-evidently wrong ('antifungals before advising smoking cessation'; no one delays cessation advice). A and B are a mirrored pair, so the choice is effectively between two options.",
+          "suggestion": "D: 'Friction-related; stop cheek biting and recheck in 2 weeks'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The C why line 'leukoedema must be excluded first and carries no cancer risk' is hard to follow.",
+          "suggestion": "'Leukoplakia is diagnosed only after benign look-alikes such as leukoedema are excluded; leukoedema carries no cancer risk.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0209",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "C is the only hedged statement ('can lack'). A ('mainly') and B ('consistently') are overstatements, and D is plainly HFMD and says nothing about PHGS. A stem in which a clinician flatly 'excludes' a diagnosis also invites 'Unsupported'. The key can be picked without any knowledge.",
+          "suggestion": "Rewrite as a discrimination item, e.g. 'Which additional finding would most favor primary herpetic gingivostomatitis over herpangina?' Key: generalized marginal gingivitis with anterior mucosal ulcers. Distractors: tonsillar pillar ulcers, fever, submandibular lymphadenopathy."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The stem and explanation depend on knowing a single study ('Based on the Huang 2020 inpatient series'), which is not testable board knowledge.",
+          "suggestion": "Remove the study name from the stem and options. Keep it only as a citation."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The vignette (posterior palate and pillar ulcers, normal gingiva, clear skin) is the textbook picture of herpangina, yet neither the explanation nor any why line says so. A student may conclude this child probably has PHGS, or that doubting PHGS here is wrong.",
+          "suggestion": "State that herpangina is the most likely diagnosis for this picture, and that absent gingivitis lowers the likelihood of PHGS but does not exclude it without testing."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0215",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'Radionuclide imaging confirms lingual thyroid; neck bed not yet assessed' is implausible. Thyroid scintigraphy images the neck and is the usual way to show whether orthotopic tissue is present.",
+          "suggestion": "Replace with 'Biopsy/clinical workup consistent with lingual thyroid; no thyroid scan yet', or delete the line."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The patient box plays no part in the answer: this is a bare statistic recall attached to an unused vignette.",
+          "suggestion": "Either drop the box, or keep it and ask 'Which evaluation is essential before any excision?' (imaging for orthotopic thyroid plus thyroid function), which tests why the 70-80% figure matters."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D's range is 5 points wide while the others are 10.",
+          "suggestion": "D: '85-95%'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0208",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "D is the only option that takes action. A, B and C all dismiss a persistent white plaque in a smoker, each with an obviously faulty reason ('harmless', 'discharge', 'full cure'). Answerable without knowing anything about candidal leukoplakia.",
+          "suggestion": "Use plausible actions, e.g. 'Repeat the antifungal course and re-evaluate in 3 months', 'Stop smoking and re-evaluate in 6 months before any biopsy', 'Ablate the plaque with a laser'. Key: 'Biopsy the persistent plaque'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'According to Lu 2021 and NIDCR guidance' asks students to know a named review. The clinical decision does not need it.",
+          "suggestion": "Ask 'What is the most appropriate next step?' and keep the sources in the citations."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and C are all 'do nothing' options with implausible reasons built in ('Discharge because...', 'Reassure because...full cure', 'harmless healed'). D is the only action, so the item is answerable with no knowledge. The box ('no sharp teeth, dentures') also removes C.",
+          "suggestion": "Use plausible actions without reasons: 'Give a second, longer antifungal course and reassess', 'Repeat the smear in 3 months', 'Ablate the plaque with a laser', 'Biopsy the plaque'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'According to Lu 2021 and NIDCR guidance' is an author-year attribution; the action is standard practice and needs no source in the stem.",
+          "suggestion": "'What is the most appropriate next step?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 9-40% transformation range comes from older series for speckled lesions and is stated without that caveat, while the lesion is now uniformly white.",
+          "suggestion": "Say that a persistent plaque is managed as leukoplakia and biopsied; give the range as 'reported in older series' or leave it out."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0214",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A biopsy of a mildly symptomatic tongue lesion in an 8-year-old, done before migration was noticed, is contrived.",
+          "suggestion": "'If a raised yellowish border were examined microscopically, it would most resemble which condition?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The D why line restates the key without naming the shared features.",
+          "suggestion": "Add parakeratosis, elongated rete ridges and intraepithelial neutrophil microabscesses (and add a fact that supports them)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Psoriasis is the only option that is primarily a skin disease, so it stands out.",
+          "suggestion": "Consider a second dermatologic distractor, e.g. atopic dermatitis in place of pemphigus or pemphigoid."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B (lichen planus) is ruled out by the word 'wipeable' in the stem and D by intact mucosa, leaving A as the only real competitor. Difficulty is nearer 1 than 2.",
+          "suggestion": "B: 'Sloughing from a dentifrice or mouthrinse' or 'Caustic chemical burn'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which finding best accounts for these wipeable white patches?' misuses 'finding': the options are materials and conditions.",
+          "suggestion": "'Which of the following best explains these patches?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0216",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D are the same maneuver with opposite results, which signals that one of them is the key.",
+          "suggestion": "Replace B with another maneuver, e.g. 'Fine-needle aspiration; aspirate is clear mucus'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0210",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "B (daily antibiotics block a viral trigger), C (stopping an antiviral often triggers TEN) and D (one clear year gives lasting immunity) are all implausible. A is the only believable statement, so no knowledge of erythema multiforme is needed.",
+          "suggestion": "Use believable alternatives, e.g. 'After 12 clear months, recurrence is unlikely once therapy stops', 'Topical acyclovir at the first lip tingle will prevent flares as well as daily oral therapy', 'Switch to short courses of oral antiviral started when target lesions appear'. Keep A as the key."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0221",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks about a 'pigmented oral finding', but D is amelanotic (not pigmented). 'Amelanotic' is also a word used for melanoma, so it presupposes the very diagnosis being weighed. Read by base rates, an unpigmented gingival mass is far more often reactive than melanoma, which makes 'LEAST likely' muddy.",
+          "suggestion": "Ask 'Which oral finding is LEAST concerning for mucosal melanoma?' and reword D as 'Persistent, unexplained pink, ulcerated mass on the maxillary gingiva'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D carry alarm words ('Unexplained', 'Persistent') that B lacks.",
+          "suggestion": "Drop the adjectives or give B a parallel one, e.g. 'Long-standing'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks about a 'pigmented oral finding', but B is an 'amelanotic mass', which is by definition not pigmented. 'Amelanotic' also presupposes melanoma, so it is not a clinical finding.",
+          "suggestion": "Replace B with a pigmented high-concern finding, e.g. 'Enlarging blue-black nodule on the maxillary alveolar ridge'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A-C each carry alarm words (unexplained, persistent, contiguous) on palate or maxillary gingiva, while D is the textbook phrase for physiologic pigmentation ('sparing marginal gingiva').",
+          "suggestion": "Make D less formulaic and the others less alarm-laden, e.g. describe D as 'Symmetric brown bands on both arches, unchanged since childhood'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Physiologic gingival pigmentation is usually a continuous ribbon-like band; calling 'non-contiguous brown bands' classic is confusing.",
+          "suggestion": "Describe it as symmetric, long-standing bands on attached gingiva."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only 'absence' option among 'presence' features.",
+          "suggestion": "A: 'Negative S-100 immunostain'; write the others as results in the same form."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint of a 2-day-old is not attributed to a parent.",
+          "suggestion": "Add '(mother)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0223",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only option that addresses a cause, and the box points at it twice (biting habit, fractured sharp edge). C ('unencapsulated adipose tissue') and D ('latent papillomavirus') clearly fit no firm pink cheek nodule. Common sense answers it without identifying an irritation fibroma.",
+          "suggestion": "Use plausible management choices, e.g. 'Smooth or restore the fractured edge of tooth 30' (key), 'Re-excise with wider margins', 'Inject intralesional corticosteroid at the site', 'Remove the adjacent minor salivary glands'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0219",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box's negatives remove each distractor in turn (no genital sores or eye redness: Behcet; no chronic diarrhea: celiac and Crohn). 'On schedule' also echoes 'Cyclic'. Because PFAPA is named in the stem, the vignette does no other work.",
+          "suggestion": "Do not name PFAPA. Trim the negatives and ask 'Which test is most important before attributing these episodes to a periodic fever syndrome?' Key: serial absolute neutrophil counts. Distractors: tissue transglutaminase serology, HSV PCR, HLA-B51 typing."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Require excluding cyclic neutropenia first' adds an order that the cited criteria do not state.",
+          "suggestion": "Delete 'first' in the explanation and memory cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks for 'genotypes' (plural) and D is a single genotype.",
+          "suggestion": "D: 'HPV 16 and 18'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0218",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B (same risk as reverse smoking, excise the whole palate) and D (premalignant fungal plaque) are implausible. A is the only option that advises quitting. The box's '(conventional, never reverse)' telegraphs the discriminator and knocks out B. Only C competes.",
+          "suggestion": "Shorten the history to 'Smokes a pipe daily for 25 years'. Use parallel plausible options, e.g. 'Low risk; stop smoking and recheck, biopsy if it persists' (key), 'Low risk; continue routine annual recall, no change needed', 'High risk; incisional biopsy now', 'Moderate risk; brush cytology and recheck in 6 months'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'My roof of mouth' reads as a typo.",
+          "suggestion": "'The roof of my mouth looks pale and bumpy.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Keyed management lacks a re-evaluation step: a palate that does not resolve after cessation needs biopsy.",
+          "suggestion": "Add that to option A and the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0224",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B (reactive vascular proliferation) and D (bacterial infection) exclude each other, which narrows the exception to one of the two.",
+          "suggestion": "Replace B with another true feature, e.g. 'Often bleeds easily on minor trauma' (with a supporting fact)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0222",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, C and D are three forms of the same mechanism (blood held inside vessels), so B stands out as the only different answer. D (Sturge-Weber in a 61-year-old with a 5 mm macule) is not a believable option.",
+          "suggestion": "Ask the next step instead: 'Biopsy the lesion' (key), 'Photograph and recheck in 12 months', 'Reassure: venous varix', 'Record as physiologic pigmentation'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "D 'Congested blood trapped within dilated submucosal veins' reads as a thrombosed varix, which does not blanch, so D can be argued. The why-line assumes the blood can be pushed out.",
+          "suggestion": "D: 'Blood flowing freely through a dilated submucosal vein'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, C and D all place blood inside vessels; B is the only odd one out and is also a two-part catch-all, so it can be picked on structure.",
+          "suggestion": "Include a second extravascular but wrong option, e.g. 'Keratin thickening that masks the vessels', or ask which finding on this lesion calls for biopsy."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0226",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "'Early prophylactic thyroidectomy planned' in an 8-year-old with MEN2B is wrong teaching. Prophylactic surgery is advised in the first year of life (the cited report says before 6 months); at age 8 medullary carcinoma is expected and must be evaluated.",
+          "suggestion": "Write 'Thyroidectomy is planned', or change the age to infancy."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box's negatives each cancel a distractor (no nosebleeds: AVMs; no abdominal pain: polyposis; no fatigue or skin darkening: adrenal insufficiency).",
+          "suggestion": "Remove those negatives and keep only findings a clinician would record for this child."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint is in a parent's voice but not attributed.",
+          "suggestion": "Add '(mother)'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The box denies each distractor's hallmark in turn (no abdominal pain for A; no fatigue, skin darkening or brown macules for B; no nosebleeds for C), leaving D by elimination.",
+          "suggestion": "Delete the tailored negatives; keep height, weight, habitus and the oral and eyelid findings."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "MEN2B thyroidectomy is advised in the first year of life (ATA highest risk). Calling surgery at age 8, after 3 years of signs, 'early prophylactic thyroidectomy' misteaches the timing: medullary carcinoma would likely already be present.",
+          "suggestion": "Write 'thyroidectomy planned', and note in the explanation that it is ideally done in infancy."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0220",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The box rules out every distractor by name: never used tobacco (A), only occasional acetaminophen (B), no lip or perioral macules and no childhood freckling (D). C is left by elimination with no knowledge of adrenal physiology.",
+          "suggestion": "Use competing mechanisms the box does not cancel outright, e.g. iron deposition from hereditary hemochromatosis (fatigue and bronze skin), melanin from post-inflammatory change, melanocytic proliferation. Delete the planted negatives."
+        },
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "'Easy bruising' is a sign of glucocorticoid excess (Cushing syndrome), not of primary adrenal insufficiency. Teaching it as part of Addison disease misleads, even though one cited review lists it.",
+          "suggestion": "Replace with salt craving, weight loss, nausea or orthostatic dizziness in both the box and the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0231",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "D is the only hedged, two-part statement ('may near ... alcohol adds risk'). A, B and C are flat extremes ('equals ... within 3 years', 'cancels', 'permanently unchanged regardless'). A test-wise student gets it with no knowledge of risk decline.",
+          "suggestion": "Make all four parallel and hedged, varying only the facts, e.g. 'May approach a nonsmoker's after about 3 / 5 / 10 or more years; alcohol remains an independent risk', plus one such as 'Falls after quitting but never approaches a nonsmoker's'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'May near nonsmokers' is ungrammatical: it compares a risk with people.",
+          "suggestion": "'Risk may approach that of a nonsmoker after 10 or more years.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0237",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and C are cancelled by planted negatives (no electric-shock pain; no swelling or pus), so A is the only real competitor. Idiopathic osteosclerosis also usually sits in the tooth-bearing alveolar process, not the angle.",
+          "suggestion": "Swap B or C for a closer choice, e.g. 'Test tooth vitality again and recheck in 3 months', and place the opacity in the posterior body."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'No electric-shock pain' and 'no swelling or pus' are there mainly to remove D and B.",
+          "suggestion": "Drop 'No electric-shock pain'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A nonkeratinized, non-palisaded lining does not by itself 'confirm' a dentigerous cyst (other odontogenic cysts share it). The diagnosis needs the radiographic or surgical attachment at the CEJ.",
+          "suggestion": "Ask 'Which histologic feature is expected for a dentigerous cyst?' and say 'consistent with' in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0229",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A, B and C each call some version of the habit safe or harmless. D is the only option that tells him to stop, so ordinary health-counseling sense answers it.",
+          "suggestion": "Give every option a stop-or-change message that differs in the fact, e.g. 'Areca nut is carcinogenic even without tobacco; stop all areca use' (key), 'Risk comes mainly from the slaked lime; stop adding lime', 'The fibrosis is possible without tobacco, but cancer is not', 'Fibrosis reverses fully once chewing stops, so cancer risk ends'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0235",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem names the diagnosis and frames a worried mother, so the one reassuring description (D) is the natural pick. A and C sound frightening and B needs an erupted tooth when tooth 8 is unerupted. 'Toothlike' echoes 'dental tissues'.",
+          "suggestion": "Do not name the lesion. Ask 'Which is the most appropriate management?' or 'Which best describes this lesion?' with benign alternatives (complex odontoma, supernumerary teeth, adenomatoid odontogenic tumor)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem names the diagnosis and says the mother fears an aggressive tumor. C is the only reassuring, non-tumor description; B says 'recurs often', D says 'malignant', and A describes an erupted root although the box says the tooth is unerupted. No knowledge is needed.",
+          "suggestion": "Ask about management, e.g. 'What is the most appropriate treatment?' with A. conservative surgical removal of the lesion and follow-up of tooth 8 eruption (key), B. resection with 1 cm margins, C. observation until tooth 8 erupts, D. removal of the lesion together with tooth 8. Add a fact record that supports conservative removal of compound odontoma (the cited one covers only complex)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0228",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says PVL 'turns malignant on the gingiva first', which implies order in time; the fact is about frequency.",
+          "suggestion": "'PVL turns malignant most often on the gingiva.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue says PVL turns malignant on the gingiva 'first'; the source says most often, not earliest.",
+          "suggestion": "'...PVL turns malignant most often on the gingiva.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (floor of the mouth) is not among her involved sites, so it is easy to drop.",
+          "suggestion": "Use 'Hard palate' only if the box lists a palatal lesion (and check the record's caution), or add a floor-of-mouth plaque to the findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The vignette is not needed: the stem names Gorlin syndrome and can be answered alone.",
+          "suggestion": "Ask which syndrome finding is LEAST expected without naming Gorlin in the stem, or drop the box."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0232",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Tooth 22 is the mandibular LEFT canine, but the lesion is on the RIGHT ventral tongue. The smoothed sharp tooth cannot explain it, and the history contradicts the findings.",
+          "suggestion": "Change to tooth 27."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D are very weak next to a firm white patch in a heavy smoker.",
+          "suggestion": "D: 'Smooth adjacent teeth again and recheck in 3 months'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Tooth 22 is the mandibular LEFT canine, but the lesion is on the RIGHT ventral tongue, so smoothing it could not have removed the irritant.",
+          "suggestion": "Use 'Sharp tooth 27 smoothed 4 weeks ago'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation credits 'NIDCR and ADA guidance' with the point that autofluorescence depends on operator skill; the record takes that from the AHNS review. It also omits that the ADA recommends against light-based adjuncts.",
+          "suggestion": "'The ADA living guideline recommends against light-based adjuncts, and a negative scan never clears a persistent lesion.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0236",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint of an 8-year-old is in a parent's voice but not attributed.",
+          "suggestion": "Add '(mother)'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The why-line for C states that MEN2B includes pheochromocytoma, which is the key of R02.",
+          "suggestion": "Drop 'pheochromocytoma' from R01's why-line C, or keep the two items out of the same set."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0230",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A's 'without sampling lip tissue' announces that sampling is the point and hands over D. B (valacyclovir for 2 years of scaling) is not believable, and C carries its own faulty reason.",
+          "suggestion": "Use clean, plausible actions: 'Start topical fluorouracil', 'Prescribe SPF lip balm and recheck in 6 months', 'Refer for vermilionectomy', 'Biopsy the lip' (key)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Most clinically diagnosed actinic cheilitis already harbors dysplasia' generalizes from one biopsy-service series, which selects the worse-looking lips.",
+          "suggestion": "'In one biopsy series, most ...' in the why line and memory cue."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The wrong options carry their own flaw ('since no ulcer exists', 'without sampling lip tissue'), and 'without sampling' points straight at C. D has no support in the box.",
+          "suggestion": "Use bare actions: 'Sunscreen lip balm and yearly recheck', 'Topical fluorouracil', 'Biopsy of the lower lip', 'Topical corticosteroid and recheck in 1 month'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Most clinically diagnosed actinic cheilitis already harbors dysplasia' generalizes from one series of biopsied cases, and sun protection is never mentioned.",
+          "suggestion": "Say 'in one biopsy series' in why-line C and the cue, and add lip sun protection to the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0240",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "high",
+          "detail": "Keying contrast sialography as the next step after a negative plain film is outdated teaching. For a suspected parotid stone, ultrasound is the usual first test (noncontrast CT next); sialography is invasive and seldom first. The explanation itself says ultrasound works, yet it is not offered. The sialography claim rests on a case report.",
+          "suggestion": "Key 'Obtain ultrasonography of the parotid gland', rewrite the explanation, D why line and memory cue to match, and support first-line ultrasound with an imaging source."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "D is the only imaging step. A (parotidectomy with no mass), B (mumps isolation for 5 weeks of afebrile meal-time swelling) and C (serum calcium) are not believable.",
+          "suggestion": "Offer competing next steps: 'Ultrasonography' (key), 'Repeat the plain radiograph in 3 months', 'Fine-needle aspiration of the gland', 'Antibiotics for bacterial sialadenitis'."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "'Considering CDC mumps guidance and salivary imaging limits' is meta wording that announces both the distractor and the direction of the key.",
+          "suggestion": "'What is the most appropriate next step?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0244",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D are ruled out at a glance (unilateral adult; multilocular and above the canal), so only B competes.",
+          "suggestion": "Use 'Odontogenic myxoma' or 'Central giant cell granuloma' in place of the Stafne defect, checking that the findings still separate them."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (peripheral giant cell granuloma, a gingival lesion) cannot explain an intraosseous radiolucency and is weak.",
+          "suggestion": "Consider 'Aneurysmal bone cyst' or 'Ameloblastoma'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0242",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box plays no part in a technique recall question.",
+          "suggestion": "Drop the box or shorten it to one sentence in the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0241",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'According to NCI data' is unnecessary, and the box never says how the mass was placed in the sublingual gland.",
+          "suggestion": "Add 'Ultrasound localizes the mass to the sublingual gland' and ask 'Which conclusion is most accurate?'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (best prognosis) is weak beside a firm, numb mass.",
+          "suggestion": "D: 'Painlessness makes malignancy unlikely'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Numbness alone signals malignancy, so C can be chosen without knowing the sublingual figure.",
+          "suggestion": "Remove the numbness if the item is meant to test the site-based risk."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0243",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The A why line cites poor antibiotic diffusion into dense mineralized tissue, but these lesions are early and radiolucent. The real reason is that there is no infection.",
+          "suggestion": "Drop the diffusion clause from the A why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (sublingual gland ranula) is impossible on the upper lip and does no work.",
+          "suggestion": "Use 'Nasolabial cyst' with a supporting fact, keeping D as the only answer that fits a firm nodule."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem asks which neurovascular structures lie alongside 'the muscles of mastication and mandibular ramus,' creating a direct lexical echo into option C ('Mandibular nerve (V3), inferior alveolar nerve, and maxillary artery'), which is the only option containing 'mandibular.'",
+        "suggestion": "End the stem with 'within this same enclosed fascial compartment?' (the prior sentence's 'medial pterygoid and masseter muscles enclosed within the investing deep cervical fascia' already uniquely identifies the masticator space)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Options A, B, and D all begin with the exact word 'Inferiorly ...', whereas only the keyed answer C breaks the parallel structure by beginning with 'Through ...', creating an odd-one-out structural cue.",
+        "suggestion": "Change option C to 'Inferiorly through the posterior mediastinum to the diaphragm, risking descending necrotizing mediastinitis' so all four options share identical syntax."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged 'fk FK4', which in the INBDE blueprint covers genetic, congenital, and developmental diseases and conditions; this item tests deep cervical fascial anatomy and infectious spread into the mediastinum.",
+        "suggestion": "Retag to 'FK1' (anatomic structure and function) or 'FK6' (disease-specific pathology)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "Although avoiding 'submandibular' in the stem prevents cueing R01, the name 'submandibular gland' was also stripped from the Explanation ('this inferior major salivary gland'), Why lines B and D ('this inferior major salivary gland', 'this salivary gland capsule'), and the Memory cue ('as it pierces the salivary gland capsule before crossing the inferior mandible'). Leaving the gland unnamed in the post-answer teaching text—especially in the memory cue—makes the clinical takeaway vague, and 'inferior mandible' is awkward phrasing.",
+        "suggestion": "Name the submandibular gland explicitly in the Explanation, Why lines B and D, and Memory cue, and change 'inferior mandible' in the Memory cue to 'inferior mandibular border.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "In the shared Case Set 2 patient box (Current Findings), 'Firm, mildly tender fullness below the right posterior mandibular border that enlarges on bimanual palpation' is clinically inaccurate phrasing: bimanual palpation delineates an enlarged gland rather than causing it to enlarge (enlargement occurs with meals or sialogogue stimulation).",
+        "suggestion": "Reword the finding to 'Firm, mildly tender enlargement below the right posterior mandibular border appreciated on bimanual palpation.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged 'fk FK4' (genetic, congenital, and developmental diseases and conditions in the INBDE blueprint), whereas salivary duct anatomy and obstructive sialolithiasis pathophysiology do not fall under FK4.",
+        "suggestion": "Retag to 'FK1' (structure and function) or 'FK6' (disease-specific pathology)."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Backward case-set cross-cueing from R07: R07's stem describes postoperative loss of light touch and taste on the right anterior two-thirds of the tongue with intact midline tongue protrusion after injury to a single oral-floor nerve, and R07 option A explicitly calls it 'the injured CN V3 sensory trunk.' A candidate navigating back from R07 to R06 can eliminate option B (hypoglossal nerve, via intact midline protrusion), option D (mylohyoid nerve, motor), and option A (inferior alveolar nerve) to pick option C (lingual nerve) without knowing its relationship to Wharton's duct.",
+        "suggestion": "Decouple R06 and R07 within the case set—for example, replace R06 with a non-overlapping question on submandibular gland/duct imaging or anatomy (such as ultrasound vs plain radiography for radiolucent stones), or move R07's postoperative nerve-injury scenario to a separate standalone item."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged 'cognitive level 3', but the stem supplies the exact textbook anatomical path ('descends lateral to the duct, passes beneath it, and turns medially toward the tongue') and asks to identify the nerve, which is recall/comprehension rather than level 3 synthesis.",
+        "suggestion": "Lower cognitive level to 2 (or 1)."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The Explanation, Why line A, and Memory cue avoid naming the lingual nerve, using awkward circumlocutions ('a single peripheral floor-of-mouth nerve', 'the oral-floor CN V3 sensory trunk', 'V3 sensory trunk'). Omitting 'lingual nerve' from post-answer teaching text weakens the core anatomical takeaway that chorda tympani fibers join the lingual nerve deep to the lateral pterygoid muscle.",
+        "suggestion": "Explicitly name the 'lingual nerve (CN V3)' in the Explanation, Why line A, and Memory cue."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Case-set cross-cueing: R07's stem (postoperative loss of anterior two-thirds lingual touch and taste with intact midline protrusion after injury to a single oral-floor nerve) together with option A ('the injured CN V3 sensory trunk') gives away R06's keyed answer (lingual nerve) to any student who can navigate between items in the case set.",
+        "suggestion": "Separate R07 from R06 (either move R07 into a standalone vignette or revise R06 so it does not ask students to name the exact nerve whose deficits are described in R07)."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The Explanation states that the circumvallate papillae and posterior one-third of the tongue receive 'general somatic sensation' from CN IX. In standard cranial nerve functional modality classification tested on the INBDE, general sensation from the posterior one-third of the tongue and circumvallate papillae carried by CN IX is general visceral afferent (GVA), not general somatic afferent (GSA, which for CN IX supplies only a small cutaneous area of the external ear).",
+        "suggestion": "Change 'general somatic sensation' in the Explanation to 'general sensation' (or 'general visceral sensation [GVA]') to stay accurate and consistent with the stem and Why line A."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Partial forward case-set cueing from R07 against distractor D (CN V3): R07 establishes that this patient sustained a lingual (CN V3) nerve injury impairing anterior two-thirds touch and taste while sparing posterior tongue sensation (and tests that CN V3 does not carry taste), so R08's finding of 'intact bitter taste and normal touch sensation' on the posterior papillae gives a clinical clue against the intended top distractor D, though candidates must still distinguish CN IX from CN X.",
+        "suggestion": "Clarify in R08 or decouple from R07 if the case set is edited so distractor D remains fully competitive on anatomical grounds."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Tagged 'phase dx', whereas the stem begins 'During follow-up dorsal tongue testing...' during the same postoperative follow-up visit as R07 (which is tagged 'phase fu').",
+        "suggestion": "Change 'phase' to 'fu' for consistency with the follow-up stem and R07."
+      }
+    ]
+  }
+]

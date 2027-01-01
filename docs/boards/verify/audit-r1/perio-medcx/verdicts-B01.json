@@ -1,0 +1,114 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option D ('Initial bone remodeling around a healthy implant') is not a diagnosis and, with option A, gives two 'healthy' choices; it is a weak distractor.",
+    "suggestion": "Optionally replace D with another diagnostic label a student could confuse, for example a failed implant that requires removal."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The item is pinned to the 2012 ADA/FDA guide. I believe the ADA (with AAOMR) may have issued newer patient-selection recommendations for dental imaging around 2025-2026; this is from memory and not verified. The keyed principle (no fixed schedule) would not change.",
+    "suggestion": "Check whether newer ADA recommendations supersede the 2012 guide; if so, cite them in the stem and explanation."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option with a whole-mouth, fixed-schedule approach; A, C and D are all targeted imaging, so radiation-safety common sense picks B. A also overlaps with D and is an image goal more than an 'approach'.",
+    "suggestion": "Recast A as a distinct approach, or make the distractors less uniformly targeted (for example 'Vertical bitewings when her exam shows a need for them')."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The 2x2 options rest on two claims almost no one would accept: 'Smoking is not a factor' and 'the prognosis is fixed'. A student with no periodontal knowledge can pick D, the only option with two sensible halves.",
+    "suggestion": "Use plausible alternatives that need content knowledge, for example: (A) The Class II furcation makes tooth 3 hopeless, so plan extraction; (B) Prognosis depends on tooth findings only, so her smoking is weighed at grading, not here; (C) Her light smoking (under 10 a day) does not affect prognosis; (D, key) Tooth and patient factors, including her smoking, set a prognosis that can change with treatment and risk control."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only hedged, balanced statement ('unless the benefits outweigh the risks'); A ('contraindicated') and D ('safe') are absolutes. Test-wise students can choose B without knowing this label.",
+    "suggestion": "Make every option equally specific, for example: A 'Contraindicated in pregnancy, as with tetracycline allergy'; B key unchanged; C 'Restricted only during the first trimester'; D 'Exempt from the tetracycline warning because delivery is local'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation reports the label but never says what is sensible at 24 weeks, so a student may infer the adjunct is a reasonable choice now. The discoloration window applies to her and the adjunct is elective.",
+    "suggestion": "Add one sentence: for an elective adjunct this bar is rarely met, so repeat subgingival instrumentation now and reconsider adjuncts after delivery and nursing."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which ratio and interpretation of her risk factors support the correct grade?' is awkward.",
+    "suggestion": "'Which grade, bone loss/age ratio and reasoning are correct for her?'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D's premise ('only her back teeth') is contradicted outright by the box, which lists canines, so it is easy to discard.",
+    "suggestion": "Optionally use 'Localized, because fewer than 30% of her sites bleed' or a molar/incisor pattern distractor."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A is the only option that changes management. B says the loss is 'already visible', C is future documentation and D only confirms what probing already suggests, so the generic rule 'image only if it changes treatment' answers it with no furcation or CBCT knowledge.",
+    "suggestion": "Make the distractors sound useful, for example: 'Measuring interproximal bone loss more precisely to assign the stage'; 'Establishing a 3D baseline to grade future progression'; 'Classifying the furcation before starting nonsurgical instrumentation'; key: 'Showing whether the involvement is deep enough to change a surgical treatment plan'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not say which furcation of tooth 3 (buccal, mesial or distal) or the timing relative to steps 1 and 2; with shallow involvement in a new patient, CBCT would normally wait until reevaluation.",
+    "suggestion": "Name the furcation and place the question at reevaluation after nonsurgical therapy, with surgery being considered."
+   }
+  ]
+ }
+]

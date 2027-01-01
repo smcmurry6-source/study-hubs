@@ -336,6 +336,7 @@ async function browserChecks(){
     <script>window.SH_HUB={hub:"${hub}",name:"Boards practice",stateKey:"fx-state",widget:"../../widget/",back:"../../",content:"content/"};</script>
     <script defer src="../../widget/hub.bundle.js"></script></head><body></body></html>` };
   for (const [name, body] of Object.entries(out)) files['content/' + name] = body;
+  const plain = await require('./plain-hub.js')();
   const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright'), noLeaks = require('./no-leaks.js');
   const browser = await noLeaks.launch(chromium, process.env.CHROMIUM_PATH ? { executablePath:process.env.CHROMIUM_PATH } : {});
   try {
@@ -347,6 +348,8 @@ async function browserChecks(){
     await context.route('**/*', route => {
       const u = new URL(route.request().url());
       if (u.hostname !== '127.0.0.1') return route.fulfill({ json:u.pathname.endsWith('/get_widget_bootstrap_v2') ? boot : [] });
+      const other = plain.file(u.pathname);
+      if (other) return route.fulfill(other);
       const body = files[u.href.split('?')[0].slice(url.length) || 'index.html'];
       if (u.href.startsWith(url) && body) return route.fulfill({ body, contentType:u.pathname.endsWith('.json') ? 'application/json' : 'text/html' });
       const file = path.join(root, u.pathname);
@@ -419,7 +422,7 @@ async function browserChecks(){
     assert((await set()).items.some(it => it.id === 'q0'));
     assert.strictEqual((await state()).finalReview.q0, '2027-02-12');
     await date('2026-10-14');
-    await page.goto('http://127.0.0.1/hubs/review-of-systems/index.html#home');
+    await page.goto('http://127.0.0.1' + plain.path + 'index.html#home');
     await page.waitForFunction(() => window.shDrill && window.shEggHooks);
     assert.strictEqual(await page.locator('.home-grid .today-plan').count(), 0);
     assert.strictEqual(await page.evaluate(() => typeof window.SH_DRILL.plan), 'undefined');
@@ -430,7 +433,7 @@ async function browserChecks(){
       assert.strictEqual((await srsRow('gap')).due, await page.evaluate(n => window.shEggHooks.day(n), gap));
     }
     assert.deepStrictEqual(errors, []);
-    console.log('✓ Home, saved drill, final reviews, synced gaps and Review of Systems');
+    console.log('✓ Home, saved drill, final reviews, synced gaps and an ordinary hub');
   } finally { await browser.close(); }
 }
 browserChecks().catch(e => { console.error(e); process.exitCode = 1; });

@@ -1,0 +1,206 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box's 'not bony hard', and the sentence about teeth 2-4, exist mainly to eliminate A and D; torus (A) is ruled out almost verbatim by the box.",
+    "suggestion": "Optionally replace 'not bony hard' with just 'firm, rubbery', which already separates it from a torus."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is recall of one published percentage, so cognitive level 2 overstates it.",
+    "suggestion": "Tag cognitive level 1."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "An exact NCI share is a narrow statistic with limited clinical decision value.",
+    "suggestion": "Optionally ask which gland site carries the higher malignant share, or what the palatal figure implies for management."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Cribriform' plus nerve wrapping is a double buzzword, and 'No mucous or squamous cells are seen' is there only to eliminate C.",
+    "suggestion": "Acceptable for level 2; optionally describe the pattern ('nests with round, sieve-like spaces') instead of naming it."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that keeps both risks open with no false qualifier, so a test-wise student may pick it as the most cautious choice.",
+    "suggestion": "Make one distractor equally cautious but wrong (for example, frequent neck imaging for late nodal spread)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem describes the tumor by histology instead of naming it, so a student who missed R03 is penalized again.",
+    "suggestion": "Name it: 'The adenoid cystic carcinoma was treated 5 years ago.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The box says tooth 31 is 'the dark tooth' in the photograph, with an old amalgam on its cheek surface that touches the cheek and has intact margins. The photograph does not show this: the dark tooth looks cavitated or broken down, with rough brown-black material (like caries or debris), mostly toward the tongue/occlusal side, with no recognizable amalgam on the buccal surface and no visible cheek contact. It also does not appear to be the last tooth (another cusp shows behind it). Students may conclude the box and image contradict each other, and R06 rests on this description.",
+    "suggestion": "Do not tie the amalgam to what is visible: delete 'the dark tooth at the back of the lower arch in the photograph' and 'stained', and state that the buccal amalgam is not seen in this view; or use or crop a photo that agrees with the description."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box reports a shallow erosion on each lateral tongue border, but the tongue visible in the photograph shows no clear erosion.",
+    "suggestion": "Say the tongue erosions are not shown in this view."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The item depends on the box's amalgam description, which the photograph does not visibly support (see R05).",
+    "suggestion": "Fix the box as described under R05."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'The leading diagnosis' makes this item depend entirely on R05; a student who missed R05 cannot recover.",
+    "suggestion": "Name it: 'which microscopic picture would fit oral lichen planus?'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'The leading diagnosis is confirmed' does not name it, so an R05 error carries forward.",
+    "suggestion": "Write 'Oral lichen planus is confirmed.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Corticosteroid gel' names a class while B-D name specific drugs, and no potency is taught.",
+    "suggestion": "Use 'Fluocinonide 0.05% gel, applied to the erosions'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the intersection of repeated halves: 'No medicine' (B, C) and 'examine her mouth every year' (A, B), so it can be found by convergence.",
+    "suggestion": "Vary the intervals or plans, for example A 'Daily gel to the white lines; examine every year' and C 'No medicine; re-examine only if soreness returns', D 'Laser removal of the lines; examine in 1 month, then discharge'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box supplies one explicit negative for each distractor (does not fade, nothing touches the area, smear negative and no response to nystatin), which makes elimination mechanical.",
+    "suggestion": "Acceptable for a diagnosis of exclusion; optionally leave the stretch result to the photograph description."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem asks about 'the clinical name that best fits this patch' without giving it. The whole item depends on R10, with no going back: a student who chose chronic hyperplastic candidiasis or frictional keratosis would be asked about that name's histology, for which B is not correct.",
+    "suggestion": "Name it: 'The working clinical name is leukoplakia. What does this name tell you about the microscopic findings?'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option that commits to no finding, while A, C and D each assert something specific.",
+    "suggestion": "Optionally make one distractor also noncommittal but wrong, for example 'No set finding is implied; invasive cancer is already excluded by the flat, soft surface'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B-D are weak once the stem says he accepts any test and a surgeon is in the building; biopsy follows without much knowledge of the ADA guidance.",
+    "suggestion": "Acceptable; optionally drop 'He will accept any test that is advised'."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Quit smoking, with help from a cessation program' is obvious to almost any student; A, B and D are weak.",
+    "suggestion": "Keep as difficulty 1, or ask about the effect of excision versus cessation on future risk."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation compares relative risks from different comparisons (non-homogeneous 4.23; larger baseline size 2.08). The size figure is for lesion size, not for growth over follow-up.",
+    "suggestion": "Say that red areas (non-homogeneous type) are a stronger warning than size, and that any growth also needs reassessment."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'(Pimenta-Barros)' is an author citation that means nothing to students in an explanation.",
+    "suggestion": "Write 'in a 2025 meta-analysis' only."
+   }
+  ]
+ }
+]

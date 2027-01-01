@@ -1,0 +1,151 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's apical findings ('drains now and then, with little discomfort') repeat the AAE definition of chronic apical abscess almost word for word, so the apical half is pure recall. The 2x2 option grid is balanced, so the options give nothing away.",
+        "suggestion": "You could word the finding clinically instead, e.g. 'a sinus tract on the buccal gingiva that the patient says comes and goes; the tooth is only slightly sore', so students have to recognize the picture rather than match the definition."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "In option B, 'dissolves organic tissue as well as sodium hypochlorite does' can be read two ways: 'as effectively as' or 'in addition to'. Both readings are false, so the key holds, but the wording is loose.",
+        "suggestion": "Reword B as 'Chlorhexidine dissolves organic tissue as effectively as sodium hypochlorite.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Options B and D both concern tissue dissolution, and D (sodium hypochlorite dissolves tissue) sets up the comparison in B. A test-wise student will look at that pair first.",
+        "suggestion": "Replace D with a true statement on another topic, e.g. 'Extruding sodium hypochlorite past the apex can injure periapical tissues' (EN-74)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint is a demand ('Just pull it...'), not a symptom, yet it carries a duration '(1 week)'. The duration matches nothing in the quote, and the tooth is tender to percussion.",
+        "suggestion": "Put the symptom into the patient's words, e.g. '\"This tooth has been sore to bite on for a week. Just pull it and give me an implant; root canals never last.\"'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-91 covers persistent disease after root canal treatment. This tooth has never been treated, so the record adds nothing to the key.",
+        "suggestion": "Drop EN-91, or keep only its patient-preference part (shared decision-making)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The absolute word 'every' appears in both CBCT distractors (A and D) and nowhere else. Test-wise students can rule both out and are left with B or C, and C is weak.",
+        "suggestion": "Use 'routinely' instead: A 'Periapical radiography with a CBCT added routinely for molars'; D 'CBCT as the routine first image'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem names the guideline and asks what it says, which is recall, but the item is tagged cognitive level 2.",
+        "suggestion": "Retag it as cognitive level 1, or turn it into a short vignette that drops the guideline's name."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-27 (percussion and palpation testing) is not used by the item.",
+        "suggestion": "Remove EN-27 from this item's cited facts."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-60's own conditions say not to key a prescribing decision from it. The key rests properly on AB-1 and EN-99, so EN-60 only backs them up.",
+        "suggestion": "Keep AB-1 and EN-99 as the main support; EN-60 can stay as a secondary citation or be dropped."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key (C) is slightly the longest option and the only one naming two kinds of control tooth. The cue is weak.",
+        "suggestion": "Even out the lengths if you like, e.g. D 'Teeth in the opposing arch first as controls, then the suspected tooth'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Cold pain that lingers would be symptomatic irreversible pulpitis in AAE terms. US-trained students may think direct pulp capping is ruled out for that. The item scopes itself to the ESE's spontaneous/non-spontaneous pain categories, so the key holds, but the explanation never connects the two systems.",
+        "suggestion": "Add a sentence to the explanation: lingering, non-spontaneous cold pain is what AAE terms would call symptomatic irreversible pulpitis; the ESE sorts by spontaneous pain, and with no spontaneous pain and hemostasis by pressure, vital pulp treatment may be considered."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The case shows caries removal carried down to an exposure. For deep caries without spontaneous pain, the ESE favors selective or stepwise removal to avoid exposure. Nothing in the item says so, and students may take routine exposure as the norm.",
+        "suggestion": "Add one clause to the explanation: for deep caries with no spontaneous pain the guideline prefers selective or stepwise caries removal to avoid an exposure (which is when indirect capping applies); once the pulp is exposed, the options are those listed."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Students can answer by knowing that an exposure rules out indirect capping and that direct capping removes no pulp. That makes cognitive level 3 and difficulty 3 look inflated.",
+        "suggestion": "Retag as cognitive level 2, difficulty 2."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Sodium hypochlorite at full strength' in option C does not define the strength (the 5.25% to 6% stock solution?).",
+        "suggestion": "Write 'Sodium hypochlorite at a higher concentration (6%)' or 'More sodium hypochlorite'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A says CBCT 'is kept for when the diagnosis is in doubt'. A student could argue this pulp's status really is in doubt: it does not respond to tests and the canal is calcified. The AAE/AAOMR joint statement also considers limited-field CBCT for contradictory findings. D is still clearly the best answer, but this reasoning can be turned against the key.",
+        "suggestion": "Reword A's why line: 'Calcification explains the lack of response, so the findings do not conflict; with no symptoms, no caries and normal apical tissues on the periapical, there is no apical diagnosis in doubt and no reason for the extra radiation. Retest and take a radiograph at recalls.' You could also add 'no history of trauma' to the History."
+      }
+    ]
+  }
+]

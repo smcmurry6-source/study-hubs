@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "All premolars are listed as sound, yet only three opposing premolar pairs are in contact, which leaves the reader wondering about the fourth.",
+        "suggestion": "Say 'four opposing premolar pairs in stable contact', or explain why only three meet."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'No trouble chewing' is a patient report listed under Current Findings, and it sits oddly beside the question 'Will they help me chew?'",
+        "suggestion": "Move it to History as 'Reports no difficulty chewing and no concern about appearance'."
+      }
+    ]
+  }
+]

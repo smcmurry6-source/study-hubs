@@ -1,0 +1,120 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0273",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D alone mentions follow-up, echoing the patient's scheduling request. This gives a cue separate from the decision about disclosure.",
+          "suggestion": "State that follow-up is already arranged and have all options address who receives the diagnosis today."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0268",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0271",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0270",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The laptop labels A, B and C double as answer letters. In particular, option C includes group C while D refers to two other letters.",
+          "suggestion": "Number the laptops and corresponding patient groups 1 through 3, retaining letters for the answer choices."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Options A ('B only') and B ('A only') reverse the laptop labels and answer letters, making it easy to misrecord a correct judgment.",
+          "suggestion": "Number the laptops and their patient groups 1, 2, and 3 throughout. Keep the answer letters and key D unchanged."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0272",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0269",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "C assumes pressure at the inner elbow or sustained elbow flexion. The stem describes forearm support and wrist extension without establishing either elbow exposure. The digit pattern identifies the ulnar distribution but cannot distinguish cubital tunnel compression from ulnar compression at the wrist. D remains defensible.",
+          "suggestion": "Add that symptoms recur when holding a phone to the ear with the elbow bent and resolve when the arm is straightened, even with the wrist neutral. This supports C while preserving the competing workstation exposures."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and D's rationale use median nerve territory to dismiss all wrist involvement. ERGO-4 describes carpal tunnel syndrome and does not exclude ulnar nerve compression in Guyon's canal.",
+          "suggestion": "Explain that wrist-level ulnar compression can also affect these digits. Cite a source for this distinction and use the added elbow-dependent symptoms to explain why C is the better intervention."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B assumes lowering the screen will lower the shoulders, although the high work surface is the stated exposure. Its rationale discusses overhead work without explaining the proposed screen adjustment.",
+          "suggestion": "Offer a direct shoulder intervention such as supporting the upper arms to relax the shoulders, then explain why this leaves the elbow trigger unaddressed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

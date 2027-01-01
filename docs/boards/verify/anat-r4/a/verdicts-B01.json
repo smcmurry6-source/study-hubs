@@ -1,0 +1,22 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The cited 22q11.2 quote (EMB-10) lists cleft/submucous palate, cardiac anomalies, VPI and developmental delay, but no cited quote says the deletion causes thymic hypoplasia or hypocalcemia. EMB-6 only gives the normal pouch derivatives. The teaching is correct; the link is not sourced.","suggestion":"Add a source quote tying 22q11.2 deletion to thymic and parathyroid hypoplasia."}]},
+{"id":"R02","verdict":"pass","issues":[]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation says the trismus and CT finding 'localizes the infection to the masticator space', while R02 in the same case places the swelling in the submandibular space. Both are true (multispace infection), but the wording reads as a contradiction.","suggestion":"Say the infection 'has also involved the masticator space'."},
+ {"check":"rationale","severity":"low","detail":"Why B places only the terminal auriculotemporal branches in the parotid region; it never says that the nerve arises from V3 just below the foramen ovale, inside the masticator space (CNV-8 quote). A student could fairly object to the wording. B is still wrong because CN VII and the superficial temporal artery are outside.","suggestion":"State that the auriculotemporal nerve begins in the masticator space, but CN VII and the superficial temporal artery do not lie in it."}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Option B says 'behind the prevertebral fascia', but the stem asks about the space 'just in front of the prevertebral fascia', so B can be struck by reading alone.","suggestion":"Shorten B to 'To the coccyx, with spread along the front of the vertebral column' and leave the fascial plane to the why line."},
+ {"check":"style","severity":"low","detail":"Option C's 'descending necrotizing mediastinitis from the posterior mediastinum' is awkward: the infection descends into the mediastinum rather than arising from it.","suggestion":"Use 'To the diaphragm through the posterior mediastinum, with descending necrotizing mediastinitis'."}]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem's planned drainage below the mandible beside 'the major salivary gland in this region' confirms the submandibular location asked in R02, if a student can go back within the set.","suggestion":"Acceptable if answers lock in order; otherwise no change is essential."}]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Option A's 'low mineral content' cannot plausibly explain a high stone rate, while C's 'high in calcium and phosphate' fits any stone question. This narrows the choices without gland knowledge, though D still offers a calcium-related trap.","suggestion":"Drop 'with low mineral content' from A, for example 'Several short oral-floor ducts draining predominantly mucous, viscous saliva'."},
+ {"check":"citation","severity":"low","detail":"'Mucinous' in the key is in the SAL-7 claim but not in its quotes, which support length, upward flow, alkalinity, viscosity, calcium and phosphate. SAL-3 describes the gland as mostly serous, so the word may confuse.","suggestion":"Delete 'mucinous' from option C, the explanation and the memory cue."}]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The box puts the palpable nodule anteriorly in the floor of the mouth, but the nerve usually crosses under the duct farther back, in the molar region. The explanation does not say where the crossing is, so the surgical risk seems to sit at the stone itself.","suggestion":"Add that the crossing is usually in the molar region, so risk rises as dissection extends posteriorly along the duct."}]},
+{"id":"R09","verdict":"pass","issues":[]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The lingual nerve injury is on the right, but the stem does not say which side of the circumvallate row was tested. Preserved sensation on the left would need no explanation.","suggestion":"Write 'sensory testing over the right side of the posterior inverted-V row...'."}]}
+]

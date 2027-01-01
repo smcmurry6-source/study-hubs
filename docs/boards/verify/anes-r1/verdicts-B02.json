@@ -1,0 +1,118 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The scenario has the dentist infiltrating right next to a fluctuant abscess. The item does not recommend this, but the explanation never says that the usual answer to an infected site is a regional block placed away from the infection, so a student may take the scenario as normal practice.",
+        "suggestion": "Add one clause to the explanation, e.g. 'which is why a regional block placed away from the infected area is usually preferred', but only if a cited fact supports it. Otherwise leave it out."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The history says 'No known drug allergies' right under a line describing a possible benzocaine sensitivity at the last visit. It is technically true (the ulcers are a possible sign, not a proven allergy), but the two lines read as contradictory, and a student could take NKDA as permission to use benzocaine again (option A).",
+        "suggestion": "Change it to 'No drug allergies on record' or 'No other known drug allergies', or drop the line."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'Her heart pounded' right after the injection, with faintness and sweating that pass within minutes, is also the textbook picture of a systemic epinephrine response (for example, a small intravascular deposit), the other common non-allergic cause of a reported 'allergy'. No option names it, so C is still the best of the four. But the explanation and the memory cue ('Pounding heart ... fear, not allergy') teach palpitations as a sign of fear, which is misleading. A vasovagal episode usually brings pallor, nausea and a slowing pulse.",
+        "suggestion": "Either rewrite the box to show vasovagal or anxiety features (e.g. 'she felt lightheaded, pale, sweaty and nauseated, and it passed within minutes as she lay back'), or keep 'heart pounded' and add a sentence to the explanation saying that a brief epinephrine response is the other non-allergic explanation. In either case, take 'Pounding heart' out of the memory cue."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation and the why line for A rest on 'a true, documented allergy to an amide anesthetic is exceedingly rare', but the patient calls the drug 'Novocaine' (procaine, an ester), and allergy to esters is the more common one. Nothing in the item or the cited facts says the 1998 drug was an amide. As written, the main argument against A does not fit the history.",
+        "suggestion": "Add to the explanation that patients use 'Novocaine' as the everyday name for any dental injection and that US dental cartridges of that era were amides, with a cited fact for it. Or make A's rebuttal rest on the symptom pattern alone (no rash, hives, swelling or wheezing; resolved without treatment), which argues against allergy whatever the drug class."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why line rests only on a date (methylparaben out of North American cartridges by 1984), and the box plants 'in Ohio in 1998' to support it. This turns the distractor into a trivia test and leaves out the reason that transfers to other cases: she had no skin or airway signs of allergy.",
+        "suggestion": "Add to D's why line: 'and she had no rash, hives, swelling or wheezing, so no sign of an allergy to any component'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Case-set cue: R04 plans an epinephrine cartridge, and epinephrine cartridges contain sulfite. R05 and R06 go ahead with the injection. Read together, they hint that neither a drug allergy (A) nor a sulfite sensitivity (B) was found, before the student answers R03.",
+        "suggestion": "Acceptable for a case set in which R03 comes first. If the set is shown all at once, consider starting R04 with 'Once a true allergy has been ruled out, ...' so that the later items depend on R03 openly rather than hinting at its answer."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Three options are a graded epinephrine series (1:50,000, 1:100,000, 1:200,000), and the key is its lowest end. The box also lists hypertension. A test-wise student who only knows 'use the least vasoconstrictor in a cardiovascular patient' picks C, and also rejects D because '1:20,000' reads as the most concentrated, without knowing anything about the tricyclic interaction or levonordefrin. The point the item means to test (a TCA exaggerates levonordefrin most) is never needed.",
+        "suggestion": "Reverse the question so that the gradient heuristic fails, e.g. 'With her nortriptyline, which vasoconstrictor is most likely to cause an exaggerated rise in blood pressure?' with options epinephrine 1:200,000, epinephrine 1:100,000, epinephrine 1:50,000 and levonordefrin 1:20,000 (key). A student who knows only the 'most epinephrine' heuristic then picks 1:50,000 and gets it wrong. Rewrite the why lines and the memory cue to match."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The box says 'Hypertension, controlled' with a single reading of 138/84. Under the 2017 ACC/AHA guideline that reading is in the stage 1 range and above the treatment target of <130/80. It doesn't change the key, but it is loose wording on a bank that teaches the 2017 cutoffs.",
+        "suggestion": "Use a reading under 130/80 (e.g. 126/78), or say 'Hypertension, treated' instead of 'controlled'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation names the MSA block as what covers the mesiobuccal aspect, but in practice a supplemental buccal infiltration over the first molar's mesiobuccal root is the usual fix when a PSA leaves it sensitive. A student may come away thinking a second block is required.",
+        "suggestion": "Optionally add 'or a buccal infiltration over the mesiobuccal root', but only if a cited fact supports it. Otherwise leave it as is."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D (glucuronic acid conjugation in the liver) is partly true for what happens after inactivation: articainic acid is partly glucuronidated before the kidneys excrete it. The why line says only that 'the liver handles a small share', which does not tell the student why D is wrong. The stem also mixes 'cleared' (the hepatologist's question) with 'inactivated' (the question asked).",
+        "suggestion": "D's why line: 'Glucuronidation acts on articainic acid, which plasma carboxyesterase has already made inactive; it is not the inactivating step.' Make the hepatologist's question match, e.g. 'asks how the drug is broken down'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

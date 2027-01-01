@@ -1,0 +1,19 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks which schedule meets both deadlines. A and B both specify Tuesday and filing within 45 days. B fails the written notice requirement, but its timing is correct, as the B rationale acknowledges. All four options supply the Form 106 deadline.",
+        "suggestion": "Ask which plan satisfies the federal notice and filing requirements. Keep A and B, change C to written notice Tuesday with electronic filing 60 days after discovery, and keep D as the late notice. Update the C rationale to explain the 45-day limit."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  }
+]

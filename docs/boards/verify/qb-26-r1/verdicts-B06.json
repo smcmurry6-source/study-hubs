@@ -1,0 +1,146 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "A patient doubles her own pain-reliever dose, and the explanation only says the level \"could pass the safe range\". It doesn't say that she should not do this.",
+    "suggestion": "Add a short safety line: she should call the office rather than take more than the label allows, and the worsening tooth needs to be seen."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "\"If she wears a partial denture\" reads oddly, since the earlier item in the set settles on one.",
+    "suggestion": "Keep the hedge only if items can appear alone; otherwise write \"She also cleans the partial denture every day\"."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation leaves out the safety net. The cited fact AB-2 covers interim monitoring and a delayed prescription, to be filled if swelling or pus appears, when definitive care isn't feasible. He will wait 5 days.",
+    "suggestion": "Add: tell him to call at once if he gets swelling, fever or pus. The guideline allows a delayed prescription when definitive care isn't feasible."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The blood pressure (132/84) has no unit; the other boxes in the batch give mm Hg.",
+    "suggestion": "Write \"BP 132/84 mm Hg\"."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The explanation and why lines say \"biologic width\" only. The 2017 classification renamed it supracrestal tissue attachment, and the cited TPR-14 says so.",
+    "suggestion": "At first use write \"supracrestal tissue attachment (formerly biologic width)\"."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The stem asks which approach \"gains\" tooth structure above the bone. C says the bone isn't changed and D adds a post and core, so neither gains any, which leaves two real choices.",
+    "suggestion": "Ask \"Which plan best provides a ferrule on tooth 8?\" so that C and D have to be judged on the measurements."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says that leaving 3-5 mm lets the post reach about two-thirds of the 15 mm root. Two-thirds is 10 mm, which leaves about 5 mm; leaving only 3 mm would make the post about four-fifths of the root.",
+    "suggestion": "Say that here a 10 mm post leaves about 4-5 mm, inside the 3-5 mm range."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "This stem says that a lithium disilicate restoration is \"resin-cemented\", which is the key to R13 (cement for a lithium disilicate onlay). The two would cue each other if served in the same set.",
+    "suggestion": "Keep R11 and R13 out of the same mock or drill, or drop \"resin-cemented\" here and write \"bonded\"."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "\"The listed choice\" and \"not listed for ceramic onlays\" point to a table in the source that students never see.",
+    "suggestion": "Give the reason instead: resin cement bonds to the etched, silanized ceramic and supports it; zinc phosphate doesn't bond to it."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation doesn't say that the antibiotic only covers the wait: drainage or root canal treatment must still happen on Monday, and she needs emergency care if the swelling spreads. It also gives the clindamycin alternative without its C. difficile risk, which AB-5 records.",
+    "suggestion": "Add one sentence with the Monday treatment and the warning signs, and note the C. difficile risk beside clindamycin."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The blood pressure (124/78) has no unit.",
+    "suggestion": "Write \"BP 124/78 mm Hg\"."
+   }
+  ]
+ }
+]

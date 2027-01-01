@@ -1,0 +1,714 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photograph shows a brown, defective-looking lower molar and what look like dark areas on the upper molars. The box describes only an intact amalgam in tooth 30 and says it is not seen clearly, so a student may read the visible tooth as a sharp or carious irritant.",
+          "suggestion": "Add a short finding that no sharp or broken tooth edge touches the lesions, or crop the image."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photograph appears to show dark material or staining on the upper molars of the same side, but the box names only the tooth 30 amalgam. This does not change the key, because the left side has no restorations.",
+          "suggestion": "State whether tooth 30 is the only restoration on the right side."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation, why D and the memory cue present an antifungal as routinely given with the topical corticosteroid. WRL-14 supports this from one review, but many clinicians add an antifungal only when candidiasis is present or develops.",
+          "suggestion": "Say an antifungal is often added, or is added if Candida appears, and soften 'antifungal alongside' in the cue."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "WRL-14 does not support why B (systemic corticosteroid kept for severe or widespread disease) or why C (tacrolimus as second line). Both claims are clinically correct.",
+          "suggestion": "Cite a record that covers second-line and systemic therapy."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem never says she was treated, so 'without drugs' in A and 'The same medicines' in C have no referent. C could even be read as her levothyroxine and lisinopril.",
+          "suggestion": "Start the stem 'Four months after treatment' and write C as 'Continued daily mouth medicine for life, to keep the soreness away' without naming the drug, which would give away R04."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C ('every day for life') is easy to discard.",
+          "suggestion": "Offer a time-limited but still unneeded option, such as continuing the medicine until the white lines clear."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box does not say the patch is uniformly white, and the photograph shows red mucosa along its irregular edges. R10 later assumes a homogeneous baseline.",
+          "suggestion": "Add 'evenly white, with no red areas within it' to the findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key B is the only option that commits to nothing. A, C and D each make a categorical claim ('Dysplasia is present', 'Invasion is ruled out', 'Dysplasia is ruled out'), so a test-wise student can pick B without knowing that leukoplakia is a clinical term.",
+          "suggestion": "Soften at least two distractors into plausible hedged claims, for example 'Extra keratin is the expected finding; dysplasia is unlikely', 'Some dysplasia is expected; its grade is still unknown' and 'Dysplasia is possible; invasion would have made the patch firm'. Update the why lines to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem removes both cytology exceptions (he accepts any test, a surgeon is nearby) and C's 6-month delay is implausible, so A is fairly easy.",
+          "suggestion": "Shorten C to a 2-week recheck only if the why line is rewritten to say the patch has already persisted for months; otherwise leave as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is readily picked from general knowledge: A is implausible and B and C are weak. The difficulty 1 tag reflects this.",
+          "suggestion": "Optionally replace A with a more tempting choice, such as switching to nicotine-containing electronic cigarettes with no plan to stop, and add a why line that fits."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The student-facing explanation names 'a 2025 meta-analysis (Pimenta-Barros)' although it quotes no number.",
+          "suggestion": "Say 'in a recent meta-analysis' or drop the attribution."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The answer assumes the starting patch is homogeneous, which the box does not state.",
+          "suggestion": "Put 'an evenly white patch' in the stem or the box findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0123",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C and D are non-functional. D (nicotine stomatitis) is not a single swelling and the box says she never smoked. C is ruled out outright by 'not bony hard' and '1 cm off the midline'. That leaves A against B only, and A is the only neoplasm.",
+          "suggestion": "Replace D with a believable non-salivary or reactive cause of a smooth palatal swelling that needs real reasoning to exclude (for example, a soft tissue lesion such as neurofibroma, or a cyst or infection from another source). Consider replacing C as well."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Not bony hard' is an interpretive negative that reads as written only to eliminate torus palatinus.",
+          "suggestion": "Delete it; 'firm, rubbery' already carries the finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The share that is malignant rises as the gland gets smaller' (and the cue 'Smaller gland, bigger worry') is contradicted by the cue's own numbers: the sublingual gland is larger than the palatal minor glands but has more than 90% malignancy against about 50%.",
+          "suggestion": "Call it a rough rule across parotid, submandibular and minor glands, with the sublingual gland as a very high outlier."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Naming the National Cancer Institute in the stem and asking for a percentage is source-specific recall. The stem ('share of such lesions... malignant') also shows that R01's answer is something that can be malignant.",
+          "suggestion": "Ask which statement about malignancy risk at this site is most accurate, and keep R01 locked before this item is shown."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is pure recall of a percentage but is tagged cognitive level 2.",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0125",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Polymorphous adenocarcinoma, common on the palate (cited in SGL-14), can also show cribriform areas and tumor cells circling nerves. The explanation presents these features as settling adenoid cystic carcinoma without naming this mimic. The key stays the best of the four options offered.",
+          "suggestion": "Add one sentence: polymorphous adenocarcinoma can mimic this; it has bland, uniform nuclei and a mix of growth patterns."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0126",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A test-wise student can answer without knowing the tumor. 'Can checkups stop?' after a salivary tumor invites 'No', both 'Yes' options are unsafe on their face, and B (new tumors in other glands as the main risk) is implausible. D is the obvious choice.",
+          "suggestion": "Make all four options plausible follow-up statements and drop the yes/no split, for example: the main late risk is local recurrence or distant (lung) metastasis (key); the main late risk is neck node spread in the first 2 years; recurrence after 5 disease-free years is rare, so yearly self-check is enough; the main late risk is a second primary in the parotid."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "'The cribriform pattern and nerve invasion identify adenoid cystic carcinoma' is too absolute. Polymorphous adenocarcinoma of the palate can show both and behaves much more indolently, so this teaches an unsafe shortcut.",
+          "suggestion": "State the diagnosis as given (for example, put 'adenoid cystic carcinoma confirmed on pathology' in the explanation or stem) or say the features 'favor' it once the pathologist has excluded polymorphous adenocarcinoma."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The radiograph shows a tooth with its crown inside the lucency, which is the strongest reason a student would pick C. The why line for C argues only from the number of chambers, and the explanation calls it just a 'displaced molar'.",
+          "suggestion": "Add that the lesion engulfs and displaces the tooth and does not form a single sac attached at the cementoenamel junction around the crown."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0121",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C both begin with 'Resection', which narrows a test-wise student to those two or to C. The word 'tumor' in C also hints back that the R05 lesion is a neoplasm, not a cyst.",
+          "suggestion": "Reword A, for example 'Radiation therapy to the lesion', and write C as 'Resection with a margin of surrounding bone'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says calcified flecks 'suggest a calcifying epithelial odontogenic tumor, which is benign'. Flecked calcification is not specific and also occurs in some malignant bone and cartilage tumors.",
+          "suggestion": "Say flecks are typical of several mostly benign lesions, such as CEOT, and are less telling than an ill-defined border."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "'Ragged, indistinct border' is the best-known malignancy sign and uses the only alarming wording, so the item is easier than difficulty 2.",
+          "suggestion": "Use neutral wording ('a poorly defined border') or tag difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The history spells out each discriminator (never on the lip border, gums or hard palate; no blisters first; no scars; 5 mm), so B can be chosen without reading the photograph.",
+          "suggestion": "Optionally trim one history line, e.g. drop 'never on the lip border, gums or hard palate' to 'all on the inner lips and cheeks'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The B why line says it 'healed within about 2 weeks', but today's sore is only 4 days old.",
+          "suggestion": "Say that his earlier sores healed within about 2 weeks."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The shared box already says the material wipes off and leaves a bleeding red surface, which removes B and C on one fact and leaves only A against D.",
+          "suggestion": "Acceptable at difficulty 1; optionally replace one adherent-lesion distractor with a second wipeable one, such as sloughing from an oral care product."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photograph appears to show a change at one corner of the mouth that the findings do not mention.",
+          "suggestion": "Check the image; crop the corner or mention the finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0136",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence cue: fluticasone appears in B and C, and amoxicillin with clavulanate in B and D, while every other drug appears once. B is the only pair made of the two repeated drugs, so it can be picked without knowing any risk factor.",
+          "suggestion": "Balance the pairs so each of four drugs appears twice: A fluticasone and amoxicillin with clavulanate; B fluticasone and warfarin; C salmeterol and amoxicillin with clavulanate; D salmeterol and warfarin. Rewrite the why lines to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three options are 'tablets' and only the key is an 'oral suspension', which makes it the odd one out.",
+          "suggestion": "Use bare drug names (fluconazole, miconazole, valacyclovir, nystatin) or vary the forms."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not mention removing the predisposing factor that can be changed without altering his medicines: rinsing after the inhaler.",
+          "suggestion": "Add one sentence: he should also rinse and spit after each inhaler dose."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A nodular white-and-red plaque with Candida is described in the cited record (WRL-9) as carrying a raised transformation risk, but the explanation ends at clearing and does not mention follow-up.",
+          "suggestion": "Add that he should still be rechecked for recurrence, with a new biopsy if a plaque returns."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The same organism' and 'the infection' make the reader rely on having solved the earlier item, and the wording is slightly awkward.",
+          "suggestion": "Acceptable inside the case set; 'the organism found on his palate' would be clearer."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0148",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The C option does not say the plaque stays when wiped. Misshapen nails with a white tongue could also suggest chronic candidiasis (still not a harmless variant, so the key holds).",
+          "suggestion": "Write 'White plaque on the tongue that does not wipe off'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'4 points' appears in two options (C and D) while 3 and 5 appear once, which steers a guesser to C or D.",
+          "suggestion": "Use two score values twice each, e.g. 3 not met, 3 met, 4 met, 4 not met."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests the cutoff of a research classification plus simple addition, which is narrow for a general dentist.",
+          "suggestion": "Keep, but consider difficulty 2 as the ceiling and treat it as low yield."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Pilocarpine is keyed without any mention of its contraindications (uncontrolled asthma, narrow-angle glaucoma, acute iritis), which the box does not rule out.",
+          "suggestion": "Add 'No asthma or glaucoma' to the history and one line about these contraindications to the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The D why line says hydroxychloroquine is used for joint and skin symptoms of autoimmune disease; the cited records do not support this (PGL-5 is about pigmentation).",
+          "suggestion": "Cite a supporting record or shorten to 'an antimalarial immunomodulator, not a sialogogue'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0130",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Hands and feet clear' and 'No recent infection or cold sores' are included mainly to rule out erythema multiforme, and the 5% figure settles A.",
+          "suggestion": "Acceptable; these are normal pertinent negatives at this difficulty."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0167",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Convergence cue: 'whole mouth' is in C and D, 'lifelong' in B and C, and 'new biopsy' in A and C. C is the only option with all three repeated features, so it can be assembled without knowing proliferative verrucous leukoplakia.",
+          "suggestion": "Balance the features, e.g. B 'Wider laser removal of all plaques, then lifelong checks and a new biopsy of any treated site that changes'; D 'Checks of the whole mouth and a new biopsy wherever it changes, for 3 years, then routine recall'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The radiograph shows a lesion below carious, resorbing primary molars, so a radicular (inflammatory) cyst of a primary molar is the main real-world differential; the explanation only hints at it.",
+          "suggestion": "Name it in the explanation: an inflammatory cyst from a primary molar can envelop the premolar, and histology with the surgical findings tells them apart."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0172",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The item turns on 'about multiplicative' (B) against 'more than multiplicative' (D). Much standard teaching describes the joint effect of tobacco and alcohol simply as multiplicative, so a student who knows the synergy well can miss it; only one source's wording separates the two.",
+          "suggestion": "Test the synergy itself, e.g. options: the risks stay independent and the higher one applies; the combined risk is about the sum; the combined risk is far greater than the sum (key, multiplicative or more); one habit offsets part of the other. Update the why lines and memory cue."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The two relative risks added together' is not how an additive model is defined (it is RR1 + RR2 - 1), so A and C are loosely worded.",
+          "suggestion": "Speak of the added risks rather than adding relative risks."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0166",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A repeat biopsy only weeks after the first may look premature to some students; the explanation does not say why the earlier result is not enough.",
+          "suggestion": "Add that the first sample was read with Candida present and the lesion has since changed, so it needs reassessment; referral is equally acceptable."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C ('now cured') and D ('check it again in a year') are weak next to a biopsy-proven dysplasia that persists.",
+          "suggestion": "Strengthen D, e.g. 'Leukoplakia with dysplasia: recheck in 6 months once he has quit smoking'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

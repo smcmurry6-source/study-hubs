@@ -1,0 +1,13 @@
+[
+{"id": "R01", "verdict": "pass", "issues": [
+ {"check": "ambiguity", "severity": "low", "detail": "The box gives tooth 6 a negative cold test, percussion tenderness and a periapical radiolucency but no cause of pulp necrosis (no caries or restoration status, trauma excluded). The clinical picture is unexplained and irrelevant to the question.", "suggestion": "Make the dilaceration an incidental CBCT finding on a vital tooth, or add the cause of the pulp disease."},
+ {"check": "rationale", "severity": "low", "detail": "The why line for C never says what a dysplasia is; it only restates that the answer is deformation.", "suggestion": "Add that dysplasia is abnormal organization of cells within a tissue."}
+]},
+{"id": "R02", "verdict": "pass", "issues": [
+ {"check": "current", "severity": "low", "detail": "A migraine tablet 'prescribed for absorption through the mouth lining' does not match common orally disintegrating migraine tablets, which are largely swallowed and absorbed from the gut. The patient's question about whether it will work is also never answered by the item.", "suggestion": "Use an unnamed 'sublingual tablet' for another indication, or say only that a tablet designed for mouth-lining absorption was prescribed without tying it to migraine."},
+ {"check": "tags", "severity": "low", "detail": "This is direct recall of the permeability ranking; cognitive level 2 is generous.", "suggestion": "Tag cognitive level 1."}
+]},
+{"id": "R03", "verdict": "pass", "issues": [
+ {"check": "rationale", "severity": "low", "detail": "The why line for C ('by way of its palatine branches') is muddled; the greater palatine comes from the third part via the descending palatine artery.", "suggestion": "Write: 'The greater palatine, like the lesser, is a branch of the descending palatine artery from the third part.'"}
+]}
+]

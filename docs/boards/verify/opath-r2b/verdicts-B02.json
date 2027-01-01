@@ -1,0 +1,150 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Each distractor is removed by one explicit box line: A by 'not bony hard' and '1 cm off the midline', C by 'Never smoked' and 'normal-colored mucosa', D by healthy, vital teeth. C is close to a dead option, so the item plays easier than difficulty 2.",
+    "suggestion": "Replace C with a closer rival that is clearly less likely, such as a lipoma or an irritation fibroma of the palate, or retag as difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem never names what the growth is. 'A growth like this at this site ... judged by its origin and site alone' can be answered only if R01 was answered correctly (there is no feedback until the last item), and the NCI figures apply to salivary gland tumors, which the stem does not say. The wording is convoluted and it is unclear what 'origin' means.",
+    "suggestion": "State the premise plainly, for example: 'The team suspects a tumor of the minor salivary glands of the palate. According to National Cancer Institute figures, about what share of such tumors are malignant?' Because this names the R01 key, make sure R01 is locked before R02 is shown, or merge the two ideas."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The numeric options are not in order (50, 5, 20, 90).",
+    "suggestion": "Order them 5%, 20%, 50%, more than 90% if choices stay fixed."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "'Cribriform' plus 'wrapped around small nerves' is a direct recall of the textbook buzzwords, and 'No mucous or squamous cells are seen' removes B outright. This is closer to cognitive level 1 and difficulty 1 than 2 and 2.",
+    "suggestion": "Retag, or drop the sentence about mucous and squamous cells and let the student exclude mucoepidermoid carcinoma. Do not add polymorphous adenocarcinoma as a distractor without new discriminating findings, because it also shows cribriform areas and nerve invasion on the palate."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Option C ('new tumors in her other salivary glands') tells a student who can see this item that the R01 lesion was a salivary gland tumor.",
+    "suggestion": "Change C to 'No; new tumors elsewhere in her mouth are now the main risk' and adjust its why line."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for B answers only distant spread. A local recurrence could cause a palatal lump, so the main flaw (waiting for symptoms can miss local recurrence, which may be deep or along nerves, as well as distant spread) is not stated.",
+    "suggestion": "Rewrite: 'Recurrence can grow deep or along nerves, or appear at a distance, before she feels any lump, so planned checks should continue.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The radiograph shows an unerupted or displaced molar with its crown inside the lucency, which is the feature that will draw students to B. The why line for B does not mention it.",
+    "suggestion": "Add to B: 'Although a molar lies within this lucency, the many chambers and the size through the ramus do not fit a dentigerous cyst.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Option D reads 'Islands of palisaded columnar cells ... with loose centers', but the islands are epithelium rimmed by palisaded columnar cells around loose stellate-reticulum-like cells, not islands made of columnar cells.",
+    "suggestion": "Use 'Epithelial islands rimmed by palisaded columnar cells with nuclei away from the basement membrane, around loose centers'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The key says 'with surrounding bone' but not that a margin of normal bone is taken, which is the point of the treatment.",
+    "suggestion": "Consider 'Resection with a margin of normal surrounding bone'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "medium",
+    "detail": "The stem contrasts malignancy with the leading diagnosis, ameloblastoma, but option C includes 'spread into soft tissue', which the item's own cited fact and source list as a feature of aggressive ameloblastoma (cortical breach, root resorption and soft-tissue extension; OTU-2). Students are taught that soft-tissue extension argues against ameloblastoma.",
+    "suggestion": "Make C 'A ragged, indistinct margin that fades into the surrounding bone' and add to the explanation that a large ameloblastoma can also perforate cortex into soft tissue, so the ill-defined margin is the more telling sign and biopsy decides."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that sounds aggressive and the only one with two findings. A, B and D are plainly benign descriptors, so the item is easy to answer without much knowledge.",
+    "suggestion": "Keep C to one finding (as above) and retag difficulty 1, or use a less obviously benign distractor such as root resorption of the adjacent molar."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C is dead on arrival, because the box says tooth 19 is smooth and does not touch the ulcer at rest or in function.",
+    "suggestion": "Acceptable as a test of reading the findings. A stronger option would be 'Prescribe an antiseptic rinse and recheck in 2 weeks'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The distractors use firm or overstated wording ('will stay just as high, even if', 'the usual cause', 'is likely to return') while the key is hedged with 'may'.",
+    "suggestion": "Phrase all four options as plain statements with a similar degree of certainty."
+   }
+  ]
+ }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for B argues 'not shown to cause heart disease, so no prevention claim is supported'. The real reason is that no intervention trial has shown periodontal treatment prevents MI or cardiovascular events, and none of the cited quotes covers treatment or prevention.",
+        "suggestion": "Reword B's why: 'No trial has shown that treating periodontitis prevents heart attacks or other cardiovascular events; the link is an association.' If possible, cite a source (e.g., the AHA 2012 statement) for the treatment claim."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only option that covers both conditions, and it is the moderate, hedged statement. A test-wise student can pick it without knowing the evidence. The explanation's 'the tempting wrong answer overstates the association' does not say which letter it means.",
+        "suggestion": "Make one distractor cover both conditions too (e.g., 'Periodontitis has been shown to cause both, through chronic inflammation'), and name the tempting option in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which risk-factor step' clashes with the EFP's own 'steps of therapy', which option C uses ('belongs to step 1'). The overlap could confuse.",
+        "suggestion": "Use 'Which risk-factor intervention does the EFP S3 guideline recommend including in his supportive care?'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Phase is tagged 'dx', but the item asks for a management step in supportive care. R04 and R10 tag the same kind of question 'fu'.",
+        "suggestion": "Retag the phase as 'fu' (or 'plan')."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The keyed thresholds for a treated, stable periodontitis patient are PD 4 mm or less, no bleeding 4 mm site and BOP under 10%. The PH-5 quotes show only the 'closed pocket' note and the lifelong-risk sentence, not the PD or BOP cutoffs. PH-4 covers the non-periodontitis column, which does not apply to this patient. The key is correct, but the verbatim support for its numbers is thin.",
+        "suggestion": "Add the Table 1 quote for the stable-periodontitis column (PD 4 mm or less, BOP under 10%) to PH-5, and drop PH-4 from this item."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks for 'gingival status', but the options name periodontal status: reduced or intact periodontium, and whether he is still a periodontitis patient.",
+        "suggestion": "Use 'which describes his periodontal status at this visit', or the 2017 term 'clinical gingival health on a reduced periodontium'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why line for C rests on PT-7, which is R2.16: systemic antibiotics as an adjunct to subgingival instrumentation in step 2, not supportive care. Extending it to supportive care is reasonable, but it is not what the quote says.",
+        "suggestion": "Phrase C's why as 'EFP S3 advises against routine adjunctive systemic antibiotics, and nothing supports scheduled courses in supportive care.'"
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "US students may know sub-antimicrobial-dose doxycycline as FDA-approved, with a weak AAP 2015 recommendation. The stem names EFP S3, so the key holds. The explanation never says that other bodies grade it differently.",
+        "suggestion": "Add one clause to the explanation: 'other guidelines grade low-dose doxycycline differently, but EFP S3 suggests against it in supportive care.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Three options add a treatment and only the key adds nothing, so 'less is more' points to B. C ('twice a year' systemic antibiotics) is implausible enough to drop at once.",
+        "suggestion": "Make C plausible (e.g., 'Chlorhexidine 0.12% rinse twice daily, added routinely'). Note that EFP S3 says antiseptic rinses may be considered in specific cases, so word that why line carefully."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box says outright 'from the crown lengthening' and 'No history of periodontitis', and the key is one of the B/C pair that differ only in periodontitis history. Students only have to match the label; they never infer the cause.",
+        "suggestion": "Optionally keep 'Crown lengthening at teeth 12 and 13 (2025)' in the history and give the 2 mm of attachment loss at 12 and 13 without its cause, so students make the link."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Interdental CAL is unavailable because subgingival crown margins hide the CEJs. The same crown margins also hide the radiographic CEJ, the reference for a bone loss percentage, so the precise '20% of the root length' sits oddly with that reason. A sharp student could question the premise.",
+        "suggestion": "Give a reason for missing CAL that does not also hide the radiographic reference (e.g., 'Only the transferred records are available today: probing depths and radiographs; no CAL was recorded'), or say the RBL was estimated from the restoration margin."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 (molecular and cellular structure and function) is a loose fit for clinical staging.",
+        "suggestion": "Consider FK6 (disease-specific pathology)."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Statement D, 'His periapical image usually shows such a defect at about its clinical size', makes a general claim ('usually') about one patient's single image. The box gives no radiographic extent to compare with the 4 mm clinical entry, so whether HIS image matches cannot be judged. Its falsity also rests on a 'tendency to underestimate' in data the source calls 'highly heterogeneous'.",
+        "suggestion": "Make D general: 'A periapical radiograph usually shows a furcation defect at about its clinical size', or 'A periapical radiograph reliably shows a furcation's true horizontal extent'. Either is clearly false under the review's 'tendency to underestimate'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option C brings its own fact ('short of passing through'), which the box does not state. In an EXCEPT item, a true statement should rest on the box.",
+        "suggestion": "Add to the findings: 'the probe does not pass through to the lingual', and shorten C to 'Its 4 mm horizontal probe entry makes it degree II (Hamp)'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why says 2D radiographs 'agree poorly and variably'. The source says agreement is 'highly heterogeneous with a tendency to underestimate', not that it is poor.",
+        "suggestion": "Use the source's wording: 'agreement with clinical measures varies widely, and 2D images tend to underestimate furcation defects'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 does not fit an imaging-accuracy item.",
+        "suggestion": "Use FK3 (technologies) or FK10 (research methodology: diagnostic accuracy)."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The endo-periodontal lesion is ruled out by a normal cold response alone. No radiograph is reported, so an endo-periodontal lesion with root damage (a crack or fracture in a vital tooth) is not addressed.",
+        "suggestion": "Add a finding: 'Periapical radiograph: no periapical radiolucency; no sign of root fracture'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the longest option, and its 'furcation involvement is no reason to extract' answers the stem's 'because of its furcations' almost word for word.",
+        "suggestion": "Shorten D to 'No: treat the residual pocket periodontally', and give B a similar length."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PR-6 quotes R3.11, which applies to mandibular molars, but tooth 3 is a maxillary molar. The key does not depend on it, but the cited fact does not match the tooth.",
+        "suggestion": "Cite R3.10 only, or add the maxillary recommendation (R3.12) if the item ever names a technique."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and D (visits only for symptoms, or stopping visits) are weak for a stage III patient with a recent abscess. B is the only option with a risk-based range, so the item tests little beyond '3 to 12 months'.",
+        "suggestion": "Make a distractor plausible, e.g., 'Every 6 months, the same as a patient without periodontitis', and have its why line say that the interval is set by risk, not by a fixed rule."
+      }
+    ]
+  }
+]

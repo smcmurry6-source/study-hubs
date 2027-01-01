@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0006",
+  "file": "img-opath-0006.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Upper lip pulled up and out by a gloved finger, showing its inner lining, with braces on the upper front teeth below. On the inner lip there is one small, shallow, oval sore with a gray-yellow base and a thin red border; the rest of the lining is pink.",
+  "shows": "Minor recurrent aphthous ulcer on the upper right labial mucosa, in a patient with HIV (article's own caption: \"Minor RAU in the upper right side lip\").",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3546470/",
+  "figure": "Figure 1: \"Minor RAU in the upper right side lip.\"",
+  "title": "Laser Therapy of Recurrent Aphthous Ulcer in Patient with HIV Infection",
+  "author": "Caputo BV, Noro Filho GA, dos Santos CC, et al.",
+  "date": "2012",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "Cropped 20 px of white border from the top, left and right and 19 px from the bottom (to 560 x 420 px); no text or labels present; not resized; converted to WebP.",
+  "credit": "Caputo BV et al., CC BY 3.0",
+  "sha256": "1e67d3ec1ff4d2222ace421e4b2713347bf07605e3d82cbce4f710774ebe5e4d",
+  "width": 560,
+  "height": 420
+}

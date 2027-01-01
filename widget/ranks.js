@@ -344,6 +344,8 @@
     { k: "run-100",      n: "Tactical",             d: "100 right answers in a row",           ic: "M12 3v6M12 15v6M3 12h6M15 12h6M12 12m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0" },
     { k: "mock90",       n: "Mock Ace",             d: "90%+ on a mock exam of 20+ questions", ic: "M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM12 8v4l3 2" },
     { k: "arcade-25",    n: "Arcade Regular",       d: "Play 25 arcade games",                 ic: "M6 9h12a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3zM8 11v4M6 13h4M15 12h.01M17 14h.01" },
+    { k: "night-shift", n: "Night Shift", d: "Finish the Crown Harbor story", ic: "M17 15A9 9 0 0 1 9 3a9 9 0 1 0 8 12z" },
+    { k: "lights-on", n: "Lights On", d: "Heal all eight regions of Crown Harbor", ic: "M8 16Q-1 4 12 3Q25 4 16 16ZM9 19h6M11 22h2" },
     { k: "golden",       n: "Golden Probe",         d: "Find the day's golden question first", ic: "M3 21l9-9M12 12l3-3c1-1 1-3 3-4l2-1", secret: true, clue: "One question in every hub turns gold each day. Be the first to get it right." },
     { k: "fairy",        n: "Tooth Fairy",          d: "Catch the Tooth Fairy",                ic: "M7 5c-2 0-3 1.5-3 3.5 0 2.5 1.2 3.5 1.6 5.5.4 2.5.8 5 2 5s1.5-2.4 1.8-4c.2-.8.5-1.2 1.6-1.2s1.4.4 1.6 1.2c.3 1.6.6 4 1.8 4s1.6-2.5 2-5c.4-2 1.6-3 1.6-5.5C20 6.5 19 5 17 5c-1.6 0-2.4.8-5 .8S8.6 5 7 5z", secret: true, clue: "Keep answering questions. Something small with wings is out there." },
     { k: "fairy-5",      n: "Fairy Collector",      d: "Catch the Tooth Fairy 5 times",        ic: "M12 3l2 4 4 .6-3 3 .8 4.4L12 13l-3.8 2 .8-4.4-3-3 4-.6z", secret: true, clue: "She comes back. Be quick, five times over." },
@@ -370,12 +372,28 @@
     { k: "seen-all",       n: "Seen It All",    d: "Answer every question in the hub at least once", ic: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6z" },
     { k: "mock90",         n: "Mock Ace",       d: "90%+ on a mock exam of 20+ questions here", ic: "M12 4a8 8 0 1 0 0 16 8 8 0 1 0 0-16zM12 8v4l3 2" },
     { k: "mock-perfect",   n: "Perfect Mock",   d: "Every question right on a mock exam of 20+ questions here", ic: "M12 3l2.6 5.5 6 .8-4.4 4.2 1 6-5.2-2.9-5.2 2.9 1-6L3.4 9.3l6-.8z", c: "#E0A800" },
-    { k: "boss",           n: "Final Blow",     d: "Land the last hit on a boss in this hub", ic: "M12 3c4 0 7 2.5 7 7 0 3-2 4-2 6H7c0-2-2-3-2-6 0-4.5 3-7 7-7zM9 11h.01M15 11h.01M9 20h6", secret: true, clue: "Wait until five or more classmates are online at once, then answer fast." }
+    { k: "boss",           n: "Final Blow",     d: "Land the last hit on a boss in this hub", ic: "M12 3c4 0 7 2.5 7 7 0 3-2 4-2 6H7c0-2-2-3-2-6 0-4.5 3-7 7-7zM9 11h.01M15 11h.01M9 20h6", secret: true, clue: "Wait until five or more classmates are online at once, then answer fast." },
+    { k: "dp-first", hub: "boards", n: "First Descent", d: "Clear your first night", ic: "M12 3v17m-7-7 7 7 7-7" },
+    { k: "dp-hats", hub: "boards", n: "All Six Hats", d: "Clear a night with each of the six kits", ic: "M3 15h18L17 12L15 5H9L7 12Z" },
+    { k: "dp-neighbor", hub: "boards", n: "Good Neighbor", d: "Befriend 12 kinds of germ", ic: "M12 20Q-4 9 6 5Q9 3 12 7Q15 3 18 5Q28 9 12 20Z" },
+    { k: "dp-house", hub: "boards", n: "Full House", d: "Build all twelve rooms", ic: "M2 11l10-8 10 8M5 9v12h14V9M10 21v-7h4v7" },
+    { k: "dp-chair", hub: "boards", n: "Chairside Manner", d: "Finish 50 daytime cases with at least 60% right in each", ic: "M3 5l4 10h13M12 15v5M7 20h10" },
+    { k: "dp-comeback", hub: "boards", n: "Comeback Kid", d: "Correct 50 missed ideas later in the same night as each miss", ic: "M4 9h10a6 6 0 1 1 0 12M10 3L4 9l6 6" },
+    { k: "dp-honest", hub: "boards", n: "Honest Answer", d: "Say “I’m sure” at least 200 times with 85% accuracy or better", ic: "M3 12l6 6L21 5" },
+    { k: "dp-six", hub: "boards", n: "Six Down", d: "Clear a night at Depth 6", ic: "M4 6l8 6 8-6M4 12l8 6 8-6" },
+    { k: "dp-bottom", hub: "boards", n: "Rock Bottom", d: "Clear a night at Depth 12", ic: "M4 4l8 6 8-6M4 10l8 6 8-6M4 20h16" },
+    { k: "dp-regular", hub: "boards", n: "Regular", d: "Finish 10 weekly challenges in any weeks", ic: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" },
+    { k: "dp-full", hub: "boards", n: "Full Length", d: "Finish all six sections of the full-length INBDE at any score", ic: "M5 3h14v18H5zM9 8h6M9 12h6M9 16h4" },
+    { k: "dp-round", hub: "boards", n: "All-Rounder", d: "Have a strong unit in each of the four INBDE groups", ic: "M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" },
+    { k: "dp-clean", hub: "boards", n: "Not a Scratch", d: "Beat a boss without losing any health", ic: "M4 5l8-2 8 2v6q0 6-8 10-8-4-8-10z", secret: true, clue: "Leave the boss room just as you entered it." },
+    { k: "dp-cat", hub: "boards", n: "Cat Person", d: "Pet Mason 25 times", ic: "M4 12V4l5 4h6l5-4v8a8 8 0 1 1-16 0zM9 13h.1M15 13h.1", secret: true, clue: "Someone at the practice likes a little attention." },
+    { k: "dp-again", hub: "boards", n: "Same Time Tomorrow", d: "Lose a night and clear the same patient on the very next night", ic: "M12 6v6l4 2M3 12a9 9 0 1 0 9-9H5l4 4M5 3l4-3", secret: true, clue: "A familiar face returns after a tough night." },
   ];
+  function hubTrophies(h){ return HUB_TROPHIES.filter(function(t){ return !t.hub || t.hub === h; }); }
   /* Full Arch is retired (Sam, 2026-11-12: the 32-tooth chart came out at the redesign's release): it is in neither
      list, and RETIRED keeps its row for those who earned it (shown as "Full Arch (retired)").
      The redesign's trophy case (phase 4, session 6): the three journey trophies and the bowling
-     egg's join, so the case holds 27, 16 of them secret. A journey has its own scene (the hand-off), so trackTrophies
+     egg's join, so the case holds 29, 16 of them secret. A journey has its own scene (the hand-off), so trackTrophies
      doesn't announce it again (scene); Bowling is earned on the device (sh_bowl_trophy, widget/bowling.js), which counts it
      at once, and widget/v3.js sends it to the server (migration_v63), which gives it its class share. (The old single-file hub pages, which kept 23, came down 2026-11-19.) */
   var RETIRED = [
@@ -404,7 +422,7 @@
      The metal is the tier; the emblem in the middle and the ribbon colors are the hub's (HUB_MEDAL), so a Gold in
      Perio and a Gold in Occlusion look different. A board row shows one medal (this hub's, else your best) and "+N";
      tapping it opens the full set. */
-  var HUB_NAMES = { "perio": "Perio", "msk-exam3": "MSK Exam 3", "gi-exam1": "GI Exam 1", "gi-exam2": "GI Exam 2",
+  var HUB_NAMES = { "boards": "INBDE", "perio": "Perio", "msk-exam3": "MSK Exam 3", "gi-exam1": "GI Exam 1", "gi-exam2": "GI Exam 2",
     "hepatobiliary": "Hepatobiliary", "genetics": "Genetics", "fixed-pros": "Fixed Pros",
     "msk-exam4": "MSK Exam 4", "occlusion": "Occlusion", "pcd-exam3": "PCD Exam 3", "heme-endo-exam1": "Heme & Endo 1", "heme-endo-exam2": "Heme & Endo 2", "heme-endo-exam3": "Heme & Endo 3", "review-of-systems": "Review of Systems", "special-patient-care": "Special Patient Care", "pcd-implants-exam1": "PCD Implants 1" };
   function hubName(h){ return (window.SH_HUB_NAMES && window.SH_HUB_NAMES[h]) || HUB_NAMES[h] || String(h).replace(/-/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); }); }
@@ -434,6 +452,8 @@
     "hepatobiliary":{ rib: ["#7A3B1F", "#6E9A3A"], g: [["f", "M2.6 9.4c0-2.6 2.4-3.6 5.4-3.6h11c2.4 0 3.1 2.2 1.8 4.2-2.6 4.2-7.8 8.8-12.6 9.2-3.6.3-5.6-5-5.6-9.8z"]] },
     /* Review of Systems (2026-11-19): a clipboard with two checked rows */
     "review-of-systems": { rib: ["#6B46A8", "#4FB3A9"], g: [["f", "M6.4 4.8h11.2q1.6 0 1.6 1.6v14q0 1.6-1.6 1.6H6.4q-1.6 0-1.6-1.6v-14q0-1.6 1.6-1.6z"], ["f", "M9 2.4h6q1 0 1 1V7H8V3.4q0-1 1-1z"], ["l", "M7.6 11.4l1.4 1.4 2.4-2.6M13.4 11.6h3.4M7.6 17l1.4 1.4 2.4-2.6M13.4 17.2h3.4"]] },
+    /* Boards (2026-12-31): a license and its seal */
+    "boards":       { rib: ["#1D5C92", "#E2A82B"], g: [["f", "M4 4.6h16q1.4 0 1.4 1.4v10q0 1.4-1.4 1.4H4q-1.4 0-1.4-1.4V6q0-1.4 1.4-1.4z"], ["f", "M14 15.4l-1.2 6.8 3.2-1.8 3.2 1.8-1.2-6.8z"], ["f", "M16 9.4a4 4 0 1 0 .01 0z"], ["l", "M5.6 8.4h7.2M5.6 11.8h4.4M16 9.4a4 4 0 1 0 .01 0z"]] },
     "genetics":     { rib: ["#3A6FD8", "#E05A9C"], g: [["s", "M7 3c0 6 10 6 10 12v6"], ["s", "M17 3c0 6-10 6-10 12v6"], ["l", "M8.4 5.8h7.2M8.4 18h7.2"]] }
   };
   function hubMedal(h){ return HUB_MEDAL[h] || { rib: ["#C2414B", "#2F5FA8"], g: TOOTH }; }
@@ -780,7 +800,7 @@
 
   var miniCache = {};
   window.shRanks = {
-    TIERS: TIERS, TROPHIES: TROPHIES, HUB_TROPHIES: HUB_TROPHIES, MASTERY: MASTERY,
+    TIERS: TIERS, TROPHIES: TROPHIES, HUB_TROPHIES: HUB_TROPHIES, hubTrophies: hubTrophies, MASTERY: MASTERY,
     /* the redesign's trophy case: Full Arch for those who keep it, the count, the class's shares and the case itself
        (cb(shTrophies), or cb(null) offline) */
     RETIRED: RETIRED, caseCount: caseCount, trophyStats: trophyStats, shareOf: shareOf, trophyCase: trophyCase, trophyCss: trophyCss,

@@ -1,0 +1,181 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option B is the only option that states a numeric band (15%-33%), and that band brackets the 20% printed in the box. A student who does not know the staging bands can still pick B just by matching 20% to the only range offered. D gives no number for stage I and A gives none for stage III, so the options are not parallel.",
+        "suggestion": "Either drop the bands from every option (A. Stage I, B. Stage II, C. Stage III, D. No stage until interdental CAL is measured), or give each staging option its own band (I: under 15%; II: 15%-33%; III: middle third or beyond) so the student still has to apply the 20%."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option A's reason ('her bone loss is radiographically visible') is not a criterion for any stage, so A is a throwaway that few students will choose.",
+        "suggestion": "Give A a reason a student might believe, e.g. 'Stage III: her deepest pocket is 5 mm', which tests the complexity cutoff (stage III needs 6 mm or more)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint's duration '(1 month)' doesn't fit 'I moved here and need a new dentist.'",
+        "suggestion": "Use '(new patient)' or drop the duration."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The item has only 3 options (A-C). The format requires a single best answer from 4 options, and a 33% guess rate weakens the item.",
+        "suggestion": "Add a fourth option. A plausible one: reframe the stem as 'Which finding sets tooth 24's Miller grade?' with the options buccolingual movement between two handles, depressibility into the socket (key), 7 mm probing depth, and 70% bone loss. Or keep the grades and add 'Grade 0' together with a plausible rationale."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation says grade 2 'counts horizontal movement only'. The fact record FM-4 is [partial], and its conditions say not to assert grade 2's direction until a primary source is opened. The key (grade 3 = vertical/depressible) is supported, but that sentence goes past the citation.",
+        "suggestion": "Change it to 'The tempting wrong answer is grade 2; only grade 3 is defined by vertical (depressible) movement', or cite a primary Miller source."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The tag 'phase clear' doesn't match the phase values used elsewhere in the batch (dx, plan). Grading mobility is a diagnosis-phase task.",
+        "suggestion": "Use 'phase dx' unless 'clear' is a defined tag value."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks when his 'subgingival calculus' is removed, and only the key, D, repeats 'subgingival' ('by subgingival instrumentation'). B's 'supragingival' sets up an obvious contrast. A student can match the words without knowing the EFP steps.",
+        "suggestion": "Phrase all four options in parallel without the word: A. In supportive periodontal care; B. In step 1; C. In step 3; D. In step 2. Or name each step's activity neutrally (step 1, professional mechanical plaque removal; step 2, cause-related therapy; step 3, access flap surgery)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The history says the periodontitis was 'diagnosed today', but the chief complaint ('My dentist said I have tartar under my gums', 1 month) implies an earlier visit. The chief complaint also hints at 'under the gums'.",
+        "suggestion": "Make the timing agree (e.g. 'diagnosed at his last visit'), and consider a chief complaint that doesn't echo the stem."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is recall: spotting the one known overgrowth drug in a list with no competing drug classes. Cognitive level 2 is generous.",
+        "suggestion": "Tag it cognitive level 1, or make it harder by putting a calcium channel blocker in the box's medicines as well and asking which drug is more strongly linked."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A 0.6 mm cervical step, set 0.1 mm past the 0.5 mm cutoff, is more precise than a clinician can measure. It tests the threshold but is unrealistic.",
+        "suggestion": "Consider a clearer step (e.g. 1 mm), or keep it and accept that the item tests the cutoff."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The three distractors say a vertical root fracture improves the outlook (B), barely matters (C), or matters only while on phenytoin (D). Common sense says a fractured root is bad news, so any student picks A without knowing the 2017 endo-periodontal lesion classification or its prognosis groups. The item doesn't test the content.",
+        "suggestion": "Make the options compete on the classification and prognosis, e.g. 'Which classification and outlook fit tooth 8?' with A. endo-periodontal lesion with root damage, poorest prognosis (key); B. endo-periodontal lesion without root damage in a periodontitis patient, fair after retreatment and instrumentation; C. primary periodontal lesion, good after scaling and root planing; D. periodontal abscess, good after drainage. Or ask for the expected management (extraction) against retreatment, root-end surgery and scaling and root planing."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option D names phenytoin, which tells a student reading ahead in the case set that phenytoin is relevant to something (R04's answer).",
+        "suggestion": "Remove the phenytoin option when the distractors are rewritten."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B and C are a paired 'Smoking...' set, and C ('protects his gingiva') is implausible to any dental student. That leaves B against D in practice.",
+        "suggestion": "Replace C with a more believable wrong mechanism, e.g. 'His pale fibrous gingiva shows his inflammation has resolved' or 'Supragingival calculus shields the marginal gingiva from his plaque'. Avoid a statin-based option, which is partly defensible."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "In this EXCEPT item the key, B, is the only option with absolute wording ('closely and consistently'). Test-wise students pick the absolute statement as the false one without knowing the evidence.",
+        "suggestion": "Remove the absolute from B (e.g. '2D radiographs measure furcation defects accurately') and give one consistent option comparable firm wording, or soften all four equally."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks what is 'consistent with' an unnamed 2025 systematic review that students can't be expected to know. The INBDE tests the general principles (2D images underestimate furcation defects, CBCT is accurate for furcations but not routine), not one paper. The box (a 4 mm horizontal probe at tooth 19) is decorative; nothing in it is needed.",
+        "suggestion": "Reframe: 'Each statement about imaging the furcation at tooth 19 is correct EXCEPT', and cite the review only in the explanation. Make the case matter by asking whether CBCT is justified for this Hamp class II furcation."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A's why line reads awkwardly: 'weighing risk and benefit and cost and benefit'.",
+        "suggestion": "Use 'weighing risk against benefit and cost against benefit'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The memory cue says 'no bleeding' = health on a reduced periodontium, but she bleeds at 5% of sites and the explanation correctly uses 'bleeding under 10%' and depths of 3 mm or less. The cue teaches a wrong threshold and disagrees with the key's own reasoning.",
+        "suggestion": "Change the cue to: 'Attachment loss from surgery or recession + depths of 3 mm or less + bleeding under 10% = health on a reduced periodontium in a non-periodontitis patient.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quoted text from PH-4 (Table 1) is about treated periodontitis patients and doesn't show the non-periodontitis column's thresholds (depths of 3 mm or less, bleeding under 10%), nor the 10% gingivitis cutoff used in B's why line. The fact's own condition warns that the table is interleaved.",
+        "suggestion": "Add a quote that supports the non-periodontitis health thresholds and the bleeding of 10% or more for gingivitis."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line gives only the non-periodontal cause. Teeth 12 and 13 are also adjacent, so the interdental CAL there could not meet the case definition's 'two or more non-adjacent teeth' in any case.",
+        "suggestion": "Add to A: 'and teeth 12 and 13 are adjacent, so they don't meet the non-adjacent-teeth case definition.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box line 'No history of periodontitis' maps directly to D's 'in a patient without periodontitis' and rules C out without any reasoning.",
+        "suggestion": "Replace it with a neutral history (e.g. 'Regular cleanings; no periodontal treatment'), so the student has to work out that crown lengthening is the cause."
+      }
+    ]
+  }
+]

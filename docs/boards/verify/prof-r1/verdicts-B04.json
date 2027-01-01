@@ -1,0 +1,30 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "distractor", "severity": "low", "detail": "D (alert the news media) is implausible and C uses an absolute ('any criticism'), so the item is effectively a two-way choice between A and B.", "suggestion": "Replace D with a plausible wrong route, e.g. 'Report each case directly to the state licensing board as the Code requires' (the Code names the society's reviewing agency, not the board), and soften C to 'Treat each patient without comment on the prior work'."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "The box states the patient's wish outright ('keep her own teeth as long as possible'), which makes substituted judgment easy to spot; acceptable for the concept, but the item is closer to difficulty 1-2 than cognitive level 3.", "suggestion": "Keep as is or lower cognitive level to 2; optionally record the preference as a documented note in the record rather than quoting the directive."},
+  {"check": "style", "severity": "low", "detail": "Option C reads awkwardly ('by her wishes').", "suggestion": "Reword to 'What her mother would have chosen, based on her stated wishes'."}
+ ]},
+ {"id": "R03", "verdict": "pass", "issues": []},
+ {"id": "R04", "verdict": "pass", "issues": []},
+ {"id": "R05", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "B carries a false absolute ('which AAPD says every state requires') that test-wise students reject on wording alone; C and D share the 'Extract it now' opening, leaving A as the clear odd one out.", "suggestion": "Reword B to 'Get a new written consent form signed before extracting' (wrong because AAPD allows oral or written by state law) and vary C/D openings."}
+ ]},
+ {"id": "R06", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "Key D omits the third element of Code 2.F (care that oral health is not jeopardized, e.g. provisional coverage of the prepared abutments), which the explanation stresses.", "suggestion": "Optionally extend D: 'Give adequate notice and a chance to find another dentist, protecting her oral health meanwhile' (watch key length) or leave the explanation to carry it."}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": []},
+ {"id": "R08", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "A, B and C are all variations of a signed form; D is the only non-form option, so a test-wise student picks the odd one out without knowing the AAPD principle.", "suggestion": "Make distractors other plausible elements, e.g. 'Disclosure of every possible risk, however rare', 'The patient's signature on a form witnessed by staff', 'A written estimate of fees and payment terms', keeping D as the discussion."},
+  {"check": "copy", "severity": "low", "detail": "Stem and key echo the AAPD sentence 'The oral discussion ... is the essential element of informed consent' nearly verbatim.", "suggestion": "Rephrase, e.g. 'Under AAPD guidance, what actually constitutes informed consent?' with key 'The discussion that gives the patient or parent what is needed to decide'."}
+ ]},
+ {"id": "R09", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "B, C and D are near-duplicates (unresponsive / seizing and cannot respond / confused and cannot decide, each with no surrogate); only A differs, and it differs on the obvious feature (alert, can decide), so the item reduces to spotting the odd one out and never tests the urgency or surrogate conditions.", "suggestion": "Make distractors vary the presentation so the student must check every condition, e.g. one where a surrogate is reachable by phone only after a delay that the emergency cannot wait for, one with a sedated patient who cannot decide, or reframe as a positive 'which situation allows treatment without prior consent' with distractors that each fail a different condition (not urgent; surrogate available; patient can decide)."},
+  {"check": "ambiguity", "severity": "low", "detail": "A says 'no surrogate is present' while the others say 'cannot be reached/available'; the wording shift hints at A and blurs 'present' vs 'available'.", "suggestion": "Use the same surrogate wording in all four options."},
+  {"check": "tags", "severity": "low", "detail": "Cognitive level 3 is overstated for a single-rule recall/application item.", "suggestion": "Tag cognitive level 2."}
+ ]},
+ {"id": "R10", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "Absolute phrasing appears only in distractors ('take no other step', 'before taking any step').", "suggestion": "Reword B to 'Urge him privately to seek treatment' and C to 'Wait for a patient complaint before acting'; the scenario already supplies first-hand evidence, so B remains wrong for the stated reason."}
+ ]}
+]

@@ -99,7 +99,10 @@ for (const c of corpora) {
   const nHints = ((DATA[c.hub].study || {}).hints || []).length;
   /* a hub on the engine with nothing published yet (Boards, until its first unit is taught) has only its exams to send */
   if (!list.length) { notes.push(`${c.hub}: nothing published yet, so only its exams (${JSON.stringify(kinds)})`); continue; }
-  ok(kinds.notes > 100 && kinds.review > 10 && kinds.cram > 50 && (kinds.hint || 0) >= Math.min(21, nHints) && kinds.likely > 10 && kinds.exam >= 1, `${c.hub}: every kind of content is there (${JSON.stringify(kinds)})`);
+  /* a hub with "hy": false (Boards since its first unit, 2026-12-06: Core and Deep dive notes, no High yield, likely
+     topics, review tables or cram sheet) has only its notes and exams to send */
+  if (DATA[c.hub].core.hy === false) ok(kinds.notes > 0 && kinds.exam >= 1 && !kinds.likely, `${c.hub} ("hy": false): its notes and exams are there, and no likely topics (${JSON.stringify(kinds)})`);
+  else ok(kinds.notes > 100 && kinds.review > 10 && kinds.cram > 50 && (kinds.hint || 0) >= Math.min(21, nHints) && kinds.likely > 10 && kinds.exam >= 1, `${c.hub}: every kind of content is there (${JSON.stringify(kinds)})`);
   ok([...c.units.keys()].every(id => /^(N\d+\.\d+|N\d+t\d+|R\d+\.\d+|C\d+\.\d+|H\d+|K\d+|X\d+)$/.test(id)), `${c.hub}: every unit id has the documented shape`);
   /* a guard against content that runs away, not the model's limit (1M tokens). 110,000 until 2026-11-20, when the Review of
      Systems hub (14 courses, about 180k) came in and Timmy moved to Haiku 5.5, where a cache write costs a quarter of Sonnet's.
@@ -131,11 +134,23 @@ const siteText = JSON.stringify(SITE);
 ok(!/class="spoil"/.test(siteText), "no spoiler markup in the site help");
 
 /* ====================================================================== 3. one turn, with fakes */
-/* a hub with published notes and questions (Boards is on the engine with nothing published until its first unit is) */
-const published = h => { const c = corpora.find(x => x.hub === h), q = read(h, "questions");
-  return [...c.units.values()].some(u => u.kind === "notes" && u.text.split(" ").length > 30) && (Array.isArray(q) ? q : q.questions).length > 0; };
-const HUB = HUBS.includes("perio") ? "perio" : HUBS.find(published);
-const C = corpora.find(c => c.hub === HUB);
+/* a hub with published notes and questions, the one with the most questions. The course tests below also read a cram sheet,
+   Exam Hints and High likelihood topics, which a course hub has and the boards hub doesn't: until 2027-01-01 they came from
+   Review of Systems, whose page comes down with the boards hub's launch. A hub without them gets made-up ones here, one of
+   each for every lecture (after section 2, which checks the hub as it is). */
+const qn = h => { const q = read(h, "questions"); return (Array.isArray(q) ? q : q.questions).length; };
+const published = h => { const c = corpora.find(x => x.hub === h);
+  return [...c.units.values()].some(u => u.kind === "notes" && u.text.split(" ").length > 30) && qn(h) > 0; };
+const HUB = HUBS.filter(published).sort((a, b) => qn(b) - qn(a))[0];
+if (!Object.keys(DATA[HUB].study.cram || {}).length) {
+  const d = DATA[HUB], ls = d.core.lectures.filter(l => l.status === "taught");
+  DATA[HUB] = Object.assign({}, d, {
+    core: Object.assign({}, d.core, { hy: true, likelyTopics: ls.map(l => ({ lec: l.id, t: `A made-up likely topic of ${l.id}`, basis: "objectives", ids: [] })) }),
+    study: Object.assign({}, d.study, { cram: Object.fromEntries(ls.map(l => [l.id, [`A made-up cram line of ${l.id}.`]])),
+      hints: ls.map(l => ({ lec: l.id, kind: "emphasize", quote: `Know ${l.id}`, take: `A made-up point of ${l.id}.` })) })
+  });
+}
+const C = T.buildCorpus(HUB, DATA[HUB], "");
 const realUnit = [...C.units.values()].find(u => u.kind === "notes" && u.text.split(" ").length > 30);
 const words = realUnit.text.split(" ");
 const realQuote = words.slice(5, 14).join(" ");
@@ -422,11 +437,11 @@ if (DATA[HUB].core.groups && DATA[HUB].core.groups.length) {
   ok(out.body.kind === "answer" && out.body.paragraphs[0].cites.length === 1 && (logs.find(x => x[0] === "turn") || [])[1].content === "course" && logs.find(x => x[0] === "turn")[1].course === lecG, "a hub of courses: answered from the part, its quote checks out, the log says course and which");
   // a question card from another course: that course, whatever the notes say
   const Qo = QS[HUB].find(q => gOf(q.lec) === otherG && q.type === "mcq" && Array.isArray(q.why));
-  m = fakeModel(good); await T.handle(Object.assign({}, base, { context: { view: "review-of-systems/questions", course: lecG }, ask: { qid: Qo.id, right: false, picks: [0] } }), gdeps(m, fakeDb({ answered: true })));
+  m = fakeModel(good); await T.handle(Object.assign({}, base, { context: { view: HUB + "/questions", course: lecG }, ask: { qid: Qo.id, right: false, picks: [0] } }), gdeps(m, fakeDb({ answered: true })));
   txt = m.calls[0].system[2].text;
   ok(G.course([otherG]).every(id => !txt.includes(`<lecture id="L${C.lectures.find(x => x.id === id).n}" title="${T.safe(C.lectures.find(x => x.id === id).label + " " + C.lectures.find(x => x.id === id).title)}"${C.lectures.find(x => x.id === id).who ? ` by="${T.safe(C.lectures.find(x => x.id === id).who)}"` : ""} notes="not sent"/>`)) && txt.includes(`notes="not sent"/>`) && !txt.includes(`[${realUnit.id}]`), "a hub of courses, Ask Timmy on a card: the card's course, not the one the page named");
   // no lecture on screen: the course the page says the student is in; none at all: the cram sheet alone
-  m = fakeModel(good); await T.handle(Object.assign({}, base, { context: { view: "review-of-systems/questions", course: otherG } }), gdeps(m, fakeDb()));
+  m = fakeModel(good); await T.handle(Object.assign({}, base, { context: { view: HUB + "/questions", course: otherG } }), gdeps(m, fakeDb()));
   ok(!m.calls[0].system[2].text.includes(`[${realUnit.id}]`) && m.calls[0].system[2].text.includes(`<lecture id="L${otherL.n}" title=`) && !m.calls[0].system[2].text.includes(`<lecture id="L${otherL.n}" title="${T.safe(otherL.label + " " + otherL.title)}"${otherL.who ? ` by="${T.safe(otherL.who)}"` : ""}${otherL.status && otherL.status !== "taught" ? ` status="${T.safe(otherL.status)}"` : ""} notes="not sent"/>`), "a hub of courses, no lecture on screen: the course the page named");
   m = fakeModel(good); await T.handle(Object.assign({}, base, { context: { view: "home", course: "not-a-course" } }), gdeps(m, fakeDb()));
   txt = m.calls[0].system[2].text;

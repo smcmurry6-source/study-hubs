@@ -1,0 +1,212 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem takes for granted that the lesion is urgent and asks why. D is the only option that gives a general reason any acute infection needs prompt care, so a student can choose it without recognizing a periodontal abscess. C argues for waiting on home care and does not answer 'why promptly' at all, so only three real choices remain. A is ruled out at once by the normal cold test. D is also slightly the longest option.",
+        "suggestion": "Make the student commit to the diagnosis. For example, give four diagnosis-plus-reason options: 'Periodontal abscess: it can destroy tissue rapidly and spread systemically' (key) / 'Necrotizing periodontitis: it reflects impaired immunity' / 'Endodontic abscess draining through the pocket: the pulp is necrotic' / 'Periodontal abscess: it drains through the pocket, so it can safely wait for her visit'. Or replace C with a distractor that also sounds urgent."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Case-set leak: R02's stem says 'Once the abscess is controlled', which names the diagnosis R01 leaves the student to infer, if R02 is seen first or alongside.",
+        "suggestion": "In R02 write 'Once the acute lesion is controlled' (or 'Once the swelling has resolved')."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "C copies the guideline sentence 'Furcation involvement is no reason for extraction' almost word for word. The flat absolute can also teach that furcations never count toward an extraction decision, while R10 teaches that they predict tooth loss.",
+        "suggestion": "C: 'No: treat it periodontally; furcation-involved molars can be kept long term after treatment.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line repeats B's argument and never answers A's own claim that an implant will outlast the molar.",
+        "suggestion": "Say that nothing shows an implant outlasting a treated furcation-involved molar, and that her periodontitis history raises her peri-implantitis risk (add a cited fact if this is kept)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key (C) is the longest option.",
+        "suggestion": "Trim C or lengthen A or B to match."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "B ('can replace her visits') and C ('makes the visits unnecessary') make absolute claims a dental student rejects on sight. D just accepts the patient's wish. A is the only option that defends supportive care, so common sense answers the item without EFP S3. It does not discriminate (difficulty 1 confirms it).",
+        "suggestion": "Test what the guideline actually sets: risk-tailored intervals. Key: 'Keep supportive visits at an interval set by her risk (3 to 12 months); for her, about every 3 months.' Distractors: 'Yearly visits are enough now that no pocket is 6 mm or more'; 'Supportive care can stop 2 years after active therapy if she stays stable'; 'Visits every 6 months, like any adult recall'. Her recent abscess and Class II furcations justify the short interval."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B's why line rests on the step 2 adjunct recommendation (chlorhexidine rinses during active therapy, PT-9), not on a supportive-care statement.",
+        "suggestion": "Cite the EFP supportive-care recommendation on antiseptic adjuncts, or word the why line as 'no adjunct replaces professional supportive care'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C ('shown to cause') and D ('no link') are opposite extremes on either side of the hedged middle option A. B reverses the direction and does not answer his question. A test-wise student picks A without knowing the evidence.",
+        "suggestion": "Replace C or D with plausible misconceptions at the same level of hedging. For example: 'Periodontal treatment has been shown to prevent heart attacks'; 'Because gum treatment lowers HbA1c, periodontitis is proven to have caused his diabetes'; 'Periodontitis is linked to diabetes but not to heart disease'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation leaves out the two-way diabetes link (periodontal therapy modestly lowers HbA1c in trials). This matters for a patient with HbA1c 8.1%, and a well-read student may hesitate at 'not shown to cause' without it.",
+        "suggestion": "Add one sentence: the diabetes link runs both ways and periodontal treatment can modestly improve glycemic control, but periodontitis has not been shown to cause diabetes or heart attacks. Back it with a cited fact."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Each distractor carries a qualifier that refutes it: A '... a proven periodontal intervention', C 'None: ... only in step 1', D '... in place of smoking cessation'. B is the only plain option, and it names exactly the two risk factors the box highlights (12 cigarettes a day, HbA1c 8.1%).",
+        "suggestion": "Use parallel distractors without the cue words, for example: 'Weight-loss counseling and an exercise program', 'Dietary counseling aimed at his HbA1c', 'No further step: risk-factor control belongs to step 1 of therapy', with B unchanged."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The phase is tagged 'dx', but the item is about the content of the supportive-care plan.",
+        "suggestion": "Tag the phase 'fu' (or 'plan')."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which risk-factor step' reads awkwardly. The box also gives no grade, although his smoking (10 or more cigarettes a day) and HbA1c of 7.0% or higher make him grade C, and set 1 states a grade.",
+        "suggestion": "Stem: 'Which risk-factor intervention does the EFP S3 guideline recommend continuing in his supportive care?' Box: 'Generalized stage III periodontitis, grade C'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "None of the quoted text contains the thresholds the key depends on (all depths 4 mm or less with no bleeding 4 mm site, BOP under 10%; gingivitis at 10% or more). PH-4 is about non-periodontitis patients and its quote is a garbled table extraction.",
+        "suggestion": "Quote the Table 1 values for the treated stable periodontitis patient, and drop PH-4 or mark it as background."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "He smokes 12 cigarettes a day, and smoking suppresses bleeding on probing. The 6% may understate inflammation, which a careful student could raise.",
+        "suggestion": "Add a line to the explanation: the classification's thresholds apply as measured, but smoking can mask bleeding, so plaque and smoking still need attention."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key (B) is the longest and most qualified option.",
+        "suggestion": "Shorten B to 'Health on a reduced periodontium (stable periodontitis patient)', or lengthen A and D."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only option that adds nothing (A, B and D all add an adjunct), so it stands out as the odd one. This is acceptable because the question is whether to add something.",
+        "suggestion": "Optionally make one distractor a no-adjunct plan that is wrong for another reason, for example 'No adjunct; lengthen his interval to 6 months now that he is stable'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks about 'a medicine', but photodynamic therapy (A) is a procedure.",
+        "suggestion": "Stem: 'He asks whether something could be added to his maintenance visits to protect his gums.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line skips the strongest argument: the baseline was taken at crown placement, so initial remodeling had already happened before it.",
+        "suggestion": "Add: 'Her baseline was recorded at crown placement, after initial remodeling; 3 mm lost since then is not remodeling.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for applying the three stated criteria directly.",
+        "suggestion": "Tag cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D, 'a full-mouth series at a fixed interval at every recall', means a full-mouth series every 4 months for this patient. That is obviously excessive, so the item is answered by common sense about radiation dose rather than knowledge of the guide. D is also the only option with absolute wording, and its two qualifiers ('a fixed interval', 'every recall') say the same thing twice.",
+        "suggestion": "Make the key a schedule a dentist might really use: 'A full-mouth series every 3 years for as long as she is in supportive care, whatever the exam shows.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "B describes what the images should show, not an approach, so it does not parallel A, C and D.",
+        "suggestion": "B: 'Choosing images that show the bone level in the tooth 3 furcation'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "All three distractors use absolutes: A 'Only ...', B '... on its own makes a molar hopeless', D '... is not revised'. C is the only hedged option ('can change'), the longest, and the only one that names a case detail ('her smoking'), so a test-wise student picks it.",
+        "suggestion": "Give the distractors hedged, plausible wording, for example: A 'Its prognosis rests on the furcation and bone loss; her smoking is too light to matter'; D 'Its prognosis is fair now and will stay fair whatever she does'. Shorten C."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "A's why line, 'Some prognosis systems add patient factors', admits that other systems use tooth-level findings only, which makes A arguable. The cited facts give a stronger refutation: smoking and diabetes are patient factors that predict tooth loss in maintenance (PR-4, PR-3).",
+        "suggestion": "Rewrite A's why line: 'Patient factors also predict tooth loss in maintenance, smoking most clearly among them, so tooth-level findings alone don't decide it.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem is a yes/no question ('a lost cause?'), but the key never says no. D opens with 'No change:', which reads like a 'No' answer to her question.",
+        "suggestion": "Key: 'No: tooth and patient factors, her smoking among them, set its prognosis, and it can improve.' Reword D so it doesn't start with 'No'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Distractor B repeats R02's distractor B (Class II furcations make a molar hopeless) and the same teaching point. If both items are in one bank, one cues the other.",
+        "suggestion": "Point R10 at the patient-factor and changing-prognosis idea, and drop the 'hopeless furcation' distractor here."
+      }
+    ]
+  }
+]

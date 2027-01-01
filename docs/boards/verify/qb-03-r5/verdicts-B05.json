@@ -1,0 +1,25 @@
+[
+{"id":"R01","verdict":"fix","issues":[
+ {"check":"citation","severity":"medium","detail":"The key (D) is clinically correct, but no cited fact supports it in this context. OFP-3 is a DC/TMD statement: sensory or motor deficits are suspicious because they 'are not typical TMD signs'. The stem asks what is atypical for trigeminal neuralgia, and the explanation says loss of sensation does not fit the usual picture of neuralgia. OFP-4 and OFP-5 (NHS) describe attack length, side and triggers and say nothing about sensory loss, so the central teaching point is an extrapolation from a TMD source.","suggestion":"Keep the item and key. Add a fact from a trigeminal neuralgia source (for example ICHD-3 or the AAN/EAN guidance) that a trigeminal sensory deficit points to secondary neuralgia or another lesion and warrants neuroimaging, and cite it for the explanation and why D."},
+ {"check":"rationale","severity":"low","detail":"Why B lists eating as a common neuralgia trigger, while the box says the attacks do not change with chewing. This is not contradictory (triggers vary), but a student could read the absence of a chewing trigger as evidence against neuralgia.","suggestion":"Shorten why B to 'Light touch to the face is a common trigger of neuralgia attacks.'"}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The explanation treats her as having periodontitis, and the A1C evidence is for periodontitis treatment, but the box gives only probing depths, bleeding and calculus. With 'puffy' gums and no attachment or bone loss recorded, pseudopockets are not excluded. The key stays the best answer.","suggestion":"Add a finding such as 'Generalized interdental CAL 3-4 mm' or 'horizontal bone loss on radiographs'."},
+ {"check":"citation","severity":"low","detail":"The explanation calls an A1C under 7% 'a common care goal', which is true but is not in the cited fact.","suggestion":"Cite an A1C goal fact or drop the phrase."}
+]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"pass","issues":[]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"'Conventional ligated fixed braces' in the box cues B: ligated means tied, and B is the only option about tying.","suggestion":"Use 'Conventional (not self-ligating) fixed braces', or word B as 'Holding the archwire in the bracket'."},
+ {"check":"ambiguity","severity":"low","detail":"Tooth 11 is the maxillary left canine in Universal numbering but a central incisor in FDI. With 'my front brace' as the complaint, it can look like an FDI slip. The answer does not depend on it.","suggestion":"Use tooth 8 or 9, or write 'tooth 11 (upper left canine)'."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation says 'the most tempting wrong answer uses tooth 6', but both B and D use tooth 6, so the reader cannot tell which option is meant.","suggestion":"Write 'The most tempting wrong answer pairs tooth 6 with tooth 22; tooth 6 has enough attachment loss but only a 2 mm probing depth.'"}
+]},
+{"id":"R08","verdict":"pass","issues":[]},
+{"id":"R09","verdict":"pass","issues":[]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Why D only restates that degeneration can occur without pain; it does not answer the option's inference that he would have noticed damage.","suggestion":"Add 'so the absence of pain does not show that his joints are healthy.'"}
+]}
+]

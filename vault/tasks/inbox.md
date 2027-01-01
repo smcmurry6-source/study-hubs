@@ -307,7 +307,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   Mock 1), so the cheapest Epic is 3.2 median days, just over the floor; 38 of 58 can still buy the priciest piece and the median
   wallet is 13,758 (the wallet test's "too fast", now at eight audits); 28% spent. No hub is live until the next one opens, so
   nothing is lost by deciding before that hub; (a) to (c) stand.
-- [ ] **When the boards hub reaches `main`: take Review of Systems' page down** (2026-12-10, Sam: "Archive now, page later", the
+- [x] **When the boards hub reaches `main`: take Review of Systems' page down** (done on `claude/boards-hub` 2027-01-01, so it happens with the launch; `soon` is empty there too) (2026-12-10, Sam: "Archive now, page later", the
   lessons audit): Review of Systems archived on 2026-12-10 (`archiveOn` in `hubs.js`), but its page and content stay in
   `hubs/review-of-systems/` because it is the last hub on the engine on `main`, and the engine's page tests run on it
   (`tools/ci/smoke.js`'s engine checks, `tools/ci/quiet.js`, `tools/ci/card.js`, `tools/release/admin-ui.js`, `xp.js`'s page
@@ -416,13 +416,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   and 3 unverified (`EN-37`, a duplicate of `EN-8`, `EN-89` and `MG-3`), with a re-check of every rewrite
   (`docs/boards/verify/facts-r2/README.md` on the branch). The AAE's 2019 Executive Summary became a source of its own,
   `aae-treatment-standards-summary-2019`. What is still missing is the next line.
-- [ ] **Boards: the content will outgrow the build's size limit** (2026-12-09): `tools/build-boards.js` fails when
-  `hubs/boards/content/*.json` passes `SIZE_LIMIT` (3.5 MB raw, in `src/boards/config.js` on `claude/boards-hub`), a limit set
-  for the old single-file page (`BUILD_SPEC.md` 2.2 projected 2 to 3 MB at 1,200 items). At 175 items the content is 651 KB
-  (1.8 KB a question; about 88 KB of notes a unit), which projects to about 4.3 MB at 1,200, so the build would fail at about
-  unit 14. Gzipped it is about a quarter of that (questions 81 KB, notes 73 KB today). Decide before then: a limit on the
-  gzipped size, or questions split by unit (the engine loads `questions.json` whole). Sam's call if it changes what a phone
-  downloads.
+- [x] **Boards content size** (2026-12-18, Microbiology Part B). The build checks a combined 1.5 MB gzip budget ([decision](../decisions.md)).
 - [ ] **Boards: 2 fact records still need their sources** (2026-12-08, from #627): `EN-89` cites `endo-outcomes-cos-2025`
   (an aae.org page: save it as a PDF), `MG-3` cites `aap-mucogingival-2018` (Wiley). Optional: the AAE's full 2019
   Treatment Standards (`aae-retreatment-2019`) would let `EN-86` to `EN-88` lose `partial`. Sam saves them to the Drive
@@ -464,7 +458,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   checks do: keep it so when the merge brings it in (by hand, not by taking one side).
 - [ ] **Ask Timmy: an exam with no date yet says its note** (2026-11-30, T-09, #585): `supabase/functions/timmy/core.js`'s
   exam facts write "INBDE: date not set" for an exam without `date`; with `core.json`'s `examNote` they could say the note
-  ("INBDE · Aug–Oct 2028 (expected)" since 2026-12-05). Before boards goes live (T-15). A change there redeploys Ask Timmy after its merge (`tools/timmy/test.mjs`).
+  (just "INBDE" since 2026-12-31, so this only matters once a hub has a note with more in it). Before boards goes live (T-15). A change there redeploys Ask Timmy after its merge (`tools/timmy/test.mjs`).
 - [x] **Apply `migration_v105.sql`, the rolling answer store** (applied 2026-12-01 at about 08:48 UTC, 2:48 am Central, every check below passed, #595) (2026-11-30, T-13, #593): after the merge, at 1-5 am Central,
   by the session handling the merging ([run-sql-on-the-live-database](../how-to/run-sql-on-the-live-database.md)): three
   tables, three new functions, a trigger and fourteen replacements, nothing read or rewritten. Check the fourteen bodies
@@ -494,3 +488,39 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   since nobody has opened the admin page since. Before the boards hub launches: open the admin page once so the database refreshes its
   own copy, or time the function's statements on a throwaway copy ([run-sql-on-the-live-database](../how-to/run-sql-on-the-live-database.md))
   and find the slow one. Never raise the audit's limit for it.
+- [x] **Boards: update the HIPAA access time by 2027-07-19** (from the 2026-12-29 audit): a rule published November 19,
+  2026 cuts the 30 days to 15 (the one 30-day extension stays) and drops the written acknowledgment of the privacy
+  notice. Rekey `b-prof-0120` and go over fact `HPA-12`/`HPA-8`, the professionalism notes and its questions. Done early (2027-01-01): `b-prof-0120` and `b-prof-0190` ask about the
+  extension, which both rules share; the facts and notes already give both deadlines with the date, and no question asks about the acknowledgment.
+- [x] **Boards: the longest choice is almost never the answer and the shortest often is** (2026-12-29 audit): choices
+  rewritten; picking the shortest or longest is now near chance (#776)
+- [x] **Boards: fixed-order questions key B or C far more than A or D** (2026-12-29 audit): Sam agreed to reorder where the order means
+  nothing (22 questions). Number scales are fixed as each unit is written (`docs/boards/bank/reports/near-repeats.md` on `claude/boards-hub`). ([#788](https://github.com/smcmurry6-source/study-hubs/pull/788))
+- [ ] **Boards: confirm 3M's 14-day pour time for polyether** from its own guide (2026-12-29; its site refused the fetch again on
+  2026-12-30). Fact `IMR-3` says one study advises 24 hours. No question asks it. Someone with the PDF can settle it.
+- [x] **Boards: rerun the quote check for `MFX-1`** (2026-12-29): 5 of 5 exact (#787)
+- [x] **Boards: the ten audited questions that were still guessable are rewritten** (2026-12-29, Sam: "yes, rewrite the ten
+  and fix the answer lengths too") (#776). Nine stayed rewritten; `b-oms-0104` went back (next lines).
+- [x] **Boards: 39 checked second questions wait for room** (#784) (orthodontics 26, periodontics 13; 2026-12-29): publish them
+  after QB-02. Ids in `docs/boards/reviews/second-questions-2026-12-29.md` on `claude/boards-hub`.
+- [x] **Boards: 32 second questions did not pass the check** (#784) (2026-12-29): fix and check again, or drop (same report).
+- [x] **Boards: eleven published questions are still guessable or awkwardly worded** (#787: seven reworded, four kept with reasons) (2026-12-29 final check; the keys
+  are right): `b-oms-0104`, `b-anat-0119`, `b-micro-0161`, `b-ortho-0111`, `b-ortho-0116`, `b-peds-0124`,
+  `b-pubh-0127`, `b-rad-0136`, `b-anes-0112`, `b-infect-0107`, `b-oper-0106` (same report).
+- [ ] **The About page has almost no room left in Ask Timmy's prompt** (2026-12-31, the boards redesign): `tools/timmy/test.mjs` caps Review of
+  Systems' largest course at 95,000 tokens and it is within about 100. The next About entry has to cut one, until that hub's page comes down.
+- [x] **Does "get rid of the arcade in general" cover every hub?** No, only boards, where it's already gone (Sam, 2026-12-31; #882). (Sam, asking for the boards redesign.) The shared
+  arcade code (`widget/games.js`, the lobby in `widget/hub.js`, the About page's games) stays for course hubs.
+- [ ] **Six test pictures sit at the top of the repo** (`flow-desk-*.png`, `flow-phone-*.png`, 420 KB): left there by the redesign's release (#359), nothing links to them, and they're published with the site. Delete them if Sam agrees (2026-12-30, found in Crown Harbor's review)
+- [x] **A photo or x-ray in a question can't be enlarged** (done 2027-01-01 on `claude/boards-hub`: a tap or Enlarge opens it over everything, in the game too) (2026-12-30, the boards pilot): a phone draws it 300 px wide, 266 in a patient box, and tapping does nothing, though a
+  drawn figure opens large. It matters most for boards, which will have about 100 image questions. A shared-engine change (`widget/hub-bank.js`, and Crown Harbor's question card), so its
+  own PR into `main` with Sam's "merge". Sam's call.
+- [x] **The full-length exam cheers between sections** (done on `claude/boards-hub`: the cheers in #879, today's XP and crowns held too on 2027-01-01) (2026-12-30, the boards pilot): scores are held until the end, but "5 in a row!" and the XP count (`widget/v3.js`, the streak
+  cheer after a section is handed in) show how the section went. Hold both until the exam is finished. Shared engine, so its own PR into `main`.
+- [x] **Ask Timmy's test needs a hub with a cram sheet** (done 2027-01-01 on `claude/boards-hub`: it makes up its own) (2026-12-31, QB-09-01): `tools/timmy/test.mjs` tests its course checks on Review of Systems, the only hub of courses that has one.
+  When that hub's page comes down, only boards is left, and the cram sheet check will fail. Give the test a small made-up cram sheet then.
+- [ ] **`tools/ci/quiet.js` can fail at midnight Central** (2026-12-31, #845's "smoke (desktop)" job at 06:00 UTC): its phase 2 check expects the tenth answer to be worked out on
+  the page, but `shRankLocal` (`widget/v3.js`) rightly reads the rank again on a new Central day, so a run that crosses midnight fails. A re-run passes. Run the check's page on a fixed
+  date, away from midnight. A test only; its own PR into `main`.
+- [ ] **Record the INBDE Hub's Deep dive notes?** (2027-01-01, left out by Sam for now: "just leave out deep dive right now"): about 15.5 hours and 400-465 MB more, which would put the audio site near
+  its 750 MB warning. Sam's call, from how much Core is played. The tools already handle it (`python3 tools/narrate.py boards --level full`): [the Core task](done/2027-01-01-boards-narrate-core.md) has the sizes.

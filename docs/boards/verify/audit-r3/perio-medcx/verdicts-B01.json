@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box gives 'BP 130/78' without units.",
+        "suggestion": "Write 'BP 130/78 mm Hg'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The item names the 2012 ADA/FDA guide with no year. I believe ADA and AAOMR have since published newer patient-selection recommendations for radiographs and CBCT (about early 2026), but I could not check this here. The point keyed (no fixed interval) should hold either way.",
+        "suggestion": "Check whether the newer recommendations replace the 2012 guide. If so, name them in the stem and update the citation; if not, write 'the 2012 ADA/FDA guide'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only rigid option ('fixed 3-year schedule'), and B to D are near paraphrases of good practice.",
+        "suggestion": "Make one consistent option sound more routine, or word A as 'A full-mouth series every 3 years during recall'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only balanced option ('tooth and patient factors', 'can change'). B and C are flatly pessimistic, so the item can largely be answered from tone.",
+        "suggestion": "Replace B with another balanced-sounding wrong claim, for example 'Its outlook reflects tooth and patient factors and is fixed once therapy is complete'."
+      }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The choices can be narrowed to D without reading the image. The stem asks 'Where should the dentist check for root decay first?', which already says there is a place to check, so A ('Nowhere: the dark areas are normal gaps') contradicts the question and is a dead choice. B and C are the two walls of one and the same gap (lower first molar mesial, lower second premolar distal), so they read as a matched pair that cancel out, leaving D as the only upper tooth and the odd one out.",
+        "suggestion": "Make the stem neutral so that 'no decay' is a live answer, e.g. 'Which reading of the root surfaces just past the restorations on this left vertical bitewing is best supported?', with A as 'No root decay: the dark areas are normal gaps between roots'. Break the B/C pair: keep one of them and replace the other with a surface elsewhere that the image shows as smooth (the lower second premolar's mesial side looks smooth by eye; confirm it first). Do not use the upper mesial surfaces, the upper second premolar's distal side or the lower first molar's distal side, which the source calls or implies are decayed."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The stem asks where to check FIRST, but nothing students read says why D comes first or that there is any other decay. RXI-17 and the image source report extensive root decay on the mesial and distal surfaces of the upper teeth and on the distal side of the lower first molar too, and dark notches are visible at the crown edges on both sides of the gap between the upper second premolar and upper first molar. The explanation contrasts D only with the smooth lower surfaces, so a student who noticed those other notches would leave thinking they are normal.",
+        "suggestion": "Add to the explanation: 'This is the largest of several areas: the source also reports root decay on other upper root surfaces and on the distal side of the lower first molar, so check those too.' In D's why line, say it is the largest and deepest dark area. If the stem keeps 'first', state the basis, e.g. 'Which surface shows the largest area of root decay?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line treats the lower second premolar's distal side as clear because its outline is smooth. The outline does look smooth, but when enlarged there is a faint gray wedge inside the root just below the restoration on that side. The cited source does not say this surface is sound; the smooth reading was made by eye. It does not rival D, which is far larger and darker.",
+        "suggestion": "Soften C's line to a comparison: 'The outline of this root stays smooth, with no scooped-out area like the one on the upper first molar. The dark space next to it is the gap above the bone.' Or use a different surface for this choice."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The memory cue is stated as an absolute ('Decay cuts into it, and a gap leaves it smooth'), while the explanation says an image can miss or mimic root decay. Early root decay may not visibly change the outline.",
+        "suggestion": "'Follow the outline of the root. A scooped-out edge suggests decay; a smooth edge beside a dark gap is usually just the gap.'"
+      }
+    ]
+  }
+]

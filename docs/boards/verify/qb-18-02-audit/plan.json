@@ -1,0 +1,21 @@
+{
+  "kind": "unit",
+  "unit": "perio",
+  "itemsFile": "docs/boards/verify/qb-07-items.cjs",
+  "highRisk": [],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 10,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 14,
+  "prepared": "2026-12-31"
+}

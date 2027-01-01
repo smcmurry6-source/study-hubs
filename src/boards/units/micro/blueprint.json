@@ -1,0 +1,1082 @@
+{
+ "unit": "micro",
+ "items_total": 60,
+ "case_items": 18,
+ "plan": {
+  "cog": {
+   "1": 5,
+   "2": 36,
+   "3": 19
+  },
+  "negatives": {
+   "count": 7,
+   "concepts": [
+    "matrix-function",
+    "gingival-inflammation",
+    "hepatitis-routes",
+    "fungal-forms",
+    "ribosomal-target",
+    "mucosal-antibody",
+    "sterility-endpoint"
+   ]
+  },
+  "notes": [
+   "Draft the five cases first, then one standalone per concept. Siblings include case slots. Concept references cover both tasks. Choose the subset supporting each item and all its explanations.",
+   "Use clinical stems within the listed CCs. Reserve negative formats for the named standalones. Keep case items independently answerable and avoid giving away later answers in explanations.",
+   "Focus on host defenses and microbial mechanisms. Do not infer systemic disease from a single oral finding, prescribe medication or specify sterilizer settings."
+  ]
+ },
+ "sections": [
+  {
+   "sec": "micro-biofilm",
+   "standalone": 4,
+   "in_cases": 2,
+   "fk": [
+    "FK7",
+    "FK5"
+   ],
+   "cc": [
+    "CC4",
+    "CC22"
+   ]
+  },
+  {
+   "sec": "micro-pathogens",
+   "standalone": 5,
+   "in_cases": 4,
+   "fk": [
+    "FK7",
+    "FK5"
+   ],
+   "cc": [
+    "CC4",
+    "CC22",
+    "CC18"
+   ]
+  },
+  {
+   "sec": "micro-bacteria",
+   "standalone": 5,
+   "in_cases": 1,
+   "fk": [
+    "FK7",
+    "FK5"
+   ],
+   "cc": [
+    "CC18",
+    "CC4",
+    "CC22"
+   ]
+  },
+  {
+   "sec": "micro-viruses",
+   "standalone": 7,
+   "in_cases": 1,
+   "fk": [
+    "FK7",
+    "FK5"
+   ],
+   "cc": [
+    "CC4",
+    "CC18",
+    "CC23",
+    "CC51"
+   ]
+  },
+  {
+   "sec": "micro-fungi",
+   "standalone": 3,
+   "in_cases": 2,
+   "fk": [
+    "FK7",
+    "FK5"
+   ],
+   "cc": [
+    "CC4",
+    "CC23",
+    "CC18"
+   ]
+  },
+  {
+   "sec": "micro-innate",
+   "standalone": 4,
+   "in_cases": 2,
+   "fk": [
+    "FK5",
+    "FK7"
+   ],
+   "cc": [
+    "CC18",
+    "CC22",
+    "CC23"
+   ]
+  },
+  {
+   "sec": "micro-adaptive",
+   "standalone": 5,
+   "in_cases": 3,
+   "fk": [
+    "FK5",
+    "FK7"
+   ],
+   "cc": [
+    "CC4",
+    "CC18",
+    "CC23",
+    "CC51"
+   ]
+  },
+  {
+   "sec": "micro-hypersensitivity",
+   "standalone": 4,
+   "in_cases": 2,
+   "fk": [
+    "FK5"
+   ],
+   "cc": [
+    "CC4",
+    "CC18",
+    "CC23",
+    "CC51"
+   ]
+  },
+  {
+   "sec": "micro-deficiency",
+   "standalone": 2,
+   "in_cases": 1,
+   "fk": [
+    "FK5",
+    "FK7"
+   ],
+   "cc": [
+    "CC4",
+    "CC18",
+    "CC23"
+   ]
+  },
+  {
+   "sec": "micro-sterility",
+   "standalone": 3,
+   "in_cases": 0,
+   "fk": [
+    "FK7"
+   ],
+   "cc": [
+    "CC51"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "concept": "oral-niches",
+   "sec": "micro-biofilm",
+   "refs": [
+    "OBF-1",
+    "OBF-2",
+    "OBF-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Explain why cheek and tooth samples can differ in the same mouth despite shared saliva."
+  },
+  {
+   "concept": "plaque-attachment",
+   "sec": "micro-biofilm",
+   "refs": [
+    "OBF-5",
+    "OBF-6",
+    "OBF-11",
+    "OMI-1"
+   ],
+   "hy": "Distinguish a surface coating from the cells that attach to it.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Trace a cell leaving mature plaque to its first reversible attachment elsewhere."
+  },
+  {
+   "concept": "matrix-function",
+   "sec": "micro-biofilm",
+   "refs": [
+    "OBF-7",
+    "OBF-8",
+    "OBF-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish functions of the hydrated matrix and its channels from mineralization of plaque."
+  },
+  {
+   "concept": "community-interactions",
+   "sec": "micro-biofilm",
+   "refs": [
+    "OBF-9",
+    "OBF-10",
+    "OMI-5"
+   ],
+   "hy": "Different organisms can change the conditions their neighbors experience.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Distinguish a density signal that changes gene expression from nutritional exchange in a mixed dental biofilm."
+  },
+  {
+   "concept": "mutans-adhesion",
+   "sec": "micro-pathogens",
+   "refs": [
+    "OMI-1",
+    "OBF-5"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Identify the bacterial binding partner when the stem supplies salivary agglutinin on enamel."
+  },
+  {
+   "concept": "sugar-fates",
+   "sec": "micro-pathogens",
+   "refs": [
+    "OMI-2",
+    "OMI-3"
+   ],
+   "hy": "Separate the building material for plaque from the acid that attacks enamel.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Use plaque composition and acid production to distinguish two metabolic fates of dietary sucrose."
+  },
+  {
+   "concept": "hidden-decay",
+   "sec": "micro-pathogens",
+   "refs": [
+    "OMI-3",
+    "OMI-4"
+   ],
+   "hy": "Surface size can underestimate internal destruction.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Reconcile a small enamel defect with extensive decay beneath it."
+  },
+  {
+   "concept": "gingival-inflammation",
+   "sec": "micro-pathogens",
+   "refs": [
+    "OMI-5",
+    "OMI-6",
+    "OMI-7",
+    "OMI-3"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Identify the exception among microbial triggers of inflammation at a plaque-covered gingival margin."
+  },
+  {
+   "concept": "periodontal-damage",
+   "sec": "micro-pathogens",
+   "refs": [
+    "OMI-7",
+    "OMI-8",
+    "OMI-9",
+    "OMI-10"
+   ],
+   "hy": "Separate gingival inflammation from loss of tooth support.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Use loss of supporting tissues and exposed root surface to explain mobility and a second site for decay."
+  },
+  {
+   "concept": "gram-envelope",
+   "sec": "micro-bacteria",
+   "refs": [
+    "BCT-1",
+    "BCT-2",
+    "BCT-3",
+    "BCT-5",
+    "OMI-6"
+   ],
+   "hy": "Relate the Gram stain to the layers around a cell.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Predict wall thickness and membrane arrangement from a Gram stain of an oral isolate."
+  },
+  {
+   "concept": "toxin-origin",
+   "sec": "micro-bacteria",
+   "refs": [
+    "BCT-5",
+    "BCT-6",
+    "BCT-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish a protein that disrupts inhibitory signaling in tetanus from an inflammatory wall component."
+  },
+  {
+   "concept": "wall-crosslinks",
+   "sec": "micro-bacteria",
+   "refs": [
+    "BCT-1",
+    "BCT-8",
+    "BCT-9",
+    "BCT-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish a drug acting on a cross-linking enzyme from one binding a wall precursor."
+  },
+  {
+   "concept": "ribosomal-target",
+   "sec": "micro-bacteria",
+   "refs": [
+    "BCT-11",
+    "BCT-12",
+    "BCT-13"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Given an oral infection history, distinguish 50S inhibitors from a drug acting on the smaller subunit."
+  },
+  {
+   "concept": "selective-toxicity",
+   "sec": "micro-bacteria",
+   "refs": [
+    "BCT-8",
+    "BCT-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Identify the bacterial structure absent in human cells that explains selective wall inhibition."
+  },
+  {
+   "concept": "herpes-latency",
+   "sec": "micro-viruses",
+   "refs": [
+    "VRL-1",
+    "VRL-2",
+    "VRL-3"
+   ],
+   "hy": "A new outbreak may reflect persistence between episodes.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Compare a recurrent lip blister with painful facial shingles after childhood chickenpox. Explain the shared process."
+  },
+  {
+   "concept": "varicella-contact",
+   "sec": "micro-viruses",
+   "refs": [
+    "VRL-3",
+    "VRL-4"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "focus": "Assume transmission from a shingles lesion to a susceptible person. Identify the primary disease."
+  },
+  {
+   "concept": "ebv-reservoir",
+   "sec": "micro-viruses",
+   "refs": [
+    "VRL-5",
+    "VRL-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Link oral hairy leukoplakia in AIDS to the usual cellular reservoir of the associated virus."
+  },
+  {
+   "concept": "hpv-control",
+   "sec": "micro-viruses",
+   "refs": [
+    "VRL-7",
+    "VRL-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Identify the control lost when E6 and E7 act in an HPV-associated oropharyngeal tumor."
+  },
+  {
+   "concept": "retroviral-template",
+   "sec": "micro-viruses",
+   "refs": [
+    "VRL-10",
+    "VRL-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Explain how HIV and HBV can share a polymerase activity despite carrying different genomes."
+  },
+  {
+   "concept": "hepatitis-routes",
+   "sec": "micro-viruses",
+   "refs": [
+    "VRL-11",
+    "VRL-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "focus": "Distinguish hepatitis viruses associated with blood exposure from one typically acquired by ingestion."
+  },
+  {
+   "concept": "delta-dependence",
+   "sec": "micro-viruses",
+   "refs": [
+    "VRL-12"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Identify the coinfecting virus needed by HDV in a dental history."
+  },
+  {
+   "concept": "candida-balance",
+   "sec": "micro-fungi",
+   "refs": [
+    "MYC-1",
+    "MYC-2",
+    "MYC-3",
+    "MYC-4",
+    "VRL-9"
+   ],
+   "hy": "Combine the local findings with the conditions favoring overgrowth.",
+   "siblings": 2,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Compare oral carriage in a healthy adult with new plaques after antibacterial therapy. Infer what changed."
+  },
+  {
+   "concept": "fungal-structure",
+   "sec": "micro-fungi",
+   "refs": [
+    "MYC-5",
+    "MYC-6",
+    "MYC-7",
+    "BCT-1",
+    "BCT-8",
+    "BCT-9"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Identify the characteristic fungal membrane sterol in a report on oral yeast."
+  },
+  {
+   "concept": "fungal-forms",
+   "sec": "micro-fungi",
+   "refs": [
+    "MYC-6",
+    "MYC-7",
+    "MYC-8",
+    "MYC-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Compare budding, pseudohyphae and mold filaments in the differential for a fungal lesion."
+  },
+  {
+   "concept": "saliva-wall",
+   "sec": "micro-innate",
+   "refs": [
+    "OBF-3",
+    "INN-1",
+    "INN-2",
+    "BCT-2",
+    "BCT-3"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Infer which bacterial envelope better shields the lysozyme substrate and distinguish the action of defensins."
+  },
+  {
+   "concept": "phagocyte-traffic",
+   "sec": "micro-innate",
+   "refs": [
+    "INN-4",
+    "INN-5",
+    "INN-6",
+    "INN-7",
+    "INN-10"
+   ],
+   "hy": "Distinguish arrival, uptake and intracellular destruction.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Explain the major cellular component of pus from a dental abscess."
+  },
+  {
+   "concept": "complement-outcomes",
+   "sec": "micro-innate",
+   "refs": [
+    "INN-9",
+    "INN-10",
+    "INN-11"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Separate C3b coating from C5a recruitment and C5b-dependent pore formation."
+  },
+  {
+   "concept": "innate-recognition",
+   "sec": "micro-innate",
+   "refs": [
+    "INN-3",
+    "INN-8",
+    "ADP-3"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Contrast sensing bacterial patterns with innate destruction of virus-infected cells."
+  },
+  {
+   "concept": "t-cell-recognition",
+   "sec": "micro-adaptive",
+   "refs": [
+    "ADP-1",
+    "ADP-3",
+    "ADP-4",
+    "ADP-5",
+    "IDF-8"
+   ],
+   "hy": "Match the presenting cell, MHC molecule and responder.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Match presentation by a B cell seeking T-cell help with the MHC class and responding lymphocyte."
+  },
+  {
+   "concept": "antibody-domains",
+   "sec": "micro-adaptive",
+   "refs": [
+    "ADP-2",
+    "ADP-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "dx",
+   "focus": "Identify the antibody region available to a phagocyte when IgG has already bound a microbe."
+  },
+  {
+   "concept": "memory-response",
+   "sec": "micro-adaptive",
+   "refs": [
+    "ADP-5",
+    "ADP-6",
+    "ADP-11"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Interpret an early pentameric antibody response following a first encounter with a protein antigen."
+  },
+  {
+   "concept": "class-switch",
+   "sec": "micro-adaptive",
+   "refs": [
+    "ADP-2",
+    "ADP-7",
+    "ADP-10",
+    "HYS-2"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Identify what stays constant when an antigen-specific clone switches to IgE."
+  },
+  {
+   "concept": "mucosal-antibody",
+   "sec": "micro-adaptive",
+   "refs": [
+    "ADP-8",
+    "ADP-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Distinguish secretory IgA features from those of the predominant serum immunoglobulin."
+  },
+  {
+   "concept": "ige-sensitization",
+   "sec": "micro-hypersensitivity",
+   "refs": [
+    "HYS-1",
+    "HYS-2",
+    "HYS-3",
+    "HYS-4"
+   ],
+   "hy": "Separate initial priming from mediator release on reexposure.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Explain how a small drug molecule can initiate sensitization after carrier binding."
+  },
+  {
+   "concept": "fixed-target",
+   "sec": "micro-hypersensitivity",
+   "refs": [
+    "HYS-6",
+    "HYS-7",
+    "HYS-8"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Identify the site of antigen binding in a documented ABO mismatch in a surgical history."
+  },
+  {
+   "concept": "complex-injury",
+   "sec": "micro-hypersensitivity",
+   "refs": [
+    "HYS-6",
+    "HYS-8",
+    "HYS-9"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Weigh systemic symptoms and deposited complexes against a competing mechanism that also activates complement."
+  },
+  {
+   "concept": "delayed-contact",
+   "sec": "micro-hypersensitivity",
+   "refs": [
+    "HYS-5",
+    "HYS-10",
+    "HYS-11",
+    "HYS-3"
+   ],
+   "hy": "T cells can injure tissue through different mechanisms.",
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Identify the responding cells in a documented cytotoxic form of contact sensitivity."
+  },
+  {
+   "concept": "defense-defect",
+   "sec": "micro-deficiency",
+   "refs": [
+    "IDF-2",
+    "IDF-3",
+    "IDF-4",
+    "IDF-6",
+    "INN-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 3,
+   "phase": "dx",
+   "focus": "Use preserved ingestion, poor intracellular killing and granulomas to distinguish a phagocyte defect from an antibody deficiency."
+  },
+  {
+   "concept": "acquired-deficiency",
+   "sec": "micro-deficiency",
+   "refs": [
+    "IDF-1",
+    "IDF-7",
+    "IDF-8",
+    "IDF-10",
+    "IDF-11",
+    "IDF-3",
+    "IDF-4",
+    "ADP-4"
+   ],
+   "hy": null,
+   "siblings": 2,
+   "cog": 2,
+   "phase": "dx",
+   "focus": "Explain why an elevated total leukocyte count can coexist with impaired defense in chronic myelogenous leukemia."
+  },
+  {
+   "concept": "sterility-endpoint",
+   "sec": "micro-sterility",
+   "refs": [
+    "SPO-1",
+    "SPO-2",
+    "SPO-3",
+    "SPO-7"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "focus": "Separate claims about disinfection or growth arrest from evidence of sterilization."
+  },
+  {
+   "concept": "endospore-state",
+   "sec": "micro-sterility",
+   "refs": [
+    "SPO-4",
+    "SPO-5",
+    "SPO-6"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 1,
+   "phase": "prev",
+   "focus": "Identify the dormant bacterial form relevant to instrument sterilization."
+  },
+  {
+   "concept": "prion-distinction",
+   "sec": "micro-sterility",
+   "refs": [
+    "SPO-8",
+    "SPO-9",
+    "SPO-10"
+   ],
+   "hy": null,
+   "siblings": 1,
+   "cog": 2,
+   "phase": "prev",
+   "focus": "Explain why ordinary sterilization alone cannot establish prion inactivation. Avoid protocol questions."
+  }
+ ],
+ "cases": [
+  {
+   "id": "c-micro-0001",
+   "units": [
+    "micro"
+   ],
+   "box": {
+    "patient": "Female, 19 years old",
+    "cc": "“Food has caught in my lower back tooth for a month.”",
+    "hx": [
+     "No regular medications.",
+     "Orthodontic treatment ended last year.",
+     "Sips a sucrose-sweetened drink between classes."
+    ],
+    "findings": [
+     "Visible plaque on posterior teeth.",
+     "Small occlusal defect on tooth 30. A bitewing shows a larger radiolucency in the underlying dentin."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "hidden-decay",
+     "refs": [
+      "OMI-3",
+      "OMI-4"
+     ],
+     "cog": 3,
+     "focus": "Use both the surface and imaging findings to infer where acid damage has spread faster."
+    },
+    {
+     "phase": "dx",
+     "concept": "sugar-fates",
+     "refs": [
+      "OMI-2",
+      "OMI-3"
+     ],
+     "cog": 2,
+     "focus": "Identify the food-derived substrate that can enter plaque dextran after sucrose cleavage."
+    },
+    {
+     "phase": "dx",
+     "concept": "plaque-attachment",
+     "refs": [
+      "OBF-5",
+      "OBF-6",
+      "OMI-1"
+     ],
+     "cog": 2,
+     "focus": "After cleaning, identify the origin of the new surface film that provides binding sites."
+    }
+   ]
+  },
+  {
+   "id": "c-micro-0002",
+   "units": [
+    "micro"
+   ],
+   "box": {
+    "patient": "Male, 53 years old",
+    "cc": "“My gums have bled when I brush for six months.”",
+    "hx": [
+     "No regular medications.",
+     "Last cleaning three years ago.",
+     "No known allergies."
+    ],
+    "findings": [
+     "Heavy cervical deposits. Bleeding and deep pockets near tooth 19.",
+     "Tooth 19 is mobile. Local bone loss is visible on the radiograph."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "periodontal-damage",
+     "refs": [
+      "OMI-7",
+      "OMI-8",
+      "OMI-10"
+     ],
+     "cog": 2,
+     "focus": "Identify the attachment structures whose damage best explains the mobility."
+    },
+    {
+     "phase": "dx",
+     "concept": "community-interactions",
+     "refs": [
+      "OBF-9",
+      "OMI-5"
+     ],
+     "cog": 3,
+     "focus": "Reconcile surface aerobes with anaerobes deeper in the obstructed gingival space."
+    },
+    {
+     "phase": "dx",
+     "concept": "gingival-inflammation",
+     "refs": [
+      "OMI-5",
+      "OMI-6",
+      "OMI-7"
+     ],
+     "cog": 2,
+     "focus": "Relate proteases in the crevice to the inflammatory findings without attributing disease to one species."
+    },
+    {
+     "phase": "dx",
+     "concept": "gram-envelope",
+     "refs": [
+      "BCT-3",
+      "BCT-5",
+      "OMI-6"
+     ],
+     "cog": 3,
+     "focus": "Supply a pink Gram stain from the pocket. Predict which membrane fraction could contribute lipid A to the local inflammatory response."
+    }
+   ]
+  },
+  {
+   "id": "c-micro-0003",
+   "units": [
+    "micro"
+   ],
+   "box": {
+    "patient": "Female, 38 years old",
+    "cc": "“I have had white patches on my tongue for a week.”",
+    "hx": [
+     "HIV infection with documented AIDS.",
+     "No recent antibiotic use.",
+     "Wears a removable partial denture."
+    ],
+    "findings": [
+     "White patches on the tongue and palate. Oral candidiasis confirmed.",
+     "CD4 count markedly reduced. Serum IgG and IgM within reference ranges."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "candida-balance",
+     "refs": [
+      "MYC-1",
+      "MYC-3",
+      "MYC-4",
+      "VRL-9"
+     ],
+     "cog": 3,
+     "focus": "Compare earlier asymptomatic Candida carriage with current disease as CD4 cells decline despite no antibiotics."
+    },
+    {
+     "phase": "dx",
+     "concept": "acquired-deficiency",
+     "refs": [
+      "IDF-1",
+      "IDF-3",
+      "IDF-4",
+      "IDF-8",
+      "ADP-4"
+     ],
+     "cog": 3,
+     "focus": "Use history and immunoglobulins to distinguish the documented T-cell loss from arrested B-cell maturation. Avoid ruling out coexisting IgA deficiency."
+    },
+    {
+     "phase": "dx",
+     "concept": "fungal-structure",
+     "refs": [
+      "MYC-5",
+      "BCT-1",
+      "BCT-8",
+      "BCT-9"
+     ],
+     "cog": 2,
+     "focus": "Contrast the organism’s wall with the usual bacterial target of penicillins."
+    },
+    {
+     "phase": "dx",
+     "concept": "t-cell-recognition",
+     "refs": [
+      "ADP-4",
+      "ADP-5",
+      "IDF-8"
+     ],
+     "cog": 3,
+     "focus": "Trace how fewer helper cells could affect a new protein-specific B-cell response even with normal baseline serum IgG."
+    }
+   ]
+  },
+  {
+   "id": "c-micro-0004",
+   "units": [
+    "micro"
+   ],
+   "box": {
+    "patient": "Male, 27 years old",
+    "cc": "“The blisters on my lip came back two days ago.”",
+    "hx": [
+     "Similar episodes each year during final exams.",
+     "No regular medications.",
+     "Third molars removed at age 21."
+    ],
+    "findings": [
+     "Small blisters and crusts at the upper lip. HSV-1 detected in the lesion.",
+     "No intraoral ulcers."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "herpes-latency",
+     "refs": [
+      "VRL-1",
+      "VRL-2"
+     ],
+     "cog": 2,
+     "focus": "Locate the site where the virus can persist between episodes."
+    },
+    {
+     "phase": "dx",
+     "concept": "innate-recognition",
+     "refs": [
+      "INN-8",
+      "ADP-3"
+     ],
+     "cog": 3,
+     "focus": "Distinguish early innate killing from antigen-specific killing when both can lead to apoptosis. Supply the recognition clue in the stem."
+    },
+    {
+     "phase": "dx",
+     "concept": "memory-response",
+     "refs": [
+      "ADP-5",
+      "ADP-6",
+      "ADP-11"
+     ],
+     "cog": 3,
+     "focus": "For a specified viral protein, compare the timing and predominant antibody of a typical recall response with first exposure. Do not infer titers from a lesion."
+    }
+   ]
+  },
+  {
+   "id": "c-micro-0005",
+   "units": [
+    "micro"
+   ],
+   "box": {
+    "patient": "Female, 46 years old",
+    "cc": "“The skin around my mouth has itched for two days.”",
+    "hx": [
+     "Recurrent rash after contact with rubber products.",
+     "Prior immediate hives after penicillin, confirmed IgE-mediated.",
+     "No current medications.",
+     "Dental impression taken three days ago."
+    ],
+    "findings": [
+     "Redness where a rubber component contacted the skin. No symptoms during the visit.",
+     "Previous evaluation documented delayed allergic contact dermatitis to that material."
+    ]
+   },
+   "items": [
+    {
+     "phase": "dx",
+     "concept": "delayed-contact",
+     "refs": [
+      "HYS-3",
+      "HYS-5",
+      "HYS-10",
+      "HYS-11"
+     ],
+     "cog": 3,
+     "focus": "Use the prior diagnosis and symptom sequence to distinguish T-cell injury from the late phase of an immediate reaction."
+    },
+    {
+     "phase": "dx",
+     "concept": "ige-sensitization",
+     "refs": [
+      "HYS-2",
+      "HYS-3",
+      "HYS-4"
+     ],
+     "cog": 2,
+     "focus": "For the earlier penicillin reaction, identify the molecular event causing rapid histamine release."
+    },
+    {
+     "phase": "dx",
+     "concept": "phagocyte-traffic",
+     "refs": [
+      "INN-4",
+      "INN-5",
+      "INN-10"
+     ],
+     "cog": 2,
+     "focus": "Given a local C5a gradient in the inflamed skin, without attributing it to a specific hypersensitivity type, distinguish directed movement from passage through a vessel wall."
+    },
+    {
+     "phase": "dx",
+     "concept": "class-switch",
+     "refs": [
+      "HYS-2",
+      "ADP-2",
+      "ADP-7",
+      "ADP-10"
+     ],
+     "cog": 3,
+     "focus": "For the penicillin sensitization, predict the change in binding to mast cells when an IgM clone switches to IgE while recognizing the same epitope."
+    }
+   ]
+  }
+ ]
+}

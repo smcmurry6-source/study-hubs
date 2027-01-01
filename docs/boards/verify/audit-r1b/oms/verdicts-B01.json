@@ -1,0 +1,92 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation says bone has been exposed for 13 weeks, but the box gives only the extraction date, a socket that 'never healed', and exposed bone today. The more-than-8-weeks criterion is implied, not stated.",
+    "suggestion": "Add to History or Findings: 'bone has been visible in the socket since the extraction'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The later stems in this set name AAOMS and continuing zoledronic acid, which points to MRONJ if a student reads ahead.",
+    "suggestion": "Acceptable for a case set. Optionally drop 'According to AAOMS 2022' from R02."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option A (post, core and crown) is ruled out by the words 'not restorable' in the box, so it takes no knowledge of antiresorptive guidance to discard.",
+    "suggestion": "Replace A with 'Leave tooth 3 untreated and observe it until it causes pain'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A, B and C are all variants of 'place an implant'; D is the only option that says not to, and it is also the only one with a time qualifier tied to the case. D can be picked as the odd one out, helped by the surgery-avoidance theme of R02.",
+    "suggestion": "Use a balanced 2x2 set, for example: A 'Yes, after informed consent about the small added risk'; B 'Yes, after a 2-month pause in zoledronic acid'; C 'No, because she has had radiation to the lumbar spine'; D 'No, while she receives IV zoledronic acid for cancer'. Update the why lines to match."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that leaves warfarin and INR unchanged; A, B and D all reduce anticoagulation.",
+    "suggestion": "Optionally replace A with 'Stop warfarin and bridge with enoxaparin until the day after', a common error with mechanical valves that also changes therapy in a different way, with a why line saying bridging is not needed for a simple extraction at this INR."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "He takes warfarin, and azithromycin carries a label caution about potentiating warfarin. A single dose is not expected to matter, but the rationale does not say so.",
+    "suggestion": "Add one sentence to the explanation: a single azithromycin dose is not expected to change his INR meaningfully."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Oozing' and 'his mouth keeps filling with blood' describe different severities; the second could be read as uncontrolled bleeding and make D look right.",
+    "suggestion": "Say 'the socket of tooth 30 has started oozing again and he keeps tasting blood'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Following SDCEP guidance' names a Scottish guideline that US INBDE candidates may not know; pressure first does not depend on it.",
+    "suggestion": "Drop the phrase from the stem and keep SDCEP in the cited facts."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B ('rinse vigorously') and C ('lie flat') are easy to discard. This is acceptable at difficulty 1.",
+    "suggestion": "Optionally replace C with 'Skip tonight's warfarin dose and call back in the morning', a more tempting error."
+   }
+  ]
+ }
+]

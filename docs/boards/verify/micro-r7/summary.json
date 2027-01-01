@@ -1,0 +1,67 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-micro-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "B is also defensible. Pioneer bacteria can bind firmly to the acquired pellicle through specific adhesin–receptor interactions before building a matrix. Matrix secretion can reinforce that attachment. OBF-6 describes a transition during EPS production and does not establish that secretion must precede stable binding. The explanation acknowledges overlap but rules out B on the basis of a strict sequence.",
+          "suggestion": "Ask what the extracellular matrix does after initial attachment. Key its role in helping cells remain in place, and update the explanation, option feedback and cue to avoid implying that firm adhesion requires prior matrix secretion."
+        },
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A can be reconstructed without knowing the biology. B, C and D each swap a different adjacent pair in A. For every pair of events, at least three options agree on the order in A.",
+          "suggestion": "Use four distinct proposed matrix functions. If retaining a sequence question, balance the pairwise orders so the consensus order does not reveal the key."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "high",
+          "detail": "C is defensible alongside B. Pioneer bacteria can bind firmly to acquired pellicle through specific adhesin–receptor interactions before secreting a substantial matrix. OBF-6 links matrix production with the transition to a sessile lifestyle in a general biofilm model. It does not establish that matrix secretion must precede stable attachment in dental plaque. The explanation incorrectly rules out C on that basis.",
+          "suggestion": "Replace 'Stable attachment' in all four sequences with 'Cell clusters embedded in the secreted matrix'. Keep B and update the explanation, C rationale and memory cue to distinguish matrix accumulation around clusters from firm binding of individual cells to the pellicle."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

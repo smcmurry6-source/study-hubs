@@ -1,0 +1,134 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box is decorative: the answer is pure recall of premolar canal counts, and no finding changes it.",
+        "suggestion": "Optional: set cognitive level to 1, or trim the findings."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation, why B and the memory cue say 'enriched roughly 12-fold in laminin-332' with no comparator; the source compares it with other oral epithelium.",
+        "suggestion": "Say 'about 12-fold more laminin-332 than other oral epithelium' at least once."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "'Paired with Type I hemidesmosomes' appears in all four options, so it adds reading load without discriminating.",
+        "suggestion": "Move it to the stem and leave only lamina composition and hemidesmosome distribution in the options."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and D recommend the same correct next step and differ only in 40% versus 20%, so the last discrimination is a recalled number (cited from the discussion of a single case report), not the clinical point that a negative film does not exclude a stone. 40% is still wrong for submandibular stones, so the key stands.",
+        "suggestion": "Consider contrasting 'a minority are radiolucent, so a stone is not excluded' with 'nearly all are radiopaque, so a stone is excluded', keeping the 20%/40% figures in the explanation."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Before further imaging' in B and C signals an obviously premature step.",
+        "suggestion": "Reword to 'transoral floor-of-mouth exploration is indicated next', parallel to A and D."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The finding 'extending 9 mm toward the midline' does not state its starting point, although the 5 mm rule is measured from the lateral tongue border.",
+        "suggestion": "Write 'extending 9 mm medially from the lateral tongue border'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "A statement does not 'predict' spread.",
+        "suggestion": "Use 'Which statement best describes the expected pattern of cervical lymphatic spread for this lesion?'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem asks for a mechanism covering both the negative tests and the later file pain, but B and C explain only the negative tests, so they can be dropped on logic alone.",
+        "suggestion": "Add a pain clause to B and C, e.g. B: '...while deep C fibers were sensitized', and recheck that each stays wrong."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why B call A-delta fibers 'thick myelinated'. They are thick only relative to C fibers; standard teaching calls them thinly myelinated.",
+        "suggestion": "Say 'larger, myelinated A-delta fibers'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quoted 22q11.2 passage lists palate, cardiac, velopharyngeal, facial and developmental features but not thymic hypoplasia or hypocalcemia, and the pouch record does not mention the deletion. The link the key relies on is correct but is not in the quotes.",
+        "suggestion": "Add a source quote tying 22q11.2 deletion to thymic and parathyroid hypoplasia."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The parents ask whether to remove the tooth, but the explanation only hints at 'conservative' counseling and never says how primary versus supernumerary is confirmed or when removal is considered.",
+        "suggestion": "Add one sourced sentence: confirm with a radiograph when feasible, keep a stable tooth, and consider removal for marked mobility with aspiration risk."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'During the opening 30 postnatal days' is awkward.",
+        "suggestion": "Use 'within the first 30 days of life'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks for 'the typical surgical drainage approach if a mandibular molar infection had instead perforated medially' without saying whether the perforation is above or below the mylohyoid. Medial perforation can reach either space, with opposite approaches, so the question as asked has no single answer; the options have to supply the missing condition. It also joins two unrelated questions, the second hypothetical and not tied to the box.",
+        "suggestion": "State the level, e.g. '...if the infection had instead perforated the medial cortex above the mylohyoid attachment', and make the second half of each option 'drainage is typically intraoral' or 'drainage is typically extraoral (transcervical)'; revise the why lines to match. Or drop the hypothetical and test only the buccinator route."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The key and all four options turn on 'inferior to the mandibular buccinator attachment = buccal space', but ODI-6's own conditions say this mapping is not spelled out in the quote and to keep stems to the principle. The anatomy is correct, but the cited evidence does not support the direction being keyed.",
+        "suggestion": "Add a source that states the mandibular mapping explicitly (below the attachment = buccal space, above = vestibular), or reword the options to the principle ODI-6 supports (vestibular side of the buccinator versus beyond it)."
+      }
+    ]
+  }
+]

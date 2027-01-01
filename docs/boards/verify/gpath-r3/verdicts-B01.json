@@ -1,0 +1,51 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem assumes prolonged bleeding. The patient reports bleeding on brushing over a week, which describes recurrence but gives no duration for any episode. Localized gingival inflammation could account for bleeding on brushing even if each episode stops promptly. D is the best mechanism for a possible drug contribution.",
+        "suggestion": "Ask “Given the platelet count, which effect of his medication could contribute to the bleeding he reports?” This keeps D and avoids implying that delayed hemostasis has been observed."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A and D say “suggests,” while their explanations address whether the findings establish infection or stalled repair. C remains best supported.",
+        "suggestion": "Explain that periodontal disease concerns a separate site and that day-three pain without a trend gives little information about repair. Contrast those weak clues with the month of thirst and frequent urination supporting C."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  }
+]

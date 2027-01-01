@@ -1,0 +1,248 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0215",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "current",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The 10.5 mm of room assumes the implant sits level with the crest, which the stem never says. An implant placed slightly below the crest, or a drill that cuts past its marked depth, would use up the 0.5 mm to spare.",
+          "suggestion": "Add to the stem: 'The top of the implant will sit level with the crest.'"
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The item picks an implant length next to the nerve canal from a panoramic image alone. Cross-sectional imaging (cone beam CT) is widely advised for implant sites close to the canal, and the explanation doesn't mention it.",
+          "suggestion": "Add one line to the explanation: 'A cone beam CT measures the site directly and is often used when the canal is close.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A student who subtracts first (15 - 2 = 13, then 13 / 1.2 = 10.8) also lands on B, so the common wrong order of steps isn't caught. The why line for D also leaves out where 13 comes from.",
+          "suggestion": "Optional: say in the explanation that the 2 mm is a real distance, so it comes off after dividing. Reword D's why: 'This is 15 minus 2, which treats the enlarged 15 mm as real.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0217",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The head-position geometry doesn't work for the tooth named. Tipping the chin down turns the head about an ear-to-ear axis, which raises a level beam's angle to the teeth only when the beam comes from the front. For an upper molar the beam comes from the cheek side, about 70 to 90 degrees from the midline. There, a 30-degree chin tuck gives only about 0 to 10 degrees of vertical angle, and none when the beam is straight from the side; it mostly rotates the teeth in the image. So the explanation ('with the chin down, a level beam meets the upper teeth from above') teaches a setup that would not give the angle the stem asks for. For a molar the patient has to lean the head sideways, toward the x-ray unit. D is still the best of the four only because A and B are unsafe and C is no better.",
+          "suggestion": "Change the tooth to one the beam reaches from the front: 'An upper central incisor image needs the beam to come from above...'. The key, options, explanation and why lines then hold, and C's why should say 'lower front tooth'. Or keep the molar and change C and D to 'have the patient lean the head away from the unit' and 'have the patient lean the head toward the unit', then rewrite the explanation and the why lines to match."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed quotes support 'the patient tilts their head' but not which way. The direction rests on the record's own geometry note, which is stated for upper and lower views in general and doesn't separate front teeth from back teeth.",
+          "suggestion": "Limit that note in RXS-24 to front teeth, and add that back teeth need a sideways lean."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A carries two errors (tilted, and at arm's length), so it is easier to rule out than B.",
+          "suggestion": "Optional: make A 'Tilt the unit down and keep it close to the patient', so it tests only the tilt."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Aimed higher' and 'aimed lower' can be read as moving the tube head up or as pointing it upward. Pointing it up from the same spot would change the vertical angle and distort the bone level; what is meant is moving the beam up to cover the sensor.",
+          "suggestion": "Use 'with the beam moved up' and 'with the beam moved down' in D and B, and 'move the beam up' in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "In the image the sensor sits low: the bite tab is above the middle, and the space from the upper cusps to the top edge is about the same as from the lower cusps to the lower bone crest. With the sensor in the same place, a healthy upper crest would fall about at the top edge of the image, and a crest that has moved toward the root tips from bone loss would be off it. The claim that raising the beam alone will show the upper bone is optimistic. The band's edge also slopes, so the beam was slightly rotated too.",
+          "suggestion": "Drop 'and the sensor in the same place' from B and D, and write D as 'Retake it with the beam moved up to cover the whole sensor'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D breaks the pattern of the other three. 'More called decayed' doesn't say whether it means sound surfaces or all surfaces.",
+          "suggestion": "Reword D: 'The same number of decayed surfaces missed, and more sound surfaces called decayed'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Few patients at a clinic have tooth decay' isn't needed to reach the key; only the explanation uses it.",
+          "suggestion": "Fine to keep as background, or cut it and start with 'A dentist plans to add...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A lesion this size would usually be biopsied or sent to a surgeon first, and small cementoblastomas have been removed with the tooth kept after root canal treatment and root-end surgery. No option offers either, and C's why doesn't say that keeping the tooth is not the usual care.",
+          "suggestion": "Ask for the 'definitive treatment', and add to C's why: 'The usual treatment takes the tooth too.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C both name a growth at the second molar roots, which tells the student where the lesion is and narrows the item to 'keep or remove the tooth'.",
+          "suggestion": "Acceptable, since the finding is obvious in the image. No change needed unless a harder item is wanted."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited record supports 3.1 mSv a year but not the 17 microsievert panoramic dose. The stem gives that as this unit's own figure, so the key doesn't depend on it.",
+          "suggestion": "Optional: cite a dose record that shows 17 microsieverts is a typical panoramic dose."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0216",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that says the 2D images failed ('can't be located'), which nearly restates the rule for a scan. A student can match the wording without weighing the four patients.",
+          "suggestion": "Give the finding instead of the conclusion: 'A 13-year-old whose unerupted upper canine overlaps the lateral incisor root on the 2D images'. Have the explanation say the 2D images can't show which side it is on or whether the root is damaged."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The two 2026 quotes under RXS-22 are sentence fragments ('Patients without evidence', 'surfaces cannot be visualized or'). As printed they don't support the claim by themselves; the full sentence shown is from the 2012 guide.",
+          "suggestion": "Replace the fragments with the full 2026 table wording if it can be copied."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The rule is in quotation marks as if copied from a state's regulations, but it is a made-up rule. The cited Oregon text is worded differently and has an exemption the item leaves out.",
+          "suggestion": "Drop the quotation marks: 'a state that requires patients under 18 to wear a thyroid collar for images taken with a sensor inside the mouth'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem gives both the rule and the ADA position, so the item is mostly careful reading.",
+          "suggestion": "Consider difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

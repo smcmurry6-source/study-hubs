@@ -1,0 +1,722 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The AHA caution on cephalosporins names urticaria; the box says 'itchy rash, without hives', which is clear enough but leans on the student reading 'itchy rash' as non-urticarial.",
+          "suggestion": "Optional: state 'flat, itchy rash' or 'non-urticarial rash' in the box."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0107",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A is the longest and most hedged option; B-D each hinge on one false premise.",
+          "suggestion": "Optionally shorten A or lengthen the others to similar length."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Options A and B rest on plainly false premises (label warning is only about MAO inhibitors; propranolol is cardioselective) and both mean 'no change', so D is the only option that sounds like cautious practice.",
+          "suggestion": "Make a distractor plausible, e.g. 'Avoid epinephrine entirely and use plain mepivacaine because of the beta-blocker'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Options A (drain with no local anesthetic) and D (no radiograph) are implausible to a student who knows anesthesia and radiographs are safe, so only B competes with the key.",
+          "suggestion": "Make A and D more plausible, e.g. 'Extract now but avoid epinephrine-containing anesthetic'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D rest on myths (no anesthetic, no radiograph) and C on delay; the key is the only conventional plan.",
+          "suggestion": "Optional: strengthen distractors, e.g. 'Treat the tooth now only after the second trimester has passed'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D echoes 'sulfonylureas' and the explanation names this as the tempting wrong answer; D is easy to dismiss.",
+          "suggestion": "Optional: replace D with a more tempting premise, e.g. 'Proceed as usual, since a 3-dose course is too short to affect warfarin'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0102",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The rationale and why lines rest only on CKD. She also takes warfarin, and NSAIDs add bleeding risk with it, which is the more obvious reason to rule out B and C. Acetaminophen can also raise INR with sustained high doses, and her fluconazole is already pushing the INR up.",
+          "suggestion": "Mention the warfarin bleeding risk in the explanation for B and C, and note acetaminophen is limited to short-term use."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Her warfarin (with fluconazole) is an equally strong reason to avoid ibuprofen or naproxen (bleeding risk), but the explanation and why lines for A and D cite only kidney risk, so the teaching misses the second reason.",
+          "suggestion": "Add that NSAIDs also raise bleeding risk on warfarin to the explanation and the A and D why lines."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0103",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Definitive care is only 'not available until tomorrow', roughly a day. The guideline's wording is 'not immediately available' and its recommendation is conditional and may be a delayed prescription, so option B (no antibiotic, definitive care tomorrow) is defensible for a one-day wait in a patient with warfarin, fluconazole, CKD and a penicillin allergy. That leaves two arguable answers.",
+          "suggestion": "Make the delay clearly longer in the box (e.g. definitive care not available for 3 days) or state in the stem that the wait is long enough that she cannot be treated promptly; alternatively add a qualifier such as 'she cannot be seen again until Monday'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "R02 teaches that clindamycin is no longer recommended (AHA prophylaxis), while this item keys clindamycin (ADA 2019 pain/swelling guideline). Students may see a contradiction.",
+          "suggestion": "Add a line to the explanation that the two guidelines address different purposes (endocarditis prophylaxis vs treating infection), and that azithromycin is the other listed option."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key and C both say '3-7 days' while A and B say '7 days', which narrows the choice to two without pharmacology.",
+          "suggestion": "Give all options the same duration format."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0114",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option B is the longest and the only one naming a second drug; option C is a weak distractor.",
+          "suggestion": "Optionally make C 'Switch to cephalexin' or similar for a stronger distractor."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key A is the longest and most specific option, and the only one that names a guideline step with a dose.",
+          "suggestion": "Optionally lengthen D (for example, name its dose and duration) so the key is not the most detailed option."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0115",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three options are NSAIDs and one is acetaminophen, so the odd one out is the key.",
+          "suggestion": "Optionally add a fourth non-NSAID distractor, such as acetaminophen/codeine, or word the stem to test the reasoning."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0116",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Options are a factorial design: D is the only one combining both correct elements, so students can answer by elimination without knowing each element.",
+          "suggestion": "Vary the elements so the key is not simply the intersection of the others, e.g. add a distractor with a correct antifungal plus an unneeded steroid change."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Albuterol/fluticasone are not options, fine, but the item is very easy (one anticholinergic in a list of non-xerogenic drugs).",
+          "suggestion": "Optional: add a plausible distractor such as an antihistamine or a drug with weaker association."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The explanation and why-lines for B and D say he was given an opioid before any NSAID was tried, but the box never says that. Nothing shows first-line therapy was tried or failed, so continuing the opioid (D) or adding ibuprofen (B) is only excluded by an unstated fact.",
+          "suggestion": "Add to the box that he has taken no NSAID and that acetaminophen alone has not controlled the pain. Alternatively, drop the claim from the explanation and why-lines."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The boxed-warning quotes come from an acetaminophen/codeine label, not hydrocodone/acetaminophen; class wording is the same.",
+          "suggestion": "Cite the hydrocodone label if available."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem blends CDC and label statements, and the cited label quote comes from an acetaminophen/codeine label, not hydrocodone.",
+          "suggestion": "Optionally cite the hydrocodone/acetaminophen boxed warning."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0112",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Clarithromycin also raises hydrocodone and clonazepam levels (CYP3A), a relevant interaction in this patient, but only the simvastatin option is offered, so the key is still unambiguous.",
+          "suggestion": "Optional: mention it in the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says 'which problem', but clarithromycin also raises hydrocodone, clonazepam and tamsulosin levels through CYP3A. The options only offer one simvastatin-related answer, so the key is still unique.",
+          "suggestion": "Optionally say 'which problem with simvastatin'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 1 is labeled for a multi-step calculation.",
+          "suggestion": "Consider level 2."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C (postpone until the orthopedic surgeon clears the knee) overlaps with B's surgeon consultation, so a student could weigh them; only the 2026 ADA wording against routine delays separates them, and C's why line is thin.",
+          "suggestion": "Make C clearly wrong, e.g. 'Delay all dental care for 3 months after any joint surgery', and have its why line cite the no-routine-delay position."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D's absolute 'for every joint replacement' marks it wrong, and C is the only option that includes consulting the surgeon.",
+          "suggestion": "Soften D, e.g. 'Give no prophylaxis, since the ADA does not recommend it for joint replacements'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key D is the longest option and the only one with three coordinated actions.",
+          "suggestion": "Lengthen the distractors slightly or shorten D."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The nonopioid plan assumes NSAIDs are acceptable in a 70-year-old on lisinopril; the item does not say which nonopioid.",
+          "suggestion": "Optional: name acetaminophen with a short ibuprofen course, or leave as is."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0124",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Item is a standalone recall question with no tie to the patient box beyond smoking; nortriptyline is a second-line agent, which the explanation could say to teach the real tier.",
+          "suggestion": "Add 'nortriptyline is second-line' to the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0125",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Explanation cites under 0.05% for osteoporosis, but the cited record puts denosumab at 0.3% at 10 years, higher than the 0.05% figure. The text hedges with 'somewhat above', which understates 'almost an order of magnitude'.",
+          "suggestion": "Say 'osteoporosis-dose risk is low and far below cancer-dose risk' without the 0.05% figure, or note denosumab's higher long-term figure accurately."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D uses the absolute 'contraindicated', which makes it easy to eliminate.",
+          "suggestion": "Soften to 'Keep the root, since extraction raises osteonecrosis risk too much'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key B is the only option that gives a reason; C ('contraindicated') and D (2-year wait) are extreme.",
+          "suggestion": "Make distractors more plausible, e.g. a 3-4 month wait after the last dose."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Explanation uses <0.05% for osteoporosis, but denosumab is 0.3% at 10 years (MR-3), and the text calls it only 'somewhat above' the bisphosphonates; the source says almost an order of magnitude higher.",
+          "suggestion": "Say denosumab's osteoporosis risk is higher than bisphosphonates' but still well below cancer-dose risk."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0137",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Key A is the only option without a number and the only one stated as a principle, so students can pick it without knowing the CDC guidance. B and D are plainly too long, and C's refill is an obvious flaw. The stem asks 'how much' but the key gives no quantity.",
+          "suggestion": "Make every option a concrete quantity or duration (e.g. 3 days of tablets matching expected severe pain, 7 days, 10 days, 3 days plus a refill) and key the one matched to expected severe pain, or ask which principle sets the quantity and make all options principles."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C starts with 'a few days' supply', which is the CDC's own phrase, so only the refill makes it wrong.",
+          "suggestion": "Say so in C's why line, or drop the shared wording."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Sources differ (CDC: 'a few days or less'; ADA: rarely beyond 3 days; ADA policy: up to 7 days by statute). The stem names the CDC, which is good.",
+          "suggestion": "Keep the CDC attribution in the stem."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B starts with 'a few days' supply', which matches the CDC and ADA wording; only the refill makes it wrong. A student could hesitate.",
+          "suggestion": "Drop the refill clue or make B a clearly different quantity, e.g. a 30-tablet supply, so it fails on the same logic as the key."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0144",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Extending into the submandibular region' could be read as the rapid spread that the guideline sends to the ED; the stem does not say the spread is slow or that the airway is clear beyond 'breathes normally'.",
+          "suggestion": "Add 'swelling has developed over 2 days' to the findings."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Extending into the submandibular region' could be read as fascial space spread or rapid spread, which the guideline sends to urgent care.",
+          "suggestion": "State that swelling is not rapidly spreading, or say 'submandibular lymph nodes' only."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0139",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Distractors B, C and D are implausible given pinpoint pupils and slow breathing, so the item tests recognition more than the repeat-dose interval.",
+          "suggestion": "Use a more tempting distractor, such as giving a flumazenil-type reversal or stopping naloxone after one dose."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D (wait 10 more minutes) is implausible after 3 minutes of no response; key C is also the longest.",
+          "suggestion": "Make D a plausible error, such as giving flumazenil or stopping to wait for EMS before any further dose."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0126",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The guidance says shielding is 'no longer recommended', not harmful, so C is wrong only by guidance. The stem does say 'following current ADA guidance'.",
+          "suggestion": "Keep the guidance wording in the stem."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box says the radiograph is needed and treatment is next morning, which rules out D and B.",
+          "suggestion": "Acceptable; optionally drop the 'next morning' line."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0127",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key B is the longest and most specific option, and A and D are absolute or clearly wrong.",
+          "suggestion": "Make D less obviously wrong."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key D is the longest and most specific option.",
+          "suggestion": "Lengthen the distractors to match."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R11's options restate the 20-30 week rule (lowest dose, 48 hours), which cues this item's answer.",
+          "suggestion": "Reword R11's option C so it does not repeat R10's key."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0128",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The wording in R09's key ('lowest dose, shortest time') sets up D here. Feedback for R09 may also reveal the 20-30 week window before R10.",
+          "suggestion": "Acceptable; none required."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C repeats R10's key rule; the earlier item leaks to this one.",
+          "suggestion": "Change C to a different plausible regimen, e.g. 'Take half the usual dose with food'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0148",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A is the only macrolide and the only non-penicillin, non-clindamycin choice, so a student who remembers only 'different class' can pick it without knowing the doses.",
+          "suggestion": "Optional: add a second different-class distractor such as cephalexin 2 g."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The azithromycin 500 mg dose and the 10-day waiting period rest on the AHA statement, which the quote checker could not open. The ADA quotes confirm only the drug class choice.",
+          "suggestion": "Optional: re-verify the dose and 10-day wait against AHA Table 5 by hand."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C (clindamycin) is wrong only because the 2021 AHA update dropped it, and the why line says so. That is accurate. Option A is defensible only if the student ignores the different-class guidance.",
+          "suggestion": "No change needed."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0145",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A is the only no-antibiotic option, and its wording repeats the stem's completed treatment.",
+          "suggestion": "Optional: shorten A to 'No antibiotic'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

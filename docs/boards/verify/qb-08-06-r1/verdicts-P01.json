@@ -1,0 +1,93 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Explanation: 'He takes no more of either drug' comes right after the sentences on diphenhydramine, so 'either' is unclear, although tramadol and sertraline are meant.",
+        "suggestion": "Name them: 'He takes no more tramadol or sertraline until a physician decides.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The stem says the ADA guideline adds an antibiotic because of the fever. That is true, but neither cited fact (AL-3, AB-5) states the systemic-involvement recommendation.",
+        "suggestion": "Also cite the fact record for an acute apical abscess with systemic involvement."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue ends 'check creatine kinase today', while the explanation says to send him to an emergency department now. The cue is what students keep, and it can read as ordering a routine lab test.",
+        "suggestion": "End the cue with the referral, e.g. 'think rhabdomyolysis, high creatine kinase, emergency department now'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The keyed option D says 'each drug', but the box names three drugs, and morphine (which worked) isn't turned into a stronger form in this sense. The monitoring report line 'no opioids in the past 5 years' also looks at odds with the hospital morphine last year.",
+        "suggestion": "D: 'His liver turns too little codeine and tramadol into their stronger forms' (or 'some opioids'). Box: 'no opioid prescriptions filled in the past 5 years'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Get almost no relief from either' and 'His story isn't drug seeking' are firmer than OPI-32, which says the drugs 'often fail' and that the story only suggests poor metabolism. Tramadol keeps some effect without CYP2D6.",
+        "suggestion": "Use 'often get little relief from either' and 'His story fits a known enzyme difference, not drug seeking.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem turns on 'the least' in lowercase; the style rule puts LEAST in capitals, and a fast reader could look for the biggest change.",
+        "suggestion": "'Which drug's blood level will his COVID medicine change the LEAST?'"
+      }
+    ]
+  }
+]

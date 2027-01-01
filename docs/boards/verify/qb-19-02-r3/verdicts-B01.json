@@ -1,0 +1,62 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D and the explanation say the incisor roots are 'in line' / not pushed apart. One axial slice shows root position at one level only; it cannot show whether the roots diverge along their length. The key does not depend on this: measured on the image, the opening is about 48 px against 400 px between canine centers, close to 4 mm at the stated 32 mm scale.",
+    "suggestion": "In why D, say 'This opening is smaller, and the roots beside it are not pushed aside on this slice.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The thin white line is visible on both lower molars and clearest on the back edge of the last molar, but on each lower molar a gray cusp outline projects above the white line. A student who takes that gray outline as 'the outermost layer' could see no contrast and lean to A. The stem's comparison and the clean back edge still make B the best answer.",
+    "suggestion": "Add to the explanation: 'The gray bumps above the line are cusps in front of or behind it; the back edge of the last molar shows the thin white layer most clearly.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Option A gives only the stain as the reason not to fill, but the stronger reason is the exam (hard, unbroken enamel, no gray shadow). The explanation and why A supply it, and no other option is defensible.",
+    "suggestion": "Optional: 'Don't fill it, because the exam is sound and stain can raise the laser reading', only if the other options are lengthened to match."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem's 'isn't trained to read the areas above it' points fairly directly at sending the scan to someone who is, so the item is easier than its difficulty 2 suggests. It still tests the duty to read the whole volume, and A and D remain plausible.",
+    "suggestion": "Lower the difficulty to 1, or soften to 'reads the lower jaw with confidence but seldom looks at the areas above it'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Search far down the root' is right for the deep floor in this image, but the explanation gives no caution about perforating while working that deep; it mentions only light and magnification.",
+    "suggestion": "Add a short clause such as 'follow the chamber walls down rather than cutting for the openings', if a source supports it."
+   }
+  ]
+ }
+]
