@@ -13,8 +13,11 @@
    single-file hubs' pages and the separate widget files they load by name are cached as they are used.
    Not here on purpose: widget/hub-art/outfits.js and the set files in widget/hub-art/place/ (fetched
    only when that outfit or set is drawn). */
-var VERSION = 'sh-v90';
-var HUBS = [];   /* none live since Review of Systems archived (2026-12-10); its page stays until the boards hub reaches main */
+var VERSION = 'sh-v91';
+var HUBS = ['boards'];
+/* a hub's own files beside its page, and facts.json where its questions cite sources. Crown Harbor's files (hubs/boards/game/)
+   and the photos are left out: they're kept as they're used */
+var MORE = { boards: ['boards.css', 'pages.js', 'content/facts.json'] };
 /* the hubs above with no arcade: no arcade.js/css to keep (Review of Systems was one, Sam, 2026-11-19); with no
    figures, no figures.js/css. A hub with neither goes in both lists. */
 var NO_ARCADE = [];
@@ -29,6 +32,7 @@ var PRECACHE = ['./', 'index.html', 'hubs.js', 'manifest.webmanifest', 'assets/i
   'widget/rankup.js', 'widget/prize.js', 'widget/tour.js', 'widget/games.js', 'widget/games.css', 'widget/teeth.js', 'widget/cases.js', 'widget/cases.css', 'widget/recap.js'];
 HUBS.forEach(function(h){
   PRECACHE.push('hubs/' + h + '/', 'widget/hub-art/' + h + '.js');
+  (MORE[h] || []).forEach(function(f){ PRECACHE.push('hubs/' + h + '/' + f); });
   ['core.json', 'questions.json', 'notes.json', 'study.json'].concat(NO_FIGURES.indexOf(h) > -1 ? [] : ['figures.js', 'figures.css'], NO_ARCADE.indexOf(h) > -1 ? [] : ['arcade.js', 'arcade.css']).forEach(function(f){ PRECACHE.push('hubs/' + h + '/content/' + f); });
 });
 /* one file failing (a hub without an arcade, a slow phone) must not stop the rest: add them one by one */

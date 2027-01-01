@@ -12,7 +12,7 @@ import { parseHTML, textOf, clean, walk } from "../../supabase/functions/timmy/c
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const OUT = path.join(ROOT, "supabase/functions/timmy/site.json");
-const DROP = ["spoil", "spoil-ph", "tag", "eyebrow", "spoil-toggle"];
+const DROP = ["spoil", "spoil-ph", "tag", "eyebrow", "spoil-toggle", "credits"];
 
 const cls = el => " " + (el.attrs.class || "") + " ";
 function prune(n){

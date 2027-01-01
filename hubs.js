@@ -19,6 +19,10 @@
    Read by widget/dash.js (the dashboard), review/ (the admin page) and the tools (tools/release/lib.js hubData()). */
 window.SH_DASH_DATA = {
  "classes": {
+  "boards": {
+   "name": "INBDE",
+   "egg": "One best answer. You were it all along."
+  },
   "ros": {
    "name": "Review of Systems",
    "egg": "Every system reviewed. Vitals within normal limits."
@@ -53,6 +57,18 @@ window.SH_DASH_DATA = {
   }
  },
  "hubs": [
+  {
+   "id": "boards",
+   "cls": "boards",
+   "title": "INBDE Hub",
+   "code": "INBDE · the national board exam",
+   "exams": [],
+   "examNote": "INBDE",
+   "tabNote": "About 2,500 questions",
+   "updated": "2027-01-01",
+   "desc": "The whole INBDE in one hub, for the long run to the exam: about 2,500 questions in the INBDE's own style (one best answer from 3 to 5 choices, every choice explained, with sources), 132 patient cases, and notes for all 19 units at two levels, Core and Deep dive. A daily set brings back what's due for review. Timed blocks and a full-length practice exam run at the INBDE's pace. Crown Harbor is a game played with the same questions. Written with AI from public sources and checked by AI reviewers. Not affiliated with the ADA or the JCNDE.",
+   "stateKey": "boards-state-v1"
+  },
   {
    "id": "review-of-systems",
    "cls": "ros",
@@ -472,22 +488,7 @@ window.SH_DASH_DATA = {
    }
   }
  ],
- "soon": [
-  {
-   "id": "boards",
-   "title": "INBDE Hub",
-   "note": "Coming soon",
-   "when": "INBDE · about August 2028",
-   "desc": "One hub for the whole INBDE, built the way your course hubs are, and opened all at once when every unit is ready.",
-   "points": [
-    ["questions", "About 2,500 questions written for this site, in the INBDE's own style: one best answer from 3 to 5 choices"],
-    ["notes", "Notes for all 19 units"],
-    ["arcade", "Crown Harbor, a game where INBDE answers power your instruments and help you build a clinic"],
-    ["calendar", "A daily plan to exam day, and timed exam blocks"]
-   ],
-   "foot": "It opens right here when it's ready. Same link, nothing new to bookmark."
-  }
- ],
+ "soon": [],
  "checkinHour": 8,
  "archiveHour": 22,
  "cardDays": 10,
@@ -496,6 +497,7 @@ window.SH_DASH_DATA = {
   "4": "2026-11-17"
  },
  "labels": {
+  "boards": "INBDE",
   "genetics": "Genetics",
   "hepatobiliary": "Hepatobiliary",
   "fixed-pros": "Fixed Pros",

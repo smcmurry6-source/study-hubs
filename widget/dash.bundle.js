@@ -604,8 +604,9 @@ $("themeBtn").addEventListener("click", function(){
 var dark = docEl.getAttribute("data-theme") === "dark" || (!themeNow() && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
 var t = dark ? "light" : "dark"; lsSet("sh_theme", t); applyTheme(t); paintTheme(); track("pref:theme=" + t);
 });
+function bareNote(hub){ return !!hub.examNote && [(CLASSES[hub.cls] || {}).short, hub.code, hub.title].indexOf(hub.examNote) >= 0; }
 function tabSub(o){
-if (!o.exam) return lastExam(o.hub) ? "Exams finished" : o.hub.examNote || "No exam date yet";
+if (!o.exam) return lastExam(o.hub) ? "Exams finished" : bareNote(o.hub) ? o.hub.tabNote || "Study any time" : o.hub.examNote || "No exam date yet";
 return (o.exam.label || "Exam") + " " + daysText(o.d);
 }
 var SOON_TINT = { ink: "#3F4A9A", mid: "#8A93D1", light: "#E6E8F7", dark: "#B9C0F0" };
@@ -1045,7 +1046,7 @@ return '<button type="button" class="btn dx-checkin" data-checkin="' + esc(hub.i
 function renderPanel(){
 var hub = HUBS.filter(function(h){ return h.id === selected; })[0], el = $("hubPanel"); if (!hub) return;
 var x = nextExam(hub), d = x ? daysUntil(x.date) : null, cls = CLASSES[hub.cls] || {}, p = ringProgress(hub);
-var note = !x && !lastExam(hub) && hub.examNote ? hub.examNote : "";
+var note = !x && !lastExam(hub) && hub.examNote && !bareNote(hub) ? hub.examNote : "";
 var others = (hub.exams || []).filter(function(e){ return e !== x && e.date; });
 var opened = LAST && LAST.id === hub.id ? relDay(new Date(LAST.t)) : null, checks = checkinButtonsHTML(hub);
 el.className = "dx-hub tinted"; el.setAttribute("style", tintVars(hub.id));
@@ -1060,7 +1061,7 @@ el.innerHTML =
 '<div class="dx-countrow">' +
 (x ? '<p class="dx-count"><b class="num flap" data-flap="' + (d === 0 ? "Today" : d) + '">' + (d === 0 ? "Today" : d) + "</b>" + (d === 0 ? "" : " <span>" + (d === 1 ? "day to go" : "days to go") + "</span>") + "</p>"
 : note ? '<p class="dx-count dx-count-note"><b>' + esc(note) + "</b> <span>Dates aren't announced yet</span></p>"
-: '<p class="dx-count dx-count-none"><span>' + esc(opened ? "You last opened this " + opened : "No exam ahead in this hub") + "</span></p>") +
+: '<p class="dx-count dx-count-none"><span>' + esc(opened ? "You last opened this " + opened : hub.tabNote || "No exam ahead in this hub") + "</span></p>") +
 trackHTML(hub, x, d) +
 "</div>" +
 '<p class="dx-livehub" id="hubLive">' + liveLine(hub) + "</p>" + eveHTML(x, d) +
