@@ -324,7 +324,7 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
 - [x] `migration_v112.sql`, with Sam's OK (2027-01-01: "Apply it"; all 11 functions match the file)
 - [x] One test session on the live hub's game id (`deep-pocket`: started, finished and paid, in a transaction that was rolled back), and the admin page lists the hub
 
-After launch: the recovery code and the handover page (the site evaluation), the yearly outline re-check.
+After launch: the recovery code (the site evaluation) and the yearly outline re-check ([how](../how-to/keep-the-inbde-hub-running.md)). The handover page is done (2027-01-01).
 
 ## Done when
 
@@ -345,7 +345,7 @@ After launch: the recovery code and the handover page (the site evaluation), the
       read (finding 13; #618).
 - [x] The launch steps above, each in its own PR; the hub live with all 19 units and Deep Pocket.
 - [ ] A backup before launch and a recovery code soon after (findings 15, 16): the site evaluation's boxes.
-- [ ] The not-affiliated line on the About page and the hub's Home (finding 17; done 2027-01-01), and a handover page (finding 18).
+- [x] The not-affiliated line on the About page and the hub's Home (finding 17; done 2027-01-01), and a handover page (finding 18; 2027-01-01: [hand over the site](../how-to/hand-over-the-site.md), [accounts and keys](../reference/accounts-and-keys.md), [keep the INBDE Hub running](../how-to/keep-the-inbde-hub-running.md)).
 
 ## Questions for Sam (answered 2026-12-05, above)
 

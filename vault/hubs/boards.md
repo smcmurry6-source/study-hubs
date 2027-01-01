@@ -12,7 +12,7 @@ status: live
 A hub for the INBDE licensure exam (roughly August 2028; INBDE only since 2026-11-26, Sam: "Lets do inbde only"): notes, a large question bank written for this site,
 and a game built around the questions (Crown Harbor). **It launched on 2027-01-01**
 ([#70](https://github.com/smcmurry6-source/study-hubs/pull/70), Sam: "Merge"), so `main` is what students see: a change on `claude/boards-hub` reaches
-them only when that branch is merged into `main`. What's left of the launch: [the launch list](../tasks/2026-12-05-boards-audit.md). Orthodontics, occlusion and TMD
+them only when that branch is merged into `main`. What's left of the launch: [the launch list](../tasks/2026-12-05-boards-audit.md). Keeping it running, the yearly review and who takes it over: [keep-the-inbde-hub-running](../how-to/keep-the-inbde-hub-running.md). Orthodontics, occlusion and TMD
 (T-21 Part B, 2026-12-15) has 48 checked questions, 19 across five cases. Question 0102 is retired. The screening decision in the first case now uses 0149. See the unit’s blueprint and the [session decision](../decisions.md).
 
 **Question bank expansion (QB).** Read [the plan](../../docs/boards/bank/README.md) and take the next available
@@ -180,7 +180,7 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
   EXCEPT, NOT, LEAST), with `"itemStyle": "inbde"` in its `core.json`, which exempts it from the site's true/false,
   two-statement, numbered and "which is false" minimums and fails those formats ([build-a-hub](../how-to/build-a-hub.md));
   the exam window is **August to October 2028** (UAB's 2026-27 calendar has D4s take the INBDE from August 3 to October 11),
-  and the page stays up through October 2028; **Claude-only** is the standing pipeline. The launch's steps and what's
+  and the page stays up indefinitely (Sam, 2027-01-01; through October 2028 before that); **Claude-only** is the standing pipeline. The launch's steps and what's
   left: the task.
 - **Where:** branch `claude/boards-hub`, not `main`. Its files: `src/boards/` (the hub's sources and the fact records),
   `tools/boards/` (scripts), `tools/build-boards.js` (writes the hub's content, `hubs/boards/content/*.json`, from
@@ -335,7 +335,7 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
   to share Today's 12. The day’s set, final reviews and monthly refreshers stay on the device. T-13 restores
   the review steps from answer history and folded item state.
 - **Its storage grows with people × items, not with time** (Sam, 2026-11-22, [decisions](../decisions.md); package 3 of
-  [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live until about October 2028, and
+  [the sustainability task](../tasks/2026-11-22-sustainable-for-years.md)): boards stays live indefinitely, and
   keeping every attempt for good the way other hubs do could fill the free database on its own. It keeps each person's
   latest state on each item, daily totals for XP, and recent attempts (about 30 days, for question health and paying once).
   **Built (T-13, `migration_v105.sql`, on `main`; applied 2026-12-01):** one answer path for every hub, and a list,
@@ -344,7 +344,7 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
   right answer once, and a new phone gets each item's spaced review from the bootstrap's `items`. How it works and what
   reads only the last 30 days: [game-server](../reference/game-server.md); the windows:
   [analytics-retention](../reference/analytics-retention.md). The hub needs nothing of its own for it: the row in
-  `rolling_hubs` is already there when its page goes up. When its page comes down (about October 2028), it is packed by
+  `rolling_hubs` is already there when its page goes up. If its page ever comes down, it is packed by
   hand first ([the inbox](../tasks/inbox.md)). **No
   narration or Timmy Time recording in this repo** ([no-narration-in-the-repo](../rules/no-narration-in-the-repo.md)).
 - **No High Likelihood for now** (Sam, 2026-11-21: "I have no idea so maybe just take it out for now", asked what should rank a

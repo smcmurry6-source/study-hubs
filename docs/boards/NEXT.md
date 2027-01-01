@@ -54,7 +54,7 @@ them): **"merge, launch all at once. yes to all other recomendations"**, then **
   `inbdeProblems()` on `main` fails a true/false, two-statement, numbered, "which is false" or non-multiple-choice item and
   fewer than 3 or more than 5 options. The site's format minimums don't apply here.
 - **At least 20% level 3, at most 20% level 1** in each unit (`BUILD_SPEC.md` 4.3).
-- **The exam note:** "INBDE", with no date until one is booked (Sam, 2026-12-31); the page stays up through October 2028.
+- **The exam note:** "INBDE", with no date until one is booked (Sam, 2026-12-31); the page stays up indefinitely (Sam, 2027-01-01).
 
 
 ## How a boards session runs (Sam, 2026-12-09: "Make those changes")
@@ -310,7 +310,7 @@ The [history](HISTORY.md) links all rounds.
    [the launch task](../../vault/tasks/2026-12-05-boards-audit.md), launch-day steps and migration included.
 7. **Before the launch, on `main`:** the database backup, to Sam's Google Drive (built; Sam turns it on: `vault/how-to/back-up-the-database.md`).
 
-**After the launch:** the recovery code and the handover page (on `main`), the yearly outline re-check.
+**After the launch:** the recovery code (on `main`) and the yearly review, each August ([how](../../vault/how-to/keep-the-inbde-hub-running.md)). The handover pages are done.
 
 ## Tools (details in `HISTORY.md`, "Landed 2026-12-05, the October tooling")
 
