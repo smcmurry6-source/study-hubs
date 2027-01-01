@@ -326,5 +326,7 @@ with so much content, show it "in a way that is more digestible, and so you can 
   through T-16 and T-17; the other ten are finished as they are and, now that T-07 has landed, merge without a page rebuild
   (#111 changes the old generated page: take the branch's settings page and rebuild). None merges `main` in on its own (the
   inbox line).
+- **Narration is planned, for the Core notes only** (Sam, 2027-01-01): a recording per section, once the notes settle; the
+  launch doesn't wait for it. Sizes, steps and what has to change first: [the task](../tasks/2027-01-01-boards-narrate-core.md).
 
 Related: [home](../home.md) · [decisions](../decisions.md)

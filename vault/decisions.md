@@ -47,6 +47,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2027-01-01 | **Boards gets narration for its Core notes, a section at a time, once the notes settle**: "Yes add it to the to do", to the agent's pick after Sam asked whether narrating all the notes would slow the hub down (it wouldn't; space on the audio site is the limit). The launch doesn't wait for it. Deep dive is a later call, from how much Core is played. | boards, the audio site | [the task](tasks/2027-01-01-boards-narrate-core.md) |
 | 2026-12-31 | Opening Crown Harbor has its own animation: **"There should also be a super cool animation for when you click to open crown harbor"**. It leads from the card into the loading screen, and can be skipped | boards | [hub note](hubs/boards.md) |
 | 2026-12-31 | Its first version (a lift up through the clouds, fireworks, then a boat) was redone: **"The animation for opening the game makes no sense redo it"**. Now it's one story: the ferry comes in over the page, Timmy jumps aboard, and that boat is the loading screen | boards | [hub note](hubs/boards.md) |
 | 2026-12-31 | Crown Harbor's card on Home is a moving scene: **"Lets make the crown harbor card way cooler and animated with things going on in the scene and smoothly and seamlessley changing to dofferent arenas and the practice"**. One unbroken shot, no cuts or fades between places | boards | [hub note](hubs/boards.md) |
