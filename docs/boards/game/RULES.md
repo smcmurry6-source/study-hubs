@@ -272,7 +272,8 @@ the game as it was balanced below. `node tools/pocket/sim.js --modes` plays them
 
 ## The first ten nights
 
-Nothing is explained before it is needed. Each night adds one idea, in one sentence, on the thing itself.
+Nothing is explained before it is needed. Each night adds one idea, in one sentence, on the thing itself. Since 2027-01-01 the guide
+says it, with a ring around the thing ([OPENING.md](OPENING.md), "The guide"); the one line on the sheet is what's left without it.
 
 1 the fight (this is the prototype's) · 2 the path and picking an instrument · 3 camp, and the first room · 4 charms · 5 tough
 germs · 6 befriending · 7 the peddler · 8 staff · 9 kits · 10 moods. After that, only new things to find.

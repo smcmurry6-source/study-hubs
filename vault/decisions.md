@@ -52,6 +52,7 @@ changes" in the change log (grep `DEPLOY_NOTES*.md`, the monthly archives includ
 
 | Date | Decision | Applies to | Source |
 |---|---|---|---|
+| 2027-01-01 | **Crown Harbor explains each new thing as it turns up**: "tooltips and tutorial like kind of stuff for all of ... Crown Harbor", combat included, because "there's probably more parts of the game that aren't really explained as you unlock them". Anything new in the game gets a tip and a guide page in the same change | boards | [OPENING.md, "The guide"](../docs/boards/game/OPENING.md) |
 | 2027-01-01 | **The INBDE Hub launched**: "Merge", to #70, once the Core notes' recordings were in | boards | [the launch list](tasks/2026-12-05-boards-audit.md) |
 | 2027-01-01 | **Narrate the boards Core notes now**: "The notes should be done. Lets go ahead and start narration." Deep dive waits: "just leave out deep dive right now". And "Do an extra pass to make sure words are pronounced correctly", before anything was recorded | boards, the audio site | [hub note](hubs/boards.md), [narrate-with-kokoro](how-to/narrate-with-kokoro.md) |
 | 2027-01-01 | **Boards gets narration for its Core notes, a section at a time, once the notes settle**: "Yes add it to the to do", to the agent's pick after Sam asked whether narrating all the notes would slow the hub down (it wouldn't; space on the audio site is the limit). The launch doesn't wait for it. Deep dive is a later call, from how much Core is played. | boards, the audio site | [the task](tasks/done/2027-01-01-boards-narrate-core.md) |

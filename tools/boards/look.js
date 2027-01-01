@@ -31,7 +31,7 @@ async function open(browser, width, height) {
     return fs.existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
   });
   const p = await ctx.newPage(), errors = []; p.on('pageerror', e => errors.push(e.message)); p.setDefaultTimeout(20000);
-  await p.addInitScript(() => { localStorage.setItem('sh_pref_celebrate', 'off'); localStorage.setItem('sh_pref_pet', 'off'); });
+  await p.addInitScript(() => { localStorage.setItem('sh_pref_celebrate', 'off'); localStorage.setItem('sh_pref_pet', 'off'); localStorage.setItem('boards-pocket-tips', '0'); });
   const fits = async what => assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${what} scrolls sideways at ${width}`);
   // every picture in it has arrived, and how wide it is drawn
   const pictures = l => l.evaluate(async e => { const s = [...e.querySelectorAll('img')]; s.forEach(i => { i.loading = 'eager'; }); await Promise.all(s.map(i => i.decode().catch(() => 0))); return s.map(i => [i.naturalWidth > 0, Math.round(i.getBoundingClientRect().width)]); });

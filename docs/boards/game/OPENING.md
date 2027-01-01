@@ -110,3 +110,20 @@ questions are real ones, recorded like any other.
 - **The music** is the main theme arranged to the scenes (DP-10c): the hall, one piano for the mail, the ferry, the door, the desk, each cut in with the picture (`HEARD` in `ui/opening.js`). It comes to rest on "Well. It's mine.", exactly 12 seconds after the scene at the desk begins, so **take no time from that scene's first three beats** (DP-16c took it from the ferry's last and the cat's).
 - **DP-20:** the first chair has a strip of silver tape, with a pail in each corner of the operatory by the shelves and plant. The remodel takes them away. "Power and water" changes little to look at by day. The large moving picture on Home is DP-22's.
 - **To look at it:** `node tools/pocket/look.js <dir> opening`, with `--beats 13,14 --moments 6` for some of it and `--still` for reduced motion; `node tools/pocket/reel.js <out.mp4> --region opening --beats 12-18` records it with its sound. Its test: `game-play.js --only opening`, which closes and reopens the page at every step.
+
+## The guide (2027-01-01)
+
+Sam: "we need to make a like tooltips and tutorial like kind of stuff for all of the for Crown Harbor ... something that explains you know, how to do combat and all that kind of stuff ... there's
+probably more parts of the game that aren't really explained as you unlock them."
+
+- **Tips** (`data/guide.js` `TIPS`, drawn by `ui/coach.js`): a card with Timmy on it and a ring around the real thing, the first time that thing is on the screen. One at a time, one a visit to a screen and one a turn in a fight, in one to three steps,
+  never timed. It is a modal dialog, so nothing under it can be played by mistake; Enter goes on, Escape or Skip closes it, and a click on the lit thing goes on too. It waits until the sheet has settled and nobody is talking.
+- **The first fight** is taught on itself: the question and the germ's next move; how sure you are, once an answer is picked; energy, instruments and End turn with the first hand; health and the ? button on the second turn. Then each
+  word (Tartar, Block, Charged, Exposed and the rest) the first time it's on somebody.
+- **`until`** keeps the basics from anyone with that many nights behind them. **`lesson`** ties a tip to a line of `data/lessons.js`: `lesson()` in `main.js` hands it over, so the line isn't on the sheet as well. **`calm`** ones, by day,
+  come one a night.
+- **Seen** is a bit in the save, `met.tip`, by the tip's place in the list: **a new tip goes at the end, and none is moved or taken out** (`game-data.test.js`). Off, and "Show me the tips again", are this device's (`boards-pocket-tips`, `boards-pocket-tips-again`).
+- **Labels** (`HELP`): what a chip, a health bar, energy, a germ's move or a small button is, on hover, with the keyboard, or by holding it on a phone; a card says what the special words on it mean. A held card isn't played.
+- **The guide itself** (`TOPICS`) is the ? page: how everything works, in five parts. What hasn't been found yet is only counted, never named.
+- **Anything new in the game gets a tip** at the end of `TIPS`, and a page in `TOPICS`, in the same change. Short, kind, "click" or "pick" (never "tap"), and nothing that says an answer.
+- **To look at it:** `node tools/ci/game-play.js --only tips --region fight --size 390 --shots <dir>` (or `down`, `home`): a picture of every one. Every other test sets `boards-pocket-tips` to `0`.

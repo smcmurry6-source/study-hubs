@@ -292,6 +292,7 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
   **The way down is one path** (Sam, 2026-12-30: "Lets exchange the choose your own path for a super cool animated map that only has one path"): `rules/path.js` makes one stop after another and `ui/trail.js` (second script, 68 of its 70 KB used) draws the map.
   A night saved with forks in it is straightened as it's picked up (`straight` in `rules/path.js`). [How it looks](../../docs/boards/game/ART_AND_SOUND.md), [what it did to the numbers](../../docs/boards/game/RULES.md). Don't bring forks back without asking Sam.
 
+  **The guide** (2027-01-01): tips the first time each thing turns up, labels on the small things, and the ? page, in a script of its own, `guide.js` (`ui/coach.js`, `data/guide.js`). Anything new in the game gets a tip at the end of `TIPS` and a page in `TOPICS`: [OPENING.md](../../docs/boards/game/OPENING.md), "The guide".
   **How a new game begins** (DP-10b, 2026-12-24): title, film, repairs, first day, first night, in a third script, `open.js` (`ui/opening.js`, `world/film.js`, `data/opening.js`, `data/firstday.js`): [OPENING.md](../../docs/boards/game/OPENING.md), "As built". The save's
   `best.open` says how far somebody is. A script that drives the game has to get past the title first (`#dp-continue`, then `#dp-hush`).
 

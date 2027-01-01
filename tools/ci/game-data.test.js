@@ -261,3 +261,25 @@ test('every region, and the last night, has a ride of its own: its walls, its wo
   for (const id of ids) { eq(RIDES[id].length, 4); RIDES[id].forEach(t => ok(t.length > 5 && t.length < 30, t)); ok(fs.statSync(path.join(root, `hubs/boards/game/trip-${id}.webp`)).size < 120e3, id); }
   for (const k of [2, 3]) eq(new Set(ids.map(id => RIDES[id][k])).size, ids.length); for (const l of Object.values(UP)) eq(l.length, 2);
 });
+
+test('the guide: every tip has a place to come up, points at something, and says it shortly (ui/coach.js)', () => {
+  const { TIPS, HELP, TOPICS } = data('guide.js'), { place } = require(path.join(root, 'src/boards/pocket/ui/spot.js')), main = fs.readFileSync(path.join(root, 'src/boards/pocket/main.js'), 'utf8') + ['day.js', 'chat.js', 'ui/place.js', 'ui/board.js', 'ui/classmates.js'].map(f => fs.readFileSync(path.join(root, 'src/boards/pocket', f), 'utf8')).join('');
+  eq(new Set(TIPS.map(t => t.id)).size, TIPS.length);
+  // a tip that's been seen is a bit by its place in the list, so the list only grows at the end: these never move
+  eq(TIPS.slice(0, 53).map(t => t.id).join(' '), 'turn sure energy health exposed charged tartar block dose numb loose set streak angry late boss about aim friend path tough bag bleeding ripples cable stalls freePolish trim pick charm camp peddler encounter pay places mood kit helper depth look goals things class waiting patient room decor staff fund place library board town');
+  const said = (t, where, most) => { ok(typeof t === 'string' && t.length <= most, `${where}: ${t.length} letters`); ok(!/\btap(s|ped|ping)?\b/i.test(t), `${where} says click or pick`); ok(!/['"]|--|—/.test(t), where); };
+  for (const t of TIPS) {
+    ok(t.at.length && t.show.length && t.show.length < 4, t.id); for (const p of t.at) ok(new RegExp(`['"]${p}['"]`).test(main), `${t.id}: there’s no ${p}`);
+    for (const [sel, h, w] of t.show) { ok([].concat(sel).every(s => /^[#.[]/.test(s)), t.id); said(h, t.id, 34); said(w, t.id, 165); ok(/[.?!]$/.test(w), t.id); }
+  }
+  // what main.js hands over, one tip each says; the rest of data/lessons.js's lines are said on their sheets
+  eq(TIPS.filter(t => t.lesson).map(t => t.lesson).sort(), keys(LESSONS).sort());
+  for (const [k, [h, w]] of Object.entries(HELP)) { said(h, k, 26); said(w, k, 120); }
+  eq(new Set(TOPICS.flatMap(t => t[1].map(x => x[0]))).size, TOPICS.reduce((n, t) => n + t[1].length, 0)); for (const [, l] of TOPICS) for (const [h, w, met] of l) { said(h, h, 34); said(w, h, 330); ok(!met || typeof met === 'function', h); }
+  // the card: always whole, and off what it's about whenever there's room on any side
+  for (const [w, h] of [[1366, 768], [844, 390], [390, 844], [320, 568]]) for (const s of [{ w: Math.min(390, w - 20), h: 170 }, { w: 200, h: 90 }]) for (let x = 0; x < w - 40; x += 37) for (let y = 0; y < h - 40; y += 29) for (const t of [{ x, y, w: 40, h: 40 }, { x, y, w: Math.min(260, w - x), h: 44 }]) {
+    const p = place(t, s, { w, h }), on = p.x < t.x + t.w && t.x < p.x + s.w && p.y < t.y + t.h && t.y < p.y + s.h, room = t.y > s.h + 26 || h - t.y - t.h > s.h + 26;
+    ok(p.x >= 0 && p.y >= 0 && p.x + s.w <= w && p.y + s.h <= h, `${w}: ${JSON.stringify(t)}`); if (room) ok(!on, `${w}: on ${JSON.stringify(t)}`); if (p.side !== 'none') ok(!on && p.nib > 0);
+  }
+  const mid = place(null, { w: 200, h: 100 }, { w: 400, h: 300 }); eq([mid.x, mid.y, mid.side], [100, 100, 'none']);
+});
