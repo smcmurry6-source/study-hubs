@@ -1,89 +1,74 @@
-/* The trailer's footage: each feature shot recorded from a preview of the site, on made-up data.
+/* A trailer's footage: its page shots recorded from a preview of the site, on made-up data.
 
-     node tools/trailer/record.mjs                    every shot (after audio.py), to out/footage/<shot>/00001.jpg...
-                                                      (30 frames a second) and out/footage/<shot>.cam.json
-     node tools/trailer/record.mjs --shot notes,ask   only these
-     node tools/trailer/record.mjs --sheet            also write out/footage/<shot>.jpg, a contact sheet to look at
+     node tools/trailer/record.mjs --trailer inbde                 every shot (after audio.py), to out/<trailer>/footage/
+                                                                   <shot>/00001.jpg... (30 a second) and <shot>.cam.json
+     node tools/trailer/record.mjs --trailer inbde --shot hub,answer   only these (several runs can go at once, each with its
+                                                                   own --port)
+     node tools/trailer/record.mjs --trailer inbde --sheet         also write <shot>.jpg, a contact sheet to look at
 
    It starts its own preview (tools/preview/serve.js: the whole site on fixtures, production blocked), opens it in a
-   scripted browser as the high-XP test account on an afternoon before the Occlusion final, and plays each shot of
-   shots.mjs against the clock of out/timeline.json, so a tap lands on the word Timmy says. A drawn pointer shows
-   where it taps.
+   scripted browser as one of the test accounts, and plays each shot of the trailer's shots.mjs against the clock of its
+   timeline.json, so a tap lands on the word Timmy says. A drawn pointer shows where it taps. shots.mjs exports:
+     SET      { hub, persona, now, warm: [[url, ms]], realtime: [shots], args: [browser flags], hide: "css selectors",
+                patch(src, { swap, names }): changes to the preview's runtime, page: { run: function, arg } run in every page }
+     SHOTS    { <shot id>: async (K) => ... }, see kit() below
 
    A shot is recorded a frame at a time, not in real time (Sam, on the first cut: "the scrolling in the demo looked a
    little jittery"): the page's own clock is stopped and moved on exactly 1/30 s for each frame (timers and scripted
    animation: the browser's virtual time; CSS animations and transitions: each moved on by hand), then the frame is
-   taken, so every scroll, tap and animation lands evenly however long the machine takes to draw it. The one shot
-   that plays sound (REALTIME below: Listen's words follow the audio, which only plays in real time) is recorded from
-   the screen as it happens, on a page of its own. The screen is captured at 2560 x 1440 (a 1280 x 720 laptop window at 2), so compose.mjs's camera
-   can push in on a part of the page and stay sharp. A script also says where the camera looks (K.cam): those moves
-   are saved beside the frames, with their times, and compose.mjs plays them.
+   taken, so every scroll, tap and animation lands evenly however long the machine takes to draw it. A shot that plays
+   sound (SET.realtime: Listen's words follow the audio, which only plays in real time) is recorded from the screen as it
+   happens, on a page of its own. The screen is captured at 2560 x 1440 (a 1280 x 720 laptop window at 2), so the
+   picture's camera can push in on a part of the page and stay sharp. A script also says where the camera looks (K.cam)
+   and where things are (K.mark): those are saved beside the frames, with their times, for the trailer's picture.mjs.
 
    Never the live site (vault/rules/preview-and-release-test.md): its boards show the class, and a scripted visit
-   would write to the class's data. Three things in the preview are changed for the camera, in the browser only
-   (nothing in tools/preview/ is touched):
-   - its badge and dashed frame are hidden, and so are the survey and the exam check-in pop-ups (they would cover the shot);
-   - its made-up classmates ("Fixture Fluoride"...) read as names from tools/trailer/names.local.json when that file
-     exists: a JSON list of at least 12 leaderboard names. Sam, 2026-11-14: real leaderboard names may be shown in the
-     trailer ("They arent real names"). The file is not committed (.gitignore): names stay out of the repo
-     (vault/rules/learner-data-privacy.md), and without it the shots show the preview's own names;
-   - Ask Timmy's canned preview reply to the trailer's question is replaced by an answer written from the hub's own
-     notes (ASK in shots.mjs), cited to its paragraph, the way the live function answers. The function isn't deployed
-     before the release, so this one answer is staged; keep it true to the notes. */
+   would write to the class's data. In the browser only (nothing in tools/preview/ is touched), the preview's badge and
+   dashed frame are hidden, and so are the survey and check-in pop-ups, which would cover the shot. Its made-up classmates
+   ("Fixture Fluoride"...) read as names from tools/trailer/names.local.json when that file exists: a JSON list of at
+   least 12 leaderboard names. Sam, 2026-11-14: real leaderboard names may be shown in the trailer ("They arent real
+   names"). The file is not committed (.gitignore): names stay out of the repo (vault/rules/learner-data-privacy.md), and
+   without it the shots show the preview's own names. */
 import { createRequire } from "node:module";
 import { spawn, execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { SHOTS, ASK, NOW, REALTIME } from "./shots.mjs";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { trailer } from "./trailer.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(here, "../..");
-const out = path.join(here, "out");
+const { dir: mine, out } = trailer();
+const { SHOTS, SET } = await import(pathToFileURL(path.join(mine, "shots.mjs")).href);
 const require = createRequire(import.meta.url);
 let pw; try { pw = require("playwright"); } catch (e) { pw = createRequire("/opt/")("playwright"); }
 const arg = (k) => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1]; };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const TL = JSON.parse(fs.readFileSync(path.join(out, "timeline.json"), "utf8"));
-const PORT = 4179, BASE = `http://127.0.0.1:${PORT}/`;
-const ME = "Molar Bear";                        // the account on camera (the high-XP test account, renamed; nobody's board name)
+const PORT = +(arg("--port") || 4179), BASE = `http://127.0.0.1:${PORT}/`;
 const NAMES_FILE = path.join(here, "names.local.json");
-const IDEA_NAMES = ["Enamel Camel", "Bicuspid Bandit", "Captain Cuspid", "Incisor Insider", "Wisdom Wizard", "Crown Jules", "Gum Drop", "Sir Flossalot"];   // who "posted" the made-up ideas
 
 /* ---------- the preview's runtime, changed for the camera ---------- */
 function swap(src, from, to, what){
   if (!src.includes(from)) throw new Error("record.mjs: tools/preview/runtime/preview.js changed (" + what + "): update the patch");
   return src.replace(from, to);
 }
-function forCamera(src){
+function names(src){
   const m = /var FAKE_NAMES = (\[[^\]]+\]);/.exec(src);
   if (!m) throw new Error("record.mjs: FAKE_NAMES not found in the preview runtime");
   const fake = JSON.parse(m[1]);
-  if (fs.existsSync(NAMES_FILE)) {
-    const names = JSON.parse(fs.readFileSync(NAMES_FILE, "utf8"));
-    if (!Array.isArray(names) || names.length < fake.length) throw new Error("names.local.json needs " + fake.length + " names");
-    fake.forEach((f, i) => { src = src.split(JSON.stringify(f)).join(JSON.stringify(String(names[i]))); });
-  } else console.error("  (no names.local.json: the boards show the preview's made-up names)");
-  src = src.split("Preview Cuspid Champion").join(ME);
-  /* the idea board: the preview's made-up ideas without their "Fixture idea:" labels, under made-up names (never a
-     classmate's: nobody posted these), and no answer from Sam on the top one (it would read as a promise) */
-  const ideas = /var IDEA_FIX = \[[\s\S]*?\n  \];/.exec(src);
-  if (!ideas) throw new Error("record.mjs: IDEA_FIX not found in the preview runtime");
-  src = src.replace(ideas[0], ideas[0].replace(/FAKE_NAMES\[(\d+)\]/g, (m, i) => JSON.stringify(IDEA_NAMES[+i % IDEA_NAMES.length]))
-    .replace(/"Fixture (?:idea|starter): (.)/g, (m, c) => '"' + c.toUpperCase()));
-  src = swap(src, '6005: ["planned", "Fixture note: after the redesign ships."]', '6005: ["considering", null]', "the idea board's answers");
-  src = swap(src, "r.paragraphs.push(tail);",
-    "var TA = window.__TRAILER_ASK, tp = TA && L && low.indexOf(TA.question.toLowerCase().replace(/\\?$/, '')) >= 0 ? paras.filter(function(x){ return x.text.indexOf(TA.find) === 0; })[0] : null;" +
-    "if (tp) { r = { kind: 'answer', paragraphs: TA.paragraphs.map(function(t, i){ return { text: t, cites: i ? [] : [{ id: 'N1.' + tp.k, hub: hub, kind: 'notes', label: label(L) + ' notes', quote: tp.text.split(' ').slice(0, 10).join(' '), go: { v: 'notes', lec: L.id, k: tp.k } }] }; }), offer: null, go: { v: 'notes', hub: hub, lec: L.id, k: tp.k }, closest: null }; }" +
-    "else r.paragraphs.push(tail);", "Ask Timmy's reply");
+  if (!fs.existsSync(NAMES_FILE)) return src;
+  const list = JSON.parse(fs.readFileSync(NAMES_FILE, "utf8"));
+  if (!Array.isArray(list) || list.length < fake.length) throw new Error("names.local.json needs " + fake.length + " names");
+  fake.forEach((f, i) => { src = src.split(JSON.stringify(f)).join(JSON.stringify(String(list[i]))); });
   return src;
 }
+const forCamera = (src) => (SET.patch ? SET.patch(names(src), { swap }) : names(src));
 
 /* in every page: the preview's chrome hidden, and a drawn pointer that follows the mouse and rings on a tap */
-function inPage(ask){
-  window.__TRAILER_ASK = ask;
-  var css = ".shpv-frame,.shpv-pill,.shpv-panel,.survey{display:none!important}" +
+function inPage(hide){
+  var css = ".shpv-frame,.shpv-pill,.shpv-panel,.survey" + (hide ? "," + hide : "") + "{display:none!important}" +
     "#trl-cur{display:block!important;position:fixed;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #3B2E3A;box-shadow:0 2px 6px rgba(0,0,0,.3);z-index:2147483647;pointer-events:none;opacity:0;transition:width .12s,height .12s,margin .12s,background .12s}" +
     "#trl-cur.on{opacity:1}#trl-cur.down{width:22px;height:22px;margin:-11px 0 0 -11px;background:rgba(255,217,90,.95)}" +
     ".trl-ring{position:fixed;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:4px solid #FFD95A;z-index:2147483646;pointer-events:none;animation:trl-ring .5s ease-out forwards}" +
@@ -179,9 +164,9 @@ function kit(page, rec, shot){
   const cues = TL.cues.filter((c) => c.shot === shot.id);
   const K = {
     page, rec, dur: shot.t1 - shot.t0, base: BASE,
-    /* when (seconds into the shot) the nth line starts, or a word of it is said (estimated from where it sits in the line) */
+    /* when (seconds into the shot) the nth line starts, or a word of it is said (listen.py's time, or a guess from where it sits in the line) */
     line: (n) => cues[n].t0 - shot.t0,
-    word: (n, w) => { const c = cues[n], i = c.shown.indexOf(w); if (i < 0) throw new Error(`"${w}" is not in "${c.shown}"`); return c.t0 - shot.t0 + (c.t1 - c.t0) * (i / c.shown.length); },
+    word: (n, w) => { const c = cues[n], k = c.shown.split(" ").indexOf(w); if (k >= 0 && c.words) return c.words[k] - shot.t0; const i = c.shown.indexOf(w); if (i < 0) throw new Error(`"${w}" is not in "${c.shown}"`); return c.t0 - shot.t0 + (c.t1 - c.t0) * (i / c.shown.length); },
     at: (t) => rec.until(t),
     /* on camera, waiting is frames going by */
     wait: (ms) => (rec.stepped && rec.on ? rec.until(rec.clock() + ms / 1000) : sleep(ms)),
@@ -224,7 +209,7 @@ function kit(page, rec, shot){
     },
     key: (k) => page.keyboard.press(k),
     /* the right choice of the first multiple-choice card on screen (inside `scope`), from the hub's own key */
-    right: async (scope = "", hub = "occlusion") => {
+    right: async (scope = "", hub = SET.hub) => {
       const qs = JSON.parse(fs.readFileSync(path.join(root, "hubs", hub, "content", "questions.json"), "utf8"));
       const stem = await page.evaluate((scope) => {
         const all = Array.prototype.slice.call(document.querySelectorAll((scope ? scope + " " : "") + ".qc-stem"));
@@ -246,7 +231,11 @@ function kit(page, rec, shot){
        climb to the first parent at least [w, h] big. o.pad: room around it; o.w, o.h, o.y: that much of the element, or
        where it will be (said before a scroll that brings it there); o.dur: how long the move takes (0 is a cut);
        o.max: the most it may push in; o.lead: start this much later. compose.mjs turns the box into a camera move. */
-    cams: [],
+    cams: [], marks: {},
+    /* where an element is now, in the window's pixels, for the picture to draw to */
+    mark: async (name, sel) => { const b = await page.locator(sel).first().boundingBox(); if (!b) throw new Error("nothing to mark: " + sel); K.marks[name] = { t: +rec.clock().toFixed(3), box: [b.x, b.y, b.width, b.height].map((v) => Math.round(v * 10) / 10) }; },
+    /* a moment of timeline.json's "at", in seconds into the shot */
+    at_: (name, i) => (i == null ? TL.at[name] : TL.at[name][i]) - shot.t0,
     cam: async (target, o = {}) => {
       let box = null;
       if (Array.isArray(target)) box = target.slice();
@@ -268,10 +257,22 @@ function kit(page, rec, shot){
       }
       K.cams.push({ t: +(rec.clock() + (o.lead || 0)).toFixed(3), box, dur: o.dur == null ? 0.8 : o.dur, max: o.max || null, float: !!o.float });
     },
+    quiet: () => quiet(page),
     retake: (why) => { const e = new Error(why); e.retake = true; throw e; },
     hideCursor: () => page.evaluate(() => window.__trlCursor && window.__trlCursor(false))
   };
   return K;
+}
+
+/* close whatever a first visit puts over the page: a celebration, a tip, a dialog */
+async function quiet(pg){
+  for (let i = 0; i < 8; i++) {
+    const b = pg.locator("button:is(:has-text('Skip'), :has-text('Keep going'), :has-text('Got it')):visible, .survey-x:visible").first();
+    if (await b.count()) await b.click({ timeout: 900 }).catch(() => {});
+    else if (await pg.locator("[role=dialog]:visible").count()) await pg.keyboard.press("Escape");
+    else if (i > 1) break;
+    await sleep(350);
+  }
 }
 
 async function main(){
@@ -282,9 +283,10 @@ async function main(){
   for (let i = 0; i < 50; i++) { try { await fetch(BASE); break; } catch (e) { await sleep(200); } }
 
   /* a real device scale of 2 (not an emulated one), so the screen capture is 2560 x 1440 */
-  const browser = await pw.chromium.launch({ args: ["--force-device-scale-factor=2", "--window-size=1280,720", "--hide-scrollbars", "--autoplay-policy=no-user-gesture-required"] });
+  const browser = await pw.chromium.launch({ args: ["--force-device-scale-factor=2", "--window-size=1280,720", "--hide-scrollbars", "--autoplay-policy=no-user-gesture-required", ...(SET.args || [])] });
   const ctx = await browser.newContext({ viewport: null, reducedMotion: "no-preference", colorScheme: "light" });
-  await ctx.addInitScript(inPage, ASK);
+  await ctx.addInitScript(inPage, SET.hide || "");
+  if (SET.page) await ctx.addInitScript(SET.page.run, SET.page.arg);
   await ctx.route("**/__preview/preview.js", async (route) => { const r = await route.fetch(); await route.fulfill({ response: r, body: forCamera(await r.text()) }); });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.error("  page error:", e.message));
@@ -292,12 +294,8 @@ async function main(){
 
   /* warm up: the first visit's one-time things (the rank cutscene, medal cards, tips, the survey) happen off camera */
   console.error("warming up");
-  await page.goto(BASE + "?persona=high-xp&now=" + NOW, { waitUntil: "load" }); await sleep(2500);
-  await page.click("text=Keep going", { timeout: 6000 }).catch(() => {});
-  await sleep(1500);
-  for (const u of ["hubs/occlusion/", "hubs/occlusion/#notes/instruments", "hubs/occlusion/#questions", "hubs/occlusion/#more", ""]) {
-    await page.goto(BASE + u, { waitUntil: "load" }); await sleep(u === "hubs/occlusion/" ? 7000 : 2600);
-    for (let i = 0; i < 4; i++) { const b = page.locator("button:has-text('Got it'):visible, .survey-x:visible").first(); if (!(await b.count())) break; await b.click({ timeout: 1500 }).catch(() => {}); await sleep(300); }
+  for (const [u, ms] of [["?persona=" + SET.persona + "&now=" + SET.now, 2500], ...SET.warm]) {
+    await page.goto(BASE + u, { waitUntil: "load" }); await sleep(ms); await quiet(page);
   }
 
   for (const shot of TL.shots) {
@@ -306,7 +304,7 @@ async function main(){
     console.error("shot: " + shot.id + " (" + (shot.t1 - shot.t0).toFixed(2) + " s)");
     /* a script can ask for another take (K.retake("why")): something it can't control came up, such as Timmy
        answering a tap with a secret tip, which would give an easter egg away */
-    const real = REALTIME.includes(shot.id);
+    const real = (SET.realtime || []).includes(shot.id);
     if (!real && !stepPage) { stepPage = await ctx.newPage(); stepPage.on("pageerror", (e) => console.error("  page error:", e.message)); }
     const pg = real ? page : stepPage;
     let rec, len, K, raw = path.join(dirOut, shot.id + ".raw"), dir = path.join(dirOut, shot.id), t0 = Date.now();
@@ -330,7 +328,7 @@ async function main(){
       fs.rmSync(raw, { recursive: true, force: true });
     }
     const n = fs.readdirSync(dir).length;
-    fs.writeFileSync(path.join(dirOut, shot.id + ".cam.json"), JSON.stringify({ frames: n, len: +len.toFixed(3), cams: K.cams }, null, 1));
+    fs.writeFileSync(path.join(dirOut, shot.id + ".cam.json"), JSON.stringify({ frames: n, len: +len.toFixed(3), cams: K.cams, marks: K.marks }, null, 1));
     console.error("  " + (real ? rec.frames.length + " frames captured (" + (rec.frames.length / len).toFixed(0) + " a second), " : "a frame at a time, ") + len.toFixed(2) + " s -> " + n + " frames, " + K.cams.length + " camera moves, " + ((Date.now() - t0) / 1000).toFixed(0) + " s to record");
     if (sheet) execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", "30", "-i", path.join(dir, "%05d.jpg"), "-vf", "fps=3,scale=512:-1,tile=5x" + Math.ceil(len * 3 / 5), "-frames:v", "1", "-q:v", "3", path.join(dirOut, shot.id + ".jpg")]);
   }

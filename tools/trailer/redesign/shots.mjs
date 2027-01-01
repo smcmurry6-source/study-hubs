@@ -36,6 +36,33 @@ const ALL = [0, 0, 1280, 720];
    words light up with the audio, and audio only plays in real time. No scrolling in these. */
 export const REALTIME = ["notes"];
 
+/* For record.mjs. This trailer's shots were of Occlusion, whose page is gone (2026-11-19), so they can't be recorded again as they
+   are: they are kept as the record of the cut, and to copy from.
+   - the account on camera is the high-XP test account, renamed (nobody's board name), and the ideas are posted by made-up names;
+   - Ask Timmy's canned preview reply to the trailer's question is replaced by an answer written from the hub's own notes
+     (ASK), cited to its paragraph, the way the live function answers. */
+const IDEA_NAMES = ["Enamel Camel", "Bicuspid Bandit", "Captain Cuspid", "Incisor Insider", "Wisdom Wizard", "Crown Jules", "Gum Drop", "Sir Flossalot"];   // who "posted" the made-up ideas
+function patch(src, { swap }){
+  src = src.split("Preview Cuspid Champion").join("Molar Bear");
+  /* the idea board: the preview's made-up ideas without their "Fixture idea:" labels, under made-up names (never a
+     classmate's: nobody posted these), and no answer from Sam on the top one (it would read as a promise) */
+  const ideas = /var IDEA_FIX = \[[\s\S]*?\n  \];/.exec(src);
+  if (!ideas) throw new Error("record.mjs: IDEA_FIX not found in the preview runtime");
+  src = src.replace(ideas[0], ideas[0].replace(/FAKE_NAMES\[(\d+)\]/g, (m, i) => JSON.stringify(IDEA_NAMES[+i % IDEA_NAMES.length]))
+    .replace(/"Fixture (?:idea|starter): (.)/g, (m, c) => '"' + c.toUpperCase()));
+  src = swap(src, '6005: ["planned", "Fixture note: after the redesign ships."]', '6005: ["considering", null]', "the idea board's answers");
+  src = swap(src, "r.paragraphs.push(tail);",
+    "var TA = window.__TRAILER_ASK, tp = TA && L && low.indexOf(TA.question.toLowerCase().replace(/\\?$/, '')) >= 0 ? paras.filter(function(x){ return x.text.indexOf(TA.find) === 0; })[0] : null;" +
+    "if (tp) { r = { kind: 'answer', paragraphs: TA.paragraphs.map(function(t, i){ return { text: t, cites: i ? [] : [{ id: 'N1.' + tp.k, hub: hub, kind: 'notes', label: label(L) + ' notes', quote: tp.text.split(' ').slice(0, 10).join(' '), go: { v: 'notes', lec: L.id, k: tp.k } }] }; }), offer: null, go: { v: 'notes', hub: hub, lec: L.id, k: tp.k }, closest: null }; }" +
+    "else r.paragraphs.push(tail);", "Ask Timmy's reply");
+  return src;
+}
+export const SET = {
+  hub: "occlusion", persona: "high-xp", now: NOW, realtime: REALTIME, patch,
+  page: { run: (ask) => { window.__TRAILER_ASK = ask; }, arg: ASK },
+  warm: [["hubs/occlusion/", 7000], ["hubs/occlusion/#notes/instruments", 2600], ["hubs/occlusion/#questions", 2600], ["hubs/occlusion/#more", 2600], ["", 2600]]
+};
+
 export const SHOTS = {
   /* "A new dashboard. Every hub is a tab, with a countdown to its exam." / "The class, studying right now." /
      "And the top three, on a stage. No pressure." / "And the idea board: post what you want next, and vote." */
