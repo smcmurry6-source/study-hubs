@@ -1,0 +1,253 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem says the file was spinning 'at one depth' and choice C says to keep it moving up and down, so C reads as the plain opposite of the fault described. The stem also rules out A (the torque limit was never reached), and B (faster) and D (press harder) sound reckless to anyone. No knowledge of cyclic fatigue is needed.",
+    "suggestion": "Delete 'at one depth' and say only that the tip was never caught and the torque limit was never reached. Replace B and D with changes that sound careful but do not address fatigue, for example 'Widen the top of the canal and keep the same motion' or 'Hold the file still at full length for a few seconds', after checking them against a source."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Choice C is the only balanced, two-sentence, two-part answer, and the longest. A ('Yes... harming your arteries') and B ('nothing to do with each other') are absolutes, and D promises a cure. A test-wise student picks C without knowing the AHA statement.",
+    "suggestion": "Even out length and tone, for example: A 'Probably, since a raised test points to the gums'; B 'No, the studies have found no link'; C 'That hasn't been shown, though the two are linked'; D 'It can, if the test falls after treatment'. Move the keep-your-teeth advice to the explanation."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "That gum treatment helps keep teeth (C, called 'a proven reason' in its why line) and that inflammation can fall after gum treatment (D's why line) are not in either cited record.",
+    "suggestion": "Cite a record for both or remove them."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The findings say a groove 'runs under the gum into the pocket', and A is the only choice that mentions a groove ('sealing the groove'). The word match answers the item without knowing what a palatogingival groove is or why the normal pulp matters, and the difficulty tag of 3 is then too high.",
+    "suggestion": "Keep the finding, but remove the match: word the key as 'Cleaning and smoothing or sealing the root defect' and put the groove in a wrong choice too, such as 'Root canal treatment first, then sealing the groove', which makes the pulp test decide."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "D's why line (a fracture is usually seen in a root-filled or heavily restored tooth) and the explanation's list of causes of a narrow pocket are not in EN-210.",
+    "suggestion": "Add a vertical root fracture record to the citations."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says an antibiotic is added for fever, spreading swelling or swollen nodes, and leaves out immunocompromised patients, whom EN-61's conditions say must not be dropped from this rule.",
+    "suggestion": "Add 'or when the patient's immune system is weak', or note that he is otherwise healthy."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The definition of a flare-up, and D's why line that it does not mean the treatment failed, are not in the cited records.",
+    "suggestion": "Cite a flare-up record."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue states flatly that amoxicillin 'does not stop a flare-up'. The support is one 2001 trial of 70 patients with 7 flare-ups, read as an abstract. The key's 'hasn't been shown' is the right strength.",
+    "suggestion": "Cue: 'Amoxicillin before treating a quiet, dead tooth: not shown to prevent a flare-up'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B ('a tooth like yours won't flare up') is an absolute that is easily ruled out.",
+    "suggestion": "Soften it: 'No, because flare-ups come only in teeth that already hurt'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem asks 'What else should he get' without naming the goal, which is relief right now. The reader has to infer it from the explanation.",
+    "suggestion": "Ask: 'Which addition would relieve his pain soonest?' or 'What else should he get for the pain right now?'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "C's why line is not backed for toothache: RX-5's advice against corticosteroids is for surgical extraction.",
+    "suggestion": "Keep only the slow onset and the first-line point, or cite a record on steroids for toothache."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Common sense answers this. The stem shows overgrown scars from piercings and a mother with one, and B says 'another such scar could form'. C and D both say 'It is safe', and D ('these scars form only on the ears') is not believable.",
+    "suggestion": "Use choices a partly informed student would weigh, such as 'Pierce it from the inside, since keloids form only in skin' and 'Go ahead, since a small hole is too minor a wound', and shorten B to 'Avoid the piercing'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'The tendency doesn't fade when one scar settles' and 'The tendency stays with her' carry the case against A but are not in GPR-10. 'Can form another at any new wound' is also stronger than the record's 'may'.",
+    "suggestion": "Cite support or say 'A settled scar doesn't mean that the next wound will heal normally', and use 'may'."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "After 'Her mother has one too', 'She asks her dentist' could mean the mother.",
+    "suggestion": "Write 'The patient asks her dentist'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the cautious 'put it off and ask the oncologist' choice, which is right in nearly any cancer item. The bump is harmless-looking and unchanged for a year, A has the dentist stopping a cancer drug, and B is oddly timed. A student who has never heard of bevacizumab picks C.",
+    "suggestion": "Make the choices turn on the drug's effect and the interval, with oncology in more than one: 'Remove it today; his counts are normal', 'Remove it 2 weeks after a dose, if his oncologist agrees', 'Remove it at least 28 days after a dose, if his oncologist agrees', 'Remove it today with an antibiotic'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Bevacizumab for colon cancer is normally given with chemotherapy, so 'No other medicines' is an unlikely history.",
+    "suggestion": "Name the chemotherapy given with it, or delete 'No other medicines'; the normal counts still hold."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Foundation knowledge FK2 (physics and chemistry) does not fit thrombocytopenia from chemotherapy.",
+    "suggestion": "Retag to FK6 (pathology) or FK8 (pharmacology)."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only choice that gathers information, and B restates the outdated letter, so A leans toward the safe pick. The student still has to recognize petechiae and the dates.",
+    "suggestion": "Change C to another check, such as 'Ask his physician for a copy of the last blood count'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (too few platelets) and D (platelets that don't stick) have the same bleeding pattern, so they cancel each other and leave two choices.",
+    "suggestion": "Acceptable as is; or replace one with 'Clots that break down too fast', if a source supports its why line."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C's why line says weak vessels bleed 'not into joints'. That is too absolute: scurvy can cause joint bleeding.",
+    "suggestion": "Write 'Weak vessels bleed mostly into the skin and mucosa'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The choices argue the case themselves. D says 'before they break', which supplies the reason; A adds its own flaw ('leave the surface bare'); B treats healthy pulps; C waits for pain. D can be picked without knowing that a tubercle holds pulp.",
+    "suggestion": "Use neutral wording: A 'Grind them level and polish them', B 'Start root canal treatment on both teeth', C 'Check them with cold and radiographs every 6 months', D 'Build up resin around them now'. Keep the reasons in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem shows a low platelet count and D is the only choice whose name means low platelets ('thrombocytopenia'). A and B do not lower platelets at all, so the name alone nearly answers the item.",
+    "suggestion": "Ask for the mechanism: 'Immune destruction of platelets', 'Leukemia cells crowding the marrow', 'Marrow failure affecting all blood cells', 'A missing clotting factor'. The isolated low count then decides."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Bleeding is likely at a count this low' is stronger than LIV-3, which found bleeding in 12.9% of cases below 50,000/uL.",
+    "suggestion": "Write 'because the risk of bleeding is higher at a count this low'."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says the signs together 'mean too much cortisol'. They strongly suggest it; tests confirm it. 'The usual cause from outside the body is steroid medicine' is also awkward.",
+    "suggestion": "Write 'together suggest too much cortisol. Steroid medicine is a common cause'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Must not be stopped suddenly' is only hinted at in END-16's conditions, with no quote.",
+    "suggestion": "Cite the adrenal suppression record too."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Any new crown here needs a new core first, so read literally D also comes before the crown.",
+    "suggestion": "Ask 'What should be done about the canals before the new crown?' and word D 'Nothing; bond a new core over the old fillings'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say that the support is one 1991 study on extracted teeth and that later studies differ on how much leakage matters in patients (EN-211's conditions). 'Bone changes show up late' is also uncited.",
+    "suggestion": "Add a short clause, such as 'Studies differ on how much this matters, but 7 months is long past the 3 months tested', and cite the radiograph claim."
+   }
+  ]
+ }
+]

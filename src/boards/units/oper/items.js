@@ -3521,19 +3521,19 @@ const items = [
     stem: "The dentist fills in the ADA caries risk form. What is her risk?",
     choices: ["Low, because few bacteria were found","Moderate, because the findings disagree","High, because of the new cavities","Not known until the test is repeated"],
     answer: 2,
-    ex: "Three new cavities in a year put her at high risk on the ADA form. The salivary count misses many people who go on to get caries, so a low result can't clear her. Splitting the difference at moderate is tempting, but one high-risk finding is enough for a high rating. A dentist may adjust the rating by judgment, but a low count is no reason to lower it. Her plan should go after the sweet coffee and add fluoride.",
+    ex: "Three new cavities in a year put her at high risk on the ADA form. The salivary count misses many people who go on to get caries, so a low result can't clear her. Splitting the difference at moderate is tempting, but one high-risk finding is enough for a high rating. A dentist may adjust the rating by judgment, but a low count is no reason to lower it. Sipping sweet coffee all morning adds to her risk, so her plan should go after that and add fluoride.",
     why: [
       "A low count is common in people who still get caries. Her mouth already shows the disease.",
       "The form doesn't average its findings. One high-risk condition makes the rating high.",
       "Correct. New cavities count, and a low mutans count doesn't cancel them.",
       "A second low count would not change the rating either."
     ],
-    cue: "New cavities outrank a saliva test: a low mutans count doesn't clear anyone",
+    cue: "On the ADA form, three new cavities mean high risk; a low mutans count doesn't cancel them",
     refs: ["CDX-16","CAR-10"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC10", fk: "FK5", cog: 2, diff: 2,
     concept: "mutans-count-and-risk", sec: "oper-caries", added: "2027-01-01", checked: null },
   { id: "b-oper-0276", lec: "oper", type: "mcq", phase: "prof",
     stem: "A company says that its new adhesive has a higher bond strength on extracted teeth than the one a dentist uses now. The dentist's adhesive has a good long-term record in patients. Which evidence for the new product would best justify a switch?",
-    choices: ["Class I fillings followed for years, with few of them lost","A trial of both adhesives in cervical lesions over several years","High bond strength after a year of storage in water","Good ratings from dentists who have used it for 6 months"],
+    choices: ["A trial of both in Class I fillings over several years","A trial of both in noncarious cervical lesions over several years","High bond strength after a year of storage in water","Good ratings from dentists who have used it for 6 months"],
     answer: 1,
     ex: "The question is whether fillings stay in people's mouths. Cervical lesions that caries didn't cause have no undercuts, so the adhesive alone holds the filling, and the years show whether it lasts. Strength after a year in water is a better laboratory test than a fresh one, which makes it tempting, but it still leaves out chewing, saliva and the dentist's hands.",
     why: [

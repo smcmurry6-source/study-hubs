@@ -3085,7 +3085,7 @@ const items = [
   // Launch gaps (2027-01-01): one question for each plain decision on the topic map that had none.
   { id: "b-rad-0252", lec: "rad", type: "mcq", phase: "dx",
     pbox: { patient: "Male, 26 years old", cc: "\"I can't have that in my mouth.\" (today)",
-      hx: ["Autism; comes with his brother","Did well last year in the office's panoramic machine, a newer model"],
+      hx: ["Autism; comes with his brother","Did well last year in the office's panoramic machine, which takes several kinds of image"],
       findings: ["Gags on every sensor, even the smallest one, after coaching, practice and a numbing rinse","Gray shadows under the marginal ridges of several back teeth on both sides","No pain or swelling"] },
     stem: "What is the best way to look for caries between his back teeth?",
     choices: ["Extraoral bitewings","A CBCT scan of both jaws","Eye and explorer, with no images","Another try with the same sensor next week"],

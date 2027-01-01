@@ -5175,14 +5175,14 @@ const items = [
     concept: "melkersson-rosenthal", sec: "opath-lookalikes", added: "2027-01-01", checked: null },
   { id: "b-opath-0321", lec: "opath", type: "mcq", phase: "prof",
     stem: "A smooth pink bump on the left cheek has been biopsied and is harmless, so it will be left alone. At a recall visit 2 years later, the dentist wonders whether it has grown. Which entry in the old record would answer that best?",
-    choices: ["\"About 5 mm by eye, left cheek. Photo taken, no scale.\"","\"Smooth, pink, firm, on a broad base. Left cheek.\"","\"6 x 4 mm by probe, left cheek, level with tooth 19.\"","\"Benign on biopsy. Patient says it is not growing.\""],
+    choices: ["\"About 6 x 4 mm, left cheek, level with tooth 19.\"","\"6 mm by probe, left cheek.\"","\"6 x 4 mm by probe, left cheek, level with tooth 19.\"","\"Left cheek, level with tooth 19. Photo in the chart.\""],
     answer: 2,
-    ex: "Growth is a change in size, so the old record needs a measured size and the exact place. With both, the same bump can be measured the same way again. The description of color, surface and base is good charting and helps with the diagnosis, which makes it tempting, but a bump can double in size and still be smooth, pink and firm.",
+    ex: "Growth is a change in size, so the old record needs a measured size and the exact place. With both, the same bump can be measured the same way again. \"About 6 x 4 mm\" is tempting because it looks complete, but it was not measured, so a small difference now could be growth or a poor guess. Color, surface and firmness belong in the record too, for the diagnosis.",
     why: [
-      "A guess by eye can be off by more than the growth, and a photo with no scale can't be measured.",
-      "This describes it well, but gives nothing to measure against.",
-      "Correct. A measured size at a named spot can be checked again.",
-      "The biopsy says what it was. A patient's impression is not a measurement."
+      "\"About\" is an estimate. It can be off by more than the bump has grown.",
+      "One width leaves out the other, and \"left cheek\" doesn't say which spot to measure.",
+      "Correct. Two measured widths at a named spot can be checked again.",
+      "A photo shows how it looked. With no measurement, it can't show a change of a few millimeters."
     ],
     cue: "To see growth later, write millimeters and the exact spot now",
     refs: ["OBR-10","LSN-2"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC46", fk: "FK10", cog: 2, diff: 1,

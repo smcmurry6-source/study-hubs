@@ -59,3 +59,5 @@
 
 # Crown Harbor waits until the drawings ship on main at the boards launch.
 migration_v112.sql
+# The database backup: read-only, doesn't wait for the launch. Applied as soon as Sam says so.
+migration_v113.sql

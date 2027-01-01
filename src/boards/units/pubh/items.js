@@ -2697,7 +2697,7 @@ const items = [
     concept: "population-attributable-risk", sec: "pubh-measures", added: "2027-01-01", checked: null },
   { id: "b-pubh-0222", lec: "pubh", type: "mcq", phase: "prof",
     stem: "A parent brings a news story headlined \"Fluoride lowers IQ.\" It is about the 2024 review by the National Toxicology Program (NTP). Their town's water has 0.7 mg/L, the level that the U.S. Public Health Service (PHS) recommends. What did the review conclude about fluoride at that level and children's IQ?",
-    choices: ["It lowers IQ by a small amount","It has no effect on IQ","It lowers IQ only in bottle-fed babies","There wasn't enough evidence to tell"],
+    choices: ["It lowers IQ by a small amount","It has no effect on IQ","It lowers IQ only when other fluoride sources are added","There wasn't enough evidence to tell"],
     answer: 3,
     ex: "The review linked lower IQ to higher exposures, such as water above 1.5 mg/L, more than twice the town's level. A link does not prove that fluoride was the cause. For 0.7 mg/L it found too little evidence to decide. \"No effect\" is a tempting way to reassure, but the review didn't say that either. Tell the parent both halves: what was found at high levels, and what is not known at this one.",
     why: [

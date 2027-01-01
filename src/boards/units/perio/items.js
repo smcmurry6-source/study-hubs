@@ -2409,7 +2409,7 @@ const items = [
     stem: "Which plan is best?",
     choices: ["Keep the rinse, and polish off the stain at each visit","Keep the rinse, but use it once a day","Stop the rinse, bleach the teeth, and restart full cleaning","Stop the rinse, polish the teeth, and restart full cleaning"],
     answer: 3,
-    ex: "The rinse helped while the gums were too sore to clean. They have healed. Now it stains, changes her taste and, worst of all, has replaced cleaning: there is plaque between her teeth, and stain is heavier where plaque is left. Using it once a day is a tempting compromise, but it keeps the side effects and the false sense of safety. The stain is on the surface, so it polishes off.",
+    ex: "The rinse helped while the gums were too sore to clean. They have healed. Now it stains, changes her taste and, worst of all, has replaced cleaning: there is plaque between her teeth, and stain is heavier where plaque is left. Using it once a day is a tempting compromise, but it keeps the side effects and the false sense of safety. Most of this stain is on the surface and polishes off.",
     why: [
       "The stain would return, and plaque between the teeth would stay.",
       "Less of it still stains, and she would go on trusting it in place of cleaning.",
