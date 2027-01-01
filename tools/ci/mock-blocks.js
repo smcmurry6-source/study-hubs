@@ -42,7 +42,7 @@ async function fixture(){
   for (const [name, body] of Object.entries(out)) files['content/' + name] = body;
   return files;
 }
-async function walk(browser, files, width){
+async function walk(browser, files, plain, width){
   const context = await browser.newContext({ viewport:{width,height:940}, serviceWorkers:'block', timezoneId:'UTC' });
   await noLeaks(context);
   if (context.routeWebSocket) await context.routeWebSocket(/.*/, ws => ws.close());
@@ -54,6 +54,8 @@ async function walk(browser, files, width){
       const type = { '.json':'application/json', '.html':'text/html', '.js':'text/javascript', '.css':'text/css' };
       return files[name] ? route.fulfill({body:files[name],contentType:type[path.extname(name)]}) : route.fulfill({status:404});
     }
+    const other = plain.file(u.pathname);
+    if (other) return route.fulfill(other);
     const file = path.join(root, u.pathname);
     return fs.existsSync(file) && fs.statSync(file).isFile() ? route.fulfill({path:file}) : route.fulfill({status:404});
   });
@@ -151,7 +153,7 @@ async function walk(browser, files, width){
   await page.reload();
   await page.waitForSelector('.mock-bar .score');
   assert.deepEqual(await page.evaluate(() => [answers.length,results.length]), [0,0]);
-  await page.goto('http://127.0.0.1/hubs/review-of-systems/index.html#questions/mock');
+  await page.goto('http://127.0.0.1' + plain.path + 'index.html#questions/mock');
   await page.waitForSelector('[data-mockstart]');
   assert.equal(await page.locator('[data-block]').count(), 0);
   assert.match(await page.locator('[data-mkh]').innerText(), /200 questions, 200 minutes/);
@@ -160,7 +162,7 @@ async function walk(browser, files, width){
   await context.close();
 }
 (async () => {
-  const files = await fixture(), browser = await noLeaks.launch(chromium, process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
-  try { for (const width of [1280,390]) await walk(browser, files, width); }
+  const files = await fixture(), plain = await require('./plain-hub.js')(), browser = await noLeaks.launch(chromium, process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {});
+  try { for (const width of [1280,390]) await walk(browser, files, plain, width); }
   finally { await browser.close(); }
 })().catch(e => { console.error(e); process.exitCode = 1; });

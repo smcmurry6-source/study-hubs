@@ -17,13 +17,6 @@
    "lcp": 2500,
    "tbt": 500
   },
-  "hubs/review-of-systems/": {
-   "kb": 2000,
-   "requests": 12,
-   "fcp": 3000,
-   "lcp": 3000,
-   "tbt": 650
-  },
   "hubs/boards/": {
    "kb": 3150,
    "requests": 25,

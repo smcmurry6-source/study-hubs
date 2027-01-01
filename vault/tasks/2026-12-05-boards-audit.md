@@ -288,11 +288,11 @@ linked. One PR at a time into `claude/boards-hub`, top to bottom.
 - [x] Crown Harbor: BUG-223 and 235 fixed, and 224 has a way out. BUG-230 and 233 are tests that stall now and then on a busy runner; nobody has seen either in the game
 
 **C. The wiring** ([T-15](../../docs/boards/tasks/T-15.md), [DP-22](../../docs/boards/game/BUILD.md))
-- [ ] `hubs.js` (the hub in, its Coming soon card out), `sw.js` with `facts.json`, `widget/ranks.js`, `review/`, `tools/publish-recap.js`, budgets
-- [ ] Ask Timmy: the exam note and the hub's tests, within his prompt's limit
-- [ ] The About page: the hub, Crown Harbor, trophies, image credits, not affiliated, written with AI
+- [x] `hubs.js` (the hub in, its Coming soon card out), `sw.js` with `facts.json`, `widget/ranks.js`, `review/`, `tools/publish-recap.js`, budgets
+- [x] Ask Timmy: the exam note and the hub's tests, within his prompt's limit
+- [x] The About page: the hub, Crown Harbor, trophies, image credits, not affiliated, written with AI
 - [ ] The changelog's test-week lines replaced by one launch line; #70's description rewritten
-- [ ] Review of Systems' page down with the launch, its tests moved onto boards ([the inbox](inbox.md))
+- [x] Review of Systems' page down with the launch, its tests moved onto boards ([the inbox](inbox.md))
 
 **D. The questions** ([QB-26's open list](../../docs/boards/bank/reports/QB-26.md#whats-open-and-who-has-it))
 - [ ] The 37 partly verified facts that questions cite; `PT-4`, `MG-1` and the crown margin line in `b-perio-0179`
@@ -331,7 +331,7 @@ After launch: the recovery code and the handover page (the site evaluation), the
       read (finding 13; #618).
 - [ ] The launch steps above, each in its own PR; the hub live with all 19 units and Deep Pocket.
 - [ ] A backup before launch and a recovery code soon after (findings 15, 16): the site evaluation's boxes.
-- [ ] The not-affiliated line on the About page and the hub's Home (finding 17), and a handover page (finding 18).
+- [ ] The not-affiliated line on the About page and the hub's Home (finding 17; done 2027-01-01), and a handover page (finding 18).
 
 ## Questions for Sam (answered 2026-12-05, above)
 

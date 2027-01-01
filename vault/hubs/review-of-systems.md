@@ -22,10 +22,12 @@ first: later ones go into the next audit) and its **recap** is on the dashboard 
 (the 2026-12-10 lessons audit): `archiveOn` 4 pm in its `hubs.js` entry (its Mock 2 check-in keeps going), the **Cram Session video and
 its Study guide out** (`video` out of `content/core.json`, `content/cram.json` deleted; the audio site drops the video's files two weeks
 later by itself), the hub out of `sw.js`'s `HUBS` and `NO_ARCADE`, and Ask Timmy's two mock-day pg_cron jobs removed. It had no
-narration or Timmy Time to take off. **Its page and content stay in `hubs/review-of-systems/` until the boards hub reaches `main`**:
-it is the last hub on the engine there, and the engine's page tests (the smoke test's engine checks, `tools/ci/quiet.js`,
-`tools/ci/card.js`, `tools/release/admin-ui.js` and the rest) run on it. Taking it down then is a line in
-[the inbox](../tasks/inbox.md). Until then, edit nothing in it (Sam: no fixes), except what a test of the engine needs. The notes
+narration or Timmy Time to take off. **Its page comes down with the INBDE Hub's launch** (taken out on `claude/boards-hub`
+2027-01-01): `hubs/review-of-systems/` is gone there, and its tests run on the INBDE Hub or on a made-up ordinary hub
+(`tools/ci/plain-hub.js`). **The page and its content are in git**: `git worktree add <dir> ff5fa7dd` and run that copy's
+`node tools/dump-banks.js <out>` for its bank. What stays: its `hubs.js` entry (the check-in and the recap), its question ids,
+the figure kit in `tools/figures/review-of-systems/` and `tools/cram-video/` (CI no longer runs their `--check`), and its labels
+and colors on the dashboard and the admin page. The notes
 below describe the hub as it ran.
 
 ## Before you work on it
