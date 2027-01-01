@@ -17548,5 +17548,242 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34967448&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "2021-12"
-  }
+  },
+ "dens-evaginatus-mgmt-2023": {
+  "title": "Current Management of Dens Evaginatus Teeth Based on Pulpal Diagnosis",
+  "org": "Journal of Endodontics",
+  "citation": "J Endod 2023;49(10):1230-1237. doi:10.1016/j.joen.2023.07.017",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/37506764/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37506764&retmode=xml",
+  "kind": "xml",
+  "date": "2023"
+ },
+ "pgg-review-2017": {
+  "title": "Recognition and management of palatogingival groove for tooth survival: a literature review",
+  "org": "Restorative Dentistry & Endodontics",
+  "citation": "Restor Dent Endod 2017; PMC5426222",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5426222/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5426222&rettype=xml",
+  "kind": "xml",
+  "date": "2017"
+ },
+ "pgg-vital-2026": {
+  "title": "Selective Curettage and Two-Segment Restoration in the Management of a Palatogingival Groove With Vital Pulp: A 2-Year Follow-Up Case Report",
+  "org": "Case Reports in Dentistry",
+  "citation": "Case Rep Dent 2026; PMC13522714",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13522714/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13522714&rettype=xml",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "saliva-penetration-1991": {
+  "title": "Human saliva coronal microleakage in obturated root canals: an in vitro study",
+  "org": "Journal of Endodontics",
+  "citation": "J Endod 1991. doi:10.1016/S0099-2399(06)81700-0",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/1779218/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=1779218&retmode=xml",
+  "kind": "xml",
+  "date": "1991"
+ },
+ "flareup-amoxicillin-rct-2001": {
+  "title": "Effect of prophylactic amoxicillin on endodontic flare-up in asymptomatic, necrotic teeth",
+  "org": "Journal of Endodontics",
+  "citation": "J Endod 2001;27(1):53-6. doi:10.1097/00004770-200101000-00019",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/11487166/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11487166&retmode=xml",
+  "kind": "xml",
+  "date": "2001"
+ },
+ "nhlbi-itp": {
+  "title": "Immune Thrombocytopenia (ITP)",
+  "org": "NHLBI (NIH)",
+  "url": "https://www.nhlbi.nih.gov/health/immune-thrombocytopenia",
+  "kind": "html"
+ },
+ "ash-itp-2026": {
+  "title": "American Society of Hematology 2026 guidelines for immune thrombocytopenia: initial and second-line therapy for adults",
+  "org": "American Society of Hematology",
+  "citation": "Blood Adv 2026; PMC13696133",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13696133/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13696133&rettype=xml",
+  "kind": "xml",
+  "date": "2026"
+ },
+ "merck-excessive-bleeding": {
+  "title": "Excessive Bleeding",
+  "org": "Merck Manual Professional",
+  "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/hemostasis/excessive-bleeding",
+  "kind": "html"
+ },
+ "medline-crp": {
+  "title": "C-Reactive Protein (CRP) Test",
+  "org": "MedlinePlus (NIH)",
+  "url": "https://medlineplus.gov/lab-tests/c-reactive-protein-crp-test/",
+  "kind": "html"
+ },
+ "aha-perio-asvd-2012": {
+  "title": "Periodontal disease and atherosclerotic vascular disease: does the evidence support an independent association? (abstract)",
+  "org": "American Heart Association",
+  "citation": "Circulation 2012;125(20):2520-44. doi:10.1161/CIR.0b013e31825719f3",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/22514251/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22514251&retmode=xml",
+  "kind": "xml",
+  "date": "2012"
+ },
+ "dm-avastin": {
+  "title": "Avastin (bevacizumab) injection",
+  "org": "FDA label (DailyMed)",
+  "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=939b5d1f-9fb2-4499-80ef-0607aa6b114e",
+  "kind": "spl",
+  "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/939b5d1f-9fb2-4499-80ef-0607aa6b114e.xml"
+ },
+ "nichd-down-associated": {
+  "title": "What conditions or disorders are commonly associated with Down syndrome?",
+  "org": "NICHD (NIH)",
+  "url": "https://www.nichd.nih.gov/health/topics/down/conditioninfo/associated",
+  "kind": "html"
+ },
+ "niddk-cushing": {
+  "title": "Cushing's Syndrome",
+  "org": "NIDDK (NIH)",
+  "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/cushings-syndrome",
+  "kind": "html"
+ },
+ "medline-exogenous-cushing": {
+  "title": "Exogenous Cushing syndrome",
+  "org": "MedlinePlus (NIH)",
+  "url": "https://medlineplus.gov/ency/article/000389.htm",
+  "kind": "html"
+ },
+ "aad-keloid-causes": {
+  "title": "Keloid scars: Self-care",
+  "org": "American Academy of Dermatology",
+  "url": "https://www.aad.org/public/diseases/a-z/keloids-self-care",
+  "kind": "html"
+ },
+ "keloid-dental-2021": {
+  "title": "A Case of Keloid",
+  "org": "Journal of Pharmacy & Bioallied Sciences",
+  "citation": "J Pharm Bioallied Sci 2021; PMC8375873",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8375873/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8375873&rettype=xml",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "nia-cognitive-visit": {
+  "title": "Caring for Older Patients With Cognitive Impairment",
+  "org": "National Institute on Aging (NIH)",
+  "url": "https://www.nia.nih.gov/health/health-care-professionals-information/caring-older-patients-cognitive-impairment",
+  "kind": "html"
+ },
+ "nia-sundowning": {
+  "title": "Coping With Agitation, Aggression, and Sundowning in Alzheimer's Disease",
+  "org": "National Institute on Aging (NIH)",
+  "url": "https://www.nia.nih.gov/health/alzheimers-changes-behavior-and-communication/coping-agitation-aggression-and-sundowning",
+  "kind": "html"
+ },
+ "caries-risk-accuracy-2015": {
+  "title": "Diagnostic accuracy of different caries risk assessment methods. A systematic review (abstract)",
+  "org": "Journal of Dentistry",
+  "citation": "J Dent 2015;43(12):1385-93. doi:10.1016/j.jdent.2015.10.011",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/26493112/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26493112&retmode=xml",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "teamstepps-callout": {
+  "title": "TeamSTEPPS 3.0, Tool: Call-Out",
+  "org": "AHRQ",
+  "url": "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/callout.html",
+  "kind": "html"
+ },
+ "teamstepps-checkback": {
+  "title": "TeamSTEPPS 3.0, Tool: Check-Back (or Repeat-Back)",
+  "org": "AHRQ",
+  "url": "https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/checkback.html",
+  "kind": "html"
+ },
+ "apa-transference": {
+  "title": "Transference",
+  "org": "APA Dictionary of Psychology",
+  "url": "https://dictionary.apa.org/transference",
+  "kind": "html",
+  "date": "2018-04-19"
+ },
+ "forensic-id-2021": {
+  "title": "Role of forensic odontology and anthropology in the identification of human remains",
+  "org": "Journal of Oral and Maxillofacial Pathology",
+  "citation": "J Oral Maxillofac Pathol 2021; PMC8859612",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8859612/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8859612&rettype=xml",
+  "kind": "xml",
+  "date": "2021"
+ },
+ "ovd-evaluation-2025": {
+  "title": "Importance of an Evaluation Phase When Increasing the Occlusal Vertical Dimension: A Systematic Review (abstract)",
+  "org": "Journal of Esthetic and Restorative Dentistry",
+  "citation": "J Esthet Restor Dent 2025;37(3):669-689. doi:10.1111/jerd.13331",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/39404129/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39404129&retmode=xml",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "rbb-cantilever-2025": {
+  "title": "Cantilever Resin-Bonded Bridge as a Solution for the Replacement of a Single Missing Anterior Tooth: A Case-Based Review",
+  "org": "Cureus",
+  "citation": "Cureus 2025; PMC12579387",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12579387/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12579387&rettype=xml",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "denture-resin-allergy-2015": {
+  "title": "Allergic effects of the residual monomer used in denture base acrylic resins",
+  "org": "European Journal of Dentistry",
+  "citation": "Eur J Dent 2015; PMC4745248",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4745248/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4745248&rettype=xml",
+  "kind": "xml",
+  "date": "2015"
+ },
+ "gagging-edentulous-2022": {
+  "title": "A Simple Step-by-Step Technique for the Management of Gagging in Edentulous Patient",
+  "org": "Cureus",
+  "citation": "Cureus 2022; PMC9127034",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9127034/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9127034&rettype=xml",
+  "kind": "xml",
+  "date": "2022"
+ },
+ "extraoral-bitewing-2025": {
+  "title": "Intraoral vs. extraoral bitewing radiography for approximal caries detection: a multi-observer ex vivo ROC study",
+  "org": "Clinical Oral Investigations",
+  "citation": "Clin Oral Investig 2025; PMC12474592",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12474592/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12474592&rettype=xml",
+  "kind": "xml",
+  "date": "2025"
+ },
+ "toronto-soft-tissue-exam": {
+  "title": "Extraoral and Intraoral Soft Tissue Examination",
+  "org": "University of Toronto Faculty of Dentistry",
+  "url": "https://dpes.dentistry.utoronto.ca/links/pdf/dpes.dentistry.utoronto.ca-extraoral-and-intraoral-soft-tissue-examination.pdf",
+  "kind": "pdf"
+ },
+ "immediate-denture-2020": {
+  "title": "Prosthodontic Rehabilitation and Follow-Up Using Maxillary Complete Conventional Immediate Denture",
+  "org": "Clinical, Cosmetic and Investigational Dentistry",
+  "citation": "Clin Cosmet Investig Dent 2020; PMC7591000",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7591000/",
+  "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7591000&rettype=xml",
+  "kind": "xml",
+  "date": "2020"
+ },
+ "aha-perio-news-2025": {
+  "title": "Gum disease may be linked to plaque buildup in arteries, higher risk of major CVD events (release on the 2025 scientific statement)",
+  "org": "American Heart Association",
+  "url": "https://newsroom.heart.org/news/gum-disease-may-be-linked-to-plaque-buildup-in-arteries-higher-risk-of-major-cvd-events",
+  "kind": "html",
+  "date": "2025-12-16"
+ }
 }

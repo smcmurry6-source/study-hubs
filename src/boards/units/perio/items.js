@@ -2401,6 +2401,25 @@ const items = [
     concept: 'vertical-defect-raises-stage',
     sec: 'perio-staging-grading'
   },
+  // Launch gaps (2027-01-01): one question for each plain decision on the topic map that had none.
+  { id: "b-perio-0208", lec: "perio", type: "mcq", phase: "fu",
+    pbox: { patient: "Female, 57 years old", cc: "\"My teeth are brown, and food tastes odd.\" (2 months)",
+      hx: ["Flap surgery on the upper right 4 months ago","Chlorhexidine 0.12% rinse twice a day ever since","Brushes once a day now, \"because the rinse does the work\""],
+      findings: ["Brown stain near the gumline and on the tongue","Plaque between most back teeth","Surgical sites healed; probing depths 2-4 mm"] },
+    stem: "Which plan is best?",
+    choices: ["Keep the rinse, and polish off the stain at each visit","Keep the rinse, but use it once a day","Stop the rinse, bleach the teeth, and restart full cleaning","Stop the rinse, polish the teeth, and restart full cleaning"],
+    answer: 3,
+    ex: "The rinse helped while the gums were too sore to clean. They have healed. Now it stains, changes her taste and, worst of all, has replaced cleaning: there is plaque between her teeth, and stain is heavier where plaque is left. Using it once a day is a tempting compromise, but it keeps the side effects and the false sense of safety. Most of this stain is on the surface and polishes off.",
+    why: [
+      "The stain would return, and plaque between the teeth would stay.",
+      "Less of it still stains, and she would go on trusting it in place of cleaning.",
+      "Stopping and cleaning are right, but this stain sits on the surface. Polishing removes it, with no need for bleach.",
+      "Correct. The sites have healed, and plaque control depends on brushing and cleaning between the teeth."
+    ],
+    cue: "Chlorhexidine is a bridge while gums heal, not a toothbrush",
+    refs: ["PT-15","PT-8"], ov: { inbde: "DoD2018/CG2026" }, cc: "CC27", fk: "FK7", cog: 2, diff: 2,
+    concept: "chlorhexidine-not-long-term", sec: "perio-maintenance", added: "2027-01-01", checked: { on: "2027-01-01", by: "verify", round: 1 } },
+  // End of the launch gaps.
 ];
 
 const cases = [

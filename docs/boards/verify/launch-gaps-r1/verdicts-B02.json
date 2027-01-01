@@ -1,0 +1,190 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why B says a prothrombin time is not a reliable check for apixaban. The cited AC-3 only says DOACs need little or no monitoring (no INR); it does not say that the test is insensitive to the drug. The claim is correct.",
+    "suggestion": "Cite a fact stating that a normal PT does not exclude apixaban."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on stroke risk after stopping apixaban early. AC-3 and AC-5 support it only in general terms; the label's boxed warning on premature discontinuation is the direct source.",
+    "suggestion": "Add a fact from the apixaban label's boxed warning."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "CH-12 supports a systemic analgesic and rules out NSAIDs, but neither the claim nor its quotes name an opioid, which is the keyed drug.",
+    "suggestion": "Add the NCI PDQ or MASCC text that names opioids for mucositis pain."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation goes straight from a topical rinse to an opioid. A student will ask about acetaminophen, which spares platelets; it is not an option, so the key stands.",
+    "suggestion": "Add a sentence: acetaminophen spares platelets but is often too weak here and can hide a fever, so oncology decides on its use."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue is absolute ('treatment ends for the day'), while SYN-7 says continuing is 'generally discouraged', not an absolute rule.",
+    "suggestion": "Soften it: 'After a faint, plan to stop for the day, even when the patient feels fine'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem describes the current adhesive's good evidence as 'a clinical trial' that 'held 86% of cervical fillings after 13 years'. Key C, 'Fillings in cervical lesions, followed for years in patients', repeats that design, and no other option mentions cervical fillings, patients or years of follow-up. A student can match the words without knowing why cervical lesions test an adhesive.",
+    "suggestion": "Cut the design from the stem ('The dentist's current adhesive has a good long-term clinical record'), or make a distractor share the words, e.g. 'Class I fillings followed for years in patients', whose undercuts hold them even if the bond fails."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "To justify a switch, the new product should be compared with the present adhesive. Option C has no comparison, so a one-arm follow-up would satisfy it.",
+    "suggestion": "Reword C: 'A trial against the current adhesive in cervical lesions, with years of follow-up'; balance the other options' lengths."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that restores cleaning, the problem the box points to, and it lists three steps while the others list two.",
+    "suggestion": "Give A a cleaning step too, e.g. 'Stop the rinse, bleach the teeth, and restart full daily cleaning', so that bleach versus polish decides between them."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "No radiograph is reported, yet the explanation says that the tooth needs root canal treatment. The diagnosis of necrosis rests on sensibility tests alone.",
+    "suggestion": "Add a periapical finding, e.g. 'Radiograph: small radiolucency at the root end of tooth 24; no root fracture or resorption'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B and D are weak: few students would believe that low folic acid or hydroxyurea kills a single pulp.",
+    "suggestion": "Replace one with a more tempting cause, such as an old injury that he forgot or referred pain from the crisis."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Key B, 'She bleeds for hours from cuts. Why?', repeats the stem's 'bleeds for hours after small cuts' almost word for word, and it is the only option that mentions bleeding. It can be picked by matching words.",
+    "suggestion": "Paraphrase the key and put bleeding in a distractor, e.g. B 'Her cuts ooze for hours and her periods are heavy. What is the cause?' and C 'She bleeds easily. Please repeat the prothrombin time this week.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says to give the bleeding history and calls the cuts plus heavy periods the clue, but the keyed message leaves out the heavy periods.",
+    "suggestion": "Include the heavy periods in option B."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "EN-137 is ADA guidance on referring to a dental specialist, not on writing to a physician.",
+    "suggestion": "Note the extension in the fact's conditions, or cite a source on medical consultation."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option with numbers, so 'has it grown?' points straight to it. Acceptable for a difficulty 1 item.",
+    "suggestion": "Optionally give a distractor a number that doesn't help, e.g. 'About 5 mm, by eye; site not recorded'."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Whatever a test says' is firmer than the form, whose instructions let the dentist's judgment raise or lower the result (CAR-10).",
+    "suggestion": "Say 'and a low count is no reason to lower it'."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The stem asks for a preventive step at the next visit, but the phase tag is dx.",
+    "suggestion": "Retag the phase as plan or prev."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "A symptomatic fall of 32/18 mm Hg on two blood pressure drugs should be reported. The explanation only says that any change belongs to her physician.",
+    "suggestion": "Add 'let her physician know about today's readings'."
+   }
+  ]
+ }
+]

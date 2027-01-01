@@ -189,3 +189,11 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 - **Students see it as the INBDE Hub** (Sam, 2026-12-31: "Lets change boards hub to INBDE Hub"; "INDBE" in the message, read as a typo). "INBDE" is the short form. The id, folder, address, branch and
   saved progress stay `boards`, and so does "boards hub" in notes for agents. The live dashboard's Coming soon card keeps
   its old name and count until the launch (Sam, 2026-12-31: "Leave it for the launch").
+
+## 2027-01-01
+
+- **No phone week** (Sam: "Im not doing phone week"). DP-21 is closed and the launch doesn't wait for it. The checks that need real
+  phones are listed in `verify/dp-21/README.md` and were not done.
+- **45 more questions before the launch** (Sam: "Go ahead and do the 45 questions"), one for each plain, untested decision on the
+  topic map: `bank/reports/launch-gaps.md`.
+- **The database backup goes to Google Drive**, in a private folder of Sam's (`vault/how-to/back-up-the-database.md`).

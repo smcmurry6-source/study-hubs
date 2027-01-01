@@ -1,0 +1,186 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Options A, B and D all end with 28 sound teeth removed; C is the only one that declines, and it is also the longest and the only three-part option. A student can pick it without knowing how autonomy is bounded.",
+    "suggestion": "Replace D or B with a second option that also refuses but is wrong, e.g. 'Decline, and end his care at this office', with a why line on abandoning a patient who needs four fillings, and shorten C to 'Decline, say why, and offer to treat the cavities'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The records support A and B only; nothing cited covers the definitions of regression or rationalization used in why C and D. Both definitions are correct.",
+    "suggestion": "Add a defense-mechanism fact record if the hub has one."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Tooth 19 is present' does not say natural tooth; an implant crown placed in the 3 years could be charted as present.",
+    "suggestion": "Write 'Natural tooth 19 is present'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box mentions lost lower teeth but not what opposes the new upper denture.",
+    "suggestion": "Add one finding on the lower arch, or drop the lower-tooth line."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cited record says a trial phase has not been shown to improve outcomes; the explanation does not say so, so a student may take the trial as proven or required.",
+    "suggestion": "Add a short clause: a trial has not been proved to change the result, but it lets the dentist adjust and plan."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'I disagree' can be read as claiming that a facebow is needed for these crowns, while the explanation says the reviews don't show that either.",
+    "suggestion": "Make A 'Those trials tested only dentures, so they can't tell us' and drop the agree/disagree openers, or keep them and say 'I disagree with using those trials here'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Extraoral bitewings need a panoramic machine with that program; the box only says that he did well in the panoramic machine.",
+    "suggestion": "Add that the office's panoramic machine can make extraoral bitewings."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The step-up schedule (short times, then longer ones) is not in the cited record, which is one case of wearing training bases for a week. It is standard desensitization advice, but the evidence is thin.",
+    "suggestion": "Say 'can ease with practice' rather than 'eases with practice'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The keyed order gives no route and does not say whether Maria is to bring or give the drug, yet the explanation teaches that an emergency order needs only a name, the drug and dose, and a repeat-back. Wrong-route (IV instead of IM) epinephrine is a well-known serious error in anaphylaxis, so the model order is incomplete.",
+    "suggestion": "Add the route to B, C and D ('Epinephrine, 0.3 milligrams, in the thigh muscle') and change the explanation and cue to 'a name, the drug with dose and route, and a repeat-back'; cite EM-1 for the route. Or state in the stem that the dentist will give it and only needs it brought."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D combines the good part of each other option (the name from A, the dose from B and C, the repeat-back from B), so it can be found by convergence.",
+    "suggestion": "Give one distractor a name and a repeat-back without the dose."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D calls it 'a loose implant', but the stem says it was not firm at placement. A loose implant suggests one that has failed.",
+    "suggestion": "Write 'an implant that was not firm at placement'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The record supports 'selected patients' but not the specific exclusion of people who grind. The stem states it as a premise, so the item still works.",
+    "suggestion": "Add a quote on the trials' exclusion criteria."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'That leaves a delayed allergy to the resin' is stronger than the record, which says it can be an allergy. Direct irritation from leftover monomer is also possible and would give a negative patch test.",
+    "suggestion": "Write 'That makes a delayed allergy to the resin likely'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The smear's timing is not given; one taken just after nystatin could be falsely negative.",
+    "suggestion": "Write 'Smear after the redness came back: no yeast'."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue multiplies 'how strong the risk is' by prevalence, but the worked numbers use the extra risk (10 - 1 = 9 and 2 - 1 = 1). Using the cue literally gives 10 and 80, not 9 and 40.",
+    "suggestion": "Change the cue to 'Cases prevented = extra risk x how many people have it'."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The findings show that he understands the purpose, risks and result of no treatment, but not the alternatives, which the cited capacity record lists.",
+    "suggestion": "Add 'and the other choices' to the finding."
+   }
+  ]
+ }
+]

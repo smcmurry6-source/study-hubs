@@ -5739,6 +5739,114 @@
    ],
    "topic": "endo-trauma-iadt",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-209",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "endo-pulpal-dx",
+   "claim": "A dens evaginatus tubercle on a tooth with a normal pulp is treated before it breaks, as early as possible: either it is cut down and filled, or resin is built up around it. Keeping the pulp alive lets a young root finish forming. Cutting down and filling did better than building up in the studies reviewed.",
+   "conditions": "A 2023 scoping review, read as its abstract. Both techniques are accepted. Do not ask a student to choose between them unless the stem gives the comparison.",
+   "cites": [
+    {
+     "src": "dens-evaginatus-mgmt-2023",
+     "loc": "Abstract, Results",
+     "quote": "normal pulp should be performed as early as possible by the prep-and-fill technique or the reinforcement technique to preserve tooth vitality and continued root development"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "EN-210",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "endo-planning",
+   "claim": "A palatogingival groove is a defect in how the root formed, usually on the palatal side of a maxillary lateral incisor. It starts near the cingulum, runs down the root and holds plaque, so bone is lost along it in a tooth with no caries or trauma. The pulp may be alive or dead. When it is alive, treatment goes to the groove: clean it, then smooth or seal it. Root canal treatment is for a diseased pulp.",
+   "conditions": "A 2017 review and a 2026 case report; there is no guideline. Long, deep grooves have a poor outlook and may need surgery or extraction.",
+   "cites": [
+    {
+     "src": "pgg-review-2017",
+     "loc": "Introduction",
+     "quote": "The maxillary lateral incisor is most commonly involved"
+    },
+    {
+     "src": "pgg-review-2017",
+     "loc": "Management",
+     "quote": "If the pulp is in a pathologic state, endodontic treatment is recommended first."
+    },
+    {
+     "src": "pgg-review-2017",
+     "loc": "Treatment of mild PGG",
+     "quote": "The pathology caused by the groove space is expected to be eliminated by grinding the groove or sealing it"
+    },
+    {
+     "src": "pgg-vital-2026",
+     "loc": "Introduction",
+     "quote": "For vital teeth, treatments aim to eliminate the defect, ranging from conservative curettage and sealing to advanced periodontal surgery"
+    }
+   ],
+   "units": [
+    "endo",
+    "perio"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "EN-211",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "endo-restoration",
+   "claim": "Saliva works its way down a filled root canal that is left open to the mouth. In a laboratory study of 160 teeth, it went significantly deeper by 3 months than at any earlier check, and the authors advised treating the canals again when they have been exposed for at least 3 months.",
+   "conditions": "One laboratory study from 1991 on extracted teeth, read as its abstract. Later studies differ on how much leakage matters in patients. Key clear cases (many months open), never an exact cutoff.",
+   "cites": [
+    {
+     "src": "saliva-penetration-1991",
+     "loc": "Abstract",
+     "quote": "Salivary penetration at 3 months was significantly greater than at the four earlier study periods."
+    },
+    {
+     "src": "saliva-penetration-1991",
+     "loc": "Abstract",
+     "quote": "The results strongly suggest retreatment of obturated root canals that have been exposed to the oral cavity for at least 3 months."
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "EN-212",
+   "status": "verified",
+   "risk": "high",
+   "topic": "endo-emergency",
+   "claim": "An antibiotic before root canal treatment of a dead tooth with no symptoms does not prevent a flare-up. In a randomized, double-blind trial of 70 patients, 4 of the 7 who flared up had taken amoxicillin.",
+   "conditions": "One trial from 2001, read as its abstract. It is about preventing a flare-up in a healthy patient, not antibiotic prophylaxis for the heart or a spreading infection.",
+   "cites": [
+    {
+     "src": "flareup-amoxicillin-rct-2001",
+     "loc": "Abstract",
+     "quote": "Of the seven patients who had flare-ups, 4 were in the amoxicillin group and 3 were not."
+    },
+    {
+     "src": "flareup-amoxicillin-rct-2001",
+     "loc": "Abstract",
+     "quote": "One hour before endodontic treatment, patients randomly received either 3 g of amoxicillin"
+    },
+    {
+     "src": "flareup-amoxicillin-rct-2001",
+     "loc": "Abstract",
+     "quote": "had no effect on the endodontic flare-up"
+    }
+   ],
+   "units": [
+    "endo",
+    "pharm"
+   ],
+   "recorded": "2027-01-01"
   }
  ]
 }

@@ -85,6 +85,7 @@ Hub building
 - [Publish a hub's recordings](how-to/publish-recordings.md): the audio site, a second repo whose history stays one commit
 - [Package the to-do list into sessions](how-to/package-the-to-dos.md): every open item in numbered packages, one PR each
   (a really big item alone), and the prompt that starts the one Sam picks (Claude Code: `/backlog`).
+- [Back up the class's database](how-to/back-up-the-database.md): every Sunday, to a private folder in Sam's Google Drive
 - [Read usage data and run surveys](how-to/read-usage-data.md)
 - [Run SQL on the live database without slowing the class](how-to/run-sql-on-the-live-database.md): the quiet
   hours (1 to 5 am Central), one short query at a time under a time limit, and a migration's backfill at night or in batches.

@@ -47,7 +47,8 @@ edge logs without one failed request.
 ### 1. Nothing sits under the class's data
 
 - [ ] **A backup.** The Free plan keeps none and the repo has no export: `supabase/schema.sql` rebuilds the tables, not
-      the rows. A scheduled dump to private storage, and one practice restore.
+      the rows. A scheduled dump to private storage, and one practice restore. Built 2027-01-01, to Sam's Google Drive
+      ([how](../how-to/back-up-the-database.md)); open until the first real copy is made and restored once.
 - [ ] **Agents write to the live database without asking.** `.claude/settings.json` pre-approves every Supabase tool and
       `.claude/hooks/supabase-confirm.js` answers yes to the connector's destructive-SQL question, in sessions that also
       read what students typed. A session that only reads (an audit, an evaluation like this one) could run with the

@@ -6960,6 +6960,11 @@
      "src": "nci-pdq-oral",
      "loc": "Oral mucositis",
      "quote": "Nonsteroidal anti-inflammatory drugs that affect platelet adhesion and damage gastric mucosa are contraindicated, especially if thrombocytopenia is present."
+    },
+    {
+     "src": "nci-pdq-oral",
+     "loc": "Oral mucositis, Analgesics",
+     "quote": "Opioid drugs: oral, intravenous (e.g., bolus, continuous infusion, patient-controlled analgesia), patches, transmucosal."
     }
    ],
    "see": [
@@ -8153,6 +8158,81 @@
    ],
    "topic": "down-syndrome",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "END-16",
+   "status": "verified",
+   "risk": "high",
+   "topic": "cushing-syndrome",
+   "claim": "Too much cortisol over a long time gives a round face, thin arms and legs, easy bruising, wide purple stretch marks, high blood pressure and more infections. The usual outside source is steroid medicine, and it need not be a pill: injections into a joint, skin creams and inhalers count too.",
+   "conditions": "Long steroid use can also suppress the adrenal glands; that is a separate decision (see the END records). Do not stop a steroid on the dentist's word.",
+   "cites": [
+    {
+     "src": "niddk-cushing",
+     "loc": "Symptoms",
+     "quote": "wide purple stretch marks, mainly on the"
+    },
+    {
+     "src": "medline-exogenous-cushing",
+     "loc": "Causes",
+     "quote": "These medicines come in many forms, including pill, intravenous (IV), injection into a joint, enema, skin creams, inhalers, and eye drops."
+    }
+   ],
+   "units": [
+    "gpath",
+    "medcx"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "GER-3",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "dementia-visit",
+   "claim": "For a visit with a person who has dementia, speak to them directly in simple words and give one idea at a time. Say again who you are and what you will do. As the disease moves on, a relative or friend should come along. Restlessness can start or get worse in the late afternoon or early evening, so an earlier visit suits many patients.",
+   "conditions": "National Institute on Aging. That an earlier visit suits is our inference from sundowning; the best hour is the one the caregiver says is best.",
+   "cites": [
+    {
+     "src": "nia-cognitive-visit",
+     "loc": "Communicating",
+     "quote": "Address the patient directly and use simple wording, presenting one idea at a time."
+    },
+    {
+     "src": "nia-cognitive-visit",
+     "loc": "Follow-up",
+     "quote": "consider asking the person to bring a relative or friend to each visit"
+    },
+    {
+     "src": "nia-sundowning",
+     "loc": "Introduction",
+     "quote": "start to happen or worsen in the late afternoon or early evening"
+    }
+   ],
+   "units": [
+    "medcx",
+    "prof"
+   ],
+   "recorded": "2027-01-01"
+  },
+  {
+   "id": "AC-11",
+   "status": "verified",
+   "risk": "high",
+   "topic": "anticoagulants",
+   "claim": "Stopping apixaban early raises the risk of a clot, stroke included. The label puts this in a boxed warning.",
+   "conditions": "US label. Whether and how to restart or interrupt is for the prescriber.",
+   "cites": [
+    {
+     "src": "dm-eliquis",
+     "loc": "Boxed warning",
+     "quote": "Premature discontinuation of any oral anticoagulant, including ELIQUIS, increases the risk of thrombotic events."
+    }
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "recorded": "2027-01-01"
   }
  ]
 }

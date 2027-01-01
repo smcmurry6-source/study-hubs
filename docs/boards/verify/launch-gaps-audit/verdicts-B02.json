@@ -1,0 +1,206 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The case shows two medicine lists that disagree and the stem adds that the extraction can wait, so D ('Find out... what he really takes') is the obvious careful answer with no knowledge of apixaban, denosumab or the INR. A argues for itself with a weak reason ('since he manages his own pills'), and A, B and C each act on one unverified list.",
+    "suggestion": "Drop 'The extraction can wait a few days' and make the wrong choices check something too, e.g. 'Ask his pharmacy to confirm the apixaban fill date, then plan from its list' and 'Have him bring in his pill bottles and plan from those' (which misses the clinic injection). Keep the INR choice."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (half a dose today, half next month) is not something a clinician or parent would consider, so it adds little.",
+    "suggestion": "Replace it with 'Give her the first dose at 6 months only if she is exposed', or 'Wait for the routine dose at 12 months; no one else needs to do anything'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "D's why line, 'People who are immune don't bring measles to her', is absolute; vaccine protection is very high but not total.",
+    "suggestion": "'People who are immune are very unlikely to bring measles to her.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (a double dose) and C (wait for the next checkup) are weak, leaving B as the only real competitor. C also sounds careless beside D's 'today'.",
+    "suggestion": "Replace A with 'Extract the tooth now and have him restart apixaban next week', or C with 'Rebook the extraction and tell him to stay off apixaban until then'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D ('Nothing until his platelets recover') is implausible for a man who can't eat, and A and B fall together as NSAIDs once one is ruled out.",
+    "suggestion": "Replace D with 'More of the numbing rinse, used more often'; the stem already says that it lasts only minutes."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C asks for 15 minutes of rest when he has already had 10 uneventful minutes, and the explanation speaks of 'Resting first', so the added rest is slight.",
+    "suggestion": "Word C as 'Wait until he has felt well for 30 minutes, then do the preparation'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem answers both halves of the two-by-two. 'Gets short of breath when she lies flat' rules out A and B by common sense, and 'mild fear' with a 'small filling' makes coaching the plainly 'safest' choice over a knock-out pill. No knowledge of COPD or triazolam is needed to reach C.",
+    "suggestion": "Delete the line about lying flat so the student must know that the supine position lowers oxygen in COPD, and make the fear moderate. Consider one sedative choice that sounds protective, such as 'Triazolam at half the dose, with the chair upright and her oxygen on'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the only choice that is a trial, the only one that compares the two adhesives, and one of two with years of follow-up. Anyone who knows that a head-to-head trial beats opinion, a bench test or an uncontrolled series picks it without knowing why cervical lesions matter, which is the point being taught.",
+    "suggestion": "Make D match it: 'A trial of both adhesives in Class I fillings over several years'. Then only the knowledge of retention separates C from D; adjust D's why line to keep the cavity-wall reason."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "C says 'cervical lesions', but the explanation depends on noncarious ones with no undercuts.",
+    "suggestion": "Write 'noncarious cervical lesions' in C."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Each wrong choice covers one finding, and the negatives (no hives, no ear pain or blisters) remove A and C outright, so D can be reached by elimination. That makes difficulty 3 generous.",
+    "suggestion": "Swap Ramsay Hunt syndrome for a closer match such as sarcoidosis or Crohn disease of the lip (the stem already has the negatives to exclude them), or lower the difficulty to 2."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The stain is on the surface, so it polishes off' is a little stronger than the cited fact (most of it polishes off), and her tongue is stained too, which polishing does not treat.",
+    "suggestion": "'Most of this stain is on the surface and polishes off; the tongue clears after she stops the rinse.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The history says sickle cell disease with a recent crisis, and C is the only choice that names 'Sickled cells'. Word matching gives the answer. The stem also removes every usual cause, the 2-3 mm probing removes A, and B (folic acid) and D (hydroxyurea toxic to the pulp) are not causes of pulp death that anyone would consider.",
+    "suggestion": "Ask for the decision instead: 'What is the best plan for tooth 24?' with choices such as root canal treatment planned with his hematologist (key), recheck in 3 months because crisis damage recovers, antibiotics alone, and extraction. If the cause is kept, say 'Blocked vessels inside the pulp' and replace B and D with plausible causes."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only message that repeats the stem's facts (cuts and periods) and asks a real question. A is generic, C offers a label and D only wants a signature, so B wins on common sense with no knowledge of what a prothrombin time misses.",
+    "suggestion": "Put the same history in C: 'Small cuts and her periods bleed too long. Please repeat the prothrombin time.' Then the student must know that this test does not look for von Willebrand disease. Give D a clinical request too, such as asking for a platelet count only."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The stem says that her periods are 'very heavy', but B says that they 'bleed too long'. Heavy and prolonged are different histories.",
+    "suggestion": "B: 'Small cuts bleed for hours and her periods are very heavy. What is the cause?'"
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem asks about growth and D is the only entry with a real measurement. A announces its own faults ('by eye', 'no scale'), and B and C give no size at all. Anyone can answer this without dental knowledge.",
+    "suggestion": "Use near misses without the self-criticism: '6 mm by probe, left cheek' (one dimension, no exact spot), 'About 6 x 4 mm, left cheek, level with tooth 19' (estimated), and 'Left cheek, level with tooth 19; photo in the chart'. Keep D as the one entry with both measured dimensions and the spot."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem states the answer: the daughter says 'She's easy in the mornings', and the patient was 'Calmer when her daughter came in'. Those two lines alone leave only C, so the third element (one request at a time) is never tested and no knowledge of dementia care is needed.",
+    "suggestion": "Remove at least the daughter's quote about mornings (the 4:30 p.m. time and moderate Alzheimer disease are enough for a student who knows sundowning), and offer a second choice with a morning visit and her daughter beside her but all the steps explained first, so the communication rule decides."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Sipping sweet coffee all morning is itself a high-risk condition on the ADA form (frequent or prolonged sugar between meals), but the explanation mentions it only as something to treat.",
+    "suggestion": "Add: 'Her all-morning sweet coffee is a second high-risk finding.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cue, 'New cavities outrank a saliva test', can read as a claim that past caries predicts better, which the fact's conditions warn against. The form's rule is the real support.",
+    "suggestion": "'On the ADA form, three new cavities mean high risk; a low mutans count doesn't cancel them.'"
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The complaint is 'I felt woozy when I stood up', the blood pressures show the drop, and D is the only choice about standing up ('let her sit before standing'). Juice and nitrous oxide are ruled out by the stem itself (better once seated; calm), so common sense gives D.",
+    "suggestion": "Use wrong choices aimed at the same event, such as 'Raise the chair to upright quickly, then have her stand with help', 'Keep her flat for 10 minutes after treatment, then stand' and 'Book shorter visits and keep the same routine'. Or ask what explains the episode, with vasovagal syncope, low blood sugar and orthostatic hypotension as choices, and remove 'when I stood up' from the complaint."
+   }
+  ]
+ }
+]

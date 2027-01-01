@@ -1,0 +1,9 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "'Planned with his hematologist' is part of the key, but the explanation never says what that planning covers.", "suggestion": "Add a short clause, such as: treat him between crises, and agree on pain control and stress reduction with the hematologist."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "The explanation gives only platelet destruction; GBC-25 says the marrow also makes too few platelets. The key is still the best answer.", "suggestion": "Add 'and the marrow may not make enough to keep up'."},
+  {"check": "rationale", "severity": "low", "detail": "'She needs a physician now' is vague for a count of 14,000/uL with active mucosal bleeding.", "suggestion": "Say 'She needs a physician the same day'."}
+ ]}
+]
