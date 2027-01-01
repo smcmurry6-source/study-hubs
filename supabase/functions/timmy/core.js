@@ -200,7 +200,7 @@ export function buildCorpus(hub, data, prefix){
   // the exam facts
   lines.push("<exam_facts>");
   let x = 0;
-  for (const e of core.exams || []) { const t = clean(`${e.label || e.id}: ${e.date || "date not set"}${e.time ? ", " + e.time : ""}${e.closes ? " to " + e.closes : ""}`); lines.push(`[${unit("X" + (++x), { kind: "exam", lec: "", text: safe(t), go: { v: "home" }, label: "Exam" })}] ${safe(t)}`); }
+  for (const e of core.exams || []) { const t = clean(`${e.label || e.id}: ${e.date || (core.examNote && core.examNote !== e.label ? core.examNote + ", no date announced" : "no date announced")}${e.time ? ", " + e.time : ""}${e.closes ? " to " + e.closes : ""}`); lines.push(`[${unit("X" + (++x), { kind: "exam", lec: "", text: safe(t), go: { v: "home" }, label: "Exam" })}] ${safe(t)}`); }
   for (const p of core.examInfo || []) { const t = clean(Array.isArray(p) ? p.join(": ") : String(p)); if (t) lines.push(`[${unit("X" + (++x), { kind: "exam", lec: "", text: safe(t), go: { v: "home" }, label: "Exam" })}] ${safe(t)}`); }
   for (const d of core.courseDates || []) { const t = clean(`${d.date}: ${d.label}`); lines.push(`[${unit("X" + (++x), { kind: "exam", lec: "", text: safe(t), go: { v: "home" }, label: "Course dates" })}] ${safe(t)}`); }
   lines.push("</exam_facts>");

@@ -274,3 +274,11 @@
 }
 @media (prefers-reduced-motion: reduce) { .ha, .srcs summary .ic, .hyu summary .ic { transition: none; } }
 @media (max-width: 860px) { .one .rd-title:not(:focus-within) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }   /* the section picker above says the unit and links to it */
+
+/* five tabs where the other hubs have four: a small tablet's bar drops "All hubs" to its arrow (the strip under it says "Hubs") and sits closer */
+@media (min-width: 721px) and (max-width: 860px) {
+  .hx-bar { gap: 8px; }
+  .hx-back { width: 40px; padding: 0; }
+  .hx-back::after { content: none; }
+  .hx-tab { padding: 0 11px; }
+}

@@ -91,10 +91,13 @@ window.SH_HUB_EXT = function(HX){
   function stopIcon(){ return paused() ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>'; }
   function stopName(){ return paused() ? "Play the scene" : "Pause the scene"; }
   var idle = window.requestIdleCallback || function(f){ setTimeout(f, 300); };
+  /* the game's pictures (half a megabyte) wait for the shared widget, which saves the answers: on a slow phone they held it up by 10 seconds.
+     If it never comes (a blocked file), they load after a minute anyway */
+  function afterWidget(f){ var t0 = Date.now(); (function poll(){ if ("shSupabase" in window || Date.now() - t0 > 60000) f(); else setTimeout(poll, 200); })(); }
   /* opening the game: the ferry comes in over the page, Timmy jumps aboard from the card, and that crossing is the game's loading screen (window.SH_ARCADE.ferry, src/boards/pocket/arcade.js).
      Only once it's drawn and with motion on; a tap or a key goes straight on, and the browser's Back calls it off */
   var ferry = null;
-  function ferryReady(){ if (!motionOff()) idle(function(){ HX.loadScript(HX.BASE + "arcade.js").then(function(){ return window.SH_ARCADE.ferry.ready(HX.loadScript); }).catch(function(){}); }, { timeout: 2500 }); }
+  function ferryReady(){ if (!motionOff()) afterWidget(function(){ idle(function(){ HX.loadScript(HX.BASE + "arcade.js").then(function(){ return window.SH_ARCADE.ferry.ready(HX.loadScript); }).catch(function(){}); }, { timeout: 2500 }); }); }
   function sail(el){
     var F = window.SH_ARCADE && window.SH_ARCADE.ferry, root = doc.documentElement; if (ferry) return true; if (motionOff() || !F || !el) return false;
     var small = innerWidth <= 540, b = ($("[data-scene]", el) || el).getBoundingClientRect(), hero = !$("[data-scene]", el), at = window.shHarborCard && $(".hb-cv", el) && window.shHarborCard.leave() || { x: b.left + b.width * (small ? .5 : .74), y: Math.min(small && hero ? b.top + 185 : b.top + b.height * .8, innerHeight - 90), k: small ? 2 : 3, pop: true };
@@ -117,7 +120,7 @@ window.SH_HUB_EXT = function(HX){
       try { if (paused()) localStorage.removeItem(PAUSE); else localStorage.setItem(PAUSE, "1"); } catch (e) {}
       b.innerHTML = stopIcon(); b.setAttribute("aria-label", stopName()); if (paused()) { if (window.shHarborCard) window.shHarborCard.stop(); still(); } else { w.classList.add("is-moving"); w.style.cssText = ""; start(); }
     });
-    if (!sceneOff()) { if (window.shHarborCard) start(); else idle(start, { timeout: 1500 }); }
+    if (!sceneOff()) { if (window.shHarborCard) start(); else afterWidget(function(){ idle(start, { timeout: 1500 }); }); }
   }
 
   /* ======================= Home ======================= */

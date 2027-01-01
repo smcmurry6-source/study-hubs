@@ -2585,7 +2585,8 @@ function lintBoards(A){
           const n = await page.$$eval('.dx-dlg .sht-shelf:not(.is-retired):not(.is-hub) [data-sht="trophy"]', b => b.length);
           if (!ok || n !== 29) problems.push(`${name} (${label}): the "you" card should open the case with 29 trophies (${n})`);
           const hs = await page.$$eval('.dx-dlg .sht-shelf.is-hub', ss => ss.map(s => s.querySelectorAll('[data-sht="trophy"]').length));
-          if (hs.length !== LIVE_HUBS.length || hs.some(x => x !== 8)) problems.push(`${name} (${label}): the case on the dashboard should have a shelf of 8 for each of the ${LIVE_HUBS.length} live hub(s) (${hs.join(', ') || 'none'})`);
+          const want = LIVE_HUBS.map(h => h === 'boards' ? 23 : 8);   // the INBDE Hub's shelf has Crown Harbor's 15 too
+          if (hs.slice().sort().join() !== want.slice().sort().join()) problems.push(`${name} (${label}): the case on the dashboard should have a shelf of ${want.join(', ')} for the ${LIVE_HUBS.length} live hub(s) (${hs.join(', ') || 'none'})`);
           await page.keyboard.press('Escape');
         }
         errs.forEach(e => problems.push(`${name} (${label}): JavaScript error: ${e}`));

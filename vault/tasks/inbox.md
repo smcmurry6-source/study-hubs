@@ -307,7 +307,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   Mock 1), so the cheapest Epic is 3.2 median days, just over the floor; 38 of 58 can still buy the priciest piece and the median
   wallet is 13,758 (the wallet test's "too fast", now at eight audits); 28% spent. No hub is live until the next one opens, so
   nothing is lost by deciding before that hub; (a) to (c) stand.
-- [ ] **When the boards hub reaches `main`: take Review of Systems' page down** (2026-12-10, Sam: "Archive now, page later", the
+- [x] **When the boards hub reaches `main`: take Review of Systems' page down** (done on `claude/boards-hub` 2027-01-01, so it happens with the launch; `soon` is empty there too) (2026-12-10, Sam: "Archive now, page later", the
   lessons audit): Review of Systems archived on 2026-12-10 (`archiveOn` in `hubs.js`), but its page and content stay in
   `hubs/review-of-systems/` because it is the last hub on the engine on `main`, and the engine's page tests run on it
   (`tools/ci/smoke.js`'s engine checks, `tools/ci/quiet.js`, `tools/ci/card.js`, `tools/release/admin-ui.js`, `xp.js`'s page
@@ -516,7 +516,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   own PR into `main` with Sam's "merge". Sam's call.
 - [x] **The full-length exam cheers between sections** (done on `claude/boards-hub`: the cheers in #879, today's XP and crowns held too on 2027-01-01) (2026-12-30, the boards pilot): scores are held until the end, but "5 in a row!" and the XP count (`widget/v3.js`, the streak
   cheer after a section is handed in) show how the section went. Hold both until the exam is finished. Shared engine, so its own PR into `main`.
-- [ ] **Ask Timmy's test needs a hub with a cram sheet** (2026-12-31, QB-09-01): `tools/timmy/test.mjs` tests its course checks on Review of Systems, the only hub of courses that has one.
+- [x] **Ask Timmy's test needs a hub with a cram sheet** (done 2027-01-01 on `claude/boards-hub`: it makes up its own) (2026-12-31, QB-09-01): `tools/timmy/test.mjs` tests its course checks on Review of Systems, the only hub of courses that has one.
   When that hub's page comes down, only boards is left, and the cram sheet check will fail. Give the test a small made-up cram sheet then.
 - [ ] **`tools/ci/quiet.js` can fail at midnight Central** (2026-12-31, #845's "smoke (desktop)" job at 06:00 UTC): its phase 2 check expects the tenth answer to be worked out on
   the page, but `shRankLocal` (`widget/v3.js`) rightly reads the rank again on a new Central day, so a run that crosses midnight fails. A re-run passes. Run the check's page on a fixed

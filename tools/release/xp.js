@@ -2052,6 +2052,10 @@ try {
 
   /* ---------- 16. an archived hub's answers packed away (migration_v96) ---------- */
   {
+    // the bank the suites above answered from may be a rolling hub's (boards), which is never packed (section 22 checks the
+    // refusal): on this copy it stands in for an archived hub, so it's off that list until the section is done
+    const rolling = json(`(select coalesce(json_agg(r), '[]') from rolling_hubs r where r.hub = ${q(BANK_HUB)})`);
+    sql(`delete from rolling_hubs where hub = ${q(BANK_HUB)}`);
     // every made-up visitor of the suites above, and everything a page or a board shows them; before and after the pack
     const ids = `(select visitor_id as v from xp_visitors union select visitor_id from personal_answers union select visitor_id from correct_streaks union select visitor_id from xp_awards)`;
     const snapSql = `json_build_object(
@@ -2125,6 +2129,7 @@ try {
     raises(() => one(`select sh_pack_answers('xp-not-down', '2031-01-01', 10, true)`), null, 'a hub whose page is up is refused');
     for (const f of [`sh_pack_answers('xh', now(), 1, false)`, `sh_pack_due('xh', now())`, `sh_pack_merge('{}', '{}')`]) raises(() => anon(`select ${f}`), '42501', `anon runs ${f.split('(')[0]}`);
     raises(() => anon(`select count(*) from public.answers_packed`), '42501', 'anon reads answers_packed directly');
+    sql(`insert into rolling_hubs select * from json_populate_recordset(null::rolling_hubs, ${q(JSON.stringify(rolling))}::json)`);
     notes.push(`an archived hub's answers packed (migration_v96): ${n0} answers of ${s0.people.length} made-up visitors into ${num(`select count(*) from answers_packed`)} summaries, every total the same, after a rebuild too, and a second run packs nothing`);
   }
 

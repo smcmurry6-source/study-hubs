@@ -54,7 +54,7 @@ async function run(browser, failFirst){
   const page = await context.newPage(), errs = [];
   page.on('pageerror', e => errs.push(e.message));
   await page.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true }); } catch (e) {} });
-  await page.goto(BASE() + 'hubs/review-of-systems/index.html#questions');
+  await page.goto(BASE() + 'hubs/boards/index.html#questions');
   const on = await page.waitForFunction(() => window.shGame && window.shGame.v2() && window.shDb, null, { timeout: 20000 }).catch(() => null);
   if (!on) { problems.push(`${failFirst ? 'failing' : 'working'} database: the page didn't come up on the game layer with window.shDb`); await context.close(); return; }
   const ev = await page.evaluate(() => { const s = [...document.scripts].find(x => x.dataset && x.dataset.answeredEvent); return s ? s.dataset.answeredEvent : 'ros:answered'; });
@@ -104,7 +104,7 @@ async function run(browser, failFirst){
 }
 
 async function kept(browser){
-  const context = await browser.newContext(), t0 = Date.now(), log = [], KEY = 'sh_answers_kept:review-of-systems';
+  const context = await browser.newContext(), t0 = Date.now(), log = [], KEY = 'sh_answers_kept:boards';
   if (context.routeWebSocket) await context.routeWebSocket(/.*/, ws => ws.close());
   let failing = true;
   await context.route(/^https?:\/\/(?!127\.0\.0\.1)/, async route => {
@@ -127,7 +127,7 @@ async function kept(browser){
   await context.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true }); } catch (e) {} });
   const errs = [], open = async () => {
     const page = await context.newPage(); page.on('pageerror', e => errs.push(e.message));
-    await page.goto(BASE() + 'hubs/review-of-systems/index.html#questions');
+    await page.goto(BASE() + 'hubs/boards/index.html#questions');
     return (await page.waitForFunction(() => window.shGame && window.shGame.v2() && window.shDb, null, { timeout: 20000 }).catch(() => null)) ? page : null;
   };
   const show = (page, hidden) => page.evaluate(h => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => h ? 'hidden' : 'visible' }); document.dispatchEvent(new Event('visibilitychange')); }, hidden);
@@ -199,7 +199,7 @@ async function pings(browser, missing){
   const page = await context.newPage(), errs = [];
   page.on('pageerror', e => errs.push(e.message));
   await page.clock.install();
-  await page.goto(BASE() + 'hubs/review-of-systems/index.html#questions');
+  await page.goto(BASE() + 'hubs/boards/index.html#questions');
   if (!(await page.waitForFunction(() => window.shGame && window.shGame.v2() && window.shDb, null, { timeout: 20000 }).catch(() => null))) {
     problems.push(`${what}: the page didn't come up on the game layer`); await context.close(); return;
   }
@@ -265,10 +265,10 @@ async function phase2(browser, missing){
     const an = AN.test(u);
     log.push({ fn, a, an });
     const json = (b, s) => route.fulfill({ status: s || 200, contentType: 'application/json', body: JSON.stringify(b) });
-    if (fn === 'get_widget_bootstrap_v2') return json({ rank: Object.assign({}, rank, { best_run: 30 }), mastery: [{ hub: 'review-of-systems', latest_correct: 5, seen: 8 }],
+    if (fn === 'get_widget_bootstrap_v2') return json({ rank: Object.assign({}, rank, { best_run: 30 }), mastery: [{ hub: 'boards', latest_correct: 5, seen: 8 }],
       answers: [['pq-1', 1763500000, 0], ['pq-2', 1763500100, 1]] });
     if (fn === 'get_rank_profile_v2') return json(Object.assign({}, rank, { best_run: 30 }));
-    if (fn === 'get_hub_mastery') return json([{ hub: 'review-of-systems', latest_correct: 5, seen: 8 }]);
+    if (fn === 'get_hub_mastery') return json([{ hub: 'boards', latest_correct: 5, seen: 8 }]);
     if (missing && (fn === 'get_class_numbers' || (fn === 'record_analytics' && !an))) return json(gone, 404);
     if (fn === 'get_class_numbers') return json({ stats: [{ qid: 'pq-1', attempts: 9, correct: 4 }], choices: [{ qid: 'pq-1', choice: 2, picks: 3 }] });
     if (fn === 'question_stats') return json([{ qid: 'pq-1', attempts: 9, correct: 4 }]);
@@ -279,7 +279,7 @@ async function phase2(browser, missing){
   await context.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true }); } catch (e) {} });
   const page = await context.newPage(), errs = [];
   page.on('pageerror', e => errs.push(e.message));
-  await page.goto(BASE() + 'hubs/review-of-systems/index.html#questions');
+  await page.goto(BASE() + 'hubs/boards/index.html#questions');
   if (!(await page.waitForFunction(() => window.shGame && window.shGame.v2() && window.shDb && window.shAnalytics && window.shClicks, null, { timeout: 20000 }).catch(() => null))) {
     problems.push(`${what}: the page didn't come up on the game layer`); await context.close(); return;
   }
@@ -392,13 +392,13 @@ async function history(browser, missing){
   const what = `the answer history on the device (${missing ? 'a database without v84' : 'v84'})`, errs = [];
   const open = async () => {
     const page = await context.newPage(); page.on('pageerror', e => errs.push(e.message));
-    await page.goto(BASE() + 'hubs/review-of-systems/index.html#questions');
+    await page.goto(BASE() + 'hubs/boards/index.html#questions');
     await page.waitForFunction(() => window.shBootstrap && window.shBootstrap.data, null, { timeout: 20000 }).catch(() => null);
     await page.waitForTimeout(800);
     return page;
   };
   const a = await open();
-  const kept = await a.evaluate(() => { try { return JSON.parse(localStorage.getItem('sh_answers_hist:review-of-systems')); } catch (e) { return null; } });
+  const kept = await a.evaluate(() => { try { return JSON.parse(localStorage.getItem('sh_answers_hist:boards')); } catch (e) { return null; } });
   if (!kept || kept.id !== 130 || kept.n !== 30 || !Array.isArray(kept.a) || kept.a.length !== 30) problems.push(`${what}: the first page didn't keep the history with its id and count (${JSON.stringify(kept && { id: kept.id, n: kept.n })})`);
   if (boots[0] && boots[0].p_answers_after != null) problems.push(`${what}: the first page sent a cursor it didn't have`);
   await a.close();
@@ -406,7 +406,7 @@ async function history(browser, missing){
   const second = boots.slice(1);
   if (!second[0] || second[0].p_answers_after !== 130 || second[0].p_answers_n !== 30) problems.push(`${what}: the second page didn't send the device's id and count (${JSON.stringify(second[0])})`);
   const got = await b.evaluate(() => window.shBootstrap.data && window.shBootstrap.data.answers);
-  const stored = await b.evaluate(() => { try { return JSON.parse(localStorage.getItem('sh_answers_hist:review-of-systems')); } catch (e) { return null; } });
+  const stored = await b.evaluate(() => { try { return JSON.parse(localStorage.getItem('sh_answers_hist:boards')); } catch (e) { return null; } });
   if (!missing) {
     const want = JSON.stringify(old.concat(fresh).map((r, i) => [r, i]).sort((x, y) => x[0][1] - y[0][1] || x[1] - y[1]).map(x => x[0]));
     if (JSON.stringify(got) !== want) problems.push(`${what}: the second page's history isn't the copy with the two new answers in place (${got && got.length})`);
@@ -457,7 +457,7 @@ async function mock(browser, closeFirst){
   const errs = [], open = async clock => {
     const page = await context.newPage(); page.on('pageerror', e => errs.push(e.message));
     if (clock) await page.clock.install();
-    await page.goto(BASE() + 'hubs/review-of-systems/index.html#questions');
+    await page.goto(BASE() + 'hubs/boards/index.html#questions');
     if (clock) for (let i = 0; i < 40 && !(await page.evaluate(() => !!(window.shGame && window.shGame.v2() && window.shDb))); i++) { await page.clock.runFor(500); await page.waitForTimeout(100); }
     if (!(await page.waitForFunction(() => window.shGame && window.shGame.v2() && window.shDb, null, { timeout: 20000 }).catch(() => null))) return null;
     await page.evaluate(() => { window.__paid = []; document.addEventListener('sh:session-paid', e => window.__paid.push(e.detail)); });
@@ -482,7 +482,7 @@ async function mock(browser, closeFirst){
   let page = a, from = log.length;
   if (closeFirst) {
     await a.evaluate(() => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' }); document.dispatchEvent(new Event('visibilitychange')); });
-    const k = await a.evaluate(() => { try { return JSON.parse(localStorage.getItem('sh_answers_kept:review-of-systems') || 'null'); } catch (e) { return null; } });
+    const k = await a.evaluate(() => { try { return JSON.parse(localStorage.getItem('sh_answers_kept:boards') || 'null'); } catch (e) { return null; } });
     const kinds = Array.isArray(k) ? k.map(e => e.f ? 'finish' : e.a.p_qid) : null;
     if (JSON.stringify(kinds) !== '["pq-1","pq-2","finish"]') problems.push(`${what}: hidden, the device should keep pq-1, pq-2, then the finish (${JSON.stringify(kinds)})`);
     await a.close();
@@ -502,12 +502,12 @@ async function mock(browser, closeFirst){
   }
   const paid = await page.evaluate(() => window.__paid);
   if (!paid.length || paid[0].session !== SID || paid[0].kind !== 'mock' || !paid[0].res || paid[0].res.xp !== 50) problems.push(`${what}: no sh:session-paid for the mock's +50 (${JSON.stringify(paid)})`);
-  if (await page.evaluate(() => localStorage.getItem('sh_answers_kept:review-of-systems'))) problems.push(`${what}: still kept on the device after they were sent`);
+  if (await page.evaluate(() => localStorage.getItem('sh_answers_kept:boards'))) problems.push(`${what}: still kept on the device after they were sent`);
   if (errs.length) problems.push(`${what}, page errors: ${errs.join(' | ')}`);
   await context.close();
 }
 
-// A big mock handed in (2026-11-30): Review of Systems' mock is 200 questions, and its answers all reach widget/v3.js in
+// A big mock handed in (2026-11-30): Review of Systems' mock was 200 questions, and its answers all reach widget/v3.js in
 // the same moment. They used to go as 200 calls at once; the server saves one person's answers one after another and stops
 // a call that has waited 3 s, so the back half timed out. Now at most six are on their way at a time (sessionPump).
 // (1) A working database: 60 answers, never more than six in flight, each sent once, then the finish. (2) The page is
@@ -539,11 +539,11 @@ async function mockBurst(browser, hideFirst){
   await context.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true }); } catch (e) {} });
   const errs = [], open = async () => {
     const page = await context.newPage(); page.on('pageerror', e => errs.push(e.message));
-    await page.goto(BASE() + 'hubs/review-of-systems/index.html#questions');
+    await page.goto(BASE() + 'hubs/boards/index.html#questions');
     if (!(await page.waitForFunction(() => window.shGame && window.shGame.v2() && window.shDb, null, { timeout: 20000 }).catch(() => null))) return null;
     return page;
   };
-  const kept = pg => pg.evaluate(() => { try { return JSON.parse(localStorage.getItem('sh_answers_kept:review-of-systems') || 'null'); } catch (e) { return null; } });
+  const kept = pg => pg.evaluate(() => { try { return JSON.parse(localStorage.getItem('sh_answers_kept:boards') || 'null'); } catch (e) { return null; } });
   const a = await open();
   if (!a) { problems.push(`${what}: the page didn't come up on the game layer`); await context.close(); return; }
   const ev = await a.evaluate(() => { const s = [...document.scripts].find(x => x.dataset && x.dataset.answeredEvent); return s ? s.dataset.answeredEvent : 'ros:answered'; });
@@ -583,7 +583,7 @@ async function mockBurst(browser, hideFirst){
   if (ans.some(c => c.session !== SID)) problems.push(`${what}: an answer lost its session`);
   if (fins.length !== 1 || fins[0].session !== SID) problems.push(`${what}: expected one finish for the session (${fins.length})`);
   else if (log.indexOf(fins[0]) < log.lastIndexOf(ans[ans.length - 1]) && log.slice(log.indexOf(fins[0])).some(c => c.fn === 'record_answer_v2' && !log.slice(0, log.indexOf(fins[0])).some(b => b.qid === c.qid))) problems.push(`${what}: the finish was sent before every answer had been`);
-  if (await page.evaluate(() => localStorage.getItem('sh_answers_kept:review-of-systems'))) problems.push(`${what}: still kept on the device after they were sent`);
+  if (await page.evaluate(() => localStorage.getItem('sh_answers_kept:boards'))) problems.push(`${what}: still kept on the device after they were sent`);
   if (errs.length) problems.push(`${what}, page errors: ${errs.join(' | ')}`);
   await context.close();
 }
@@ -604,7 +604,7 @@ async function timedOut(browser){
   await context.addInitScript(() => { try { Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false, configurable: true }); } catch (e) {} });
   const page = await context.newPage(), errs = [];
   page.on('pageerror', e => errs.push(e.message));
-  await page.goto(BASE() + 'hubs/review-of-systems/index.html#home');
+  await page.goto(BASE() + 'hubs/boards/index.html#home');
   if (!(await page.waitForFunction(() => window.shGame && window.shGame.live(), null, { timeout: 20000 }).catch(() => null))) { problems.push(`${what}: no shGame`); await context.close(); return; }
   for (let i = 0; i < 30 && !(log.some(f => /^get_pet_days/.test(f)) && log.some(f => /^get_my_inbox/.test(f))); i++) await page.waitForTimeout(500);
   if (await page.evaluate(() => window.shGame.v2())) problems.push(`${what}: shGame.v2() should still be false (the check is pointless otherwise)`);

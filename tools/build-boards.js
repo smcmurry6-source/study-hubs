@@ -351,6 +351,11 @@ function build(opt) {
   homes.homeless.forEach(u => notices.push(`${u}: no region in src/boards/pocket/data/regions.js yet. Its questions turn up in every region of Crown Harbor until it has one`));
   homes.twice.forEach(u => fail('src/boards/pocket/data/regions.js', `${u} is in two regions`));
   if (figJS) { outputs.set(path.join(contentDir, 'figures.js'), figJS); outputs.set(path.join(contentDir, 'figures.css'), img.FIGURES_CSS); }
+  // the About page's credits for the real images on show (only the real build's: a preview of drafts leaves the page alone)
+  if (!opt.out && !opt.drafts && !opt.unit && !opt.unitsDir && !opt.imagesDir) {
+    const about = path.join(ROOT, 'about', 'index.html');
+    outputs.set(about, img.withCredits(readText(about), usedFigs, images));
+  }
   return { images, usedFigs, imgDir, config, units, scope, counts, findings: L.findings, lintErrors, lintWarns, lintItems: res.items, problems, notices, outputs,
     contentDir, gameOut, D, facts, pub: { items: pubItems, cases: pubCases, units: lectures } };
 }
