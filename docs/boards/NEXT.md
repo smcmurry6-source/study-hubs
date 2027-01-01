@@ -139,9 +139,7 @@ Sam's ten-question spot check. The build now measures the combined gzip size of 
 **Physio Parts A and B complete** (U2, 2026-12-18). All 36 checked, 11 across three cases.
 The third case uses 0137 in place of retired 0111.
 [QB-21-03](bank/reports/QB-21.md#qb-21-03) added 16 standalones on 2026-12-31 (54 of 56; next free ID `b-physio-0170`). Second questions drafted (2026-12-26): 14 new standalones (`b-physio-0138` to `b-physio-0151`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/physio-second-r1/`). Next free ID is `b-physio-0152`.
-- Recheck 12 shared records online. Both sessions found all 74 citations unread across 19 endpoints.
-  Run `node tools/boards/check-quotes.mjs --fact PK-3,PK-4,PK-6,EMB-10,PDL-5,PDL-6,PDL-7,PDL-8,PDL-9,CAR-1,CAR-5,CAR-6`.
-  PK-6 and EMB-10 are high risk. Only 0132 cites a high-risk record (EMB-10). See
+- The 12 shared records were checked online on 2027-01-01: every quote is exact. PK-6 and EMB-10 are high risk. Only 0132 cites a high-risk record (EMB-10). See
   [review notes](verify/physio-notes/review.md) for limits. Avoid exact ATP yields, dosing, lidocaine
   time estimates and salivary pH cutoffs. Use explicit parental genotypes for transmission.
 - Sam's spot check is due. Run `node tools/boards/item-sheet.js physio --sample 10`. Consider whether
@@ -191,9 +189,8 @@ replace the retired 0123, 0133 and 0137 ([history](HISTORY.md); `verify/oms-r1` 
 
 **Peds is complete at 60** (2026-12-15). Six cases of four, 36 standalones and eight negatives.
 Second questions drafted (2026-12-26): 30 new standalones (`b-peds-0161` to `b-peds-0190`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/peds-second-r1/`). Those are published, and so are the four of `c-peds-0007` and [three more](bank/reports/QB-18.md#qb-18-02): 69 standalones of 68, so pediatrics is done. The next free ID is `b-peds-0198`. See `verify/peds-r1` through `peds-r3` for the checks.
-- Recheck all 92 records with `node tools/boards/check-quotes.mjs` on a network that reaches the 45 sources.
-  All 347 citations were still unread in Part B. Review the AAPD mepivacaine table (LA-5, 0155–0157),
-  the 2018 ADA arrest priorities and AAPD guidance. Read full EN-84 and LA-75 passages before using their exceptions.
+- The full quote check of 2027-01-01 read these records' sources (LA-5, EN-84 and LA-75 exact; what wouldn't open is in
+  the launch checklist). Still worth a look at a yearly review: the 2018 ADA arrest priorities and AAPD guidance. Read full EN-84 and LA-75 passages before using their exceptions.
 - Keep ABU-3 within its quoted suspicion threshold. No primary pulp medicament choice, relative pulp horn
   dimensions or athletic mouthguard design until sourced. LA-5 is specific to healthy schoolchildren here.
 - Sam's spot check is still due. Use `node tools/boards/item-sheet.js peds --sample 10`.
@@ -228,8 +225,7 @@ a proposal. Name ADA for AB-3 and AB-5 and Ng for EN-109.
 Second questions drafted (2026-12-26): 32 new standalones (`b-anes-0139` to `b-anes-0170`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anes-second-r1/`). Next ID is `b-anes-0198` (0171 to 0197 went to [QB-09](bank/reports/QB-09.md)). For Sam's spot check, review the low-dose tricyclic caveat in
 0111, the two palatal distractors in 0112 and the 220 mg starting calculation in 0136.
 Do not use 220 mg as the adjusted maximum. Keep LA-37, LA-40 and VC-4 within their partial
-records. At source review recheck LA-29 through LA-31 and LA-40 online and use pypdf for
-the AAPD tables. Do not rank levonordefrin or key the 0.05 mg proposal in VC-5.
+records (LA-29 through LA-31 and LA-40 checked online 2027-01-01: exact). Do not rank levonordefrin or key the 0.05 mg proposal in VC-5.
 
 **Perio Part B complete** (2026-12-21). All 84 checked, 42 in 12 cases. Second questions drafted (2026-12-26): 13 new standalones (`b-perio-0187` to `b-perio-0199`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/perio-second-r1/`). Those are published, and so are the four of `c-perio-0013` and
 [four more](bank/reports/QB-18.md#qb-18-02): 59 standalones of 58, so perio is done. Next ID is `b-perio-0208`. Keep case 0010 in perio. For single-file checks use
@@ -261,7 +257,7 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   SCR-4, 0134 BIA-3, BIA-6, BIA-7, 0159 OEP-10): add them to the rows or leave them.
 - Low notes worth a look at the yearly review (`verify/pubh-r3/`): b-pubh-0109's why line for B says varnish is the only
   professional fluoride the ADA lists under 6, which is b-pubh-0104's key in the case before it; c-pubh-0002's distractors
-  lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
+  lean on the Part A hospital-stay rule three times. The CMS dental page (FIN-6, FIN-7) was exact on 2027-01-01; re-check it yearly.
 
 **Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
 [QB-13 is complete](bank/reports/QB-13.md#qb-13-07) with 143 standalones and 21 questions in five cases, none pending. Keep 0128, 0223, 0233 and 0268 retired. The next free ID is 0275. The Codex chain ends here.
