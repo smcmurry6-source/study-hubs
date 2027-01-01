@@ -1,0 +1,79 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B says the Code 'speaks of copies or summaries', but the quoted Advisory Opinion 1.B.1 reads 'such dental records or copies or summaries of them', so the Code does not rule out furnishing the records themselves. B is still wrong, because the Code does not require the originals and its reason (the patient owns the record) is false.",
+          "suggestion": "Reword B's why line: 'The Code is met by copies or summaries; it does not require giving up the originals, and the patient does not own the original record.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0120",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R01's stem describes a written reason for the delay plus a completion date, and its key gives one extension of up to 30 days. A student who sees R01 first has R04's answer (D). They are not in the same case set, so this matters only if they are served together.",
+          "suggestion": "Keep R01 and R04 out of the same mock form or short set; no wording change needed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

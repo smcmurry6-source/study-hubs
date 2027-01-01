@@ -488,9 +488,10 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   since nobody has opened the admin page since. Before the boards hub launches: open the admin page once so the database refreshes its
   own copy, or time the function's statements on a throwaway copy ([run-sql-on-the-live-database](../how-to/run-sql-on-the-live-database.md))
   and find the slow one. Never raise the audit's limit for it.
-- [ ] **Boards: update the HIPAA access time by 2027-07-19** (from the 2026-12-29 audit): a rule published November 19,
+- [x] **Boards: update the HIPAA access time by 2027-07-19** (from the 2026-12-29 audit): a rule published November 19,
   2026 cuts the 30 days to 15 (the one 30-day extension stays) and drops the written acknowledgment of the privacy
-  notice. Rekey `b-prof-0120` and go over fact `HPA-12`/`HPA-8`, the professionalism notes and its questions.
+  notice. Rekey `b-prof-0120` and go over fact `HPA-12`/`HPA-8`, the professionalism notes and its questions. Done early (2027-01-01): `b-prof-0120` and `b-prof-0190` ask about the
+  extension, which both rules share; the facts and notes already give both deadlines with the date, and no question asks about the acknowledgment.
 - [x] **Boards: the longest choice is almost never the answer and the shortest often is** (2026-12-29 audit): choices
   rewritten; picking the shortest or longest is now near chance (#776)
 - [x] **Boards: fixed-order questions key B or C far more than A or D** (2026-12-29 audit): Sam agreed to reorder where the order means
