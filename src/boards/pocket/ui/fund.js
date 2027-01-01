@@ -35,6 +35,7 @@ const CSS = `
 .dp-game .dk-open .dk-post,.dp-game .dk-right .dk-post{animation:dk-rise .34s backwards}.dp-game .dk-post:nth-child(2n){animation-delay:.06s!important}.dp-game .dk-post:nth-child(3n){animation-delay:.12s!important}
 .dp-game .dk-pane{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 46%,#ffd98a,#b56a3c 60%,#6d3a45)}.dp-game .dk-view{background:linear-gradient(#8ecbe6,#d6ecd8 60%,#79a866 60%)}.dp-game .dk-pane>img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;image-rendering:pixelated}
 @media(max-aspect-ratio:1/1){.dp-game .dk-town{grid-template:auto minmax(0,1fr)/minmax(0,1fr);gap:4px}.dp-game .dk-jar{justify-self:center;zoom:.62}.dp-game .dk-cards{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:172px;gap:18px 13px;padding-inline:6px}.dp-game .dk-post b{font-size:20px}.dp-game .dk-post i{min-height:0}.dp-game .dk-pic .dk-prop{zoom:.55}}
+@media(max-aspect-ratio:1/1) and (max-height:640px){.dp-game .dk-town{grid-template:minmax(0,1fr)/100px minmax(0,1fr);gap:8px}.dp-game .dk-jar{zoom:.4;align-self:center}.dp-game .dk-jar span{font-size:25px}.dp-game .dk-cards{grid-template:minmax(0,1fr)/none;grid-auto-flow:column;grid-auto-columns:122px;grid-auto-rows:auto;gap:12px;padding:14px 8px 10px}}
 @media(min-aspect-ratio:1/1) and (max-height:620px){.dp-game .dk-jar{zoom:.62}.dp-game .dk-cards{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:150px}}
 `;
 module.exports = { fund, CSS };
