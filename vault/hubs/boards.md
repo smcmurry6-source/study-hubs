@@ -128,6 +128,25 @@ with so much content, show it "in a way that is more digestible, and so you can 
 - The card's pictures are photographed from the built game, so rebake them when a region or the practice changes its look: `card.js`,
   `cardhome.js` and `card.py` in `tools/pocket/bake/` ([README](../../tools/pocket/bake/README.md)).
 
+## Its narration
+
+Since 2027-01-01 (Sam: "Lets go ahead and start narration", then "just leave out deep dive right now"). Each section of **Core**,
+and each unit's High-yield box, has its own Kokoro recording on the audio site: 216 in all. Listen gives the open section its own
+(`recOf()` and `listenTo()` in `hubs/boards/pages.js`), with Follow along. Deep dive reads in the device's voice. Narration stops at
+the end of its section.
+
+**When you change a section's Core text** (`src/boards/units/<unit>/notes.core.html`), record it again in the same pull request; the smoke test
+fails and names it until you do. A source marker isn't part of the text, so changing only a citation needs nothing.
+
+```bash
+node tools/build-boards.js
+python3 tools/narrate.py boards --level plain --lec <section id> --force
+node tools/audio/push.mjs boards --only <section id>-plain --wait
+```
+
+How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/narrate-with-kokoro.md). Sizes and the plan:
+[the task](../tasks/done/2027-01-01-boards-narrate-core.md).
+
 ## Before you work on it
 
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
@@ -198,7 +217,7 @@ with so much content, show it "in a way that is more digestible, and so you can 
   lectures, grouped by the INBDE's three components and Foundation knowledge, the four units with no home CC (anat,
   physio, micro, gpath; Sam, 2026-11-26: "Group name is okay"; `GROUPS` in `src/boards/config.js`); pharm and medcx are listed as
   coming, since the engine draws Home and Notes only with a lecture, and nothing is published until a unit's items are
-  checked. Its narration is off (`"audio": "off"`). **The exam card without dates is on `main`** (T-09, 2026-11-30): an
+  checked. Its Core notes have a recording for each section (`"recBy": "section"`; below). **The exam card without dates is on `main`** (T-09, 2026-11-30): an
   exam in `core.json` without `date` (boards' `inbde`) and `examNote` ("INBDE ~Aug 2028" until 2026-12-05, then an expected window until 2026-12-31, now just "INBDE", which the converter already
   writes) show the note and "Dates aren't announced yet" in place of the countdown, with no check-in, no exam-eve cap and
   no Course timeline, and `hubs.js`'s `"exams": []` with `examNote` reads the note on the dashboard and never archives
@@ -333,7 +352,5 @@ with so much content, show it "in a way that is more digestible, and so you can 
   through T-16 and T-17; the other ten are finished as they are and, now that T-07 has landed, merge without a page rebuild
   (#111 changes the old generated page: take the branch's settings page and rebuild). None merges `main` in on its own (the
   inbox line).
-- **Narration is planned, for the Core notes only** (Sam, 2027-01-01): a recording per section, once the notes settle; the
-  launch doesn't wait for it. Sizes, steps and what has to change first: [the task](../tasks/2027-01-01-boards-narrate-core.md).
 
 Related: [home](../home.md) · [decisions](../decisions.md)

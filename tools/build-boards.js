@@ -276,7 +276,8 @@ function build(opt) {
   for (const l of lectures) { const n = questions.filter(q => q.lec === l.id).length; if (n) blueprint[l.id] = Math.min(n, 30); }
   const nMock = Object.values(blueprint).reduce((a, b) => a + b, 0);
   const core = {
-    hub: config.HUB, title: config.TITLE, stateKey: config.STATE_KEY, audio: 'off',
+    // recBy: its narration is recorded a section at a time, as its pages show the notes (tools/audio/texts.mjs; Sam, 2027-01-01)
+    hub: config.HUB, title: config.TITLE, stateKey: config.STATE_KEY, recBy: 'section',
     // High yield off (Sam, 2026-11-21: no High Likelihood for now; T-08) and the INBDE's own item format (Sam, 2026-12-05:
     // 3 to 5 options, one best answer; tools/ci/smoke.js inbdeProblems() fails anything else and skips the special formats)
     // likelyTopics stays an empty list: the smoke test wants the field, and skips each lecture's topics when hy is false
@@ -364,7 +365,10 @@ function build(opt) {
 // line), so what this writes is what that build would, and facts.json, a fact or a source to a line.
 async function layOut(r) {
   const { buildFrom } = await import(pathToFileURL(path.join(ROOT, 'tools', 'hub-next', 'build.mjs')).href);
-  const { out } = buildFrom(r.config.HUB, JSON.parse(JSON.stringify(r.D)));
+  // the recordings on the audio site, which the notes offer while they match today's text (tools/audio/push.mjs writes it)
+  const rec = path.join(ROOT, 'hubs', r.config.HUB, 'content', 'audio.json'), D = JSON.parse(JSON.stringify(r.D));
+  if (fs.existsSync(rec)) D['audio.json'] = JSON.parse(readText(rec));
+  const { out } = buildFrom(r.config.HUB, D);
   for (const [name, text] of Object.entries(out)) r.outputs.set(path.join(r.contentDir, name), text);
   const published = shortKeys(r.facts);
   const map = m => { const k = Object.keys(m); return k.length ? '{\n' + k.map(x => '  ' + JSON.stringify(x) + ': ' + JSON.stringify(m[x])).join(',\n') + '\n }' : '{}'; };
@@ -582,8 +586,9 @@ async function main() {
   if (r.lintErrors.length || r.problems.length) { console.error('\n✗ build failed: fix the errors above (nothing was written)'); return 1; }
   if (opt.unit) { console.log(`\n✓ unit ${opt.unit} is valid (--unit writes nothing)`); return 0; }
 
-  // files in the folders this writes that it no longer builds (a game bundle dropped, a content file renamed)
-  const leftovers = () => [[r.contentDir, /(\.json|^figures\.(js|css))$/], [r.gameOut, /\.(js|json)$/]].flatMap(([d, re]) =>
+  // files in the folders this writes that it no longer builds (a game bundle dropped, a content file renamed);
+  // audio.json isn't one: tools/audio/push.mjs writes it, and the build only reads it
+  const leftovers = () => [[r.contentDir, /^(?!audio\.json$)(.+\.json|figures\.(js|css))$/], [r.gameOut, /\.(js|json)$/]].flatMap(([d, re]) =>
     exists(d) ? fs.readdirSync(d).filter(f => re.test(f)).map(f => path.join(d, f)).filter(p => !r.outputs.has(p)) : []);
   if (opt.check) {
     const stale = [];

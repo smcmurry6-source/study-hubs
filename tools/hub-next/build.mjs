@@ -43,9 +43,9 @@ import { readFileSync, writeFileSync, existsSync, readdirSync } from "node:fs";
 import { dirname, resolve, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
-import { guideSpoken } from "./guide.mjs";
 import { highYield } from "./high-yield.mjs";
 import { recordings, hubBase } from "../audio/site.mjs";
+import { spokenTexts } from "../audio/texts.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 /* the hubs on the engine: every hub with content beside its page */
@@ -267,10 +267,7 @@ export function buildFrom(hub, D){
   /* the recordings the page may play: each lecture's level and the study guide (widget/guide.js) spoken from today's text,
      and Timmy Time; none on a hub with "audio": "off" (hyAudio and guideAudio were this before 2026-12-01) */
   ["hyAudio", "guideAudio", "rec", "recBase"].forEach((k) => delete notesOut[k]);
-  const texts = {};
-  for (const level of ["full", "plain", "hy"]) for (const [lec, html] of Object.entries(notesOut[level] || {})) texts[lec + "-" + level] = html;
-  if ((study.guide || []).length) texts.guide = guideSpoken(core.lectures, study.guide);
-  const R = recordings(hub, texts, D["audio.json"] || null, core.audio === "off");
+  const R = recordings(hub, spokenTexts(core, notesOut, study), D["audio.json"] || null, core.audio === "off");
   if (Object.keys(R.rec).length) { notesOut.rec = R.rec; notesOut.recBase = hubBase(hub); }
   if (core.podcast) { if (R.pod) core.podcast.src = R.pod; else delete core.podcast.src; }
   const out = {
