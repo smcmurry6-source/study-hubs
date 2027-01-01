@@ -26,10 +26,12 @@ async function measure(browser, url){
   const ctx = await browser.newContext({ viewport: { width: 412, height: 823 }, isMobile: true, hasTouch: true, deviceScaleFactor: 1.75, serviceWorkers: 'block' });
   await L.guard(ctx);
   await ctx.addInitScript(() => {
-    /* Timmy's hello pops up about 10 seconds in, and a long enough line (they're dealt at random) covers more than anything
-       the page drew: that is someone talking, not the page finishing, so his bubble alone is left out, and noted (2027-01-01) */
+    /* two things pop up about 10 seconds in, over a page that finished long before: Timmy's hello (its line is dealt at
+       random) and the test account's reply to a report. Either can be the largest text on the screen, and whether Chromium
+       counts one depends on the first frame of its fade, so the same page measured 2.8 or 10.5 seconds (2027-01-01).
+       Those two alone are left out, and noted */
     window.__perf = { lcp: 0, tbt: 0, said: 0 };
-    try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.element && e.element.closest('.shpet-say')) window.__perf.said = e.startTime; else window.__perf.lcp = e.startTime; })).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
+    try { new PerformanceObserver(l => l.getEntries().forEach(e => { if (e.element && e.element.closest('.shpet-say, .sh-reply')) window.__perf.said = e.startTime; else window.__perf.lcp = e.startTime; })).observe({ type: 'largest-contentful-paint', buffered: true }); } catch (e) {}
     try { new PerformanceObserver(l => l.getEntries().forEach(e => { window.__perf.tbt += Math.max(0, e.duration - 50); })).observe({ type: 'longtask', buffered: true }); } catch (e) {}
     try { localStorage.setItem('sh_tour', 'no'); localStorage.setItem('sh_tour_hub', 'no'); } catch (e) {}
   });
@@ -85,7 +87,7 @@ async function measure(browser, url){
   for (const p of pages) {
     results[p] = await measure(browser, srv.url + p + (p.startsWith('hubs/') || p === 'index.html' ? '?persona=returning' : ''));
     const r = results[p];
-    notes.push(`${p.padEnd(32)} ${String(r.kb).padStart(5)} KB (${r.htmlKb} KB page, ${r.firstKb} KB by the load event) ${String(r.requests).padStart(3)} requests · FCP ${r.fcp} ms · LCP ${r.lcp} ms · TBT ${r.tbt} ms · load ${r.load} ms${r.heapMb ? ' · heap ' + r.heapMb + ' MB' : ''}${r.said ? ` · Timmy's bubble at ${r.said} ms, not counted` : ''}`);
+    notes.push(`${p.padEnd(32)} ${String(r.kb).padStart(5)} KB (${r.htmlKb} KB page, ${r.firstKb} KB by the load event) ${String(r.requests).padStart(3)} requests · FCP ${r.fcp} ms · LCP ${r.lcp} ms · TBT ${r.tbt} ms · load ${r.load} ms${r.heapMb ? ' · heap ' + r.heapMb + ' MB' : ''}${r.said ? ` · a pop-up at ${r.said} ms, not counted` : ''}`);
   }
   await browser.close(); srv.server.close();
   if (UPDATE) {
