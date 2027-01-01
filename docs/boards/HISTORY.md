@@ -1322,7 +1322,7 @@ the INR with warfarin at sustained doses (0102 is silent on it).
 ## First: the move onto the engine (2026-11-22)
 
 Sam said yes to moving boards onto the hub engine before it ships (`vault/decisions.md` on `main`, 2026-11-22; the task is
-`vault/tasks/2026-11-22-boards-onto-the-engine.md` on `main`). **The plan is `ENGINE_PLAN.md`** (this folder): how every
+`vault/tasks/done/2026-11-22-boards-onto-the-engine.md` on `main`). **The plan is `ENGINE_PLAN.md`** (this folder): how every
 part of `src/boards/` maps onto `widget/hub.js` and `hubs/boards/content/`, what the engine gains, what
 `tools/build-boards.js` becomes (a converter into `content/`), the storage bound, what becomes of the 16 open PRs, and the
 build as briefs `tasks/T-07.md` to `tasks/T-17.md`, one PR each. **Sam approved it on 2026-11-22, keeping Chairside**

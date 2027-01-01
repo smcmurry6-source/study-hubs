@@ -4,7 +4,7 @@
 
 **Status: approved by Sam, 2026-11-22**, with one change: **Chairside stays** ("Sounds good except for getting rid of
 chairside. I want to keep it"; `DECISIONS.md`). Nothing in this plan is built yet. Written for the first Done when box of
-`vault/tasks/2026-11-22-boards-onto-the-engine.md` (on `main`): Sam said yes to moving boards onto the hub engine
+`vault/tasks/done/2026-11-22-boards-onto-the-engine.md` (on `main`): Sam said yes to moving boards onto the hub engine
 (2026-11-22, `vault/decisions.md` on `main`). The briefs in `docs/boards/tasks/T-07.md` to `T-17.md` are built in order, one
 PR each.
 
