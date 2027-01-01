@@ -2406,6 +2406,10 @@ function lintBoards(A){
         await page.keyboard.press('Shift'); await page.waitForFunction(() => window.SH_OUTFITS, null, { timeout: 15000 }).catch(() => {}); await page.waitForTimeout(500);
         t = await bar(page, '.shpet-home .shpet-btn');
         if (!t.bowTie || !t.kept || t.kept.id !== 'bow-tie') problems.push(`${name} (${label}): after the first key Timmy should wear the bow tie and keep it on the device (${JSON.stringify({ bowTie: t.bowTie, kept: t.kept && t.kept.id })})`);
+        /* his first hello stays up for 11 seconds and can be over a question's Next: a tap on it puts it away (BUG-212) */
+        const said = await page.waitForSelector('.shpet-say.is-on', { timeout: 8000 }).then(() => true, () => false);
+        if (said) await page.click('.shpet-say', { position: { x: 10, y: 10 }, timeout: 3000 }).catch(() => {});
+        if (!said || await page.$('.shpet-say.is-on')) problems.push(`${name} (${label}): ${said ? 'a tap on his first hello should put it away' : 'his first hello never showed'}`);
         /* the next visit: the kept drawing, no request, and no first hello */
         asked.length = 0;
         await page.reload(); await page.waitForTimeout(2500); await page.keyboard.press('Shift'); await page.waitForTimeout(800);

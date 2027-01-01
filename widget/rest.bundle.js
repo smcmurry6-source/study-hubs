@@ -3375,7 +3375,7 @@ st.textContent = [
 ".shpet-say{position:absolute; z-index:3; left:calc(100% + 8px); bottom:38%; width:max-content; max-width:min(196px, calc(var(--pet-vw, 100vw) - 110px)); padding:7px 10px;",
 "  border-radius:13px 13px 13px 4px; background:var(--pet-bg); color:var(--pet-ink); border:1px solid var(--pet-line); box-shadow:var(--pet-shadow);",
 "  font-size:12.5px; line-height:1.35; text-align:left; opacity:0; transform:translateY(6px) scale(.96); transform-origin:0 100%; pointer-events:none; transition:opacity .25s, transform .25s cubic-bezier(.2,.8,.3,1);}",
-".shpet-say.is-on{opacity:1; transform:none; pointer-events:auto;}",
+".shpet-say.is-on{opacity:1; transform:none; pointer-events:auto; cursor:pointer;}",
 ".shpet-say b{font-weight:700;}",
 ".shpet-say small{font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; opacity:.65;}",
 ".shpet-say .shpet-more{display:inline-block; margin-top:6px; padding:0; border:0; background:none; color:var(--pet-accent); font:inherit; font-size:12.5px; font-weight:700; cursor:pointer; text-decoration:underline; text-underline-offset:2px;}",
@@ -3539,7 +3539,8 @@ M.el = el; M.btn = el.querySelector(".shpet-btn"); M.say = el.querySelector(".sh
 M.btn.addEventListener("click", onTap);
 M.say.addEventListener("click", function(e){
 if (e.target.closest(".shpet-ask")) { hush(); if (askOn()) window.shAsk.open({ from: "timmy" }); return; }
-if (e.target.closest(".shpet-more")) { hush(); checkup(); }
+if (e.target.closest(".shpet-more")) { hush(); checkup(); return; }
+hush();
 });
 draw();
 setTimeout(function(){ M.ready.then(function(){ if (M) hello(); }); }, 900);
