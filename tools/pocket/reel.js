@@ -23,7 +23,7 @@ async function open(b, loud) {
   await ctx.route('**/*', r => { const u = new URL(r.request().url()); if (u.hostname !== '127.0.0.1') return r.fulfill({ json: [] }); const f = u.pathname.startsWith('/sounds/') ? OUT + path.basename(u.pathname).replace(/\.[0-9a-f]{10}(?=\.mp3$)/, '') : path.join(root, decodeURIComponent(u.pathname), u.pathname.endsWith('/') ? 'index.html' : ''); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }); });
   const p = await ctx.newPage(); p.on('pageerror', e => { process.exitCode = 1; console.error(e.message); }); if (!loud) await p.clock.install();
   await p.addInitScript(([s, when, loud]) => {
-    window.DP_WHEN = when; window.DP_SOUND = '/sounds/'; localStorage.setItem('sh_pref_celebrate', 'off'); localStorage.setItem('sh_pref_pet', 'off'); localStorage.setItem('boards-pocket-v1', JSON.stringify(s));
+    window.DP_WHEN = when; window.DP_SOUND = '/sounds/'; localStorage.setItem('sh_pref_celebrate', 'off'); localStorage.setItem('sh_pref_pet', 'off'); localStorage.setItem('boards-pocket-tips', '0'); localStorage.setItem('boards-pocket-v1', JSON.stringify(s));
     let made; Object.defineProperty(window, 'BoardsPocket', { get: () => made && ((r, e, u) => window.game = made(r, e, u)), set: f => { made = f; } }); if (!loud) return;
     const to = AudioNode.prototype.connect; window.tapes = new Map(); AudioNode.prototype.connect = function (d, ...a) { if (d instanceof AudioDestinationNode) { let m = window.tapes.get(this.context); if (!m) window.tapes.set(this.context, m = this.context.createMediaStreamDestination()); to.call(this, m); } return to.call(this, d, ...a); };
   }, [save(), { day, hour: 11, weather: { rain: 0, snow: 0, fog: 0 } }, loud]);

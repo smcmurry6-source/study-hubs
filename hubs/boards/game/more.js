@@ -1792,7 +1792,7 @@ const mood=!t.pair&&t.mood&&MOODS[t.mood],here=t.places.find(p=>p.id===t.at),tol
 const L=[{id:'tonight',name:'Tonight',icon:()=>bit('note',.7),html:`${told?'<span class="dp-stamp" aria-hidden="true">Finished</span>':''}<p class="dp-lead1">${t.story||t.last?t.what:`Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1]||t.again}</p>
 ${told?`<p class="dp-box"><b>${esc(t.where)} is finished.</b> An extra night here is for practice and money. ${left.length?`The story goes on in ${esc(list(left.map(p=>p.name)))}.`:'You’ve finished every place that’s open, so go wherever you like.'}</p>`:''}
 ${t.rule?`<div class="dp-box" id="dp-rule"><b>${t.rule[0]}</b><div>${t.rule[1]}</div></div>`:''}
-${mood?`${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>`:''}
+${mood?`${lesson(t.lessons.mood)}<div class="dp-box" id="dp-mood"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>`:''}
 ${t.solace?'<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>':''}
 ${t.back?'<p class="dp-box">Good to see you. Somebody swept the paths and left Timmy a charm, and it’s a quiet one tonight.</p>':''}
 ${t.carry?`<p class="dp-box"><b>${esc(CHARMS[t.carry].name)}</b> You kept it from last time. ${esc(CHARMS[t.carry].text)}</p>`:''}

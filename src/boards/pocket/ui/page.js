@@ -160,7 +160,7 @@ module.exports = function page(root, icons, timmy) {
     here = show.foes; const f = show.foes[show.at] || show.foes[0], foe = S.foes[show.at] || S.foes[0], face = W.face(foe.id);
     bar('.dp-hp', show.hp, S.max); bar('.dp-bad', f.hp, foe.max); $('myHp').textContent = `${show.hp} / ${S.max}`; $('foeHp').textContent = `${f.hp} / ${foe.max}`;
     const name = foe.name.replace('The ', ''); if ($('foeName').textContent !== name) { $('foeName').textContent = name; $('aboutBtn').setAttribute('aria-label', `About ${foe.name}`); } if ($('faceFoe').src !== face) $('faceFoe').src = face;
-    set($('myChips'), (show.block ? chip('b', `Block ${show.block}`) : '') + (S.streak ? chip('g', `${S.streak} in a row: +${Math.min(show.most, S.streak)}`) : '') + (S.charged ? chip('g', 'Charged') : '') + (S.exposed ? chip('r', 'Exposed') : '')
+    set($('myChips'), (show.block ? chip('b', `Block ${show.block}`) : '') + (S.streak ? chip('g dp-run', `${S.streak} in a row: +${Math.min(show.most, S.streak)}`) : '') + (S.charged ? chip('g', 'Charged') : '') + (S.exposed ? chip('r', 'Exposed') : '')
       + show.sets.map(c => `<span class="dp-chip dp-set" role="img" aria-label="${esc(c.name)} is set" title="${esc(c.text)}">${pic(c.id)}</span>`).join(''));
     set($('foeChips'), (f.tartar ? chip('t', `Tartar ${f.tartar}`) : '') + (f.dose ? chip('d', `Dose ${f.dose}`) : '') + (f.numb ? chip('n', f.numb > 1 ? `Numb ${f.numb}` : 'Numb') : '') + (f.loose ? chip('l', 'Loose') : '') + (f.rage ? chip('r', 'Extra grumpy') : ''));
     most = S.foes.map(f => f.max); tags.forEach(t => { left(t); t.el.setAttribute('aria-pressed', t.i === show.at); });

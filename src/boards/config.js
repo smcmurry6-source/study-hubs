@@ -71,6 +71,7 @@ module.exports = {
   GAME_LOAD_LIMIT: 16 * 1000,                 // the loading screen, which comes before all of it (src/boards/pocket/load.js)
   GAME_TRIP_LIMIT: 14 * 1000,                 // the rides down to a region and home again (src/boards/pocket/trip.js), fetched behind the practice
   GAME_OPEN_LIMIT: 24 * 1000,                 // its third, the title and the opening (src/boards/pocket/open.js)
+  GAME_GUIDE_LIMIT: 18 * 1000,                // the guide: what explains each new thing as it turns up, and the book behind the ? (src/boards/pocket/guide.js), fetched as it opens and never waited for
   GAME_SOUND_LIMIT: 12 * 1000,                // what plays its sound, fetched as it opens and never waited for (src/boards/pocket/sound/player.js)
   GAME_REGION_LIMIT: 24 * 1000,               // each region's own script, fetched when a night goes there (src/boards/pocket/regions/)
   GAME_GZIP_LIMIT: 184 * 1000,                 // Crown Harbor's code, words and styles, gzipped (docs/boards/game/TECH.md)

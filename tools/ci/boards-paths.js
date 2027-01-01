@@ -62,7 +62,7 @@ async function open(browser, view, workers) {
 /* what goes in before the page's own code: the account, and quiet settings */
 const setUp = p => acc => p.addInitScript(({ seen, srs, seeded }) => {
   if (location.hostname !== '127.0.0.1') return;
-  localStorage.setItem('sh_pref_celebrate', 'off'); localStorage.setItem('sh_pref_pet', 'off');
+  localStorage.setItem('sh_pref_celebrate', 'off'); localStorage.setItem('sh_pref_pet', 'off'); localStorage.setItem('boards-pocket-tips', '0');
   if (!localStorage.getItem('boards-state-v1')) { localStorage.setItem('boards-state-v1', JSON.stringify({ v: 1, seen })); localStorage.setItem('sh_srs_boards', JSON.stringify(srs)); }
   /* the seed takes over for the instant an exam's Start is pressed, so what's drawn is the report's paper */
   window.press = (s, b) => { const was = Math.random; Math.random = (0, eval)('(' + seeded + ')')(s); try { b.click(); } finally { Math.random = was; } };
