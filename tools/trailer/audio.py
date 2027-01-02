@@ -99,6 +99,9 @@ def main():
     voice = np.zeros(n)
     for c in cues:
         v = pp.process_voice(os.path.join(vdir, c["file"]))
+        tone = c.pop("tone", None)                       # a line said another way: {"gain", "low"}, quieter and with the top cut off
+        if tone:
+            v = pp.lp(v, tone.get("low", 8000)) * tone.get("gain", 1)
         i = int(c["t0"] * SR)
         voice[i:i + len(v)] += v[: n - i]
     words = os.path.join(vdir, "words.json")             # listen.py's times of each word, when they are this voice's

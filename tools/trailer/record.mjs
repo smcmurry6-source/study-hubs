@@ -11,7 +11,8 @@
    timeline.json, so a tap lands on the word Timmy says. A drawn pointer shows where it taps. shots.mjs exports:
      SET      { hub, persona, now, warm: [[url, ms]], realtime: [shots], args: [browser flags], hide: "css selectors",
                 patch(src, { swap, names }): changes to the preview's runtime, page: { run: function, arg } run in every page }
-     SHOTS    { <shot id>: async (K) => ... }, see kit() below
+     SHOTS    { <shot id>: async (K) => ... }, see kit() below. A shot made of several clips has each of them here by its
+              own name: timeline.json's "clips" { <clip>: { of: <shot>, t0, t1 } }, which the trailer's music.py times
 
    A shot is recorded a frame at a time, not in real time (Sam, on the first cut: "the scrolling in the demo looked a
    little jittery"): the page's own clock is stopped and moved on exactly 1/30 s for each frame (timers and scripted
@@ -161,7 +162,7 @@ class StepRec {
 
 /* ---------- what a shot's script gets ---------- */
 function kit(page, rec, shot){
-  const cues = TL.cues.filter((c) => c.shot === shot.id);
+  const cues = TL.cues.filter((c) => c.shot === (shot.of || shot.id));
   const K = {
     page, rec, dur: shot.t1 - shot.t0, base: BASE,
     /* when (seconds into the shot) the nth line starts, or a word of it is said (listen.py's time, or a guess from where it sits in the line) */
@@ -277,6 +278,7 @@ async function quiet(pg){
 
 async function main(){
   const only = arg("--shot") ? arg("--shot").split(",") : null, sheet = process.argv.includes("--sheet");
+  const clips = Object.entries(TL.clips || {}).map(([id, c]) => ({ id, ...c }));
   const dirOut = path.join(out, "footage"); fs.mkdirSync(dirOut, { recursive: true });
   const server = spawn(process.execPath, [path.join(root, "tools/preview/serve.js"), "--port", String(PORT)], { cwd: root, stdio: "ignore" });
   process.on("exit", () => server.kill());
@@ -298,7 +300,7 @@ async function main(){
     await page.goto(BASE + u, { waitUntil: "load" }); await sleep(ms); await quiet(page);
   }
 
-  for (const shot of TL.shots) {
+  for (const shot of [...TL.shots, ...clips]) {
     const script = SHOTS[shot.id];
     if (!script || (only && !only.includes(shot.id))) continue;
     console.error("shot: " + shot.id + " (" + (shot.t1 - shot.t0).toFixed(2) + " s)");

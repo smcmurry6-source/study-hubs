@@ -22,23 +22,27 @@ Happy New Year!
 
 Oh. We did that already.
 
-[pause 0.4]
+[pause 0.2]
 
 Okay. New year. Time to get back to it.
 
+And we're starting with something new.
+
 ## 2. title
 
-And we're starting with something new. The I N B D E Hub, where every question shows its work.
+The I N B D E Hub, where every question shows its work.
+
+## 3. page
 
 Take this one.
 
-## 3. balance
+## 4. balance
 
 It starts with the exam. Its official weights steer our mix of topics.
 
 Our practice exams use the same split.
 
-## 4. topics
+## 5. topics
 
 Then a map: over eighteen hundred decisions a general dentist makes,
 
@@ -46,19 +50,19 @@ from the exam's outlines and the ADA's oral health topics.
 
 Each question tests one.
 
-## 5. sources
+## 6. sources
 
 Every question cites its facts, and every fact names its source.
 
 About two thousand sources in all.
 
-## 6. writing
+## 7. writing
 
 Then it's written, with AI, in the exam's own formats.
 
 No recalled exam questions. No prep company's questions.
 
-## 7. checks
+## 8. checks
 
 Separate AI reviewers try to break it.
 
@@ -66,7 +70,7 @@ The audit sent this one back three times: too easy to guess.
 
 It was rewritten until it passed.
 
-## 8. answer
+## 9. answer
 
 Your turn.
 
@@ -74,21 +78,27 @@ Every choice tells you why.
 
 Tap a source to read it yourself.
 
-## 9. cases
+## 10. cases
 
-Some are whole patient cases. Some show you a real X-ray.
+Some are whole patient cases.
 
-## 10. hub
+Some show you a real X-ray.
+
+## 11. hub
 
 Around them, a whole hub: nineteen units that fill in as you learn.
 
-Notes you can listen to. Twelve questions a day. A full-length practice exam.
+Notes you can listen to.
 
-## 11. harbor
+Twelve questions a day.
+
+A full-length practice exam.
+
+## 12. harbor
 
 And Crown Harbor: a whole game, with the same questions.
 
-## 12. close
+## 13. close
 
 It's open now.
 
