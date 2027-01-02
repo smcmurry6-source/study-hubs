@@ -153,7 +153,7 @@ window.shHarborCard = (function(){
   var HUNG = [[-430, 130, 0], [-248, 122, 9], [-76, 131, 7], [158, 72, 9], [236, 124, 3], [430, 140, 8]];
   function CABLE(x){ var i = 1; while (i < 5 && x > HUNG[i][0]) i++; var a = HUNG[i - 1], b = HUNG[i], k = clamp((x - a[0]) / (b[0] - a[0]), 0, 1); return 204 - .95 * (lerp(a[1], b[1], k) - b[2] * 4 * k * (1 - k)); }
 /* M: how many of the canvas's pixels to one of the picture's. Everything is put down on a whole one of those (Q): on a whole one of the picture's, the camera went in steps of four or five of the screen's */
-  var M = 1, fine = true, drawn = 0, slow = 0, Q = function(v){ return Math.round(v * M) / M; };
+  var M = 1, fine = false, tried = false, slow = 0, Q = function(v){ return Math.round(v * M) / M; };
   function one(img, q, x, y, flip){ if (!q) return; if (flip) { ctx.save(); ctx.translate(Q(x), Q(y)); ctx.scale(-1, 1); ctx.drawImage(img, q[0], q[1], q[2], q[3], -q[4], -q[5], q[2], q[3]); ctx.restore(); } else ctx.drawImage(img, q[0], q[1], q[2], q[3], Q(x) - q[4], Q(y) - q[5], q[2], q[3]); }
   function glow(x, y, r, c, a){ if (x < -r || y < -r || x > W + r || y > H + r) return; var b = bloom(r, c); ctx.globalAlpha = clamp(a, 0, 1); ctx.drawImage(b, Q(x - b.width / 2), Q(y - b.width / 2)); ctx.globalAlpha = 1; }
   var fl = function(n){ return .86 + .14 * Math.sin(t * 7 + n * 2.3) * Math.sin(t * 3.1 + n); };
@@ -247,8 +247,8 @@ window.shHarborCard = (function(){
   }
   var still = function(){ return document.documentElement.classList.contains("hx-still"); };
   function frame(now){ raf = 0; if (!box || !box.isConnected || !seen || document.hidden) { last = 0; return; } if (still()) { stop(); return; } raf = requestAnimationFrame(frame); var dt = last ? Math.min(.05, (now - last) / 1000) : 0;
-    /* too much for this machine: as coarse as the picture, then, rather than late */
-    if (fine && last && ++drawn > 60) { slow = Math.max(0, slow + (now - last > 26 ? 1 : -1)); if (slow > 30) fine = false; } last = now; if (!DATA || !ready("home")) return; if (!size()) return; if (!P.length) begin(); if (!cv.classList.contains("on")) cv.classList.add("on"); step(dt); draw(); }
+    /* as coarse as the picture to begin with. Finer once fifty frames more have come on time than late, and back for good if that's too much */
+    if (last) { slow = Math.max(-50, slow + (now - last > 21 ? 1 : -1)); if (!tried && slow === -50) { fine = tried = true; slow = 0; } else if (fine && slow > 15) fine = false; } last = now; if (!DATA || !ready("home")) return; if (!size()) return; if (!P.length) begin(); if (!cv.classList.contains("on")) cv.classList.add("on"); step(dt); draw(); }
   /* Timmy leaves for the ferry (load.js): where he stood on the screen, and how big his pixels are; nothing if he wasn't in the picture. The scene waits as he left it */
   function leave(){
     var b = cv && cv.isConnected && cv.getBoundingClientRect(), s = spot; if (!b || !s || s[0] < 0 || s[0] > W || s[1] < 10 || s[1] > H + 20) return null; gone = true; draw(); if (raf) cancelAnimationFrame(raf); raf = 0; if (watch) watch.disconnect(); watch = null; seen = false; return { x: b.left + s[0] * S, y: b.top + s[1] * S, k: S };

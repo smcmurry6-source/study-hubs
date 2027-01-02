@@ -91,7 +91,7 @@ const AIR = { winter: [['#ffffff', '#cfdcff'], 17, 8, 1], spring: [['#ffc4d6', '
 
 function scene(cv, img, calm) {
   const ctx = cv.getContext('2d'), season = seasonOn(new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10)), [tints, falls, drifts, many] = AIR[season];
-  let W = 0, H = 0, S = 1, M = 1, sky, sea, clouds, cliffs, far, back, waves, lamp = [0, 0], mouse = [0, 0], lean = [0, 0], low = false, dusk, from = null;
+  let W = 0, H = 0, S = 1, M = 1, K = 1, sky, sea, clouds, cliffs, far, back, waves, lamp = [0, 0], mouse = [0, 0], lean = [0, 0], low = false, dusk, from = null;
   const make = (w, h, draw) => { const c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); draw(c.getContext('2d'), c.width, c.height); return c; };
   /* a picture in another light: color over it, only where it's drawn. fade: how much of that color hides it, as haze does */
   const grade = ([x, y, w, h], color, haze, k) => make(w, h, c => { const own = () => c.drawImage(img, x, y, w, h, 0, 0, w, h); own(); c.globalCompositeOperation = 'multiply'; c.fillStyle = color; c.fillRect(0, 0, w, h); if (haze) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = k; c.fillStyle = haze; c.fillRect(0, 0, w, h); c.globalAlpha = 1; } c.globalCompositeOperation = 'destination-in'; own(); });
@@ -110,9 +110,11 @@ function scene(cv, img, calm) {
     puff(rim, 0, 2, 1); puff(top, 0, 0, 1); puff(dark, 2, 1, .82);
   });
 
+  /* on: as finely as the screen has it. As coarse as the picture until the frames come on time (frame(), below): what's loading goes first */
+  let fine = false; const finer = on => { fine = on; const m = on ? Math.max(1, Math.min(K, Math.floor(Math.sqrt(1.6e6 / (W * H))))) : 1; if (!W || m === M) return; M = m; cv.width = W * m; cv.height = H * m; cv.style.imageRendering = K % m ? 'auto' : ''; };
   function size() {
-    const w = cv.clientWidth || cv.wide, h = cv.clientHeight || cv.high, d = Math.min(3, devicePixelRatio || 1); if (!w || !h) return false; const k = Math.max(1, Math.round(d * Math.min(h / 330, w / 300))); S = k / d; const a = Math.ceil(w / S), b = Math.ceil(h / S); if (a === W && b === H) return true;
-    M = Math.max(1, Math.min(k, Math.floor(Math.sqrt(1.6e6 / (a * b))))); W = a; H = b; cv.width = a * M; cv.height = b * M; cv.style.imageRendering = k % M ? 'auto' : ''; low = h < 480; back = Math.round(H * (low ? .55 : W > H ? .63 : .575));
+    const w = cv.clientWidth || cv.wide, h = cv.clientHeight || cv.high, d = Math.min(3, devicePixelRatio || 1); if (!w || !h) return false; const k = K = Math.max(1, Math.round(d * Math.min(h / 330, w / 300))); S = k / d; const a = Math.ceil(w / S), b = Math.ceil(h / S); if (a === W && b === H) return true;
+    W = a; H = b; M = 0; finer(fine); low = h < 480; back = Math.round(H * (low ? .55 : W > H ? .63 : .575));
     sky = bands(W, back + 30, [[0, '#0b0826'], [.3, '#1b1450'], [.55, '#43256f'], [.74, '#8c3a78'], [.88, '#df6a66'], [1, '#ffb968']]); sea = bands(W, H - back + 30, [[0, '#a4577f'], [.07, '#5b3a7e'], [.25, '#2d2563'], [.6, '#161341'], [1, '#080619']]);
     clouds = [[heap(620, 26, 4, 3, '#6a3478', '#f08a72', '#7d3d7e'), back - 62, 1.4], [heap(760, 34, 4, 90, '#412566', '#b0567c', '#54306f'), back - 104, 2.6], [heap(900, 44, 4, 170, '#251950', '#5f3672', '#33215c'), back - 170, 4.4]];
     // the coast behind: more of the same square cliffs, with the haze of the evening on them
@@ -177,7 +179,7 @@ function scene(cv, img, calm) {
     // the air, nearest last
     for (let i = 0, n = Math.round(W * H / 1500 * many); i < n; i++) { const v = .5 + rnd(i + 400) * (i % 17 ? 1 : 2.2), x = wrap(rnd(i) * W + wind * drifts * v + Math.sin(wind + i) * 5 - lean[0] * 14 * v, W), y = wrap(rnd(i + 200) * H + wind * falls * v + tilt * v, H), r = v > 1.9 ? 3 : v > 1.1 ? 2 : 1; ctx.globalAlpha = season === 'summer' ? .3 + .6 * Math.abs(Math.sin(wind * 1.3 + i)) : v > 1.9 ? .5 : v > 1 ? .85 : .5; ctx.fillStyle = tints[i % tints.length]; ctx.fillRect(near1(x), near1(y), r, r); } ctx.globalAlpha = 1;
   }
-  return { draw, size, board(at) { from = at; }, lean(x, y) { mouse = [x, y]; }, get lamp() { return lamp; } };
+  return { draw, size, finer, board(at) { from = at; }, lean(x, y) { mouse = [x, y]; }, get lamp() { return lamp; } };
 }
 
 /* el: what arcade.js put up while this came. Answers with { step, arrive, drop }.
@@ -185,7 +187,7 @@ function scene(cv, img, calm) {
 const $c = (el, cv) => { cv.setAttribute('aria-hidden', 'true'); el.querySelector('canvas').replaceWith(cv); };
 module.exports = function load(el, url, o = {}) {
   const { STEPS, TIPS, HERE } = o.words || WORDS, say = o.say || 'Crown Harbor is loading', NAME = o.name || ['Crown', 'Harbor'];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, letters = (w, n) => [...w].map((c, i) => `<b style="--i:${n + i}">${c}</b>`).join(''); let at = 0, shown = 0, told = -1, words = '', here = -1, over = false, tip = o.words ? -1 : Math.floor(Math.random() * TIPS.length), opened, next = 0, began = performance.now(), last = 0, seen = began, ticked = 0, gap = 33;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, letters = (w, n) => [...w].map((c, i) => `<b style="--i:${n + i}">${c}</b>`).join(''); let at = 0, shown = 0, told = -1, words = '', here = -1, over = false, tip = o.words ? -1 : Math.floor(Math.random() * TIPS.length), opened, next = 0, began = performance.now(), last = 0, seen = began, ticked = 0, gap = 33, tries = 0;
   if (!document.getElementById('dpl-css')) { const s = document.createElement('style'); s.id = 'dpl-css'; s.textContent = CSS; document.head.append(s); }
   const opening = new Promise(f => { opened = f; }); el.className = 'dpl is-waiting ' + (o.cls || '') + (o.board ? 'is-aboard is-boarding' : ''); el.removeAttribute('style'); el.removeAttribute('role');
   el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="dpl-dim"></div><p class="dpl-name" role="img" aria-label="${[o.over, ...NAME].filter(Boolean).join(' ')}">${o.over ? `<small aria-hidden="true">${o.over}</small>` : crest}${NAME.map((w, i) => `<span aria-hidden="true">${letters(w, i * 5)}</span>`).join(' ')}</p>
@@ -207,6 +209,8 @@ module.exports = function load(el, url, o = {}) {
   /* between one thing and the next the bar leans toward the next, slower and slower: it's never ahead of it */
   function frame(t) {
     if (over || !el.isConnected) return; requestAnimationFrame(frame); /* every frame while they come on time. When they don't, every other one: what's loading needs the rest */ gap += (Math.min(80, t - ticked) - gap) * .08; ticked = t; if (t - last < 30 && gap > 21 && !(o.board && t - began < DUSK * 1000)) return; const dt = Math.min(.6, (t - last) / 1000); last = t;
+    /* finer once they come on time, and back for good if that's too much. Here, as a canvas is empty once its size changes and is painted below */
+    if (view && tries === 0 && gap < 19 && t - began > 500) { tries = 1; view.finer(true); } else if (view && tries === 1 && gap > 24) { tries = 2; view.finer(false); }
     const goal = here >= 0 ? 1 : Math.max(at, Math.min(shown + dt * .03, at + (after(at) - at) * .7)); shown = Math.max(shown, Math.min(view && view.way ? view.way() : 1, shown + (goal - shown) * Math.min(1, dt * 7))); if (goal === 1 && shown > .995) shown = 1; show(shown);
     if (performance.now() > next && here < 0) another(); if (view && !calm) paint();
   }

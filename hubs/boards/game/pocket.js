@@ -44,24 +44,24 @@ function canDraw(elapsed,cpu,simple,pending,cost){
 if(pending>(cost>30?0:2))return false;
 return elapsed>=Math.max(simple?32:0,Math.min(80,2*cpu));
 }
-function governor(last=2){
-let level=0,late=0,calm=0,settle=0,patience=600,tried=Infinity;
+function governor(last=2,from=0){
+let level=from,late=0,calm=0,settle=0,patience=from?45:600,tried=Infinity;
 return cost=>{
 tried++;
 if(settle){settle--;return level;}
 if(cost>22){late += cost>45?2:1;calm=0;}else{late=0;calm=cost>0&&cost<18.5?calm + 1:0;}
 const swamped=cost>60;
 if(level<last&&(late>=15||swamped)){
-level=swamped?last:level + 1;late=calm=0;settle=10;
-if(tried<300)patience=Math.min(40000,patience*4);
+level=swamped&&tried>=300?last:level + 1;late=calm=0;settle=10;
+patience=Math.max(600,patience);if(tried<300)patience=Math.min(40000,patience*4);
 tried=Infinity;
 }else if(level&&calm>=patience){level--;late=calm=tried=0;settle=10;}
 return level;
 };
 }
-const REGION=[[0,1e6],[0,480000],[0,1],[1,1],[2,1]];
+const REGION=[[0,1e6],[0,480000],[0,1],[1,1],[2,1]],PLAIN=2;
 const density=(native,level)=>Math.min(native,[3,1.5,1][level]);
-module.exports={follow,advance,canDraw,governor,density,REGION};
+module.exports={follow,advance,canDraw,governor,density,REGION,PLAIN};
 });
 def("world/engine.js",function(module,require){
 'use strict';
@@ -1225,7 +1225,7 @@ return{spot,frame,tint,known,foot:at=>iso(...at),dress(o){wears=o;},things(list)
 });
 def("world/index.js",function(module,require){
 'use strict';
-const{follow,advance,canDraw,governor,density,REGION}=require("world/motion.js");
+const{follow,advance,canDraw,governor,density,REGION,PLAIN}=require("world/motion.js");
 const Engine=require("world/engine.js"),ART=require("world/atlas.js");
 const{clamp,lerp,rand,EASE}=require("world/kit.js");
 const sparks=require("world/sparks.js"),burrow=require("world/burrow.js"),clinic=require("world/clinic.js"),{stock}=require("rules/place.js"),seasons=require("data/seasons.js");
@@ -1234,7 +1234,7 @@ const cv=o.canvas,root=o.root;let calm=o.simple||matchMedia('(prefers-reduced-mo
 const V={s:3,ax:160,ay:160,x:10,y:0,ts:3,tax:160,tay:160,tx:10,ty:0,dpr:1,snap:true,near:1,wide:false};
 const w={E:null,V,calm,area:null,pace:1,stopT:0,shakeK:0,flash:0,flashC:[1,.97,.85],ab:0,punch:0,time:0,span:null};
 let mode='fight',where='gumwood',last=0,drawn=-Infinity,cpu=0,owed=0,tweens=[],raf=0,closed=false,W=1,H=1;
-const power={fight:governor(REGION.length - 1),other:governor()},covers=new Set();
+const power={fight:governor(REGION.length - 1,PLAIN),other:governor()},covers=new Set();let keeps=false;
 const ticks=[],timers=new Set(),art={};
 w.wait=ms=>new Promise(r=>{tweens.push({t:0,d:ms,f:null,r});});
 w.tween=(ms,f,e='io')=>new Promise(r=>{f(0);tweens.push({t:0,d:ms,f:k=>f(EASE[e](k)),r});});
@@ -1292,7 +1292,7 @@ cpu +=(Math.min(80,performance.now()- started)- cpu)*.25;
 }
 let failed=0;
 function paint(now){
-const step=(power[mode]||power.other)(w.E.cost),[level,most]=mode==='fight'?REGION[step]:[step,1],dpr=density(V.dpr,level);
+const step=(power[mode]||power.other)(w.E.cost),[level,most]=mode==='fight'?REGION[step]:[step,1],dpr=density(V.dpr,level);if(mode==='fight')keeps=step<PLAIN;
 w.E.level=level;const width=Math.round(W*dpr),height=Math.round(H*dpr);
 if(cv.width!==width)cv.width=width;
 if(cv.height!==height)cv.height=height;
@@ -1355,7 +1355,7 @@ glance(){if(calm)return;const g=glance={},[x,y]=K.street();V.tx=x;V.ty=y;V.near=
 wear(f){w.fit=f&&f(w);},weather(f){w.air=f&&f(w);},help(){if(w.fit)w.fit.hop();},
 film(f,covered){if(!covered)w.fade();mode='fight';owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.clearBits();w.film=null;w.film=f(w);w.E.use('opening');return w.film;},sheet(n,s){w.E.add(n,s);return w.E.load(n);},turn:n=>w.E.use(n),
 fade:ms=>w.fade(ms),veil(on,by='walk'){if(on)covers.add(by);else covers.delete(by);w.veiled=covers.size>0;},scene(m){if(m===mode&&!w.film)return;w.fade();if(w.film){w.film=null;if(w.E.has('decor'))w.E.use('decor');}mode=m;owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.E.use(m==='fight'?where:'people');w.E.use(m==='fight'?'burrow':'rooms');if(m!=='fight'){if(w.stand)w.stand.stop();w.stand=null;w.E.use('yard');season();api.cool();}w.clearBits();V.close=0;home();V.snap=true;w.flash=0;},
-tick(f){ticks.push(f);},get pace(){return w.pace;},get calm(){return calm;},setSpeed(s){w.pace=s;},set steady(v){w.steady=v;},
+tick(f){ticks.push(f);},get pace(){return w.pace;},get calm(){return calm;},get keeps(){return keeps;},setSpeed(s){w.pace=s;},set steady(v){w.steady=v;},
 close(){
 if(closed)return;closed=true;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers.clear();tweens=[];sized.disconnect();
 const E=w.E;if(E){const lost=E.dead;E.dead=true;if(!lost)E.free();}
@@ -3802,7 +3802,7 @@ async function quiet(){save.mark('q:' + R);setPhase('act');const said=await W.qu
 const NEXT={camp:'A place to rest',peddler:'The peddler',encounter:'Someone to meet'};
 async function onward(k){
 const go=window.BoardsPocketTrip&&window.BoardsPocketTrip.onward;if(!go||W.calm)return null;const s=n.path.stops[n.at][n.way],id=n.fight&&n.fight.foes[0]?n.fight.foes[0].id:'',G=id&&GERM.of(id),still=(name,f,o)=>{try{return W.still(name,f,{...o,canvas:true,tag:'on' +(o&&o.map||'')});}catch(e){return null;}},r=W.sprite('timA'),foe=G?foes(id,s.kind):null;
-const T1=go(page.el,url,{id:R,name:NAME(),say:G?s.kind==='boss'?`${G.name}, at the bottom`:G.name +(n.fight.foes.length>1?', and not alone':''):NEXT[s.kind]||'Further down',at:n.at,of:n.path.stops.length,run:r?[9,10,11,12,13,14].map(f=>still('timA',f)):[],foot:r?r.f[9].slice(4):[0,0],foe,car:!!k,pace:W.pace});page.say(`Walking on through ${NAME()}.`);
+const T1=go(page.el,url,{id:R,name:NAME(),say:G?s.kind==='boss'?`${G.name}, at the bottom`:G.name +(n.fight.foes.length>1?', and not alone':''):NEXT[s.kind]||'Further down',at:n.at,of:n.path.stops.length,run:r?[9,10,11,12,13,14].map(f=>still('timA',f)):[],foot:r?r.f[9].slice(4):[0,0],foe,car:!!k,pace:W.pace,fine:W.keeps});page.say(`Walking on through ${NAME()}.`);
 const cover=setTimeout(()=>W.veil(true),300);await T1.walked;clearTimeout(cover);W.veil(false);return T1;
 function foes(id,kind){const L=W.look(id),big=kind!=='germ',f=still(big?L.sheet||'gerS':L.small||'baby',0,{map:L.map});if(!f)return null;const c=document.createElement('canvas'),q=c.getContext('2d');c.width=f.width;c.height=f.height;q.drawImage(f,0,0);q.globalCompositeOperation='source-atop';q.globalAlpha=.5;q.fillStyle='#0a0720';q.fillRect(0,0,c.width,c.height);return c;}
 }

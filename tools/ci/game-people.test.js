@@ -157,7 +157,7 @@ test('drawing follows main-thread load and GPU completion without slowing the ga
 });
 
 test('the picture gets simpler only under lasting GPU pressure, and never goes back and forth', () => {
-  const { governor, density, REGION } = require(src + 'world/motion.js'), run = (g, n, cost) => { let l; for (let i = 0; i < n; i++) l = g(typeof cost === 'function' ? cost(l) : cost); return l; };
+  const { governor, density, REGION, PLAIN } = require(src + 'world/motion.js'), run = (g, n, cost) => { let l; for (let i = 0; i < n; i++) l = g(typeof cost === 'function' ? cost(l) : cost); return l; };
   const g = governor(); eq(run(g, 14, 30), 0); eq(run(g, 1, 17), 0); eq(run(g, 15, 30), 1);      // one stall is nothing; fifteen late frames are
   eq(run(g, 30, 30), 2); eq(run(g, 599, 17), 2); eq(run(g, 12, 17), 1);
   eq(run(governor(), 1, 61), 2);      // far too much: the least at once
@@ -166,6 +166,11 @@ test('the picture gets simpler only under lasting GPU pressure, and never goes b
   for (let i = 0; i < 36000; i++) { const l = h(level ? 17 : 34); if (l !== level) changes++; level = l; }
   ok(changes <= 9, `${changes} changes in ten minutes`);
   // a fight has two finer steps to give up before its lights: each is less to draw than the one before, and the last is the practice's least
+  // a region begins as its art is. It's drawn finer soon, if nothing was ever late; a slow machine is never given more than that
+  const from = () => governor(REGION.length - 1, PLAIN); eq(REGION[PLAIN].join(), '0,1'); eq(run(from(), 44, 17), PLAIN); eq(run(from(), 400, 17), 0);
+  let least = 9; const slow = from(); run(slow, 3000, l => { least = Math.min(least, l === undefined ? 9 : l); return 30; }); eq(least, PLAIN);
+  // where finer is too much, it's tried once and taken back by one step, even when it's far too much
+  let tries = 0, was = PLAIN; const most = []; run(from(), 3000, l => { if (l < was) tries++; if (l !== undefined) { was = l; most.push(l); } return l < PLAIN ? 70 : 17; }); ok(tries <= 3, tries + ' tries'); ok(Math.max(...most) === PLAIN, 'never under plain');
   const f = governor(REGION.length - 1); eq(run(f, 15, 30), 1); eq(run(f, 30, 30), 2); eq(run(f, 200, 30), 4); eq(REGION.map(r => r[0]).join(), '0,0,0,1,2'); ok(REGION.every((r, i) => !i || r[1] <= REGION[i - 1][1]));
   eq(density(3, 0), 3); eq(density(3, 1), 1.5); eq(density(3, 2), 1); eq(density(.8, 2), .8);
 });

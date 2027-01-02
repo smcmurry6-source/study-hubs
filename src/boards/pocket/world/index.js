@@ -2,7 +2,7 @@
    This file has what they share: time, tweens, the camera and the frame. open() draws until close(), which stops every
    loop and timer and gives the graphics memory back, so the game can be opened again on the same page. */
 'use strict';
-const { follow, advance, canDraw, governor, density, REGION } = require('./motion.js');
+const { follow, advance, canDraw, governor, density, REGION, PLAIN } = require('./motion.js');
 const Engine = require('./engine.js'), ART = require('./atlas.js');
 const { clamp, lerp, rand, EASE } = require('./kit.js');
 const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic = require('./clinic.js'), { stock } = require('../rules/place.js'), seasons = require('../data/seasons.js');
@@ -13,7 +13,7 @@ module.exports = async function open(o) {
   const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true, near: 1, wide: false };
   const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
   let mode = 'fight', where = 'gumwood', last = 0, drawn = -Infinity, cpu = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
-  const power = { fight: governor(REGION.length - 1), other: governor() }, covers = new Set();
+  const power = { fight: governor(REGION.length - 1, PLAIN), other: governor() }, covers = new Set(); let keeps = false;
   const ticks = [], timers = new Set(), art = {};
 
   w.wait = ms => new Promise(r => { tweens.push({ t: 0, d: ms, f: null, r }); });
@@ -86,7 +86,7 @@ module.exports = async function open(o) {
   function paint(now) {
     // Resizing the backing store clears it. Keep the previous frame visible until
     // the renderer can replace it, especially while waiting for a slow GPU.
-    const step = (power[mode] || power.other)(w.E.cost), [level, most] = mode === 'fight' ? REGION[step] : [step, 1], dpr = density(V.dpr, level);
+    const step = (power[mode] || power.other)(w.E.cost), [level, most] = mode === 'fight' ? REGION[step] : [step, 1], dpr = density(V.dpr, level); if (mode === 'fight') keeps = step < PLAIN;
     w.E.level = level; const width = Math.round(W * dpr), height = Math.round(H * dpr);
     if (cv.width !== width) cv.width = width;
     if (cv.height !== height) cv.height = height;
@@ -166,7 +166,7 @@ module.exports = async function open(o) {
     /* the opening, or the end of a region's story, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
     film(f, covered) { if (!covered) w.fade(); mode = 'fight'; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); }, turn: n => w.E.use(n),
     fade: ms => w.fade(ms), /* something covers all of it (by: what), so there's nothing to draw until nothing does */ veil(on, by = 'walk') { if (on) covers.add(by); else covers.delete(by); w.veiled = covers.size > 0; }, scene(m) { if (m === mode && !w.film) return; w.fade(); if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') { if (w.stand) w.stand.stop(); w.stand = null; w.E.use('yard'); season(); api.cool(); } w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = 0; },
-    tick(f) { ticks.push(f); }, get pace() { return w.pace; }, get calm() { return calm; }, setSpeed(s) { w.pace = s; }, set steady(v) { w.steady = v; },
+    tick(f) { ticks.push(f); }, get pace() { return w.pace; }, get calm() { return calm; }, /* this machine has drawn a region finer than it had to, in time */ get keeps() { return keeps; }, setSpeed(s) { w.pace = s; }, set steady(v) { w.steady = v; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();
       const E = w.E; if (E) { const lost = E.dead; E.dead = true; if (!lost) E.free(); }
