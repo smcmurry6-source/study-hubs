@@ -52,6 +52,7 @@ module.exports = function page(root, icons, timmy) {
   function layout() {
     if (!W) return;
     const w = el.clientWidth, h = el.clientHeight, hd = $('hud'), pn = $('panel'), pl = $('play');
+    W.veil(!pn.hidden && !!pn.querySelector('.dk'), 'menu');    // a menu that fills the screen (scene.js) hides all of it, so it isn't drawn
     if (!pl.hidden) {
       // Leave room for the scene on narrow phones. The next card peeks in from the right.
       const hand = $('hand');
