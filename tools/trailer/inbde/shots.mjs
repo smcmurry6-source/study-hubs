@@ -105,7 +105,7 @@ export const SHOTS = {
     await K.point(ASIDE, 60); K.hideCursor();
     await K.cam(card(70), { pad: 0, dur: 0 });
     await K.rec.start();
-    await K.at(0.5); await K.cam("article.qcard .bimg", { pad: 14, dur: 2.2, max: 1.75 });
+    await K.at(0.5); await K.cam([44, 72, 848, 477], { pad: 0, dur: 2.2 });
   },
 
   /* "Around them, a whole hub: nineteen units that fill in as you learn." */

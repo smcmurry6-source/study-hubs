@@ -1,12 +1,4 @@
-/* The trailer's picture: every frame drawn in one page and saved to out/frames/f00000.jpg (1920 x 1080).
-
-     node tools/trailer/compose.mjs                 every frame (after audio.py and record.mjs; about 8 minutes on 4 cores)
-     node tools/trailer/compose.mjs --at 3.2,14,61  only these seconds, to out/stills/ (to look at while drawing)
-     node tools/trailer/compose.mjs --from 0 --to 13   a stretch of it
-
-   One page, no clocks: draw(t) sets every moving part from the time alone (out/timeline.json: when each caption is
-   spoken, when each shot is on, how loud Timmy is on each frame; out/footage/<shot>.cam.json: where the camera looks),
-   so a frame is the same however often it is rendered and the picture can't drift from the voice. cut.mjs adds the sound.
+/* The launch trailer's picture (the redesign; ../compose.mjs draws it frame by frame).
 
    What is on screen when:
    - the cold open: black, the ON AIR lamp flickers on in the dark, the camera drops to Timmy as the lights come up,
@@ -15,34 +7,17 @@
    - the feature shots: a chapter card wipes across, then the recorded page plays on a screen the camera pushes in on
      (record.mjs's K.cam), with Timmy talking in a round booth cam and his line beside him.
    - the sign-off back in the studio; the lamp goes off; the end card on the last chord. */
-import { createRequire } from "node:module";
-import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { studio, timmy, mouth, FACE, DOWN, STYLE } from "./studio.mjs";
+import { studio, timmy, mouth, FACE, DOWN, STYLE } from "../studio.mjs";
 import { CHAPTERS } from "./shots.mjs";
-import { ICONS } from "../figures/site/icons.mjs";
+import { ICONS } from "../../figures/site/icons.mjs";
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const root = path.resolve(here, "../..");
-const out = path.join(here, "out");
-const require = createRequire(import.meta.url);
-let pw; try { pw = require("playwright"); } catch (e) { pw = createRequire("/opt/")("playwright"); }
-
-const TL = JSON.parse(fs.readFileSync(path.join(out, "timeline.json"), "utf8"));
-const arg = (k) => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1]; };
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const BAR = 132;                                   // the letterbox bars in the studio (2.39 : 1)
 const PIP = { x: 122, y: 962, r: 76 };             // Timmy's booth cam over the feature shots
 const FOOT = { w: 1280, h: 720, k: 2 };            // the recorded window, and how many frame pixels per window pixel
 const AY = 486;                                    // where on the frame the camera puts what it looks at (above the caption)
-
-/* the camera's moves for each feature shot, from record.mjs (none yet: the screen stays empty) */
-const CAMS = {};
-for (const s of TL.shots) {
-  const f = path.join(out, "footage", s.id + ".cam.json");
-  if (fs.existsSync(f)) CAMS[s.id] = JSON.parse(fs.readFileSync(f, "utf8"));
-}
 
 const font = pathToFileURL(path.join(root, "assets/fonts/nunito-sans-normal.woff2")).href;
 const PLUM = "#1b1330", GOLD = "#FFD95A";
@@ -298,33 +273,7 @@ function pageSetup(TL, CAMS, CH, G){
   };
 }
 
-async function main(){
-  const at = arg("--at"), from = +(arg("--from") || 0), to = +(arg("--to") || TL.dur);
-  const dir = path.join(out, at ? "stills" : "frames");
-  fs.mkdirSync(dir, { recursive: true });
-  const file = path.join(out, "compose.html");
-  fs.writeFileSync(file, html);
+export function picture({ TL, CAMS }){
   const G = { mouth: mouth.toString(), FACE, PIP, INK: STYLE.INK, AY, FOOT, LOW: 890, lampY: 118 + DOWN };
-  const frames = at ? at.split(",").map(Number).map((t) => ({ t, name: "t" + t.toFixed(2).replace(".", "_") + ".jpg" }))
-    : Array.from({ length: Math.ceil(TL.dur * TL.fps) }, (_, i) => ({ t: i / TL.fps, name: "f" + String(i).padStart(5, "0") + ".jpg" })).filter((f) => f.t >= from && f.t < to);
-  const browser = await pw.chromium.launch();
-  const workers = at ? 1 : Math.max(1, Math.min(6, os.cpus().length));
-  let next = 0, done = 0;
-  await Promise.all(Array.from({ length: workers }, async () => {
-    const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-    page.on("pageerror", (e) => { console.error("page error:", e.message); process.exitCode = 1; });
-    await page.goto(pathToFileURL(file).href);
-    await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(`(${pageSetup.toString()})(${JSON.stringify(TL)}, ${JSON.stringify(CAMS)}, ${JSON.stringify(CHAPTERS)}, ${JSON.stringify(G)})`);
-    while (next < frames.length) {
-      const f = frames[next++];
-      await page.evaluate((t) => window.draw(t), f.t);
-      await page.screenshot({ path: path.join(dir, f.name), type: "jpeg", quality: 95 });
-      if (++done % 150 === 0) console.error(`  ${done} / ${frames.length} frames`);
-    }
-    await page.close();
-  }));
-  await browser.close();
-  console.error(`${frames.length} frames -> ${dir}`);
+  return { html, setup: pageSetup, args: [TL, CAMS, CHAPTERS, G] };
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) await main();

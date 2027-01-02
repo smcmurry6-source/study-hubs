@@ -25,7 +25,7 @@ export function story(){
   const units = core.lectures.map((l) => ({ id: l.id, group: l.group, title: l.title, n: map.rows.filter((r) => r.unit === l.id).length }));
   /* every source a question's facts name, once each by address */
   const facts = new Set(qs.flatMap((x) => x.refs || [])), byUrl = new Map();
-  for (const f of facts) for (const s of F.facts[f]) { const x = F.sources[s]; if (!byUrl.has(x.url)) byUrl.set(x.url, { name: x.name, org: x.org }); }
+  for (const f of facts) for (const s of F.facts[f]) { const x = F.sources[s]; if (!byUrl.has(x.url)) byUrl.set(x.url, { name: x.name, org: x.org, url: x.url }); }
   const host = [...byUrl.keys()].map((u) => new URL(u).hostname);
   return {
     q: { stem: q.stem, choices: q.choices, answer: q.answer, why: q.why, unit: "U8 · " + core.lectures.find((l) => l.id === q.lec).title },
