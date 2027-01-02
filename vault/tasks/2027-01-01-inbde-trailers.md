@@ -7,7 +7,7 @@ requested-by: Sam
 due:
 waiting-on:
 agent: Claude Code (two sessions, one a trailer)
-pr:
+pr: https://github.com/smcmurry6-source/study-hubs/pull/902
 ---
 
 # Two trailers: the INBDE Hub and Crown Harbor
