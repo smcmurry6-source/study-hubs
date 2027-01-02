@@ -3,7 +3,7 @@
      node tools/trailer/cut.mjs --trailer inbde   -> out/inbde/<its name>.mp4 (1920 x 1080, 30 fps, H.264 + AAC) and
                                                      the same name .vtt / .srt (the captions as files)
 
-   Its name, title and artist are in <trailer>/trailer.json. After audio.py (the timeline and the sound) and compose.mjs
+   Its name, title and artist are in <trailer>/trailer.json, and "crf", how hard it is squeezed (20 if it isn't there; higher is smaller). After audio.py (the timeline and the sound) and compose.mjs
    (out/<trailer>/frames/, every frame of the picture, the footage already in it). The captions are burned into the picture
    (most phones play a video in a chat with the sound off); the .vtt and .srt have the same lines for a player that takes a
    captions file. */
@@ -21,7 +21,7 @@ if (have !== frames) throw new Error(`${path.join(out, "frames")} has ${have} fr
 const mp4 = path.join(out, conf.file + ".mp4");
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-framerate", String(FPS), "-i", path.join(out, "frames", "f%05d.jpg"), "-i", path.join(out, "audio.wav"),
   "-map", "0:v", "-map", "1:a", "-frames:v", String(frames), "-vf", "format=gbrp,scale=out_range=tv:out_color_matrix=bt709,format=yuv420p", /* by way of RGB: the frames are JPEGs (BT.601), the video is BT.709, and one read as the other turns reds orange */
-  "-c:v", "libx264", "-preset", "slow", "-crf", "20", "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", String(FPS),
+  "-c:v", "libx264", "-preset", "slow", "-crf", String(conf.crf || 20), "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_range", "tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-r", String(FPS),
   "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-movflags", "+faststart",
   "-metadata", "title=" + conf.title, "-metadata", "artist=" + conf.artist, mp4], { stdio: "inherit" });
 

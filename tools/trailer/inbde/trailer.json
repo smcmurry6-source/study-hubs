@@ -1,5 +1,6 @@
 {
  "file": "inbde-hub-trailer",
+ "crf": 24,
  "title": "The INBDE Hub",
  "artist": "Timmy Tooth",
  "speed": 1.13,
