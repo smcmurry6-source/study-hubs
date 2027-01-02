@@ -24,6 +24,7 @@ for checked, pending and retired counts and blueprint coverage. See [QB-01](../.
 for the first run and the size issue for QB-02.
 
 [Crown Harbor showcase](../../tools/pocket/showcase/README.md) (DP-21b). The movie goes directly to Sam. It contains the whole ending. Keep the movie off the site.
+The [INBDE Hub trailer](../../tools/trailer/inbde/README.md) (2027-01-02) is the one for the class, Crown Harbor's first day included: it gives away nothing later. Its recorder (`tools/trailer/inbde/game/stage.js`) films any moment of the game smoothly on a machine like ours.
 
 Crown Harbor (DP-21). Review desktop pictures first at 1366 × 768, 1920 × 1080 and 2560 × 1080. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout). Check the four clinic shortcuts on desktop and the swiping hand on short and tall phones. Sam finished playtesting and reported no issues. An [independent review](../tasks/2026-12-23-boards-game-deep-pocket.md) on 2026-12-30 went through all of it at desktop sizes. A region that has to wait for others in its act is in `AFTER` (`data/regions.js`); player-facing words say "click" or "pick", not "tap"; `tools/ci/game-play.js` fails if the whole game ever scrolls. Its late money goes to the harbor fund (`data/fund.js`, a fourth side of Build), whoever Timmy goes down for by name stays in the chair (`floor()` in `day.js`), and `pocket.js` is within 2 KB of its 180 KB limit, so new code goes in `more.js`. The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks hardware and accessibility checks.
 
@@ -153,6 +154,8 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
+- **It has a trailer, and Crown Harbor is in it** (2027-01-02, one video to send the class, not on the site; Sam dropped the separate game trailer): [tools/trailer/inbde](../../tools/trailer/inbde/README.md), with where each
+  thing it says about the questions is backed. [The task](../tasks/2027-01-01-inbde-trailers.md).
 - **The bank is finished and handed off** ([QB-26](../../docs/boards/bank/reports/QB-26.md), 2026-12-31): 2,540 questions with the [45 launch gaps](../../docs/boards/bank/reports/launch-gaps.md) (2027-01-01), "about 2,500" to students. **No person has read them, so never say one has.** A question
   isn't edited after its last read: `node tools/boards/review-trail.mjs` shows any that was. Its report lists what is open and who has it.
 - **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **2,540

@@ -39,7 +39,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [ ] **Timmy's place, after the quicker Customize** (2026-11-25): the design system page's customizer mock
   (`tools/preview/design/design.js`) still shows the old dock and drawer; a home, scene or yard pick still draws the whole
   stage once after the tap's frame (the kit could swap the one piece, as an outfit swaps only Timmy:
-  [motion-cost](../reference/motion-cost.md)); the launch trailer's place shot (`tools/trailer/shots.mjs`) taps the new tabs
+  [motion-cost](../reference/motion-cost.md)); the launch trailer's place shot (`tools/trailer/redesign/shots.mjs`) taps the new tabs
   but hasn't been recorded again to check it.
 - [x] ~~**Review of Systems' narration, when Sam asks**~~ (dropped 2026-12-10, the lessons audit: Review of Systems archived 2026-12-10, and an archived hub's audio comes off the site ([archived-hubs-drop-their-audio](../rules/archived-hubs-drop-their-audio.md))) (2026-11-26, Sam: "we can handle the review of systems recordings later"):
   the hub has no recordings (`"audio": "off"`), and none can go in this repo ([no-narration-in-the-repo](../rules/no-narration-in-the-repo.md)).
@@ -525,5 +525,10 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   date, away from midnight. A test only; its own PR into `main`.
 - [ ] **Record the INBDE Hub's Deep dive notes?** (2027-01-01, left out by Sam for now: "just leave out deep dive right now"): about 15.5 hours and 400-465 MB more, which would put the audio site near
   its 750 MB warning. Sam's call, from how much Core is played. The tools already handle it (`python3 tools/narrate.py boards --level full`): [the Core task](done/2027-01-01-boards-narrate-core.md) has the sizes.
+- [ ] **The About page says a tapped source shows the fact it's for, and it doesn't** (2027-01-02, found making the INBDE Hub trailer): in the hub a source chip only opens
+  the source in a new tab. Either reword the INBDE Hub's entry in `about/index.html` (then `node tools/timmy/build.mjs`), or show the fact the way it says. Sam's call.
+- [ ] **Crown Harbor: "Send Timmy down" is hard to read** (2027-01-02, seen filming the trailer): on the first night's sheet the button's white words sit on yellow. Dark words, as on
+  the game's other gold buttons, would fix it.
+- [ ] **Close the separate Crown Harbor trailer's PR, #901?** (2027-01-02) Sam dropped that trailer; what was worth keeping (the recorder) is in #902. Its branch keeps the rest. Sam's call.
 - [ ] **Crown Harbor's play link is at its limit of 512 files** (2027-01-02): the next file the game adds needs room first. Put more of its sound in one pack (`kind` in `tools/boards/play-link.mjs`, which stops past 512),
   such as each place's `_low`, `_encounter`, `_camp`, `_home` and `_peddler` together. Play link only; nothing in the hub.

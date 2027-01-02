@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
-"""The trailer's narration: every caption of script.md spoken as its own file, in Timmy Time's voice.
+"""A trailer's narration: every caption of its script.md spoken as its own file, in Timmy Time's voice.
 
-    python3 tools/trailer/voice.py [out_dir]        default: tools/trailer/out/voice
+    python3 tools/trailer/voice.py --trailer inbde      -> tools/trailer/out/inbde/voice
+
+The trailer is a folder here: its script.md is what he says, its trailer.json how fast he reads it and which
+letter-by-letter spellings the captions show plain.
 
 Same voice and pronunciation lexicon as an episode (tools/podcast/render_podcast.py, whose parser, phonemes and
 voice blend this imports), so the trailer sounds like the show. One wav per caption (cNN.wav) and cues.json:
@@ -15,8 +18,17 @@ sys.path.insert(0, os.path.join(HERE, "..", "podcast"))
 import numpy as np
 import render_podcast as rp
 
-VOICE, SPEED = "am_michael:0.6,am_onyx:0.4", 0.98   # the show reads at 0.95; a trailer a touch brisker
-SHOWN = [("X-P", "XP")]          # spoken spelling -> what the caption shows
+VOICE, SPEED = "am_michael:0.6,am_onyx:0.4", 0.98   # the show's blend; the show reads at 0.95, a trailer a touch brisker
+
+
+def trailer(argv=sys.argv):
+    """-> (the trailer's folder, its trailer.json, its working folder), from --trailer <name>."""
+    name = argv[argv.index("--trailer") + 1] if "--trailer" in argv else ""
+    here = os.path.join(HERE, name)
+    if not name or not os.path.exists(os.path.join(here, "trailer.json")):
+        have = [d for d in sorted(os.listdir(HERE)) if os.path.exists(os.path.join(HERE, d, "trailer.json"))]
+        sys.exit("which trailer? --trailer " + " | ".join(have))
+    return here, json.load(open(os.path.join(here, "trailer.json"), encoding="utf-8")), os.path.join(HERE, "out", name)
 
 
 def shots(script):
@@ -27,7 +39,8 @@ def shots(script):
 
 
 def main():
-    out = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out", "voice")
+    here, conf, out = trailer()
+    out = os.path.join(out, "voice")
     os.makedirs(out, exist_ok=True)
     from kokoro_ready import ensure
     kdir = ensure()
@@ -39,7 +52,7 @@ def main():
     k = Kokoro(os.path.join(kdir, "kokoro-v1.0.onnx"), os.path.join(kdir, "voices-v1.0.bin"))
     style = rp.voice_style(k, VOICE)
     cues, n = [], 0
-    for shot, items in shots(open(os.path.join(HERE, "script.md"), encoding="utf-8").read()):
+    for shot, items in shots(open(os.path.join(here, "script.md"), encoding="utf-8").read()):
         pause = 0.0
         for kind, val in items:
             if kind == "pause":
@@ -48,12 +61,12 @@ def main():
                 continue
             n += 1
             name = f"c{n:02d}.wav"
-            audio, _ = k.create(rp.to_phonemes(val, tok, lex, pat), voice=style, speed=SPEED, is_phonemes=True,
+            audio, _ = k.create(rp.to_phonemes(val, tok, lex, pat), voice=style, speed=conf.get("speed", SPEED), is_phonemes=True,
                                 sentence_pause=0.35, clause_pause=0.12)
             audio = np.trim_zeros(audio.astype(np.float32))
             sf.write(os.path.join(out, name), audio, rp.SR)
             shown = val
-            for a, b in SHOWN:
+            for a, b in conf.get("shown", []):
                 shown = shown.replace(a, b)
             cues.append({"shot": shot, "text": val, "shown": shown, "file": name,
                          "dur": round(len(audio) / rp.SR, 3), "pause": pause})
