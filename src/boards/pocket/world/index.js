@@ -2,7 +2,7 @@
    This file has what they share: time, tweens, the camera and the frame. open() draws until close(), which stops every
    loop and timer and gives the graphics memory back, so the game can be opened again on the same page. */
 'use strict';
-const { follow, advance, canDraw, density } = require('./motion.js');
+const { follow, advance, canDraw, governor, density } = require('./motion.js');
 const Engine = require('./engine.js'), ART = require('./atlas.js');
 const { clamp, lerp, rand, EASE } = require('./kit.js');
 const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic = require('./clinic.js'), { stock } = require('../rules/place.js'), seasons = require('../data/seasons.js');
@@ -13,7 +13,7 @@ module.exports = async function open(o) {
   const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true, near: 1, wide: false };
   const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
   let mode = 'fight', where = 'gumwood', last = 0, drawn = -Infinity, cpu = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
-  const scale = density();
+  const power = { fight: governor(), other: governor() }, covers = new Set();
   const ticks = [], timers = new Set(), art = {};
 
   w.wait = ms => new Promise(r => { tweens.push({ t: 0, d: ms, f: null, r }); });
@@ -86,7 +86,7 @@ module.exports = async function open(o) {
   function paint(now) {
     // Resizing the backing store clears it. Keep the previous frame visible until
     // the renderer can replace it, especially while waiting for a slow GPU.
-    const dpr = scale(V.dpr, w.E.cost);
+    const level = w.E.level = (power[mode] || power.other)(w.E.cost), dpr = density(V.dpr, level);
     const width = Math.round(W * dpr), height = Math.round(H * dpr);
     if (cv.width !== width) cv.width = width;
     if (cv.height !== height) cv.height = height;
@@ -103,7 +103,7 @@ module.exports = async function open(o) {
   /* one place into the next, with no dark between: the last picture of this one lies over the new one and goes. Asked for twice in a row, it's one */
   let veil = null, veiled = -1e9;
   w.fade = (ms = 620) => {
-    const now = performance.now(); if (calm || closed || !w.E || w.E.dead || w.E.simple || !drawn || drawn < 0 || now - veiled < 120 || document.hidden) return; veiled = now;
+    const now = performance.now(); if (calm || closed || !w.E || w.E.dead || w.E.simple || w.E.level > 1 || !drawn || drawn < 0 || now - veiled < 120 || document.hidden) return; veiled = now;
     try { const c = document.createElement('canvas'), k = Math.min(1, 1400 / Math.max(cv.width, cv.height)); paint(now); c.width = Math.round(cv.width * k); c.height = Math.round(cv.height * k); c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height); c.className = 'dp-veil'; c.setAttribute('aria-hidden', 'true'); if (veil) veil.remove(); veil = c; cv.after(c); const go = c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms / Math.max(1, w.pace), easing: 'ease-in-out', fill: 'forwards' }), off = () => { c.remove(); if (veil === c) veil = null; }; go.finished.then(off, off); } catch (e) { /* it cuts, then */ }
   };
 
@@ -165,7 +165,7 @@ module.exports = async function open(o) {
     wear(f) { w.fit = f && f(w); }, weather(f) { w.air = f && f(w); }, help() { if (w.fit) w.fit.hop(); },
     /* the opening, or the end of a region's story, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
     film(f) { w.fade(); mode = 'fight'; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); }, turn: n => w.E.use(n),
-    fade: ms => w.fade(ms), veil(on) { w.veiled = on; }, scene(m) { if (m === mode && !w.film) return; w.fade(); if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') { if (w.stand) w.stand.stop(); w.stand = null; w.E.use('yard'); season(); } w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = 0; },
+    fade: ms => w.fade(ms), /* something covers all of it (by: what), so there's nothing to draw until nothing does */ veil(on, by = 'walk') { if (on) covers.add(by); else covers.delete(by); w.veiled = covers.size > 0; }, scene(m) { if (m === mode && !w.film) return; w.fade(); if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') { if (w.stand) w.stand.stop(); w.stand = null; w.E.use('yard'); season(); } w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = 0; },
     tick(f) { ticks.push(f); }, get pace() { return w.pace; }, get calm() { return calm; }, setSpeed(s) { w.pace = s; }, set steady(v) { w.steady = v; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();

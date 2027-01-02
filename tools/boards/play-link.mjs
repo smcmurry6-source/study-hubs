@@ -25,9 +25,14 @@ const RIGHT = { 'widget/hub.bundle.js': [['el.__picks = function(){ return picke
 const put = (to, data) => { const f = path.join(out, to); fs.mkdirSync(path.dirname(f), { recursive: true }); if (/\.(js|css|json|html)$/.test(to)) data = String(data).replace(DB, 'play.invalid').replace(KEY, 'none'); for (const [was, now] of RIGHT[to] || []) { if (data.split(was).length !== 2) { console.error(`${to}: the line that marks an answer has changed, or the end of the game’s script has: see RIGHT`); process.exit(1); } data = data.replace(was, () => now); righted.add(to); } fs.writeFileSync(f, data); n++; };
 const copy = (from, to, keep = () => true) => { for (const e of fs.readdirSync(path.join(root, from), { withFileTypes: true })) { const f = `${from}/${e.name}`, t = `${to}/${e.name}`; if (e.isDirectory()) copy(f, t, keep); else if (keep(f)) put(t, fs.readFileSync(path.join(root, f))); } };
 
-for (const d of ['content', 'game', 'img']) copy('hubs/boards/' + d, d);
+// one version of an artifact holds 512 files at most, so what nothing here opens stays out: the spare pictures (no question shows them yet), the game's list for the audio site, a font and the plain hub's art
+for (const d of ['content', 'game']) copy('hubs/boards/' + d, d, f => !/content\/(audio|game)\.json$/.test(f));
+const asked = fs.readdirSync(path.join(out, 'content')).filter(f => /\.js(on)?$/.test(f)).map(f => fs.readFileSync(path.join(out, 'content', f), 'utf8')).join('');
+copy('hubs/boards/img', 'img', f => asked.includes(path.basename(f)));
+// the notes' recordings are on the audio site, which this page can't reach: with none named, Listen reads in the device's voice
+{ const f = path.join(out, 'content/notes.json'), notes = JSON.parse(fs.readFileSync(f, 'utf8')); notes.rec = {}; fs.writeFileSync(f, JSON.stringify(notes)); }
 for (const f of ['boards.css', 'pages.js', 'card.js', 'card.json']) put(f, fs.readFileSync(path.join(root, 'hubs/boards', f)));
-copy('assets/fonts', 'assets/fonts');
+copy('assets/fonts', 'assets/fonts', f => !/fraunces/.test(f));
 const { files } = JSON.parse(fs.readFileSync(path.join(root, 'src/boards/pocket/sound/list.json'), 'utf8')), packs = {}, song = n => n.replace(/-.*/, ''), heavy = {}; for (const k in files) heavy[song(k)] = (heavy[song(k)] || 0) + files[k][1];
 /* a small song is one file, a big one a file for its bed (each of them) and one for the rest */
 const kind = n => /^(fx|air)/.test(n) ? n : heavy[song(n)] < 1e6 ? song(n) : `${song(n)}-${(n.match(/-(bed\d?)/) || [0, 'rest'])[1]}`;
@@ -39,7 +44,7 @@ for (const [name, [hash]] of Object.entries(files)) {
 const cut = {}; for (const [k, l] of Object.entries(packs)) { const all = Buffer.concat(l.map(x => x[1])), to = `${k}.${createHash('sha1').update(all).digest('hex').slice(0, 10)}.mp3`; let at = 0; for (const [name, b] of l) { cut[name] = [to, at, at += b.length]; } put('sound/' + to, all); }
 // what the page's bundles already hold, and what only other pages use, stays out
 const held = new Set((fs.readFileSync(path.join(root, 'tools/bundle/bundles.json'), 'utf8').match(/"[\w./-]+\.(js|css)"/g) || []).map(f => f.slice(1, -1).replace(/^widget\//, '')).filter(f => !/\.bundle\./.test(f)));
-copy('widget', 'widget', f => !held.has(f.slice(7)) && !/\/(sfx|vid|place|outfits)\/|\/vendor\/supabase-\d|dash|\.md$|LICENSE|\/(cram-sheet|video|guide|recap|podcast|archive|hub-art\/(review|class|eveboss|board))/.test(f));
+copy('widget', 'widget', f => !held.has(f.slice(7)) && !/\/(sfx|vid|place|outfits)\/|\/vendor\/supabase-\d|dash|\.md$|LICENSE|\/(cram-sheet|video|guide|recap|podcast|archive|hub-art\/(generic|review|class|eveboss|board\b))/.test(f));
 
 const seal = `<script>
 /* the sealed copy (tools/boards/play-link.mjs): no database, no outside requests, and it opens on the game */
@@ -63,4 +68,5 @@ if (!fs.readFileSync(path.join(out, 'index.html'), 'utf8').includes('./switch.js
 const left = fs.readdirSync(out, { recursive: true }).filter(f => /\.(js|html|json|css)$/.test(f) && /supabase\.co\b/.test(fs.readFileSync(path.join(out, f), 'utf8').replace(/https:\/\/supabase\.com\S*/g, '')));
 if (left.length) { console.error('still names the database: ' + left.join(', ')); process.exit(1); }
 if (righted.size !== Object.keys(RIGHT).length) { console.error('a file that marks answers is not in the copy (RIGHT)'); process.exit(1); }
+if (n > 512) { console.error(`${n} files: one version of an artifact holds 512 at most. Put more of the sound in one pack (kind, above)`); process.exit(1); }
 console.log(`✓ ${n} files in ${out}`);

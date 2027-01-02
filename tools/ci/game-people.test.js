@@ -156,13 +156,14 @@ test('drawing follows main-thread load and GPU completion without slowing the ga
   ok(!canDraw(100, 4, false, 3, 12));
 });
 
-test('output density changes only after sustained GPU pressure or recovery', () => {
-  const output = require(src + 'world/motion.js').density();
-  for (let i = 0; i < 7; i++) eq(output(3, 80), 3);
-  eq(output(3, 20), 3);
-  for (let i = 0; i < 8; i++) output(3, 50);
-  eq(output(3, 25), 1);
-  eq(output(.8, 25), .8);
-  for (let i = 0; i < 179; i++) eq(output(2, 15), 1);
-  eq(output(2, 15), 2);
+test('the picture gets simpler only under lasting GPU pressure, and never goes back and forth', () => {
+  const { governor, density } = require(src + 'world/motion.js'), run = (g, n, cost) => { let l; for (let i = 0; i < n; i++) l = g(typeof cost === 'function' ? cost(l) : cost); return l; };
+  const g = governor(); eq(run(g, 14, 30), 0); eq(run(g, 1, 17), 0); eq(run(g, 15, 30), 1);      // one stall is nothing; fifteen late frames are
+  eq(run(g, 30, 30), 2); eq(run(g, 599, 17), 2); eq(run(g, 12, 17), 1);
+  eq(run(governor(), 1, 61), 2);      // far too much: the least at once
+  // a GPU that only keeps up with less: it tries for more again, but ever more rarely
+  const h = governor(); let level = 0, changes = 0;
+  for (let i = 0; i < 36000; i++) { const l = h(level ? 17 : 34); if (l !== level) changes++; level = l; }
+  ok(changes <= 9, `${changes} changes in ten minutes`);
+  eq(density(3, 0), 3); eq(density(3, 1), 1.5); eq(density(3, 2), 1); eq(density(.8, 2), .8);
 });

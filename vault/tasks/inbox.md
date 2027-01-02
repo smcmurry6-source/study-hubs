@@ -527,3 +527,5 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   its 750 MB warning. Sam's call, from how much Core is played. The tools already handle it (`python3 tools/narrate.py boards --level full`): [the Core task](done/2027-01-01-boards-narrate-core.md) has the sizes.
 - [ ] **The About page says a tapped source shows the fact it's for, and it doesn't** (2027-01-02, found making the INBDE Hub trailer): in the hub a source chip only opens
   the source in a new tab. Either reword the INBDE Hub's entry in `about/index.html` (then `node tools/timmy/build.mjs`), or show the fact the way it says. Sam's call.
+- [ ] **Crown Harbor's play link is at its limit of 512 files** (2027-01-02): the next file the game adds needs room first. Put more of its sound in one pack (`kind` in `tools/boards/play-link.mjs`, which stops past 512),
+  such as each place's `_low`, `_encounter`, `_camp`, `_home` and `_peddler` together. Play link only; nothing in the hub.
