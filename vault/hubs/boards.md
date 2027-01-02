@@ -314,7 +314,7 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
 
   **Its sound** (DP-06; the music that listens, DP-10c, 2026-12-24): 44 songs and parts and 69 effects, made from code in [`tools/pocket/music/`](../../tools/pocket/music/README.md) and played by `sound/player.js`. The rendered
   files are never committed: they are on the audio site, sent with `node tools/pocket/push.mjs` (`up` in `sound/files.js` says they're there; while it's false the game is silent, with no sound button); `node tools/pocket/sounds.mjs` fetches them back in a session that changes none.
-  Sam's play link carries the files itself, and a Season button of its own (`tools/boards/play-switch.js`).
+  Crown Harbor's own artifact carries the files itself: the game alone, with no hub ([its README](../../docs/boards/game/README.md)).
 
   The question on the sheet is the hub's own card, and an answer goes through `engine.record` once, with `ctx: "game"` (the
   server's name for it is `arcade`) and the confidence. It reads Today's set again before every question and marks it, so

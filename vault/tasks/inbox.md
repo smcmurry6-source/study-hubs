@@ -525,5 +525,4 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   date, away from midnight. A test only; its own PR into `main`.
 - [ ] **Record the INBDE Hub's Deep dive notes?** (2027-01-01, left out by Sam for now: "just leave out deep dive right now"): about 15.5 hours and 400-465 MB more, which would put the audio site near
   its 750 MB warning. Sam's call, from how much Core is played. The tools already handle it (`python3 tools/narrate.py boards --level full`): [the Core task](done/2027-01-01-boards-narrate-core.md) has the sizes.
-- [ ] **Crown Harbor's play link is at its limit of 512 files** (2027-01-02): the next file the game adds needs room first. Put more of its sound in one pack (`kind` in `tools/boards/play-link.mjs`, which stops past 512),
-  such as each place's `_low`, `_encounter`, `_camp`, `_home` and `_peddler` together. Play link only; nothing in the hub.
+- [x] **Crown Harbor's play link is at its limit of 512 files** (2027-01-02): done the same day, 482 now that it is the game alone.

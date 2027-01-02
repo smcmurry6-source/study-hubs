@@ -11,7 +11,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
    Fix what looks off before showing anyone.
 3. Run the tests your brief names, `node tools/build-boards.js --check`, `node tools/ci/syntax.js`, `node tools/ci/vault.js`, and the
    smoke test once.
-4. **Update Sam's private play link** (the artifact in README.md) with what now works, and send screenshots.
+4. **Update Crown Harbor's artifact** (the play link in README.md) with what now works, and send screenshots.
 5. In the PR: tick the box here, write two or three lines under the brief on what the next session must know, and put
    anything left over on the to-do list.
 6. **Once the PR is merged, launch the next brief in a new session** (Sam, 2026-12-23: "Once this session is merged, launch dp-04 in a
@@ -89,10 +89,10 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 - [x] **DP-08 The practice, part 1: outdoors, and where the game opens.** Day and night outside, and the four seasons by the real date
   ([CLINIC.md](CLINIC.md)). From here the game opens in the practice, for everyone, not in Gumwood.
   *Seasons are done when:* each one, and the first week of each, looks right at morning, evening and night in screenshots; a test walks every day
-  of a year against the site's own seasons; Sam's play link can show any of them (a switch only it has), and Sam has a picture of all four.
+  of a year against the site's own seasons; dev mode can show any of them, and Sam has a picture of all four.
   *Done 2026-12-23. For the next session:* CLINIC.md's "As built" has how it works; TECH.md has the renderer's side. `data/seasons.js` is the calendar, the sun and
   the weather, `world/yard.js` everything outdoors, `ui/around.js` looking around. `window.DP_WHEN = { day, hour, weather }` moves the clock, for the tests, `look.js`
-  and the play link's Season button (`tools/boards/play-switch.js`). `main.js`'s phases by day are `home`, `title` (tonight's sheet), `waiting` and `rooms`; `practice` is gone.
+  and dev mode's Season and Time. `main.js`'s phases by day are `home`, `title` (tonight's sheet), `waiting` and `rooms`; `practice` is gone.
 - [x] **DP-08b The practice, part 2: the rooms.** All fourteen rooms at three levels, lawn and wildflowers where the rooms you haven't bought would stand, buying and making better, what every
   room does by night and by day, the Library, and the two starting rooms as a wreck in layers for DP-10b.
   *Done 2026-12-23. For the next session:* CLINIC.md's "As built" under Rooms has what each room does. `data/rooms.js` has prices and words, `data/night-rooms.js` and
@@ -364,7 +364,7 @@ is being built.
   *Done 2026-12-26. For the next session:* **when it comes:** `stop()` in `main.js`, at the first camp, peddler or meeting he walks to at Depth 7 or deeper. He runs in, it's there for 7 seconds or until a tap or a key, there's one dark blink, and the stop's usual folk are standing there. `q:<region>` in the save's `best` is marked as it's shown, so closing the game in the middle of it uses it up too. Nothing is written on screen; its words go to the screen reader only (`say`).
   **Where things are:** `world/quiet.js` wraps a region's place (it takes the region's own lights down to a third, and keeps its people out of the way); `regions/<id>-quiet.js` says where the picture stands, its lights, its words and what moves by itself (the rain, the steam, the stations going by); the art is `tools/pocket/bake/quiet.glsl`, jobs in `quietjobs.js`, each picture one model, on its own region's sheet. With motion reduced it's still, and there's no blink.
   **The agent's picks:** Sweet is at the tea, on a pile of books behind the thimble; the gondola goes round in a little round stone basin; Linwood's hair goes from brown to gray (the Red Line) to white (the Fair), so the pictures can be put in order; a germ's or a person's name is never given, even to a screen reader.
-  **To see them:** `node tools/pocket/look.js <dir> quiet [--region echo]`; on Sam's play link, "Past Depth 6: ..." in the story list, then Tonight, Carry on and the way that's lit. `tools/pocket/deep.js` finds a night standing just above a quiet stop. `node tools/ci/game-play.js --only quiet` plays all eight.
+  **To see them:** `node tools/pocket/look.js <dir> quiet [--region echo]`; on Sam's play link until 2027-01-02, "Past Depth 6: ..." in the story list, then Tonight, Carry on and the way that's lit. `tools/pocket/deep.js` finds a night standing just above a quiet stop. `node tools/ci/game-play.js --only quiet` plays all eight.
   *Little room left:* The Canals, Papilla Meadows and Gumwood (with the burrow) are within 30 KB of a region's 700 KB. `pocket.js` with its styles is 178.4 KB of 180. The pictures have no sound of their own.
 - [x] **DP-18d Its songs and sounds.** The five notes on one piano, the hum, the clock's first tick, the lighthouse, the street's song (the title's, given back whole) and one for the last night. *Needs* DP-18c, and the audio repo.
   *Done 2026-12-26 (Sam: "Go for d"). For the next session:* **the last night has its own song,** `linwood` (`tune` in `data/patients.js`): a piano starts Timmy's five notes and never gets to the fifth, and two regions' instruments come back for every two layers cleaned (`heals()` in `last.js` calls `sound.grown()`). The fifth note is in the last of them. It has a camp, and no low, build or eight-in-a-row part, since the night can't be lost. There's no air down there: it's very quiet.
