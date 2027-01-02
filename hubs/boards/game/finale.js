@@ -99,7 +99,7 @@ let at = 0, G = null, who = null, sweet = null, camp = null, above = 0, up = fal
 const drift = () => G().find(g => g.id === 'dust'), sum = () => color.reduce((a, b) => a + b, 0), spot = i => AT + (i - at) * GAP;
 function along(n, X, Y, p, y, z, need, o) {
 const E = w.E, r = E.SPR[n].f[0], W = r[2] - 1, left = V.x * p - V.ax + r[4] + at * GAP * p, k = clamp(sum() - need, 0, 1);
-for (let i = Math.floor(left / W); i * W - left < E.vw; i++) for (const under of n === 'far' ? [0, 1] : [0]) { const x = Math.round(X(i * W - at * GAP * p + (i % 2 ? r[2] - 2 * r[4] : 0), p)), yy = Math.round(y), q = { ...o, sx: i % 2 ? -1 : 1, ...(under && { sy: -1 }) }, at1 = under ? yy - r[5] * 2 + 1 : yy; if (under && yy - r[5] <= 0) continue; if (k < 1) E.spr(n, 0, x, at1, z - under, { ...q, gray: 1 }); if (k > 0) E.spr(n, 0, x, at1, z - under, { ...q, map: LOOK.HEALED, show: k }); }
+for (let i = Math.floor(left / W); i * W - left < E.vw; i++) for (const under of n === 'far' ? [0, 1] : [0]) { const x = E.snap(X(i * W - at * GAP * p + (i % 2 ? r[2] - 2 * r[4] : 0), p)), yy = Math.round(y), q = { ...o, sx: i % 2 ? -1 : 1, ...(under && { sy: -1 }) }, at1 = under ? yy - r[5] * 2 + 1 : yy; if (under && yy - r[5] <= 0) continue; if (k < 1) E.spr(n, 0, x, at1, z - under, { ...q, gray: 1 }); if (k > 0) E.spr(n, 0, x, at1, z - under, { ...q, map: LOOK.HEALED, show: k }); }
 }
 function model(i, X, Y, fl) {
 const E = w.E, x = X(spot(i)), y = Y(-6), k = color[i]; if (x < -100 || x > E.vw + 100) return; const n = MODELS[i], f = n === 'lmeadow' && k > .6 && songs > w.time ? (w.time * 4 | 0) % 2 : 0;

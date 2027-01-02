@@ -91,7 +91,7 @@ const AIR = { winter: [['#ffffff', '#cfdcff'], 17, 8, 1], spring: [['#ffc4d6', '
 
 function scene(cv, img, calm) {
   const ctx = cv.getContext('2d'), season = seasonOn(new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10)), [tints, falls, drifts, many] = AIR[season];
-  let W = 0, H = 0, S = 1, sky, sea, clouds, cliffs, far, back, waves, lamp = [0, 0], mouse = [0, 0], lean = [0, 0], low = false, dusk, from = null;
+  let W = 0, H = 0, S = 1, M = 1, K = 1, sky, sea, clouds, cliffs, far, back, waves, lamp = [0, 0], mouse = [0, 0], lean = [0, 0], low = false, dusk, from = null;
   const make = (w, h, draw) => { const c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); draw(c.getContext('2d'), c.width, c.height); return c; };
   /* a picture in another light: color over it, only where it's drawn. fade: how much of that color hides it, as haze does */
   const grade = ([x, y, w, h], color, haze, k) => make(w, h, c => { const own = () => c.drawImage(img, x, y, w, h, 0, 0, w, h); own(); c.globalCompositeOperation = 'multiply'; c.fillStyle = color; c.fillRect(0, 0, w, h); if (haze) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = k; c.fillStyle = haze; c.fillRect(0, 0, w, h); c.globalAlpha = 1; } c.globalCompositeOperation = 'destination-in'; own(); });
@@ -110,9 +110,11 @@ function scene(cv, img, calm) {
     puff(rim, 0, 2, 1); puff(top, 0, 0, 1); puff(dark, 2, 1, .82);
   });
 
+  /* on: as finely as the screen has it. As coarse as the picture until the frames come on time (frame(), below): what's loading goes first */
+  let fine = false; const finer = on => { fine = on; const m = on ? Math.max(1, Math.min(K, Math.floor(Math.sqrt(1.6e6 / (W * H))))) : 1; if (!W || m === M) return; M = m; cv.width = W * m; cv.height = H * m; cv.style.imageRendering = K % m ? 'auto' : ''; };
   function size() {
-    const w = cv.clientWidth || cv.wide, h = cv.clientHeight || cv.high, d = Math.min(3, devicePixelRatio || 1); if (!w || !h) return false; S = Math.max(1, Math.round(d * Math.min(h / 330, w / 300))) / d; const a = Math.ceil(w / S), b = Math.ceil(h / S); if (a === W && b === H) return true;
-    W = cv.width = a; H = cv.height = b; low = h < 480; back = Math.round(H * (low ? .55 : W > H ? .63 : .575));
+    const w = cv.clientWidth || cv.wide, h = cv.clientHeight || cv.high, d = Math.min(3, devicePixelRatio || 1); if (!w || !h) return false; const k = K = Math.max(1, Math.round(d * Math.min(h / 330, w / 300))); S = k / d; const a = Math.ceil(w / S), b = Math.ceil(h / S); if (a === W && b === H) return true;
+    W = a; H = b; M = 0; finer(fine); low = h < 480; back = Math.round(H * (low ? .55 : W > H ? .63 : .575));
     sky = bands(W, back + 30, [[0, '#0b0826'], [.3, '#1b1450'], [.55, '#43256f'], [.74, '#8c3a78'], [.88, '#df6a66'], [1, '#ffb968']]); sea = bands(W, H - back + 30, [[0, '#a4577f'], [.07, '#5b3a7e'], [.25, '#2d2563'], [.6, '#161341'], [1, '#080619']]);
     clouds = [[heap(620, 26, 4, 3, '#6a3478', '#f08a72', '#7d3d7e'), back - 62, 1.4], [heap(760, 34, 4, 90, '#412566', '#b0567c', '#54306f'), back - 104, 2.6], [heap(900, 44, 4, 170, '#251950', '#5f3672', '#33215c'), back - 170, 4.4]];
     // the coast behind: more of the same square cliffs, with the haze of the evening on them
@@ -120,12 +122,14 @@ function scene(cv, img, calm) {
     far = grade(AT.harbor[0], '#7a5f9e', '#7a3f78', .16); dusk = make(W, 40, (c, w) => { c.fillStyle = '#000'; for (let y = 0; y < 40; y++) for (let x = 0; x < w; x++) if ((40 - y) * .4 > BAYER[(y & 3) * 4 + (x & 3)]) c.fillRect(x, y, 1, 1); }); waves = [['#7a6fc4', '#4a3a86', .45], ['#5a62b4', '#2a2a70', .3], ['#434a98', '#1d1d58', .25], ['#2a2d6c', '#10103a', .3]].map(k => AT.sea.map(f => grade(f, ...k)));
     return true;
   }
-  const spr = (n, f, x, y, flip) => { const [sx, sy, w, h, ox, oy] = AT[n][f]; if (flip) { ctx.save(); ctx.translate(Math.round(x), 0); ctx.scale(-1, 1); x = 0; } ctx.drawImage(img, sx, sy, w, h, Math.round(x) - ox, Math.round(y) - oy, w, h); if (flip) ctx.restore(); };
+  /* M: how many of the canvas's pixels to one of the picture's, so that what drifts by does it in steps of one of the screen's or so, not of a whole pixel of the art */
+  const near1 = x => Math.round(x * M) / M;
+  const spr = (n, f, x, y, flip) => { const [sx, sy, w, h, ox, oy] = AT[n][f]; if (flip) { ctx.save(); ctx.translate(near1(x), 0); ctx.scale(-1, 1); x = 0; } ctx.drawImage(img, sx, sy, w, h, near1(x) - ox, Math.round(y) - oy, w, h); if (flip) ctx.restore(); };
 
   /* one picture. t: seconds since it began. p: how far the crossing has come, 0 to 1. here: seconds since the boat arrived, or less than nothing */
   function draw(t, p, here) {
-    if (!size()) return; const tall = H > W, s = from ? t - LAND : t, night = from ? clamp((t - DUSK) / (NIGHT - DUSK), 0, 1) : 1, tilt = calm ? 0 : Math.round((1 - out(clamp(s / 2.4, 0, 1))) * 46), wind = calm ? 0 : t; for (const i of [0, 1]) lean[i] += (mouse[i] - lean[i]) * .06;
-    const drift = k => Math.round(-lean[0] * k), dy = k => Math.round(tilt * k - lean[1] * k * .35), wrap = (x, w) => ((x % w) + w) % w; ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    if (!size()) return; const tall = H > W, s = from ? t - LAND : t, night = from ? clamp((t - DUSK) / (NIGHT - DUSK), 0, 1) : 1, tilt = calm ? 0 : (1 - out(clamp(s / 2.4, 0, 1))) * 46, wind = calm ? 0 : t; for (const i of [0, 1]) lean[i] += (mouse[i] - lean[i]) * .06;
+    const drift = k => near1(-lean[0] * k), dy = k => near1(tilt * k - lean[1] * k * .35), wrap = (x, w) => ((x % w) + w) % w; ctx.setTransform(M, 0, 0, M, 0, 0); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
     if (night < 1) ctx.clearRect(0, 0, W, H); if (night > 0) {
     const line = back + dy(.35); ctx.fillStyle = '#0b0826'; ctx.fillRect(0, 0, W, H); ctx.drawImage(sky, 0, line - sky.height + 4);
     for (let i = 0; i < 120; i++) { const y = rnd(i + 90) * back * .7 + dy(.12), big = rnd(i + 9) > .9, a = (.25 + .75 * Math.abs(Math.sin(wind * (.5 + rnd(i + 5)) + i))) * (1 - y / back); if (a < .06) continue; const x = rnd(i) * W | 0; ctx.globalAlpha = a; ctx.fillStyle = i % 5 ? '#fff' : '#ffd9a8'; ctx.fillRect(x, y | 0, 1, 1); if (big) { ctx.globalAlpha = a * .5; ctx.fillRect(x - 1, y | 0, 3, 1); ctx.fillRect(x, (y | 0) - 1, 1, 3); } }
@@ -133,11 +137,11 @@ function scene(cv, img, calm) {
     // the moon, with the sky's own color in its seas
     const mx = (W * (tall ? .24 : .2) | 0) + drift(3), my = (back * (tall ? .5 : .4) | 0) + dy(.16), mr = tall ? 21 : 27; ctx.globalCompositeOperation = 'lighter'; glow(mx, my, mr * 4.4, '#8f7bdc', .42); glow(mx, my, mr * 1.9, '#ffd9b0', .3); ctx.globalCompositeOperation = 'source-over';
     for (const [c, r, ox, oy] of [['#e8c8c4', mr, 0, 0], ['#fff2d8', mr - 1, -1, -1], ['#ecd0c4', mr * .22, -mr * .3, -mr * .25], ['#ecd0c4', mr * .3, mr * .28, mr * .2], ['#ecd0c4', mr * .13, mr * .3, -mr * .42], ['#ecd0c4', mr * .16, -mr * .42, mr * .4]]) { ctx.fillStyle = c; for (let k = -r | 0; k <= r; k++) { const s = Math.sqrt(Math.max(0, r * r - k * k)) | 0; ctx.fillRect(mx + ox - s | 0, my + oy + k | 0, s * 2 + 1, 1); } }
-    for (const [i, [c, y, v]] of [...clouds.entries()].reverse()) for (let x = -wrap(wind * v + lean[0] * (2 + i * 2), c.width); x < W; x += c.width) ctx.drawImage(c, Math.round(x), y + dy(.2 + i * .05));
-    for (let x = -wrap(lerp(60, 90, p) + lean[0] * 5, 760); x < W; x += 760) ctx.drawImage(cliffs, Math.round(x), line - 44);
+    for (const [i, [c, y, v]] of [...clouds.entries()].reverse()) for (let x = -wrap(wind * v + lean[0] * (2 + i * 2), c.width); x < W; x += c.width) ctx.drawImage(c, near1(x), y + dy(.2 + i * .05));
+    for (let x = -wrap(lerp(60, 90, p) + lean[0] * 5, 760); x < W; x += 760) ctx.drawImage(cliffs, near1(x), line - 44);
 
     // the harbor comes nearer as the game does
-    const near = Math.round(lerp(tall ? W * .4 : Math.max(W * .72, W - 186), tall ? W * .28 : W * .72 - 40, out(p))) + drift(9), hy = line + 6, hx = near - 220; ctx.fillStyle = '#5b3a7e'; const [, , fw, fh] = AT.harbor[0]; ctx.drawImage(sea, 0, line); ctx.globalAlpha = .5;
+    const near = near1(lerp(tall ? W * .4 : Math.max(W * .72, W - 186), tall ? W * .28 : W * .72 - 40, out(p))) + drift(9), hy = line + 6, hx = near - 220; ctx.fillStyle = '#5b3a7e'; const [, , fw, fh] = AT.harbor[0]; ctx.drawImage(sea, 0, line); ctx.globalAlpha = .5;
     for (let y = 0; y < 70; y += 2) { const s = calm ? 0 : Math.round(Math.sin(y * .5 + wind * 2.4) * (1 + y * .06)); ctx.globalAlpha = .5 * (1 - y / 70); ctx.drawImage(far, 0, Math.max(0, fh - 20 - y * 1.35), fw, 2, hx + s, line + y, fw, 2); } ctx.globalAlpha = 1; ctx.drawImage(far, hx, hy - fh + 13);
     const lx = hx + 396, ly = hy - fh + 13 + 21; lamp = [lx * S, ly * S];
     ctx.globalCompositeOperation = 'lighter'; for (const [x, y] of [[65, 50], [98, 52], [107, 52], [134, 50], [135, 58], [159, 75], [192, 75], [202, 75], [226, 80], [234, 80], [252, 70], [296, 52], [325, 58]]) { const f = calm ? 1 : .85 + .15 * Math.sin(wind * 3 + x); glow(hx + x, hy - fh + 13 + y, 11, '#ff9426', .75 * f); ctx.fillStyle = '#ffe2a0'; ctx.fillRect(hx + x - 1, hy - fh + 12 + y, 2, 3); }
@@ -154,8 +158,8 @@ function scene(cv, img, calm) {
     }
 
     // the ferry, and who's on it
-    const bob = calm ? 0 : Math.sin(t * 1.15) * 2.6, roll = calm ? 0 : Math.sin(t * 1.15 - .9) * .012, sail = calm || here < 0 ? 0 : here * here * 22, dock = tall ? W * .34 : W * .3, bx = Math.round(s < 0 ? lerp(-190, dock, out(clamp((t - .08) / (LAND - .16), 0, 1))) : lerp(dock, tall ? W * .4 : W * .36, out(clamp(calm ? 1 : s / 3, 0, 1)))) + drift(16) + sail, rise = from ? Math.round((1 - out(clamp(t / .75, 0, 1))) * H * .5) : 0, dip = from && s > 0 ? Math.sin(s * 11) * 9 * Math.exp(-s * 3.4) : 0, foot = Math.round(H * (low ? .66 : tall ? .7 : .745)) + dy(.9) + rise, wave = (row, y, v, f) => { const n = calm ? row : Math.floor(t * 2.4 + row) % 4; for (let x = -wrap(wind * v + lean[0] * (8 + row * 6) + row * 97, 320); x < W; x += 320) ctx.drawImage(waves[f][n], Math.round(x), y - 16 + (calm ? 0 : Math.round(Math.sin(t * .9 + row * 1.7) * 1.5))); };
-    wave(0, foot - 27, 7, 0); wave(1, foot - 11, 12, 1); ctx.save(); ctx.translate(bx, foot + bob + dip); ctx.rotate(roll + dip * .003);
+    const bob = calm ? 0 : Math.sin(t * 1.15) * 2.6, roll = calm ? 0 : Math.sin(t * 1.15 - .9) * .012, sail = calm || here < 0 ? 0 : here * here * 22, dock = tall ? W * .34 : W * .3, bx = near1(s < 0 ? lerp(-190, dock, out(clamp((t - .08) / (LAND - .16), 0, 1))) : lerp(dock, tall ? W * .4 : W * .36, out(clamp(calm ? 1 : s / 3, 0, 1)))) + drift(16) + near1(sail), rise = from ? near1((1 - out(clamp(t / .75, 0, 1))) * H * .5) : 0, dip = from && s > 0 ? Math.sin(s * 11) * 9 * Math.exp(-s * 3.4) : 0, foot = Math.round(H * (low ? .66 : tall ? .7 : .745)) + dy(.9) + rise, wave = (row, y, v, f) => { const n = calm ? row : Math.floor(t * 2.4 + row) % 4; for (let x = -wrap(wind * v + lean[0] * (8 + row * 6) + row * 97, 320); x < W; x += 320) ctx.drawImage(waves[f][n], near1(x), y - 16 + (calm ? 0 : near1(Math.sin(t * .9 + row * 1.7) * 1.5))); };
+    wave(0, foot - 27, 7, 0); wave(1, foot - 11, 12, 1); ctx.save(); ctx.translate(bx, near1(foot + bob + dip)); ctx.rotate(roll + dip * .003);
     if (!calm) for (let k = 0; k < 9; k++) { const q = (t * .34 + k / 9) % 1, r = 3 + q * 13; ctx.globalAlpha = .34 * (1 - q); ctx.fillStyle = q < .25 ? '#e9a08a' : '#8a6a9c'; const x = -128 - q * 74 + Math.sin(q * 7 + k) * 4, y = -91 - q * 52; for (let j = -r | 0; j <= r; j++) { const s = Math.sqrt(r * r - j * j) | 0; ctx.fillRect(x - s | 0, y + j | 0, s * 2, 1); } } ctx.globalAlpha = 1;
     spr('ferry', 0, 0, 0); spr('juno', !calm && (from && t < 2 ? t > .7 : t % 6 > 4.2) && Math.floor(t * 6) % 2 ? 1 : 0, 26, -4, t % 6 < 3 || calm); spr('case', 0, 74, -4); if (s >= 0) spr('timmy', from && s < .5 ? 2 : here >= 0 && !calm ? 2 : !calm && t % 3.4 < .14 ? 1 : 0, 104, -4 - (here >= 0 && !calm ? Math.abs(Math.sin(here * 9)) * 5 : 0)); spr('case', 1, 74, -26);
     ctx.globalCompositeOperation = 'lighter'; for (const [x, y, r, k] of [[-86, -61, 46, .5], [-104, -18, 40, .5], [-82, -18, 40, .5], [-30, -42, 50, .8], [-86, -114, 16, .8]]) glow(x, y, r, '#ffb35a', k * .62 * (calm ? 1 : 1 + .05 * Math.sin(t * 9 + x))); for (const x of [-112, -68, -24, 20]) glow(x, 20, 13, '#ffc25e', .6); ctx.restore(); ctx.globalCompositeOperation = 'source-over';
@@ -167,15 +171,15 @@ function scene(cv, img, calm) {
     // Timmy, off the card and over the rail; and what the landing throws up
     if (from && t < LAND) {
       const q = clamp((t - LEAP) / (LAND - LEAP), 0, 1), x0 = from.x / S, y0 = from.y / S, x1 = bx + 104, y1 = foot + bob - 4, k = lerp(from.k / S, 1, q) * (from.pop ? 1 - (1 - clamp(t / .18, 0, 1)) ** 3 : 1), duck = q > 0 ? 0 : Math.sin(clamp((t - .16) / (LEAP - .16), 0, 1) * Math.PI) * .24, up = Math.max(54, Math.min(H * .3, Math.min(y0, y1) - 60));
-      ctx.save(); ctx.translate(Math.round(lerp(x0, x1, q)), Math.round(lerp(y0, y1, q) - 4 * up * q * (1 - q) - 20 * k * (1 - duck))); ctx.rotate(q * q * (3 - 2 * q) * TAU); ctx.scale(k * (1 + duck * .7), k * (1 - duck)); spr('timmy', q > .1 && q < .9 ? 2 : 0, 0, 20); ctx.restore();
+      ctx.save(); ctx.translate(near1(lerp(x0, x1, q)), near1(lerp(y0, y1, q) - 4 * up * q * (1 - q) - 20 * k * (1 - duck))); ctx.rotate(q * q * (3 - 2 * q) * TAU); ctx.scale(k * (1 + duck * .7), k * (1 - duck)); spr('timmy', q > .1 && q < .9 ? 2 : 0, 0, 20); ctx.restore();
       if (t < .4) for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, r = (16 + 26 * out(t / .4)) * k; ctx.globalAlpha = 1 - t / .4; ctx.fillStyle = i % 2 ? '#ffe9a8' : '#fff'; ctx.fillRect(x0 + Math.cos(a) * r | 0, y0 - 22 * k + Math.sin(a) * r | 0, 2, 2); } ctx.globalAlpha = 1;
     }
     if (from && s > 0 && s < .8) for (let i = 0; i < 44; i++) { const a = s - rnd(i + 120) * .16, v = .6 + rnd(i) * .8, x = bx + 90 + (rnd(i + 40) - .5) * 130 + (rnd(i + 80) - .5) * 90 * a, y = foot + 26 + rnd(i + 160) * 12 - v * 170 * a + 260 * a * a; if (a < .03 || y > foot + 42) continue; ctx.globalAlpha = .95 - s; ctx.fillStyle = i % 3 ? '#e9f0ff' : '#9fb2f0'; const z = i % 4 ? 2 : 3; ctx.fillRect(x | 0, y | 0, z, z); } ctx.globalAlpha = 1;
 
     // the air, nearest last
-    for (let i = 0, n = Math.round(W * H / 1500 * many); i < n; i++) { const v = .5 + rnd(i + 400) * (i % 17 ? 1 : 2.2), x = wrap(rnd(i) * W + wind * drifts * v + Math.sin(wind + i) * 5 - lean[0] * 14 * v, W), y = wrap(rnd(i + 200) * H + wind * falls * v + tilt * v, H), r = v > 1.9 ? 3 : v > 1.1 ? 2 : 1; ctx.globalAlpha = season === 'summer' ? .3 + .6 * Math.abs(Math.sin(wind * 1.3 + i)) : v > 1.9 ? .5 : v > 1 ? .85 : .5; ctx.fillStyle = tints[i % tints.length]; ctx.fillRect(x | 0, y | 0, r, r); } ctx.globalAlpha = 1;
+    for (let i = 0, n = Math.round(W * H / 1500 * many); i < n; i++) { const v = .5 + rnd(i + 400) * (i % 17 ? 1 : 2.2), x = wrap(rnd(i) * W + wind * drifts * v + Math.sin(wind + i) * 5 - lean[0] * 14 * v, W), y = wrap(rnd(i + 200) * H + wind * falls * v + tilt * v, H), r = v > 1.9 ? 3 : v > 1.1 ? 2 : 1; ctx.globalAlpha = season === 'summer' ? .3 + .6 * Math.abs(Math.sin(wind * 1.3 + i)) : v > 1.9 ? .5 : v > 1 ? .85 : .5; ctx.fillStyle = tints[i % tints.length]; ctx.fillRect(near1(x), near1(y), r, r); } ctx.globalAlpha = 1;
   }
-  return { draw, size, board(at) { from = at; }, lean(x, y) { mouse = [x, y]; }, get lamp() { return lamp; } };
+  return { draw, size, finer, board(at) { from = at; }, lean(x, y) { mouse = [x, y]; }, get lamp() { return lamp; } };
 }
 
 /* el: what arcade.js put up while this came. Answers with { step, arrive, drop }.
@@ -183,7 +187,7 @@ function scene(cv, img, calm) {
 const $c = (el, cv) => { cv.setAttribute('aria-hidden', 'true'); el.querySelector('canvas').replaceWith(cv); };
 module.exports = function load(el, url, o = {}) {
   const { STEPS, TIPS, HERE } = o.words || WORDS, say = o.say || 'Crown Harbor is loading', NAME = o.name || ['Crown', 'Harbor'];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, letters = (w, n) => [...w].map((c, i) => `<b style="--i:${n + i}">${c}</b>`).join(''); let at = 0, shown = 0, told = -1, words = '', here = -1, over = false, tip = o.words ? -1 : Math.floor(Math.random() * TIPS.length), opened, next = 0, began = performance.now(), last = 0, seen = began;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, letters = (w, n) => [...w].map((c, i) => `<b style="--i:${n + i}">${c}</b>`).join(''); let at = 0, shown = 0, told = -1, words = '', here = -1, over = false, tip = o.words ? -1 : Math.floor(Math.random() * TIPS.length), opened, next = 0, began = performance.now(), last = 0, seen = began, ticked = 0, gap = 33, tries = 0;
   if (!document.getElementById('dpl-css')) { const s = document.createElement('style'); s.id = 'dpl-css'; s.textContent = CSS; document.head.append(s); }
   const opening = new Promise(f => { opened = f; }); el.className = 'dpl is-waiting ' + (o.cls || '') + (o.board ? 'is-aboard is-boarding' : ''); el.removeAttribute('style'); el.removeAttribute('role');
   el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="dpl-dim"></div><p class="dpl-name" role="img" aria-label="${[o.over, ...NAME].filter(Boolean).join(' ')}">${o.over ? `<small aria-hidden="true">${o.over}</small>` : crest}${NAME.map((w, i) => `<span aria-hidden="true">${letters(w, i * 5)}</span>`).join(' ')}</p>
@@ -204,7 +208,9 @@ module.exports = function load(el, url, o = {}) {
   }
   /* between one thing and the next the bar leans toward the next, slower and slower: it's never ahead of it */
   function frame(t) {
-    if (over || !el.isConnected) return; requestAnimationFrame(frame); if (t - last < 30 && !(o.board && t - began < DUSK * 1000)) return; const dt = Math.min(.6, (t - last) / 1000); last = t;
+    if (over || !el.isConnected) return; requestAnimationFrame(frame); /* every frame while they come on time. When they don't, every other one: what's loading needs the rest */ gap += (Math.min(80, t - ticked) - gap) * .08; ticked = t; if (t - last < 30 && gap > 21 && !(o.board && t - began < DUSK * 1000)) return; const dt = Math.min(.6, (t - last) / 1000); last = t;
+    /* finer once they come on time, and back for good if that's too much. Here, as a canvas is empty once its size changes and is painted below */
+    if (view && tries === 0 && gap < 19 && t - began > 500) { tries = 1; view.finer(true); } else if (view && tries === 1 && gap > 24) { tries = 2; view.finer(false); }
     const goal = here >= 0 ? 1 : Math.max(at, Math.min(shown + dt * .03, at + (after(at) - at) * .7)); shown = Math.max(shown, Math.min(view && view.way ? view.way() : 1, shown + (goal - shown) * Math.min(1, dt * 7))); if (goal === 1 && shown > .995) shown = 1; show(shown);
     if (performance.now() > next && here < 0) another(); if (view && !calm) paint();
   }

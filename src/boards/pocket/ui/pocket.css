@@ -62,13 +62,6 @@
 .dp-game #dp-intent small{display:block;font-size:18px;margin-top:1px}
 .dp-game #dp-intent::after{content:"";position:absolute;left:50%;bottom:-9px;width:9px;height:9px;margin-left:-5px;background:var(--paper);box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 3px 0 var(--dark)}
 
-/* a postcard of the region: a white edge round the picture, and where it's from along the bottom */
-.dp-game.dp-post::after{content:"";position:absolute;inset:0;z-index:5;border:solid var(--paper);border-width:14px 14px 66px;pointer-events:none;box-shadow:inset 0 0 0 2px #0003}
-.dp-game.dp-post::before{content:attr(data-post);position:absolute;z-index:6;left:0;right:0;bottom:13px;text-align:center;font:400 34px/1 var(--pix);color:var(--ink);pointer-events:none}
-.dp-game.dp-post :is(#dp-tools,#dp-look){visibility:hidden}
-@media(max-aspect-ratio:1/1){.dp-game.dp-post::after{border-width:22vh 14px 27vh}.dp-game.dp-post::before{bottom:calc(27vh - 58px)}}
-@media(max-height:500px){.dp-game.dp-post::after{border-width:8px 8px 36px}.dp-game.dp-post::before{bottom:7px;font-size:24px}}
-
 /* two or three germs: a tag over each, and the one you mean is lit */
 .dp-game #dp-tags{position:absolute;inset:0;z-index:2;pointer-events:none}
 .dp-game #dp-shield{position:absolute;inset:0;z-index:9}
@@ -235,7 +228,8 @@
 .dp-game .dp-odds{display:grid;place-items:center;align-self:stretch;min-height:58px;background:#5b2a6e;color:#ffd977;font:400 25px/1 var(--pix);box-shadow:inset 0 0 0 3px #ffd977;text-align:center}
 .dp-game .dp-card.dp-hot:not(:disabled) .dp-art{animation:dp-hot .8s steps(2) infinite}
 @keyframes dp-hot{50%{filter:brightness(1.35) saturate(1.2)}}
-@media(hover:hover){.dp-game .dp-card:not(:disabled):hover{transform:translateY(-15px);z-index:2}}
+/* lifted, it still reaches down to where it was: or it would leave the pointer, drop, and be lifted again */
+@media(hover:hover){.dp-game .dp-card:not(:disabled):hover{transform:translateY(-15px);z-index:2}.dp-game .dp-card:not(:disabled):hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:20px}}
 .dp-game .dp-card:not(:disabled):active{transform:translateY(-6px)}
 .dp-game #dp-end{min-height:56px;padding:6px 10px 8px;background:var(--paper);color:var(--plum);border-bottom:5px solid var(--line);margin-bottom:12px}
 /* what's asked for next has a gold ring that brightens. It never moves or changes size: whatever is next to it would cut it, and its own corners came loose */

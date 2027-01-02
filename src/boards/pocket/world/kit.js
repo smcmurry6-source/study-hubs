@@ -18,7 +18,7 @@ const EASE = {
 };
 /* a layer of a place's scenery, and the same again in the mirror past either end: a wide window, or a sheet to one side of it, sees further than it was painted */
 const across = (E, V, layer) => (n, at, x, y, z, o) => {
-  layer(n, at, x, y, z, o); const s = E.SPR[n], r = s && s.f[0]; if (!r) return; const left = Math.round(x) - r[4], right = left + r[2];
+  layer(n, at, x, y, z, o); const s = E.SPR[n], r = s && s.f[0]; if (!r) return; const left = E.snap(x) - r[4], right = left + r[2];
   if (left > 0) layer(n, at, left - r[4], y, z, { ...o, sx: -1 }); if (right < V.right) layer(n, at, right + r[2] - r[4], y, z, { ...o, sx: -1 });
 };
 module.exports = { PI, TAU, clamp, lerp, rand, pick, hex, C, EASE, across };

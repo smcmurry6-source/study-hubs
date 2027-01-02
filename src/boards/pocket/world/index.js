@@ -2,7 +2,7 @@
    This file has what they share: time, tweens, the camera and the frame. open() draws until close(), which stops every
    loop and timer and gives the graphics memory back, so the game can be opened again on the same page. */
 'use strict';
-const { follow, advance, canDraw, governor, density } = require('./motion.js');
+const { follow, advance, canDraw, governor, density, REGION, PLAIN } = require('./motion.js');
 const Engine = require('./engine.js'), ART = require('./atlas.js');
 const { clamp, lerp, rand, EASE } = require('./kit.js');
 const sparks = require('./sparks.js'), burrow = require('./burrow.js'), clinic = require('./clinic.js'), { stock } = require('../rules/place.js'), seasons = require('../data/seasons.js');
@@ -13,7 +13,7 @@ module.exports = async function open(o) {
   const V = { s: 3, ax: 160, ay: 160, x: 10, y: 0, ts: 3, tax: 160, tay: 160, tx: 10, ty: 0, dpr: 1, snap: true, near: 1, wide: false };
   const w = { E: null, V, calm, area: null, pace: 1, stopT: 0, shakeK: 0, flash: 0, flashC: [1, .97, .85], ab: 0, punch: 0, time: 0, span: null };
   let mode = 'fight', where = 'gumwood', last = 0, drawn = -Infinity, cpu = 0, owed = 0, tweens = [], raf = 0, closed = false, W = 1, H = 1;
-  const power = { fight: governor(), other: governor() }, covers = new Set();
+  const power = { fight: governor(REGION.length - 1, PLAIN), other: governor() }, covers = new Set(); let keeps = false;
   const ticks = [], timers = new Set(), art = {};
 
   w.wait = ms => new Promise(r => { tweens.push({ t: 0, d: ms, f: null, r }); });
@@ -86,14 +86,14 @@ module.exports = async function open(o) {
   function paint(now) {
     // Resizing the backing store clears it. Keep the previous frame visible until
     // the renderer can replace it, especially while waiting for a slow GPU.
-    const level = w.E.level = (power[mode] || power.other)(w.E.cost), dpr = density(V.dpr, level);
-    const width = Math.round(W * dpr), height = Math.round(H * dpr);
+    const step = (power[mode] || power.other)(w.E.cost), [level, most] = mode === 'fight' ? REGION[step] : [step, 1], dpr = density(V.dpr, level); if (mode === 'fight') keeps = step < PLAIN;
+    w.E.level = level; const width = Math.round(W * dpr), height = Math.round(H * dpr);
     if (cv.width !== width) cv.width = width;
     if (cv.height !== height) cv.height = height;
     const dt = owed; drawn = now; owed = 0;
     // whole-pixel drawing, with the leftover fraction of the camera handled when it's scaled up, so scrolling stays smooth
     const fx = V.ax - V.x, fy = mode === 'fight' ? V.ay + V.y : V.ay - V.y, rx = Math.floor(fx) - fx, ry = Math.floor(fy) - fy, k0 = [V.ax, V.ay, V.y];
-    V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; V.right = Math.ceil(W / V.s) + 3; w.E.begin(V.right, Math.ceil(H / V.s) + 3);
+    V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; V.right = Math.ceil(W / V.s) + 3; { const high = Math.ceil(H / V.s) + 3; w.E.begin(V.right, high, w.E.simple ? 1 : w.E.fine(V.right, high, V.s * dpr, most)); }
     if (mode !== 'fight' && K.sky().s.name !== dressing) season();
     let env; try { if (mode === 'fight') env = w.film ? w.film.draw(dt) : B.drawFight(dt); else { V.y = -V.y; env = K.drawPractice(dt); } } finally { [V.ax, V.ay, V.y] = k0; }
     const c = mode === 'fight' ? view({ x: B.middle(), y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
@@ -164,9 +164,9 @@ module.exports = async function open(o) {
     /* what Timmy has on and who came along (wear.js), and tonight's mood (weather.js): each is given the world, or null. help: whoever came along does its bit */
     wear(f) { w.fit = f && f(w); }, weather(f) { w.air = f && f(w); }, help() { if (w.fit) w.fit.hop(); },
     /* the opening, or the end of a region's story, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
-    film(f) { w.fade(); mode = 'fight'; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); }, turn: n => w.E.use(n),
-    fade: ms => w.fade(ms), /* something covers all of it (by: what), so there's nothing to draw until nothing does */ veil(on, by = 'walk') { if (on) covers.add(by); else covers.delete(by); w.veiled = covers.size > 0; }, scene(m) { if (m === mode && !w.film) return; w.fade(); if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') { if (w.stand) w.stand.stop(); w.stand = null; w.E.use('yard'); season(); } w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = 0; },
-    tick(f) { ticks.push(f); }, get pace() { return w.pace; }, get calm() { return calm; }, setSpeed(s) { w.pace = s; }, set steady(v) { w.steady = v; },
+    film(f, covered) { if (!covered) w.fade(); mode = 'fight'; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); }, turn: n => w.E.use(n),
+    fade: ms => w.fade(ms), /* something covers all of it (by: what), so there's nothing to draw until nothing does */ veil(on, by = 'walk') { if (on) covers.add(by); else covers.delete(by); w.veiled = covers.size > 0; }, scene(m) { if (m === mode && !w.film) return; w.fade(); if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') { if (w.stand) w.stand.stop(); w.stand = null; w.E.use('yard'); season(); api.cool(); } w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = 0; },
+    tick(f) { ticks.push(f); }, get pace() { return w.pace; }, get calm() { return calm; }, /* this machine has drawn a region finer than it had to, in time */ get keeps() { return keeps; }, setSpeed(s) { w.pace = s; }, set steady(v) { w.steady = v; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();
       const E = w.E; if (E) { const lost = E.dead; E.dead = true; if (!lost) E.free(); }
@@ -192,9 +192,9 @@ module.exports = async function open(o) {
   api.still = (n, f, o) => { const k = 'still:' + n + f + (o && o.tag ? o.tag : ''); return art[k] || (w.E.SPR[n] ? art[k] = w.E.still(n, f, o) : ''); };
   /* the region's own sheet comes in behind the title: the first night needs none of it */
   const later = (n, get = () => w.E.load(n)) => { let coming = null; return () => coming || (coming = get().catch(e => { coming = null; throw e; })); };
-  const regions = {}; api.region = (id = where) => (regions[id] || (regions[id] = later(id, () => { w.E.add(id, ART.sheets[id]); return w.E.load(id).then(() => { if (id !== where) w.E.rest(id); }); })))();
+  const regions = {}; api.region = (id = where) => (regions[id] || (regions[id] = later(id, () => { w.E.add(id, ART.sheets[id]); return w.E.load(id, () => id === where); })))(); /* on the graphics chip, ahead of its turn */ api.warm = id => w.E.warm(id); api.cool = () => { for (const k in regions) if (k !== where) w.E.rest(k); };
   /* which region the next night is in (its own script has been run: main.js), and its map, healed as far as n of 3 */
-  api.go = id => { for (const k in regions) if (k !== id) w.E.rest(k); where = id; B.go(id); }; api.map = n => { const [s, map] = B.api.picture(n); return api.still(s, 0, { map, tag: 'h' + n, amb: .42 }); };
+  api.go = id => { where = id; api.cool(); B.go(id); }; api.map = n => { const [s, map] = B.api.picture(n); return api.still(s, 0, { map, tag: 'h' + n, amb: .42 }); };
   /* and the practice's: its patients' faces, and what they leave. Asked for when it's first by day; without it they come without a picture */
   /* what everyone says (data/talk.js) */
   api.lines = later('talk', async () => { const r = await fetch(o.url('talk.json')); if (!r.ok) throw new Error('talk.json'); return r.json(); });

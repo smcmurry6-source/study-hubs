@@ -177,7 +177,7 @@ day: ['So that’s the job', 'Every day has the same three things in it. Do them
 };
 const SAY = {
 rosa: 'There you are. I never left, you know. It’s my own broom.',
-day: ({ money, next, can }) => [['Go down at night.', 'It pays the most, and Marlo’s pocket heals a little every time.'], ['See a patient.', 'Two come in every day. Each right answer pays.'], ['Build.', can ? `You have $${money}. That’s enough for your first new room.` : `You have $${money}. The first new room is $${next}, and the catalog has smaller things.`]],
+day: ({ money, next, can }) => [['Use the lamp.', 'It takes you down at night. That pays the most, and Marlo’s pocket heals a little every time.'], ['See a patient.', 'Two come in every day. Each right answer pays.'], ['Build.', can ? `You have $${money}. That’s enough for your first new room.` : `You have $${money}. The first new room is $${next}, and the catalog has smaller things.`]],
 };
 const ASKS = ['b-endo-0141', 'b-endo-0138', 'b-endo-0159'];
 module.exports = { FIX, STEPS, SAY, ASKS };
@@ -338,13 +338,13 @@ let elapsed = 0, loading = false, queued = null, previous = null;
 async function prepare(i, failures = 0) {
 const index = i % REGIONS.length, { id } = REGIONS[index];
 loading = true;
-try { await g.fetched(id); } catch (e) {
+try { await g.fetched(id); await W.warm(id); } catch (e) {
 if (!active()) return;
 if (failures + 1 < REGIONS.length) return prepare(index + 1, failures + 1);
 if (!previous) { g.stand(); W.wide(true); shade.style.opacity = '0'; }
 return;
 }
-if (!active()) return;
+if (!active()) return W.cool();
 if (!previous) show(index, id);
 else queued = () => show(index, id);
 }
@@ -396,7 +396,7 @@ const env = { up: [0,.98,.2], amb: [.33,.12,0,0], moon: [.35,.72,-.6,.36], moonC
 return stage.env ? stage.env(env, well, false) : env;
 }
 };
-});
+}, !!shade.firstChild);
 }
 prepare(0);
 if (!any() && far() < 1) fetched().catch(() => { });
@@ -440,7 +440,7 @@ const returned = back => { out(); if (back && g.phase() === 'home') back(); };
 function watch(back) { play(0, () => returned(back), true); }
 async function staged(r, region) {
 sound.grown(3); sound.air(region); try { await page.fetching(Promise.all([fetched(), g.fetched(region), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { })])); } catch (e) { return false; } if (!el.isConnected) return false;
-g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = { ...r, has: k => save.has(k) }; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
+g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = { ...r, has: k => save.has(k) }; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); W.scene('practice'); sound.air('practice', g.outside); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
 }
 const again1 = async (r, region, back) => { if (await staged(r, region)) returned(back); };
 const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);

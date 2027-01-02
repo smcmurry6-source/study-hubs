@@ -159,13 +159,13 @@ module.exports = function opening(g) {
     async function prepare(i, failures = 0) {
       const index = i % REGIONS.length, { id } = REGIONS[index];
       loading = true;
-      try { await g.fetched(id); } catch (e) {
+      try { await g.fetched(id); await W.warm(id); } catch (e) {
         if (!active()) return;
         if (failures + 1 < REGIONS.length) return prepare(index + 1, failures + 1);
         if (!previous) { g.stand(); W.wide(true); shade.style.opacity = '0'; }
         return;
       }
-      if (!active()) return;
+      if (!active()) return W.cool();
       if (!previous) show(index, id);
       else queued = () => show(index, id);
     }
@@ -218,7 +218,7 @@ module.exports = function opening(g) {
             return stage.env ? stage.env(env, well, false) : env;
           }
         };
-      });
+      }, !!shade.firstChild);      // the last place lies over it already: one copy of it is enough
     }
     prepare(0);
     if (!any() && far() < 1) fetched().catch(() => { /* retry when starting */ });
@@ -272,7 +272,7 @@ module.exports = function opening(g) {
   /* the end of a region's story: true when it has been seen, or skipped; false when its pictures couldn't be fetched, and then it's told in words. The lamps are lit, whatever time it is */
   async function staged(r, region) {
     sound.grown(3); sound.air(region); try { await page.fetching(Promise.all([fetched(), g.fetched(region), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { /* the first two rooms are here */ })])); } catch (e) { return false; } if (!el.isConnected) return false;
-    g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = { ...r, has: k => save.has(k) }; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
+    g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = { ...r, has: k => save.has(k) }; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); W.scene('practice'); sound.air('practice', g.outside); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
   }
   const again1 = async (r, region, back) => { if (await staged(r, region)) returned(back); };
 
