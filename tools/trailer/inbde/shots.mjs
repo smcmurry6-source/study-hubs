@@ -4,7 +4,7 @@
 
    It is the preview's made-up account (high-xp) on the hub's own writing. Staged for the camera: the progress bars start empty and
    fill on his words, and the game's night is set up so that its next question is the trailer's. Never shown: the game's story or its
-   last boss, its hidden dev mode, and Timmy's corner of the page (he is already in the picture). */
+   last boss, and Timmy's corner of the page (he is already in the picture). */
 import { createRequire } from "node:module";
 import fs from "node:fs";
 import path from "node:path";

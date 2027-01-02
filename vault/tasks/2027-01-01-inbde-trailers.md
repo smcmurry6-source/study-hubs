@@ -46,8 +46,8 @@ same day: "Go ahead and start the videos. Do them in separate session". One sess
   Take the counts from the bank as it is then.
 - **Who changes what:** the hub trailer's session has `tools/trailer/`; the game trailer's has a folder of its own,
   `tools/pocket/trailer/`, and uses `tools/trailer/` and `tools/pocket/showcase/` without changing them.
-- **Timmy's trailer tools:** [tools/trailer](../../tools/trailer/README.md) (the studio, the voice, the recorder, the cut). `shots.mjs`
-  and `record.mjs` still point at Occlusion, whose page is gone, so the footage scripts need writing for this hub.
+- **Timmy's trailer tools:** [tools/trailer](../../tools/trailer/README.md) (the studio, the voice, the recorder, the cut). Since 2027-01-02 they
+  make more than one trailer (`--trailer <folder>`); the hub's is `tools/trailer/inbde/`.
 - **The game's footage and score:** [tools/pocket/showcase](../../tools/pocket/showcase/README.md) draws its films and fights a frame at a
   time, `tools/pocket/look.js` its screens, and `node tools/pocket/sounds.mjs` fetches its music. That showcase gives away the
   whole ending; this trailer should stay with the early mystery ([the story in order](../../docs/boards/game/OUTLINE.md)).
@@ -66,5 +66,10 @@ same day: "Go ahead and start the videos. Do them in separate session". One sess
 - 2027-01-01 (Claude Code): read the tools and the sources above, then Sam paused it. No script, footage or video was made.
 - 2027-01-01 (Claude Code): Sam said what the hub trailer should say about the questions (in Context).
 - 2027-01-01 (Claude Code): Sam said go ahead, with the game updates merged. Started in two sessions.
+- 2027-01-02 (Claude Code, the hub trailer): **made and sent to Sam**, 1:55. Sam had read the script first and given it its opening (Timmy asleep after
+  New Year's Eve), then said "Make it". It follows one real question through the exam's weights, the map, its sources, the writing and the checks, then
+  shows it answered, a case, an X-ray, the hub and a few seconds of Crown Harbor. Each claim, where it's backed and what is staged:
+  [its README](../../tools/trailer/inbde/README.md). Checked: every number counted from the bank by `story.mjs`, the finished sound
+  transcribed against the captions, every shot looked at. Not checked: how it sounds, which is Sam's to judge. Waiting on Sam's yes.
 
 ## Outcome

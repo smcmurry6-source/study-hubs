@@ -149,10 +149,12 @@ tags: [map]
   `content/cram.json` from the chapters (named by `core.json`'s `video.sheet`; CI runs its `--check`), and
   `widget/cram-sheet.js` (`window.shCramSheet`, fetched on first use) draws it; `sheet.mjs --pdf` prints the same through
   the same renderer as a 15-page PDF, never committed or published.
-- `tools/trailer/` — the redesign's launch trailer, narrated by Timmy from the Timmy Time studio
-  ([the task](../tasks/done/2026-11-13-launch-trailer.md), its `README.md`): the script, the voice (the show's), a new music
-  cue, the drawn studio, the feature shots recorded from a preview, and the cut. It makes a file to send the class;
-  the video, its working files (`out/`) and the names its boards show (`names.local.json`) are never committed.
+- `tools/trailer/` — the trailers Timmy hosts from the Timmy Time studio (its `README.md`): one folder a trailer, each with its
+  script, music, recorded shots and drawing, `inbde/` (the INBDE Hub, 2027-01, [the task](../tasks/2027-01-01-inbde-trailers.md))
+  and `redesign/` (the redesign's launch, 2026-11, [the task](../tasks/done/2026-11-13-launch-trailer.md)), made by the shared tools
+  next to them (`--trailer <folder>`): the voice, the sound, the drawn studio, the recorder (a preview, made-up data), the
+  frames and the cut. `inbde/story.mjs` counts what the trailer says about the questions from the bank each time. They make
+  files to send the class; the videos, their working files (`out/`) and a list of names (`names.local.json`) are never committed.
 - `tools/handover/change-admin-secret.sql` — changes the admin secret in every function that holds it; a person runs it in the
   Supabase editor ([accounts-and-keys](accounts-and-keys.md)). `tools/release/admin-ops.js` tests it.
 - `tools/backup/` — the weekly copy of the class's database in Sam's own Google Drive ([back-up-the-database](../how-to/back-up-the-database.md)): `drive-backup.gs`,

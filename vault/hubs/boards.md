@@ -153,6 +153,8 @@ How words are said, and how to check new ones: [narrate-with-kokoro](../how-to/n
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
+- **It has a trailer** (2027-01-02, a video to send the class, not on the site): [tools/trailer/inbde](../../tools/trailer/inbde/README.md), with where each
+  thing it says about the questions is backed. [The task](../tasks/2027-01-01-inbde-trailers.md).
 - **The bank is finished and handed off** ([QB-26](../../docs/boards/bank/reports/QB-26.md), 2026-12-31): 2,540 questions with the [45 launch gaps](../../docs/boards/bank/reports/launch-gaps.md) (2027-01-01), "about 2,500" to students. **No person has read them, so never say one has.** A question
   isn't edited after its last read: `node tools/boards/review-trail.mjs` shows any that was. Its report lists what is open and who has it.
 - **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **2,540
