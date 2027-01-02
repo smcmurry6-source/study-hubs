@@ -44,3 +44,6 @@ tools/cram-video/out/
 
 # Deep Pocket (tools/pocket/music/): its music and effects are made from code and live on the audio site, never in git
 tools/pocket/music/out/
+
+# The Crown Harbor trailer (tools/pocket/trailer/): its frames, its sound and the video are never committed
+tools/pocket/trailer/out/
