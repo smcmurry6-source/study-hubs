@@ -20,16 +20,25 @@ function canDraw(elapsed, cpu, simple, pending, cost) {
   if (pending > (cost > 30 ? 0 : 2)) return false;
   return elapsed >= Math.max(simple ? 32 : 0, Math.min(80, 2 * cpu));
 }
-// Limit only the final canvas on consistently slow high-density displays.
-// Ignore one-off stalls such as shader compilation and wait for sustained
-// headroom before restoring resolution, to avoid resizing on every zoom.
-function density() {
-  let count = 0, reduced = false;
-  return (native, cost) => {
-    const change = reduced ? cost > 0 && cost < 18 : cost > 38;
-    count = change ? count + 1 : 0;
-    if (count >= (reduced ? 180 : 8)) { reduced = !reduced; count = 0; }
-    return reduced ? Math.min(native, 1) : native;
+// How much a place is drawn with: 0 all of it, 1 fewer pixels, 2 the least. Each place has its own (index.js), so going
+// back to the practice doesn't find out again that it's too much. cost is E.cost: about 17 when the GPU keeps up.
+// It steps down after a run of late frames, never for one stall. Being fast again is no proof that more would fit: what was
+// taken away is why it's fast. So it tries more only after a long quiet, and each time that fails, waits four times as long.
+function governor() {
+  let level = 0, late = 0, calm = 0, settle = 0, patience = 600, tried = Infinity;
+  return cost => {
+    tried++;
+    if (settle) { settle--; return level; }
+    if (cost > 22) { late += cost > 45 ? 2 : 1; calm = 0; } else { late = 0; calm = cost > 0 && cost < 18.5 ? calm + 1 : 0; }
+    const swamped = cost > 60;      // one stall alone can't bring it there (E.cost counts at most 120 ms of it)
+    if (level < 2 && (late >= 15 || swamped)) {
+      level = swamped ? 2 : level + 1; late = calm = 0; settle = 10;
+      if (tried < 300) patience = Math.min(40000, patience * 4);
+      tried = Infinity;
+    } else if (level && calm >= patience) { level--; late = calm = tried = 0; settle = 10; }
+    return level;
   };
 }
-module.exports = { follow, advance, canDraw, density };
+// The final canvas, in its own pixels to one of the page's.
+const density = (native, level) => Math.min(native, [3, 1.5, 1][level]);
+module.exports = { follow, advance, canDraw, governor, density };

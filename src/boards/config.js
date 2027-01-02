@@ -76,5 +76,5 @@ module.exports = {
   GAME_DEV_LIMIT: 24 * 1000,                  // dev mode (src/boards/pocket/dev.js), which no student ever downloads
   GAME_SOUND_LIMIT: 12 * 1000,                // what plays its sound, fetched as it opens and never waited for (src/boards/pocket/sound/player.js)
   GAME_REGION_LIMIT: 24 * 1000,               // each region's own script, fetched when a night goes there (src/boards/pocket/regions/)
-  GAME_GZIP_LIMIT: 184 * 1000,                 // Crown Harbor's code, words and styles, gzipped (docs/boards/game/TECH.md)
+  GAME_GZIP_LIMIT: 185 * 1000,                 // Crown Harbor's code, words and styles, gzipped (docs/boards/game/TECH.md). 184 until the picture learned to settle on what a GPU can keep up with (2027-01-02)
 };

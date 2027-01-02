@@ -29,8 +29,8 @@
    if(m==0){c=mix(uBg0,uBg1,floor(clamp(y+by*.05,0.,1.)*18.)/18.);}
    else{vec2 n2=b.xy*2.-1.;vec3 n=vec3(n2,sqrt(max(0.,1.-dot(n2,n2))));z=(b.z*65280.+b.w*255.)/65535.*2048.-1024.;vec3 P=vec3(pos,z);float bi=a.g*2.-1.;float L=uAmb.x+uAmb.y*n.y+bi*.95,K=0.;vec3 T=vec3(0);
     float md=max(0.,dot(n,uMoon.xyz)*.8+.2)*uMoon.w;
-    if(uSun.x>0.&&md>0.){float s=2.5+by;for(int i=0;i<16;i++){vec3 q=P+uMoon.xyz*s;ivec2 g=ivec2(q.xy/uPixel);if(q.x<0.||q.y<0.||q.x>=uV.x||q.y>=uV.y)break;vec4 e=texelFetch(uG1,g,0);if(texelFetch(uG0,g,0).r>0.){float h=(e.z*65280.+e.w*255.)/65535.*2048.-1024.-q.z;if(h>1.6&&h<uSun.y){md*=1.-uSun.x;break;}}s*=1.24;s+=1.;}}L+=md;T+=md*(uMoonC.rgb-1.)*uMoonC.a;
-    for(int i=0;i<uN;i++){vec3 d=uL[i].xyz-P;float l=length(d);if(l>uL[i].w)continue;float at=pow(1.-l/uL[i].w,1.3)*uD[i].w*max(0.,dot(n,d)/(l+.001)*.8+.2);K+=at;T+=at*(uD[i].rgb-1.);}L+=K/(1.+.62*K);
+    if(uSun.x>0.&&md>0.){float s=2.5+by;for(int i=0;i<16;i++){vec3 q=P+uMoon.xyz*s;ivec2 g=ivec2(q.xy/uPixel);if(q.x<0.||q.y<0.||q.x>=uV.x||q.y>=uV.y)break;vec4 e=texelFetch(uG1,g,0);float h=(e.z*65280.+e.w*255.)/65535.*2048.-1024.-q.z;if(h>1.6&&h<uSun.y&&texelFetch(uG0,g,0).r>0.){md*=1.-uSun.x;break;}s*=1.24;s+=1.;}}L+=md;T+=md*(uMoonC.rgb-1.)*uMoonC.a;
+    for(int i=0;i<uN;i++){vec3 d=uL[i].xyz-P;float l=dot(d,d);if(l>uL[i].w*uL[i].w)continue;l=sqrt(l);float at=pow(1.-l/uL[i].w,1.3)*uD[i].w*max(0.,dot(n,d)/(l+.001)*.8+.2);K+=at;T+=at*(uD[i].rgb-1.);}L+=K/(1.+.62*K);
     for(int i=0;i<uK;i++){vec3 r=P-uS[i].xyz;float h=dot(r,uUp);r-=h*uUp;float k=length(r)/uS[i].w;if(k<1.&&h<7.&&h>-26.)L-=(1.-k*k)*.34*(1.-smoothstep(1.,7.,h));}
     float lf=a.g<.002?0.:clamp(L*8.+by*.05,0.,7.);int lv=int(floor(lf));c=texelFetch(uP,ivec2(lv,m),0).rgb;if((m==32||m==25||m==2||m==24||m==75||m==76||(m>79&&m<86)||m==95)&&lv<7)c=mix(c,texelFetch(uP,ivec2(lv+1,m),0).rgb,floor(fract(lf)*4.)/4.);
    // under dust (spr's gray): how light it is, and none of its color
@@ -100,7 +100,6 @@
     function alloc(w, h) { if (R) { R.t.forEach(t => g.deleteTexture(t)); R.f.forEach(f => g.deleteFramebuffer(f)); g.deleteRenderbuffer(R.d); } /* the second time it's somebody zooming out: room to spare, or it's all made again every few frames */ const by = R ? 256 : 32; W = Math.ceil(w / by) * by; H = Math.ceil(h / by) * by; const d = g.createRenderbuffer(); g.bindRenderbuffer(g.RENDERBUFFER, d); g.renderbufferStorage(g.RENDERBUFFER, g.DEPTH_COMPONENT24, W, H); const a = tex(g.NEAREST, W, H), b = tex(g.NEAREST, W, H), l = tex(g.LINEAR, W, H), m = [1, 2, 3, 4].map(k => tex(g.LINEAR, W >> k, H >> k)); R = { t: [a, b, l, ...m], d, a, b, l, m, gf: fbo([a, b], d), lf: fbo([l], d), mf: m.map(t => fbo([t])) }; R.f = [R.gf, R.lf, ...R.mf]; }
     const bind = (i, t) => { g.activeTexture(g.TEXTURE0 + i); g.bindTexture(g.TEXTURE_2D, t); };
     const li = new Float32Array(160), ld = new Float32Array(160), lh = new Float32Array(40), sh = new Float32Array(96); let nl = 0, ns = 0, VH = 0;
-    let economy = false;
     // Only read a small frame on the first tap near it. The material index, unlike the
     // alpha of the sheet, is zero in transparent corners. Cache by frame, including mirrors.
     const masks = new WeakMap();
@@ -134,10 +133,9 @@
       end(e) {
         // Zooming out over the harbor can cost over a million lighting samples per pass.
         // On slow hardware shade fewer pixels, keeping world coordinates and hit targets intact.
-        // Use the GPU fence with hysteresis so the picture doesn't pulse near the threshold.
-        if (E.cost > 30) economy = true;
-        else if (E.cost < 18) economy = false;
-        const cheap = economy && e.practice, ratio = cheap ? Math.min(1, Math.sqrt(150000 / (E.vw * E.vh))) : 1;
+        // E.level says how few (governor in motion.js). Never more than the screen can show: zoomed out, that alone is a third.
+        const cheap = e.practice && E.level > 1, most = [Infinity, 450000, 150000][E.level];
+        const ratio = e.practice ? Math.min(1, e.scale, Math.sqrt(most / (E.vw * E.vh))) : 1;
         const vw = Math.ceil(E.vw * ratio), vh = Math.ceil(E.vh * ratio), cw = canvas.width, ch = canvas.height; g.disable(g.BLEND); g.enable(g.DEPTH_TEST); g.depthMask(true); g.depthFunc(g.LEQUAL);
         g.bindFramebuffer(g.FRAMEBUFFER, R.gf); g.viewport(0, 0, vw, vh); g.clearColor(0, 0, 0, 0); g.clearDepth(1); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
         g.useProgram(P.spr.p); let u = P.spr.u; for (let i = 0; i < PLACES; i++) { const s = sheets[turn[i]]; bind(i, s && s.t || none[0]); bind(PLACES + i, s && s.u || none[1]); } g.uniform1iv(u.uA, UNITS[0]); g.uniform1iv(u.uB, UNITS[1]); g.uniform2fv(u.uS, turn.flatMap(i => names[i] ? [ART.sheets[names[i]].w, ART.sheets[names[i]].h] : [2, 2])); g.uniform2f(u.uV, E.vw, E.vh); g.bindVertexArray(vs.v); g.bindBuffer(g.ARRAY_BUFFER, vs.b); g.bufferData(g.ARRAY_BUFFER, ib.subarray(0, ni * NI), g.STREAM_DRAW); g.drawArraysInstanced(g.TRIANGLE_STRIP, 0, 4, ni);
@@ -197,7 +195,7 @@
       }
       const skip = () => {};
       return Object.assign(E, {
-        simple: true, cost: 0, waiting: () => 0, sent: skip, free() { cache.clear(); pixels = 0; },
+        simple: true, cost: 0, level: 0, waiting: () => 0, sent: skip, free() { cache.clear(); pixels = 0; },
         light: skip, shadow: skip, fx: skip,
         begin(vw, vh) { list.length = 0; E.vw = vw; E.vh = vh; },
         spr(n, f, x, y, z, o = {}) {
@@ -248,13 +246,13 @@
         },
       });
     }
-    const due = []; let freeAt = 0; E.cost = 0;
+    const due = []; let freeAt = 0; E.cost = E.level = 0;
     E.sent = now => { const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); if (s) due.push({ s, at: now }); };
     E.waiting = now => {
       // Some phones never signal a fence that was waiting when the page was put away or memory ran short.
       // Waiting for it would hold the last picture on the screen for good, so after a second it's let go.
       while (due.length && now - due[0].at > 1000) { const d = due.shift(); g.deleteSync(d.s); freeAt = now; }
-      while (due.length && g.clientWaitSync(due[0].s, 0, 0) !== g.TIMEOUT_EXPIRED) { const d = due.shift(); g.deleteSync(d.s); E.cost += (Math.min(!d.waited && now - d.at < 40 ? 17 : 500, now - Math.max(d.at, freeAt)) - E.cost) * .2; freeAt = now; }
+      while (due.length && g.clientWaitSync(due[0].s, 0, 0) !== g.TIMEOUT_EXPIRED) { const d = due.shift(); g.deleteSync(d.s); E.cost += (Math.min(!d.waited && now - d.at < 40 ? 17 : 120, now - Math.max(d.at, freeAt)) - E.cost) * .2; freeAt = now; }
       // A fence that passed on the very next poll only tells us the display cadence.
       // At 30 Hz, treating that as 33 ms of GPU work cuts a healthy device down to 10 fps.
       if (due.length) due[0].waited = true;
