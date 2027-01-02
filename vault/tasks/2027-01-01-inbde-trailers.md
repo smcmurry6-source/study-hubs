@@ -69,5 +69,9 @@ same day: "Go ahead and start the videos. Do them in separate session". One sess
 - 2027-01-01 (Claude Code): Sam: "Before you start recording, send me the scripts and outline of the video". The Crown Harbor
   trailer's are [written](../../tools/pocket/trailer/outline.md) and sent; its recorder works. Nothing more is recorded until Sam
   says the script is good.
+- 2027-01-02 (Claude Code): Sam: "Sounds good. Make it", and "The letters on the head lamp can stay". The Crown Harbor trailer is
+  made (2:05, 1920 x 1080, captions burned in) and sent to Sam, with its [script, tools](../../tools/pocket/trailer/README.md) and
+  [outline](../../tools/pocket/trailer/outline.md) in #901. It waits for Sam's yes to the film, above all to how loud the music and
+  the effects are beside the voice, which no agent can hear.
 
 ## Outcome

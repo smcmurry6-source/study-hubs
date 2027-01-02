@@ -27,22 +27,25 @@ const LENS = [
   ['at = who == null ? x', 'at = who == null || window.DP_SHOT ? x'],
   ['const s = Math.max(height / 225, width / 405), ax', 'const s = Math.ceil(Math.max(height / 225, width / 405)), ax'],
 ];
-function script(file, body) {
-  for (const [a, b] of file.endsWith('pocket.js') ? PATCH : LENS) { if (body.split(a).length !== 2) throw new Error(`${path.basename(file)} has changed: ${a}`); body = body.replace(a, () => b); }
+/* the loading screen stays up as long as it's asked to (o.hold, in ms) */
+const HOLD = ms => [['SHORTEST = 1500', `SHORTEST = ${ms}`]];
+function script(file, body, hold) {
+  for (const [a, b] of file.endsWith('pocket.js') ? PATCH : file.endsWith('load.js') ? HOLD(hold) : LENS) { if (body.split(a).length !== 2) throw new Error(`${path.basename(file)} has changed: ${a}`); body = body.replace(a, () => b); }
   return body;
 }
 
 /* o: { size: [w, h] in page pixels, dpr, save (localStorage's), when, css, seed, store: more of localStorage, hash: another page of the hub;
+   near: a part of the page to film closer, { x, y, width, height }: what's written is drawn again that size, so it stays sharp;
    whole: how big the game's pixels are, lens: how big a film's are, shot: where a film's camera is (the last three as source, since they run in the page) } */
 async function open(o) {
-  const [width, height] = o.size || [1920, 1080], browser = await guard.launch(chromium, { args: GL });
+  const size = o.size || [1920, 1080], [width, height] = size, browser = await guard.launch(chromium, { args: GL });
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: o.dpr || 1, serviceWorkers: 'block', colorScheme: o.light ? 'light' : 'dark' });
   await guard(ctx); await ctx.routeWebSocket(/.*/, ws => ws.close());
   await ctx.route('**/*', r => {
     const u = new URL(r.request().url()); if (u.hostname !== '127.0.0.1') return r.fulfill({ json: [] });
     const f = path.join(root, decodeURIComponent(u.pathname), u.pathname.endsWith('/') ? 'index.html' : ''); if (!f.startsWith(root) || !fs.existsSync(f)) return r.fulfill({ status: 404 });
-    if (!/\/game\/(pocket|open)\.js$/.test(f)) return r.fulfill({ path: f });
-    try { return r.fulfill({ body: script(f, fs.readFileSync(f, 'utf8')), contentType: 'application/javascript' }); } catch (e) { console.error(e.message); process.exit(1); }
+    if (!(o.hold ? /\/game\/(pocket|open|load)\.js$/ : /\/game\/(pocket|open)\.js$/).test(f)) return r.fulfill({ path: f });
+    try { return r.fulfill({ body: script(f, fs.readFileSync(f, 'utf8'), o.hold), contentType: 'application/javascript' }); } catch (e) { console.error(e.message); process.exit(1); }
   });
   const p = await ctx.newPage(), errors = []; p.on('pageerror', e => { errors.push(e.message); console.error('  page:', e.message); });
   const day = (o.when && o.when.day) || '2027-04-22';
@@ -67,7 +70,7 @@ async function open(o) {
   s.next = async (n = 1) => { for (let i = 0; i < n; i++) { owed += 1000 / FPS; const ms = Math.round(owed - moved); moved += ms; s.ms += ms; await p.clock.runFor(ms); await p.evaluate(DRAW, ms); } };
   /* on, without a film of it: quick, and as the game would have it */
   s.skip = async ms => s.next(Math.max(1, Math.round(ms * FPS / 1000)));
-  s.still = async file => { const r = await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, clip: { x: 0, y: 0, width, height, scale: o.dpr || 1 } }); fs.writeFileSync(file, Buffer.from(r.data, 'base64')); };
+  s.still = async file => { const down = o.hash ? await p.evaluate(() => scrollY) : 0, r = await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, clip: o.near ? { ...o.near, y: o.near.y + down, scale: size[0] * (o.dpr || 1) / o.near.width } : { x: 0, y: down, width, height, scale: o.dpr || 1 } }); fs.writeFileSync(file, Buffer.from(r.data, 'base64')); };
   /* film so many seconds, or until something's true (and then so many more frames) */
   s.to = dir => { fs.mkdirSync(dir, { recursive: true }); s.dir = dir; s.frame = 0; s.marks = []; s.began = null; };
   s.roll = async (secs, until, each) => { const most = Math.round(secs * FPS); for (let i = 0; i < most; i++) { await s.next(); if (s.began === null) s.began = await p.evaluate(() => performance.now()); if (s.frame % (o.every || 1) === 0) await s.still(path.join(s.dir, String(s.frame).padStart(5, '0') + '.png')); s.frame++; if (each) await each(s.frame); if (until && await p.evaluate(until)) return true; } return !until; };
@@ -79,7 +82,7 @@ async function open(o) {
   s.done = async () => { const h = await p.evaluate(() => window.heard); fs.writeFileSync(path.join(s.dir, 'take.json'), JSON.stringify({ frames: s.frame, marks: s.marks, heard: h.map(([t, k, a]) => [+((t - s.began) / 1000 * FPS).toFixed(2), k, a]), errors })); };
 
   /* ---------- in ---------- */
-  if (o.early) { await p.clock.pauseAt(new Date(day + 'T11:00:01')); await p.addInitScript(() => { window.movie = true; }); }
+  if (o.early) { await p.clock.pauseAt(new Date(day + 'T11:00:01')); await p.addInitScript(css => { window.movie = true; if (css) document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = css; document.head.append(s); }); }, o.css); }
   await p.goto(`http://127.0.0.1/hubs/boards/${o.hash || '#harbor/play'}`, { waitUntil: o.early ? 'commit' : 'load' });
   s.go = async () => { const t = await p.evaluate(() => Date.now()); await p.clock.pauseAt(t + 1500); await p.evaluate(() => { window.movie = true; }); await p.clock.runFor(40); };
   if (o.early) return s;

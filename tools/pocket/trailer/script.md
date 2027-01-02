@@ -2,7 +2,7 @@
 
 <!--
 NOT SPOKEN. The same format as tools/trailer/script.md: a "##" heading is a part of the film, and its name after the number is
-what cut.py calls it. Each paragraph is one caption: it's spoken as one piece and shown word for word while it is spoken. Letters read
+what edit.py calls it. Each paragraph is one caption: it's spoken as one piece and shown word for word while it is spoken. Letters read
 as letters are hyphenated ("I-N-B-D-E"); the caption shows them plain ("INBDE").
 What's said has to be what the game does (docs/boards/game/RULES.md, LEARNING.md). Never: who A.L. is, or anything from after Act 1
 (docs/boards/game/OUTLINE.md); that anybody checked the questions, or that nobody did; the workshop.

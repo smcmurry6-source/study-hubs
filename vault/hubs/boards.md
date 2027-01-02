@@ -24,6 +24,7 @@ for checked, pending and retired counts and blueprint coverage. See [QB-01](../.
 for the first run and the size issue for QB-02.
 
 [Crown Harbor showcase](../../tools/pocket/showcase/README.md) (DP-21b). The movie goes directly to Sam. It contains the whole ending. Keep the movie off the site.
+The [Crown Harbor trailer](../../tools/pocket/trailer/README.md) (2:05, 2027-01-02) is the one for the class: it stops after Gumwood and gives away nothing later. Its recorder (`stage.js`) films any moment of the game smoothly on this kind of machine.
 
 Crown Harbor (DP-21). Review desktop pictures first at 1366 × 768, 1920 × 1080 and 2560 × 1080. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout). Check the four clinic shortcuts on desktop and the swiping hand on short and tall phones. Sam finished playtesting and reported no issues. An [independent review](../tasks/2026-12-23-boards-game-deep-pocket.md) on 2026-12-30 went through all of it at desktop sizes. A region that has to wait for others in its act is in `AFTER` (`data/regions.js`); player-facing words say "click" or "pick", not "tap"; `tools/ci/game-play.js` fails if the whole game ever scrolls. Its late money goes to the harbor fund (`data/fund.js`, a fourth side of Build), whoever Timmy goes down for by name stays in the chair (`floor()` in `day.js`), and `pocket.js` is within 2 KB of its 180 KB limit, so new code goes in `more.js`. The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks hardware and accessibility checks.
 
