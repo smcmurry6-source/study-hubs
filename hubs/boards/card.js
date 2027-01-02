@@ -152,34 +152,36 @@ window.shHarborCard = (function(){
   /* the Bridgeworks' cable, as its own script hangs it (src/boards/pocket/world/bridgeworks.js, cableAt) */
   var HUNG = [[-430, 130, 0], [-248, 122, 9], [-76, 131, 7], [158, 72, 9], [236, 124, 3], [430, 140, 8]];
   function CABLE(x){ var i = 1; while (i < 5 && x > HUNG[i][0]) i++; var a = HUNG[i - 1], b = HUNG[i], k = clamp((x - a[0]) / (b[0] - a[0]), 0, 1); return 204 - .95 * (lerp(a[1], b[1], k) - b[2] * 4 * k * (1 - k)); }
-  function one(img, q, x, y, flip){ if (!q) return; if (flip) { ctx.save(); ctx.translate(R(x), R(y)); ctx.scale(-1, 1); ctx.drawImage(img, q[0], q[1], q[2], q[3], -q[4], -q[5], q[2], q[3]); ctx.restore(); } else ctx.drawImage(img, q[0], q[1], q[2], q[3], R(x) - q[4], R(y) - q[5], q[2], q[3]); }
-  function glow(x, y, r, c, a){ if (x < -r || y < -r || x > W + r || y > H + r) return; var b = bloom(r, c); ctx.globalAlpha = clamp(a, 0, 1); ctx.drawImage(b, R(x - b.width / 2), R(y - b.width / 2)); ctx.globalAlpha = 1; }
+/* M: how many of the canvas's pixels to one of the picture's. Everything is put down on a whole one of those (Q): on a whole one of the picture's, the camera went in steps of four or five of the screen's */
+  var M = 1, fine = true, drawn = 0, slow = 0, Q = function(v){ return Math.round(v * M) / M; };
+  function one(img, q, x, y, flip){ if (!q) return; if (flip) { ctx.save(); ctx.translate(Q(x), Q(y)); ctx.scale(-1, 1); ctx.drawImage(img, q[0], q[1], q[2], q[3], -q[4], -q[5], q[2], q[3]); ctx.restore(); } else ctx.drawImage(img, q[0], q[1], q[2], q[3], Q(x) - q[4], Q(y) - q[5], q[2], q[3]); }
+  function glow(x, y, r, c, a){ if (x < -r || y < -r || x > W + r || y > H + r) return; var b = bloom(r, c); ctx.globalAlpha = clamp(a, 0, 1); ctx.drawImage(b, Q(x - b.width / 2), Q(y - b.width / 2)); ctx.globalAlpha = 1; }
   var fl = function(n){ return .86 + .14 * Math.sin(t * 7 + n * 2.3) * Math.sin(t * 3.1 + n); };
   function air(land, y0, y1, dim){
     var A = land.air || land, n = R(W * H / 1500 * A[3]), g = A[4]; if (g) ctx.globalCompositeOperation = "lighter";
-    for (var i = 0; i < n; i++) { var v = .5 + rnd(i + 400) * (i % 13 ? 1 : 2), x = R(mod(rnd(i) * W + t * A[2] * v + Math.sin(t + i) * 6 - camX * (.7 + v * .3), W)), y = R(mod(rnd(i + 200) * H + t * A[1] * v - camY * (.7 + v * .3), H)), s = v > 1.7 ? 3 : v > 1 ? 2 : 1; if (y < y0 || y > y1) continue; ctx.globalAlpha = (g ? .25 + .75 * Math.abs(Math.sin(t * 1.4 + i)) : v > 1 ? .85 : .5) * dim; ctx.fillStyle = A[0][i % A[0].length]; ctx.fillRect(x, y, s, s); if (g && s > 1) { ctx.globalAlpha *= .22; ctx.fillRect(x - 2, y - 2, s + 4, s + 4); } }
+    for (var i = 0; i < n; i++) { var v = .5 + rnd(i + 400) * (i % 13 ? 1 : 2), x = Q(mod(rnd(i) * W + t * A[2] * v + Math.sin(t + i) * 6 - camX * (.7 + v * .3), W)), y = Q(mod(rnd(i + 200) * H + t * A[1] * v - camY * (.7 + v * .3), H)), s = v > 1.7 ? 3 : v > 1 ? 2 : 1; if (y < y0 || y > y1) continue; ctx.globalAlpha = (g ? .25 + .75 * Math.abs(Math.sin(t * 1.4 + i)) : v > 1 ? .85 : .5) * dim; ctx.fillStyle = A[0][i % A[0].length]; ctx.fillRect(x, y, s, s); if (g && s > 1) { ctx.globalAlpha *= .22; ctx.fillRect(x - 2, y - 2, s + 4, s + 4); } }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
   }
   function drawHome(X, Y){
-    var o = IMG.home, d = DATA.home, w = d.size[0], h = d.size[1], x = R(X(liftX) - HOME), y = R(Y(UP + 12 - h)), T10 = d.tile, per = w / T10; if (!o || !o.ok || y > H || y + h < 0) return;
+    var o = IMG.home, d = DATA.home, w = d.size[0], h = d.size[1], x = Q(X(liftX) - HOME), y = Q(Y(UP + 12 - h)), T10 = d.tile, per = w / T10; if (!o || !o.ok || y > H || y + h < 0) return;
     ctx.drawImage(o.i, 0, 0, w, h, x, y, w, h); var f = d.film[mod(Math.floor(film * FPS), d.film.length)];
     for (var i = 0; i < f.length; i += 2) { var a = f[i] % per * T10 + x, b = Math.floor(f[i] / per) * T10 + y; if (a > -T10 && a < W && b > -T10 && b < H) ctx.drawImage(o.i, f[i + 1] % per * T10, h + Math.floor(f[i + 1] / per) * T10, T10, T10, a, b, T10, T10); }
     ctx.globalCompositeOperation = "lighter"; d.lamps.forEach(function(l, i){ glow(x + l[0], y + l[1], Math.min(54, l[2] * .7), "rgb(" + l[4] + ")", l[3] * .5 * fl(i)); }); ctx.globalCompositeOperation = "source-over";
     air([PETAL, 15, 13, 1, 0], 0, Math.min(H, Y(UP)), .9);
   }
   function drawPlace(p, i, X, Y){
-    var x = X(p.x); if (x > W + 60 || x + WIDE < -60) return; var o = load(p.id); ctx.save(); ctx.beginPath(); ctx.rect(R(x) - 60, 0, WIDE + 120, H); ctx.clip();
+    var x = X(p.x); if (x > W + 60 || x + WIDE < -60) return; var o = load(p.id); ctx.save(); ctx.beginPath(); ctx.rect(Q(x) - 60, 0, WIDE + 120, H); ctx.clip();
     if (!o.ok) { ctx.fillStyle = LANDS[p.id].rock[0]; ctx.fillRect(0, 0, W, H); ctx.restore(); return; }
-    var d = DATA[p.id], a = d.at, im = o.i, off = camX + W / 2 - (p.x + 450), fx = R(x + off * .5), y0 = R(Y(TOP)), x0 = R(x), on = p.lit >= 0 ? soft((t - p.lit) / .9) : 0, q, k;
+    var d = DATA[p.id], a = d.at, im = o.i, off = camX + W / 2 - (p.x + 450), fx = Q(x + off * .5), y0 = Q(Y(TOP)), x0 = Q(x), on = p.lit >= 0 ? soft((t - p.lit) / .9) : 0, q, k;
     ctx.fillStyle = LANDS[p.id].rock[0]; ctx.fillRect(0, y0, W, H); for (k = -1; k < 2; k++) { q = fx + k * WIDE; if (q > W || q + WIDE < 0) continue; if (k) { ctx.save(); ctx.translate(q + WIDE, 0); ctx.scale(-1, 1); ctx.drawImage(im, 0, d.far[0], WIDE, d.far[1], 0, y0, WIDE, d.far[1]); ctx.restore(); } else ctx.drawImage(im, 0, d.far[0], WIDE, d.far[1], q, y0, WIDE, d.far[1]); }
     bits.forEach(function(b){ if (b.back) speck(b, X, Y); });
     /* the big wheel, behind the tents */
-    if (a.fwheel) { var wx = x + d.props.fwheel[0][0] + off * .25, wy = Y(d.props.fwheel[0][1]), sp = t * (on ? .34 : .1); one(im, a.flegs[0], wx, wy); ctx.save(); ctx.translate(R(wx), R(wy)); ctx.rotate(sp); ctx.drawImage(im, a.fwheel[0][0], a.fwheel[0][1], a.fwheel[0][2], a.fwheel[0][3], -a.fwheel[0][4], -a.fwheel[0][5], a.fwheel[0][2], a.fwheel[0][3]); ctx.restore(); for (k = 0; k < 12; k++) one(im, a.fcar[k * 5 % 7], wx + Math.cos(sp + k * TAU / 12) * 59, wy + Math.sin(sp + k * TAU / 12) * 59); }
+    if (a.fwheel) { var wx = x + d.props.fwheel[0][0] + off * .25, wy = Y(d.props.fwheel[0][1]), sp = t * (on ? .34 : .1); one(im, a.flegs[0], wx, wy); ctx.save(); ctx.translate(Q(wx), Q(wy)); ctx.rotate(sp); ctx.drawImage(im, a.fwheel[0][0], a.fwheel[0][1], a.fwheel[0][2], a.fwheel[0][3], -a.fwheel[0][4], -a.fwheel[0][5], a.fwheel[0][2], a.fwheel[0][3]); ctx.restore(); for (k = 0; k < 12; k++) one(im, a.fcar[k * 5 % 7], wx + Math.cos(sp + k * TAU / 12) * 59, wy + Math.sin(sp + k * TAU / 12) * 59); }
     ctx.drawImage(im, 0, d.mid[0], WIDE, d.mid[1], x0, y0, WIDE, d.mid[1]);
     if (a.gondola) one(im, a.gondola[Math.floor(t * 2) % 4], x + 558 + Math.sin(t * .3) * 34, Y(201 + Math.sin(t * .8)), Math.cos(t * .3) < 0);
-    if (a.cablecar) [0, .34, .67].forEach(function(s, n){ var g = mod(s + t * .02, 1) * 860 - 430, y = CABLE(g), c = a.cablecar[Math.floor(t * 2.4 + n) % 4]; ctx.drawImage(im, c[0], c[1], c[2], c[3], R(x + 450 + g * .8 - c[4] * .7), R(Y(y) - c[5] * .7), R(c[2] * .7), R(c[3] * .7)); });
+    if (a.cablecar) [0, .34, .67].forEach(function(s, n){ var g = mod(s + t * .02, 1) * 860 - 430, y = CABLE(g), c = a.cablecar[Math.floor(t * 2.4 + n) % 4]; ctx.drawImage(im, c[0], c[1], c[2], c[3], Q(x + 450 + g * .8 - c[4] * .7), Q(Y(y) - c[5] * .7), R(c[2] * .7), R(c[3] * .7)); });
     if (a.garland) d.props.garland.forEach(function(g, n){ one(im, a.garland[Math.floor(t * 2.2 + n) % 4], x + g[0], Y(g[1])); });
-    if (d.props.lamp) d.props.lamp.forEach(function(g, n){ var s = R(Math.sin(t * .9 + n * 1.7) * 3), lx = x0 + g[0], ly = R(Y(g[1])); for (var r = 0; r < g[1] - TOP; r += 4) { ctx.fillStyle = r % 8 ? "#4d2933" : "#3d1f2e"; ctx.fillRect(lx + R(s * Math.max(0, 1 - r / 90)), ly - r - 4, 1, 4); } one(IMG.timmy.i, DATA.timmy.at.lamp[0], lx + s, ly); });
+    if (d.props.lamp) d.props.lamp.forEach(function(g, n){ var s = R(Math.sin(t * .9 + n * 1.7) * 3), lx = x0 + g[0], ly = Q(Y(g[1])); for (var r = 0; r < g[1] - TOP; r += 4) { ctx.fillStyle = r % 8 ? "#4d2933" : "#3d1f2e"; ctx.fillRect(lx + R(s * Math.max(0, 1 - r / 90)), ly - r - 4, 1, 4); } one(IMG.timmy.i, DATA.timmy.at.lamp[0], lx + s, ly); });
     if (a.cell) for (k = 0; k < 7; k++) { var cs = .7 + rnd(k) * .5, cc = a.cell[Math.floor(t * 5 + k) % 4]; one(im, cc, x + mod(rnd(k + 3) * 1000 + t * 46 * cs * (on ? 1.6 : 1), 1000) - 50, Y(82 + rnd(k + 8) * 60 + Math.sin(t * 1.4 + k) * 7), true); }
     if (a.bat) for (k = 0; k < 4; k++) one(im, a.bat[Math.floor(t * 9 + k) % 4], x + 450 + Math.sin(t * .5 + k * 1.9) * 330, Y(76 + k * 11 + Math.sin(t * 2.1 + k) * 12), Math.cos(t * .5 + k * 1.9) > 0);
     p.folk.forEach(function(f, n){ var glad = p.gone && t - p.lit < 2.2 ? Math.abs(Math.sin((t - p.lit) * 8 + n)) * 7 : 0; one(im, a[f.k][glad || f.wait > 0 ? 0 : Math.floor(f.f) % 4], x + f.x - p.x, Y(GROUND - 5 - glad), f.d > 0); });
@@ -190,8 +192,8 @@ window.shHarborCard = (function(){
     p.tiny.forEach(function(s, n){ if (s.run < 420) one(im, a.small[Math.floor(t * (p.gone ? 14 : 5) + s.f) % 4], X(s.x + s.run), Y(GROUND + 3 - (p.gone ? Math.abs(Math.sin(t * 14 + n)) * 6 : 0)), p.gone); });
     ctx.restore();
   }
-  function drawFront(p, X, Y){ var o = IMG[p.id]; if (!o || !o.ok) return; var x = X(p.x), d = DATA[p.id], off = camX + W / 2 - (p.x + 450); if (x > W + 60 || x + WIDE < -60) return; ctx.save(); ctx.beginPath(); ctx.rect(R(x) + 20, 0, WIDE - 40, H); ctx.clip(); ctx.drawImage(o.i, 0, d.near[0], WIDE, d.near[1], R(x - off * .3), R(Y(206)), WIDE, d.near[1]); ctx.restore(); }
-  function speck(b, X, Y){ var k = b.age / b.life, s = b.coin ? 4 : Math.max(1, R(b.s * (1 - k * .6))), x = R(X(b.x)), y = R(Y(b.y)); ctx.globalAlpha = k > .7 ? (1 - k) / .3 : 1; ctx.fillStyle = b.c; ctx.fillRect(x, y, s, s); if (b.coin) { ctx.fillStyle = "#fff6b4"; ctx.fillRect(x, y, 2, 2); } ctx.globalAlpha = 1; }
+  function drawFront(p, X, Y){ var o = IMG[p.id]; if (!o || !o.ok) return; var x = X(p.x), d = DATA[p.id], off = camX + W / 2 - (p.x + 450); if (x > W + 60 || x + WIDE < -60) return; ctx.save(); ctx.beginPath(); ctx.rect(Q(x) + 20, 0, WIDE - 40, H); ctx.clip(); ctx.drawImage(o.i, 0, d.near[0], WIDE, d.near[1], Q(x - off * .3), Q(Y(206)), WIDE, d.near[1]); ctx.restore(); }
+  function speck(b, X, Y){ var k = b.age / b.life, s = b.coin ? 4 : Math.max(1, R(b.s * (1 - k * .6))), x = Q(X(b.x)), y = Q(Y(b.y)); ctx.globalAlpha = k > .7 ? (1 - k) / .3 : 1; ctx.fillStyle = b.c; ctx.fillRect(x, y, s, s); if (b.coin) { ctx.fillStyle = "#fff6b4"; ctx.fillRect(x, y, 2, 2); } ctx.globalAlpha = 1; }
   function timmy(x, y){ if (gone) return; spot = [x, y]; var a = DATA.timmy.at, blink = T.set === "idle" && t % 3.4 < .13, q = blink ? a.blink[0] : a[T.set || "idle"][Math.floor(T.f)]; one(IMG.timmy.i, q, x, y); }
   function box4(x, y){ return function(c, a, b, w, h){ ctx.fillStyle = c; ctx.fillRect(x + a, y + b, w, h); }; }
   /* a winch house over the hole */
@@ -209,29 +211,29 @@ window.shHarborCard = (function(){
   }
   var gone = false, spot = null;
   function draw(){ spot = null;
-    var cx = R(camX), cy = R(camY), X = function(x){ return x - cx; }, Y = function(y){ return y - cy; }, deep = mode === "down" || mode === "up", i;
-    ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1; ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
+    var cx = Q(camX), cy = Q(camY), X = function(x){ return x - cx; }, Y = function(y){ return y - cy; }, deep = mode === "down" || mode === "up", i;
+    ctx.setTransform(M, 0, 0, M, 0, 0); ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1; ctx.fillStyle = INK; ctx.fillRect(0, 0, W, H);
     var below = Y(TOP) < H, near = P[mode === "up" || mode === "back" || mode === "board" ? 2 : 0];
     if (Y(UP) > 0) drawHome(X, Y);
     if (below) {
       P.forEach(function(p, i){ drawPlace(p, i, X, Y); });
-      var w = function(img, x){ x = R(X(x)); if (x < W && x + img.width > 0) ctx.drawImage(img, x, R(Y(TOP))); };
+      var w = function(img, x){ x = Q(X(x)); if (x < W && x + img.width > 0) ctx.drawImage(img, x, Q(Y(TOP))); };
       if (X(60) > 0) w(end(P[0].id, 0), 70 - 700); if (X(2 * PITCH + 830) < W) w(end(P[2].id, 1), 2 * PITCH + 830);
-      for (i = 0; i < 2; i++) { var mx = i * PITCH + 955; if (X(mx - 140) < W && X(mx + 140) > 0) { w(wall(P[i].id, P[i + 1].id), mx - 135); ctx.globalCompositeOperation = "lighter"; glow(X(mx), Y(GROUND - 58), 66, "#ffb04a", .9 * fl(i)); ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "#1c0f26"; ctx.fillRect(R(X(mx)) - 5, R(Y(GROUND - 72)), 10, 15); ctx.fillStyle = "#ffcf5a"; ctx.fillRect(R(X(mx)) - 3, R(Y(GROUND - 68)), 6, 8); ctx.fillStyle = "#fffbe0"; ctx.fillRect(R(X(mx)) - 1, R(Y(GROUND - 66)), 2, 5); } }
+      for (i = 0; i < 2; i++) { var mx = i * PITCH + 955; if (X(mx - 140) < W && X(mx + 140) > 0) { w(wall(P[i].id, P[i + 1].id), mx - 135); ctx.globalCompositeOperation = "lighter"; glow(X(mx), Y(GROUND - 58), 66, "#ffb04a", .9 * fl(i)); ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "#1c0f26"; ctx.fillRect(Q(X(mx)) - 5, Q(Y(GROUND - 72)), 10, 15); ctx.fillStyle = "#ffcf5a"; ctx.fillRect(Q(X(mx)) - 3, Q(Y(GROUND - 68)), 6, 8); ctx.fillStyle = "#fffbe0"; ctx.fillRect(Q(X(mx)) - 1, Q(Y(GROUND - 66)), 2, 5); } }
     }
-    if (below && R(Y(TOP)) > -60) ctx.drawImage(lip(near.id, liftX), R(X(liftX)) - 800, R(Y(TOP)));
+    if (below && Q(Y(TOP)) > -60) ctx.drawImage(lip(near.id, liftX), Q(X(liftX)) - 800, Q(Y(TOP)));
     /* the ground over it, the way down through that, and the grass on top */
-    var a = Math.max(0, R(Y(UP + 5))), z = Math.min(H, R(Y(TOP))), lx = R(X(liftX)); if (z > a && a < H) {
+    var a = Math.max(0, Q(Y(UP + 5))), z = Math.min(H, Q(Y(TOP))), lx = Q(X(liftX)); if (z > a && a < H) {
       spread(ctx, tex(near.id), 0, a, W, z - a, cx, cy); var sh = shaft(near.id); for (var y = a - mod(a + cy, 256); y < z; y += 256) { var y0 = Math.max(a, y), y1 = Math.min(z, y + 256); if (y1 > y0) ctx.drawImage(sh, 0, y0 - y, 168, y1 - y0, lx - 84, y0, 168, y1 - y0); }
       /* it's dark in there, but for the lanterns */
       ctx.fillStyle = INK; for (i = 0; i < 5; i++) { var d0 = a + 14 + i * 13, d1 = z + (z < H ? 34 - i * 7 : 0); if (d1 <= d0) continue; ctx.save(); ctx.globalAlpha = .13; ctx.beginPath(); ctx.rect(0, d0, W, d1 - d0); ctx.clip(); ctx.beginPath(); ctx.rect(0, d0, W, d1 - d0); ctx.arc(lx, Y(liftY) - 40, 96 + i * 34, 0, TAU, true); ctx.fill("evenodd"); ctx.restore(); } ctx.globalAlpha = 1;
     }
-    if (Y(UP) > -40 && Y(UP) < H + 80) { ctx.drawImage(edge(), lx - 800, R(Y(UP)) - 12); }
+    if (Y(UP) > -40 && Y(UP) < H + 80) { ctx.drawImage(edge(), lx - 800, Q(Y(UP)) - 12); }
     var up = Y(UP) - 104, riding = deep || mode === "home" || mode === "out" || mode === "back" || mode === "board", there = IMG.timmy && IMG.timmy.ok;
-    if (there && (riding || going === 0 || going === 2) && lx > -130 && lx < W + 130 && Y(liftY || UP) < H + 100) { if (mode === "home" || mode === "out" || mode === "back") liftY = UP; lift(lx, R(Y(liftY)), Math.max(-10, up), riding); }
-    if (Y(UP) > -40 && Y(UP) < H + 150) winch(lx, R(Y(UP)));
+    if (there && (riding || going === 0 || going === 2) && lx > -130 && lx < W + 130 && Y(liftY || UP) < H + 100) { if (mode === "home" || mode === "out" || mode === "back") liftY = UP; lift(lx, Q(Y(liftY)), Math.max(-10, up), riding); }
+    if (Y(UP) > -40 && Y(UP) < H + 150) winch(lx, Q(Y(UP)));
     if (there && !riding) {
-      var hx = R(T.x - camX), hy = R(Y(GROUND + 2 - T.y)); ctx.globalCompositeOperation = "lighter"; glow(hx + 46, hy - 40, 72, "#ffe2a0", .75); glow(hx + 6, hy - 40, 48, "#ffd08a", .5); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = .35; ctx.fillStyle = INK; ctx.fillRect(hx - 17, R(Y(GROUND + 1)), 36, 2); ctx.fillRect(hx - 12, R(Y(GROUND + 3)), 26, 1); ctx.globalAlpha = 1; timmy(hx, hy);
+      var hx = Q(T.x - camX), hy = Q(Y(GROUND + 2 - T.y)); ctx.globalCompositeOperation = "lighter"; glow(hx + 46, hy - 40, 72, "#ffe2a0", .75); glow(hx + 6, hy - 40, 48, "#ffd08a", .5); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = .35; ctx.fillStyle = INK; ctx.fillRect(hx - 17, Q(Y(GROUND + 1)), 36, 2); ctx.fillRect(hx - 12, Q(Y(GROUND + 3)), 26, 1); ctx.globalAlpha = 1; timmy(hx, hy);
       if (T.set === "scaler" && T.f > 1 && T.f < 4) { ctx.strokeStyle = "#fff6d0"; ctx.lineWidth = 3; ctx.globalAlpha = .9; ctx.beginPath(); ctx.arc(hx + 18, hy - 36, 34, -1.3 + (T.f - 1) * .5, .1 + (T.f - 1) * .5); ctx.stroke(); ctx.globalAlpha = 1; }
     }
     bits.forEach(function(b){ if (!b.back) speck(b, X, Y); });
@@ -240,11 +242,13 @@ window.shHarborCard = (function(){
 
   /* ---------- running it ---------- */
   function size(){
-    var w = box.clientWidth, h = box.clientHeight, d = window.devicePixelRatio || 1; if (!w || !h) return false; var k = Math.max(1, R(h * d / 185)); while (w * d / k > 820) k++; while (h * d / k > 225) k++; var a = Math.ceil(w * d / k), b = Math.ceil(h * d / k); S = k / d; if (a === W && b === H && cv.width === a) return true;
-    W = cv.width = a; H = cv.height = b; cv.style.width = a * S + "px"; cv.style.height = b * S + "px"; tx = w > 560 ? .6 : .46; if (T) camX = T.x - W * tx; return true;
+    var w = box.clientWidth, h = box.clientHeight, d = window.devicePixelRatio || 1; if (!w || !h) return false; var k = Math.max(1, R(h * d / 185)); while (w * d / k > 820) k++; while (h * d / k > 225) k++; var a = Math.ceil(w * d / k), b = Math.ceil(h * d / k); S = k / d; var m = fine ? Math.max(1, Math.min(k, Math.floor(Math.sqrt(2.1e6 / (a * b))))) : 1; if (a === W && b === H && m === M && cv.width === a * m) return true;
+    W = a; H = b; M = m; cv.width = a * m; cv.height = b * m; cv.style.imageRendering = k % m ? "auto" : ""; cv.style.width = a * S + "px"; cv.style.height = b * S + "px"; tx = w > 560 ? .6 : .46; if (T) camX = T.x - W * tx; return true;
   }
   var still = function(){ return document.documentElement.classList.contains("hx-still"); };
-  function frame(now){ raf = 0; if (!box || !box.isConnected || !seen || document.hidden) { last = 0; return; } if (still()) { stop(); return; } raf = requestAnimationFrame(frame); var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now; if (!DATA || !ready("home")) return; if (!size()) return; if (!P.length) begin(); if (!cv.classList.contains("on")) cv.classList.add("on"); step(dt); draw(); }
+  function frame(now){ raf = 0; if (!box || !box.isConnected || !seen || document.hidden) { last = 0; return; } if (still()) { stop(); return; } raf = requestAnimationFrame(frame); var dt = last ? Math.min(.05, (now - last) / 1000) : 0;
+    /* too much for this machine: as coarse as the picture, then, rather than late */
+    if (fine && last && ++drawn > 60) { slow = Math.max(0, slow + (now - last > 26 ? 1 : -1)); if (slow > 30) fine = false; } last = now; if (!DATA || !ready("home")) return; if (!size()) return; if (!P.length) begin(); if (!cv.classList.contains("on")) cv.classList.add("on"); step(dt); draw(); }
   /* Timmy leaves for the ferry (load.js): where he stood on the screen, and how big his pixels are; nothing if he wasn't in the picture. The scene waits as he left it */
   function leave(){
     var b = cv && cv.isConnected && cv.getBoundingClientRect(), s = spot; if (!b || !s || s[0] < 0 || s[0] > W || s[1] < 10 || s[1] > H + 20) return null; gone = true; draw(); if (raf) cancelAnimationFrame(raf); raf = 0; if (watch) watch.disconnect(); watch = null; seen = false; return { x: b.left + s[0] * S, y: b.top + s[1] * S, k: S };

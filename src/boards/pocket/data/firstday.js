@@ -21,7 +21,7 @@ const STEPS = {
 };
 const SAY = {
   rosa: 'There you are. I never left, you know. It’s my own broom.',
-  day: ({ money, next, can }) => [['Go down at night.', 'It pays the most, and Marlo’s pocket heals a little every time.'], ['See a patient.', 'Two come in every day. Each right answer pays.'], ['Build.', can ? `You have $${money}. That’s enough for your first new room.` : `You have $${money}. The first new room is $${next}, and the catalog has smaller things.`]],
+  day: ({ money, next, can }) => [['Use the lamp.', 'It takes you down at night. That pays the most, and Marlo’s pocket heals a little every time.'], ['See a patient.', 'Two come in every day. Each right answer pays.'], ['Build.', can ? `You have $${money}. That’s enough for your first new room.` : `You have $${money}. The first new room is $${next}, and the catalog has smaller things.`]],
 };
 /* what Marlo asks: a sore lower tooth, in one of the hub's own easy questions, whichever of these they haven't seen. After that, any short easy one */
 const ASKS = ['b-endo-0141', 'b-endo-0138', 'b-endo-0159'];

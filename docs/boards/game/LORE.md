@@ -82,7 +82,7 @@ Callbacks are the difference between a town and a menu. The game keeps small fac
 
 ## The art tells it too
 
-- **One postcard a region:** a view so well composed it could be framed, where the path opens out and the camera stops for a breath.
+- ~~One postcard a region~~: built, then taken out (Sam, 2027-01-02: "take out the white border one"). Between two stops there is only the walk.
 - **One staged moment at the end of each region's story,** with the real characters, light and camera moving, not two faces and a box of text. It is
   made of the region's own art, so it costs no new sheet: Gumwood already uses 685 KB of the 700 a region may.
 - **People have business.** Marlo counts on his fingers, Dot dusts flour off everything, Gus winds whatever he's holding. Nobody just stands.
@@ -92,8 +92,8 @@ Callbacks are the difference between a town and a menu. The game keeps small fac
 ## What each brief does with this
 
 Before its PR, a brief that builds a place or a person lists in BUILD.md, in a line or two: which threads it placed, its ten small details, its
-callbacks, and its postcard. A region without them isn't finished. **DP-09b** writes the outline and builds the memory, and gives Gumwood, already built, its
-share. DP-10b plants the letter, the initials, the clock and the cat. **DP-18** pays everything off, and its reader checks two more things: that every
+and callbacks. A region without them isn't finished. **DP-09b** writes the outline and builds the memory, and gives Gumwood, already built, its
+share. (The postcard was part of it until 2027-01-02.) DP-10b plants the letter, the initials, the clock and the cat. **DP-18** pays everything off, and its reader checks two more things: that every
 thread closes, and that they wanted to go on reading.
 
 ## As built (DP-09b, 2026-12-24)
@@ -107,6 +107,6 @@ thread closes, and that they wanted to go on reading.
   part every third night. Words: `data/molar.js`; an issue: `rules/molar.js`.
 - **Things to notice** are buttons nobody can see over the picture, on a night's quiet stops (`data/notice.js`, places in the burrow's own units). Look at them with `node tools/pocket/look.js <dir> story`, which marks each one.
 - **In the practice** (DP-10b), `practice` in the same file has five for each of the two first rooms, by tap or by key. The other twelve rooms have none yet.
-- **The wrapper** is `WRAPS` in `ui/notice.js`, one a region: a word, a place, and when. **The postcard** is `postcard()` in `main.js` and `world/burrow.js`; a tap cuts it short.
+- **The wrapper** is `WRAPS` in `ui/notice.js`, one a region: a word, a place, and when. `postcard()` in `world/burrow.js` is still there for the tools that photograph a region (`tools/pocket/bake/card.js`, `trip.js`); the game never calls it.
 - All these words are fetched (`game/talk.json`), and what prints them is a second script (`game/more.js`). If either doesn't come, the game goes on without it.
 - **The staged ending** (DP-10d) is a film, one a region (Gumwood's in `world/ending.js`, the others in `world/<id>-film.js`, in the region's own script); how to make one is "A staged ending" in [ART_AND_SOUND.md](ART_AND_SOUND.md). Gumwood's has the letter going into Rosa's drawer and Mason's fur on the soup bowl.

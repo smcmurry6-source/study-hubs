@@ -157,7 +157,7 @@ test('drawing follows main-thread load and GPU completion without slowing the ga
 });
 
 test('the picture gets simpler only under lasting GPU pressure, and never goes back and forth', () => {
-  const { governor, density } = require(src + 'world/motion.js'), run = (g, n, cost) => { let l; for (let i = 0; i < n; i++) l = g(typeof cost === 'function' ? cost(l) : cost); return l; };
+  const { governor, density, REGION } = require(src + 'world/motion.js'), run = (g, n, cost) => { let l; for (let i = 0; i < n; i++) l = g(typeof cost === 'function' ? cost(l) : cost); return l; };
   const g = governor(); eq(run(g, 14, 30), 0); eq(run(g, 1, 17), 0); eq(run(g, 15, 30), 1);      // one stall is nothing; fifteen late frames are
   eq(run(g, 30, 30), 2); eq(run(g, 599, 17), 2); eq(run(g, 12, 17), 1);
   eq(run(governor(), 1, 61), 2);      // far too much: the least at once
@@ -165,5 +165,7 @@ test('the picture gets simpler only under lasting GPU pressure, and never goes b
   const h = governor(); let level = 0, changes = 0;
   for (let i = 0; i < 36000; i++) { const l = h(level ? 17 : 34); if (l !== level) changes++; level = l; }
   ok(changes <= 9, `${changes} changes in ten minutes`);
+  // a fight has two finer steps to give up before its lights: each is less to draw than the one before, and the last is the practice's least
+  const f = governor(REGION.length - 1); eq(run(f, 15, 30), 1); eq(run(f, 30, 30), 2); eq(run(f, 200, 30), 4); eq(REGION.map(r => r[0]).join(), '0,0,0,1,2'); ok(REGION.every((r, i) => !i || r[1] <= REGION[i - 1][1]));
   eq(density(3, 0), 3); eq(density(3, 1), 1.5); eq(density(3, 2), 1); eq(density(.8, 2), .8);
 });

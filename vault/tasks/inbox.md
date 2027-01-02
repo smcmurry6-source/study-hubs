@@ -527,3 +527,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   its 750 MB warning. Sam's call, from how much Core is played. The tools already handle it (`python3 tools/narrate.py boards --level full`): [the Core task](done/2027-01-01-boards-narrate-core.md) has the sizes.
 - [ ] **Crown Harbor's play link is at its limit of 512 files** (2027-01-02): the next file the game adds needs room first. Put more of its sound in one pack (`kind` in `tools/boards/play-link.mjs`, which stops past 512),
   such as each place's `_low`, `_encounter`, `_camp`, `_home` and `_peddler` together. Play link only; nothing in the hub.
+- [ ] **Sharper art in Crown Harbor's practice: Sam's call** (2027-01-02, Sam asked what it would look like and cost, "don't necessarily make this change just yet"). The art is rendered from 3D models
+  (`tools/pocket/bake/`), so it can be rendered at twice the size (`#define ZOOM 2.` in `main.glsl`; one room, Timmy and a person were tried, and it looks clearly better) with nothing redrawn. The practice first: its seven sheets
+  go from about 19 MB to 77 MB of graphics memory, which with a region's 30 MB is past the 96 MB budget ([TECH.md](../../docs/boards/game/TECH.md)), and from 0.8 MB to perhaps 3 MB to download. So it would be a second set, fetched only on a
+  computer that keeps up, with the region's let go by day. Everything that places a sprite by its pixels (`world/clinic.js`, `free.js`, hit tests, `pack.py`) needs a factor of two. Its own task and PR if Sam says yes.
+- [ ] **Crown Harbor's panning on a real phone and a slow laptop** (2027-01-02, BUG-247): measured only in a browser that draws without a graphics card. Ask Sam whether it's smooth now.
