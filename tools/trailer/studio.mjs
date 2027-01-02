@@ -80,7 +80,7 @@ function tile(x, y, s, across, dark){
   }
   return t;
 }
-function wall(){
+export function wall(){
   let s = `<rect x="-300" y="-400" width="2520" height="1160" fill="${WALL}"/>`;
   for (let r = -2; r < 6; r++) for (let c = -2; c < 17; c++) s += tile(c * 128 - 20, r * 128 - 44, 120, (r + c + 4) % 2 === 0, (r * 3 + c * 5 + 16) % 4 === 0);
   /* the wall falls into shade toward the right, away from the window's light */
@@ -177,7 +177,7 @@ function mixer(){
   s += `<path d="M${x + 46} ${y + 10} H${x + 150}" ${HI} stroke-width="5"/>`;
   return s;
 }
-function mug(){
+export function mug(){
   const x = 1500, y = 596;
   let s = `<g class="tm-steam"><path d="M${x + 36} ${y - 14} c-10 -16 10 -24 0 -42 M${x + 66} ${y - 10} c-10 -16 10 -24 0 -42" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"/></g>`;
   s += `<path d="M${x + 96} ${y + 30} C${x + 150} ${y + 26} ${x + 150} ${y + 96} ${x + 92} ${y + 92}" fill="none" ${ink(18)}/><path d="M${x + 96} ${y + 30} C${x + 150} ${y + 26} ${x + 150} ${y + 96} ${x + 92} ${y + 92}" fill="none" stroke="${C.enamel}" stroke-width="8" stroke-linecap="round"/>`;

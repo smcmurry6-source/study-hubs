@@ -1,14 +1,16 @@
-/* The studio the morning after New Year's Eve, for the INBDE Hub trailer: Sam's opening (2027-01-01), "timmy asleep in his chair with new
-   years decorations".
+/* The studio on New Year's Eve and the morning after, for the INBDE Hub trailer: Sam's opening (2027-01-01), "timmy asleep in his chair with
+   new years decorations", and the midnight before it, so the first cut is from the one to the other (2027-01-02).
 
    party() is ../studio.mjs's drawing with the party added to it and Timmy's parts made movable; nothing in studio.mjs changes. It is
    drawn in the same house style (one ink, flat fills, a darker shade away from the light: tools/figures/site/style.mjs), and the party
    is the one Timmy's place has (tools/figures/site/packs/newyear.mjs): confetti, lights, the clock and the sparkly bow tie. Sugar and
    drinks never.
 
-   What moves carries a class, and picture.mjs moves it from the time alone: pt-lean (he and his chair, when he slumps), pt-phones
+   What is only there at midnight carries pt-pm (the banner whole, the balloons up), what is only there the next
+   morning pt-am (the banner down, the balloons down, paper everywhere), and pt-sky is the window after dark. What moves carries a class, and page.js moves it from the time alone: pt-lean (he and his chair, when he slumps), pt-phones
    (his headphones, crooked until he fixes them), pt-open and pt-shut (his eyes), pt-horn (drawn by horn() each frame), pt-hat, pt-fell
-   (the horn once it has dropped), pt-hand2 (the clock's second hand, stuck), pt-sway (what hangs), pt-cannon. */
+   (the horn once it has dropped), pt-h, pt-m and pt-hand2 (the clock's hands), pt-haton (the hat while it is on him), pt-bulb, pt-pool (the
+   party's lights), pt-fw (the fireworks), pt-sway (what hangs), pt-cannon. */
 import { INK, C, HI } from "../../figures/site/style.mjs";
 import { HEADPHONES } from "../../figures/site/spots.mjs";
 import { studio, timmy } from "../studio.mjs";
@@ -18,13 +20,13 @@ export const PARTY = ["#FF6B8B", "#FFD95A", "#5FD0C5", "#8A5CF0", "#5B9BEF", "#F
 const rnd = (i, j) => { const x = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return x - Math.floor(x); };
 
 /* a scrap of paper: a square, a strip or a dot */
-const scrap = (x, y, i, s = 1) => {
+export const scrap = (x, y, i, s = 1) => {
   const c = PARTY[i % PARTY.length], r = (rnd(i, 3) * 180).toFixed(0), k = i % 3;
   const d = k === 0 ? `<rect x="-7" y="-5" width="14" height="10" rx="2"/>` : k === 1 ? `<rect x="-10" y="-3" width="20" height="6" rx="2"/>` : `<ellipse rx="6.5" ry="5"/>`;
   return `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${r}) scale(${s})" fill="${c}" ${ink(2.5)}>${d}</g>`;
 };
 /* a curl of ribbon hanging from a point: a wavy band, its back side darker */
-function ribbon(x, y, len, c, dark, amp = 16){
+export function ribbon(x, y, len, c, dark, amp = 16){
   let front = `M${x} ${y}`; const n = Math.round(len / 34);
   for (let i = 0; i < n; i++) front += ` q${i % 2 ? -amp : amp} 17 0 34`;
   return `<path d="${front}" fill="none" ${ink(15)}/><path d="${front}" fill="none" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="${front}" fill="none" stroke="${dark}" stroke-width="9" stroke-linecap="butt" stroke-dasharray="15 23" stroke-dashoffset="-10"/>`;
@@ -32,36 +34,48 @@ function ribbon(x, y, len, c, dark, amp = 16){
 
 /* ---------- letters, in strokes (the house style has no <text>), in a 26 x 34 box ---------- */
 const GLYPH = { H: "M3 1 V33 M23 1 V33 M3 17 H23", A: "M1 33 L13 1 L25 33 M6 22 H20", P: "M4 33 V1 H14 C26 1 26 18 14 18 H4", Y: "M2 1 L13 16 L24 1 M13 16 V33", N: "M3 33 V1 L23 33 V1", E: "M22 1 H4 V33 H22 M4 17 H18", W: "M1 1 L7 33 L13 9 L19 33 L25 1", R: "M4 33 V1 H14 C26 1 26 17 14 17 H4 M13 17 L23 33" };
-/* HAPPY NEW YEAR on a string of pennants: two nails up, the last word fallen off its nail and hanging */
+/* HAPPY NEW YEAR on a string of pennants, from three nails; by the morning the last word has come off its nail and hangs */
 function banner(){
-  const words = ["HAPPY", "NEW"], P = [[92, 26], [330, 74], [612, 12]];
-  const at = (k) => { const a = (1 - k) * (1 - k), b = 2 * k * (1 - k), c = k * k; return [a * P[0][0] + b * P[1][0] + c * P[2][0], a * P[0][1] + b * (P[1][1] + 34) + c * P[2][1]]; };
+  const N = [[62, 22], [552, 10], [776, 20]];
+  const on = (A, B, sag, k) => { const c = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + sag * 2], a = (1 - k) * (1 - k), b = 2 * k * (1 - k), e = k * k; return [a * A[0] + b * c[0] + e * B[0], a * A[1] + b * c[1] + e * B[1]]; };
   const flag = (x, y, r, ch, i) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)})"><path d="M-26 0 H26 L24 46 L0 62 L-24 46 Z" fill="${PARTY[i % PARTY.length]}" ${ink(5)}/><path d="${GLYPH[ch]}" transform="translate(-11.5 9) scale(.88)" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-  let s = `<path d="M${P[0]} Q${P[1][0]} ${P[1][1] + 34} ${P[2]}" fill="none" ${ink(5)}/>`, i = 0;
-  const slots = words[0].length + words[1].length + 1;
-  words.forEach((w, wi) => { for (const ch of w) { const k = .055 + (i + wi) * (.9 / (slots - .6)), [x, y] = at(k), [x2, y2] = at(k + .01); s += flag(x, y, Math.atan2(y2 - y, x2 - x) * 57.3, ch, i++); } });
-  s += `<g class="pt-sway" style="transform-box:view-box;transform-origin:612px 12px"><path d="M612 12 C660 60 672 170 664 320" fill="none" ${ink(5)}/>`;
-  [..."YEAR"].forEach((ch, j) => { const y = 84 + j * 57, x = 612 + [41, 51, 54, 53][j]; s += flag(x, y, 84 + [-10, 3, 6, 8][j], ch, i++); });
-  s += "</g>";
-  for (const [x, y] of [P[0], P[2]]) s += `<circle cx="${x}" cy="${y}" r="8" fill="${C.gold}" ${ink(4)}/>`;
+  const line = (A, B, sag, word, i0) => { let s = `<path d="M${A} Q${(A[0] + B[0]) / 2} ${(A[1] + B[1]) / 2 + sag * 2} ${B}" fill="none" ${ink(5)}/>`, i = i0; [...word].forEach((ch, j) => { if (ch === " ") return; const k = (j + .62) / (word.length + .24), [x, y] = on(A, B, sag, k), [x2, y2] = on(A, B, sag, k + .01); s += flag(x, y, Math.atan2(y2 - y, x2 - x) * 57.3, ch, i++); }); return s; };
+  let s = line(N[0], N[1], 30, "HAPPY NEW", 0);
+  s += `<g class="pt-pm">${line(N[1], N[2], 22, "YEAR", 8)}</g>`;
+  s += `<g class="pt-am"><g class="pt-sway" style="transform-box:view-box;transform-origin:552px 10px"><path d="M552 10 C598 56 610 168 602 318" fill="none" ${ink(5)}/>`;
+  [..."YEAR"].forEach((ch, j) => { s += flag(552 + [40, 50, 53, 52][j], 82 + j * 57, 84 + [-10, 3, 6, 8][j], ch, 8 + j); });
+  s += "</g></g>";
+  for (const [x, y] of N) s += `<circle cx="${x}" cy="${y}" r="8" fill="${C.gold}" ${ink(4)}/>`;
   return s;
 }
-/* the party's clock, stuck at midnight */
+/* a string of bulbs along the top of the wall; the last swag is off its nail by the morning */
+export function bulbs(loose = true){
+  const P = [[-160, -70], [150, -60], [440, -74], [740, -58], [1180, -58], [1470, -74], [1790, -56], [2100, -70]]; let wire = "", lit = "", n = 0, out = "";
+  P.slice(1).forEach((B, i) => { const A = P[i], last = loose && i === P.length - 2, sag = 34; let w = `<path d="M${A} Q${(A[0] + B[0]) / 2} ${(A[1] + B[1]) / 2 + sag * 2} ${B}" fill="none" ${ink(5)}/>`, b = "";
+    for (let j = 0; j < 7; j++) { const k = (j + .5) / 7, x = (1 - k) * (1 - k) * A[0] + 2 * k * (1 - k) * (A[0] + B[0]) / 2 + k * k * B[0], y = (1 - k) * (1 - k) * A[1] + 2 * k * (1 - k) * ((A[1] + B[1]) / 2 + sag * 2) + k * k * B[1], c = PARTY[n % PARTY.length];
+      b += `<circle class="pt-glow" data-i="${n}" cx="${x.toFixed(0)}" cy="${(y + 14).toFixed(0)}" r="52" fill="${c}" opacity="0" style="mix-blend-mode:screen;filter:blur(12px)"/><path d="M${(x - 6).toFixed(0)} ${(y - 3).toFixed(0)} h12 v9 h-12 Z" fill="#3B2E3A"/><path class="pt-bulb" data-i="${n}" d="M${x.toFixed(0)} ${(y + 5).toFixed(0)} c12 0 14 12 9 20 c-4 7 -14 7 -18 0 c-5 -8 -3 -20 9 -20 Z" fill="${c}" ${ink(4)}/>`; n++; }
+    if (last) out += `<g class="pt-pm">${w}${b}</g>`; else { wire += w; lit += b; } });
+  return wire + lit + out;
+}
+/* the party's clock */
 function clock(){
   const x = 1306, y = 236, r = 76; let s = `<ellipse cx="${x + 8}" cy="${y + 10}" rx="${r + 12}" ry="${r + 12}" fill="${INK}" opacity=".18"/>`;
   s += `<circle cx="${x}" cy="${y}" r="${r + 12}" fill="${C.gold}" ${ink(6)}/><path d="M${x + 52} ${y - 70} A${r + 11} ${r + 11} 0 0 1 ${x + 10} ${y + 87}" fill="none" stroke="${C.goldShade}" stroke-width="11"/><circle cx="${x}" cy="${y}" r="${r}" fill="${C.enamel}" ${ink(5)}/>`;
   for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6, big = i % 3 === 0; s += `<path d="M${(x + Math.sin(a) * (r - 11)).toFixed(1)} ${(y - Math.cos(a) * (r - 11)).toFixed(1)} L${(x + Math.sin(a) * (r - (big ? 25 : 18))).toFixed(1)} ${(y - Math.cos(a) * (r - (big ? 25 : 18))).toFixed(1)}" fill="none" ${ink(big ? 7 : 4)}/>`; }
-  s += `<path d="M${x} ${y} V${y - 36}" fill="none" ${ink(11)}/><path d="M${x} ${y} V${y - 54}" fill="none" ${ink(7)}/>`;
+  const hand = (c, d) => `<g class="${c}" style="transform-box:view-box;transform-origin:${x}px ${y}px">${d}</g>`;
+  s += hand("pt-h", `<path d="M${x} ${y} V${y - 36}" fill="none" ${ink(11)}/>`) + hand("pt-m", `<path d="M${x} ${y} V${y - 54}" fill="none" ${ink(7)}/>`);
   s += `<g class="pt-hand2" style="transform-box:view-box;transform-origin:${x}px ${y}px"><path d="M${x} ${y + 20} V${y - 58}" fill="none" stroke="${C.red}" stroke-width="5" stroke-linecap="round"/></g><circle cx="${x}" cy="${y}" r="8" fill="${C.red}" ${ink(4)}/>`;
   s += `<path d="M${x - 54} ${y - 20} A58 58 0 0 1 ${x - 20} ${y - 54}" ${HI} stroke-width="7"/>`;
   /* a streamer thrown over it */
-  return s + ribbon(x + 50, y - 66, 204, PARTY[0], "#D8486A", 14) + ribbon(x - 66, y - 46, 136, PARTY[2], "#36A79C", 14);
+  return s + `<g class="pt-am">${ribbon(x + 50, y - 66, 204, PARTY[0], "#D8486A", 14)}${ribbon(x - 66, y - 46, 136, PARTY[2], "#36A79C", 14)}</g>`;
 }
-/* three balloons on strings, tied to the shelf; one has come down */
+/* three balloons on strings, tied to the shelf; by the morning they have sunk, and one is flat */
 function balloons(){
   const b = (x, y, r, c, d) => `<path d="M${x} ${y + r * 1.18} l-8 13 h16 Z" fill="${c}" ${ink(5)}/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.18}" fill="${c}" ${ink(6)}/><path d="M${x + r * .46} ${y - r * .84} C${x + r * 1.06} ${y - r * .2} ${x + r * .86} ${y + r * .8} ${x + r * .1} ${y + r * 1.14} C${x + r * .56} ${y + r * .5} ${x + r * .7} ${y - r * .2} ${x + r * .46} ${y - r * .84} Z" fill="${d}"/><path d="M${x - r * .5} ${y - r * .5} C${x - r * .44} ${y - r * .76} ${x - r * .24} ${y - r * .86} ${x - r * .08} ${y - r * .9}" ${HI} stroke-width="8"/>`;
-  return `<g class="pt-sway" style="transform-box:view-box;transform-origin:1800px 560px"><path d="M1764 250 C1772 360 1790 440 1800 560 M1846 190 C1836 330 1812 440 1800 560 M1852 352 C1850 430 1822 500 1800 560" fill="none" ${ink(4)}/>` +
-    b(1846, 124, 58, PARTY[1], "#E0B62E") + b(1762, 192, 54, PARTY[0], "#D8486A") + b(1856, 298, 50, PARTY[4], "#3E78C7") + "</g>" +
+  return `<g class="pt-pm"><g class="pt-sway" style="transform-box:view-box;transform-origin:1800px 560px"><path d="M1764 250 C1772 360 1790 440 1800 560 M1846 190 C1836 330 1812 440 1800 560 M1852 352 C1850 430 1822 500 1800 560" fill="none" ${ink(4)}/>` +
+    b(1846, 124, 58, PARTY[1], "#E0B62E") + b(1762, 192, 54, PARTY[0], "#D8486A") + b(1856, 298, 50, PARTY[4], "#3E78C7") + "</g></g>" +
+    `<g class="pt-am"><path d="M1852 520 C1846 560 1822 580 1800 560 M1770 470 C1758 540 1776 590 1800 560 M1800 560 C1806 600 1790 620 1796 650" fill="none" ${ink(4)}/>` + b(1858, 474, 40, PARTY[1], "#E0B62E") + b(1776, 420, 38, PARTY[4], "#3E78C7") +
+    `<path d="M1790 648 C1778 668 1780 700 1792 716 C1800 724 1810 716 1808 702 C1806 684 1804 664 1800 650 Z" fill="${PARTY[0]}" ${ink(5)}/></g>` +
     `<circle cx="1800" cy="560" r="8" fill="${C.gold}" ${ink(4)}/>`;
 }
 /* his chair: a tall padded back with two ears */
@@ -82,6 +96,9 @@ const BOW = `<g transform="rotate(-5 100 134)"><path d="M97 134 L66 119 Q60 134 
   dots([[72, 124], [80, 131], [74, 138], [86, 137], [70, 145], [128, 124], [120, 131], [126, 138], [114, 137], [130, 145]], "#fff", 1.4) + dots([[77, 135], [68, 131], [84, 127], [123, 135], [132, 131], [116, 127]], "#FFE27A", 1.6) +
   `<path d="M92 126 Q100 123 108 126 L108 142 Q100 145 92 142 Z" fill="#A983FF" ${O3}/>` + dots([[97, 131], [103, 137]], "#fff", 1.4) + "</g>";
 const SHUT = `<g class="pt-shut" fill="none" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"><path d="M71 85 Q80 93 89 85 M111 85 Q120 93 129 85"/></g>`;
+/* a streamer across him, and paper where it settled */
+const DRAPED = `<g class="pt-drape"><path d="M52 150 C70 168 96 148 112 162 C124 172 138 166 148 158" fill="none" ${ink(6.4)}/><path d="M52 150 C70 168 96 148 112 162 C124 172 138 166 148 158" fill="none" stroke="${PARTY[1]}" stroke-width="3.8" stroke-linecap="round"/>` +
+  [[112, 40, 1], [132, 52, 4], [60, 168, 0], [92, 186, 2], [126, 182, 3], [150, 176, 5]].map(([x, y, i]) => scrap(x, y, i, .42)).join("") + "</g>";
 /* a party hat, its brim's middle at 0,0 */
 export const HAT = `<path d="M-31 2 L-3 -74 Q0 -79 3 -74 L31 2 Q0 13 -31 2 Z" fill="${PARTY[0]}" ${O3}/><path d="M9 -58 L31 2 Q20 7 8 8 C14 -12 14 -36 9 -58 Z" fill="#D8486A"/>` +
   `<path d="M-23 -20 Q0 -10 23 -20 L27.5 -8 Q0 4 -27.5 -8 Z M-12.5 -48 Q0 -42 12.5 -48 L17 -36 Q0 -28 -17 -36 Z" fill="${PARTY[1]}" stroke="${INK}" stroke-width="2"/><path d="M-31 2 Q0 13 31 2" fill="none" ${O3}/>` +
@@ -117,16 +134,30 @@ function cannon(){
     `<path d="M-20 -13 l5 9 10 1 -7 7 2 10 -10 -5 -9 5 2 -10 -7 -7 10 -1 Z" fill="#fff" ${ink(3)}/></g>` + wheel(1800, 742, 32) + "</g>";
 }
 
+/* the window at night: a dark sky with stars. What goes off in it is drawn with the lights, in its four panes, so the room's dark doesn't dim it */
+const PANES = `<clipPath id="ptPanes"><path d="M150 170 h183 v143 h-183 Z M347 170 h183 v143 h-183 Z M150 327 h183 v143 h-183 Z M347 327 h183 v143 h-183 Z"/></clipPath><g class="pt-fw" clip-path="url(#ptPanes)"></g>`;
+function sky(){
+  const x = 150, y = 170, w = 380, h = 300; let s = `<g class="pt-sky"><clipPath id="ptSky"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/></clipPath><g clip-path="url(#ptSky)"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1B1C4E"/><rect x="${x}" y="${y + h * .55}" width="${w}" height="${h * .45}" fill="#34306F"/>`;
+  for (let i = 0; i < 26; i++) s += `<circle cx="${(x + rnd(i, 21) * w).toFixed(0)}" cy="${(y + rnd(i, 22) * h).toFixed(0)}" r="${(1.4 + rnd(i, 23) * 1.8).toFixed(1)}" fill="#fff" opacity="${(.5 + rnd(i, 24) * .5).toFixed(2)}"/>`;
+  return s + `</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" ${ink(4)}/><path d="M${x + w / 2} ${y} V${y + h} M${x} ${y + h / 2} H${x + w}" fill="none" stroke="#FFFDF6" stroke-width="14"/><path d="M${x + w / 2 - 7} ${y} V${y + h} M${x + w / 2 + 7} ${y} V${y + h} M${x} ${y + h / 2 - 7} H${x + w} M${x} ${y + h / 2 + 7} H${x + w}" fill="none" ${ink(3)} opacity=".5"/></g>`;
+}
+const pools = () => [[420, 260, "#FF4FA3"], [1500, 240, "#4FC3FF"], [960, 120, "#FFC94F"], [1780, 700, "#9A5CFF"], [120, 700, "#FF8A3D"]].map(([x, y, c], i) => `<circle class="pt-pool" data-i="${i}" cx="${x}" cy="${y}" r="430" fill="${c}" opacity="0" style="mix-blend-mode:screen;filter:blur(90px)"/>`).join("");
+
 /* -> inner markup for viewBox "0 0 1920 1080", as studio() gives it */
 export function party(){
   let s = studio();
   const put = (from, to, what) => { if (s.split(from).length !== 2) throw new Error("party.mjs: studio.mjs draws the studio differently now (" + what + ")"); s = s.replace(from, () => to); };
   const wallEnds = `</g><g class="st-tim"`, tim = /<g class="st-tim" transform="([^"]+)">/.exec(s);
   if (!tim) throw new Error("party.mjs: st-tim is gone from studio.mjs");
-  put(wallEnds, banner() + clock() + balloons() + `</g><g class="pt-lean" style="transform-box:view-box;transform-origin:960px 800px">${chair()}<g class="st-tim"`, "the wall");
-  put(HEADPHONES, SHUT + BOW + `<g class="pt-phones" style="transform-box:view-box;transform-origin:100px 60px">${HEADPHONES}</g><g class="pt-horn"></g>`, "his headphones");
+  put(wallEnds, sky() + banner() + clock() + balloons() + `</g><g class="pt-lean" style="transform-box:view-box;transform-origin:960px 800px"><g class="pt-chair">${chair()}</g><g class="st-tim"`, "the wall");
+  put(HEADPHONES, SHUT + BOW + `<g class="pt-phones" style="transform-box:view-box;transform-origin:100px 60px">${HEADPHONES}</g><g class="pt-haton">${HAT}</g><g class="pt-am">${DRAPED}</g><g class="pt-horn"></g>`, "his headphones");
   put(`<g class="st-front">`, `</g><g class="st-front">`, "the desk");
-  const before = s.length; s = s.replace(/(<g class="tm-dark"|<defs><radialGradient id="tmKeyFill">)/, (m) => `<g class="pt-on">${desk()}${MIC}${cannon()}</g><g class="pt-fell"></g><g class="pt-hat">${HAT}</g>` + m);
+  put(`<g class="st-lamp">`, `<g class="pt-lights">${bulbs()}${pools()}${PANES}</g><g class="st-lamp">`, "the lights");
+  /* the sign hangs behind him, so his hat is in front of it */
+  const sign = /<g class="st-lamp">[\s\S]*?<\/g>(?=<circle class="tm-spill")/.exec(s);
+  if (!sign) throw new Error("party.mjs: st-lamp is gone from studio.mjs");
+  s = s.replace(sign[0], ""); put(`<g class="pt-lean"`, sign[0] + `<g class="pt-lean"`, "his sign");
+  const before = s.length; s = s.replace(/(<g class="tm-dark"|<defs><radialGradient id="tmKeyFill">)/, (m) => `<g class="pt-on"><g class="pt-am">${desk()}${MIC}</g>${cannon()}</g><g class="pt-fell"></g><g class="pt-hat">${HAT}</g>` + m);
   if (s.length === before) throw new Error("party.mjs: studio.mjs lights the studio differently now");
   return s;
 }

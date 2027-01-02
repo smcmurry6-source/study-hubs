@@ -10,7 +10,7 @@ numbers as digits and can't tell "guest's" from "guests". And it writes out/<tra
 word of a caption, which audio.py puts in the timeline so a picture can land on the word. Without it, compose.mjs, record.mjs
 and audio.py guess from where the word sits in the line.
 """
-import difflib, json, os, re, sys
+import difflib, hashlib, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -48,18 +48,24 @@ def main():
     from faster_whisper import WhisperModel
     here, conf, out = trailer()
     vdir = os.path.join(out, "voice")
-    model = WhisperModel("small.en", device="cpu", compute_type="int8", download_root=os.environ.get("WHISPER_DIR"))
-    words, odd = {}, 0
+    to = os.path.join(vdir, "words.json")
+    had = {w.get("of"): w for w in json.load(open(to, encoding="utf-8")).values()} if os.path.exists(to) else {}
+    model, words, odd = None, {}, 0
     for c in json.load(open(os.path.join(vdir, "cues.json"), encoding="utf-8")):
+        of = hashlib.sha1(open(os.path.join(vdir, c["file"]), "rb").read()).hexdigest()
+        if of in had and had[of]["text"] == c["shown"]:              # the same recording as last time: nothing to hear again
+            words[c["file"]] = had[of]
+            continue
+        model = model or WhisperModel("small.en", device="cpu", compute_type="int8", download_root=os.environ.get("WHISPER_DIR"))
         a, sr = sf.read(os.path.join(vdir, c["file"]), dtype="float32")
         n = int(len(a) * 16000 / sr)
         seg, _ = model.transcribe(np.interp(np.arange(n) * sr / 16000, np.arange(len(a)), a).astype(np.float32), word_timestamps=True)
         heard = [(w.word.strip(), float(w.start)) for s in seg for w in s.words]
-        words[c["file"]] = {"text": c["shown"], "t": starts(c["shown"], heard, c["dur"])}
+        words[c["file"]] = {"text": c["shown"], "of": of, "t": starts(c["shown"], heard, c["dur"])}
         same = norm(c["shown"].replace(" ", "")) == norm("".join(w for w, _ in heard))
         odd += not same
         print(("  " if same else "? ") + c["file"] + "  " + " ".join(w for w, _ in heard) + ("" if same else "      <- " + c["shown"]), flush=True)
-    json.dump(words, open(os.path.join(vdir, "words.json"), "w"), indent=1)
+    json.dump(words, open(to, "w"), indent=1)
     print(f"{len(words)} captions heard, {odd} to read", file=sys.stderr)
 
 

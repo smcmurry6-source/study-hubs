@@ -38,9 +38,10 @@ Where the widgets already do something (`widget/pet.js`, `widget/timmy.js`), the
   a shelf, a desk with a small mixer, his mug, his pages, and a microphone on a boom arm with a pop filter. He wears
   the headphones. The trailer is not an episode ("this is not Timmy Time"): it has no number, no likes and no
   comments, and it adds no other lore.
-- **New Year's Day, 2027** (the INBDE Hub trailer, `tools/trailer/inbde/`; not an episode either): he was up late for New Year's Eve and
-  fell asleep in his studio chair, in a party hat with a horn in his mouth. He counted down in his sleep and woke up late for it ("Oh. We did that
-  already."). The studio still had its banner, streamers and a confetti cannon. Sign-off: "Brush, floss, and check your sources." It adds nothing else.
+- **New Year's Day, 2027** (the INBDE Hub trailer, `tools/trailer/inbde/`; not an episode either): he counted down to midnight in
+  the studio, in a party hat, and eleven hours later was asleep in his chair with a horn in his mouth ("Oh. It's next year."). The studio has a window,
+  a banner, streamers and a confetti cannon. Its other side is his desk with a computer, where he plays Crown Harbor and says he's studying.
+  Sign-off: "Brush, floss, and check your sources." It adds nothing else.
 - **The cram session** (`tools/cram-video/`, 2026-12-02, the night before the Review of Systems Mock 1) is not an episode
   either ("This isn't Timmy Time"): no number, no likes, no comments. It opens and closes in the studio and puts him in a
   booth cam between. Its one beat: number thirty-one "says he's ready too. He isn't taking it. He just wanted to be

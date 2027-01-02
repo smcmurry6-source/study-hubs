@@ -1,33 +1,37 @@
 """The INBDE Hub trailer's layout and score (tools/trailer/audio.py runs it).
 
 lay_out() sets every cut on a beat of one grid (108 a minute), so the picture changes with the music. score() plays:
-  asleep    a music box winds down through "Auld Lang Syne" (traditional) while he sleeps with a party horn in his mouth.
+  party     a clock's ticks under the count, and two bars of the cue as loud as it goes at midnight, cut off dead
+  asleep    nothing but him snoring through a party horn, and a music box too tired to finish "Auld Lang Syne" (traditional).
             His own horn wakes him. The tune starts when he says it is time to get back to it
   title     one hit, and the cue proper starts
   balance, topics, sources, writing    the same four chords, a layer more at each: pulse, arpeggio, drums, claps
   checks    the drums drop out, low and minor: three stamps, then it turns to major as the question passes
   answer    a clock's tick while you think, then the full groove through the hub
-  harbor    the hook on a game console
+  harbor, game, back    Crown Harbor's own sound, and nothing of the trailer's (game.py)
   close     the last line of "Auld Lang Syne" in the trailer's own time, its last note on the end card
 The hook is new; the instruments are the show's (tools/podcast/produce.py) and the few below. It also writes the moments the
 picture needs (timeline.json's "at"), from the words they belong to.
 """
+import os
 import numpy as np
 import audio as au
 import produce as pp
 
 SR = pp.SR
+GAME = au.own(os.path.dirname(os.path.abspath(__file__)), "game")
 BEAT = 60 / 108
-LEAD = 2.75                      # asleep, before he mumbles
+COUNT = 1.5                      # beats from "Three!" to "Two!"
 GAP = 0.26                       # between two captions of a shot
 AFTER = 0.27                     # the least quiet between a shot's last word and the cut
-HOLD = {"page": 1.0, "topics": 1.3, "cases": 0.55, "harbor": 1.5}               # longer, where there is something left to see
-IN = {"title": 0.34, "page": 0.34, "answer": 0.5, "checks": 0.3, "close": 0.5}   # from a cut to its first word
-WAIT = {("answer", 1): 1.5, ("checks", 2): 0.5, ("close", 1): 0.45, ("sources", 1): 0.34, ("cases", 1): 0.6, ("hub", 2): 0.75, ("hub", 3): 0.4}   # a longer gap before this line
+HOLD = {"party": 0.5, "page": 1.0, "topics": 1.3, "cases": 0.55}               # longer, where there is something left to see
+IN = {"asleep": 3.3, "harbor": 1.95, "back": 2.05, "title": 0.34, "page": 0.34, "answer": 0.5, "checks": 0.3, "close": 0.5}   # from a cut to its first word
+WAIT = {("asleep", 1): 0.4, ("asleep", 2): 0.35, ("harbor", 1): 0.35, ("harbor", 2): 0.14, ("harbor", 3): 0.4, ("back", 1): 0.35, ("answer", 1): 1.5, ("checks", 2): 0.5, ("close", 1): 0.45, ("sources", 1): 0.34, ("cases", 1): 0.6, ("hub", 2): 0.75, ("hub", 3): 0.4}   # a longer gap before this line
 WHOLE = {"title": 2, "hub": 2, "close": 2}                       # cuts that wait for an even beat
-TONE = {("asleep", 0): {"gain": 0.8, "low": 1900}}               # mumbled around a party horn
+TONE = {}                                                        # a line said another way ({"gain", "low"}: audio.py)
 END = 1.5                        # from his last word to the end card: the confetti cannon goes off in it
 TAIL = 4.2
+GAME_LEVEL = 0.56                # the game full screen: a little under his voice, as a cozy game should be
 
 
 def beat_after(t, every=1):
@@ -35,17 +39,26 @@ def beat_after(t, every=1):
 
 
 def lay_out(cues):
-    t, out, shots, line = LEAD, [], [], 0
+    t, out, shots, line, game = COUNT * BEAT, [], [], 0, None
     for i, c in enumerate(cues):
         if i == 0 or c["shot"] != cues[i - 1]["shot"]:
             line = 0
             cut = 0.0 if i == 0 else beat_after(t + HOLD.get(cues[i - 1]["shot"], AFTER), WHOLE.get(c["shot"], 1))
+            if c["shot"] == "back":                              # Crown Harbor: it comes up on his screen on "Watch."
+                here = out[-1]["t0"] + 0.55
+                game = {"t0": round(here, 3), **GAME.plan()}
+                cut = beat_after(here + game["out"])
+                game["out"] = round(cut - here, 3)
+                shots.append({"id": "game", "t0": round(here, 3)})
             shots.append({"id": c["shot"], "t0": round(cut, 3)})
             if i:
                 t = cut + IN.get(c["shot"], 0.2)
         else:
             line += 1
-            t += WAIT.get((c["shot"], line), GAP) + c["pause"]
+            if c["shot"] == "party":                             # one, two, three and the cheer, in time
+                t = COUNT * BEAT * (line + 1)
+            else:
+                t += WAIT.get((c["shot"], line), GAP) + c["pause"]
         out.append({"shot": c["shot"], "shown": c["shown"], "file": c["file"], "t0": round(t, 3), "t1": round(t + c["dur"], 3)})
         if (c["shot"], line) in TONE:
             out[-1]["tone"] = TONE[c["shot"], line]
@@ -54,7 +67,10 @@ def lay_out(cues):
     dur = round(end + TAIL, 3)
     for i, s in enumerate(shots):
         s["t1"] = shots[i + 1]["t0"] if i + 1 < len(shots) else dur
-    return {"dur": dur, "bpm": 60 / BEAT, "endCard": round(end, 3), "cues": out, "shots": shots}
+    harbor = next(s["t0"] for s in shots if s["id"] == "harbor")
+    game["caught"] = {"t0": harbor, "f0": GAME.frame("caught", "pick-14"), "frames": GAME.take("caught")["frames"]}
+    game["quiet"] = next(s["t1"] for s in shots if s["id"] == "back") - 0.6
+    return {"dur": dur, "bpm": 60 / BEAT, "endCard": round(end, 3), "cues": out, "shots": shots, "game": game}
 
 
 # ---------- a few more instruments ----------
@@ -90,15 +106,6 @@ def flick(vel=0.09):
     return pp.bp(pp.RNG.standard_normal(len(t)), 2400, 8000) * np.sin(np.pi * np.clip(t / 0.1, 0, 1)) ** 3 * vel
 
 
-def chip(note, dur, vel=0.05, duty=0.25):
-    """A game console's square wave."""
-    f = pp.midi(note)
-    t = np.arange(int(dur * SR)) / SR
-    k = np.arange(1, 14)
-    sig = sum(np.sin(np.pi * n * duty) / n * np.cos(2 * np.pi * f * n * t) for n in k if f * n < 12000)
-    return sig * np.minimum(t / 0.002, 1) * np.clip((dur - t) / 0.02, 0, 1) * np.exp(-t * 2.2) * vel
-
-
 def pad(notes, dur, vel=0.03):
     """A soft held chord with a slow rise, under the quiet parts."""
     t = np.arange(int((dur + 0.5) * SR)) / SR
@@ -132,6 +139,17 @@ def snore(dur=0.9, vel=0.06):
     t = np.arange(int(dur * SR)) / SR
     rattle = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * np.cumsum(24 + 9 * t / dur) / SR))
     return pp.bp(pp.RNG.standard_normal(len(t)), 160, 1100) * (0.25 + 0.75 * pp.lp(rattle, 120)) * np.sin(np.pi * t / dur) ** 1.3 * vel
+
+
+def firework(vel=0.2):
+    """One going off outside: a soft boom a street away, and its crackle."""
+    t = np.arange(int(1.5 * SR)) / SR
+    boom = pp.lp(pp.RNG.standard_normal(len(t)), 420) * np.exp(-t * 7) * 3 + np.sin(2 * np.pi * np.cumsum(50 + 60 * np.exp(-t * 20)) / SR) * np.exp(-t * 6)
+    crack = np.zeros(len(t))
+    for i in range(46):
+        a = int((0.12 + 1.1 * pp.RNG.random()) * SR)
+        crack[a:a + 90] += pp.RNG.standard_normal(len(crack[a:a + 90])) * (1 - a / len(t))
+    return pp.lp((boom + pp.hp(crack, 2500) * 0.5) * np.minimum(t / 0.004, 1), 6000) * vel
 
 
 def cannon(vel=0.5):
@@ -233,23 +251,13 @@ def cue(buf, t0, t1, layer, chords=CHORDS, hook=None):
         t = t0 + k * BEAT
 
 
-def console(buf, t0, t1):
-    """Crown Harbor's beat: the hook, its bass and its drums on a game console."""
-    k, t = 0, t0
-    while t < t1 - 0.05:
-        root, chord = CHORDS[(k // 4) % 4]
-        for e in range(4):
-            pp.place(buf, chip(chord[e % len(chord)] + 12, BEAT / 4 * 0.9, 0.028, 0.5), t + e * BEAT / 4, pan=0.4 if e % 2 else -0.4)
-        for e in (0, .5):
-            pp.place(buf, chip(root + 12, BEAT * 0.42, 0.11, 0.5), t + e * BEAT)
-        for at, n, length in HOOK:
-            if k % 8 <= at < k % 8 + 1:
-                pp.place(buf, chip(n, length * BEAT * 0.95, 0.085, 0.25), t + (at - k % 8) * BEAT, pan=-0.1)
-        pp.place(buf, pp.kick(0.6), t, gain=0.45)
-        if k % 2:
-            pp.place(buf, pp.bp(pp.RNG.standard_normal(int(0.09 * SR)), 2500, 9000) * np.exp(-np.arange(int(0.09 * SR)) / SR * 45) * 0.13, t)
-        k += 1
-        t = t0 + k * BEAT
+def game_bus(tl, n):
+    """Crown Harbor, a good step under his voice where he talks over it."""
+    x, g = np.arange(n) / SR, np.ones(n)
+    for c in tl["cues"]:
+        if c["shot"] in ("harbor", "back"):
+            g = np.minimum(g, np.interp(x, [c["t0"] - 0.15, c["t0"], c["t1"] - 0.1, c["t1"] + 0.35], [1, 0.42, 0.42, 1]))
+    return GAME.sound(tl, n, pp.lp, pp.hp) * g[:, None] * GAME_LEVEL
 
 
 def score(tl, n):
@@ -259,14 +267,15 @@ def score(tl, n):
     buf, fx = np.zeros((int((tl["dur"] + 4) * SR), 2)), np.zeros((n, 2))
 
     # ---- the moments the picture is drawn to ----
-    sleep = [c for c in tl["cues"] if c["shot"] == "asleep"]
-    lamp = sleep[0]["t1"] + 0.3
-    bye = [c for c in tl["cues"] if c["shot"] == "close"]
+    first = lambda shot: [c for c in tl["cues"] if c["shot"] == shot]
+    bed, up, wake = at["asleep"], at["title"] - 8 * BEAT, first("asleep")[0]["t0"] - 0.7
+    bye, harbor, back = first("close"), first("harbor"), first("back")
     M = {
+        "count": [c["t0"] for c in first("party")[:3]], "new": first("party")[3]["t0"],
         # when he breathes in, and when he breathes out and the horn unrolls: [start, seconds, how far]
-        "in": [[0.0, 0.58], [1.2, 0.62]], "out": [[0.6, 0.58, 0.8], [1.86, 0.64, 1]] + [[said("asleep", 0, w) + 0.02, 0.4, 0.45] for w in ("Four...", "three...", "two...")],
-        "lamp": lamp, "wake": lamp + 0.42, "hat": lamp + 1.6, "look": said("asleep", 2, "We"), "fix": said("asleep", 3, "New"),
-        "up": beat_after(said("asleep", 3, "back") - 0.1),
+        "in": [[bed + 0.35, 0.6], [bed + 1.62, 0.8]], "out": [[bed + 0.98, 0.5, 0.75]],
+        "wake": wake, "look": said("asleep", 1, "next") - 0.1, "up": up, "hat": up, "lamp": up + BEAT, "fix": up + 2 * BEAT,
+        "turn": [harbor[0]["t0"] - 0.06, harbor[3]["t0"] - 0.02, back[0]["t0"] - 0.2], "show": harbor[1]["t0"] - 0.1,       # he spins round, and back; he gets out of the way
         "hub": said("title", 0, "INBDE"), "work": said("title", 0, "every"),
         "flip": [c for c in tl["cues"] if c["shot"] == "page"][0]["t1"] + 0.12,
         "cannon": bye[1]["t1"] + 0.42,
@@ -280,14 +289,13 @@ def score(tl, n):
         "back": [said("checks", 1, "sent"), said("checks", 1, "back"), said("checks", 1, "times:")], "guess": said("checks", 1, "too"),
         "again": said("checks", 2, "rewritten"), "passed": said("checks", 2, "passed."),
         "tap": said("answer", 1, "Every") - 0.12, "source": said("answer", 2, "Tap") + 0.1,
-        "xray": said("cases", 1, "Some"), "harbor": at["harbor"]
+        "xray": said("cases", 1, "Some")
     }
     tl["at"] = {k: np.round(v, 3).tolist() if not (isinstance(v, list) and isinstance(v[0], list)) else [np.round(x, 3).tolist() for x in v] for k, v in M.items()}
     # the shots cut from several pages, each clip recorded by itself (record.mjs, shots.mjs)
     span = {s["id"]: (s["t0"], s["t1"]) for s in tl["shots"]}
     cuts = {"cases": [("box", 0), ("xray", M["xray"] - 0.14)],
-            "hub": [("home", 0), ("notes", said("hub", 1, "Notes") - 0.16), ("twelve", said("hub", 2, "Twelve") - 0.16), ("full", said("hub", 3, "A") - 0.16)],
-            "harbor": [("title", 0), ("fight", said("harbor", 0, "a") - 0.1)]}
+            "hub": [("home", 0), ("notes", said("hub", 1, "Notes") - 0.16), ("twelve", said("hub", 2, "Twelve") - 0.16), ("full", said("hub", 3, "A") - 0.16)]}
     tl["clips"] = {}
     for shot, parts in cuts.items():
         t = [max(span[shot][0], x[1]) for x in parts] + [span[shot][1]]
@@ -295,13 +303,31 @@ def score(tl, n):
             tl["clips"][f"{shot}-{name}"] = {"of": shot, "t0": round(a, 3), "t1": round(b, 3)}
 
     # ---- the music ----
-    # the music box: one line of the song, each beat longer than the last, a little flatter, and it stops a note short
-    box, beat = 0.15, 0.3
-    for i, (b, note) in enumerate(AULD[:-1]):
-        for tooth, v in [(note + 12, 0.15)] + ([(note - 5 if b != 5 else note - 7, 0.06)] if b in (1, 5, 9) else []):
-            pp.place(buf, music_box(tooth, v, flat=0.5 * (i / 11) ** 3), box, pan=-0.25)
-        box += (AULD[i + 1][0] - b) * beat * (1 + 0.95 * (b / 12) ** 2)
-    up, lift = M["up"], {"pulse", "hat"}
+    # midnight: a bar of everything, and it stops dead with the picture
+    new, loud, pops = M["new"], np.zeros_like(buf), np.zeros((n, 2))
+    cue(loud, new, bed, lambda t: {"keys", "pulse", "hat", "busy", "kick", "four", "clap", "arp", "hook"})
+    pp.place(loud, pp.swell(COUNT * BEAT * 1.6, 0.2), new - COUNT * BEAT * 1.6)
+    for i, t in enumerate([*M["count"], new - COUNT * BEAT / 2, M["count"][1] - COUNT * BEAT / 2, M["count"][2] - COUNT * BEAT / 2]):
+        pp.place(pops, snap(0.5 if i < 3 else 0.2), t, pan=-0.1)                            # the clock
+        if i < 3:
+            pp.place(pops, au.impact(0.16 + 0.07 * i), t)
+    pp.place(pops, cannon(0.55), new); pp.place(pops, au.impact(0.4), new)
+    for i, (t, lo) in enumerate(((0.1, 300), (0.42, 262), (0.95, 330), (1.3, 280))):
+        pp.place(pops, horn(0.5, 0.13, lo, lo * 1.3), new + t, pan=[-0.5, 0.45, 0.1, -0.3][i])
+    for i, t in enumerate((0.25, 0.8, 1.25, 1.7)):
+        pp.place(pops, firework(0.16), new + t, pan=-0.6)
+    for x in (loud, pops):
+        i, k = int(bed * SR), int(0.012 * SR)
+        x[i - k:i] *= np.linspace(1, 0, k)[:, None]
+        x[i:] = 0
+    buf += loud
+    fx += pops
+    # the morning: a music box with six notes of the song left in it
+    box, left = bed + 0.5, AULD[:6]
+    for i, (b, note) in enumerate(left):
+        pp.place(buf, music_box(note + 12, 0.1 - 0.008 * i, flat=0.5 * (i / 5) ** 3), box, pan=-0.25)
+        box += (AULD[i + 1][0] - b) * 0.36 * (1 + 0.9 * (i / 5) ** 2)
+    lift = {"pulse", "hat"}
     cue(buf, up, at["title"] - 0.02, lambda t: lift | ({"keys", "kick"} if t > up + 2 * BEAT - 0.01 else set()), chords=CLIMB)
     pp.place(buf, pp.swell(BEAT * 2, 0.17), at["title"] - BEAT * 2)
 
@@ -324,7 +350,6 @@ def score(tl, n):
     tap = beat_after(M["tap"] + 0.1)
     cue(buf, at["answer"], tap, lambda t: {"drone", "tick", "pad"})
     cue(buf, tap, at["harbor"], lambda t: {"keys", "pulse", "hat", "kick", "clap"} | ({"hook", "busy", "arp"} if t >= at["cases"] - 0.01 else set()) | ({"four"} if t >= at["hub"] - 0.01 else set()))
-    console(buf, at["harbor"], at["close"])
     goodbye(buf, at["close"], end)
     root, chord = LAST
     for i, note in enumerate(chord):
@@ -338,16 +363,16 @@ def score(tl, n):
 
     # ---- the sound effects ----
     for t, d in M["in"]:
-        pp.place(fx, snore(d, 0.11), t, pan=0.05)
+        pp.place(fx, snore(d, 0.16), t, pan=0.05)
     for t, d, far in M["out"]:
         pp.place(fx, horn(d, 0.03 + 0.05 * far, 262, 262 + 60 * far), t, pan=0.1)
-    pp.place(fx, au.switch(0.24), lamp); pp.place(fx, au.buzz(1.0, 0.02), lamp)                 # on air
-    pp.place(fx, horn(0.62, 0.3), M["wake"], pan=0.1)
-    pp.place(fx, flick(0.14), M["hat"], pan=0.25); pp.place(fx, key_tap(0.2), M["hat"] + 0.05, pan=0.25)
-    pp.place(fx, au.switch(0.1), M["fix"] + 0.1, pan=-0.1)                                      # his headphones, straight again
+    pp.place(fx, horn(0.66, 0.32), wake, pan=0.1)
+    pp.place(fx, flick(0.16), M["hat"] - 0.5, pan=0.1); pp.place(fx, flick(0.14), M["hat"], pan=0.25); pp.place(fx, key_tap(0.2), M["hat"] + 0.05, pan=0.25)
+    pp.place(fx, au.switch(0.24), M["lamp"]); pp.place(fx, au.buzz(1.0, 0.02), M["lamp"])       # on air
+    pp.place(fx, au.switch(0.14), M["fix"], pan=-0.1)                                           # his headphones, straight again
     pp.place(fx, au.impact(0.46), at["title"])
     pp.place(fx, au.whoosh(0.5, 0.13), at["page"] - 0.2); pp.place(fx, flick(0.2), M["flip"]); pp.place(fx, au.whoosh(0.9, 0.17), M["flip"] + 0.1)
-    for i, s in enumerate(("balance", "topics", "sources", "writing", "checks", "cases", "hub", "close")):
+    for i, s in enumerate(("balance", "topics", "sources", "writing", "checks", "cases", "hub", "harbor", "close")):
         pp.place(fx, au.whoosh(0.5, 0.15), at[s] - 0.28, pan=-0.3 if i % 2 else 0.3)
     for i, t in enumerate(M["bars"][:3]):
         pp.place(fx, flick(), t, pan=-0.2 + 0.2 * i)
@@ -374,8 +399,11 @@ def score(tl, n):
     pp.place(fx, pp.bell(86, 0.09), turn + 0.05); pp.place(fx, pp.bell(93, 0.07), turn + 0.16)
     pp.place(fx, au.switch(0.14), M["tap"]); pp.place(fx, pp.bell(86, 0.08), M["tap"] + 0.07); pp.place(fx, pp.bell(90, 0.07), M["tap"] + 0.17)
     pp.place(fx, au.switch(0.14), M["source"])
-    for i, note in enumerate((83, 88)):                                                     # a coin, for the game
-        pp.place(fx, chip(note, 0.08 if i == 0 else 0.4, 0.12), at["harbor"] + i * 0.08)
+    for i, t in enumerate(M["turn"]):                                                       # his chair
+        pp.place(fx, au.whoosh(0.34, 0.12), t - 0.05, pan=0.1); pp.place(fx, key_tap(0.12), t + 0.24, pan=0.1)
+    pp.place(fx, au.whoosh(0.5, 0.07), M["show"] - 0.05, pan=-0.3)
+    pp.place(fx, au.whoosh(1.5, 0.12), tl["game"]["t0"] + GAME.PUSH[0]); pp.place(fx, au.whoosh(1.3, 0.1), at["back"])
+    fx += game_bus(tl, n)
     pp.place(fx, cannon(0.5), M["cannon"])
     pp.place(fx, au.impact(0.3), end)
     return pp.lp(buf, 10000)[:n], fx

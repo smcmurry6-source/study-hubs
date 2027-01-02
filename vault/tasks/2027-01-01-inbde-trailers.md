@@ -10,9 +10,11 @@ agent: Claude Code (two sessions, one a trailer)
 pr: https://github.com/smcmurry6-source/study-hubs/pull/902
 ---
 
-# Two trailers: the INBDE Hub and Crown Harbor
+# The INBDE Hub trailer, with Crown Harbor in it
 
 ## Goal
+
+**One trailer since 2027-01-02** (Sam, after the first cut; the Log has it). What was asked first:
 
 Sam, 2027-01-01, asked for two short trailers, paused them for two game updates (#899, the guide, and #900, the menus), then the
 same day: "Go ahead and start the videos. Do them in separate session". One session a trailer:
@@ -44,8 +46,6 @@ same day: "Go ahead and start the videos. Do them in separate session". One sess
   - **How they were checked:** separate AI reviewers who never saw the drafting, then an audit
     ([REVIEW](../../docs/boards/bank/REVIEW.md)).
   Take the counts from the bank as it is then.
-- **Who changes what:** the hub trailer's session has `tools/trailer/`; the game trailer's has a folder of its own,
-  `tools/pocket/trailer/`, and uses `tools/trailer/` and `tools/pocket/showcase/` without changing them.
 - **Timmy's trailer tools:** [tools/trailer](../../tools/trailer/README.md) (the studio, the voice, the recorder, the cut). Since 2027-01-02 they
   make more than one trailer (`--trailer <folder>`); the hub's is `tools/trailer/inbde/`.
 - **The game's footage and score:** [tools/pocket/showcase](../../tools/pocket/showcase/README.md) draws its films and fights a frame at a
@@ -58,7 +58,9 @@ same day: "Go ahead and start the videos. Do them in separate session". One sess
 
 - [x] Sam says to go ahead (2027-01-01)
 - [ ] The INBDE Hub trailer is made, each claim matches the pages linked above, and Sam has said yes to it
-- [ ] The Crown Harbor trailer is made from the updated game, without the ending, and Sam has said yes to it
+- [x] ~~The Crown Harbor trailer is made from the updated game, without the ending, and Sam has said yes to it~~ (dropped 2027-01-02, Sam: it goes inside the INBDE Hub's)
+- [x] Crown Harbor is in it: Timmy's computer, then a minute or two of the real game with its own sound (2027-01-02)
+- [x] The end card's shaking eyes are fixed, and the opening is redone (2027-01-02)
 - [ ] Vault written back (hub note, decisions, this note's Outcome)
 
 ## Log
@@ -71,12 +73,14 @@ same day: "Go ahead and start the videos. Do them in separate session". One sess
   shows it answered, a case, an X-ray, the hub and a few seconds of Crown Harbor. Each claim, where it's backed and what is staged:
   [its README](../../tools/trailer/inbde/README.md). Checked: every number counted from the bank by `story.mjs`, the finished sound
   transcribed against the captions, every shot looked at. Not checked: how it sounds, which is Sam's to judge. Waiting on Sam's yes.
-- 2027-01-01 (Claude Code): Sam: "Before you start recording, send me the scripts and outline of the video". The Crown Harbor
-  trailer's are [written](../../tools/pocket/trailer/outline.md) and sent; its recorder works. Nothing more is recorded until Sam
-  says the script is good.
-- 2027-01-02 (Claude Code): Sam: "Sounds good. Make it", and "The letters on the head lamp can stay". The Crown Harbor trailer is
-  made (2:05, 1920 x 1080, captions burned in) and sent to Sam, with its [script, tools](../../tools/pocket/trailer/README.md) and
-  [outline](../../tools/pocket/trailer/outline.md) in #901. It waits for Sam's yes to the film, above all to how loud the music and
-  the effects are beside the voice, which no agent can hear.
+- 2027-01-02 (Claude Code): Sam approved the Crown Harbor trailer's script ("Sounds good. Make it") and it was made and sent, 2:05. Its tools are on its
+  own branch, [#901](https://github.com/smcmurry6-source/study-hubs/pull/901).
+- 2027-01-02 (Claude Code): **Sam watched the first hub trailer: one trailer, not two.** Timmy's eyes shook on the end card; the opening, keep the idea but try again; and Crown
+  Harbor goes inside this one: Timmy plays it on his computer, the camera goes in, a minute or two of cozy play with the game's own sound and nobody talking over it,
+  then back out to him for a quick wrap-up and the same kind of ending ([decisions](../decisions.md) has the words).
+- 2027-01-02 (Claude Code): **version 2 made and sent**, 3:52, 1:45 of it the game. The eyes: four pages draw the frames in turn and each kept its own last pose; now every frame is
+  posed from the time alone, and `compose.mjs --same` checks it. The opening counts down to midnight, then cuts to him asleep eleven hours later. Crown Harbor is one
+  player's first day, filmed from the real game on made-up saves ([its README](../../tools/trailer/inbde/README.md): what is shown, what is staged). Checked as before, with the
+  sound transcribed from the finished mix. Not checked: how it sounds. Waiting on Sam's yes.
 
 ## Outcome

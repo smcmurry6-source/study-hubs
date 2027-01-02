@@ -10,39 +10,45 @@ Every claim here comes from a page or from the bank itself. inbde/story.mjs coun
 spoken number is no longer true. Where each one is backed: inbde/README.md.
 Never say or suggest that a person checked the questions, and don't bring up that none has (Sam, 2027-01-01).
 Lore (tools/podcast/LORE.md): not an episode. The opening is Sam's (2027-01-01): asleep in his chair after a long New Year's Eve, then back to it.
+So is the way into Crown Harbor (2027-01-02): he's caught playing it, the camera goes into his computer, nobody talks over the game, and it comes
+back out to him. The game's part has no lines here: what it shows is game/takes.js, and how it's cut is game.py.
 -->
 
-## 1. asleep
+## 1. party
 
-Four... three... two...
+Three!
 
-[pause 1.2]
+Two!
+
+One!
 
 Happy New Year!
 
-Oh. We did that already.
+## 2. asleep
 
-[pause 0.2]
+I'm up! I'm up.
 
-Okay. New year. Time to get back to it.
+Oh. It's next year.
+
+Okay. Time to get back to it.
 
 And we're starting with something new.
 
-## 2. title
+## 3. title
 
 The I N B D E Hub, where every question shows its work.
 
-## 3. page
+## 4. page
 
 Take this one.
 
-## 4. balance
+## 5. balance
 
 It starts with the exam. Its official weights steer our mix of topics.
 
 Our practice exams use the same split.
 
-## 5. topics
+## 6. topics
 
 Then a map: over eighteen hundred decisions a general dentist makes,
 
@@ -50,19 +56,19 @@ from the exam's outlines and the ADA's oral health topics.
 
 Each question tests one.
 
-## 6. sources
+## 7. sources
 
 Every question cites its facts, and every fact names its source.
 
 About two thousand sources in all.
 
-## 7. writing
+## 8. writing
 
 Then it's written, with AI, in the exam's own formats.
 
 No recalled exam questions. No prep company's questions.
 
-## 8. checks
+## 9. checks
 
 Separate AI reviewers try to break it.
 
@@ -70,7 +76,7 @@ The audit sent this one back three times: too easy to guess.
 
 It was rewritten until it passed.
 
-## 9. answer
+## 10. answer
 
 Your turn.
 
@@ -78,13 +84,13 @@ Every choice tells you why.
 
 Tap a source to read it yourself.
 
-## 10. cases
+## 11. cases
 
 Some are whole patient cases.
 
 Some show you a real X-ray.
 
-## 11. hub
+## 12. hub
 
 Around them, a whole hub: nineteen units that fill in as you learn.
 
@@ -94,11 +100,23 @@ Twelve questions a day.
 
 A full-length practice exam.
 
-## 12. harbor
+## 13. harbor
 
-And Crown Harbor: a whole game, with the same questions.
+Oh! Hi. I'm, um... studying.
 
-## 13. close
+This is Crown Harbor.
+
+It's a whole game, and it asks you the same questions.
+
+Here. Watch.
+
+## 14. back
+
+See? Studying.
+
+And that's only the first night.
+
+## 15. close
 
 It's open now.
 

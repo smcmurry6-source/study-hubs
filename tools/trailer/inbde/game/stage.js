@@ -3,7 +3,7 @@
    Nothing leaves this machine: every request that isn't a file of this checkout is answered here, with nothing. */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
-const root = path.resolve(__dirname, '../../..'), guard = require(path.join(root, 'tools/ci/no-leaks.js'));
+const root = path.resolve(__dirname, '../../../..'), guard = require(path.join(root, 'tools/ci/no-leaks.js'));
 const FPS = 30, GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 
 /* What's changed in the script the page is given. Every one has to be found: the game moves on, and a film of a game that wasn't patched is a slow, soft one. */
@@ -12,8 +12,7 @@ const PATCH = [
   ['raf=requestAnimationFrame(frame);', 'if(!window.movie)raf=requestAnimationFrame(frame);else window.step=frame;'],
   ['if(!canDraw(now - drawn,cpu,w.E.simple,left,w.E.cost))return;', 'if(!window.movie&&!canDraw(now - drawn,cpu,w.E.simple,left,w.E.cost))return;'],
   // this machine is slow: the game would draw fewer pixels and fewer lights to keep up
-  ['const scale=density();', 'const scale=d=>d;'],
-  ['if(E.cost>30)economy=true;', 'if(0)economy=true;'],
+  ['const level=w.E.level=(power[mode]||power.other)(w.E.cost),dpr=density(V.dpr,level);', 'const level=w.E.level=window.movie?0:(power[mode]||power.other)(w.E.cost),dpr=density(V.dpr,level);'],
   // a pixel of the game is a whole number of the film's. window.whole: which one, or the nearest
   ['V.ts=s;V.tax=', 's=window.DP_WHOLE?window.DP_WHOLE(s,fight):s;V.ts=s;V.tax='],
   // what's heard, and when: the film's sound is put together from this (mix.py)
@@ -22,7 +21,7 @@ const PATCH = [
 ];
 /* the films and the title have lenses of their own (open.js): a whole number there too, one to a shot */
 const LENS = [
-  ['s = Math.max(Math.min(tall / h, W / Math.min(h * .84, 176), 5), W / (wide() * 1.96)), half', 's = window.DP_LENS ? window.DP_LENS(tall / h, beat) : Math.min(tall / h, 5), half'],
+  ['s = Math.max(Math.min(tall / h, W / Math.min(h * .84, 176), 5), W / (wide() * 1.96)), half', 's = (a => window.DP_LENS ? window.DP_LENS(a, beat) : a)(Math.max(Math.min(tall / h, W / Math.min(h * .84, 176), 5), W / (wide() * 1.96))), half'],
   ['const tall = H - low, [x, mid, h] = shot', 'const tall = H - low, [x, mid, h] = window.DP_SHOT ? window.DP_SHOT(shot, beat, w.time - since) : shot'],
   ['at = who == null ? x', 'at = who == null || window.DP_SHOT ? x'],
   ['const s = Math.max(height / 225, width / 405), ax', 'const s = Math.ceil(Math.max(height / 225, width / 405)), ax'],
@@ -72,14 +71,16 @@ async function open(o) {
   s.skip = async ms => s.next(Math.max(1, Math.round(ms * FPS / 1000)));
   s.still = async file => { const down = o.hash ? await p.evaluate(() => scrollY) : 0, r = await cdp.send('Page.captureScreenshot', { format: 'png', optimizeForSpeed: true, clip: o.near ? { ...o.near, y: o.near.y + down, scale: size[0] * (o.dpr || 1) / o.near.width } : { x: 0, y: down, width, height, scale: o.dpr || 1 } }); fs.writeFileSync(file, Buffer.from(r.data, 'base64')); };
   /* film so many seconds, or until something's true (and then so many more frames) */
-  s.to = dir => { fs.mkdirSync(dir, { recursive: true }); s.dir = dir; s.frame = 0; s.marks = []; s.began = null; };
+  s.to = dir => { fs.mkdirSync(dir, { recursive: true }); s.dir = dir; s.frame = 0; s.marks = []; s.taps = []; s.began = null; };
   s.roll = async (secs, until, each) => { const most = Math.round(secs * FPS); for (let i = 0; i < most; i++) { await s.next(); if (s.began === null) s.began = await p.evaluate(() => performance.now()); if (s.frame % (o.every || 1) === 0) await s.still(path.join(s.dir, String(s.frame).padStart(5, '0') + '.png')); s.frame++; if (each) await each(s.frame); if (until && await p.evaluate(until)) return true; } return !until; };
   s.mark = k => s.marks.push([s.frame, k]);
   /* until something's true, without filming it */
   s.until = async (f, most = 30, arg) => { for (let i = 0; i < most * FPS; i++) { if (await p.evaluate(f, arg)) return; await s.next(); } throw new Error('never: ' + f); };
-  s.click = sel => p.evaluate(q => { const b = [...document.querySelectorAll(q)].find(b => b.offsetParent !== null) || document.querySelector(q); if (!b) throw new Error('not there: ' + q); b.click(); }, sel);
+  /* where something is, for the pointer the trailer draws (out of 1, across and down), and a tap on it there */
+  s.point = async sel => { const at = await p.evaluate(q => { const b = [...document.querySelectorAll(q)].find(b => b.offsetParent !== null) || document.querySelector(q); if (!b) throw new Error('not there: ' + q); const r = b.getBoundingClientRect(); return [(r.left + r.width / 2) / innerWidth, (r.top + r.height / 2) / innerHeight, r.width / innerWidth, r.height / innerHeight]; }, sel); return at.map(v => +v.toFixed(4)); };
+  s.click = async sel => { if (s.taps) s.taps.push([s.frame, ...await s.point(sel)]); await p.evaluate(q => ([...document.querySelectorAll(q)].find(b => b.offsetParent !== null) || document.querySelector(q)).click(), sel); };
   s.phase = (...w) => s.until(w => window.game && w.includes(window.game.phase), 60, w);
-  s.done = async () => { const h = await p.evaluate(() => window.heard); fs.writeFileSync(path.join(s.dir, 'take.json'), JSON.stringify({ frames: s.frame, marks: s.marks, heard: h.map(([t, k, a]) => [+((t - s.began) / 1000 * FPS).toFixed(2), k, a]), errors })); };
+  s.done = async () => { const h = await p.evaluate(() => window.heard); fs.writeFileSync(path.join(s.dir, 'take.json'), JSON.stringify({ frames: s.frame, marks: s.marks, taps: s.taps, heard: h.map(([t, k, a]) => [+((t - s.began) / 1000 * FPS).toFixed(2), k, a]), errors })); };
 
   /* ---------- in ---------- */
   if (o.early) { await p.clock.pauseAt(new Date(day + 'T11:00:01')); await p.addInitScript(css => { window.movie = true; if (css) document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('style'); s.textContent = css; document.head.append(s); }); }, o.css); }

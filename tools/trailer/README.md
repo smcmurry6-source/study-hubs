@@ -5,10 +5,8 @@ its name (`--trailer <folder>`):
 
 | Trailer | Folder | What it is |
 |---|---|---|
-| The INBDE Hub | [`inbde/`](inbde/README.md) | 1:55, January 2027 ([the task](../../vault/tasks/2027-01-01-inbde-trailers.md)): how its questions are made, the hub, a few seconds of Crown Harbor. |
+| The INBDE Hub | [`inbde/`](inbde/README.md) | 3:52, January 2027 ([the task](../../vault/tasks/2027-01-01-inbde-trailers.md)): how its questions are made, the hub, and a minute and three quarters of Crown Harbor. |
 | The redesign | [`redesign/`](redesign/README.md) | 1:34, November 2026 ([the task](../../vault/tasks/done/2026-11-13-launch-trailer.md)): a tour of what was new. |
-
-Crown Harbor's own trailer is in `tools/pocket/trailer/` and uses these tools without changing them.
 
 **Nothing here is on the site.** The videos, their working files (`out/<trailer>/`) and a list of leaderboard names, if one
 is used (`names.local.json`), are never committed (`.gitignore`): the site publishes every file in `main`, and per-person
@@ -19,10 +17,10 @@ names stay out of the repo ([learner-data-privacy](../../vault/rules/learner-dat
 | File | What it does |
 |---|---|
 | `voice.py` | Speaks each caption of the trailer's `script.md` in the show's voice (Kokoro, the show's blend and lexicon). |
-| `listen.py` | Listens back with a speech recognizer: which lines it heard differently, and when each word starts, so a tap or a cut can land on a word. |
+| `listen.py` | Listens back with a speech recognizer: which lines it heard differently, and when each word starts, so a tap or a cut can land on a word. It only listens to lines that changed. |
 | `audio.py` | Lays the lines end to end, plays the trailer's `music.py` under them, masters `audio.wav` (-14 LUFS) and writes `timeline.json`. Everything else is cut to that file. |
 | `record.mjs` | Plays the trailer's `shots.mjs` in a preview (`tools/preview/serve.js`, made-up data, production blocked) and records each shot at 2560 x 1440, **a frame at a time**: the page's clock is stopped and moved exactly 1/30 s a frame, so scrolls, taps and animations land evenly. |
-| `compose.mjs` | Draws every frame of the picture from the timeline alone, with the trailer's `picture.mjs`. |
+| `compose.mjs` | Draws every frame of the picture from the timeline alone, with the trailer's `picture.mjs`. Four pages draw in turn, so a frame may depend on nothing but its time: `--same 60` draws 60 frames twice, in two orders, and says whether any differ. |
 | `cut.mjs` | Puts the frames and the sound together: the mp4 (1920 x 1080, 30 fps), with `.vtt` and `.srt` captions beside it. |
 | `studio.mjs` | The studio's inside, drawn in layers with its light, and the Timmy who can talk. |
 | `trailer.mjs` | Finds the trailer's folder and its `out/` folder. |
@@ -40,20 +38,22 @@ names stay out of the repo ([learner-data-privacy](../../vault/rules/learner-dat
 ## Make one
 
 Needs what a Timmy Time episode needs (`tools/podcast/README.md`: Kokoro and its model files, `ffmpeg`), Playwright with
-Chromium, and `pip install faster-whisper` for `listen.py`.
+Chromium, `pip install faster-whisper` for `listen.py` and, for the INBDE Hub's, `pip install pyloudnorm` and the game's music
+(`node tools/pocket/sounds.mjs`).
 
 ```bash
 python3 tools/trailer/voice.py --trailer inbde      # the lines                     (a minute)
 python3 tools/trailer/listen.py --trailer inbde     # were they heard right, and when is each word (a minute)
 python3 tools/trailer/audio.py --trailer inbde      # the sound and the timeline    (under a minute)
 node tools/trailer/record.mjs --trailer inbde       # the footage                   (--shot answer,hub for some, --sheet for a contact sheet)
-node tools/trailer/compose.mjs --trailer inbde      # every frame                   (5 minutes on 4 cores, 1.2 GB in out/)
+node tools/trailer/inbde/game/takes.js              # the INBDE Hub's only: Crown Harbor    (<take>,<take> for some, --every 15 for a quick look)
+node tools/trailer/compose.mjs --trailer inbde      # every frame                   (2 minutes of drawing for 15 s of trailer on 4 cores)
 node tools/trailer/cut.mjs --trailer inbde          # the video                     (a minute and a half)
 ```
 
 Change a line in `script.md` and run all six again: the timeline moves, so the picture is cut again to the voice.
 `compose.mjs --at 3.2,14` draws single frames to `out/<trailer>/stills/` while working on the drawing, `--from 64 --to 78.4`
-draws a stretch.
+draws a stretch, and `--keep` leaves the frames that are already there.
 
 **Look before sending it:** a contact sheet of the whole cut, a full-size frame of every shot, and the finished mp4's own
 loudness and peak (`ffmpeg -i <file> -af ebur128=peak=true -f null -`). What an agent can't check is how it sounds: the

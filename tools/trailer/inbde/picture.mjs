@@ -1,14 +1,16 @@
 /* The INBDE Hub trailer's picture (../compose.mjs draws it frame by frame; page.js is what runs in the page).
 
    What is on screen when (script.md's shots):
-   - asleep: the studio the morning after New Year's Eve (party.mjs). Timmy is asleep in his chair, a horn in his mouth; the lamp buzzes
-     on, he jumps, fixes his headphones, gets back to it.
+   - party, asleep: the studio at midnight on New Year's Eve, from the clock outward; then the morning after, eleven hours later
+     (party.mjs). Timmy is asleep in his chair, a horn in his mouth; he wakes, sees the year, loses the hat, gets back to it.
    - title: the hub's own blue, over a wall of real questions from the bank.
    - page: he holds up one question; it turns over, and its back is the blueprint of how it was made.
    - balance, topics, sources, writing, checks: five sheets of that blueprint, the camera moving from one to the next. Everything on them
      is counted from the bank (story.mjs), and the build stops if a number Timmy says is no longer true.
-   - answer, cases, hub, harbor: the recorded pages (shots.mjs). "checks" ends on the question drawn exactly where the page has it, so the
+   - answer, cases, hub: the recorded pages (shots.mjs). "checks" ends on the question drawn exactly where the page has it, so the
      drawing turns into the page.
+   - harbor, game, back: Timmy at his computer (computer.mjs), playing Crown Harbor. The camera goes into its screen, the game's own
+     frames (game/takes.js, cut by game.py) fill the picture, and it comes back out to him.
    - close: the studio; the party cannon goes off late; the end card. */
 import fs from "node:fs";
 import path from "node:path";
@@ -16,6 +18,7 @@ import vm from "node:vm";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { mouth, FACE, STYLE } from "../studio.mjs";
 import { party, bowed, horn, PARTY } from "./party.mjs";
+import { back, front, SCREEN } from "./computer.mjs";
 import { story, check, BACK } from "./story.mjs";
 import { page } from "./page.js";
 
@@ -106,7 +109,9 @@ html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; 
 /* ---- the recorded pages ---- */
 .scr { position: absolute; left: ${SCR.x}px; top: ${SCR.y}px; width: ${SCR.w}px; height: ${SCR.h}px; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 0 0 6px #0A2340, 0 20px 0 6px rgba(6,20,38,.5); }
 .scr img { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
-#night { background: #0B0A18; }
+#room { background: #120B1C; } #room svg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; } #rb, #rf { transform-origin: 0 0; } #screen { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; background: #120B1C; }
+#screen img { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 30% 0; } #glare { position: absolute; inset: 0; background: linear-gradient(112deg, rgba(255,255,255,.26) 0 20%, rgba(255,255,255,0) 20.3% 27%, rgba(255,255,255,.14) 27.3% 33%, rgba(255,255,255,0) 33.3%); } #room #pointer { width: 66px; height: 80px; transform-origin: 6px 4px; } #ring { position: absolute; left: -60px; top: -60px; width: 120px; height: 120px; border-radius: 50%; border: 9px solid #FFF6D8; }
+#later { left: 0; right: 0; top: 900px; text-align: center; font-size: 76px; font-weight: 1000; color: #fff; letter-spacing: -.01em; text-shadow: 0 5px 0 rgba(20,10,34,.85), 0 0 40px rgba(20,10,34,.7); }
 #credit { right: 208px; top: 902px; font-size: 20px; font-weight: 600; color: rgba(255,255,255,.72); }
 #paper { left: 0; top: 0; width: 820px; height: 330px; border-radius: 20px; background: #fff; color: ${INK}; box-shadow: 0 0 0 5px ${INK}, 0 22px 50px 6px rgba(20,10,30,.45); padding: 34px 42px; transform-origin: 0 100%; }
 #paper .o { font-size: 27px; font-weight: 800; color: #0a5c58; } #paper .t { font-size: 46px; font-weight: 1000; letter-spacing: -.5px; margin-top: 4px; } #paper .k { font-size: 24px; font-weight: 700; color: #6b5b69; margin-top: 20px; } #paper .p { font-size: 34px; font-weight: 700; line-height: 1.34; margin-top: 2px; text-wrap: balance; }
@@ -192,12 +197,13 @@ export function picture({ TL, CAMS }){
 
   const html = `<!doctype html><meta charset="utf-8"><style>${css}</style>
 <div id="world" class="full bp"><div id="bpshade" class="full"></div><div id="sheets">${[["balance", balance], ["topics", topics], ["sources", sources], ["writing", writing], ["checks", checks]].map(([id, h]) => `<div class="sheet" id="s-${id}">${h}</div>`).join("")}</div></div>
-<div id="night" class="full"></div>
 <div class="scr" id="scrA"><img alt=""></div><div class="scr" id="scrB"><img alt=""></div><div id="credit" class="abs"></div>
 <div id="paper" class="abs"><div class="o">${esc(S.cited[1].org)}</div><div class="t">${esc(S.cited[1].name)}, ${S.cited[1].date}</div><div class="k">Cited here for</div><div class="p"><mark>${esc(S.cited[1].says)}.</mark></div></div>
 <div id="capf" class="cap"><span></span></div>
 <div id="studio" class="full"><svg viewBox="0 0 1920 1080"><g id="cam">${party()}<g id="zs" fill="#fff" stroke="${STYLE.INK}" stroke-width="9" stroke-linejoin="round" paint-order="stroke" font-family="Nunito Sans" font-weight="1000">${"zzz".split("").map(() => `<text font-size="76">z</text>`).join("")}</g></g></svg><div id="vig" class="full"></div></div>
 <div id="pipring" class="abs"></div>
+<div id="room" class="full"><svg id="rb" viewBox="0 0 1920 1080">${back()}</svg><div id="screen"><img id="gB" alt=""><img id="gA" alt=""><div id="ring"></div><svg id="pointer" viewBox="0 0 66 80"><path d="M6 4 V62 L21 48 L31 72 L43 67 L33 44 H54 Z" fill="#FFF6D8" stroke="${STYLE.INK}" stroke-width="6" stroke-linejoin="round"/></svg><div id="glare"></div></div><svg id="rf" viewBox="0 0 1920 1080">${front()}</svg></div>
+<div id="later" class="abs">11 hours later</div>
 <div id="turn" class="full"><div id="flip"><div id="front">${qcard(now, order, { cls: "sh", head: "Question 1 of 1", unit: S.q.unit })}</div><div id="back" class="bp"></div></div></div>
 <div id="title" class="full card">${wall}<div class="cw">${mark(210)}<h1>${letters("INBDE Hub")}</h1><div class="ul"></div><p>Every question shows its work.</p></div></div>
 <div id="end" class="full card">${wall}</div>
@@ -210,7 +216,7 @@ export function picture({ TL, CAMS }){
   const sorted = Object.keys(SHORT).map((id) => { const u = S.units.find((x) => x.id === id); return { name: SHORT[id], n: u.n, c: GROUP[u.group], endo: id === "endo" }; });
   if (sorted.length !== S.units.length) throw new Error("picture.mjs: a unit has no short name");
   const from = (u) => { const h = new URL(u).hostname, i = FROM.findIndex((f) => f[2].test(h)); return i < 0 ? "#9AAABD" : FROM[i][1]; };
-  const G = { mouth: mouth.toString(), horn: horn.toString(), FACE, PIP, SCR, INK: STYLE.INK, PARTY, GOLD, units: sorted, rows: S.rows,
+  const G = { mouth: mouth.toString(), horn: horn.toString(), FACE, PIP, SCR, SCREEN, INK: STYLE.INK, PARTY, GOLD, units: sorted, rows: S.rows,
     sources: S.sources.map((s) => ({ name: s.name, org: s.org, c: from(s.url) })), cited: S.cited, draft: [BACK[0].stem, ...BACK[0].choices], pick: BACK.map((b) => b.pick),
     credit: { "cases-box": "X-ray: Al-Nahlawi T et al., CC BY 4.0", "cases-xray": "X-ray: Hoang KA et al., CC BY 4.0" } };
   return { html, setup: page, args: [TL, CAMS, G] };
